@@ -23,6 +23,7 @@
 #include <memory>
 #include <qopengl.h>
 #include "StelObject.hpp"
+#include <type_traits>
 #include "StelProjector.hpp"
 #include "StelProjectorType.hpp"
 #include "StelPropertyMgr.hpp"
@@ -81,6 +82,35 @@ public:
 	const float radiusMax;
 	StelTextureSP tex;
 };
+
+//! Numeric ID of a solar system object, used instead of (slow) comparison of englishName strings.
+//! It is the 64-bit FNV-1a hash over the UTF-16 code units of englishName.
+//! Unlike qHash(), it can be evaluated by the compiler: PLANET_ID("Moon") is an integer constant.
+typedef quint64 PlanetID;
+namespace StelPlanetID
+{
+	constexpr PlanetID fnvOffset = Q_UINT64_C(0xcbf29ce484222325);
+	constexpr PlanetID fnvPrime  = Q_UINT64_C(0x00000100000001b3);
+	//! ID from a string literal (Latin-1/ASCII). Usable in constant expressions.
+	template <size_t N> constexpr PlanetID fromLiteral(const char (&name)[N]) noexcept
+	{
+		PlanetID h = fnvOffset;
+		for (size_t i = 0; i < N-1; ++i) // N-1: skip terminating NUL
+			h = (h ^ static_cast<unsigned char>(name[i])) * fnvPrime;
+		return h;
+	}
+	//! ID from a name only known at runtime (e.g. read from ssystem_*.ini). Called once per object, in the constructor.
+	inline PlanetID fromString(const QString &name) noexcept
+	{
+		PlanetID h = fnvOffset;
+		for (const QChar c : name)
+			h = (h ^ c.unicode()) * fnvPrime;
+		return h;
+	}
+}
+//! Compile-time ID of a named object: if (ID==PLANET_ID("Moon")) ... or case PLANET_ID("Moon"):
+//! std::integral_constant forces evaluation at compile time, also in unoptimized (Debug) builds.
+#define PLANET_ID(name) (std::integral_constant<PlanetID, StelPlanetID::fromLiteral(name)>::value)
 
 //! @class Planet
 //! The Planet class is used for the major planets, moons, "Observer" planets, and artificial objects ("Spaceship").
@@ -266,6 +296,8 @@ public:
 	//! The positional computation is called by SolarSystem. If the core's aberration setting is active, the J2000 position will then include it.
 	Vec3d getJ2000EquatorialPos(const StelCore *core) const override;
 	QString getEnglishName(void) const override {return englishName;}
+	//! Numeric ID derived from englishName. Compare with PLANET_ID("name") instead of comparing name strings.
+	PlanetID getPlanetID(void) const {return ID;}
 	QString getNameI18n(void) const override {return nameI18;}
 
 	virtual QString getIAUDesignation(void) const;
@@ -803,6 +835,7 @@ protected:
 
 	PlanetOBJModel* loadObjModel() const;
 
+	PlanetID ID;                     //!< ID for faster identification than comparing englishName. Compare with PLANET_ID("name").
 	QString englishName;             //!< english planet name
 	QString nameI18;                 //!< International translated name
 	QString texMapName;              //!< Texture file path
