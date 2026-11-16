@@ -612,6 +612,7 @@ IF (STELLARIUM_GUI_MODE STREQUAL "Standard")
      ADD_PLUGIN(SolarSystemEditor 1)
      ADD_PLUGIN(TimeNavigator 1)
      ADD_PLUGIN(ObjectVisibility 1)
+     ADD_PLUGIN(Sunspots 1)
 ENDIF()
 ADD_PLUGIN(Vts 0)
 
