@@ -3062,7 +3062,7 @@ bool Satellites::parseDataFile(QFile& openFile, TleDataHash& tleList, bool addFl
 	const QString line = openFile.readLine();
 	if (line.contains("invalid query", Qt::CaseInsensitive) || line.contains("error", Qt::CaseInsensitive))
 	{
-		qWarning() << "[Satellites] Skipping parsing file" << openFile.fileName() << "due error:" << line;
+		qWarning() << "[Satellites] Skipping parsing file" << openFile.fileName() << "due to error:" << line;
 		return false;
 	}
 
