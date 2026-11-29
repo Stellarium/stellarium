@@ -393,6 +393,19 @@ private slots:
 		QVERIFY(!TelescopeClientAlpaca::parseParams("host:99999:0:true", host, port, device, useDevice));
 	}
 
+	void acceptsAnyClientPort()
+	{
+		// Alpaca connects out, so ports below 1024 (e.g. 80 on embedded devices) are fine.
+		QVERIFY(TelescopeClientAlpaca::isValidPort(80));
+		QVERIFY(TelescopeClientAlpaca::isValidPort(1));
+		QVERIFY(TelescopeClientAlpaca::isValidPort(65535));
+		QVERIFY(!TelescopeClientAlpaca::isValidPort(0));
+		QVERIFY(!TelescopeClientAlpaca::isValidPort(65536));
+		QString host; int port = 0, device = -1; bool useDevice = false;
+		QVERIFY(TelescopeClientAlpaca::parseParams("alpaca.local:80:0:true", host, port, device, useDevice));
+		QCOMPARE(port, 80);
+	}
+
 	void choosesCoordinateSystem()
 	{
 		using T = AlpacaDevice::EquatorialCoordinateType;

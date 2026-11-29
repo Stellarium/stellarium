@@ -467,6 +467,8 @@ private:
 	//! Used internally. Checks if the argument is a valid slot number.
 	static bool isValidSlotNumber(int slot);
 	static bool isValidPort(uint port);
+	//! isValidPort(), except that Alpaca clients may connect to any port (e.g. 80).
+	static bool isValidPortFor(ConnectionType connectionType, int port);
 	static bool isValidDelay(int delay);
 
 	//! Start the telescope server defined for a given slot in a new QProcess

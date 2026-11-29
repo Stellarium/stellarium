@@ -55,6 +55,8 @@ public:
 	//! Precess J2000 to the mean equator and equinox of B1950 or J2050, and back.
 	static Vec3d j2000ToFixedEpoch(const Vec3d& j2000Pos, Frame frame);
 	static Vec3d fixedEpochToJ2000(const Vec3d& pos, Frame frame);
+	//! Any TCP port: the client only connects out, so unlike a local telescope server it may use ports below 1024.
+	static bool isValidPort(int port) { return port > 0 && port <= 65535; }
 	//! Parse "host:port:device:useDeviceEqCoordType". Returns false if malformed.
 	static bool parseParams(const QString& params, QString& host, int& port, int& device, bool& useDeviceEqCoordType);
 

@@ -21,6 +21,7 @@
 #include "TelescopeConfigurationDialog.hpp"
 #include "Dialog.hpp"
 #include "StelApp.hpp"
+#include "StelMainView.hpp"
 #include "StelModuleMgr.hpp"
 #include "StelTranslator.hpp"
 #include "TelescopeControl.hpp"
@@ -35,6 +36,7 @@
 #include <QDir>
 #include <QFile>
 #include <QFrame>
+#include <QMessageBox>
 #include <QTimer>
 #include <QRegularExpression>
 #include <QtSerialPort/QSerialPortInfo>
@@ -649,9 +651,14 @@ void TelescopeConfigurationDialog::buttonSavePressed()
 		type = TelescopeControl::ConnectionAlpaca;
 		if (alpacaWidget->host().isEmpty())
 			return;
-		telescopeManager->addTelescopeAtSlot(configuredSlot, type, name, equinox, alpacaWidget->host(), alpacaWidget->port(),
+		if (!telescopeManager->addTelescopeAtSlot(configuredSlot, type, name, equinox, alpacaWidget->host(), alpacaWidget->port(),
 		  delay, connectAtStartup, circles, QString(), QString(), QString(), QString(), QString(), -1, QString(),
-		  alpacaWidget->useDeviceEqCoordType(), alpacaWidget->deviceNumber());
+		  alpacaWidget->useDeviceEqCoordType(), alpacaWidget->deviceNumber()))
+		{
+			QMessageBox::warning(&StelMainView::getInstance(), q_("Telescope Control"),
+			                     q_("Could not save the telescope \"%1\": check the host, port and device number.").arg(name));
+			return;
+		}
 	}
 	#ifdef ENABLE_INDI
 	else if (ui->radioButtonTelescopeINDI->isChecked())
