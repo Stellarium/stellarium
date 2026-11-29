@@ -285,6 +285,28 @@ private slots:
 		QCOMPARE(commandFailed.count(), 0);
 	}
 
+	void reprobesDeviceStateOnReconnect()
+	{
+		// The server comes back from an outage as an older interface without DeviceState
+		// (e.g. a driver downgrade): the client must fall back to the individual properties.
+		FakeAlpacaServer server;
+		QScopedPointer<AlpacaDevice> dev(makeDevice(server));
+		dev->setReconnectInterval(150);
+		QSignalSpy updated(dev.data(), &AlpacaDevice::stateUpdated);
+		dev->start(50);
+		QVERIFY(updated.wait(3000));
+		QVERIFY(server.count("GET", "devicestate") >= 1);
+
+		server.unreachable = true;
+		QTRY_VERIFY_WITH_TIMEOUT(!dev->isOnline(), 3000);
+		server.props["interfaceversion"] = 3;
+		server.deviceState = false;
+		server.props["rightascension"] = 7.25;
+		server.unreachable = false;
+		QTRY_VERIFY_WITH_TIMEOUT(dev->isOnline(), 3000);
+		QTRY_COMPARE_WITH_TIMEOUT(dev->state().ra, 7.25, 3000);
+	}
+
 	void reconnectsWhenServerAnswersWhileDisconnected()
 	{
 		// Seen with ASCOM OmniSim: after a restart it answers DeviceState and RightAscension
