@@ -145,6 +145,7 @@ void AlpacaDevice::handleReply(QNetworkReply* reply, const QString& member, Call
 
 void AlpacaDevice::reportError(const QString& message)
 {
+	mConnecting = false; // a failed connect sequence ends here; the retry timer tries again
 	qCWarning(Telescopes) << "Alpaca" << mHost << mPort << mDeviceNumber << message;
 	emit errorOccurred(message);
 }
@@ -165,6 +166,7 @@ void AlpacaDevice::start(int pollIntervalMs)
 
 void AlpacaDevice::connectSequence()
 {
+	mConnecting = true;
 	get(QStringLiteral("connected"), [this](const QJsonValue& v) {
 		if (v.toBool())
 			readCapabilities();
@@ -221,6 +223,8 @@ void AlpacaDevice::probeDeviceState()
 		                                  .arg(mName, mHost).arg(mPort).arg(mDeviceNumber)
 		                                  .arg(int(mEquatorialSystem)).arg(mUseDeviceState ? "yes" : "no");
 		mStarted = true;
+		mConnecting = false;
+		mNeedsReconnect = false;
 		mReconnectTimer.stop();
 		emit ready();
 		poll();
@@ -298,13 +302,26 @@ void AlpacaDevice::poll()
 void AlpacaDevice::pollFinished(bool ok)
 {
 	mPollInFlight = false;
-	setOnline(ok);
-	if (ok)
-		mReconnectTimer.stop();
-	else if (!mReconnectTimer.isActive())
-		mReconnectTimer.start();
-	if (ok)
-		emit stateUpdated();
+	if (!ok)
+	{
+		// After any outage the device may have been restarted and left disconnected,
+		// so a later successful poll is not enough: the connect sequence must run again.
+		mNeedsReconnect = true;
+		setOnline(false);
+		if (!mReconnectTimer.isActive())
+			mReconnectTimer.start();
+		return;
+	}
+	if (mNeedsReconnect)
+	{
+		// The device answers again. Some servers (e.g. ASCOM OmniSim) answer polls while
+		// Connected=false, so reconnect now instead of trusting the poll.
+		if (!mConnecting)
+			connectSequence();
+		return;
+	}
+	setOnline(true);
+	emit stateUpdated();
 }
 
 void AlpacaDevice::failCommand(const QString& command, const QString& message)

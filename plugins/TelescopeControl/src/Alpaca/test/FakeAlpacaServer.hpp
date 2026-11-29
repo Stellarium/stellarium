@@ -42,6 +42,7 @@ public:
 	bool deviceState = true;
 	QString failMember; //!< PUT to this member fails like the AM5 refusing a cross-meridian sync
 	bool unreachable = false; //!< answer every request with HTTP 503 (hub down or restarting)
+	bool answersWhileDisconnected = false; //!< like OmniSim: no NotConnected errors, full DeviceState
 	int responseDelayMs = 0;
 	QList<Request> requests;
 	QList<QPair<double, double>> slews;
@@ -123,7 +124,7 @@ private:
 		// Like AlpacaBridge: with the device disconnected, operations fail with NotConnected (0x407)
 		// and DeviceState carries no position.
 		static const QStringList alwaysAnswered{"connected", "name", "interfaceversion", "devicestate"};
-		if (!isConnected() && !alwaysAnswered.contains(member))
+		if (!isConnected() && !answersWhileDisconnected && !alwaysAnswered.contains(member))
 			return respond(QJsonValue(), 0x407, "Device not connected");
 		return method == QLatin1String("GET") ? handleGet(member) : handlePut(member, p);
 	}
@@ -143,7 +144,7 @@ private:
 	{
 		if (!deviceState)
 			return respond(QJsonValue(), 0x400, "not implemented");
-		const QStringList names = isConnected()
+		const QStringList names = (isConnected() || answersWhileDisconnected)
 			? QStringList{"RightAscension", "Declination", "Slewing", "Tracking", "AtPark"}
 			: QStringList{"Slewing", "AtPark"};
 		QJsonArray a;

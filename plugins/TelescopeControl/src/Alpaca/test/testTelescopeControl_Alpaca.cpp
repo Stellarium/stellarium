@@ -226,6 +226,27 @@ private slots:
 		QCOMPARE(commandFailed.count(), 0); // retries never pop up dialogs
 	}
 
+	void reconnectsWhenServerAnswersWhileDisconnected()
+	{
+		// Seen with ASCOM OmniSim: after a restart it answers DeviceState and RightAscension
+		// with Connected=false. The first successful poll must not be trusted after an outage.
+		FakeAlpacaServer server;
+		server.answersWhileDisconnected = true;
+		QScopedPointer<AlpacaDevice> dev(makeDevice(server));
+		dev->setReconnectInterval(60000); // must not depend on the retry timer
+		QSignalSpy updated(dev.data(), &AlpacaDevice::stateUpdated);
+		dev->start(50);
+		QVERIFY(updated.wait(3000));
+
+		server.unreachable = true; // server goes down ...
+		QTRY_VERIFY_WITH_TIMEOUT(!dev->isOnline(), 3000);
+		server.props["connected"] = false; // ... and comes back fresh
+		server.unreachable = false;
+		QTRY_COMPARE_WITH_TIMEOUT(server.count("PUT", "connected"), 1, 3000);
+		QVERIFY(server.props.value("connected").toBool());
+		QTRY_VERIFY_WITH_TIMEOUT(dev->isOnline(), 3000);
+	}
+
 	void doesNotRetryWhileHealthy()
 	{
 		FakeAlpacaServer server;
