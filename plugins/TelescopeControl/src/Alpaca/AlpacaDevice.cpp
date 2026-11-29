@@ -38,6 +38,13 @@ const QString API_PATH = QStringLiteral("/api/v1/telescope/%1/%2");
 
 QString boolString(bool value) { return value ? QStringLiteral("True") : QStringLiteral("False"); }
 
+//! Ends a request that gets no complete answer within REQUEST_TIMEOUT_MS (with OperationCanceledError).
+//! A plain timer rather than QNetworkRequest::setTransferTimeout(), which needs Qt 5.15.
+void abortOnTimeout(QNetworkReply* reply)
+{
+	QTimer::singleShot(REQUEST_TIMEOUT_MS, reply, &QNetworkReply::abort);
+}
+
 }
 
 AlpacaDevice::AlpacaDevice(const QString& host, int port, int deviceNumber, QObject* parent)
@@ -88,8 +95,8 @@ void AlpacaDevice::get(const QString& member, Callback onSuccess, ErrorCallback 
 	url.setQuery(query);
 	QNetworkRequest request(url);
 	request.setRawHeader("Accept", "application/json");
-	request.setTransferTimeout(REQUEST_TIMEOUT_MS);
 	QNetworkReply* reply = mNam->get(request);
+	abortOnTimeout(reply);
 	connect(reply, &QNetworkReply::finished, this, [this, reply, member, onSuccess, onError]() { handleReply(reply, member, onSuccess, onError); });
 }
 
@@ -100,8 +107,8 @@ void AlpacaDevice::put(const QString& member, const QUrlQuery& params, Callback 
 	QNetworkRequest request(memberUrl(member));
 	request.setRawHeader("Accept", "application/json");
 	request.setHeader(QNetworkRequest::ContentTypeHeader, QStringLiteral("application/x-www-form-urlencoded"));
-	request.setTransferTimeout(REQUEST_TIMEOUT_MS);
 	QNetworkReply* reply = mNam->put(request, body.toString(QUrl::FullyEncoded).toUtf8());
+	abortOnTimeout(reply);
 	connect(reply, &QNetworkReply::finished, this, [this, reply, member, onSuccess, onError]() { handleReply(reply, member, onSuccess, onError); });
 }
 
@@ -113,7 +120,7 @@ void AlpacaDevice::handleReply(QNetworkReply* reply, const QString& member, Call
 	if (reply->error() != QNetworkReply::NoError)
 	{
 		// Alpaca drivers report "not implemented" etc. with HTTP 400 and a plain-text body
-		const QByteArray body = reply->readAll().left(200);
+		const QByteArray body = reply->isOpen() ? reply->readAll().left(200) : QByteArray(); // closed if aborted
 		error = QStringLiteral("%1: %2").arg(member, body.isEmpty() ? reply->errorString() : QString::fromUtf8(body));
 	}
 	else
@@ -146,6 +153,8 @@ void AlpacaDevice::handleReply(QNetworkReply* reply, const QString& member, Call
 void AlpacaDevice::reportError(const QString& message)
 {
 	mConnecting = false; // a failed connect sequence ends here; the retry timer tries again
+	if (!mReconnectTimer.isActive())
+		mReconnectTimer.start(); // also when the very first connect fails (hub not up yet)
 	qCWarning(Telescopes) << "Alpaca" << mHost << mPort << mDeviceNumber << message;
 	emit errorOccurred(message);
 }
@@ -369,6 +378,7 @@ void AlpacaDevice::doSlew(double ra, double dec)
 	QUrlQuery q;
 	q.addQueryItem(QStringLiteral("RightAscension"), QString::number(ra, 'f', 8));
 	q.addQueryItem(QStringLiteral("Declination"), QString::number(dec, 'f', 8));
+	qCInfo(Telescopes) << "Alpaca: sending SlewToCoordinatesAsync RA" << ra << "h Dec" << dec << "deg";
 	put(QStringLiteral("slewtocoordinatesasync"), q, [](const QJsonValue&) {},
 	    [this](const QString& msg) { failCommand(QStringLiteral("Goto"), msg); });
 }
@@ -386,7 +396,8 @@ void AlpacaDevice::syncToCoordinates(double ra, double dec)
 	QUrlQuery q;
 	q.addQueryItem(QStringLiteral("RightAscension"), QString::number(ra, 'f', 8));
 	q.addQueryItem(QStringLiteral("Declination"), QString::number(dec, 'f', 8));
-	put(QStringLiteral("synctocoordinates"), q, [](const QJsonValue&) {},
+	qCInfo(Telescopes) << "Alpaca: sending SyncToCoordinates RA" << ra << "h Dec" << dec << "deg";
+	put(QStringLiteral("synctocoordinates"), q, [](const QJsonValue&) { qCInfo(Telescopes) << "Alpaca: sync accepted"; },
 	    [this, cmd](const QString& msg) { failCommand(cmd, msg); });
 }
 
