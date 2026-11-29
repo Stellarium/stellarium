@@ -130,7 +130,8 @@ private:
 	void pollFinished(bool ok);
 	void setOnline(bool online);
 	void reportError(const QString& message);
-	void doSlew(double ra, double dec);
+	void doSlew(double ra, double dec, quint64 generation);
+	void sendAbort();
 	void failCommand(const QString& command, const QString& message);
 
 	QNetworkAccessManager* mNam;
@@ -149,6 +150,9 @@ private:
 	bool mConnecting = false;     //!< connect sequence in progress
 	bool mNeedsReconnect = false; //!< a poll failed since the last successful connect sequence
 	bool mUseDeviceState = false;
+	quint64 mSlewGeneration = 0; //!< bumped by every GoTo and Abort; stale GoTo callbacks compare and stop
+	int mSlewsInFlight = 0;      //!< slew PUTs sent but not answered yet
+	bool mAbortAfterSlew = false; //!< repeat Abort once the in-flight slews are answered
 	State mState;
 
 	QString mName;
