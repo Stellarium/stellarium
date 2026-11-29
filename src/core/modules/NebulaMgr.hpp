@@ -1107,7 +1107,7 @@ private:
 	//! The internal grid for fast positional lookup.
 	//! The threshold of each element is the DSO's draw level (see updateDrawLevels()).
 	StelSphericalIndex nebGrid;
-	//! Recompute the thresholds of nebGrid: the faintest hints/labels magnitude limit at which each
+	//! Recompute the thresholds of nebGrid: the lowest (brightest) hints/labels magnitude limit at which each
 	//! DSO may still be drawn. Must be called when the visibility levels may have changed.
 	void updateDrawLevels();
 

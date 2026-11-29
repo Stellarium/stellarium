@@ -746,7 +746,7 @@ float Nebula::getVisibilityLevelByMagnitude(void) const
 
 float Nebula::getOutlineVisibilityLevelByMagnitude() const
 {
-	// tune limits for outlines: they show up 3 magnitudes after the hint
+	// tune limits for outlines: they show up 3 magnitudes before the hint
 	return getVisibilityLevelByMagnitude() - 3.f;
 }
 

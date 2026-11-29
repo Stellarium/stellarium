@@ -609,7 +609,7 @@ void NebulaMgr::storeCatalogFilters()
 
 void NebulaMgr::updateDrawLevels()
 {
-	// The draw level of a DSO is the faintest hints/labels magnitude limit at which it can still
+	// The draw level of a DSO is the lowest (brightest) hints/labels magnitude limit at which it can
 	// produce any output in DrawNebulaFuncObject: drawLabel() and drawHints() need
 	// getVisibilityLevelByMagnitude() to be within their limit, drawOutlines() needs
 	// getOutlineVisibilityLevelByMagnitude() to be within the hints limit.

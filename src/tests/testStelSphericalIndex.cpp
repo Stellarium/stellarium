@@ -155,7 +155,7 @@ struct ThresholdFilterFuncObject
 
 void TestStelSphericalIndex::testThresholdLimitedProcessing()
 {
-	// 20000 points in a 20-level grid, so that the tree is split down to several levels.
+	// 20000 points into an index with at most 20 objects per node and a maximum level of 7, so that the tree is split down to several levels.
 	// A fixed seed keeps the test reproducible. The points are uniform over the sphere (uniform
 	// longitude and sin(latitude)), so every part of the tree is populated, and their insertion
 	// order is unrelated to their position. The thresholds are multiples of 0.01 from -2.00
