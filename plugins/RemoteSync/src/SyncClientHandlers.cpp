@@ -30,6 +30,7 @@
 #include "StelObserver.hpp"
 #include "StelObjectMgr.hpp"
 #include "StelPropertyMgr.hpp"
+#include "StelVersion.hpp"
 
 using namespace SyncProtocol;
 
