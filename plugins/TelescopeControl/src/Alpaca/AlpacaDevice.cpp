@@ -239,6 +239,8 @@ void AlpacaDevice::probeDeviceState()
 		poll();
 		mPollTimer.start();
 	};
+	// Decide again on every connect: the server may have changed since the last one.
+	mUseDeviceState = false;
 	get(QStringLiteral("interfaceversion"), [this, begin](const QJsonValue& v) {
 		if (v.toInt() < 4) { begin(); return; }
 		get(QStringLiteral("devicestate"), [this, begin](const QJsonValue& state) {
