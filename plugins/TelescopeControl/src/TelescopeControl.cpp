@@ -26,6 +26,7 @@
  */
 
 #include "StelUtils.hpp"
+#include "StelVersion.hpp"
 #include "TelescopeControl.hpp"
 #include "TelescopeClient.hpp"
 #include "gui/TelescopeDialog.hpp"
@@ -80,7 +81,7 @@ StelPluginInfo TelescopeControlStelPluginInterface::getPluginInfo() const
 	info.authors = "Bogdan Marinov, Johannes Gajdosik, Alessandro Siniscalchi, Gion Kunz, Petr Kubánek";
 	info.contact = STELLARIUM_URL;
 	info.description = N_("This plug-in allows Stellarium to send \"slew\" commands to a telescope on a computerized mount (a \"GoTo telescope\").");
-	info.version = TELESCOPE_CONTROL_PLUGIN_VERSION;
+	info.version = PACKAGE_VERSION;
 	info.license = TELESCOPE_CONTROL_PLUGIN_LICENSE;
 	return info;
 }

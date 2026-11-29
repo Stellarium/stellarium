@@ -1,8 +1,5 @@
 # This is the cmake config file for the Bright Novae plugin
-# Further: Use program version number. (Static plugin, why bother?)
-SET(NOVAE_VERSION "${VERSION}")
-
-ADD_DEFINITIONS(-DNOVAE_PLUGIN_VERSION="${NOVAE_VERSION}")
 ADD_DEFINITIONS(-DNOVAE_PLUGIN_LICENSE="GNU GPLv2 or later")
+# This plugin uses PACKAGE_VERSION from StelVersion.hpp, so no define for plugin version.
 
 ADD_SUBDIRECTORY( src )

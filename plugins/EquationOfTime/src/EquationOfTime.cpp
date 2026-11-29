@@ -20,6 +20,7 @@
 #include "StelProjector.hpp"
 #include "StelPainter.hpp"
 #include "StelApp.hpp"
+#include "StelVersion.hpp"
 #include "StelCore.hpp"
 #include "SkyGui.hpp"
 #include "StelModuleMgr.hpp"
@@ -50,7 +51,7 @@ StelPluginInfo EquationOfTimeStelPluginInterface::getPluginInfo() const
 	info.authors = "Alexander Wolf";
 	info.contact = STELLARIUM_URL;
 	info.description = N_("This plugin shows the value of the equation of time.");
-	info.version = EQUATIONOFTIME_PLUGIN_VERSION;
+	info.version = PACKAGE_VERSION;
 	info.license = EQUATIONOFTIME_PLUGIN_LICENSE;
 	return info;
 }

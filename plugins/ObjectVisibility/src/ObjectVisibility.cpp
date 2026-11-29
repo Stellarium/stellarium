@@ -26,6 +26,7 @@
 #include "gui/ObjectVisibilityDialog.hpp"
 
 #include "StelApp.hpp"
+#include "StelVersion.hpp"
 #include "StelCore.hpp"
 #include "StelGui.hpp"
 #include "StelGuiItems.hpp"
@@ -87,7 +88,7 @@ StelPluginInfo ObjectVisibilityStelPluginInterface::getPluginInfo() const
 	                      "geometric criteria of the Astro-Geo-GIS article "
 	                      "\"The 49 brightest stars in the night sky – when "
 	                      "and where can we see them?\"");
-	info.version     = OBJECTVISIBILITY_PLUGIN_VERSION;
+	info.version     = PACKAGE_VERSION;
 	info.license     = OBJECTVISIBILITY_PLUGIN_LICENSE;
 	return info;
 }

@@ -17,6 +17,7 @@
  */
 
 #include "StelUtils.hpp"
+#include "StelVersion.hpp"
 #include "StelProjector.hpp"
 #include "StelPainter.hpp"
 #include "StelApp.hpp"
@@ -58,7 +59,7 @@ StelPluginInfo ArchaeoLinesStelPluginInterface::getPluginInfo() const
 	info.authors = "Georg Zotti";
 	info.contact = "https://homepage.univie.ac.at/Georg.Zotti";
 	info.description = N_("A tool for archaeo-/ethnoastronomical alignment studies");
-	info.version = ARCHAEOLINES_PLUGIN_VERSION;
+	info.version = PACKAGE_VERSION;
 	info.license = ARCHAEOLINES_PLUGIN_LICENSE;
 	return info;
 }

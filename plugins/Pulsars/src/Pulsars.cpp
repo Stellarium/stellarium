@@ -28,6 +28,7 @@
 #include "StelJsonParser.hpp"
 #include "StelFileMgr.hpp"
 #include "StelUtils.hpp"
+#include "StelVersion.hpp"
 #include "StelTranslator.hpp"
 #include "LabelMgr.hpp"
 #include "Pulsar.hpp"
@@ -74,7 +75,7 @@ StelPluginInfo PulsarsStelPluginInterface::getPluginInfo() const
 	info.authors = "Alexander Wolf";
 	info.contact = STELLARIUM_DEV_URL;
 	info.description = N_("This plugin plots the position of various pulsars, with object information about each one.");
-	info.version = PULSARS_PLUGIN_VERSION;
+	info.version = PACKAGE_VERSION;
 	info.license = PULSARS_PLUGIN_LICENSE;
 	return info;
 }

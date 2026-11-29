@@ -1,7 +1,4 @@
 # This is the cmake config file for the Sky Culture Maker plugin
-# The SCM version matches the Stellarium version
-SET(SCM_VERSION "${VERSION}")
-
 # Option to manually control converter, defaults to FALSE
 OPTION(SCM_SHOULD_ENABLE_CONVERTER "Attempt to enable Sky Culture Converter" FALSE)
 SET(SCM_CONVERTER_ENABLED FALSE) # Default to disabled
@@ -72,7 +69,7 @@ ELSE()
   ENDIF()
 ENDIF()
 
-ADD_DEFINITIONS(-DSKYCULTUREMAKER_PLUGIN_VERSION="${SCM_VERSION}")
 ADD_DEFINITIONS(-DSKYCULTUREMAKER_PLUGIN_LICENSE="GNU GPLv2 or later")
+# This plugin uses PACKAGE_VERSION from StelVersion.hpp, so no define for plugin version.
 
 ADD_SUBDIRECTORY( src )

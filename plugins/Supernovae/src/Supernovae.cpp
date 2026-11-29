@@ -27,6 +27,7 @@
 #include "StelJsonParser.hpp"
 #include "StelFileMgr.hpp"
 #include "StelUtils.hpp"
+#include "StelVersion.hpp"
 #include "StelTranslator.hpp"
 #include "LabelMgr.hpp"
 #include "Supernova.hpp"
@@ -73,7 +74,7 @@ StelPluginInfo SupernovaeStelPluginInterface::getPluginInfo() const
 	info.authors = "Alexander Wolf";
 	info.contact = STELLARIUM_DEV_URL;
 	info.description = N_("This plugin allows you to see some bright historical supernovae.");
-	info.version = SUPERNOVAE_PLUGIN_VERSION;
+	info.version = PACKAGE_VERSION;
 	info.license = SUPERNOVAE_PLUGIN_LICENSE;
 	return info;
 }

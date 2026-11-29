@@ -25,6 +25,7 @@
 #include "StelJsonParser.hpp"
 #include "StelFileMgr.hpp"
 #include "StelUtils.hpp"
+#include "StelVersion.hpp"
 #include "StelPainter.hpp"
 #include "StelTranslator.hpp"
 #include "StelTextureMgr.hpp"
@@ -73,7 +74,7 @@ StelPluginInfo NovaeStelPluginInterface::getPluginInfo() const
 	info.authors = "Alexander Wolf";
 	info.contact = STELLARIUM_DEV_URL;
 	info.description = N_("A plugin that shows some bright novae in the Milky Way galaxy.");
-	info.version = NOVAE_PLUGIN_VERSION;
+	info.version = PACKAGE_VERSION;
 	info.license = NOVAE_PLUGIN_LICENSE;
 	return info;
 }

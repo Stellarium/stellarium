@@ -30,6 +30,7 @@
 #include "StelProjector.hpp"
 #include "StelPainter.hpp"
 #include "StelApp.hpp"
+#include "StelVersion.hpp"
 #include "StelCore.hpp"
 #include "StelLocaleMgr.hpp"
 #include "StelModuleMgr.hpp"
@@ -90,7 +91,7 @@ StelPluginInfo TextUserInterfaceStelPluginInterface::getPluginInfo() const
 	info.authors = "Matthew Gates";
 	info.contact = STELLARIUM_DEV_URL;
 	info.description = N_("Plugin implementation of 0.9.x series Text User Interface (TUI), used in planetarium systems");
-	info.version = TUI_PLUGIN_VERSION;
+	info.version = PACKAGE_VERSION;
 	info.license = TUI_PLUGIN_LICENSE;
 	return info;
 }

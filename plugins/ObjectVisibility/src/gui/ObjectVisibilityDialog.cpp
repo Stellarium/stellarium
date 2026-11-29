@@ -33,6 +33,7 @@
 #include "StelObjectMgr.hpp"
 #include "StelTranslator.hpp"
 #include "StelUtils.hpp"
+#include "StelVersion.hpp"
 #include "modules/Planet.hpp"
 #include "modules/SolarSystem.hpp"
 
@@ -1236,7 +1237,7 @@ void ObjectVisibilityDialog::setAboutHtml()
 	html += "<h2>" + q_("Object Visibility plug-in") + "</h2>";
 	html += "<table class='layout' width=\"90%\">";
 	html += "<tr><td><strong>" + q_("Version") + ":</strong></td><td>"
-	        + QString(OBJECTVISIBILITY_PLUGIN_VERSION) + "</td></tr>";
+	        + QString(PACKAGE_VERSION) + "</td></tr>";
 	html += "<tr><td><strong>" + q_("License") + ":</strong></td><td>"
 	        + QString(OBJECTVISIBILITY_PLUGIN_LICENSE) + "</td></tr>";
 	html += "<tr><td><strong>" + q_("Author") + ":</strong></td><td>Atque</td></tr>";

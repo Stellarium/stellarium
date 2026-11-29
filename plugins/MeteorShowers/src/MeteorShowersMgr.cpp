@@ -40,6 +40,7 @@
 #include "StelProgressController.hpp"
 #include "StelTextureMgr.hpp"
 #include "StelUtils.hpp"
+#include "StelVersion.hpp"
 #include "SporadicMeteorMgr.hpp"
 
 MeteorShowersMgr::MeteorShowersMgr()
@@ -684,7 +685,7 @@ StelPluginInfo MeteorShowersStelPluginInterface::getPluginInfo() const
 		"plugin comes from the official <a href=\"http://imo.net\">International "
 		"Meteor Organization</a> catalog and <a href=\"https://www.ta3.sk/IAUC22DB/MDC2007/\">IAU Meteor Data Center</a>."
 	"</p>");
-	info.version = METEORSHOWERS_PLUGIN_VERSION;
+	info.version = PACKAGE_VERSION;
 	info.license = METEORSHOWERS_PLUGIN_LICENSE;
 	return info;
 }

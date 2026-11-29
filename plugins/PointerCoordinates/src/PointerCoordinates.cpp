@@ -30,6 +30,7 @@
 #include "StelGuiItems.hpp"
 #endif
 #include "StelUtils.hpp"
+#include "StelVersion.hpp"
 #include "SolarSystem.hpp"
 #include "PointerCoordinates.hpp"
 #include "PointerCoordinatesWindow.hpp"
@@ -58,7 +59,7 @@ StelPluginInfo PointerCoordinatesStelPluginInterface::getPluginInfo() const
 	info.authors = "Alexander Wolf";
 	info.contact = STELLARIUM_URL;
 	info.description = N_("This plugin shows the coordinates of the mouse pointer.");
-	info.version = POINTERCOORDINATES_PLUGIN_VERSION;
+	info.version = PACKAGE_VERSION;
 	info.license = POINTERCOORDINATES_PLUGIN_LICENSE;
 	return info;
 }

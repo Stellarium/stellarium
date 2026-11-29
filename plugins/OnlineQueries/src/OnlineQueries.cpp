@@ -18,6 +18,7 @@
  */
 
 #include "StelApp.hpp"
+#include "StelVersion.hpp"
 #include "StelModuleMgr.hpp"
 #include "StelObjectMgr.hpp"
 #include "Star.hpp"
@@ -62,7 +63,7 @@ StelPluginInfo OnlineQueriesPluginInterface::getPluginInfo() const
 	info.authors = "Georg Zotti, Alexander Wolf";
 	info.contact = STELLARIUM_DEV_URL;
 	info.description = N_("This plugin allows object information retrieval from selected online services.");
-	info.version = ONLINEQUERIES_PLUGIN_VERSION;
+	info.version = PACKAGE_VERSION;
 	info.license = ONLINEQUERIES_PLUGIN_LICENSE;
 	return info;
 }

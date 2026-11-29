@@ -33,6 +33,7 @@
 #include "StelProgressController.hpp"
 #include "SearchDialog.hpp"
 #include "StelUtils.hpp"
+#include "StelVersion.hpp"
 
 #include <QGuiApplication>
 #include <QClipboard>
@@ -1011,7 +1012,7 @@ void MpcImportWindow::loadBookmarks()
 				outdated = true;
 			}
 
-			if (StelUtils::compareVersions(fileVersion, SOLARSYSTEMEDITOR_PLUGIN_VERSION)<0)
+			if (StelUtils::compareVersions(fileVersion, PACKAGE_VERSION)<0)
 				outdated = true; // Oops... the list is outdated!
 
 			//If nothing was read, continue
@@ -1132,7 +1133,7 @@ void MpcImportWindow::saveBookmarks()
 		QFile bookmarksFile(bookmarksFilePath);
 		if (bookmarksFile.open(QFile::WriteOnly | QFile::Truncate | QFile::Text))
 		{
-			jsonRoot.insert("version", SOLARSYSTEMEDITOR_PLUGIN_VERSION);
+			jsonRoot.insert("version", PACKAGE_VERSION);
 
 			QVariantMap minorPlanetsObject;
 			saveBookmarksGroup(bookmarks[MpcMinorPlanets], minorPlanetsObject);
