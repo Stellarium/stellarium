@@ -25,7 +25,7 @@
 
 class Ui_locationDialogForm;
 class QModelIndex;
-class QSortFilterProxyModel;
+class LocationFilterProxyModel;
 class QStringListModel;
 class StelLocation;
 
@@ -166,7 +166,7 @@ private:
 	QString customTimeZone;  // for caching when switching around timezones.
 	QStringListModel* allModel;
 	QStringListModel* pickedModel;
-	QSortFilterProxyModel *proxyModel;
+	LocationFilterProxyModel* proxyModel;
 #ifdef ENABLE_GPS
 	unsigned int gpsCount; // count received GPS positions (pure GUI eye candy)
 #endif

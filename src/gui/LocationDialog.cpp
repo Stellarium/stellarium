@@ -43,24 +43,33 @@
 #include <QStringListModel>
 #include <QTimeZone>
 
-namespace
+//! Proxy model for the location list. In addition to the wildcard search inherited from QSortFilterProxyModel,
+//! it can restrict the list to user-defined locations. This filter is applied on top of whatever subset
+//! (all, nearby, region, planet) the source model currently provides.
+class LocationFilterProxyModel : public QSortFilterProxyModel
 {
-	//! Filter a list of location IDs based on ShowOnlyUserLocations checkbox state.
-	QStringList applyUserLocationFilter(
-		const LocationMap& locations,
-		bool userOnly)
+public:
+	using QSortFilterProxyModel::QSortFilterProxyModel;
+
+	void setUserLocationsOnly(bool userOnly)
 	{
-		QStringList locationIds;
-
-		for (auto it = locations.cbegin(); it != locations.cend(); ++it)
-		{
-			if (!userOnly || it.value().isUserLocation)
-				locationIds.append(it.key());
-		}
-
-		return locationIds;
+		if (userOnly == userLocationsOnly) return;
+		userLocationsOnly = userOnly;
+		invalidateFilter();
 	}
-}
+
+protected:
+	bool filterAcceptsRow(int sourceRow, const QModelIndex& sourceParent) const override
+	{
+		if (!QSortFilterProxyModel::filterAcceptsRow(sourceRow, sourceParent)) return false;
+		if (!userLocationsOnly) return true;
+		const QString id = sourceModel()->index(sourceRow, 0, sourceParent).data().toString();
+		return StelApp::getInstance().getLocationMgr().canDeleteUserLocation(id);
+	}
+
+private:
+	bool userLocationsOnly = false;
+};
 
 LocationDialog::LocationDialog(QObject* parent)
 	: StelDialog("Location", parent)
@@ -127,16 +136,14 @@ void LocationDialog::createDialogContent()
 	StelLocationMgr *locMgr=&(StelApp::getInstance().getLocationMgr());
 	connect(locMgr, &StelLocationMgr::locationListChanged, this, &LocationDialog::reloadLocations);
 	reloadLocations();
-	proxyModel = new QSortFilterProxyModel(ui->citiesListView);
+	proxyModel = new LocationFilterProxyModel(ui->citiesListView);
 	proxyModel->setSourceModel(allModel);
 	proxyModel->sort(0, Qt::AscendingOrder);
 	proxyModel->setFilterCaseSensitivity(Qt::CaseInsensitive);
 	ui->citiesListView->setModel(proxyModel);
-	connect(ui->showOnlyUserLocationsCheckBox, &QCheckBox::toggled, this, [this]()
-		{
-			reloadLocations();
-			resetLocationList();
-		});
+	proxyModel->setUserLocationsOnly(ui->showOnlyUserLocationsCheckBox->isChecked());
+	connect(ui->showOnlyUserLocationsCheckBox, &QCheckBox::toggled, proxyModel,
+	        &LocationFilterProxyModel::setUserLocationsOnly);
 
 	// Kinetic scrolling
 	kineticScrollingList << ui->citiesListView;
@@ -253,9 +260,7 @@ void LocationDialog::setDisplayFormatForSpins(bool flagDecimalDegrees)
 
 void LocationDialog::reloadLocations()
 {
-	const LocationMap locations = StelApp::getInstance().getLocationMgr().getAllMap();
-
-	allModel->setStringList(applyUserLocationFilter(locations, ui->showOnlyUserLocationsCheckBox->isChecked()));
+	allModel->setStringList(StelApp::getInstance().getLocationMgr().getAllMap().keys());
 }
 
 void LocationDialog::populateTooltips()
@@ -667,7 +672,7 @@ void LocationDialog::setLocationFromMap(double longitude, double latitude, const
 	// Filter location list for nearby sites. I assume Earth locations are better known. With only few locations on other planets in the list, 30 degrees seem OK.
 	const auto searchRadius = loc.planetName=="Earth" ? 5.0f: 30.0f;
 	LocationMap results = StelApp::getInstance().getLocationMgr().pickLocationsNearby(loc.planetName, longitude, latitude, searchRadius);
-	pickedModel->setStringList(applyUserLocationFilter(results, ui->showOnlyUserLocationsCheckBox->isChecked()));
+	pickedModel->setStringList(results.keys());
 	proxyModel->setSourceModel(pickedModel);
 	proxyModel->sort(0, Qt::AscendingOrder);
 	ui->mapWidget->setLocationFilter(longitude, latitude, searchRadius);
@@ -1021,7 +1026,7 @@ void LocationDialog::resetLocationList()
 	else
 	{
 		LocationMap results = locMgr.pickLocationsNearby(loc.planetName, 0.0f, 0.0f, 180.0f);
-		pickedModel->setStringList(applyUserLocationFilter(results, ui->showOnlyUserLocationsCheckBox->isChecked()));
+		pickedModel->setStringList(results.keys());
 		proxyModel->setSourceModel(pickedModel);
 		ui->regionNameComboBox->setCurrentIndex(ui->regionNameComboBox->findData("", Qt::UserRole, Qt::MatchCaseSensitive));
 	}
@@ -1037,7 +1042,7 @@ void LocationDialog::filterSitesByRegion()
 	StelLocationMgr &locMgr=StelApp::getInstance().getLocationMgr();
 
 	LocationMap results = locMgr.pickLocationsInRegion(region);
-	pickedModel->setStringList(applyUserLocationFilter(results, ui->showOnlyUserLocationsCheckBox->isChecked()));
+	pickedModel->setStringList(results.keys());
 	proxyModel->setSourceModel(pickedModel);
 	proxyModel->sort(0, Qt::AscendingOrder);
 	ui->citySearchLineEdit->setText(""); // https://wiki.qt.io/Technical_FAQ#Why_does_the_memory_keep_increasing_when_repeatedly_pasting_text_and_calling_clear.28.29_in_a_QLineEdit.3F
