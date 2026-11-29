@@ -122,31 +122,43 @@ private:
 			return "HTTP/1.1 503 Service Unavailable\r\nConnection: close\r\nContent-Length: 0\r\n\r\n";
 		// Like AlpacaBridge: with the device disconnected, operations fail with NotConnected (0x407)
 		// and DeviceState carries no position.
-		const bool disconnected = !props.value("connected").toBool();
 		static const QStringList alwaysAnswered{"connected", "name", "interfaceversion", "devicestate"};
-		if (disconnected && !alwaysAnswered.contains(member))
+		if (!isConnected() && !alwaysAnswered.contains(member))
 			return respond(QJsonValue(), 0x407, "Device not connected");
-		if (method == QLatin1String("GET"))
-		{
-			if (member == QLatin1String("devicestate"))
-			{
-				if (!deviceState)
-					return respond(QJsonValue(), 0x400, "not implemented");
-				QJsonArray a;
-				if (disconnected)
-				{
-					for (const char* k : {"Slewing", "AtPark"})
-						a.append(QJsonObject{{"Name", k}, {"Value", QJsonValue::fromVariant(props.value(QString(k).toLower()))}});
-					return respond(a);
-				}
-				for (const char* k : {"RightAscension", "Declination", "Slewing", "Tracking", "AtPark"})
-					a.append(QJsonObject{{"Name", k}, {"Value", QJsonValue::fromVariant(props.value(QString(k).toLower()))}});
-				return respond(a);
-			}
-			if (props.contains(member))
-				return respond(QJsonValue::fromVariant(props.value(member)));
+		return method == QLatin1String("GET") ? handleGet(member) : handlePut(member, p);
+	}
+
+	bool isConnected() const { return props.value("connected").toBool(); }
+
+	QByteArray handleGet(const QString& member) const
+	{
+		if (member == QLatin1String("devicestate"))
+			return deviceStateResponse();
+		if (props.contains(member))
+			return respond(QJsonValue::fromVariant(props.value(member)));
+		return respond(QJsonValue(), 0x400, "not implemented");
+	}
+
+	QByteArray deviceStateResponse() const
+	{
+		if (!deviceState)
 			return respond(QJsonValue(), 0x400, "not implemented");
-		}
+		const QStringList names = isConnected()
+			? QStringList{"RightAscension", "Declination", "Slewing", "Tracking", "AtPark"}
+			: QStringList{"Slewing", "AtPark"};
+		QJsonArray a;
+		for (const QString& k : names)
+			a.append(QJsonObject{{"Name", k}, {"Value", QJsonValue::fromVariant(props.value(k.toLower()))}});
+		return respond(a);
+	}
+
+	static QPair<double, double> coordinates(const QUrlQuery& p)
+	{
+		return {p.queryItemValue("RightAscension").toDouble(), p.queryItemValue("Declination").toDouble()};
+	}
+
+	QByteArray handlePut(const QString& member, const QUrlQuery& p)
+	{
 		if (member == failMember)
 			return respond(QJsonValue(), 0x500, ":SMMC failed with mount error e9 (sync coordinates are on opposite sides of meridian)");
 		auto flag = [&](const char* key) { return p.queryItemValue(key).compare("true", Qt::CaseInsensitive) == 0; };
@@ -158,10 +170,10 @@ private:
 		{
 			if (!props.value("tracking").toBool())
 				return respond(QJsonValue(), 0x40B, "tracking must be on");
-			slews.append({p.queryItemValue("RightAscension").toDouble(), p.queryItemValue("Declination").toDouble()});
+			slews.append(coordinates(p));
 		}
 		else if (member == QLatin1String("synctocoordinates"))
-			syncs.append({p.queryItemValue("RightAscension").toDouble(), p.queryItemValue("Declination").toDouble()});
+			syncs.append(coordinates(p));
 		else if (member == QLatin1String("abortslew"))
 			++aborts;
 		else
