@@ -75,7 +75,7 @@ bool TelescopeClientAlpaca::parseParams(const QString& params, QString& host, in
 	port = m.captured(2).toInt();
 	device = m.captured(3).toInt();
 	useDeviceEqCoordType = m.captured(4) == QLatin1String("true");
-	return !host.isEmpty() && port > 0 && port <= 65535;
+	return !host.isEmpty() && isValidPort(port);
 }
 
 TelescopeClientAlpaca::Frame TelescopeClientAlpaca::deviceFrame(AlpacaDevice::EquatorialCoordinateType coordinateType,

@@ -28,6 +28,7 @@
 #include "StelUtils.hpp"
 #include "TelescopeControl.hpp"
 #include "TelescopeClient.hpp"
+#include "TelescopeClientAlpaca.hpp"
 #include "gui/TelescopeDialog.hpp"
 #include "gui/SlewDialog.hpp"
 
@@ -949,7 +950,7 @@ void TelescopeControl::loadTelescopes()
 			{
 				//Validation: TCP port
 				portTCP = telescope.value("tcp_port").toInt();
-				if(!telescope.contains("tcp_port") || !isValidPort(portTCP))
+				if(!telescope.contains("tcp_port") || !isValidPortFor(connectionType, portTCP))
 				{
 					qCWarning(Telescopes) << TelescopeLogPrefix(slot)
 					                      << "Unable to load telescope: No valid TCP port at slot"
@@ -1098,7 +1099,7 @@ bool TelescopeControl::addTelescopeAtSlot(int slot, ConnectionType connectionTyp
 
 	if (connectionType == ConnectionAlpaca)
 	{
-		if (host.isEmpty() || !isValidPort(portTCP) || alpacaDeviceNumber < 0)
+		if (host.isEmpty() || !isValidPortFor(connectionType, portTCP) || alpacaDeviceNumber < 0)
 			return false;
 		telescope.insert("host_name", host);
 		telescope.insert("tcp_port", portTCP);
@@ -1155,7 +1156,7 @@ bool TelescopeControl::addTelescopeAtSlot(int slot, ConnectionType connectionTyp
 	{
 		if (connectionType != ConnectionRTS2)
 		{
-			if (!isValidPort(portTCP))
+			if (!isValidPortFor(connectionType, portTCP))
 				return false;
 			telescope.insert("tcp_port", portTCP);
 		}
@@ -1370,6 +1371,11 @@ bool TelescopeControl::isValidPort(uint port)
 	return (port > 1023 && port <= 65535);
 }
 
+bool TelescopeControl::isValidPortFor(ConnectionType connectionType, int port)
+{
+	return connectionType == ConnectionAlpaca ? TelescopeClientAlpaca::isValidPort(port) : isValidPort(port);
+}
+
 bool TelescopeControl::isValidDelay(int delay)
 {
 	return (delay > 0 && delay <= MICROSECONDS_FROM_SECONDS(10));
@@ -1503,7 +1509,7 @@ bool TelescopeControl::startClientAtSlot(int slotNumber, ConnectionType connecti
 		break;
 
 	case ConnectionAlpaca:
-		if (!host.isEmpty() && isValidPort(portTCP))
+		if (!host.isEmpty() && isValidPortFor(connectionType, portTCP))
 			initString = QString("%1:Alpaca:%2:%3:%4:%5:%6").arg(name, equinox, host, QString::number(portTCP),
 			  QString::number(alpacaDeviceNumber), ascomUseDeviceEqCoordType ? "true" : "false");
 		break;
