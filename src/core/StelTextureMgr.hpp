@@ -94,14 +94,6 @@ private:
 	//! @return the job, or an empty function if there was none.
 	std::function<StelTexture::GLData()> takeDecodeJob(StelTexture* tex);
 
-	//! Whether @p tex, decoded and waiting for upload to OpenGL, may be uploaded now. This is the case if
-	//! no texture deferred in the previous frame has been requested more often (see StelTexture::getBindRequestCount()).
-	bool isUploadTurn(const StelTexture& tex);
-	//! Called by StelTexture when its upload is postponed, so that it competes for the next frame.
-	void deferUpload(const StelTextureSP& tex);
-	//! Called by StelTexture when it has been uploaded (or failed to).
-	void reportUploadDone(const StelTexture* tex);
-
 private:
 	friend class StelTexture;
 	friend class ImageLoader;
@@ -126,14 +118,8 @@ private:
 	//! Shared with the jobs, which may outlive this object.
 	std::shared_ptr<std::atomic<int>> decodesInFlight;
 
-	//! Decoded textures that were bound but not uploaded during the current frame
-	StelTextureLoadQueue<StelTexture> deferredUploads;
-	//! Decoded textures that were bound but not uploaded during the previous frame
-	StelTextureLoadQueue<StelTexture> previousDeferredUploads;
-	//! Highest bind request count in previousDeferredUploads, valid if uploadPriorityFloorValid
-	unsigned uploadPriorityFloor = 0;
-	bool uploadPriorityFloorValid = false;
-	quint64 frameNumber = 1;
+	//! Decides which decoded textures StelTexture::bind() may upload to OpenGL (see StelTexture::getBindRequestCount())
+	StelTextureUploadScheduler<StelTexture> uploadScheduler;
 
 	StelTextureSP lookupCache(const QString& file);
 	typedef QMap<QString,QWeakPointer<StelTexture> > TexCache;

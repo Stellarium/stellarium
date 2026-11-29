@@ -21,8 +21,11 @@
 #define STELTEXTURELOADQUEUE_HPP
 
 #include <QList>
+#include <QSet>
 #include <QSharedPointer>
 #include <QWeakPointer>
+
+#include <utility>
 
 //! @class StelTextureLoadQueue
 //! Queue of textures waiting for a loading step (decoding in a loader thread, or upload to OpenGL).
@@ -104,6 +107,77 @@ public:
 
 private:
 	QList<QWeakPointer<T>> entries;
+};
+
+//! @class StelTextureUploadScheduler
+//! Decides which decoded textures may be uploaded to OpenGL during the current frame.
+//! When the upload of a texture is postponed (because the time budget of the frame is spent, or
+//! because it is not its turn), the texture is deferred. After a frame whose time budget was spent,
+//! a texture may only be uploaded if no texture deferred in that frame, and not uploaded since, has
+//! a higher bind request count: textures in view, bound every frame, go first whatever order they are
+//! drawn in. After a frame whose budget was not spent, there is no such restriction.
+//! This class is not thread-safe.
+//! @tparam T a type providing <tt>unsigned getBindRequestCount() const</tt>, normally StelTexture.
+template<typename T>
+class StelTextureUploadScheduler
+{
+public:
+	//! Whether @p tex may be uploaded now.
+	bool isUploadTurn(const T& tex)
+	{
+		if (!floorValid)
+		{
+			floor = previous.highestBindRequestCount();
+			floorValid = true;
+		}
+		return tex.getBindRequestCount() >= floor;
+	}
+
+	//! Record that the upload of @p tex has been postponed, so that it competes in the next frame.
+	//! @param budgetExceeded whether it was postponed because the time budget of the frame is spent.
+	void defer(const QSharedPointer<T>& tex, bool budgetExceeded)
+	{
+		budgetExceededInFrame |= budgetExceeded;
+		if (deferredInFrame.contains(tex.data()))
+			return;
+		deferredInFrame.insert(tex.data());
+		current.push(tex);
+	}
+
+	//! Record that @p tex has been uploaded, or failed to: it does not compete any more,
+	//! neither in this frame nor in the next one.
+	void uploadDone(const T* tex)
+	{
+		if (deferredInFrame.remove(tex))
+			current.remove(tex);
+		previous.remove(tex);
+		floorValid = false;
+	}
+
+	//! To be called at the end of each frame.
+	void frameFinished()
+	{
+		if (budgetExceededInFrame)
+			previous = std::move(current);
+		else
+			previous.clear(); // every texture had its chance: no order to enforce
+		current.clear();
+		deferredInFrame.clear();
+		budgetExceededInFrame = false;
+		floorValid = false;
+	}
+
+private:
+	//! Textures deferred during the current frame
+	StelTextureLoadQueue<T> current;
+	//! Same as current, to queue each texture once
+	QSet<const T*> deferredInFrame;
+	bool budgetExceededInFrame = false;
+	//! Textures deferred during the previous frame, if its time budget was spent
+	StelTextureLoadQueue<T> previous;
+	//! Highest bind request count in previous, valid if floorValid
+	unsigned floor = 0;
+	bool floorValid = false;
 };
 
 #endif // STELTEXTURELOADQUEUE_HPP

@@ -183,10 +183,7 @@ StelTextureSP StelTextureMgr::createTextureThread(const QString& url, const Stel
 void StelTextureMgr::onFrameFinished()
 {
 	totalLoadTimeTaken = 0;
-	previousDeferredUploads = std::move(deferredUploads);
-	deferredUploads.clear();
-	uploadPriorityFloorValid = false;
-	++frameNumber;
+	uploadScheduler.frameFinished();
 }
 
 void StelTextureMgr::queueDecode(const StelTextureSP& tex, std::function<StelTexture::GLData()>&& job)
@@ -248,30 +245,6 @@ std::function<StelTexture::GLData()> StelTextureMgr::takeDecodeJob(StelTexture* 
 		decodeQueue.remove(tex);
 	}
 	return job;
-}
-
-bool StelTextureMgr::isUploadTurn(const StelTexture& tex)
-{
-	if (!uploadPriorityFloorValid)
-	{
-		uploadPriorityFloor = previousDeferredUploads.highestBindRequestCount();
-		uploadPriorityFloorValid = true;
-	}
-	return tex.getBindRequestCount() >= uploadPriorityFloor;
-}
-
-void StelTextureMgr::deferUpload(const StelTextureSP& tex)
-{
-	if (tex->uploadDeferredFrame == frameNumber)
-		return;
-	tex->uploadDeferredFrame = frameNumber;
-	deferredUploads.push(tex);
-}
-
-void StelTextureMgr::reportUploadDone(const StelTexture* tex)
-{
-	previousDeferredUploads.remove(tex);
-	uploadPriorityFloorValid = false;
 }
 
 void StelTextureMgr::reportTextureLoadStart()

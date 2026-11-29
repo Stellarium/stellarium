@@ -85,7 +85,6 @@ StelSkyImageTile::~StelSkyImageTile()
 void StelSkyImageTile::draw(StelCore* core, StelPainter& sPainter, float opacity)
 {
 	Q_UNUSED(opacity)
-	const StelProjectorP prj = core->getProjection(StelCore::FrameJ2000);
 
 	// compute aberration correction vector
 	Vec3d vel(0.0);
@@ -104,18 +103,25 @@ void StelSkyImageTile::draw(StelCore* core, StelPainter& sPainter, float opacity
 //	getTilesToDraw(result, core, SphericalRegionP(new SphericalCap(hp)), limitLuminance, true);
 	getTilesToDraw(result, core, SphericalRegionP(new AllSkySphericalRegion()), limitLuminance, true);
 
-	int numToBeLoaded=0;
-	for (auto* t : std::as_const(result))
-		if (t->isReadyToDisplay()==false)
-			++numToBeLoaded;
-	updatePercent(result.size(), numToBeLoaded);
-
 	// The tiles are selected on the whole sky (see above), but a tile is only drawn, and so its texture
 	// only requested, if it may be visible. Otherwise the textures of all the tiles of the sky whose
 	// resolution limit is reached would be requested in every frame, delaying textures that are in view.
 	// The margin covers the aberration shift.
 	const double margin = qMax(1., 20./3600.*core->getAberrationFactor()) * M_PI_180;
-	const SphericalRegionP viewport = prj->getViewportConvexPolygon(0, 0)->getEnlarged(margin);
+	// The viewport must be in the frame of this layer, like the tile polygons: use the painter's projector,
+	// which StelSkyLayerMgr::draw() sets to this frame, not the J2000 one.
+	const SphericalRegionP viewport = sPainter.getProjector()->getViewportConvexPolygon(0, 0)->getEnlarged(margin);
+	const QList<StelSkyImageTile*> toDraw = selectTilesToDrawAndUpdateProgress(result, viewport);
+
+	sPainter.setBlending(true, GL_ONE, GL_ONE);
+	for (auto* tile : toDraw)
+		tile->drawTile(core, sPainter, vel);
+
+	deleteUnusedSubTiles();
+}
+
+QList<StelSkyImageTile*> StelSkyImageTile::tilesInView(const QMultiMap<double, StelSkyImageTile*>& tiles, const SphericalRegionP& viewport)
+{
 	const auto mayBeVisible = [&viewport](const StelSkyImageTile* tile)
 	{
 		if (tile->skyConvexPolygons.isEmpty())
@@ -126,17 +132,27 @@ void StelSkyImageTile::draw(StelCore* core, StelPainter& sPainter, float opacity
 		return false;
 	};
 
-	// Draw in the good order
-	sPainter.setBlending(true, GL_ONE, GL_ONE);
-	auto i = result.end();
-	while (i!=result.begin())
+	// In drawing order
+	QList<StelSkyImageTile*> inView;
+	auto i = tiles.end();
+	while (i!=tiles.begin())
 	{
 		--i;
 		if (mayBeVisible(i.value()))
-			i.value()->drawTile(core, sPainter, vel);
+			inView.append(i.value());
 	}
+	return inView;
+}
 
-	deleteUnusedSubTiles();
+QList<StelSkyImageTile*> StelSkyImageTile::selectTilesToDrawAndUpdateProgress(const QMultiMap<double, StelSkyImageTile*>& tiles, const SphericalRegionP& viewport)
+{
+	const QList<StelSkyImageTile*> toDraw = tilesInView(tiles, viewport);
+	int numToBeLoaded=0;
+	for (const auto* t : toDraw)
+		if (t->isReadyToDisplay()==false)
+			++numToBeLoaded;
+	updatePercent(static_cast<int>(toDraw.size()), numToBeLoaded);
+	return toDraw;
 }
 
 // Return the list of tiles which should be drawn.

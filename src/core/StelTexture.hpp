@@ -128,8 +128,8 @@ public:
 	//! If the texture was downloaded from a remote location, this function return the full URL.
 	const QString& getFullPath() const {return fullPath;}
 
-	//! Return whether the image is currently being loaded
-	bool isLoading() const {return (loader || networkReply) && !canBind();}
+	//! Return whether the image is currently being loaded, including while it waits for a free loader thread
+	bool isLoading() const {return (loader || networkReply || decodeQueued) && !canBind();}
 
 	//! Return texture memory size
 	unsigned int getGlSize() const {return glSize;}
@@ -151,6 +151,8 @@ private slots:
 
 private:
 	friend class StelTextureMgr;
+	friend class TestStelTextureLoadQueue;
+	friend class TestStelSkyImageTile;
 
 	//! structure returned by the loader threads, containing all the
 	//! data and information to create the OpenGL texture.
@@ -241,9 +243,6 @@ private:
 	std::function<GLData()> decodeJob;
 	//! True while decodeJob is waiting in the queue.
 	std::atomic<bool> decodeQueued{false};
-
-	//! Frame number at which this texture was last put in the deferred upload queue.
-	quint64 uploadDeferredFrame = 0;
 };
 
 

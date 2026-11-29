@@ -231,9 +231,10 @@ bool StelTexture::bind(uint slot)
 		                                  MAX_LOAD_NANOSEC_PER_FRAME);
 		// Within the time budget, textures that have been asked for more often go first,
 		// whatever order they are drawn in.
-		if(textureMgr->getTotalLoadTimeTaken() > maxTimeNS || !textureMgr->isUploadTurn(*this))
+		const bool budgetExceeded = textureMgr->getTotalLoadTimeTaken() > maxTimeNS;
+		if(budgetExceeded || !textureMgr->uploadScheduler.isUploadTurn(*this))
 		{
-			textureMgr->deferUpload(sharedFromThis());
+			textureMgr->uploadScheduler.defer(sharedFromThis(), budgetExceeded);
 			++bindRequestCount;
 			return false;
 		}
@@ -245,7 +246,7 @@ bool StelTexture::bind(uint slot)
 		delete loader;
 		loader = Q_NULLPTR;
 		textureMgr->reportTextureLoadEnd();
-		textureMgr->reportUploadDone(this);
+		textureMgr->uploadScheduler.uploadDone(this);
 		if (id != 0)
 		{
 			// The texture is already fully loaded, just bind and return true;
@@ -266,9 +267,11 @@ void StelTexture::waitForLoaded()
 		qCWarning(Tex) << "StelTexture::waitForLoaded called for a network-loaded texture"<<fullPath;
 		Q_ASSERT(0);
 	}
-	// If the decoding has not been started yet, do it right here.
 	if (textureMgr)
 	{
+		// Give the free loader threads to the queued jobs first: callers often wait for many textures in a row.
+		textureMgr->dispatchDecodes();
+		// If the decoding has not been started yet, do it right here.
 		const auto job = textureMgr->takeDecodeJob(this);
 		if (job)
 		{
@@ -283,6 +286,9 @@ void StelTexture::waitForLoaded()
 		glLoad(loader->result());
 		delete loader;
 		loader = nullptr;
+		// It may have been deferred by bind() before
+		if (textureMgr)
+			textureMgr->uploadScheduler.uploadDone(this);
 	}
 }
 

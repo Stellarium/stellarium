@@ -32,6 +32,9 @@ private slots:
 	void requestsAfterPushAreAccounted();
 	void destroyedTexturesAreDropped();
 	void removeAndHighestCount();
+	void priorityFloorOnlyAfterSpentBudget();
+	void uploadedTextureLeavesBothQueues();
+	void queuedDecodeCountsAsLoading();
 };
 
 #endif // TESTSTELTEXTURELOADQUEUE_HPP

@@ -19,6 +19,8 @@
 
 #include "tests/testStelTextureLoadQueue.hpp"
 #include "StelTextureLoadQueue.hpp"
+#include "StelTexture.hpp"
+#include "StelTextureTypes.hpp"
 
 QTEST_GUILESS_MAIN(TestStelTextureLoadQueue)
 
@@ -124,4 +126,56 @@ void TestStelTextureLoadQueue::removeAndHighestCount()
 	QCOMPARE(queue.size(), 1);
 	QCOMPARE(queue.highestBindRequestCount(), 2u);
 	QCOMPARE(drain(queue), QStringList({"b"}));
+}
+
+void TestStelTextureLoadQueue::priorityFloorOnlyAfterSpentBudget()
+{
+	StelTextureUploadScheduler<FakeTexture> scheduler;
+	const auto planet = make("planet"), star = make("star"), nebula = make("nebula");
+	planet->bindFailed(10);
+	star->bindFailed(5);
+	nebula->bindFailed(1);
+	// Frame 1: the time budget is spent, all are deferred
+	scheduler.defer(nebula, true);
+	scheduler.defer(star, true);
+	scheduler.defer(planet, true);
+	scheduler.frameFinished();
+	// Frame 2: the planet goes first. The nebula and the star, bound before it, are refused by the
+	// priority floor only: the time budget is not spent.
+	QVERIFY(!scheduler.isUploadTurn(*nebula));
+	scheduler.defer(nebula, false);
+	QVERIFY(!scheduler.isUploadTurn(*star));
+	scheduler.defer(star, false);
+	QVERIFY(scheduler.isUploadTurn(*planet));
+	scheduler.uploadDone(planet.data());
+	scheduler.frameFinished();
+	// Frame 3: as the budget of frame 2 was not spent, the textures bound before the star are not held back.
+	QVERIFY(scheduler.isUploadTurn(*nebula));
+}
+
+void TestStelTextureLoadQueue::uploadedTextureLeavesBothQueues()
+{
+	// A texture deferred and then uploaded during the same frame (e.g. bound a second time after the
+	// texture that was ahead of it has been uploaded) must not hold back the others in the next frame.
+	StelTextureUploadScheduler<FakeTexture> scheduler;
+	const auto planet = make("planet"), nebula = make("nebula");
+	planet->bindFailed(10);
+	nebula->bindFailed(1);
+	scheduler.defer(planet, true);
+	scheduler.defer(nebula, true);
+	scheduler.uploadDone(planet.data());
+	scheduler.frameFinished();
+	QVERIFY(scheduler.isUploadTurn(*nebula));
+}
+
+void TestStelTextureLoadQueue::queuedDecodeCountsAsLoading()
+{
+	// While its decoding waits for a free loader thread, a texture has neither a loader nor a network
+	// reply, but it is still loading: HiPS evicts the loading tiles that left the view (see HipsSurvey).
+	const StelTextureSP tex(new StelTexture);
+	QVERIFY(!tex->isLoading());
+	tex->decodeQueued = true;
+	QVERIFY(tex->isLoading());
+	tex->decodeQueued = false;
+	QVERIFY(!tex->isLoading());
 }
