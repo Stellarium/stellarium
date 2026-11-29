@@ -33,6 +33,7 @@ target_link_libraries(TelescopeControl_gui
     Qt${QT_VERSION_MAJOR}::OpenGL
     Qt${QT_VERSION_MAJOR}::SerialPort
     TelescopeControl_common
+    TelescopeControl_Alpaca
     )
 
 IF(ENABLE_INDI)
