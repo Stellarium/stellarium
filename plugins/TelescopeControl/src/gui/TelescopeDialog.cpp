@@ -196,8 +196,9 @@ void TelescopeDialog::createDialogContent()
 		int rts2Refresh;
 		QString ascomDeviceId;
 		bool ascomUseDeviceEqCoordType;
+		int alpacaDeviceNumber;
 
-		if(!telescopeManager->getTelescopeAtSlot(slotNumber, connectionType, name, equinox, host, portTCP, delay, connectAtStartup, circles, serverName, portSerial, rts2Url, rts2Username, rts2Password, rts2Refresh, ascomDeviceId, ascomUseDeviceEqCoordType))
+		if(!telescopeManager->getTelescopeAtSlot(slotNumber, connectionType, name, equinox, host, portTCP, delay, connectAtStartup, circles, serverName, portSerial, rts2Url, rts2Username, rts2Password, rts2Refresh, ascomDeviceId, ascomUseDeviceEqCoordType, alpacaDeviceNumber))
 			continue;
 		
 		//Determine the server type
@@ -589,7 +590,9 @@ QString TelescopeDialog::getTypeLabel(TelescopeControl::ConnectionType type)
 		// TRANSLATORS: Telescope connection type
 		{TelescopeControl::ConnectionINDI, N_("remote, INDI/INDIGO")},
 		// TRANSLATORS: Telescope connection type
-		{TelescopeControl::ConnectionASCOM, N_("local, ASCOM")}};
+		{TelescopeControl::ConnectionASCOM, N_("local, ASCOM")},
+		// TRANSLATORS: Telescope connection type
+		{TelescopeControl::ConnectionAlpaca, N_("remote, ASCOM Alpaca")}};
 	return map.value(type, "");
 }
 

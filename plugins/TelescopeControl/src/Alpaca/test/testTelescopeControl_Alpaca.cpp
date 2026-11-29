@@ -1,0 +1,292 @@
+/*
+ * Stellarium Telescope Control plug-in: ASCOM Alpaca tests
+ * Copyright (C) 2026 r0msmith
+ *
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Suite 500, Boston, MA  02110-1335, USA.
+ */
+
+#include <QSignalSpy>
+#include <QtTest>
+
+#include "AlpacaDevice.hpp"
+#include "FakeAlpacaServer.hpp"
+#include "TelescopeClientAlpaca.hpp"
+
+class TestTelescopeControl_Alpaca : public QObject
+{
+	Q_OBJECT
+
+private:
+	static AlpacaDevice* makeDevice(FakeAlpacaServer& server, QObject* parent = nullptr)
+	{
+		return new AlpacaDevice(QStringLiteral("127.0.0.1"), server.serverPort(), 0, parent);
+	}
+
+private slots:
+	void startReadsCapabilitiesAndPollsDeviceState()
+	{
+		FakeAlpacaServer server;
+		QScopedPointer<AlpacaDevice> dev(makeDevice(server));
+		QSignalSpy ready(dev.data(), &AlpacaDevice::ready);
+		QSignalSpy updated(dev.data(), &AlpacaDevice::stateUpdated);
+		dev->start(50);
+		QVERIFY(updated.wait(3000));
+		QCOMPARE(ready.count(), 1);
+		QCOMPARE(dev->name(), QStringLiteral("Fake AM5"));
+		QCOMPARE(dev->equatorialSystem(), AlpacaDevice::EquatorialCoordinateType::Topocentric);
+		QVERIFY(dev->usesDeviceState());
+		QVERIFY(dev->canSync());
+		QVERIFY(dev->isOnline());
+		QVERIFY(dev->hasState());
+		QCOMPARE(dev->state().ra, 5.5);
+		QCOMPARE(dev->state().dec, -5.25);
+	}
+
+	void doesNotSpamConnectedAndNeverDisconnects()
+	{
+		FakeAlpacaServer server;
+		{
+			QScopedPointer<AlpacaDevice> dev(makeDevice(server));
+			QSignalSpy updated(dev.data(), &AlpacaDevice::stateUpdated);
+			dev->start(20);
+			QTRY_VERIFY_WITH_TIMEOUT(updated.count() >= 5, 5000);
+		} // destroyed here
+		QCoreApplication::processEvents();
+		QCOMPARE(server.count("GET", "connected"), 1);
+		QCOMPARE(server.count("PUT", "connected"), 0);
+		QVERIFY(server.count("GET", "devicestate") >= 5);
+		QCOMPARE(server.count("GET", "rightascension"), 0);
+		QVERIFY(server.props.value("connected").toBool());
+	}
+
+	void connectsDisconnectedDeviceOnce()
+	{
+		FakeAlpacaServer server;
+		server.props["connected"] = false;
+		QScopedPointer<AlpacaDevice> dev(makeDevice(server));
+		QSignalSpy ready(dev.data(), &AlpacaDevice::ready);
+		dev->start(50);
+		QVERIFY(ready.wait(3000));
+		QCOMPARE(server.count("PUT", "connected"), 1);
+		QVERIFY(server.props.value("connected").toBool());
+	}
+
+	void fallsBackToPropertiesWithoutDeviceState()
+	{
+		FakeAlpacaServer server;
+		server.props["interfaceversion"] = 3;
+		QScopedPointer<AlpacaDevice> dev(makeDevice(server));
+		QSignalSpy updated(dev.data(), &AlpacaDevice::stateUpdated);
+		dev->start(50);
+		QVERIFY(updated.wait(3000));
+		QVERIFY(!dev->usesDeviceState());
+		QCOMPARE(server.count("GET", "devicestate"), 0);
+		QVERIFY(server.count("GET", "rightascension") >= 1);
+		QCOMPARE(dev->state().ra, 5.5);
+	}
+
+	void neverOverlapsPollsOnASlowLink()
+	{
+		FakeAlpacaServer server;
+		QScopedPointer<AlpacaDevice> dev(makeDevice(server));
+		QSignalSpy ready(dev.data(), &AlpacaDevice::ready);
+		dev->start(10); // poll every 10 ms ...
+		QVERIFY(ready.wait(3000));
+		server.responseDelayMs = 300; // ... but each answer takes 300 ms
+		const int before = server.count("GET", "devicestate");
+		QTest::qWait(1000);
+		// at most one request in flight at a time: ~4 polls, not ~100
+		QVERIFY2(server.count("GET", "devicestate") - before <= 5,
+		         qPrintable(QString::number(server.count("GET", "devicestate") - before)));
+	}
+
+	void slewEnablesTrackingThenSlews()
+	{
+		FakeAlpacaServer server;
+		QScopedPointer<AlpacaDevice> dev(makeDevice(server));
+		QSignalSpy ready(dev.data(), &AlpacaDevice::ready);
+		dev->start(100);
+		QVERIFY(ready.wait(3000));
+		dev->slewToCoordinates(10.684, 41.269);
+		QTRY_COMPARE_WITH_TIMEOUT(server.slews.size(), 1, 3000);
+		QVERIFY(qAbs(server.slews.first().first - 10.684) < 1e-6);
+		QVERIFY(qAbs(server.slews.first().second - 41.269) < 1e-6);
+		QVERIFY(server.props.value("tracking").toBool());
+		QCOMPARE(server.count("PUT", "tracking"), 1);
+	}
+
+	void parkedMountRefusesSlew()
+	{
+		FakeAlpacaServer server;
+		server.props["atpark"] = true;
+		QScopedPointer<AlpacaDevice> dev(makeDevice(server));
+		QSignalSpy ready(dev.data(), &AlpacaDevice::ready);
+		QSignalSpy refused(dev.data(), &AlpacaDevice::slewRefusedParked);
+		dev->start(100);
+		QVERIFY(ready.wait(3000));
+		dev->slewToCoordinates(1.0, 1.0);
+		QVERIFY(refused.wait(3000));
+		QVERIFY(server.slews.isEmpty());
+		QCOMPARE(server.count("PUT", "tracking"), 0);
+	}
+
+	void syncAndAbort()
+	{
+		FakeAlpacaServer server;
+		QScopedPointer<AlpacaDevice> dev(makeDevice(server));
+		QSignalSpy ready(dev.data(), &AlpacaDevice::ready);
+		dev->start(100);
+		QVERIFY(ready.wait(3000));
+		dev->syncToCoordinates(3.0, 30.0);
+		dev->abortSlew();
+		QTRY_COMPARE_WITH_TIMEOUT(server.syncs.size(), 1, 3000);
+		QTRY_COMPARE_WITH_TIMEOUT(server.aborts, 1, 3000);
+	}
+
+	void reportsCommandErrorsFromTheMount()
+	{
+		// Real AM5: "SMMC failed with mount error e9 (sync coordinates are on opposite sides of meridian)"
+		FakeAlpacaServer server;
+		server.failMember = QStringLiteral("synctocoordinates");
+		QScopedPointer<AlpacaDevice> dev(makeDevice(server));
+		QSignalSpy ready(dev.data(), &AlpacaDevice::ready);
+		QSignalSpy commandFailed(dev.data(), &AlpacaDevice::commandFailed);
+		dev->start(100);
+		QVERIFY(ready.wait(3000));
+		dev->syncToCoordinates(3.0, 30.0);
+		QVERIFY(commandFailed.wait(3000));
+		QCOMPARE(commandFailed.first().at(0).toString(), QStringLiteral("Sync"));
+		QVERIFY(commandFailed.first().at(1).toString().contains(QStringLiteral("opposite sides of meridian")));
+	}
+
+	void pollFailuresAreNotReportedAsCommandErrors()
+	{
+		auto* server = new FakeAlpacaServer;
+		QScopedPointer<AlpacaDevice> dev(makeDevice(*server));
+		QSignalSpy updated(dev.data(), &AlpacaDevice::stateUpdated);
+		QSignalSpy commandFailed(dev.data(), &AlpacaDevice::commandFailed);
+		dev->start(50);
+		QVERIFY(updated.wait(3000));
+		delete server;
+		QTRY_VERIFY_WITH_TIMEOUT(!dev->isOnline(), 8000);
+		QCOMPARE(commandFailed.count(), 0); // no pop-up storm when the link drops
+	}
+
+	void reconnectsAfterHubRestart()
+	{
+		// Seen in the field: after `systemctl restart alpacabridge` the mount comes back Connected=false.
+		FakeAlpacaServer server;
+		QScopedPointer<AlpacaDevice> dev(makeDevice(server));
+		dev->setReconnectInterval(200);
+		QSignalSpy updated(dev.data(), &AlpacaDevice::stateUpdated);
+		dev->start(50);
+		QVERIFY(updated.wait(3000));
+		QCOMPARE(server.count("PUT", "connected"), 0);
+
+		server.props["connected"] = false; // hub restarted
+		QTRY_VERIFY_WITH_TIMEOUT(!dev->isOnline(), 3000);
+		QTRY_VERIFY_WITH_TIMEOUT(dev->isOnline(), 3000); // reconnected by itself
+		QCOMPARE(server.count("PUT", "connected"), 1);
+		QVERIFY(server.props.value("connected").toBool());
+		updated.clear();
+		QVERIFY(updated.wait(3000)); // polling resumed
+	}
+
+	void keepsRetryingWhileHubIsUnreachable()
+	{
+		FakeAlpacaServer server;
+		QScopedPointer<AlpacaDevice> dev(makeDevice(server));
+		dev->setReconnectInterval(150);
+		QSignalSpy updated(dev.data(), &AlpacaDevice::stateUpdated);
+		QSignalSpy commandFailed(dev.data(), &AlpacaDevice::commandFailed);
+		dev->start(50);
+		QVERIFY(updated.wait(3000));
+		const int connectedChecksBefore = server.count("GET", "connected");
+
+		server.unreachable = true;
+		QTRY_VERIFY_WITH_TIMEOUT(!dev->isOnline(), 3000);
+		QTest::qWait(700);
+		// several reconnect attempts, each starting with a Connected check
+		QVERIFY(server.count("GET", "connected") - connectedChecksBefore >= 2);
+
+		server.unreachable = false;
+		QTRY_VERIFY_WITH_TIMEOUT(dev->isOnline(), 3000);
+		QCOMPARE(commandFailed.count(), 0); // retries never pop up dialogs
+	}
+
+	void doesNotRetryWhileHealthy()
+	{
+		FakeAlpacaServer server;
+		QScopedPointer<AlpacaDevice> dev(makeDevice(server));
+		dev->setReconnectInterval(50);
+		QSignalSpy updated(dev.data(), &AlpacaDevice::stateUpdated);
+		dev->start(30);
+		QTRY_VERIFY_WITH_TIMEOUT(updated.count() >= 10, 5000);
+		QCOMPARE(server.count("GET", "connected"), 1); // only the startup check
+	}
+
+	void goesOfflineWhenServerDisappears()
+	{
+		auto* server = new FakeAlpacaServer;
+		QScopedPointer<AlpacaDevice> dev(makeDevice(*server));
+		QSignalSpy updated(dev.data(), &AlpacaDevice::stateUpdated);
+		QSignalSpy online(dev.data(), &AlpacaDevice::onlineChanged);
+		dev->start(50);
+		QVERIFY(updated.wait(3000));
+		QVERIFY(dev->isOnline());
+		server->close();
+		delete server;
+		QTRY_VERIFY_WITH_TIMEOUT(!dev->isOnline(), 8000);
+		QVERIFY(dev->hasState()); // last known position is kept
+		QCOMPARE(online.last().first().toBool(), false);
+	}
+
+	void syncAndAbortAvailableBeforeCapabilitiesArrive()
+	{
+		// The Slew dialog asks once, right when the client is created, and never again.
+		// Nothing listens on this port, so no capabilities will ever arrive.
+		TelescopeClientAlpaca client(QStringLiteral("t"), QStringLiteral("127.0.0.1:1:0:true"));
+		QVERIFY(client.isTelescopeSyncSupported());
+		QVERIFY(client.isAbortSlewSupported());
+	}
+
+	void parsesParams()
+	{
+		QString host; int port = 0, device = -1; bool useDevice = false;
+		QVERIFY(TelescopeClientAlpaca::parseParams("192.168.20.111:6800:0:true", host, port, device, useDevice));
+		QCOMPARE(host, QStringLiteral("192.168.20.111"));
+		QCOMPARE(port, 6800); QCOMPARE(device, 0); QVERIFY(useDevice);
+		QVERIFY(TelescopeClientAlpaca::parseParams("observatory.local:11111:2:false", host, port, device, useDevice));
+		QCOMPARE(host, QStringLiteral("observatory.local")); QCOMPARE(device, 2); QVERIFY(!useDevice);
+		QVERIFY(TelescopeClientAlpaca::parseParams("[fe80::1]:11111:0:true", host, port, device, useDevice));
+		QCOMPARE(host, QStringLiteral("fe80::1"));
+		QVERIFY(!TelescopeClientAlpaca::parseParams("host:notaport:0:true", host, port, device, useDevice));
+		QVERIFY(!TelescopeClientAlpaca::parseParams("host:6800:0", host, port, device, useDevice));
+		QVERIFY(!TelescopeClientAlpaca::parseParams("host:99999:0:true", host, port, device, useDevice));
+	}
+
+	void choosesCoordinateSystem()
+	{
+		using T = AlpacaDevice::EquatorialCoordinateType;
+		QVERIFY(TelescopeClientAlpaca::useJNow(T::Topocentric, true, TelescopeControl::EquinoxJ2000));
+		QVERIFY(TelescopeClientAlpaca::useJNow(T::Other, true, TelescopeControl::EquinoxJ2000));
+		QVERIFY(!TelescopeClientAlpaca::useJNow(T::J2000, true, TelescopeControl::EquinoxJNow));
+		QVERIFY(TelescopeClientAlpaca::useJNow(T::J2000, false, TelescopeControl::EquinoxJNow));
+		QVERIFY(!TelescopeClientAlpaca::useJNow(T::Topocentric, false, TelescopeControl::EquinoxJ2000));
+	}
+};
+
+QTEST_GUILESS_MAIN(TestTelescopeControl_Alpaca)
+#include "testTelescopeControl_Alpaca.moc"
