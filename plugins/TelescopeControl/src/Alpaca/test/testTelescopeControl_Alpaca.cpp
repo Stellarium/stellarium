@@ -155,6 +155,48 @@ private slots:
 		QTRY_COMPARE_WITH_TIMEOUT(server.aborts, 1, 3000);
 	}
 
+	void abortCancelsAGotoStillInItsChecks()
+	{
+		// GoTo checks AtPark and Tracking before slewing; an Abort during those checks must win.
+		FakeAlpacaServer server;
+		QScopedPointer<AlpacaDevice> dev(makeDevice(server));
+		QSignalSpy ready(dev.data(), &AlpacaDevice::ready);
+		QSignalSpy commandFailed(dev.data(), &AlpacaDevice::commandFailed);
+		dev->start(100);
+		QVERIFY(ready.wait(3000));
+		server.responseDelayMs = 200;
+		dev->slewToCoordinates(10.684, 41.269);
+		QTRY_VERIFY_WITH_TIMEOUT(server.count("GET", "atpark") >= 1, 3000);
+		dev->abortSlew();
+		QTRY_COMPARE_WITH_TIMEOUT(server.aborts, 1, 3000);
+		QTest::qWait(1500); // the old checks have long finished by now
+		QVERIFY(server.slews.isEmpty());
+		QCOMPARE(server.count("PUT", "tracking"), 0);
+		QCOMPARE(commandFailed.count(), 0);
+	}
+
+	void abortIsRepeatedAfterASlewAlreadySent()
+	{
+		// The slew PUT and the Abort PUT can travel on different connections, so the Abort might
+		// arrive first. The client repeats the Abort once the slew has been answered.
+		FakeAlpacaServer server;
+		server.props["tracking"] = true;
+		QScopedPointer<AlpacaDevice> dev(makeDevice(server));
+		QSignalSpy ready(dev.data(), &AlpacaDevice::ready);
+		dev->start(100);
+		QVERIFY(ready.wait(3000));
+		server.responseDelayMs = 300;
+		dev->slewToCoordinates(10.684, 41.269);
+		QTRY_COMPARE_WITH_TIMEOUT(server.slews.size(), 1, 3000); // received, reply still pending
+		dev->abortSlew();
+		QTRY_COMPARE_WITH_TIMEOUT(server.aborts, 2, 3000);
+		QString lastPut;
+		for (const auto& r : server.requests)
+			if (r.method == QLatin1String("PUT"))
+				lastPut = r.member;
+		QCOMPARE(lastPut, QStringLiteral("abortslew"));
+	}
+
 	void reportsCommandErrorsFromTheMount()
 	{
 		// Real AM5: "SMMC failed with mount error e9 (sync coordinates are on opposite sides of meridian)"

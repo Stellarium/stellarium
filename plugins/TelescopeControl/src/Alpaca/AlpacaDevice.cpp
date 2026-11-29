@@ -349,23 +349,33 @@ void AlpacaDevice::slewToCoordinates(double ra, double dec)
 		failCommand(cmd, QStringLiteral("the device does not support SlewToCoordinatesAsync"));
 		return;
 	}
-	auto fail = [this, cmd](const QString& msg) { failCommand(cmd, msg); };
+	// A newer GoTo or an Abort bumps the generation; the checks below then stop without slewing.
+	const quint64 generation = ++mSlewGeneration;
+	auto current = [this, generation]() { return generation == mSlewGeneration; };
+	auto fail = [this, cmd, current](const QString& msg) { if (current()) failCommand(cmd, msg); };
 	// Ask the device rather than trusting the last poll: parking may have just happened.
-	get(QStringLiteral("atpark"), [this, ra, dec, cmd, fail](const QJsonValue& parked) {
+	get(QStringLiteral("atpark"), [this, ra, dec, cmd, fail, current, generation](const QJsonValue& parked) {
+		if (!current())
+			return;
 		if (parked.toBool())
 		{
 			emit slewRefusedParked();
 			return;
 		}
-		get(QStringLiteral("tracking"), [this, ra, dec, cmd, fail](const QJsonValue& tracking) {
+		get(QStringLiteral("tracking"), [this, ra, dec, cmd, fail, current, generation](const QJsonValue& tracking) {
+			if (!current())
+				return;
 			if (tracking.toBool())
-				doSlew(ra, dec);
+				doSlew(ra, dec, generation);
 			else if (mCanSetTracking)
 			{
 				// Alpaca requires tracking for coordinate slews (InvalidOperation otherwise)
 				QUrlQuery q;
 				q.addQueryItem(QStringLiteral("Tracking"), boolString(true));
-				put(QStringLiteral("tracking"), q, [this, ra, dec](const QJsonValue&) { doSlew(ra, dec); }, fail);
+				put(QStringLiteral("tracking"), q, [this, ra, dec, current, generation](const QJsonValue&) {
+					if (current())
+						doSlew(ra, dec, generation);
+				}, fail);
 			}
 			else
 				failCommand(cmd, QStringLiteral("tracking is off and the device cannot enable it"));
@@ -373,14 +383,28 @@ void AlpacaDevice::slewToCoordinates(double ra, double dec)
 	}, fail);
 }
 
-void AlpacaDevice::doSlew(double ra, double dec)
+void AlpacaDevice::doSlew(double ra, double dec, quint64 generation)
 {
 	QUrlQuery q;
 	q.addQueryItem(QStringLiteral("RightAscension"), QString::number(ra, 'f', 8));
 	q.addQueryItem(QStringLiteral("Declination"), QString::number(dec, 'f', 8));
 	qCInfo(Telescopes) << "Alpaca: sending SlewToCoordinatesAsync RA" << ra << "h Dec" << dec << "deg";
-	put(QStringLiteral("slewtocoordinatesasync"), q, [](const QJsonValue&) {},
-	    [this](const QString& msg) { failCommand(QStringLiteral("Goto"), msg); });
+	++mSlewsInFlight;
+	auto answered = [this]() {
+		// An Abort sent while this slew was in flight may have reached the device first.
+		if (--mSlewsInFlight == 0 && mAbortAfterSlew)
+		{
+			mAbortAfterSlew = false;
+			qCInfo(Telescopes) << "Alpaca: repeating AbortSlew after the pending slew";
+			sendAbort();
+		}
+	};
+	put(QStringLiteral("slewtocoordinatesasync"), q, [answered](const QJsonValue&) { answered(); },
+	    [this, answered, generation](const QString& msg) {
+		    if (generation == mSlewGeneration)
+			    failCommand(QStringLiteral("Goto"), msg);
+		    answered();
+	    });
 }
 
 void AlpacaDevice::syncToCoordinates(double ra, double dec)
@@ -405,7 +429,15 @@ void AlpacaDevice::abortSlew()
 {
 	if (!mStarted)
 		return;
+	++mSlewGeneration; // a GoTo still in its AtPark/Tracking checks stops there
+	if (mSlewsInFlight > 0)
+		mAbortAfterSlew = true;
 	qCInfo(Telescopes) << "Alpaca: sending AbortSlew";
+	sendAbort();
+}
+
+void AlpacaDevice::sendAbort()
+{
 	put(QStringLiteral("abortslew"), QUrlQuery(), [](const QJsonValue&) {},
 	    [this](const QString& msg) { failCommand(QStringLiteral("Abort"), msg); });
 }
