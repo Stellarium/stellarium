@@ -744,6 +744,12 @@ float Nebula::getVisibilityLevelByMagnitude(void) const
 	return lim;
 }
 
+float Nebula::getOutlineVisibilityLevelByMagnitude() const
+{
+	// tune limits for outlines: they show up 3 magnitudes before the hint
+	return getVisibilityLevelByMagnitude() - 3.f;
+}
+
 void Nebula::drawOutlines(StelPainter &sPainter, float maxMagHints) const
 {
 	if (!objectInDisplayedType())
@@ -751,8 +757,7 @@ void Nebula::drawOutlines(StelPainter &sPainter, float maxMagHints) const
 
 	size_t segments = outlineSegments.size();
 
-	// tune limits for outlines
-	float oLim = getVisibilityLevelByMagnitude() - 3.f;
+	const float oLim = getOutlineVisibilityLevelByMagnitude();
 
 	sPainter.setColor(getHintColor(nType), hintsBrightness);
 	sPainter.setLineWidth(1.f * sPainter.getProjector()->getScreenScale());
