@@ -230,7 +230,7 @@ ELSE()
 ENDIF()
 MESSAGE(STATUS "Building ${PROJECT_NAME} ${STELLARIUM_BUIDING_VERSION} (v${PACKAGE_VERSION}; Mode: ${CMAKE_BUILD_TYPE})")
 
-CONFIGURE_FILE(src/StelVersion.hpp.in src/StelVersion.hpp @ONLY ESCAPE_QUOTES)
+CONFIGURE_FILE(src/core/StelVersion.cpp.in src/StelVersion.cpp @ONLY ESCAPE_QUOTES)
 
 # Write version and series of Stellarium to Stellarium User Guide
 CONFIGURE_FILE(${PROJECT_SOURCE_DIR}/cmake/version.tex.cmake ${PROJECT_SOURCE_DIR}/guide/version.tex @ONLY NEWLINE_STYLE LF)

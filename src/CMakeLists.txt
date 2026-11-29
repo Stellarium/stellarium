@@ -97,6 +97,8 @@ SET(stellarium_lib_SRCS
      core/StelIniParser.hpp
      core/StelUtils.cpp
      core/StelUtils.hpp
+     core/StelVersion.hpp
+     "${CMAKE_CURRENT_BINARY_DIR}/StelVersion.cpp"
      core/StelTranslator.cpp
      core/StelTranslator.hpp
      core/VecMath.hpp

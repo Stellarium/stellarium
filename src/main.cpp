@@ -27,7 +27,7 @@
 #include "CLIProcessor.hpp"
 #include "StelIniParser.hpp"
 #include "StelUtils.hpp"
-#include "StelVersion.hpp"
+#include "core/StelVersion.hpp"
 #ifdef ENABLE_SCRIPTING
 #include "StelScriptOutput.hpp"
 #endif
