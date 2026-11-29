@@ -49,7 +49,7 @@ void AlpacaDiscovery::discover(int timeoutMs)
 	mResults.clear();
 
 	if (mSocket->state() != QAbstractSocket::BoundState)
-		mSocket->bind(QHostAddress::AnyIPv4, 0);
+		mSocket->bind(QHostAddress(QHostAddress::AnyIPv4), 0); // explicit QHostAddress: the bare enum is ambiguous on Qt 5
 
 	const QByteArray probe("alpacadiscovery1");
 	QList<QHostAddress> targets{QHostAddress::Broadcast, QHostAddress::LocalHost};
