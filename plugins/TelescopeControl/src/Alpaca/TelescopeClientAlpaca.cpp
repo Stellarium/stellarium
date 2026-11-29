@@ -31,6 +31,7 @@
 #include "StelMainView.hpp"
 #include "StelTranslator.hpp"
 #include "StelUtils.hpp"
+#include "precession.h"
 
 TelescopeClientAlpaca::TelescopeClientAlpaca(const QString& name, const QString& params,
                                              TelescopeControl::Equinox eq, int slot)
@@ -77,18 +78,53 @@ bool TelescopeClientAlpaca::parseParams(const QString& params, QString& host, in
 	return !host.isEmpty() && port > 0 && port <= 65535;
 }
 
-bool TelescopeClientAlpaca::useJNow(AlpacaDevice::EquatorialCoordinateType coordinateType, bool useDeviceEqCoordType,
-                                    TelescopeControl::Equinox equinox)
+TelescopeClientAlpaca::Frame TelescopeClientAlpaca::deviceFrame(AlpacaDevice::EquatorialCoordinateType coordinateType,
+                                                                 bool useDeviceEqCoordType, TelescopeControl::Equinox equinox)
 {
-	if (useDeviceEqCoordType)
-		// Assume Other (and the rare J2050/B1950) to be JNow, like the ASCOM client
-		return coordinateType != AlpacaDevice::EquatorialCoordinateType::J2000;
-	return equinox == TelescopeControl::EquinoxJNow;
+	if (!useDeviceEqCoordType)
+		return equinox == TelescopeControl::EquinoxJNow ? Frame::JNow : Frame::J2000;
+	switch (coordinateType)
+	{
+		case AlpacaDevice::EquatorialCoordinateType::J2000: return Frame::J2000;
+		case AlpacaDevice::EquatorialCoordinateType::B1950: return Frame::B1950;
+		case AlpacaDevice::EquatorialCoordinateType::J2050: return Frame::J2050;
+		default: return Frame::JNow; // Topocentric, and Other like the ASCOM client
+	}
 }
 
-bool TelescopeClientAlpaca::deviceUsesJNow() const
+namespace
 {
-	return mDevice && useJNow(mDevice->equatorialSystem(), mUseDeviceEqCoordType, mEquinox);
+//! J2000 to the mean equator and equinox of jde, built like StelCore's matJ2000ToJ1875.
+Mat4d matJ2000ToMeanEquinox(double jde)
+{
+	double eps, chi, omega, psi;
+	getPrecessionAnglesVondrak(jde, &eps, &chi, &omega, &psi);
+	const Mat4d m = Mat4d::xrotation(84381.406 / 3600. * M_PI / 180.) * Mat4d::zrotation(-psi)
+	                * Mat4d::xrotation(-omega) * Mat4d::zrotation(chi);
+	return m.transpose();
+}
+
+const Mat4d& fixedEpochMatrix(TelescopeClientAlpaca::Frame frame)
+{
+	static const Mat4d b1950 = matJ2000ToMeanEquinox(StelUtils::getJDFromBesselianEpoch(1950.0));
+	static const Mat4d j2050 = matJ2000ToMeanEquinox(StelUtils::getJDFromJulianEpoch(2050.0));
+	return frame == TelescopeClientAlpaca::Frame::B1950 ? b1950 : j2050;
+}
+}
+
+Vec3d TelescopeClientAlpaca::j2000ToFixedEpoch(const Vec3d& j2000Pos, Frame frame)
+{
+	return fixedEpochMatrix(frame) * j2000Pos;
+}
+
+Vec3d TelescopeClientAlpaca::fixedEpochToJ2000(const Vec3d& pos, Frame frame)
+{
+	return fixedEpochMatrix(frame).transpose() * pos;
+}
+
+TelescopeClientAlpaca::Frame TelescopeClientAlpaca::frame() const
+{
+	return mDevice ? deviceFrame(mDevice->equatorialSystem(), mUseDeviceEqCoordType, mEquinox) : Frame::J2000;
 }
 
 void TelescopeClientAlpaca::onStateUpdated()
@@ -96,12 +132,15 @@ void TelescopeClientAlpaca::onStateUpdated()
 	const AlpacaDevice::State s = mDevice->state();
 	Vec3d position;
 	StelUtils::spheToRect(s.ra * M_PI / 12.0, s.dec * M_PI / 180.0, position);
-	if (deviceUsesJNow())
+	const Frame f = frame();
+	if (f == Frame::JNow)
 	{
 		const StelCore* core = StelApp::getInstance().getCore();
 		// If the device corrects for refraction itself, Stellarium must not do it again
 		position = core->equinoxEquToJ2000(position, mDevice->doesRefraction() ? StelCore::RefractionOff : StelCore::RefractionOn);
 	}
+	else if (f == Frame::B1950 || f == Frame::J2050)
+		position = fixedEpochToJ2000(position, f);
 	mCurrentTargetPosition = position;
 }
 
@@ -124,11 +163,14 @@ Vec3d TelescopeClientAlpaca::getJ2000EquatorialPos(const StelCore*) const
 void TelescopeClientAlpaca::j2000ToDevice(const Vec3d& j2000Pos, double& ra, double& dec) const
 {
 	Vec3d position = j2000Pos;
-	if (deviceUsesJNow())
+	const Frame f = frame();
+	if (f == Frame::JNow)
 	{
 		const StelCore* core = StelApp::getInstance().getCore();
 		position = core->j2000ToEquinoxEqu(j2000Pos, mDevice->doesRefraction() ? StelCore::RefractionOff : StelCore::RefractionOn);
 	}
+	else if (f == Frame::B1950 || f == Frame::J2050)
+		position = j2000ToFixedEpoch(j2000Pos, f);
 	double raRad = std::atan2(position[1], position[0]);
 	if (raRad < 0)
 		raRad += 2.0 * M_PI;

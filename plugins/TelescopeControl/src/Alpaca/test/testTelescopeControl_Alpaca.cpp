@@ -396,11 +396,45 @@ private slots:
 	void choosesCoordinateSystem()
 	{
 		using T = AlpacaDevice::EquatorialCoordinateType;
-		QVERIFY(TelescopeClientAlpaca::useJNow(T::Topocentric, true, TelescopeControl::EquinoxJ2000));
-		QVERIFY(TelescopeClientAlpaca::useJNow(T::Other, true, TelescopeControl::EquinoxJ2000));
-		QVERIFY(!TelescopeClientAlpaca::useJNow(T::J2000, true, TelescopeControl::EquinoxJNow));
-		QVERIFY(TelescopeClientAlpaca::useJNow(T::J2000, false, TelescopeControl::EquinoxJNow));
-		QVERIFY(!TelescopeClientAlpaca::useJNow(T::Topocentric, false, TelescopeControl::EquinoxJ2000));
+		using F = TelescopeClientAlpaca::Frame;
+		const auto j2000 = TelescopeControl::EquinoxJ2000, jnow = TelescopeControl::EquinoxJNow;
+		QCOMPARE(TelescopeClientAlpaca::deviceFrame(T::Topocentric, true, j2000), F::JNow);
+		QCOMPARE(TelescopeClientAlpaca::deviceFrame(T::Other, true, j2000), F::JNow);
+		QCOMPARE(TelescopeClientAlpaca::deviceFrame(T::J2000, true, jnow), F::J2000);
+		QCOMPARE(TelescopeClientAlpaca::deviceFrame(T::B1950, true, jnow), F::B1950);
+		QCOMPARE(TelescopeClientAlpaca::deviceFrame(T::J2050, true, jnow), F::J2050);
+		// a manual choice in the dialog wins over what the device reports
+		QCOMPARE(TelescopeClientAlpaca::deviceFrame(T::J2000, false, jnow), F::JNow);
+		QCOMPARE(TelescopeClientAlpaca::deviceFrame(T::B1950, false, j2000), F::J2000);
+	}
+
+	void precessesToFixedEpochs()
+	{
+		// J2000 (0h, 0deg) precesses by about 3.075 s/yr in RA and 20.04"/yr in Dec over 50 years:
+		// B1950 ~ (23h57m26s, -0deg16'42"), J2050 ~ (0h02m34s, +0deg16'42").
+		const Vec3d origin(1.0, 0.0, 0.0);
+		auto raSeconds = [](const Vec3d& v) {
+			double ra = std::atan2(v[1], v[0]);
+			if (ra < -M_PI / 2) ra += 2 * M_PI; // keep values just below 24h negative
+			return ra * 12.0 / M_PI * 3600.0;
+		};
+		auto decArcmin = [](const Vec3d& v) { return std::asin(v[2]) * 180.0 / M_PI * 60.0; };
+
+		using F = TelescopeClientAlpaca::Frame;
+		const Vec3d b1950 = TelescopeClientAlpaca::j2000ToFixedEpoch(origin, F::B1950);
+		QVERIFY2(raSeconds(b1950) > -156 && raSeconds(b1950) < -151, qPrintable(QString::number(raSeconds(b1950))));
+		QVERIFY2(decArcmin(b1950) > -17.0 && decArcmin(b1950) < -16.4, qPrintable(QString::number(decArcmin(b1950))));
+		const Vec3d j2050 = TelescopeClientAlpaca::j2000ToFixedEpoch(origin, F::J2050);
+		QVERIFY2(raSeconds(j2050) > 151 && raSeconds(j2050) < 156, qPrintable(QString::number(raSeconds(j2050))));
+		QVERIFY2(decArcmin(j2050) > 16.4 && decArcmin(j2050) < 17.0, qPrintable(QString::number(decArcmin(j2050))));
+
+		// and back
+		const Vec3d vega(0.1238, -0.7698, 0.6261);
+		for (F f : {F::B1950, F::J2050})
+		{
+			const Vec3d back = TelescopeClientAlpaca::fixedEpochToJ2000(TelescopeClientAlpaca::j2000ToFixedEpoch(vega, f), f);
+			QVERIFY((back - vega).norm() < 1e-12);
+		}
 	}
 };
 
