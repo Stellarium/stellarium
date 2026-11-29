@@ -150,7 +150,10 @@ void TelescopeClientAlpaca::telescopeSync(const Vec3d& j2000Pos, StelObjectP sel
 {
 	Q_UNUSED(selectObject)
 	if (!isConnected())
+	{
+		qCWarning(Telescopes) << "Alpaca: sync ignored, the telescope is not connected";
 		return;
+	}
 	double ra, dec;
 	j2000ToDevice(j2000Pos, ra, dec);
 	mDevice->syncToCoordinates(ra, dec);

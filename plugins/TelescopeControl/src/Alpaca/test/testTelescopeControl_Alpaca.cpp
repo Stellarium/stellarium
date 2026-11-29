@@ -226,6 +226,23 @@ private slots:
 		QCOMPARE(commandFailed.count(), 0); // retries never pop up dialogs
 	}
 
+	void retriesWhenHubIsUnreachableAtStartup()
+	{
+		// Stellarium started before the hub (or before the network is up): the first connect fails.
+		FakeAlpacaServer server;
+		server.unreachable = true;
+		QScopedPointer<AlpacaDevice> dev(makeDevice(server));
+		dev->setReconnectInterval(150);
+		QSignalSpy commandFailed(dev.data(), &AlpacaDevice::commandFailed);
+		dev->start(50);
+		QTRY_VERIFY_WITH_TIMEOUT(server.count("GET", "connected") >= 3, 3000);
+		QVERIFY(!dev->isOnline());
+
+		server.unreachable = false;
+		QTRY_VERIFY_WITH_TIMEOUT(dev->isOnline(), 3000);
+		QCOMPARE(commandFailed.count(), 0);
+	}
+
 	void reconnectsWhenServerAnswersWhileDisconnected()
 	{
 		// Seen with ASCOM OmniSim: after a restart it answers DeviceState and RightAscension
@@ -272,6 +289,20 @@ private slots:
 		QTRY_VERIFY_WITH_TIMEOUT(!dev->isOnline(), 8000);
 		QVERIFY(dev->hasState()); // last known position is kept
 		QCOMPARE(online.last().first().toBool(), false);
+	}
+
+	void goesOfflineWhenServerStopsAnswering()
+	{
+		// The hub accepts the connection but never replies: the 5 s request timeout must end the poll.
+		FakeAlpacaServer server;
+		QScopedPointer<AlpacaDevice> dev(makeDevice(server));
+		QSignalSpy updated(dev.data(), &AlpacaDevice::stateUpdated);
+		dev->start(50);
+		QVERIFY(updated.wait(3000));
+		QVERIFY(dev->isOnline());
+		server.responseDelayMs = 60000;
+		QTRY_VERIFY_WITH_TIMEOUT(!dev->isOnline(), 8000);
+		QVERIFY(dev->hasState());
 	}
 
 	void syncAndAbortAvailableBeforeCapabilitiesArrive()

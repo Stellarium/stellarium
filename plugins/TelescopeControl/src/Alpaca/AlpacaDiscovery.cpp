@@ -99,8 +99,8 @@ void AlpacaDiscovery::queryServers()
 		const QString host = server.section(':', 0, -2);
 		const int port = server.section(':', -1).toInt();
 		QNetworkRequest request(QUrl(QStringLiteral("http://%1:%2/management/v1/configureddevices").arg(host).arg(port)));
-		request.setTransferTimeout(5000);
 		QNetworkReply* reply = mNam->get(request);
+		QTimer::singleShot(5000, reply, &QNetworkReply::abort); // not setTransferTimeout(): that needs Qt 5.15
 		connect(reply, &QNetworkReply::finished, this, [this, reply, host, port]() {
 			reply->deleteLater();
 			if (reply->error() == QNetworkReply::NoError)
