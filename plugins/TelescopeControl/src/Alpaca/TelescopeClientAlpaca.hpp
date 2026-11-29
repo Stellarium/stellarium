@@ -48,9 +48,13 @@ public:
 	bool isConnected() const override;
 	bool hasKnownPosition() const override;
 
-	//! Whether the device's coordinates are in the equinox of date (JNow).
-	static bool useJNow(AlpacaDevice::EquatorialCoordinateType coordinateType, bool useDeviceEqCoordType,
-	                    TelescopeControl::Equinox equinox);
+	//! The equatorial frame of the device's coordinates.
+	enum class Frame { J2000, JNow, B1950, J2050 };
+	static Frame deviceFrame(AlpacaDevice::EquatorialCoordinateType coordinateType, bool useDeviceEqCoordType,
+	                         TelescopeControl::Equinox equinox);
+	//! Precess J2000 to the mean equator and equinox of B1950 or J2050, and back.
+	static Vec3d j2000ToFixedEpoch(const Vec3d& j2000Pos, Frame frame);
+	static Vec3d fixedEpochToJ2000(const Vec3d& pos, Frame frame);
 	//! Parse "host:port:device:useDeviceEqCoordType". Returns false if malformed.
 	static bool parseParams(const QString& params, QString& host, int& port, int& device, bool& useDeviceEqCoordType);
 
@@ -60,7 +64,7 @@ private:
 	void onStateUpdated();
 	void onSlewRefusedParked();
 	void onCommandFailed(const QString& command, const QString& message);
-	bool deviceUsesJNow() const;
+	Frame frame() const;
 	void j2000ToDevice(const Vec3d& j2000Pos, double& ra, double& dec) const;
 
 	AlpacaDevice* mDevice = nullptr;
