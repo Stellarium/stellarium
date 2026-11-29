@@ -21,6 +21,7 @@
 
 #include <QObject>
 #include <QDebug>
+#include <QRandomGenerator>
 
 #include <stdexcept>
 
@@ -123,12 +124,12 @@ void TestStelSphericalIndex::testBase()
 class TestPointObject : public StelRegionObject
 {
 	public:
-		TestPointObject(const Vec3d& aPos, float aKey) : pos(aPos), point(new SphericalPoint(aPos)), key(aKey) {;}
+		TestPointObject(const Vec3d& aPos, float aThreshold) : pos(aPos), point(new SphericalPoint(aPos)), threshold(aThreshold) {;}
 		SphericalRegionP getRegion() const override { return point; }
 		Vec3d getPointInRegion() const override { return pos; }
 		Vec3d pos;
 		SphericalRegionP point;
-		float key;
+		float threshold;
 };
 
 struct CollectFuncObject
@@ -140,64 +141,72 @@ struct CollectFuncObject
 	QVector<const StelRegionObject*> objects;
 };
 
-struct KeyFilterFuncObject
+struct ThresholdFilterFuncObject
 {
-	KeyFilterFuncObject(float aMaxKey) : maxKey(aMaxKey) {;}
+	ThresholdFilterFuncObject(float aMaxThreshold) : maxThreshold(aMaxThreshold) {;}
 	void operator()(const StelRegionObject* obj)
 	{
-		if (static_cast<const TestPointObject*>(obj)->key <= maxKey)
+		if (static_cast<const TestPointObject*>(obj)->threshold <= maxThreshold)
 			objects.append(obj);
 	}
-	float maxKey;
+	float maxThreshold;
 	QVector<const StelRegionObject*> objects;
 };
 
-void TestStelSphericalIndex::testKeyLimitedProcessing()
+void TestStelSphericalIndex::testThresholdLimitedProcessing()
 {
-	// Many points spread over the sky, with keys from -2 to 20, so that the grid gets split down to several levels.
+	// 20000 points in a 20-level grid, so that the tree is split down to several levels.
+	// A fixed seed keeps the test reproducible. The points are uniform over the sphere (uniform
+	// longitude and sin(latitude)), so every part of the tree is populated, and their insertion
+	// order is unrelated to their position. The thresholds are multiples of 0.01 from -2.00
+	// to 20.99, like DSO magnitude limits, so that some of the limits tested below fall exactly
+	// on a threshold and check that the comparison is inclusive.
+	QRandomGenerator rng(4437);
 	StelSphericalIndex grid(20);
 	QVector<StelRegionObjectP> objects;
 	for (int i=0;i<20000;++i)
 	{
 		Vec3d pos;
-		StelUtils::spheToRect(static_cast<double>(i)*2.39996, std::asin(2.*((i*7919)%20000)/20000.-1.), pos);
-		const float key = static_cast<float>((i*104729)%2300)/100.f - 2.f;
-		StelRegionObjectP obj(new TestPointObject(pos, key));
+		const double longitude = 2.*M_PI*rng.generateDouble();
+		const double latitude = std::asin(2.*rng.generateDouble()-1.);
+		StelUtils::spheToRect(longitude, latitude, pos);
+		const float threshold = static_cast<float>(rng.bounded(-200, 2100))/100.f;
+		StelRegionObjectP obj(new TestPointObject(pos, threshold));
 		objects.append(obj);
-		grid.insert(obj, key);
+		grid.insert(obj, threshold);
 	}
 
 	Vec3d capCenter(1., 0.3, 0.2);
 	capCenter.normalize();
 	const SphericalRegionP region(new SphericalCap(capCenter, 0.7));
-	for (float maxKey : {-3.f, -2.f, 0.f, 3.5f, 9.99f, 21.f})
+	for (float maxThreshold : {-3.f, -2.f, 0.f, 3.5f, 9.99f, 21.f})
 	{
-		// Reference: all objects of the region, filtered by key afterwards
-		KeyFilterFuncObject reference(maxKey);
+		// Reference: all objects of the region, filtered by threshold afterwards
+		ThresholdFilterFuncObject reference(maxThreshold);
 		grid.processIntersectingPointInRegions(region.data(), reference);
 		CollectFuncObject limited;
-		grid.processIntersectingPointInRegions(region.data(), maxKey, limited);
+		grid.processIntersectingPointInRegions(region.data(), maxThreshold, limited);
 		// Same objects in the same order
 		QCOMPARE(limited.objects, reference.objects);
 
-		KeyFilterFuncObject referenceAll(maxKey);
+		ThresholdFilterFuncObject referenceAll(maxThreshold);
 		grid.processAll(referenceAll);
 		CollectFuncObject limitedAll;
-		grid.processIntersectingPointInRegions(AllSkySphericalRegion::staticInstance.data(), maxKey, limitedAll);
+		grid.processIntersectingPointInRegions(AllSkySphericalRegion::staticInstance.data(), maxThreshold, limitedAll);
 		QCOMPARE(limitedAll.objects, referenceAll.objects);
 	}
 
-	// Changing the keys keeps the processing order and uses the new keys
-	auto negatedKey = [](const StelRegionObject* obj) { return -static_cast<const TestPointObject*>(obj)->key; };
-	grid.updateKeys(negatedKey);
+	// Changing the thresholds keeps the processing order and uses the new thresholds
+	auto negatedThreshold = [](const StelRegionObject* obj) { return -static_cast<const TestPointObject*>(obj)->threshold; };
+	grid.updateThresholds(negatedThreshold);
 	for (auto& obj : objects)
-		static_cast<TestPointObject*>(obj.data())->key = -static_cast<TestPointObject*>(obj.data())->key;
-	for (float maxKey : {-21.f, -10.f, 0.f, 1.5f, 2.f})
+		static_cast<TestPointObject*>(obj.data())->threshold = -static_cast<TestPointObject*>(obj.data())->threshold;
+	for (float maxThreshold : {-21.f, -10.f, 0.f, 1.5f, 2.f})
 	{
-		KeyFilterFuncObject reference(maxKey);
+		ThresholdFilterFuncObject reference(maxThreshold);
 		grid.processIntersectingPointInRegions(region.data(), reference);
 		CollectFuncObject limited;
-		grid.processIntersectingPointInRegions(region.data(), maxKey, limited);
+		grid.processIntersectingPointInRegions(region.data(), maxThreshold, limited);
 		QCOMPARE(limited.objects, reference.objects);
 	}
 }

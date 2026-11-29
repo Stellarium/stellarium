@@ -611,17 +611,20 @@ void NebulaMgr::updateDrawLevels()
 {
 	// The draw level of a DSO is the faintest hints/labels magnitude limit at which it can still
 	// produce any output in DrawNebulaFuncObject: drawLabel() and drawHints() need
-	// getVisibilityLevelByMagnitude() to be within their limit, drawOutlines() 3 magnitudes within.
-	// It is used as the key of nebGrid, so that draw() does not even visit the DSOs which cannot
-	// be drawn with the current settings (GH #4437).
+	// getVisibilityLevelByMagnitude() to be within their limit, drawOutlines() needs
+	// getOutlineVisibilityLevelByMagnitude() to be within the hints limit.
+	// It is used as the threshold of nebGrid, so that draw() does not even visit the DSOs which
+	// cannot be drawn with the current settings (GH #4437).
 	auto drawLevel = [](const StelRegionObject* obj) -> float
 	{
 		const Nebula* n = static_cast<const Nebula*>(obj);
-		const float level = n->getVisibilityLevelByMagnitude() - (n->outlineSegments.empty() ? 0.f : 3.f);
+		float level = n->getVisibilityLevelByMagnitude();
+		if (!n->outlineSegments.empty())
+			level = qMin(level, n->getOutlineVisibilityLevelByMagnitude());
 		// Never skip a DSO with an undefined level, the magnitude tests would not reject it either.
 		return std::isnan(level) ? std::numeric_limits<float>::lowest() : level;
 	};
-	nebGrid.updateKeys(drawLevel);
+	nebGrid.updateThresholds(drawLevel);
 }
 
 struct DrawNebulaFuncObject

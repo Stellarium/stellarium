@@ -33,15 +33,15 @@ public:
 	virtual ~StelSphericalIndex();
 
 	//! Insert the given object in the StelSphericalIndex.
-	//! @param key an optional value used by the key-limited process functions to skip elements
-	//! (and whole subtrees) whose key is above a threshold without visiting them.
-	void insert(StelRegionObjectP obj, float key=0.f);
+	//! @param threshold an optional filtering threshold: the overloads taking a maxThreshold only process
+	//! the elements whose threshold is <= maxThreshold, and skip whole subtrees above it without visiting them.
+	void insert(StelRegionObjectP obj, float threshold=0.f);
 
-	//! Recompute the key of every element as keyFunc(const StelRegionObject*).
+	//! Recompute the threshold of every element as thresholdFunc(const StelRegionObject*).
 	//! The tree structure, and hence the processing order, is left unchanged.
-	template<class KeyFunc> void updateKeys(const KeyFunc& keyFunc)
+	template<class ThresholdFunc> void updateThresholds(const ThresholdFunc& thresholdFunc)
 	{
-		rootNode->updateKeys(keyFunc);
+		rootNode->updateThresholds(thresholdFunc);
 	}
 
 	//! Process all the objects intersecting the given region using the passed function object.
@@ -56,12 +56,12 @@ public:
 		rootNode->processIntersectingPointInRegions(region, func);
 	}
 
-	//! Same as processIntersectingPointInRegions(), but only for the objects whose key is <= maxKey.
-	//! Subtrees in which all keys are above maxKey are not visited at all. The remaining objects are
+	//! Same as processIntersectingPointInRegions(), but only for the objects whose threshold is <= maxThreshold.
+	//! Subtrees in which all thresholds are above maxThreshold are not visited at all. The remaining objects are
 	//! processed in the same order as by processIntersectingPointInRegions().
-	template<class FuncObject> void processIntersectingPointInRegions(const SphericalRegion* region, float maxKey, FuncObject& func) const
+	template<class FuncObject> void processIntersectingPointInRegions(const SphericalRegion* region, float maxThreshold, FuncObject& func) const
 	{
-		rootNode->processIntersectingPointInRegions(region, maxKey, func);
+		rootNode->processIntersectingPointInRegions(region, maxThreshold, func);
 	}
 	
 	//! Process all the objects intersecting the given region using the passed function object.
@@ -111,10 +111,10 @@ private:
 	struct NodeElem
 	{
 		NodeElem() {;}
-		NodeElem(StelRegionObjectP aobj, float akey=0.f) : obj(aobj), cap(obj->getRegion()->getBoundingCap()), key(akey) {;}
+		NodeElem(StelRegionObjectP aobj, float athreshold=0.f) : obj(aobj), cap(obj->getRegion()->getBoundingCap()), threshold(athreshold) {;}
 		StelRegionObjectP obj;
 		SphericalCap cap;
-		float key = 0.f;
+		float threshold = 0.f;
 	};
 
 	//! @class Node
@@ -126,8 +126,8 @@ private:
 		QVector<NodeElem> elements;
 		QVector<Node> children;
 		SphericalConvexPolygon triangle;
-		//! The smallest key of all the elements in this node and its children.
-		float minKey = std::numeric_limits<float>::max();
+		//! The smallest threshold of all the elements in this node and its children.
+		float minThreshold = std::numeric_limits<float>::max();
 		//! Split each triangles in to 4 subtriangles.
 		virtual void split()
 		{
@@ -163,7 +163,7 @@ private:
 		{
 			elements.clear();
 			children.clear();
-			minKey = std::numeric_limits<float>::max();
+			minThreshold = std::numeric_limits<float>::max();
 		}
 	};
 
@@ -219,14 +219,14 @@ private:
 				processIntersectingPointInRegions(*this, region, func);
 			}
 
-			template<class FuncObject> void processIntersectingPointInRegions(const SphericalRegion* region, float maxKey, FuncObject& func) const
+			template<class FuncObject> void processIntersectingPointInRegions(const SphericalRegion* region, float maxThreshold, FuncObject& func) const
 			{
-				processIntersectingPointInRegions(*this, region, maxKey, func);
+				processIntersectingPointInRegions(*this, region, maxThreshold, func);
 			}
 
-			template<class KeyFunc> void updateKeys(const KeyFunc& keyFunc)
+			template<class ThresholdFunc> void updateThresholds(const ThresholdFunc& thresholdFunc)
 			{
-				updateKeys(*this, keyFunc);
+				updateThresholds(*this, thresholdFunc);
 			}
 			
 			template<class FuncObject> void processBoundingCapIntersectingRegions(const SphericalCap& cap, FuncObject& func) const
@@ -250,7 +250,7 @@ private:
 			//! Insert the given element in the given node.
 			void insert(Node& node, const NodeElem& el, int level)
 			{
-				node.minKey = qMin(node.minKey, el.key);
+				node.minThreshold = qMin(node.minThreshold, el.threshold);
 				if (node.children.isEmpty())
 				{
 					node.elements.append(el);
@@ -316,53 +316,53 @@ private:
 				}
 			}
 			
-			//! Process the objects with point intersecting the given region and key <= maxKey.
-			template<class FuncObject> void processIntersectingPointInRegions(const Node& node, const SphericalRegion* region, float maxKey, FuncObject& func) const
+			//! Process the objects with point intersecting the given region and threshold <= maxThreshold.
+			template<class FuncObject> void processIntersectingPointInRegions(const Node& node, const SphericalRegion* region, float maxThreshold, FuncObject& func) const
 			{
 				for (const auto& el : node.elements)
 				{
-					if (el.key <= maxKey && region->contains(el.obj->getPointInRegion()))
+					if (el.threshold <= maxThreshold && region->contains(el.obj->getPointInRegion()))
 						func(&(*el.obj));
 				}
 				for (const auto& child : node.children)
 				{
-					if (child.minKey > maxKey)
+					if (child.minThreshold > maxThreshold)
 						continue;
 					if (region->contains(child.triangle))
-						processAll(child, maxKey, func);
+						processAll(child, maxThreshold, func);
 					else if (region->intersects(child.triangle))
-						processIntersectingPointInRegions(child, region, maxKey, func);
+						processIntersectingPointInRegions(child, region, maxThreshold, func);
 				}
 			}
 
-			//! Process all the objects with key <= maxKey.
-			template<class FuncObject> void processAll(const Node& node, float maxKey, FuncObject& func) const
+			//! Process all the objects with threshold <= maxThreshold.
+			template<class FuncObject> void processAll(const Node& node, float maxThreshold, FuncObject& func) const
 			{
 				for (const auto& el : node.elements)
 				{
-					if (el.key <= maxKey)
+					if (el.threshold <= maxThreshold)
 						func(&(*el.obj));
 				}
 				for (const auto& child : node.children)
 				{
-					if (child.minKey <= maxKey)
-						processAll(child, maxKey, func);
+					if (child.minThreshold <= maxThreshold)
+						processAll(child, maxThreshold, func);
 				}
 			}
 
-			//! Recompute the keys of all the elements and the minimum keys of the nodes.
-			template<class KeyFunc> void updateKeys(Node& node, const KeyFunc& keyFunc)
+			//! Recompute the thresholds of all the elements and the minimum thresholds of the nodes.
+			template<class ThresholdFunc> void updateThresholds(Node& node, const ThresholdFunc& thresholdFunc)
 			{
-				node.minKey = std::numeric_limits<float>::max();
+				node.minThreshold = std::numeric_limits<float>::max();
 				for (auto& el : node.elements)
 				{
-					el.key = keyFunc(&(*el.obj));
-					node.minKey = qMin(node.minKey, el.key);
+					el.threshold = thresholdFunc(&(*el.obj));
+					node.minThreshold = qMin(node.minThreshold, el.threshold);
 				}
 				for (auto& child : node.children)
 				{
-					updateKeys(child, keyFunc);
-					node.minKey = qMin(node.minKey, child.minKey);
+					updateThresholds(child, thresholdFunc);
+					node.minThreshold = qMin(node.minThreshold, child.minThreshold);
 				}
 			}
 

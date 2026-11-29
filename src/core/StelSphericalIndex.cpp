@@ -30,9 +30,9 @@ StelSphericalIndex::~StelSphericalIndex()
 	delete rootNode;
 }
 
-void StelSphericalIndex::insert(StelRegionObjectP regObj, float key)
+void StelSphericalIndex::insert(StelRegionObjectP regObj, float threshold)
 {
-	NodeElem el(regObj, key);
+	NodeElem el(regObj, threshold);
 	rootNode->insert(el, 0);
 }
 

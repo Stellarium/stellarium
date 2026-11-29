@@ -31,7 +31,7 @@ Q_OBJECT
 private slots:
 	void initTestCase();
 	void testBase();
-	void testKeyLimitedProcessing();
+	void testThresholdLimitedProcessing();
 private:
 };
 
