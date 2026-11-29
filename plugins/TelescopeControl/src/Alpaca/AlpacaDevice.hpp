@@ -146,6 +146,8 @@ private:
 	bool mOnline = false;
 	bool mHasState = false;
 	bool mPollInFlight = false;
+	bool mConnecting = false;     //!< connect sequence in progress
+	bool mNeedsReconnect = false; //!< a poll failed since the last successful connect sequence
 	bool mUseDeviceState = false;
 	State mState;
 
