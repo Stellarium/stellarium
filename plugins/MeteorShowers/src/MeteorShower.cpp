@@ -801,7 +801,6 @@ QVariantMap MeteorShower::getInfoMap(const StelCore *core) const
 			map.insert("zhr-max", varStr);
 		}
 
-		static StelApp& stelApp = StelApp::getInstance();
 		static const double eclJ2000=GETSTELMODULE(SolarSystem)->getEarth()->getRotObliquity(2451545.0);
 
 		PlanetP sun = GETSTELMODULE(SolarSystem)->getSun();
