@@ -104,14 +104,10 @@ void StelSkyImageTile::draw(StelCore* core, StelPainter& sPainter, float opacity
 	getTilesToDraw(result, core, SphericalRegionP(new AllSkySphericalRegion()), limitLuminance, true);
 
 	// The tiles are selected on the whole sky (see above), but a tile is only drawn, and so its texture
-	// only requested, if it may be visible. Otherwise the textures of all the tiles of the sky whose
-	// resolution limit is reached would be requested in every frame, delaying textures that are in view.
-	// The margin covers the aberration shift.
-	const double margin = qMax(1., 20./3600.*core->getAberrationFactor()) * M_PI_180;
-	// The viewport must be in the frame of this layer, like the tile polygons: use the painter's projector,
-	// which StelSkyLayerMgr::draw() sets to this frame, not the J2000 one.
-	const SphericalRegionP viewport = sPainter.getProjector()->getViewportConvexPolygon(0, 0)->getEnlarged(margin);
-	const QList<StelSkyImageTile*> toDraw = selectTilesToDrawAndUpdateProgress(result, viewport);
+	// only requested, if StelPainter::drawSphericalRegion() may draw one of its polygons with this painter.
+	// Otherwise the textures of all the tiles of the sky whose resolution limit is reached would be requested
+	// in every frame, delaying textures that are in view, although the painter would draw none of them.
+	const QList<StelSkyImageTile*> toDraw = selectTilesToDrawAndUpdateProgress(result, sPainter.getProjector()->getBoundingCap());
 
 	sPainter.setBlending(true, GL_ONE, GL_ONE);
 	for (auto* tile : toDraw)
@@ -120,14 +116,14 @@ void StelSkyImageTile::draw(StelCore* core, StelPainter& sPainter, float opacity
 	deleteUnusedSubTiles();
 }
 
-QList<StelSkyImageTile*> StelSkyImageTile::tilesInView(const QMultiMap<double, StelSkyImageTile*>& tiles, const SphericalRegionP& viewport)
+QList<StelSkyImageTile*> StelSkyImageTile::tilesInView(const QMultiMap<double, StelSkyImageTile*>& tiles, const SphericalCap& viewportCap)
 {
-	const auto mayBeVisible = [&viewport](const StelSkyImageTile* tile)
+	const auto mayBeVisible = [&viewportCap](const StelSkyImageTile* tile)
 	{
 		if (tile->skyConvexPolygons.isEmpty())
 			return true;
 		for (const auto& poly : tile->skyConvexPolygons)
-			if (viewport->intersects(poly))
+			if (StelPainter::mayDrawSphericalRegion(viewportCap, *poly))
 				return true;
 		return false;
 	};
@@ -144,9 +140,9 @@ QList<StelSkyImageTile*> StelSkyImageTile::tilesInView(const QMultiMap<double, S
 	return inView;
 }
 
-QList<StelSkyImageTile*> StelSkyImageTile::selectTilesToDrawAndUpdateProgress(const QMultiMap<double, StelSkyImageTile*>& tiles, const SphericalRegionP& viewport)
+QList<StelSkyImageTile*> StelSkyImageTile::selectTilesToDrawAndUpdateProgress(const QMultiMap<double, StelSkyImageTile*>& tiles, const SphericalCap& viewportCap)
 {
-	const QList<StelSkyImageTile*> toDraw = tilesInView(tiles, viewport);
+	const QList<StelSkyImageTile*> toDraw = tilesInView(tiles, viewportCap);
 	int numToBeLoaded=0;
 	for (const auto* t : toDraw)
 		if (t->isReadyToDisplay()==false)

@@ -160,13 +160,15 @@ private:
 	//! @param result a map containing resolution, pointer to the tiles
 	void getTilesToDraw(QMultiMap<double, StelSkyImageTile*>& result, StelCore* core, const SphericalRegionP& viewPortPoly, float limitLuminance, bool recheckIntersect=true);
 
-	//! Of the @p tiles selected by getTilesToDraw(), return those that intersect @p viewport, in drawing order.
-	//! @param viewport the viewport in the frame of the layer (see getFrameType()), like the tile polygons.
-	static QList<StelSkyImageTile*> tilesInView(const QMultiMap<double, StelSkyImageTile*>& tiles, const SphericalRegionP& viewport);
+	//! Of the @p tiles selected by getTilesToDraw(), return in drawing order those that the painter may draw:
+	//! the tiles without polygons, and those with a polygon for which StelPainter::mayDrawSphericalRegion() is true.
+	//! @param viewportCap the bounding cap of the painter's projector, which is in the frame of the layer
+	//! (see getFrameType()), like the tile polygons.
+	static QList<StelSkyImageTile*> tilesInView(const QMultiMap<double, StelSkyImageTile*>& tiles, const SphericalCap& viewportCap);
 
-	//! Return tilesInView(@p tiles, @p viewport), and update the loading progress with these tiles only:
+	//! Return tilesInView(@p tiles, @p viewportCap), and update the loading progress with these tiles only:
 	//! the textures of the other tiles are not requested, so they must not hold the loading bar open.
-	QList<StelSkyImageTile*> selectTilesToDrawAndUpdateProgress(const QMultiMap<double, StelSkyImageTile*>& tiles, const SphericalRegionP& viewport);
+	QList<StelSkyImageTile*> selectTilesToDrawAndUpdateProgress(const QMultiMap<double, StelSkyImageTile*>& tiles, const SphericalCap& viewportCap);
 
 	//! Draw the image on the screen.
 	//! @return true if the tile was actually displayed

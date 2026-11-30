@@ -111,6 +111,14 @@ public:
 	//! @param observerVelocity precomputed vector shift for aberration correction
 	void drawSphericalRegion(SphericalRegion *region, SphericalPolygonDrawMode drawMode=SphericalPolygonDrawModeFill, const SphericalCap* clippingCap=Q_NULLPTR, bool doSubDivise=true, double maxSqDistortion=5., const Vec3d &observerVelocity=Vec3d(0.));
 
+	//! Return false if drawSphericalRegion() draws nothing of @p region with a projector whose bounding cap
+	//! (see StelProjector::getBoundingCap()) is @p viewportCap, true if it may draw some of it.
+	//! Code that prepares a region for drawing (e.g. loads its texture) can use it to skip regions out of view.
+	static bool mayDrawSphericalRegion(const SphericalCap& viewportCap, const SphericalRegion& region)
+	{
+		return viewportCap.intersects(region.getBoundingCap());
+	}
+
 	void drawGreatCircleArcs(const StelVertexArray& va, const SphericalCap* clippingCap=Q_NULLPTR);
 
 	void drawSphericalTriangles(const StelVertexArray& va, bool textured, bool colored, const SphericalCap* clippingCap=Q_NULLPTR, bool doSubDivide=true, double maxSqDistortion=5.);
