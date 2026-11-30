@@ -254,7 +254,7 @@ private slots:
 	void selectedObjectChange(StelModule::StelModuleSelectAction action);
 
 	//! Toggle single asterism selection mode
-	void switchSelectionMode();
+	//void switchSelectionMode();
 
 private:
 	//! Draw the asterism lines at the epoch given by the StelCore.
@@ -263,16 +263,30 @@ private:
 	void drawRayHelpers(StelPainter& sPainter, const StelCore* core) const;
 	//! Draw the asterism name labels.
 	void drawNames(StelPainter& sPainter, const Vec3d &obsVelocity) const;
+
 	//! Handle single and multi-asterism selections.
-	void setSelectedAsterism(Asterism* a);
+	void setSelectedAsterism(QList <Asterism*> aList);
 	//! Handle unselecting a single asterism.
 	void unsetSelectedAsterism(Asterism* a);
+	//! Define which asterism is selected from its abbreviation.
+	void setSelected(const QString& abbreviation);
+	//! Define which asterism is selected and return brightest star.
+	StelObjectP setSelectedStar(const QString& abbreviation);
+	//! Define which constellation is selected from a star number.
+	void setSelected(const StelObject* s);
+	//! Remove all selected constellations.
+	void deselect() { setSelected(Q_NULLPTR); }
+	//! Get the first selected constellation.
+	QList<Asterism*> getSelected(void) const;
 
 	Asterism* findFromAbbreviation(const QString& abbreviation) const;
 
-	std::vector<Asterism*> asterisms;
-	std::vector<Asterism*> selected; // More than one can be selected at a time
+	QList<Asterism*> asterisms; //!< Asterisms in the current SkyCulture
+	QList<Asterism*> selected;  //!< More than one can be selected at a time
 	StarMgr* hipStarMgr;
+
+	bool isolateSelected;  //!< true to pick individual asterisms.
+	bool flagAsterismPick; //!< flag to set whether only one selected asterism must be displayed
 
 	QString currentSkyCultureID;
 
@@ -280,8 +294,6 @@ private:
 	bool rayHelpersDisplayed;
 	bool namesDisplayed;
 	bool hasAsterism;
-	bool isolateSelected; // true to pick individual asterisms.
-	bool flagAsterismPick; //!< flag to set whether only one selected asterism must be displayed
 
 	float linesFadeDuration;
 	float namesFadeDuration;
