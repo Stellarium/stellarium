@@ -771,6 +771,7 @@ define([
         html += '<option value="name">' + tr('Name (Alphabetical)') + '</option>';
         html += '<option value="constellation">' + tr('Constellation') + '</option>';
         html += '<option value="magnitude">' + tr('Brightness (Magnitude)') + '</option>';
+        html += '<option value="type">' + tr('Object Type') + '</option>';				
         html += '</select></div>';
         html += '<div class="control-group"><label for="sg-sort-direction">' + tr('Order:') + '</label>';
         html += '<select id="sg-sort-direction" class="stars-sort-select">';
@@ -1389,7 +1390,8 @@ define([
         var result = Filters.applyAll(state.patterns, state.filterState, infoMap, "star");
 
         // 3. Decide: grouped or flat?
-        var isGrouped = (state.filterState.sortBy === "constellation");
+        //var isGrouped = (state.filterState.sortBy === "constellation");
+        var isGrouped = (state.filterState.sortBy === "constellation" || state.filterState.sortBy === "type");				
         var useMultiSelect = state.multiSelectActive;
 
         // Shared click handler
