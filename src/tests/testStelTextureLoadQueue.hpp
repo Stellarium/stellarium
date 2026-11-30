@@ -30,6 +30,7 @@ private slots:
 	void equalRequestsKeepInsertionOrder();
 	void mostRequestedComesFirst();
 	void requestsAfterPushAreAccounted();
+	void staleRequestsComeAfterRecentOnes();
 	void destroyedTexturesAreDropped();
 	void removeAndHighestCount();
 	void priorityFloorOnlyAfterSpentBudget();

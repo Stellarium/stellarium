@@ -139,6 +139,11 @@ public:
 	//! StelTextureMgr decodes and uploads textures with the highest count first.
 	unsigned getBindRequestCount() const { return bindRequestCount.load(std::memory_order_relaxed); }
 
+	//! Return the number of the frame (counted by StelTextureMgr) of the last call to bind() counted by
+	//! getBindRequestCount(), or 0 if there was none. StelTextureMgr gives precedence to the textures asked
+	//! for lately: those that were asked for often but have left the view do not delay the others.
+	quint64 getLastBindRequestFrame() const { return lastBindRequestFrame.load(std::memory_order_relaxed); }
+
 signals:
 	//! Emitted when the texture is ready to be bind(), i.e. when downloaded, imageLoading and	glLoading is over
 	//! or when an error occurred and the texture will never be available
@@ -237,6 +242,10 @@ private:
 
 	//! Number of calls to bind() that returned false while the texture was still loading.
 	std::atomic<unsigned> bindRequestCount{0};
+	//! Frame of the last of these calls (see getLastBindRequestFrame())
+	std::atomic<quint64> lastBindRequestFrame{0};
+	//! Count a call to bind() that returns false while the texture is still loading.
+	void countBindRequest();
 
 	//! Decoding job waiting in the StelTextureMgr queue for a free loader thread.
 	//! Only accessed with StelTextureMgr::decodeMutex locked.

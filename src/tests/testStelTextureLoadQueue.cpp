@@ -26,16 +26,18 @@ QTEST_GUILESS_MAIN(TestStelTextureLoadQueue)
 
 namespace
 {
-// Stands for StelTexture: only the bind request counter matters to the queue.
+// Stands for StelTexture: only the bind request counter and the frame of the last request matter to the queue.
 struct FakeTexture
 {
 	explicit FakeTexture(const QString& name) : name(name) {}
 	unsigned getBindRequestCount() const { return bindRequests; }
-	// What StelTexture::bind() does while the texture is not loaded yet
-	void bindFailed(unsigned times = 1) { bindRequests += times; }
+	quint64 getLastBindRequestFrame() const { return lastFrame; }
+	// What StelTexture::bind() does while the texture is not loaded yet, in frame number @p frame
+	void bindFailed(unsigned times = 1, quint64 frame = 0) { bindRequests += times; lastFrame = frame; }
 
 	QString name;
 	unsigned bindRequests = 0;
+	quint64 lastFrame = 0;
 };
 using FakeTextureSP = QSharedPointer<FakeTexture>;
 
@@ -96,6 +98,40 @@ void TestStelTextureLoadQueue::requestsAfterPushAreAccounted()
 	early->bindFailed(5);
 	QCOMPARE(queue.takeNext()->name, QString("early"));
 	QVERIFY(queue.takeNext().isNull());
+}
+
+void TestStelTextureLoadQueue::staleRequestsComeAfterRecentOnes()
+{
+	// A remote tile was in view from frame 1 to 100, then the view was panned. Its download finishes
+	// in frame 200, so it is queued with a high count from its time on screen, while the textures
+	// in view now, queued before, have lower counts.
+	StelTextureLoadQueue<FakeTexture> queue;
+	const auto inView = make("inView"), drawnLater = make("drawnLater"), leftView = make("leftView");
+	inView->bindFailed(3, 200);
+	// Drawn after the queue is served in the current frame: last asked for in the previous one
+	drawnLater->bindFailed(2, 199);
+	queue.push(inView);
+	queue.push(drawnLater);
+	leftView->bindFailed(100, 100);
+	queue.push(leftView);
+	// With the count only, leftView would go first.
+	QCOMPARE(drain(queue), QStringList({"inView", "drawnLater", "leftView"}));
+
+	// Among the textures asked for lately, the count still decides.
+	const auto a = make("a"), b = make("b");
+	a->bindFailed(1, 200);
+	b->bindFailed(5, 200 - StelTextureLoadQueue<FakeTexture>::recentFrames);
+	queue.push(a);
+	queue.push(b);
+	QCOMPARE(drain(queue), QStringList({"b", "a"}));
+
+	// One frame more and it is stale, whatever its count.
+	const auto fresh = make("fresh"), stale = make("stale");
+	stale->bindFailed(50, 200 - StelTextureLoadQueue<FakeTexture>::recentFrames - 1);
+	fresh->bindFailed(1, 200);
+	queue.push(stale);
+	queue.push(fresh);
+	QCOMPARE(drain(queue), QStringList({"fresh", "stale"}));
 }
 
 void TestStelTextureLoadQueue::destroyedTexturesAreDropped()

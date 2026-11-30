@@ -235,7 +235,7 @@ bool StelTexture::bind(uint slot)
 		if(budgetExceeded || !textureMgr->uploadScheduler.isUploadTurn(*this))
 		{
 			textureMgr->uploadScheduler.defer(sharedFromThis(), budgetExceeded);
-			++bindRequestCount;
+			countBindRequest();
 			return false;
 		}
 		gl = QOpenGLContext::currentContext()->functions();
@@ -256,8 +256,15 @@ bool StelTexture::bind(uint slot)
 		if (errorOccured)
 			return false;
 	}
-	++bindRequestCount;
+	countBindRequest();
 	return false;
+}
+
+void StelTexture::countBindRequest()
+{
+	++bindRequestCount;
+	if (textureMgr)
+		lastBindRequestFrame.store(textureMgr->frameNumber, std::memory_order_relaxed);
 }
 
 void StelTexture::waitForLoaded()

@@ -120,6 +120,8 @@ private:
 
 	//! Decides which decoded textures StelTexture::bind() may upload to OpenGL (see StelTexture::getBindRequestCount())
 	StelTextureUploadScheduler<StelTexture> uploadScheduler;
+	//! Number of the current frame, starting at 1 (see StelTexture::getLastBindRequestFrame())
+	quint64 frameNumber = 1;
 
 	StelTextureSP lookupCache(const QString& file);
 	typedef QMap<QString,QWeakPointer<StelTexture> > TexCache;

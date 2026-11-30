@@ -184,6 +184,7 @@ void StelTextureMgr::onFrameFinished()
 {
 	totalLoadTimeTaken = 0;
 	uploadScheduler.frameFinished();
+	++frameNumber;
 }
 
 void StelTextureMgr::queueDecode(const StelTextureSP& tex, std::function<StelTexture::GLData()>&& job)

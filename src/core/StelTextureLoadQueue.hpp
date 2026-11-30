@@ -33,14 +33,24 @@
 //! failed bind() calls, i.e. the texture that drawing code has asked for most often while it was
 //! not yet available. Textures that are in view are bound every frame, so they overtake textures
 //! that were asked for once and then went out of view. Ties are resolved in insertion order.
+//! Only the textures asked for lately compete on their count: a texture last asked for more than
+//! recentFrames frames before the most recently asked for queued texture comes after all of those
+//! that were asked for lately, so that what has been in view for long, and then left it (e.g. after
+//! a pan), does not delay what is in view now.
 //! The priority is read when an entry is taken, so bind() calls made after push() are accounted for.
 //! Entries are held by weak pointers: textures destroyed while queued are silently dropped.
 //! This class is not thread-safe.
-//! @tparam T a type providing <tt>unsigned getBindRequestCount() const</tt>, normally StelTexture.
+//! @tparam T a type providing <tt>unsigned getBindRequestCount() const</tt> and
+//! <tt>quint64 getLastBindRequestFrame() const</tt>, normally StelTexture.
 template<typename T>
 class StelTextureLoadQueue
 {
 public:
+	//! How many frames old the last request of a texture may be for it to count as recent.
+	//! Textures in view are bound every frame; when the queue is served, those drawn after
+	//! that in the current frame were last asked for in the previous one.
+	static constexpr quint64 recentFrames = 2;
+
 	void push(const QSharedPointer<T>& tex) { entries.append(tex); }
 
 	bool isEmpty() const { return entries.isEmpty(); }
@@ -63,13 +73,13 @@ public:
 		}
 	}
 
-	//! Remove and return the queued texture with the highest bind request count.
+	//! Remove and return the queued texture with the highest bind request count among those asked for lately.
 	//! @return a null pointer if no live texture is queued.
 	QSharedPointer<T> takeNext()
 	{
-		QSharedPointer<T> best;
-		qsizetype bestIndex = -1;
-		unsigned bestCount = 0;
+		QList<QSharedPointer<T>> live;
+		live.reserve(entries.size());
+		quint64 newestFrame = 0;
 		for (qsizetype i = 0; i < entries.size(); )
 		{
 			const QSharedPointer<T> tex = entries[i].toStrongRef();
@@ -78,14 +88,27 @@ public:
 				entries.removeAt(i);
 				continue;
 			}
+			newestFrame = qMax(newestFrame, tex->getLastBindRequestFrame());
+			live.append(tex);
+			++i;
+		}
+
+		QSharedPointer<T> best;
+		qsizetype bestIndex = -1;
+		bool bestRecent = false;
+		unsigned bestCount = 0;
+		for (qsizetype i = 0; i < live.size(); ++i)
+		{
+			const QSharedPointer<T>& tex = live[i];
+			const bool recent = tex->getLastBindRequestFrame() + recentFrames >= newestFrame;
 			const unsigned count = tex->getBindRequestCount();
-			if (!best || count > bestCount)
+			if (!best || (recent && !bestRecent) || (recent == bestRecent && count > bestCount))
 			{
 				best = tex;
 				bestIndex = i;
+				bestRecent = recent;
 				bestCount = count;
 			}
-			++i;
 		}
 		if (best)
 			entries.removeAt(bestIndex);
