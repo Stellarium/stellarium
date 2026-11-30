@@ -483,3 +483,23 @@ QString Asterism::getInfoString(const StelCore *core, const InfoStringGroup &fla
 	return str;
 }
 
+StelObjectP Asterism::getBrightestStarInAsterism(void) const
+{
+	if (asterism.empty())
+		return nullptr;
+
+	float maxMag = 99.f;
+	StelObjectP brightest;
+	// maybe the brightest star has always odd index,
+	// so check all segment endpoints:
+	for (auto &obj: std::as_const(asterism))
+	{
+		const float Mag = obj->getVMagnitude(Q_NULLPTR);
+		if (Mag < maxMag)
+		{
+			brightest = obj;
+			maxMag = Mag;
+		}
+	}
+	return brightest;
+}

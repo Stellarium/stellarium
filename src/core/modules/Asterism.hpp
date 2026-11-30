@@ -82,6 +82,12 @@ public:
 	//! Draw the asterism name
 	void drawName(const Vec3d &xyName, StelPainter& sPainter) const;
 
+	//! Get the brightest star/object in an Asterism.
+	//! Checks all stars/objects which make up the asterism lines, and returns
+	//! a pointer to the one with the brightest apparent magnitude.
+	//! @return a pointer to the brightest star/object
+	StelObjectP getBrightestStarInAsterism(void) const;
+
 	//! Get the translated name for the Asterism.
 	QString getNameI18n() const override {return culturalName.translatedI18n;}
 	//! Get the English name for the Asterism.
