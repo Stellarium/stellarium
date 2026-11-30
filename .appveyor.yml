@@ -26,7 +26,6 @@ environment:
   tidyURL: https://github.com/htacg/tidy-html5/releases/download/5.8.0/tidy-5.8.0-win64.zip
   tidyBaseName: tidy-5.8.0-win64
   QT6_VERSION: 6.12.1
-  QTWEBENGINE_VERSION: 6.140.0
   matrix:
   - BUILD_NAME: Win64 Qt6.12
     APPVEYOR_BUILD_WORKER_IMAGE: Visual Studio 2022
@@ -66,7 +65,7 @@ environment:
     APPVEYOR_BUILD_WORKER_IMAGE: Visual Studio 2022
     VSPATH: C:\Program Files\Microsoft Visual Studio\2022\Community\SDK\ScopeCppSDK\vc15\VC\bin
     QT_VERSION_MAJOR: 6
-    QT_ARCH: win64_msvc2022_arm64
+    QT_ARCH: win64_msvc2022_arm64_cross_compiled
     QT_BASEDIR: C:\Qt\6.12.1\msvc2022_arm64
     QT_HOSTDIR: C:\Qt\6.12.1\msvc2022_64
     CMAKE_GENERATOR: Visual Studio 17 2022
@@ -90,14 +89,13 @@ before_build:
   # Install Qt 6.12 LTS + decoupled Qt WebEngine 6.140 extension via aqtinstall
   - ps: |
       if ($env:QT_VERSION_MAJOR -eq "6") {
-        C:\Python312-x64\python.exe -m pip install --upgrade aqtinstall
-        $aqt = "C:\Python312-x64\Scripts\aqt.exe"
-        $qtModules = @("qtcharts", "qtpositioning", "qtserialport", "qtmultimedia", "qtimageformats", "qtwebchannel", "qtspeech")
-        if ($env:QT_ARCH -eq "win64_msvc2022_arm64") {
-          & $aqt install-qt windows desktop $env:QT6_VERSION win64_msvc2022_64 -O C:\Qt
+        $env:PATH = "C:\Python312-x64\Scripts;$env:PATH"
+        C:\Python312-x64\python.exe -m pip install --no-warn-script-location --upgrade "git+https://github.com/miurahr/aqtinstall.git"
+        $qtModules = @("qtcharts", "qtpositioning", "qtserialport", "qtmultimedia", "qtimageformats", "qtwebchannel", "qtspeech", "qtwebengine@6.140.0")
+        if ($env:QT_ARCH -eq "win64_msvc2022_arm64_cross_compiled") {
+          aqt install-qt windows desktop $env:QT6_VERSION win64_msvc2022_64 -O C:\Qt
         }
-        & $aqt install-qt windows desktop $env:QT6_VERSION $env:QT_ARCH -O C:\Qt -m $qtModules
-        & $aqt install-qt windows desktop $env:QTWEBENGINE_VERSION $env:QT_ARCH -O C:\Qt -m qtwebengine
+        aqt install-qt windows desktop $env:QT6_VERSION $env:QT_ARCH -O C:\Qt -m $qtModules
       }
 
   - ps: $env:BITS=64
