@@ -787,6 +787,115 @@ void TestComputations::testInterpolation()
 		 qPrintable(QString("Interpol5 returned %1, not %2").arg(QString::number(i5, 'g', 7).arg(QString::number(res5, 'g', 7)))));
 }
 
+//! Width of a rendered line in half-em columns, HTML markup is ignored.
+static int visibleColumns(const QString& line)
+{
+	int columns = 0;
+	bool inMarkup = false;
+	for (const QChar c : line)
+	{
+		if (inMarkup)
+		{
+			if (c == QLatin1Char('>'))
+				inMarkup = false;
+			continue;
+		}
+		if (c == QLatin1Char('<'))
+		{
+			inMarkup = true;
+			continue;
+		}
+		const ushort u = static_cast<ushort>(c.unicode());
+		columns += (u >= 0x2E80 && u <= 0xA4CF) ? 2 : 1;
+	}
+	return columns;
+}
+
+//! First character of @p line which is not part of an HTML tag.
+static QChar firstVisibleChar(const QString& line)
+{
+	bool inMarkup = false;
+	for (const QChar c : line)
+	{
+		if (inMarkup)
+		{
+			if (c == QLatin1Char('>'))
+				inMarkup = false;
+			continue;
+		}
+		if (c == QLatin1Char('<'))
+		{
+			inMarkup = true;
+			continue;
+		}
+		return c;
+	}
+	return QChar();
+}
+
+void TestComputations::testWrapText()
+{
+	const int limit = 52;
+
+	// Text of space-separated scripts must keep the historical line breaking.
+	QCOMPARE(StelUtils::wrapText(QStringLiteral("one two three four five six seven eight nine ten eleven twelve"), limit),
+	         QStringLiteral(" one two three four five six seven eight nine ten<br />eleven twelve"));
+	QCOMPARE(StelUtils::wrapText(QStringLiteral("The constellation is best visible in the evening sky during winter months"), limit),
+	         QStringLiteral(" The constellation is best visible in the evening<br />sky during winter months"));
+
+	// A token longer than the limit has always been emitted on a line of its own without being
+	// broken inside, even though it overflows. This is the historical behaviour of the function
+	// and it must stay that way for scripts which are written with spaces.
+	QCOMPARE(StelUtils::wrapText(QStringLiteral("abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuv"), limit),
+	         QStringLiteral("<br />abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuv"));
+
+	// Text which fits is not touched at all.
+	QCOMPARE(StelUtils::wrapText(QStringLiteral("北斗七星"), limit), QStringLiteral("北斗七星"));
+
+	// CJK text contains no spaces, so it must be broken between characters.
+	const QString zh = QStringLiteral("猎户座腰带处的三颗恒星。该名称与“al-Jawza北角”、“al-Jawza南角”等星名皆源自沙特阿拉伯西部地区，被红海渔民广泛使用。");
+	QCOMPARE(StelUtils::wrapText(zh, limit),
+	         QStringLiteral("猎户座腰带处的三颗恒星。该名称与“al-Jawza北角”、“al-<br />Jawza南角”等星名皆源自沙特阿拉伯西部地区，被红海渔民<br />广泛使用。"));
+
+	// HTML markup must survive line breaking.
+	const QString html = QStringLiteral("<p>猎户座是最容易辨认的星座之一，<em>腰带三星</em>几乎排成一条直线，冬季夜空中非常醒目。</p>");
+	const QString wrapped = StelUtils::wrapText(html, limit);
+	QVERIFY2(wrapped.contains(QStringLiteral("<em>腰带三星</em>")), qPrintable(wrapped));
+	QVERIFY2(wrapped.startsWith(QStringLiteral("<p>")), qPrintable(wrapped));
+	QVERIFY2(wrapped.endsWith(QStringLiteral("</p>")), qPrintable(wrapped));
+
+	// Dashes and ellipses are written twice: the two marks must stay together and must not be
+	// moved to the beginning of a line. 25 ideographs take 50 columns, the narrow letter pushes
+	// the second mark of the pair across the line width.
+	QString filler;
+	for (int i = 0; i < 25; i++)
+		filler.append(QStringLiteral("星"));
+		for (const QString& pair : QStringList{QStringLiteral("——"), QStringLiteral("……")})
+		{
+			const QString pairWrapped = StelUtils::wrapText(filler + QStringLiteral("b") + pair + filler, limit);
+			QVERIFY2(pairWrapped.contains(QStringLiteral("b") + pair), qPrintable(pairWrapped));
+			QVERIFY2(!pairWrapped.contains(QStringLiteral("<br />") + pair), qPrintable(pairWrapped));
+		}
+
+	// Characters outside the BMP (emoji, rare ideographs) are stored as a surrogate pair and must
+	// not be torn apart by a line break either.
+	{
+		const QString astral = QString(QChar(0xD83D)) + QChar(0xDE00); // U+1F600, two code units
+		const QString astralWrapped = StelUtils::wrapText(filler + QStringLiteral("b") + astral + filler, limit);
+		QVERIFY2(astralWrapped.contains(QStringLiteral("b") + astral), qPrintable(astralWrapped));
+	}
+
+	// No line may be much wider than the limit and no line may start with punctuation.
+	const QStringList lines = wrapped.split(QStringLiteral("<br />"));
+	QVERIFY2(lines.size() > 1, qPrintable(wrapped));
+	for (const QString& line : lines)
+	{
+		QVERIFY2(visibleColumns(line) <= limit + 2,
+		         qPrintable(QStringLiteral("%1 columns in %2").arg(visibleColumns(line)).arg(line)));
+		QVERIFY2(!QStringLiteral("。，、；：？！）").contains(firstVisibleChar(line)), qPrintable(line));
+	}
+}
+
 void TestComputations::testIsWithin()
 {
 	int a = 1, b = 5, c = 8;
