@@ -37,8 +37,7 @@ TelescopeClientAlpaca::TelescopeClientAlpaca(const QString& name, const QString&
                                              TelescopeControl::Equinox eq, int slot)
 	: TelescopeClient(name, slot)
 	, mEquinox(eq)
-	, mInterpolatedPosition(1, 0, 0)
-	, mCurrentTargetPosition(1, 0, 0)
+	, mPosition(1, 0, 0)
 {
 	QString host;
 	int port = 0;
@@ -141,23 +140,18 @@ void TelescopeClientAlpaca::onStateUpdated()
 	}
 	else if (f == Frame::B1950 || f == Frame::J2050)
 		position = fixedEpochToJ2000(position, f);
-	mCurrentTargetPosition = position;
+	mPosition = position;
 }
 
 void TelescopeClientAlpaca::performCommunication()
 {
-	// No I/O here: this runs every frame. Just ease the reticle towards the last polled position.
-	mInterpolatedPosition = mInterpolatedPosition * 10 + mCurrentTargetPosition;
-	const double lq = mInterpolatedPosition.normSquared();
-	if (lq > 0.0)
-		mInterpolatedPosition *= (1.0 / std::sqrt(lq));
-	else
-		mInterpolatedPosition = mCurrentTargetPosition;
+	// Nothing to do per frame: polling runs on its own timer, and the marker shows the last polled
+	// position as is. Smoothing it would invent motion, e.g. a slew in from RA/Dec 0/0 after a connect.
 }
 
 Vec3d TelescopeClientAlpaca::getJ2000EquatorialPos(const StelCore*) const
 {
-	return mInterpolatedPosition;
+	return mPosition;
 }
 
 void TelescopeClientAlpaca::j2000ToDevice(const Vec3d& j2000Pos, double& ra, double& dec) const

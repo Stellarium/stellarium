@@ -72,8 +72,7 @@ private:
 	AlpacaDevice* mDevice = nullptr;
 	TelescopeControl::Equinox mEquinox;
 	bool mUseDeviceEqCoordType = true;
-	Vec3d mInterpolatedPosition;
-	Vec3d mCurrentTargetPosition;
+	Vec3d mPosition; //!< J2000, from the last poll; shown as is, without smoothing
 };
 
 #endif // TELESCOPECLIENTALPACA_HPP

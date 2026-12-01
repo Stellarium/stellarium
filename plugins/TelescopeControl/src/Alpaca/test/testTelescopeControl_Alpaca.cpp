@@ -23,6 +23,7 @@
 #include "AlpacaDevice.hpp"
 #include "FakeAlpacaServer.hpp"
 #include "TelescopeClientAlpaca.hpp"
+#include "StelUtils.hpp"
 
 class TestTelescopeControl_Alpaca : public QObject
 {
@@ -367,6 +368,25 @@ private slots:
 		server.responseDelayMs = 60000;
 		QTRY_VERIFY_WITH_TIMEOUT(!dev->isOnline(), 8000);
 		QVERIFY(dev->hasState());
+	}
+
+	void markerShowsThePolledPosition()
+	{
+		// After a (re)connect the marker must appear where the mount points, not slew in from RA/Dec 0/0.
+		FakeAlpacaServer server;
+		TelescopeClientAlpaca client(QStringLiteral("t"),
+		                             QStringLiteral("127.0.0.1:%1:0:false").arg(server.serverPort())); // J2000
+		QTRY_VERIFY_WITH_TIMEOUT(client.hasKnownPosition(), 3000);
+		auto expected = [](double raHours, double decDeg) {
+			Vec3d v;
+			StelUtils::spheToRect(raHours * M_PI / 12.0, decDeg * M_PI / 180.0, v);
+			return v;
+		};
+		QVERIFY((client.getJ2000EquatorialPos(nullptr) - expected(5.5, -5.25)).norm() < 1e-12);
+
+		server.props["rightascension"] = 6.0;
+		server.props["declination"] = 10.0;
+		QTRY_VERIFY_WITH_TIMEOUT((client.getJ2000EquatorialPos(nullptr) - expected(6.0, 10.0)).norm() < 1e-12, 3000);
 	}
 
 	void syncAndAbortAvailableBeforeCapabilitiesArrive()
