@@ -1,0 +1,316 @@
+/*
+ * Stellarium
+ * Copyright (C) 2026 KainanP
+ *
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Suite 500, Boston, MA  02110-1335, USA.
+ */
+
+#include "tests/testStelLoadingBarDebouncer.hpp"
+
+#include "StelLoadingBarDebouncer.hpp"
+#include "MultiLevelJsonBase.hpp"
+
+QTEST_GUILESS_MAIN(TestStelLoadingBarDebouncer)
+
+namespace
+{
+//! A layer whose loading progress is set by the test, through the same code as the sky image tiles.
+class FakeLayer : public MultiLevelJsonBase
+{
+public:
+	void draw(StelCore*, StelPainter&, float) override {}
+	//! Report the tiles in view and how many of them are not ready yet, as StelSkyImageTile::draw() does.
+	void setTiles(int tilesInView, int notReady) {updatePercent(tilesInView, notReady);}
+protected:
+	void loadFromQVariantMap(const QVariantMap&) override {}
+};
+
+//! A layer and its debouncer, driven by a clock the test controls.
+//! No event loop runs, so the debouncer's own timer never fires: the test polls instead.
+struct Fixture
+{
+	qint64 nowMs = 0;
+	FakeLayer layer;
+	StelLoadingBarDebouncer debouncer;
+	QSignalSpy shown;
+	QSignalSpy hidden;
+	QSignalSpy values;
+
+	Fixture()
+		: debouncer([this]{return nowMs;})
+		, shown(&debouncer, &StelLoadingBarDebouncer::showBar)
+		, hidden(&debouncer, &StelLoadingBarDebouncer::hideBar)
+		, values(&debouncer, &StelLoadingBarDebouncer::barValueChanged)
+	{
+		debouncer.track(&layer);
+	}
+
+	//! Advance the clock to t ms and check the conditions, as the timer would.
+	void at(qint64 t)
+	{
+		nowMs = t;
+		debouncer.poll();
+	}
+
+	//! Advance the clock to t ms, where the layer draws 100 tiles, p of them loaded.
+	//! p = 100 ends the load.
+	void progress(qint64 t, int p)
+	{
+		tiles(t, 100, 100-p);
+	}
+
+	//! Advance the clock to t ms, where the layer draws tilesInView tiles, notReady of them not loaded yet.
+	void tiles(qint64 t, int tilesInView, int notReady)
+	{
+		nowMs = t;
+		layer.setTiles(tilesInView, notReady);
+	}
+};
+}
+
+void TestStelLoadingBarDebouncer::noBarForShortLoads()
+{
+	Fixture f;
+	// A load that ends before 0.5 s, even if slow and below 50% for most of it
+	f.progress(0, 10);
+	QVERIFY(f.debouncer.isLoading());
+	f.progress(200, 20);
+	f.at(300);
+	f.progress(450, 40);
+	f.at(499);
+	f.progress(499, 100);
+	QVERIFY(!f.debouncer.isLoading());
+	f.at(600);
+	f.at(5000);
+	// Many short loads in a row, like the on-demand loads while panning
+	for (int i = 0; i < 20; ++i)
+	{
+		const qint64 start = 10000 + 300*i;
+		f.progress(start, 10);
+		f.at(start + 100);
+		f.progress(start + 200, 30);
+		f.progress(start + 250, 100);
+		f.at(start + 299);
+	}
+	QCOMPARE(f.shown.count(), 0);
+	QCOMPARE(f.hidden.count(), 0);
+}
+
+void TestStelLoadingBarDebouncer::barForSlowLoads()
+{
+	Fixture f;
+	f.progress(0, 5);
+	f.progress(250, 8);
+	f.at(400);
+	f.at(499);
+	QCOMPARE(f.shown.count(), 0);
+	// Below 50%, and the remaining time is about (100-8)*500/(8-5) ms = 15 s
+	f.at(500);
+	QCOMPARE(f.shown.count(), 1);
+	QCOMPARE(f.shown.at(0).at(0).toInt(), 8);
+	QVERIFY(f.debouncer.isBarShown());
+	// A shown bar follows the progress, even past 50%, and is not shown twice
+	f.progress(800, 20);
+	f.progress(2000, 70);
+	f.at(2100);
+	QCOMPARE(f.shown.count(), 1);
+	QCOMPARE(f.values.count(), 2);
+	QCOMPARE(f.values.at(1).at(0).toInt(), 70);
+	QCOMPARE(f.hidden.count(), 0);
+}
+
+void TestStelLoadingBarDebouncer::barForStalledLoads()
+{
+	Fixture f;
+	// No progress since the start: the remaining time can't be estimated, which does not prevent the bar
+	f.progress(0, 10);
+	f.at(499);
+	QCOMPARE(f.shown.count(), 0);
+	QCOMPARE(f.debouncer.estimateRemainingMs(), -1);
+	f.at(500);
+	QCOMPARE(f.shown.count(), 1);
+	QCOMPARE(f.shown.at(0).at(0).toInt(), 10);
+
+	// Progress that dropped (more tiles came into view) counts as stalled too
+	Fixture g;
+	g.progress(0, 40);
+	g.progress(300, 20);
+	g.at(500);
+	QCOMPARE(g.shown.count(), 1);
+}
+
+void TestStelLoadingBarDebouncer::noLateBarPastHalfway()
+{
+	Fixture f;
+	// Already past 50% when the delay expires: no bar for the rest of this load, even if it stalls
+	f.progress(0, 30);
+	f.progress(400, 60);
+	f.at(500);
+	f.at(1000);
+	f.at(10000);
+	f.progress(10500, 100);
+	// A load that starts past 50% and stalls
+	f.progress(20000, 55);
+	f.at(20500);
+	f.at(30000);
+	// Exactly 50% is not below 50%
+	f.progress(30000, 100);
+	f.progress(40000, 50);
+	f.at(40500);
+	f.at(50000);
+	QCOMPARE(f.shown.count(), 0);
+	QCOMPARE(f.hidden.count(), 0);
+}
+
+void TestStelLoadingBarDebouncer::noBarWhenAboutToFinish()
+{
+	Fixture f;
+	// Below 50%, but the remaining time is about (100-45)*500/(45-2) ms = 640 ms, less than 2 s
+	f.progress(0, 2);
+	f.progress(500, 45);
+	QVERIFY(f.debouncer.estimateRemainingMs() > 0);
+	QVERIFY(f.debouncer.estimateRemainingMs() <= StelLoadingBarDebouncer::MinRemainingMs);
+	f.at(500);
+	f.progress(700, 49);
+	f.at(800);
+	f.progress(1100, 100);
+	f.at(2000);
+	QCOMPARE(f.shown.count(), 0);
+	QCOMPARE(f.hidden.count(), 0);
+}
+
+void TestStelLoadingBarDebouncer::barHidesAtCompletion()
+{
+	Fixture f;
+	f.progress(0, 10);
+	f.at(300);
+	QCOMPARE(f.shown.count(), 0);
+	f.at(600);
+	QCOMPARE(f.shown.count(), 1);
+	f.progress(3000, 100);
+	QCOMPARE(f.hidden.count(), 1);
+	QVERIFY(!f.debouncer.isBarShown());
+	QVERIFY(!f.debouncer.isLoading());
+	f.at(4000);
+	// The next load starts over: a short one shows nothing, and ending it hides nothing
+	f.progress(5000, 10);
+	f.at(5300);
+	f.progress(5400, 100);
+	f.at(6000);
+	QCOMPARE(f.shown.count(), 1);
+	QCOMPARE(f.hidden.count(), 1);
+}
+
+void TestStelLoadingBarDebouncer::percentReportedForEachLoad()
+{
+	FakeLayer layer;
+	QSignalSpy percents(&layer, &StelSkyLayer::percentLoadedChanged);
+	layer.setTiles(10, 6);
+	layer.setTiles(10, 0);
+	// A new load at the percentage where the previous one stopped reporting
+	layer.setTiles(10, 6);
+	QCOMPARE(percents.count(), 2);
+	QCOMPARE(percents.at(1).at(0).toInt(), 40);
+
+	Fixture f;
+	f.progress(0, 40);
+	f.progress(100, 100);
+	f.progress(200, 40);
+	QCOMPARE(f.debouncer.getPercent(), 40);
+}
+
+void TestStelLoadingBarDebouncer::percentIsLoadedFraction()
+{
+	FakeLayer layer;
+	QSignalSpy states(&layer, &StelSkyLayer::loadingStateChanged);
+	QSignalSpy percents(&layer, &StelSkyLayer::percentLoadedChanged);
+	// Nothing in view, or everything ready: no load
+	layer.setTiles(0, 0);
+	layer.setTiles(8, 0);
+	QCOMPARE(states.count(), 0);
+	QCOMPARE(percents.count(), 0);
+	// A load starts with none of the 8 tiles in view ready: it runs, at 0%
+	layer.setTiles(8, 8);
+	QCOMPARE(states.count(), 1);
+	QCOMPARE(states.at(0).at(0).toBool(), true);
+	QCOMPARE(percents.count(), 1);
+	QCOMPARE(percents.at(0).at(0).toInt(), 0);
+	layer.setTiles(8, 6);
+	QCOMPARE(percents.at(1).at(0).toInt(), 25);
+	layer.setTiles(8, 1);
+	QCOMPARE(percents.at(2).at(0).toInt(), 87);
+	// More tiles came into view: the progress drops
+	layer.setTiles(16, 9);
+	QCOMPARE(percents.at(3).at(0).toInt(), 43);
+	QCOMPARE(states.count(), 1);
+	// All ready: the load ends, and no 100% is reported
+	layer.setTiles(16, 0);
+	QCOMPARE(states.count(), 2);
+	QCOMPARE(states.at(1).at(0).toBool(), false);
+	QCOMPARE(percents.count(), 4);
+	// The view emptied during a load: it ends too
+	layer.setTiles(4, 4);
+	layer.setTiles(0, 0);
+	QCOMPARE(states.count(), 4);
+	QCOMPARE(states.at(3).at(0).toBool(), false);
+}
+
+void TestStelLoadingBarDebouncer::barForLoadsStartingAtZero()
+{
+	Fixture f;
+	// A remote survey: none of the 12 tiles in view is ready for a while, then they arrive slowly
+	f.tiles(0, 12, 12);
+	QVERIFY(f.debouncer.isLoading());
+	QCOMPARE(f.debouncer.getPercent(), 0);
+	f.at(499);
+	QCOMPARE(f.shown.count(), 0);
+	f.at(500);
+	QCOMPARE(f.shown.count(), 1);
+	QCOMPARE(f.shown.at(0).at(0).toInt(), 0);
+	f.tiles(3000, 12, 3);
+	QCOMPARE(f.values.count(), 1);
+	QCOMPARE(f.values.at(0).at(0).toInt(), 75);
+	f.tiles(4000, 12, 0);
+	QCOMPARE(f.hidden.count(), 1);
+}
+
+void TestStelLoadingBarDebouncer::etaCountsRemainingPercent()
+{
+	Fixture f;
+	// 0% to 40% in 1 s: (100-40)*1000/40 = 1.5 s remain, under 2 s (counting from 0% would give 2.5 s)
+	f.tiles(0, 100, 100);
+	f.progress(1000, 40);
+	QCOMPARE(f.debouncer.estimateRemainingMs(), 1500);
+	f.at(1100);
+	f.progress(1500, 100);
+	QCOMPARE(f.shown.count(), 0);
+}
+
+void TestStelLoadingBarDebouncer::barShownByTimerWhenStalled()
+{
+	// Real clock and event loop: a load stuck at 0% reports nothing more, so only the timer can show the bar
+	FakeLayer layer;
+	StelLoadingBarDebouncer debouncer;
+	debouncer.track(&layer);
+	QSignalSpy shown(&debouncer, &StelLoadingBarDebouncer::showBar);
+	QSignalSpy hidden(&debouncer, &StelLoadingBarDebouncer::hideBar);
+	layer.setTiles(10, 10);
+	QVERIFY(debouncer.isLoading());
+	QCOMPARE(shown.count(), 0);
+	QTRY_COMPARE_WITH_TIMEOUT(shown.count(), 1, 3000);
+	QCOMPARE(shown.at(0).at(0).toInt(), 0);
+	layer.setTiles(10, 0);
+	QCOMPARE(hidden.count(), 1);
+}

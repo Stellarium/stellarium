@@ -378,7 +378,8 @@ void MultiLevelJsonBase::deleteUnusedSubTiles()
 
 void MultiLevelJsonBase::updatePercent(int tot, int toBeLoaded)
 {
-	if (tot+toBeLoaded==0)
+	// Loading means that some of the tiles in view are not ready yet
+	if (tot<=0 || toBeLoaded<=0)
 	{
 		if (loadingState==true)
 		{
@@ -388,24 +389,15 @@ void MultiLevelJsonBase::updatePercent(int tot, int toBeLoaded)
 		return;
 	}
 
-	const int p = qBound(0, static_cast<int>(100.f*tot/(tot+toBeLoaded)), 100);
-	if (p==100 || p==0)
+	if (loadingState==false)
 	{
-		if (loadingState==true)
-		{
-			loadingState=false;
-			emit loadingStateChanged(false);
-		}
-		return;
+		loadingState=true;
+		// Report the first percentage of each load, even if the previous load reported the same one
+		lastPercent=-1;
+		emit loadingStateChanged(true);
 	}
-	else
-	{
-		if (loadingState==false)
-		{
-			loadingState=true;
-			emit loadingStateChanged(true);
-		}
-	}
+	// The percentage of the tiles in view which are already loaded: 0 when a load starts
+	const int p = qBound(0, static_cast<int>(100.f*(tot-toBeLoaded)/tot), 100);
 	if (p==lastPercent)
 		return;
 	lastPercent=p;

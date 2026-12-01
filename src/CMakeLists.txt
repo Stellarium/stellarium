@@ -127,6 +127,8 @@ SET(stellarium_lib_SRCS
      core/StelActionMgr.hpp
      core/StelActionMgr.cpp
      core/StelProgressController.hpp
+     core/StelLoadingBarDebouncer.hpp
+     core/StelLoadingBarDebouncer.cpp
      core/StelPropertyMgr.hpp
      core/StelPropertyMgr.cpp
      core/StelOBJ.hpp
@@ -826,6 +828,16 @@ IF(ENABLE_TESTING)
      ADD_DEPENDENCIES(buildTests testStelSphericalIndex)
      ADD_TEST(testStelSphericalIndex testStelSphericalIndex)
      SET_TARGET_PROPERTIES(testStelSphericalIndex PROPERTIES FOLDER "src/tests")
+
+     SET(tests_testStelLoadingBarDebouncer_SRCS
+          tests/testStelLoadingBarDebouncer.hpp
+          tests/testStelLoadingBarDebouncer.cpp
+     )
+     ADD_EXECUTABLE(testStelLoadingBarDebouncer ${tests_testStelLoadingBarDebouncer_SRCS})
+     TARGET_LINK_LIBRARIES(testStelLoadingBarDebouncer ${TESTS_LIBRARIES})
+     ADD_DEPENDENCIES(buildTests testStelLoadingBarDebouncer)
+     ADD_TEST(testStelLoadingBarDebouncer testStelLoadingBarDebouncer)
+     SET_TARGET_PROPERTIES(testStelLoadingBarDebouncer PROPERTIES FOLDER "src/tests")
 
      SET(tests_testStelJsonParser_SRCS
           tests/testStelJsonParser.hpp
