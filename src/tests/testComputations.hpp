@@ -49,6 +49,7 @@ private slots:
 	void testSign();
 	void testInterpolation();
 	void testIsWithin();
+	void testWrapText();
 };
 
 #endif // _TESTCOMPUTATIONS_HPP

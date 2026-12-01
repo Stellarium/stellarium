@@ -1699,33 +1699,198 @@ QString narrateDecimal(double num, int decimals)
 	return numStr;
 }
 
-//! The method to splitting the text by substrings by some limit of string length
+namespace
+{
+//! Width of a single UTF-16 code unit in columns of half an em.
+//! CJK ideographs, kana, hangul and full-width forms are about twice as wide as Latin
+//! characters, so a 52-column line of CJK text is as wide as a 104-character Latin line.
+int glyphColumns(const QChar c)
+{
+	const ushort u = static_cast<ushort>(c.unicode());
+	if (u < 0x1100) // Latin, Greek, Cyrillic, Hebrew, Arabic, ...
+		return 1;
+	if ((u <= 0x115F) ||                // Hangul Jamo
+	    (u >= 0x2E80 && u <= 0xA4CF) || // CJK radicals, Kana, CJK ideographs, Yi
+	    (u >= 0xAC00 && u <= 0xD7A3) || // Hangul syllables
+	    (u >= 0xF900 && u <= 0xFAFF) || // CJK compatibility ideographs
+	    (u >= 0xFE30 && u <= 0xFE6F) || // CJK compatibility forms
+	    (u >= 0xFF00 && u <= 0xFF60) || // Full-width forms
+	    (u >= 0xFFE0 && u <= 0xFFE6))
+		return 2;
+	return 1;
+}
+
+//! @return the width of @p text in columns. For space-separated scripts this is identical
+//! to QString::length(), which keeps the line breaking of those scripts unchanged.
+int textColumns(const QString& text)
+{
+	int columns = 0;
+	for (const QChar c : text)
+		columns += glyphColumns(c);
+	return columns;
+}
+
+//! @return true if @p text contains characters of a script which is written without spaces.
+bool containsWideGlyphs(const QString& text)
+{
+	for (const QChar c : text)
+	{
+		if (glyphColumns(c) > 1)
+			return true;
+	}
+	return false;
+}
+
+//! @return true if @p c must not start a line (CJK line breaking rules).
+bool forbiddenAtLineStart(const QChar c)
+{
+	switch (c.unicode())
+	{
+		case 0x2014: case 0x201D: case 0x2026: case 0x3001: case 0x3002: case 0x3009: case 0x300B:
+		case 0x300D: case 0x300F: case 0x3011: case 0x3015: case 0x3019:
+		case 0x301B: case 0x301F: case 0xFF01: case 0xFF09: case 0xFF0C:
+		case 0xFF0E: case 0xFF1A: case 0xFF1B: case 0xFF1F:
+			return true;
+		default:
+			return false;
+	}
+}
+
+//! @return true if @p c must not end a line (CJK line breaking rules).
+bool forbiddenAtLineEnd(const QChar c)
+{
+	switch (c.unicode())
+	{
+		case 0x2018: case 0x201C: case 0x3008: case 0x300A: case 0x300C:
+		case 0x300E: case 0x3010: case 0x3014: case 0x3018: case 0x301A:
+		case 0x301D: case 0xFF08:
+			return true;
+		default:
+			return false;
+	}
+}
+
+//! @return true if @p c is a punctuation mark which is normally written twice in CJK typography
+//! (em dash, ellipsis, exclamation and question mark), so that the two marks must not be
+//! separated by a line break.
+bool writtenInPairs(const QChar c)
+{
+	switch (c.unicode())
+	{
+		case 0x2014: // em dash, doubled in CJK text
+		case 0x2026: // horizontal ellipsis, doubled in CJK text
+		case 0xFF01: // fullwidth exclamation mark
+		case 0xFF1F: // fullwidth question mark
+			return true;
+		default:
+			return false;
+	}
+}
+
+//! Insert line breaks into a token which is longer than @p limit and contains wide glyphs.
+//! HTML tags and entities are copied verbatim and are never split.
+//! @param lastLineColumns receives the width of the last, unterminated line.
+QString breakWideToken(const QString& token, const int limit, int& lastLineColumns)
+{
+	const QLatin1String br("<br />");
+	QString out;
+	out.reserve(token.size() + 16);
+	int columns = 0;
+	int previousPosition = -1; // position of the last visible character in @p out
+	int previousColumns = 0;
+	QChar previousChar; // last visible character, markup does not update it
+	bool previousIsOpening = false;
+
+	for (int i = 0; i < token.size(); ++i)
+	{
+		const QChar c = token.at(i);
+		if (c == QLatin1Char('<') || c == QLatin1Char('&'))
+		{
+			const QChar terminator = (c == QLatin1Char('<')) ? QLatin1Char('>') : QLatin1Char(';');
+			int end = i + 1;
+			while (end < token.size() && token.at(end) != terminator && end - i < 32)
+				++end;
+			if (end < token.size()) // complete markup: copy verbatim, it takes no columns
+			{
+				for (int k = i; k <= end; ++k)
+					out.append(token.at(k));
+				i = end;
+				continue;
+			}
+		}
+
+		const int w = glyphColumns(c);
+		// Do not split a pair of dashes or ellipsis dots between its two characters.
+		const bool splitsPair = (c == previousChar) && writtenInPairs(c);
+		// A surrogate pair encodes one character (emoji and other astral characters), so a line
+		// break must never fall between its two halves. Both halves count one column each, which
+		// matches the width such a character occupies on screen.
+		const bool splitsSurrogatePair = c.isLowSurrogate() && previousChar.isHighSurrogate();
+		if (columns > 0 && columns + w > limit && !forbiddenAtLineStart(c) && !splitsPair && !splitsSurrogatePair)
+		{
+			// Do not leave an opening bracket or quote at the end of a line.
+			if (previousIsOpening)
+			{
+				out.insert(previousPosition, br);
+				columns = previousColumns;
+			}
+			else
+			{
+				out.append(br);
+				columns = 0;
+			}
+		}
+
+		previousPosition = out.size();
+		previousColumns = w;
+		previousChar = c;
+		previousIsOpening = forbiddenAtLineEnd(c);
+		out.append(c);
+		columns += w;
+	}
+	lastLineColumns = columns;
+	return out;
+}
+} // namespace
+
+//! Insert explicit line breaks, see the description in StelUtils.hpp
 QString wrapText(const QString& s, const int limit)
 {
-	//static const uint32_t RLM32=U'\U0000200f'; // Right-Left-marker (starting Arab/Hebrew)
-	//static const uint32_t LRM32=U'\U0000200e'; // Left-right-marker
-	//static const uint32_t ZWS32=U'\U0000200b'; // Zero-width space
 	//static const QString LRM{"\u200e"}; // left-to-right mark: zero-width char
 	//static const QString RLM{"\u200f"}; // right-to-left mark: right to left zero-width non-Arabic char
 	static const QString ZWS{"\u200b"}; // zero-width space (we use them to combine cultural label groups)
 
 	QString result = "";
-	if (s.length()<=limit)
+	if (textColumns(s)<=limit)
 		result = s;
 	else
 	{
-		QString prepare = "";
-		const QStringList data = s.contains(ZWS) ? s.split(ZWS) : s.split(" ");
+		int lastLineColumns = 0; // columns already used on the current output line
+		const QStringList data = s.contains(ZWS) ? s.split(ZWS) : s.split(QLatin1Char(' '));
 		for (int i = 0; i<data.size(); i++)
 		{
-			prepare.append(QString(" %1").arg(data.at(i)));
-			if (prepare.length() >= limit)
+			const QString token = data.at(i);
+			const int columns = textColumns(token);
+			if (containsWideGlyphs(token) && columns>limit)
 			{
-				result.append(QString("<br />%1").arg(data.at(i)));
-				prepare = "";
+				// Text in CJK scripts has no spaces to break at, so the token itself must be split.
+				// Note that the break positions below are computed on the visible text only, i.e.
+				// HTML markup does not consume any columns.
+				if (!result.isEmpty())
+					result.append(QLatin1String("<br />"));
+				result.append(breakWideToken(token, limit, lastLineColumns));
+				lastLineColumns += 1; // account for the implied separator
+			}
+			else if (lastLineColumns + 1 + columns >= limit)
+			{
+				result.append(QLatin1String("<br />")).append(token);
+				lastLineColumns = 0;
 			}
 			else
-				result.append(QString(" %1").arg(data.at(i)));
+			{
+				result.append(QLatin1Char(' ')).append(token);
+				lastLineColumns += 1 + columns;
+			}
 		}
 	}
 

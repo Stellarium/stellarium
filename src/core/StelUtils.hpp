@@ -702,7 +702,13 @@ namespace StelUtils
 	//! Convert days (float) to a time string ready for speech output
 	QString daysFloatToDHMSnarration(float days);
 
-	//! The method to splitting the text by substrings by some limit of string length
+	//! Insert explicit line breaks into a text which is displayed in the info panel.
+	//! Breaking is done at spaces. Tokens of scripts written without spaces (CJK) which are
+	//! longer than @p limit are additionally split between characters, while HTML markup is
+	//! never split.
+	//! @param s the text, may contain simple HTML markup like @c &lt;em&gt; or @c &lt;br/&gt;
+	//! @param limit approximate line length in columns of half an em, i.e. CJK characters
+	//!        count as two columns
 	QString wrapText(const QString& s, const int limit = 52);
 
 	//! Get Delta-T estimation for a given date.
