@@ -139,6 +139,18 @@ sudo dnf install cmake gcc graphviz doxygen gettext git \
                  qt5-qtcharts-devel qt5-qtwebengine-devel exiv2-devel
 ```
 
+#### openSUSE
+
+Note: These packages are for the Qt 6 build, which is the default.
+
+```
+sudo zypper install cmake gcc gcc-c++ make graphviz doxygen gettext git \
+                 qt6-base-devel qt6-charts-devel qt6-gui-private-devel qt6-linguist-devel \
+                 qt6-multimedia-devel qt6-multimediawidgets-devel qt6-positioning-devel \
+                 qt6-serialport-devel qt6-svg-devel qt6-tools-devel \
+                 qt6-webenginewidgets-devel libexiv2-devel
+```
+
 #### Linux with outdated Qt
 
 Stellarium tracks the recent Qt releases fairly closely and as such many Linux distribution repositories do 
