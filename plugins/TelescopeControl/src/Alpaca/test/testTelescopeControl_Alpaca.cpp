@@ -25,6 +25,10 @@
 #include "TelescopeClientAlpaca.hpp"
 #include "StelUtils.hpp"
 
+//! Upper bound for waiting on a connect, poll or command; QTRY/wait return as soon as it happens.
+//! Generous because CI runners can be slow (Haiku took over 3 s for a first connect).
+constexpr int WAIT_MS = 10000;
+
 class TestTelescopeControl_Alpaca : public QObject
 {
 	Q_OBJECT
@@ -43,7 +47,7 @@ private slots:
 		QSignalSpy ready(dev.data(), &AlpacaDevice::ready);
 		QSignalSpy updated(dev.data(), &AlpacaDevice::stateUpdated);
 		dev->start(50);
-		QVERIFY(updated.wait(3000));
+		QVERIFY(updated.wait(WAIT_MS));
 		QCOMPARE(ready.count(), 1);
 		QCOMPARE(dev->name(), QStringLiteral("Fake AM5"));
 		QCOMPARE(dev->equatorialSystem(), AlpacaDevice::EquatorialCoordinateType::Topocentric);
@@ -79,7 +83,7 @@ private slots:
 		QScopedPointer<AlpacaDevice> dev(makeDevice(server));
 		QSignalSpy ready(dev.data(), &AlpacaDevice::ready);
 		dev->start(50);
-		QVERIFY(ready.wait(3000));
+		QVERIFY(ready.wait(WAIT_MS));
 		QCOMPARE(server.count("PUT", "connected"), 1);
 		QVERIFY(server.props.value("connected").toBool());
 	}
@@ -91,7 +95,7 @@ private slots:
 		QScopedPointer<AlpacaDevice> dev(makeDevice(server));
 		QSignalSpy updated(dev.data(), &AlpacaDevice::stateUpdated);
 		dev->start(50);
-		QVERIFY(updated.wait(3000));
+		QVERIFY(updated.wait(WAIT_MS));
 		QVERIFY(!dev->usesDeviceState());
 		QCOMPARE(server.count("GET", "devicestate"), 0);
 		QVERIFY(server.count("GET", "rightascension") >= 1);
@@ -104,7 +108,7 @@ private slots:
 		QScopedPointer<AlpacaDevice> dev(makeDevice(server));
 		QSignalSpy ready(dev.data(), &AlpacaDevice::ready);
 		dev->start(10); // poll every 10 ms ...
-		QVERIFY(ready.wait(3000));
+		QVERIFY(ready.wait(WAIT_MS));
 		server.responseDelayMs = 300; // ... but each answer takes 300 ms
 		const int before = server.count("GET", "devicestate");
 		QTest::qWait(1000);
@@ -119,9 +123,9 @@ private slots:
 		QScopedPointer<AlpacaDevice> dev(makeDevice(server));
 		QSignalSpy ready(dev.data(), &AlpacaDevice::ready);
 		dev->start(100);
-		QVERIFY(ready.wait(3000));
+		QVERIFY(ready.wait(WAIT_MS));
 		dev->slewToCoordinates(10.684, 41.269);
-		QTRY_COMPARE_WITH_TIMEOUT(server.slews.size(), 1, 3000);
+		QTRY_COMPARE_WITH_TIMEOUT(server.slews.size(), 1, WAIT_MS);
 		QVERIFY(qAbs(server.slews.first().first - 10.684) < 1e-6);
 		QVERIFY(qAbs(server.slews.first().second - 41.269) < 1e-6);
 		QVERIFY(server.props.value("tracking").toBool());
@@ -136,9 +140,9 @@ private slots:
 		QSignalSpy ready(dev.data(), &AlpacaDevice::ready);
 		QSignalSpy refused(dev.data(), &AlpacaDevice::slewRefusedParked);
 		dev->start(100);
-		QVERIFY(ready.wait(3000));
+		QVERIFY(ready.wait(WAIT_MS));
 		dev->slewToCoordinates(1.0, 1.0);
-		QVERIFY(refused.wait(3000));
+		QVERIFY(refused.wait(WAIT_MS));
 		QVERIFY(server.slews.isEmpty());
 		QCOMPARE(server.count("PUT", "tracking"), 0);
 	}
@@ -149,11 +153,11 @@ private slots:
 		QScopedPointer<AlpacaDevice> dev(makeDevice(server));
 		QSignalSpy ready(dev.data(), &AlpacaDevice::ready);
 		dev->start(100);
-		QVERIFY(ready.wait(3000));
+		QVERIFY(ready.wait(WAIT_MS));
 		dev->syncToCoordinates(3.0, 30.0);
 		dev->abortSlew();
-		QTRY_COMPARE_WITH_TIMEOUT(server.syncs.size(), 1, 3000);
-		QTRY_COMPARE_WITH_TIMEOUT(server.aborts, 1, 3000);
+		QTRY_COMPARE_WITH_TIMEOUT(server.syncs.size(), 1, WAIT_MS);
+		QTRY_COMPARE_WITH_TIMEOUT(server.aborts, 1, WAIT_MS);
 	}
 
 	void abortCancelsAGotoStillInItsChecks()
@@ -164,12 +168,12 @@ private slots:
 		QSignalSpy ready(dev.data(), &AlpacaDevice::ready);
 		QSignalSpy commandFailed(dev.data(), &AlpacaDevice::commandFailed);
 		dev->start(100);
-		QVERIFY(ready.wait(3000));
+		QVERIFY(ready.wait(WAIT_MS));
 		server.responseDelayMs = 200;
 		dev->slewToCoordinates(10.684, 41.269);
-		QTRY_VERIFY_WITH_TIMEOUT(server.count("GET", "atpark") >= 1, 3000);
+		QTRY_VERIFY_WITH_TIMEOUT(server.count("GET", "atpark") >= 1, WAIT_MS);
 		dev->abortSlew();
-		QTRY_COMPARE_WITH_TIMEOUT(server.aborts, 1, 3000);
+		QTRY_COMPARE_WITH_TIMEOUT(server.aborts, 1, WAIT_MS);
 		QTest::qWait(1500); // the old checks have long finished by now
 		QVERIFY(server.slews.isEmpty());
 		QCOMPARE(server.count("PUT", "tracking"), 0);
@@ -185,12 +189,12 @@ private slots:
 		QScopedPointer<AlpacaDevice> dev(makeDevice(server));
 		QSignalSpy ready(dev.data(), &AlpacaDevice::ready);
 		dev->start(100);
-		QVERIFY(ready.wait(3000));
+		QVERIFY(ready.wait(WAIT_MS));
 		server.responseDelayMs = 300;
 		dev->slewToCoordinates(10.684, 41.269);
-		QTRY_COMPARE_WITH_TIMEOUT(server.slews.size(), 1, 3000); // received, reply still pending
+		QTRY_COMPARE_WITH_TIMEOUT(server.slews.size(), 1, WAIT_MS); // received, reply still pending
 		dev->abortSlew();
-		QTRY_COMPARE_WITH_TIMEOUT(server.aborts, 2, 3000);
+		QTRY_COMPARE_WITH_TIMEOUT(server.aborts, 2, WAIT_MS);
 		QString lastPut;
 		for (const auto& r : server.requests)
 			if (r.method == QLatin1String("PUT"))
@@ -207,9 +211,9 @@ private slots:
 		QSignalSpy ready(dev.data(), &AlpacaDevice::ready);
 		QSignalSpy commandFailed(dev.data(), &AlpacaDevice::commandFailed);
 		dev->start(100);
-		QVERIFY(ready.wait(3000));
+		QVERIFY(ready.wait(WAIT_MS));
 		dev->syncToCoordinates(3.0, 30.0);
-		QVERIFY(commandFailed.wait(3000));
+		QVERIFY(commandFailed.wait(WAIT_MS));
 		QCOMPARE(commandFailed.first().at(0).toString(), QStringLiteral("Sync"));
 		QVERIFY(commandFailed.first().at(1).toString().contains(QStringLiteral("opposite sides of meridian")));
 	}
@@ -221,7 +225,7 @@ private slots:
 		QSignalSpy updated(dev.data(), &AlpacaDevice::stateUpdated);
 		QSignalSpy commandFailed(dev.data(), &AlpacaDevice::commandFailed);
 		dev->start(50);
-		QVERIFY(updated.wait(3000));
+		QVERIFY(updated.wait(WAIT_MS));
 		delete server;
 		QTRY_VERIFY_WITH_TIMEOUT(!dev->isOnline(), 8000);
 		QCOMPARE(commandFailed.count(), 0); // no pop-up storm when the link drops
@@ -235,16 +239,16 @@ private slots:
 		dev->setReconnectInterval(200);
 		QSignalSpy updated(dev.data(), &AlpacaDevice::stateUpdated);
 		dev->start(50);
-		QVERIFY(updated.wait(3000));
+		QVERIFY(updated.wait(WAIT_MS));
 		QCOMPARE(server.count("PUT", "connected"), 0);
 
 		server.props["connected"] = false; // hub restarted
-		QTRY_VERIFY_WITH_TIMEOUT(!dev->isOnline(), 3000);
-		QTRY_VERIFY_WITH_TIMEOUT(dev->isOnline(), 3000); // reconnected by itself
+		QTRY_VERIFY_WITH_TIMEOUT(!dev->isOnline(), WAIT_MS);
+		QTRY_VERIFY_WITH_TIMEOUT(dev->isOnline(), WAIT_MS); // reconnected by itself
 		QCOMPARE(server.count("PUT", "connected"), 1);
 		QVERIFY(server.props.value("connected").toBool());
 		updated.clear();
-		QVERIFY(updated.wait(3000)); // polling resumed
+		QVERIFY(updated.wait(WAIT_MS)); // polling resumed
 	}
 
 	void keepsRetryingWhileHubIsUnreachable()
@@ -255,17 +259,17 @@ private slots:
 		QSignalSpy updated(dev.data(), &AlpacaDevice::stateUpdated);
 		QSignalSpy commandFailed(dev.data(), &AlpacaDevice::commandFailed);
 		dev->start(50);
-		QVERIFY(updated.wait(3000));
+		QVERIFY(updated.wait(WAIT_MS));
 		const int connectedChecksBefore = server.count("GET", "connected");
 
 		server.unreachable = true;
-		QTRY_VERIFY_WITH_TIMEOUT(!dev->isOnline(), 3000);
+		QTRY_VERIFY_WITH_TIMEOUT(!dev->isOnline(), WAIT_MS);
 		QTest::qWait(700);
 		// several reconnect attempts, each starting with a Connected check
 		QVERIFY(server.count("GET", "connected") - connectedChecksBefore >= 2);
 
 		server.unreachable = false;
-		QTRY_VERIFY_WITH_TIMEOUT(dev->isOnline(), 3000);
+		QTRY_VERIFY_WITH_TIMEOUT(dev->isOnline(), WAIT_MS);
 		QCOMPARE(commandFailed.count(), 0); // retries never pop up dialogs
 	}
 
@@ -278,11 +282,11 @@ private slots:
 		dev->setReconnectInterval(150);
 		QSignalSpy commandFailed(dev.data(), &AlpacaDevice::commandFailed);
 		dev->start(50);
-		QTRY_VERIFY_WITH_TIMEOUT(server.count("GET", "connected") >= 3, 3000);
+		QTRY_VERIFY_WITH_TIMEOUT(server.count("GET", "connected") >= 3, WAIT_MS);
 		QVERIFY(!dev->isOnline());
 
 		server.unreachable = false;
-		QTRY_VERIFY_WITH_TIMEOUT(dev->isOnline(), 3000);
+		QTRY_VERIFY_WITH_TIMEOUT(dev->isOnline(), WAIT_MS);
 		QCOMPARE(commandFailed.count(), 0);
 	}
 
@@ -295,17 +299,17 @@ private slots:
 		dev->setReconnectInterval(150);
 		QSignalSpy updated(dev.data(), &AlpacaDevice::stateUpdated);
 		dev->start(50);
-		QVERIFY(updated.wait(3000));
+		QVERIFY(updated.wait(WAIT_MS));
 		QVERIFY(server.count("GET", "devicestate") >= 1);
 
 		server.unreachable = true;
-		QTRY_VERIFY_WITH_TIMEOUT(!dev->isOnline(), 3000);
+		QTRY_VERIFY_WITH_TIMEOUT(!dev->isOnline(), WAIT_MS);
 		server.props["interfaceversion"] = 3;
 		server.deviceState = false;
 		server.props["rightascension"] = 7.25;
 		server.unreachable = false;
-		QTRY_VERIFY_WITH_TIMEOUT(dev->isOnline(), 3000);
-		QTRY_COMPARE_WITH_TIMEOUT(dev->state().ra, 7.25, 3000);
+		QTRY_VERIFY_WITH_TIMEOUT(dev->isOnline(), WAIT_MS);
+		QTRY_COMPARE_WITH_TIMEOUT(dev->state().ra, 7.25, WAIT_MS);
 	}
 
 	void reconnectsWhenServerAnswersWhileDisconnected()
@@ -318,15 +322,15 @@ private slots:
 		dev->setReconnectInterval(60000); // must not depend on the retry timer
 		QSignalSpy updated(dev.data(), &AlpacaDevice::stateUpdated);
 		dev->start(50);
-		QVERIFY(updated.wait(3000));
+		QVERIFY(updated.wait(WAIT_MS));
 
 		server.unreachable = true; // server goes down ...
-		QTRY_VERIFY_WITH_TIMEOUT(!dev->isOnline(), 3000);
+		QTRY_VERIFY_WITH_TIMEOUT(!dev->isOnline(), WAIT_MS);
 		server.props["connected"] = false; // ... and comes back fresh
 		server.unreachable = false;
-		QTRY_COMPARE_WITH_TIMEOUT(server.count("PUT", "connected"), 1, 3000);
+		QTRY_COMPARE_WITH_TIMEOUT(server.count("PUT", "connected"), 1, WAIT_MS);
 		QVERIFY(server.props.value("connected").toBool());
-		QTRY_VERIFY_WITH_TIMEOUT(dev->isOnline(), 3000);
+		QTRY_VERIFY_WITH_TIMEOUT(dev->isOnline(), WAIT_MS);
 	}
 
 	void doesNotRetryWhileHealthy()
@@ -347,7 +351,7 @@ private slots:
 		QSignalSpy updated(dev.data(), &AlpacaDevice::stateUpdated);
 		QSignalSpy online(dev.data(), &AlpacaDevice::onlineChanged);
 		dev->start(50);
-		QVERIFY(updated.wait(3000));
+		QVERIFY(updated.wait(WAIT_MS));
 		QVERIFY(dev->isOnline());
 		server->close();
 		delete server;
@@ -363,7 +367,7 @@ private slots:
 		QScopedPointer<AlpacaDevice> dev(makeDevice(server));
 		QSignalSpy updated(dev.data(), &AlpacaDevice::stateUpdated);
 		dev->start(50);
-		QVERIFY(updated.wait(3000));
+		QVERIFY(updated.wait(WAIT_MS));
 		QVERIFY(dev->isOnline());
 		server.responseDelayMs = 60000;
 		QTRY_VERIFY_WITH_TIMEOUT(!dev->isOnline(), 8000);
@@ -376,7 +380,7 @@ private slots:
 		FakeAlpacaServer server;
 		TelescopeClientAlpaca client(QStringLiteral("t"),
 		                             QStringLiteral("127.0.0.1:%1:0:false").arg(server.serverPort())); // J2000
-		QTRY_VERIFY_WITH_TIMEOUT(client.hasKnownPosition(), 3000);
+		QTRY_VERIFY_WITH_TIMEOUT(client.hasKnownPosition(), WAIT_MS);
 		auto expected = [](double raHours, double decDeg) {
 			Vec3d v;
 			StelUtils::spheToRect(raHours * M_PI / 12.0, decDeg * M_PI / 180.0, v);
@@ -386,7 +390,7 @@ private slots:
 
 		server.props["rightascension"] = 6.0;
 		server.props["declination"] = 10.0;
-		QTRY_VERIFY_WITH_TIMEOUT((client.getJ2000EquatorialPos(nullptr) - expected(6.0, 10.0)).norm() < 1e-12, 3000);
+		QTRY_VERIFY_WITH_TIMEOUT((client.getJ2000EquatorialPos(nullptr) - expected(6.0, 10.0)).norm() < 1e-12, WAIT_MS);
 	}
 
 	void syncAndAbortAvailableBeforeCapabilitiesArrive()
