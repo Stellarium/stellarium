@@ -19,7 +19,6 @@
 
 #include "TelescopeClientAlpacaWidget.hpp"
 
-#include <QButtonGroup>
 #include <QComboBox>
 #include <QFormLayout>
 #include <QGroupBox>
@@ -27,7 +26,6 @@
 #include <QLabel>
 #include <QLineEdit>
 #include <QPushButton>
-#include <QRadioButton>
 #include <QSpinBox>
 #include <QVBoxLayout>
 
@@ -45,9 +43,6 @@ TelescopeClientAlpacaWidget::TelescopeClientAlpacaWidget(QWidget* parent)
 	, mDevice(new QSpinBox(mGroup))
 	, mDiscoverButton(new QPushButton(mGroup))
 	, mDiscovered(new QComboBox(mGroup))
-	, mEqSourceLabel(new QLabel(mGroup))
-	, mEqFromDevice(new QRadioButton(mGroup))
-	, mEqFromStellarium(new QRadioButton(mGroup))
 	, mDiscovery(new AlpacaDiscovery(this))
 {
 	mHost->setText(QStringLiteral("localhost"));
@@ -55,10 +50,6 @@ TelescopeClientAlpacaWidget::TelescopeClientAlpacaWidget(QWidget* parent)
 	mPort->setValue(DEFAULT_PORT);
 	mDevice->setRange(0, 9999);
 	mDiscovered->setEnabled(false);
-	mEqFromDevice->setChecked(true);
-	auto* eqGroup = new QButtonGroup(this);
-	eqGroup->addButton(mEqFromDevice);
-	eqGroup->addButton(mEqFromStellarium);
 
 	auto* discoverRow = new QHBoxLayout;
 	discoverRow->addWidget(mDiscoverButton);
@@ -72,13 +63,11 @@ TelescopeClientAlpacaWidget::TelescopeClientAlpacaWidget(QWidget* parent)
 	auto* groupLayout = new QVBoxLayout(mGroup);
 	groupLayout->addLayout(discoverRow);
 	groupLayout->addLayout(form);
-	groupLayout->addWidget(mEqSourceLabel);
-	groupLayout->addWidget(mEqFromDevice);
-	groupLayout->addWidget(mEqFromStellarium);
 
 	auto* layout = new QVBoxLayout(this);
 	layout->setContentsMargins(0, 0, 0, 0);
 	layout->addWidget(mGroup);
+	setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Maximum); // don't stretch into the dialog's spare height
 
 	connect(mDiscoverButton, &QPushButton::clicked, this, &TelescopeClientAlpacaWidget::discover);
 	connect(mDiscovery, &AlpacaDiscovery::finished, this, &TelescopeClientAlpacaWidget::discoveryFinished);
@@ -95,11 +84,6 @@ void TelescopeClientAlpacaWidget::retranslate()
 	mDeviceLabel->setText(q_("Device number:"));
 	mDiscoverButton->setText(q_("Discover"));
 	mDiscoverButton->setToolTip(q_("Search the local network for Alpaca telescopes. Discovery does not cross subnets; enter remote servers manually."));
-	mEqSourceLabel->setText(q_("Source for coordinate system:"));
-	mEqFromDevice->setText(q_("Let Alpaca device decide"));
-	mEqFromDevice->setToolTip(q_("Use the device's EquatorialSystem property. Most mounts report this correctly."));
-	mEqFromStellarium->setText(q_("Use Stellarium settings"));
-	mEqFromStellarium->setToolTip(q_("Use the coordinate system that is configured in the general telescope properties for this telescope."));
 }
 
 void TelescopeClientAlpacaWidget::discover()
@@ -143,9 +127,3 @@ int TelescopeClientAlpacaWidget::port() const { return mPort->value(); }
 void TelescopeClientAlpacaWidget::setPort(int port) { mPort->setValue(port > 0 ? port : DEFAULT_PORT); }
 int TelescopeClientAlpacaWidget::deviceNumber() const { return mDevice->value(); }
 void TelescopeClientAlpacaWidget::setDeviceNumber(int device) { mDevice->setValue(device); }
-bool TelescopeClientAlpacaWidget::useDeviceEqCoordType() const { return mEqFromDevice->isChecked(); }
-void TelescopeClientAlpacaWidget::setUseDeviceEqCoordType(bool useDevice)
-{
-	mEqFromDevice->setChecked(useDevice);
-	mEqFromStellarium->setChecked(!useDevice);
-}

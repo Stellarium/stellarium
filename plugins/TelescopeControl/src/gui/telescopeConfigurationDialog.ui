@@ -359,6 +359,16 @@
               <number>0</number>
              </property>
              <item>
+              <widget class="QRadioButton" name="radioButtonEquinoxAuto">
+               <property name="toolTip">
+                <string>Use the coordinate system the device reports (Alpaca EquatorialSystem). Most mounts report this correctly.</string>
+               </property>
+               <property name="text">
+                <string>Auto (from device)</string>
+               </property>
+              </widget>
+             </item>
+             <item>
               <widget class="QRadioButton" name="radioButtonJ2000">
                <property name="text">
                 <string>J2000 (default)</string>

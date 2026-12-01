@@ -185,8 +185,8 @@ manual test checks the whole path through the GUI against a real Alpaca implemen
    - **Telescope controlled by:** → *ASCOM Alpaca*
    - **ASCOM Alpaca Settings** → **Discover**, then pick *Alpaca Telescope Simulator (127.0.0.1:32323, #0)*.
      Alternatively type **Host:** `127.0.0.1`, **Port:** 32323, **Device number:** 0.
-   - **Source for coordinate system:** → *Let Alpaca device decide* (OmniSim reports topocentric, i.e. JNow,
-     coordinates)
+   - **Coordinate system:** → *Auto (from device)*, the default for Alpaca (OmniSim reports topocentric, i.e.
+     JNow, coordinates)
 
 ### Testing
 

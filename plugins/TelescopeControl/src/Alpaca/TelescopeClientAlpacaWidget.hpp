@@ -28,7 +28,6 @@ class QGroupBox;
 class QLabel;
 class QLineEdit;
 class QPushButton;
-class QRadioButton;
 class QSpinBox;
 
 class TelescopeClientAlpacaWidget : public QWidget
@@ -44,8 +43,6 @@ public:
 	void setPort(int port);
 	int deviceNumber() const;
 	void setDeviceNumber(int device);
-	bool useDeviceEqCoordType() const;
-	void setUseDeviceEqCoordType(bool useDevice);
 
 	static constexpr int DEFAULT_PORT = 11111; //!< Alpaca reference default
 
@@ -65,9 +62,6 @@ private:
 	QSpinBox* mDevice;
 	QPushButton* mDiscoverButton;
 	QComboBox* mDiscovered;
-	QLabel* mEqSourceLabel;
-	QRadioButton* mEqFromDevice;
-	QRadioButton* mEqFromStellarium;
 	AlpacaDiscovery* mDiscovery;
 	QList<AlpacaDiscovery::Telescope> mTelescopes;
 };

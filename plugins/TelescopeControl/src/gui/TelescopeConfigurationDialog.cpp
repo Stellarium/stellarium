@@ -125,6 +125,8 @@ void TelescopeConfigurationDialog::retranslate()
 	{
 		ui->retranslateUi(dialog);
 		populateToolTips();
+		if (ui->radioButtonTelescopeAlpaca->isChecked())
+			ui->radioButtonJ2000->setText(q_("J2000")); // see toggleTypeAlpaca()
 	}
 }
 
@@ -224,7 +226,8 @@ void TelescopeConfigurationDialog::initConfigurationDialog()
 	// Name
 	ui->lineEditTelescopeName->clear();
 
-	// Equinox
+	// Equinox ("Auto" exists only for Alpaca, see toggleTypeAlpaca())
+	ui->radioButtonEquinoxAuto->hide();
 	ui->radioButtonJ2000->setChecked(true);
 
 	// Connect at startup
@@ -382,7 +385,6 @@ void TelescopeConfigurationDialog::initExistingTelescopeConfiguration(int slot)
 		alpacaWidget->setHost(host);
 		alpacaWidget->setPort(portTCP);
 		alpacaWidget->setDeviceNumber(alpacaDeviceNumber);
-		alpacaWidget->setUseDeviceEqCoordType(ascomUseDeviceEqCoordType);
 	}
 	#ifdef ENABLE_INDI
 	else if (connectionType == TelescopeControl::ConnectionINDI)
@@ -403,7 +405,9 @@ void TelescopeConfigurationDialog::initExistingTelescopeConfiguration(int slot)
 	#endif
 
 	// Equinox
-	if (equinox == "JNow")
+	if (connectionType == TelescopeControl::ConnectionAlpaca && ascomUseDeviceEqCoordType)
+		ui->radioButtonEquinoxAuto->setChecked(true);
+	else if (equinox == "JNow")
 		ui->radioButtonJNow->setChecked(true);
 	else
 		ui->radioButtonJ2000->setChecked(true);
@@ -537,6 +541,15 @@ void TelescopeConfigurationDialog::toggleTypeRTS2(bool isChecked)
 void TelescopeConfigurationDialog::toggleTypeAlpaca(bool enabled)
 {
 	alpacaWidget->setVisible(enabled);
+	// Alpaca devices report their coordinate system, so "Auto" is offered (and the default) only for them.
+	// Loading a saved telescope sets the equinox after this, so its stored choice still wins.
+	ui->radioButtonEquinoxAuto->setVisible(enabled);
+	// "(default)" next to J2000 would be wrong for Alpaca, where Auto is the default.
+	ui->radioButtonJ2000->setText(enabled ? q_("J2000") : q_("J2000 (default)"));
+	if (enabled)
+		ui->radioButtonEquinoxAuto->setChecked(true);
+	else if (ui->radioButtonEquinoxAuto->isChecked())
+		ui->radioButtonJ2000->setChecked(true);
 	if (enabled)
 		ui->scrollArea->ensureWidgetVisible(alpacaWidget);
 }
@@ -653,7 +666,7 @@ void TelescopeConfigurationDialog::buttonSavePressed()
 			return;
 		if (!telescopeManager->addTelescopeAtSlot(configuredSlot, type, name, equinox, alpacaWidget->host(), alpacaWidget->port(),
 		  delay, connectAtStartup, circles, QString(), QString(), QString(), QString(), QString(), -1, QString(),
-		  alpacaWidget->useDeviceEqCoordType(), alpacaWidget->deviceNumber()))
+		  ui->radioButtonEquinoxAuto->isChecked(), alpacaWidget->deviceNumber()))
 		{
 			QMessageBox::warning(&StelMainView::getInstance(), q_("Telescope Control"),
 			                     q_("Could not save the telescope \"%1\": check the host, port and device number.").arg(name));
