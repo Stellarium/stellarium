@@ -27,6 +27,9 @@
 #include <QImage>
 #include <QLoggingCategory>
 
+#include <atomic>
+#include <functional>
+
 class QFile;
 class StelTextureMgr;
 class QNetworkReply;
@@ -125,11 +128,21 @@ public:
 	//! If the texture was downloaded from a remote location, this function return the full URL.
 	const QString& getFullPath() const {return fullPath;}
 
-	//! Return whether the image is currently being loaded
-	bool isLoading() const {return (loader || networkReply) && !canBind();}
+	//! Return whether the image is currently being loaded, including while it waits for a free loader thread
+	bool isLoading() const {return (loader || networkReply || decodeQueued) && !canBind();}
 
 	//! Return texture memory size
 	unsigned int getGlSize() const {return glSize;}
+
+	//! Return how many times bind() has returned false because the texture was not loaded yet.
+	//! Textures that are in view are bound every frame, so this grows fastest for them.
+	//! StelTextureMgr decodes and uploads textures with the highest count first.
+	unsigned getBindRequestCount() const { return bindRequestCount.load(std::memory_order_relaxed); }
+
+	//! Return the number of the frame (counted by StelTextureMgr) of the last call to bind() counted by
+	//! getBindRequestCount(), or 0 if there was none. StelTextureMgr gives precedence to the textures asked
+	//! for lately: those that were asked for often but have left the view do not delay the others.
+	quint64 getLastBindRequestFrame() const { return lastBindRequestFrame.load(std::memory_order_relaxed); }
 
 signals:
 	//! Emitted when the texture is ready to be bind(), i.e. when downloaded, imageLoading and	glLoading is over
@@ -143,6 +156,8 @@ private slots:
 
 private:
 	friend class StelTextureMgr;
+	friend class TestStelTextureLoadQueue;
+	friend class TestStelSkyImageTile;
 
 	//! structure returned by the loader threads, containing all the
 	//! data and information to create the OpenGL texture.
@@ -224,6 +239,19 @@ private:
 
 	//! Size in GL memory
 	unsigned int glSize = 0;
+
+	//! Number of calls to bind() that returned false while the texture was still loading.
+	std::atomic<unsigned> bindRequestCount{0};
+	//! Frame of the last of these calls (see getLastBindRequestFrame())
+	std::atomic<quint64> lastBindRequestFrame{0};
+	//! Count a call to bind() that returns false while the texture is still loading.
+	void countBindRequest();
+
+	//! Decoding job waiting in the StelTextureMgr queue for a free loader thread.
+	//! Only accessed with StelTextureMgr::decodeMutex locked.
+	std::function<GLData()> decodeJob;
+	//! True while decodeJob is waiting in the queue.
+	std::atomic<bool> decodeQueued{false};
 };
 
 
