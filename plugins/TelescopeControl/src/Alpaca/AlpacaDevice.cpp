@@ -33,16 +33,15 @@
 
 namespace
 {
-constexpr int REQUEST_TIMEOUT_MS = 5000;
 const QString API_PATH = QStringLiteral("/api/v1/telescope/%1/%2");
 
 QString boolString(bool value) { return value ? QStringLiteral("True") : QStringLiteral("False"); }
 
-//! Ends a request that gets no complete answer within REQUEST_TIMEOUT_MS (with OperationCanceledError).
+//! Ends a request that gets no complete answer within timeoutMs (with OperationCanceledError).
 //! A plain timer rather than QNetworkRequest::setTransferTimeout(), which needs Qt 5.15.
-void abortOnTimeout(QNetworkReply* reply)
+void abortOnTimeout(QNetworkReply* reply, int timeoutMs)
 {
-	QTimer::singleShot(REQUEST_TIMEOUT_MS, reply, &QNetworkReply::abort);
+	QTimer::singleShot(timeoutMs, reply, &QNetworkReply::abort);
 }
 
 }
@@ -96,7 +95,7 @@ void AlpacaDevice::get(const QString& member, Callback onSuccess, ErrorCallback 
 	QNetworkRequest request(url);
 	request.setRawHeader("Accept", "application/json");
 	QNetworkReply* reply = mNam->get(request);
-	abortOnTimeout(reply);
+	abortOnTimeout(reply, mRequestTimeoutMs);
 	connect(reply, &QNetworkReply::finished, this, [this, reply, member, onSuccess, onError]() { handleReply(reply, member, onSuccess, onError); });
 }
 
@@ -108,7 +107,7 @@ void AlpacaDevice::put(const QString& member, const QUrlQuery& params, Callback 
 	request.setRawHeader("Accept", "application/json");
 	request.setHeader(QNetworkRequest::ContentTypeHeader, QStringLiteral("application/x-www-form-urlencoded"));
 	QNetworkReply* reply = mNam->put(request, body.toString(QUrl::FullyEncoded).toUtf8());
-	abortOnTimeout(reply);
+	abortOnTimeout(reply, mRequestTimeoutMs);
 	connect(reply, &QNetworkReply::finished, this, [this, reply, member, onSuccess, onError]() { handleReply(reply, member, onSuccess, onError); });
 }
 

@@ -81,6 +81,8 @@ public:
 	//! unreachable), retry the connect sequence at this interval until it is back.
 	static constexpr int DEFAULT_RECONNECT_INTERVAL_MS = 15000;
 	void setReconnectInterval(int ms) { mReconnectTimer.setInterval(ms); }
+	//! How long a request may go unanswered before it fails (default 5 s).
+	void setRequestTimeout(int ms) { mRequestTimeoutMs = ms; }
 
 	//! True once start() succeeded and the last poll got an answer.
 	bool isOnline() const { return mOnline; }
@@ -150,6 +152,7 @@ private:
 	bool mConnecting = false;     //!< connect sequence in progress
 	bool mNeedsReconnect = false; //!< a poll failed since the last successful connect sequence
 	bool mUseDeviceState = false;
+	int mRequestTimeoutMs = 5000;
 	quint64 mSlewGeneration = 0; //!< bumped by every GoTo and Abort; stale GoTo callbacks compare and stop
 	int mSlewsInFlight = 0;      //!< slew PUTs sent but not answered yet
 	bool mAbortAfterSlew = false; //!< repeat Abort once the in-flight slews are answered
