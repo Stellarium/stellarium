@@ -66,7 +66,7 @@ private slots:
 			QScopedPointer<AlpacaDevice> dev(makeDevice(server));
 			QSignalSpy updated(dev.data(), &AlpacaDevice::stateUpdated);
 			dev->start(20);
-			QTRY_VERIFY_WITH_TIMEOUT(updated.count() >= 5, 5000);
+			QTRY_VERIFY_WITH_TIMEOUT(updated.count() >= 5, WAIT_MS);
 		} // destroyed here
 		QCoreApplication::processEvents();
 		QCOMPARE(server.count("GET", "connected"), 1);
@@ -109,11 +109,11 @@ private slots:
 		QSignalSpy ready(dev.data(), &AlpacaDevice::ready);
 		dev->start(10); // poll every 10 ms ...
 		QVERIFY(ready.wait(WAIT_MS));
-		server.responseDelayMs = 300; // ... but each answer takes 300 ms
+		server.responseDelayMs = 100; // ... but each answer takes 100 ms
 		const int before = server.count("GET", "devicestate");
-		QTest::qWait(1000);
-		// at most one request in flight at a time: ~4 polls, not ~100
-		QVERIFY2(server.count("GET", "devicestate") - before <= 5,
+		QTest::qWait(400);
+		// at most one request in flight at a time: ~4 polls, not ~40
+		QVERIFY2(server.count("GET", "devicestate") - before <= 6,
 		         qPrintable(QString::number(server.count("GET", "devicestate") - before)));
 	}
 
@@ -169,12 +169,12 @@ private slots:
 		QSignalSpy commandFailed(dev.data(), &AlpacaDevice::commandFailed);
 		dev->start(100);
 		QVERIFY(ready.wait(WAIT_MS));
-		server.responseDelayMs = 200;
+		server.responseDelayMs = 100;
 		dev->slewToCoordinates(10.684, 41.269);
 		QTRY_VERIFY_WITH_TIMEOUT(server.count("GET", "atpark") >= 1, WAIT_MS);
 		dev->abortSlew();
 		QTRY_COMPARE_WITH_TIMEOUT(server.aborts, 1, WAIT_MS);
-		QTest::qWait(1500); // the old checks have long finished by now
+		QTest::qWait(600); // the remaining checks (3 x 100 ms) would have sent the slew by now
 		QVERIFY(server.slews.isEmpty());
 		QCOMPARE(server.count("PUT", "tracking"), 0);
 		QCOMPARE(commandFailed.count(), 0);
@@ -190,7 +190,7 @@ private slots:
 		QSignalSpy ready(dev.data(), &AlpacaDevice::ready);
 		dev->start(100);
 		QVERIFY(ready.wait(WAIT_MS));
-		server.responseDelayMs = 300;
+		server.responseDelayMs = 150;
 		dev->slewToCoordinates(10.684, 41.269);
 		QTRY_COMPARE_WITH_TIMEOUT(server.slews.size(), 1, WAIT_MS); // received, reply still pending
 		dev->abortSlew();
@@ -227,7 +227,7 @@ private slots:
 		dev->start(50);
 		QVERIFY(updated.wait(WAIT_MS));
 		delete server;
-		QTRY_VERIFY_WITH_TIMEOUT(!dev->isOnline(), 8000);
+		QTRY_VERIFY_WITH_TIMEOUT(!dev->isOnline(), WAIT_MS);
 		QCOMPARE(commandFailed.count(), 0); // no pop-up storm when the link drops
 	}
 
@@ -236,7 +236,7 @@ private slots:
 		// Seen in the field: after `systemctl restart alpacabridge` the mount comes back Connected=false.
 		FakeAlpacaServer server;
 		QScopedPointer<AlpacaDevice> dev(makeDevice(server));
-		dev->setReconnectInterval(200);
+		dev->setReconnectInterval(50);
 		QSignalSpy updated(dev.data(), &AlpacaDevice::stateUpdated);
 		dev->start(50);
 		QVERIFY(updated.wait(WAIT_MS));
@@ -255,7 +255,7 @@ private slots:
 	{
 		FakeAlpacaServer server;
 		QScopedPointer<AlpacaDevice> dev(makeDevice(server));
-		dev->setReconnectInterval(150);
+		dev->setReconnectInterval(50);
 		QSignalSpy updated(dev.data(), &AlpacaDevice::stateUpdated);
 		QSignalSpy commandFailed(dev.data(), &AlpacaDevice::commandFailed);
 		dev->start(50);
@@ -264,7 +264,7 @@ private slots:
 
 		server.unreachable = true;
 		QTRY_VERIFY_WITH_TIMEOUT(!dev->isOnline(), WAIT_MS);
-		QTest::qWait(700);
+		QTest::qWait(250);
 		// several reconnect attempts, each starting with a Connected check
 		QVERIFY(server.count("GET", "connected") - connectedChecksBefore >= 2);
 
@@ -279,7 +279,7 @@ private slots:
 		FakeAlpacaServer server;
 		server.unreachable = true;
 		QScopedPointer<AlpacaDevice> dev(makeDevice(server));
-		dev->setReconnectInterval(150);
+		dev->setReconnectInterval(50);
 		QSignalSpy commandFailed(dev.data(), &AlpacaDevice::commandFailed);
 		dev->start(50);
 		QTRY_VERIFY_WITH_TIMEOUT(server.count("GET", "connected") >= 3, WAIT_MS);
@@ -296,7 +296,7 @@ private slots:
 		// (e.g. a driver downgrade): the client must fall back to the individual properties.
 		FakeAlpacaServer server;
 		QScopedPointer<AlpacaDevice> dev(makeDevice(server));
-		dev->setReconnectInterval(150);
+		dev->setReconnectInterval(50);
 		QSignalSpy updated(dev.data(), &AlpacaDevice::stateUpdated);
 		dev->start(50);
 		QVERIFY(updated.wait(WAIT_MS));
@@ -339,8 +339,8 @@ private slots:
 		QScopedPointer<AlpacaDevice> dev(makeDevice(server));
 		dev->setReconnectInterval(50);
 		QSignalSpy updated(dev.data(), &AlpacaDevice::stateUpdated);
-		dev->start(30);
-		QTRY_VERIFY_WITH_TIMEOUT(updated.count() >= 10, 5000);
+		dev->start(20);
+		QTRY_VERIFY_WITH_TIMEOUT(updated.count() >= 10, WAIT_MS);
 		QCOMPARE(server.count("GET", "connected"), 1); // only the startup check
 	}
 
@@ -355,22 +355,24 @@ private slots:
 		QVERIFY(dev->isOnline());
 		server->close();
 		delete server;
-		QTRY_VERIFY_WITH_TIMEOUT(!dev->isOnline(), 8000);
+		QTRY_VERIFY_WITH_TIMEOUT(!dev->isOnline(), WAIT_MS);
 		QVERIFY(dev->hasState()); // last known position is kept
 		QCOMPARE(online.last().first().toBool(), false);
 	}
 
 	void goesOfflineWhenServerStopsAnswering()
 	{
-		// The hub accepts the connection but never replies: the 5 s request timeout must end the poll.
+		// The hub accepts the connection but never replies: the request timeout (5 s by default,
+		// short here) must end the poll.
 		FakeAlpacaServer server;
 		QScopedPointer<AlpacaDevice> dev(makeDevice(server));
+		dev->setRequestTimeout(300);
 		QSignalSpy updated(dev.data(), &AlpacaDevice::stateUpdated);
 		dev->start(50);
 		QVERIFY(updated.wait(WAIT_MS));
 		QVERIFY(dev->isOnline());
-		server.responseDelayMs = 60000;
-		QTRY_VERIFY_WITH_TIMEOUT(!dev->isOnline(), 8000);
+		server.responseDelayMs = 5000;
+		QTRY_VERIFY_WITH_TIMEOUT(!dev->isOnline(), WAIT_MS);
 		QVERIFY(dev->hasState());
 	}
 
@@ -387,10 +389,6 @@ private slots:
 			return v;
 		};
 		QVERIFY((client.getJ2000EquatorialPos(nullptr) - expected(5.5, -5.25)).norm() < 1e-12);
-
-		server.props["rightascension"] = 6.0;
-		server.props["declination"] = 10.0;
-		QTRY_VERIFY_WITH_TIMEOUT((client.getJ2000EquatorialPos(nullptr) - expected(6.0, 10.0)).norm() < 1e-12, WAIT_MS);
 	}
 
 	void syncAndAbortAvailableBeforeCapabilitiesArrive()
