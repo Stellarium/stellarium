@@ -86,16 +86,20 @@ before_build:
   - set PATH=%VSPATH%;%QT_BASEDIR%;%QT_BASEDIR%\bin;c:\%exiv2baseName%\bin;%INNSPATH%;c:\%gettextBaseName%\bin;c:\%tidyBaseName%\bin;c:\skyculture-converter;%PATH%
   - ps: if($env:QT_HOSTDIR -ne $null) { $env:PATH="$env:QT_HOSTDIR\bin;$env:PATH" }
 
-  # Install Qt 6.12 LTS + decoupled Qt WebEngine 6.140 extension via aqtinstall
+  # Install Qt 6.12.1 LTS + decoupled Qt WebEngine 6.140.0 extension via aqtinstall master
   - ps: |
+      $ErrorActionPreference = "Continue"
       if ($env:QT_VERSION_MAJOR -eq "6") {
         $env:PATH = "C:\Python312-x64\Scripts;$env:PATH"
         C:\Python312-x64\python.exe -m pip install --no-warn-script-location --upgrade "git+https://github.com/miurahr/aqtinstall.git"
+        if ($LASTEXITCODE -ne 0) { throw "pip install failed with exit code $LASTEXITCODE" }
         $qtModules = @("qtcharts", "qtpositioning", "qtserialport", "qtmultimedia", "qtimageformats", "qtwebchannel", "qtspeech", "qtwebengine@6.140.0")
         if ($env:QT_ARCH -eq "win64_msvc2022_arm64_cross_compiled") {
-          aqt install-qt windows desktop $env:QT6_VERSION win64_msvc2022_64 -O C:\Qt
+          aqt install-qt windows desktop $env:QT6_VERSION win64_msvc2022_64 -O C:\Qt --noarchives qtdoc qttranslations
+          if ($LASTEXITCODE -ne 0) { throw "aqt host install failed with exit code $LASTEXITCODE" }
         }
-        aqt install-qt windows desktop $env:QT6_VERSION $env:QT_ARCH -O C:\Qt -m $qtModules
+        aqt install-qt windows desktop $env:QT6_VERSION $env:QT_ARCH -O C:\Qt --noarchives qtdoc -m $qtModules
+        if ($LASTEXITCODE -ne 0) { throw "aqt target install failed with exit code $LASTEXITCODE" }
       }
 
   - ps: $env:BITS=64
