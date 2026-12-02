@@ -5,7 +5,8 @@
 # 
 # Translators:
 # cardinot <mcardinot@gmail.com>, 2022
-# חיים שלמה רוזנבך, 2024
+# 2cee3e96fde5e2cd28698f25415ed315_56ffc5f, 2024
+# צדיק וטובלו <q9411aa@gmail.com>, 2026
 # 
 #, fuzzy
 msgid ""
@@ -14,7 +15,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: stellarium@googlegroups.com\n"
 "POT-Creation-Date: 2023-11-28 13:04+0700\n"
 "PO-Revision-Date: 2022-10-05 17:03+0000\n"
-"Last-Translator: חיים שלמה רוזנבך, 2024\n"
+"Last-Translator: צדיק וטובלו <q9411aa@gmail.com>, 2026\n"
 "Language-Team: Hebrew (https://app.transifex.com/stellarium/teams/80998/he/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -35,11 +36,14 @@ msgid ""
 "or some other details to find out how this plugin behaves. Then build and "
 "present your own work!"
 msgstr ""
+"סצנה זו שימושית בעיקר כסביבת ניסוי לפיתוחים שלכם. כדאי ליצור עותק של תיקיית "
+"הסצנה ולשנות אותה כרצונכם, לנסות הגדרות חומרים או פרטים אחרים כדי להבין כיצד"
+" התוסף מתנהג — ולאחר מכן לבנות ולהציג את היצירה שלכם!"
 
 #. type: Content of: <h4>
 #: ../../scenery3d/Testscene/description.en.utf8:8
 msgid "Coordinate and orientation tests"
-msgstr ""
+msgstr "בדיקות קואורדינטות וכיוון"
 
 #. type: Content of: <p>
 #: ../../scenery3d/Testscene/description.en.utf8:10
@@ -53,6 +57,12 @@ msgid ""
 "absolutely and always point west-east, the grid lines hit the northern "
 "horizon slightly (4.2 deg) left of north!"
 msgstr ""
+"העמודים המוצגים כאן, במבט ממרכז המבנה, מספקים תצוגה מקורבת (לא בדיוק גבוה!) "
+"של מיקומי הזריחה והשקיעה בימי ההיפוך והשוויון בקווי הרוחב של מרכז אירופה. "
+"העמודים המרכזיים יוצרים קו מזרח-מערב. רשת קואורדינטות המדידה הנראית על הקרקע"
+" אינה מיושרת לצפון הגאוגרפי. יש לפצות על סיבוב של 4.2- מעלות (בדיקה להתכנסות"
+" מרידיאנים), כלומר בעוד שהעמודים המרכזיים חייבים להצביע תמיד ובאופן מוחלט "
+"ממערב למזרח, קווי הרשת פוגעים באופק הצפוני מעט (4.2 מעלות) משמאל לצפון!"
 
 #. type: Content of: <p>
 #: ../../scenery3d/Testscene/description.en.utf8:19
@@ -60,11 +70,13 @@ msgid ""
 "Walkaround ground coordinates (Ctrl-R, T) should display the coordinates "
 "visible along the south and west border of the ground."
 msgstr ""
+"קואורדינטות הקרקע בהליכה (Ctrl-R, T) צריכות להציג את הקואורדינטות הנראות "
+"לאורך הגבול הדרומי והמערבי של הקרקע."
 
 #. type: Content of: <h4>
 #: ../../scenery3d/Testscene/description.en.utf8:23
 msgid "Material test"
-msgstr ""
+msgstr "בדיקת חומרים"
 
 #. type: Content of: <p>
 #: ../../scenery3d/Testscene/description.en.utf8:25
@@ -73,6 +85,8 @@ msgid ""
 " can play with material parameters to create funny effects like "
 "semitransparent or glow-in-the-dark brick spheres."
 msgstr ""
+"מודל זה משמש גם לבדיקת היכולות הגרפיות של התוסף. ניתן לשחק עם פרמטרי החומרים"
+" כדי ליצור אפקטים משעשעים כמו כדורי לבנים חצי-שקופים או זוהרים בחושך."
 
 #. type: Content of: <p>
 #: ../../scenery3d/Testscene/description.en.utf8:29
@@ -80,19 +94,21 @@ msgid ""
 "To test temporal features, the pillars and spheres are visible only from the"
 " years 2000 until 2020.  Edit the material file to change that!"
 msgstr ""
+"לצורך בדיקת תכונות תלויות-זמן, העמודים והכדורים נראים רק מהשנים 2000 עד "
+"2020. ערכו את קובץ החומרים כדי לשנות זאת!"
 
 #. type: Content of: <h4>
 #: ../../scenery3d/Testscene/description.en.utf8:32
 #: ../../scenery3d/Sterngarten/description.en.utf8:56
 msgid "Model"
-msgstr ""
+msgstr "מודל"
 
 #. type: Content of: <p>
 #: ../../scenery3d/Testscene/description.en.utf8:33
 msgid ""
 "Testscene for Stellarium/scenery3d development. Export from SU8-Kerkythea-"
 "KT2OBJ."
-msgstr ""
+msgstr "סצנת בדיקה לפיתוח Stellarium/scenery3d. יוצאה מ-SU8-Kerkythea-KT2OBJ."
 
 #. type: Content of: <h2>
 #: ../../scenery3d/Sterngarten/description.en.utf8:1
@@ -105,11 +121,13 @@ msgid ""
 "Sterngarten (\"Star Garden\") is an open-air planetarium in the south-west "
 "of Vienna, demonstrating the solar year."
 msgstr ""
+"Sterngarten (\"גן הכוכבים\") הוא פלנטריום באוויר הפתוח בדרום-מערב וינה, "
+"המדגים את שנת השמש."
 
 #. type: Content of: <h4>
 #: ../../scenery3d/Sterngarten/description.en.utf8:7
 msgid "Idea"
-msgstr ""
+msgstr "רעיון"
 
 #. type: Content of: <p>
 #: ../../scenery3d/Sterngarten/description.en.utf8:9
@@ -118,11 +136,14 @@ msgid ""
 "Astronomical Bureau (1907) and Austrian Astronomical Society (1924). "
 "Director of first Vienna Planetarium (1927) and Urania observatory."
 msgstr ""
+"פרופ' ד\"ר אוסוולד תומאס (1882 קרונשטאדט – 1963 וינה). מייסד הלשכה "
+"האסטרונומית (1907) והאגודה האסטרונומית האוסטרית (1924). מנהל הפלנטריום "
+"הראשון בווינה (1927) ומצפה הכוכבים אורניה."
 
 #. type: Content of: <h4>
 #: ../../scenery3d/Sterngarten/description.en.utf8:14
 msgid "Construction"
-msgstr ""
+msgstr "בנייה"
 
 #. type: Content of: <p>
 #: ../../scenery3d/Sterngarten/description.en.utf8:16
@@ -136,6 +157,12 @@ msgid ""
 "Calendar)  and the monthly journal \"Der Sternenbote\" (The Starry "
 "Messenger)."
 msgstr ""
+"ה-Sterngarten פותח על ידי תלמידו וממשיכו של תומאס בלשכה האסטרונומית, פרופ' "
+"הרמן מוקה (1935–2019), יחד עם שותפיו. מוקה היה גם מזכיר האגודה האסטרונומית "
+"האוסטרית בשנים 1963–2018, מנהל פלנטריום וינה בשנים 1963–2001 ומנהל מצפה "
+"הכוכבים הציבורי אורניה בווינה בשנים 1971–2001. במשך יותר מ-60 שנה הוציאו "
+"מוקה והאגודה את \"Österreichischer Himmelskalender\" (לוח השמיים האוסטרי) "
+"ואת הירחון \"Der Sternenbote\" (שליח הכוכבים)."
 
 #. type: Content of: <p>
 #: ../../scenery3d/Sterngarten/description.en.utf8:22
@@ -143,11 +170,13 @@ msgid ""
 "It was built 1997-2001 by the Austrian Astronomical Society, supported by "
 "public and private sponsors."
 msgstr ""
+"הוא נבנה בשנים 1997–2001 על ידי האגודה האסטרונומית האוסטרית, בתמיכת נותני "
+"חסות ציבוריים ופרטיים."
 
 #. type: Content of: <h4>
 #: ../../scenery3d/Sterngarten/description.en.utf8:24
 msgid "Purpose"
-msgstr ""
+msgstr "מטרה"
 
 #. type: Content of: <p>
 #: ../../scenery3d/Sterngarten/description.en.utf8:26
@@ -158,6 +187,10 @@ msgid ""
 "southwest of Vienna; always open privately for everybody free of charge. "
 "Frequently guided tours."
 msgstr ""
+"שיפור הידע האסטרונומי הבסיסי בקרב הציבור הרחב. צפייה בתופעות ובשינויים "
+"בשמיים בעין בלתי מזוינת, ואופציונלית באמצעות משקפת, מוצעת על ידי המתקן שלנו,"
+" הממוקם בקצה הדרום-מערבי של וינה; פתוח תמיד באופן פרטי לכולם ללא תשלום. "
+"סיורים מודרכים מתקיימים לעיתים קרובות."
 
 #. type: Content of: <h4>
 #: ../../scenery3d/Sterngarten/description.en.utf8:32
@@ -170,17 +203,21 @@ msgid ""
 "Pyramid with platform 7x7m. Seen from 1.5m above Center Plate all angles "
 "fit."
 msgstr ""
+"פירמידה עם במה בגודל 7×7 מ'. במבט מגובה 1.5 מ' מעל הלוח המרכזי כל הזוויות "
+"מתאימות בדיוק."
 
 #. type: Content of: <ul><li>
 #: ../../scenery3d/Sterngarten/description.en.utf8:36
 msgid "Horizon Railing, representing the mathematical horizon."
-msgstr ""
+msgstr "מעקה אופק, המייצג את האופק המתמטי."
 
 #. type: Content of: <ul><li>
 #: ../../scenery3d/Sterngarten/description.en.utf8:37
 msgid ""
 "Surrounding Steps; 200 seats. Entrance by staircase and wheelchair ramp."
 msgstr ""
+"מדרגות היקפיות; 200 מקומות ישיבה. כניסה באמצעות גרם מדרגות ורמפה לכיסאות "
+"גלגלים."
 
 #. type: Content of: <ul><li>
 #: ../../scenery3d/Sterngarten/description.en.utf8:38
@@ -191,6 +228,10 @@ msgid ""
 "rising/setting on the mathematical horizon is not possible in the field due "
 "to vegetation and landscape)."
 msgstr ""
+"עמודים לזריחה ולשקיעה בתחילת עונות השנה. מיקומי העמודים נמצאים בדיוק "
+"באזימוטים של ימי השוויון וההיפוך. הזרועות מציינות את האופק ואת אפקט ההסטה "
+"עקב שבירת האור באטמוספירה. (תצפית על זריחה/שקיעה באופק המתמטי אינה אפשרית "
+"בשטח עקב צמחייה ותוואי הנוף)."
 
 #. type: Content of: <ul><li>
 #: ../../scenery3d/Sterngarten/description.en.utf8:42
@@ -198,6 +239,7 @@ msgid ""
 "South Pillar, marked (10&deg;/10&deg; altitude); Transit marks for sun at "
 "seasons' beginning."
 msgstr ""
+"עמוד דרומי, מסומן (גובה 10&deg;/10&deg;); סימוני מעבר לשמש בתחילת העונות."
 
 #. type: Content of: <ul><li>
 #: ../../scenery3d/Sterngarten/description.en.utf8:43
@@ -205,6 +247,8 @@ msgid ""
 "North Pillar, marked (10&deg;/10&deg; altitude); on top Shadow Disc with "
 "central hole: North celestial Pole."
 msgstr ""
+"עמוד צפוני, מסומן (גובה 10&deg;/10&deg;); בראשו דיסקת צל עם חור מרכזי: הקוטב"
+" השמיימי הצפוני."
 
 #. type: Content of: <ul><li>
 #: ../../scenery3d/Sterngarten/description.en.utf8:44
@@ -214,26 +258,29 @@ msgid ""
 " longitude, with zodiacal signs. Ascending part serves as polar gnomon for "
 "the"
 msgstr ""
+"אנאלמה מכופפת, מחולקת. תאריכי אביב וקיץ בחלק האופקי, ותאריכי סתיו וחורף בחלק"
+" העולה, מסומנים (10&deg;/10&deg;) לפי אורך שמש, עם סימני גלגל המזלות. החלק "
+"העולה משמש כגנומון קוטבי עבור"
 
 #. type: Content of: <ul><li>
 #: ../../scenery3d/Sterngarten/description.en.utf8:45
 msgid "Sundial, full hours Vh to VIIh marked."
-msgstr ""
+msgstr "שעון שמש, מסומנות שעות שלמות Vh עד VIIh."
 
 #. type: Content of: <ul><li>
 #: ../../scenery3d/Sterngarten/description.en.utf8:46
 msgid "Information panels."
-msgstr ""
+msgstr "לוחות מידע."
 
 #. type: Content of: <h4>
 #: ../../scenery3d/Sterngarten/description.en.utf8:49
 msgid "Further Information"
-msgstr ""
+msgstr "מידע נוסף"
 
 #. type: Content of: <p>
 #: ../../scenery3d/Sterngarten/description.en.utf8:50
 msgid "Websites in German only."
-msgstr ""
+msgstr "אתרי אינטרנט בגרמנית בלבד."
 
 #. type: Content of: <ul><li>
 #: ../../scenery3d/Sterngarten/description.en.utf8:52
@@ -241,6 +288,8 @@ msgid ""
 "Österreichischer Astronomischer Verein: <a "
 "href=\"https://www.astroverein.at\">https://www.astroverein.at</a>"
 msgstr ""
+"האגודה האסטרונומית האוסטרית: <a "
+"href=\"https://www.astroverein.at\">https://www.astroverein.at</a>"
 
 #. type: Content of: <ul><li>
 #: ../../scenery3d/Sterngarten/description.en.utf8:53
@@ -248,6 +297,8 @@ msgid ""
 "German Wikipedia article on the <a "
 "href=\"https://de.wikipedia.org/wiki/Sterngarten\">Sterngarten</a>"
 msgstr ""
+"ערך ויקיפדיה בגרמנית על <a "
+"href=\"https://de.wikipedia.org/wiki/Sterngarten\">Sterngarten</a>"
 
 #. type: Content of: <p>
 #: ../../scenery3d/Sterngarten/description.en.utf8:57
@@ -257,6 +308,9 @@ msgid ""
 "by Mucke in his primary school days. Mucke's spirit will remain alive in the"
 " Sterngarten."
 msgstr ""
+"נוצר על ידי גאורג זוטי לפי תוכניותיו של ה. מוקה; כמו אינספור אסטרונומים "
+"חובבים ומקצועיים באוסטריה, זוטי התוודע לאסטרונומיה על ידי מוקה בימי בית הספר"
+" היסודי. רוחו של מוקה תישאר חיה ב-Sterngarten."
 
 #. type: Content of: <p>
 #: ../../scenery3d/Sterngarten/description.en.utf8:60
@@ -264,3 +318,5 @@ msgid ""
 "Model created in 2010 with Google Sketchup 8, exported from Google Sketchup "
 "8.0.14346."
 msgstr ""
+"המודל נוצר ב-2010 באמצעות Google Sketchup 8, ויוצא מ-Google Sketchup "
+"8.0.14346."
