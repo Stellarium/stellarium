@@ -87,21 +87,10 @@ before_build:
   - ps: if($env:QT_HOSTDIR -ne $null) { $env:PATH="$env:QT_HOSTDIR\bin;$env:PATH" }
 
   # Install Qt 6.12.1 LTS + decoupled Qt WebEngine 6.140.0 extension via aqtinstall master
-  - ps: |
-      $ErrorActionPreference = "Continue"
-      if ($env:QT_VERSION_MAJOR -eq "6") {
-        $env:PATH = "C:\Python312-x64\Scripts;$env:PATH"
-        C:\Python312-x64\python.exe -m pip install --upgrade pip
-        C:\Python312-x64\python.exe -m pip install --no-warn-script-location --upgrade "git+https://github.com/miurahr/aqtinstall.git" 2>&1
-        if ($LASTEXITCODE -ne 0) { throw "pip install failed with exit code $LASTEXITCODE" }
-        $qtModules = @("qtcharts", "qtpositioning", "qtserialport", "qtmultimedia", "qtimageformats", "qtwebchannel", "qtspeech", "qtwebengine@6.140.0")
-        if ($env:QT_ARCH -eq "win64_msvc2022_arm64_cross_compiled") {
-          aqt install-qt windows desktop $env:QT6_VERSION win64_msvc2022_64 -O C:\Qt 2>&1
-          if ($LASTEXITCODE -ne 0) { throw "aqt host install failed with exit code $LASTEXITCODE" }
-        }
-        aqt install-qt windows desktop $env:QT6_VERSION $env:QT_ARCH -O C:\Qt -m $qtModules 2>&1
-        if ($LASTEXITCODE -ne 0) { throw "aqt target install failed with exit code $LASTEXITCODE" }
-      }
+  - if [%QT_VERSION_MAJOR%]==[6] set PATH=C:\Python312-x64\Scripts;%PATH%
+  - if [%QT_VERSION_MAJOR%]==[6] C:\Python312-x64\python.exe -m pip install --no-warn-script-location --upgrade "git+https://github.com/miurahr/aqtinstall.git"
+  - if [%QT_ARCH%]==[win64_msvc2022_arm64_cross_compiled] aqt install-qt windows desktop %QT6_VERSION% win64_msvc2022_64 -O C:\Qt 
+  - if [%QT_VERSION_MAJOR%]==[6] aqt install-qt windows desktop %QT6_VERSION% %QT_ARCH% -O C:\Qt -m qtcharts qtpositioning qtserialport qtmultimedia qtimageformats qtwebchannel qtspeech qtwebengine@6.140.0
 
   - ps: $env:BITS=64
   - ps: if($env:QT_BASEDIR.contains('arm64')) { $env:PKGARCH="arm64" } else { $env:PKGARCH="x64" }
