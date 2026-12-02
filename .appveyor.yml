@@ -95,10 +95,10 @@ before_build:
         if ($LASTEXITCODE -ne 0) { throw "pip install failed with exit code $LASTEXITCODE" }
         $qtModules = @("qtcharts", "qtpositioning", "qtserialport", "qtmultimedia", "qtimageformats", "qtwebchannel", "qtspeech", "qtwebengine@6.140.0")
         if ($env:QT_ARCH -eq "win64_msvc2022_arm64_cross_compiled") {
-          aqt install-qt windows desktop $env:QT6_VERSION win64_msvc2022_64 -O C:\Qt --noarchives qtdoc qttranslations
+          aqt install-qt windows desktop $env:QT6_VERSION win64_msvc2022_64 -O C:\Qt
           if ($LASTEXITCODE -ne 0) { throw "aqt host install failed with exit code $LASTEXITCODE" }
         }
-        aqt install-qt windows desktop $env:QT6_VERSION $env:QT_ARCH -O C:\Qt --noarchives qtdoc -m $qtModules
+        aqt install-qt windows desktop $env:QT6_VERSION $env:QT_ARCH -O C:\Qt -m $qtModules
         if ($LASTEXITCODE -ne 0) { throw "aqt target install failed with exit code $LASTEXITCODE" }
       }
 
