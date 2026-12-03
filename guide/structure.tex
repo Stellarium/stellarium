@@ -62,6 +62,8 @@
 
 %% File names. 
 \newcommand{\file}[1]{\texttt{#1}}
+% Keep labelled config headings safe to write to TeX4ht's auxiliary files.
+\newcommand{\configsectionname}[1]{\ifhtlatex[#1]\else\big[#1\big]\fi}
 %% Parameters for some programs. Only tt seems meaningful.
 \newcommand{\parameter}[1]{\texttt{#1}}
 %% Map keys.
