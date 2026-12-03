@@ -7,8 +7,9 @@
 # אלעזר ז. <ezalo05484@gmail.com>, 2022
 # אני ואתה <elishamasw@gmail.com>, 2022
 # Alexander V. Wolf <alex.v.wolf@gmail.com>, 2022
-# חיים שלמה רוזנבך, 2024
+# 2cee3e96fde5e2cd28698f25415ed315_56ffc5f, 2024
 # cardinot <mcardinot@gmail.com>, 2025
+# צדיק וטובלו <q9411aa@gmail.com>, 2026
 # 
 #, fuzzy
 msgid ""
@@ -17,7 +18,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: stellarium@googlegroups.com\n"
 "POT-Creation-Date: 2026-09-07 19:13+0700\n"
 "PO-Revision-Date: 2022-10-05 14:25+0000\n"
-"Last-Translator: cardinot <mcardinot@gmail.com>, 2025\n"
+"Last-Translator: צדיק וטובלו <q9411aa@gmail.com>, 2026\n"
 "Language-Team: Hebrew (https://app.transifex.com/stellarium/teams/80998/he/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -27,15 +28,15 @@ msgstr ""
 
 #: plugins/RemoteControl/webroot/js/api/actions.js:60
 msgid "Could not retrieve action list"
-msgstr ""
+msgstr "לא ניתן לאחזר את רשימת הפעולות"
 
 #: plugins/RemoteControl/webroot/js/api/actions.js:88
 msgid "Action '%1' not accepted by server: "
-msgstr ""
+msgstr "הפעולה '%1' לא התקבלה על ידי השרת: "
 
 #: plugins/RemoteControl/webroot/js/api/actions.js:95
 msgid "Error sending action '%1' to server: "
-msgstr ""
+msgstr "שגיאה בשליחת הפעולה '%1' לשרת: "
 
 #: plugins/RemoteControl/webroot/js/api/location.js:33
 #: plugins/RemoteControl/webroot/js/api/location.js:61
@@ -45,7 +46,7 @@ msgstr "שגיאה בביצוע חיפוש"
 
 #: plugins/RemoteControl/webroot/js/api/location.js:125
 msgid "Could not retrieve region list"
-msgstr ""
+msgstr "לא ניתן לאחזר את רשימת האזורים"
 
 #: plugins/RemoteControl/webroot/js/api/location.js:138
 msgid "Could not retrieve planet list"
@@ -53,24 +54,24 @@ msgstr "לא יכול לאחזר רשימת כוכבי לכת"
 
 #: plugins/RemoteControl/webroot/js/api/properties.js:28
 msgid "Could not retrieve property list"
-msgstr ""
+msgstr "לא ניתן לאחזר את רשימת המאפיינים"
 
 #: plugins/RemoteControl/webroot/js/api/properties.js:89
 #: plugins/RemoteControl/webroot/js/api/properties.js:110
 msgid "Property '%1' not accepted by server: "
-msgstr ""
+msgstr "המאפיין '%1' לא התקבל על ידי השרת: "
 
 #: plugins/RemoteControl/webroot/js/api/properties.js:96
 msgid "Error sending property '%1' to server: "
-msgstr ""
+msgstr "שגיאה בשליחת המאפיין '%1' לשרת: "
 
 #: plugins/RemoteControl/webroot/js/api/remotecontrol.js:197
 msgid "Error sending command to server: "
-msgstr ""
+msgstr "שגיאה בשליחת הפקודה לשרת: "
 
 #: plugins/RemoteControl/webroot/js/api/scripts.js:27
 msgid "Could not retrieve script list"
-msgstr ""
+msgstr "לא ניתן לאחזר את רשימת הסקריפטים"
 
 #: plugins/RemoteControl/webroot/js/api/search.js:35
 msgid "querying"
@@ -82,51 +83,51 @@ msgstr "שגיאה (%1)"
 
 #: plugins/RemoteControl/webroot/js/api/search.js:60
 msgid "Error performing Simbad lookup"
-msgstr ""
+msgstr "שגיאה בביצוע חיפוש ב-Simbad"
 
 #: plugins/RemoteControl/webroot/js/api/search.js:291
 msgid "Error loading object types"
-msgstr ""
+msgstr "שגיאה בטעינת סוגי האובייקטים"
 
 #: plugins/RemoteControl/webroot/js/api/search.js:324
 msgid "Error getting object list"
-msgstr ""
+msgstr "שגיאה בקבלת רשימת האובייקטים"
 
 #: plugins/RemoteControl/webroot/js/api/search.js:393
 msgid "waiting"
-msgstr ""
+msgstr "ממתין"
 
 #: plugins/RemoteControl/webroot/js/api/viewoptions.js:38
 msgid "Could not retrieve projection list"
-msgstr ""
+msgstr "לא ניתן לאחזר את רשימת ההיטלים"
 
 #: plugins/RemoteControl/webroot/js/api/viewoptions.js:51
 #: plugins/RemoteControl/webroot/js/api/viewoptions.js:64
 msgid "Could not retrieve landscape list"
-msgstr ""
+msgstr "לא ניתן לאחזר את רשימת הנופים"
 
 #: plugins/RemoteControl/webroot/js/plugins/scenery3d.js:22
 #: plugins/RemoteControl/webroot/js/ui/scripts.js:242 index.html:1184
 #: index.html:1260 tablet7in.html:1261 tablet7in.html:1330
 msgid "-none-"
-msgstr ""
+msgstr "-ללא-"
 
 #: plugins/RemoteControl/webroot/js/plugins/scenery3d.js:28
 msgid "(Currently loading: %1)"
-msgstr ""
+msgstr "(טוען כעת: %1)"
 
 #: plugins/RemoteControl/webroot/js/plugins/scenery3d.js:71
 msgid "Could not retrieve Scenery3d list"
-msgstr ""
+msgstr "לא ניתן לאחזר את רשימת Scenery3d"
 
 #: plugins/RemoteControl/webroot/js/ui/actions.js:170 tablet7in.html:1242
 msgid "Search actions..."
-msgstr ""
+msgstr "חפש פעולות..."
 
 #: plugins/RemoteControl/webroot/js/ui/actions.js:217
 #: plugins/RemoteControl/webroot/js/ui/actions.js:257
 msgid "on"
-msgstr ""
+msgstr "פעיל"
 
 #: plugins/RemoteControl/webroot/js/ui/actions.js:217
 #: plugins/RemoteControl/webroot/js/ui/actions.js:257
@@ -135,16 +136,16 @@ msgstr "כבוי"
 
 #: plugins/RemoteControl/webroot/js/ui/combobox.js:58
 msgid "Show All Items"
-msgstr ""
+msgstr "הצג את כל הפריטים"
 
 #: plugins/RemoteControl/webroot/js/ui/combobox.js:124
 msgid "Input did not match any item"
-msgstr ""
+msgstr "הקלט לא תאם לאף פריט"
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:597
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1820
 msgid "No action"
-msgstr ""
+msgstr "ללא פעולה"
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:710
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2065
@@ -155,374 +156,374 @@ msgstr ""
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2407
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2408
 msgid "No controller connected"
-msgstr ""
+msgstr "לא מחובר בקר"
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:717
 msgid "Vibration test sent to "
-msgstr ""
+msgstr "בדיקת רטט נשלחה אל "
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:720
 msgid "Vibration not supported on this device/browser"
-msgstr ""
+msgstr "רטט אינו נתמך במכשיר או בדפדפן זה"
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1068
 msgid "Warning: This profile was created for a different controller type."
-msgstr ""
+msgstr "אזהרה: פרופיל זה נוצר עבור סוג בקר אחר."
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1251 index.html:1355
 #: tablet7in.html:1424
 msgid "centered"
-msgstr ""
+msgstr "במרכז"
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1337
 msgid "East →"
-msgstr ""
+msgstr "מזרח →"
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1338
 msgid "North-East ↗"
-msgstr ""
+msgstr "צפון-מזרח ↗"
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1339
 msgid "North ↑"
-msgstr ""
+msgstr "צפון ↑"
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1340
 msgid "North-West ↖"
-msgstr ""
+msgstr "צפון-מערב ↖"
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1341
 msgid "West ←"
-msgstr ""
+msgstr "מערב ←"
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1342
 msgid "South-West ↙"
-msgstr ""
+msgstr "דרום-מערב ↙"
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1343
 msgid "South ↓"
-msgstr ""
+msgstr "דרום ↓"
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1344
 msgid "South-East ↘"
-msgstr ""
+msgstr "דרום-מזרח ↘"
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1347
 msgid "fast"
-msgstr ""
+msgstr "מהיר"
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1347
 msgid "medium"
-msgstr ""
+msgstr "בינוני"
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1347
 msgid "slow"
-msgstr ""
+msgstr "איטי"
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1579 index.html:1316
 #: tablet7in.html:1385
 msgid "No devices connected"
-msgstr ""
+msgstr "אין התקנים מחוברים"
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1778
 msgid "Connect a controller to customize buttons"
-msgstr ""
+msgstr "חבר בקר כדי להתאים אישית כפתורים"
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1848
 msgid "Button %1 mapped to %2"
-msgstr ""
+msgstr "כפתור %1 מופה אל %2"
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1879
 msgid "Please connect a controller first"
-msgstr ""
+msgstr "אנא חבר בקר תחילה"
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1893
 msgid "Calibrating..."
-msgstr ""
+msgstr "מכייל..."
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1894
 msgid "Move both joysticks in circles, then press any button to finish"
-msgstr ""
+msgstr "הזז את שני הג'ויסטיקים במעגלים, ולאחר מכן לחץ על כפתור כלשהו לסיום"
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1943
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1949
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1975 index.html:1394
 #: tablet7in.html:1463
 msgid "Calibrate"
-msgstr ""
+msgstr "כייל"
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1976
 msgid "Calibration complete! "
-msgstr ""
+msgstr "הכיול הושלם! "
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1976
 msgid " samples collected."
-msgstr ""
+msgstr " דגימות נאספו."
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1986
 msgid "Calibrating... Collected %1 samples"
-msgstr ""
+msgstr "מכייל... נאספו %1 דגימות"
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1988
 msgid "Move joysticks in circles, press any button to finish"
-msgstr ""
+msgstr "הזז את הג'ויסטיקים במעגלים, לחץ על כפתור כלשהו לסיום"
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1994
 msgid "Left X offset:"
-msgstr ""
+msgstr "היסט X שמאל:"
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1995
 msgid "Left Y offset:"
-msgstr ""
+msgstr "היסט Y שמאל:"
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1996
 msgid "Right X offset:"
-msgstr ""
+msgstr "היסט X ימין:"
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1997
 msgid "Right Y offset:"
-msgstr ""
+msgstr "היסט Y ימין:"
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2001
 msgid "Not calibrated"
-msgstr ""
+msgstr "לא מכויל"
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2014
 msgid "Calibration reset for "
-msgstr ""
+msgstr "הכיול אופס עבור "
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2063
 msgid "Button mappings reset to defaults for "
-msgstr ""
+msgstr "מיפויי הכפתורים אופסו לברירות המחדל עבור "
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2086
 msgid "Profile exported: "
-msgstr ""
+msgstr "הפרופיל יוצא: "
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2103
 msgid "Profile imported successfully for "
-msgstr ""
+msgstr "הפרופיל יובא בהצלחה עבור "
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2105
 msgid "Failed to import profile"
-msgstr ""
+msgstr "ייבוא הפרופיל נכשל"
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2109
 msgid "Invalid profile file"
-msgstr ""
+msgstr "קובץ פרופיל לא תקין"
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2183
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2277
 msgid "Vibration feedback enabled"
-msgstr ""
+msgstr "משוב רטט מופעל"
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2297
 msgid "Button mappings saved for "
-msgstr ""
+msgstr "מיפויי הכפתורים נשמרו עבור "
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2321
 msgid "Scanning..."
-msgstr ""
+msgstr "סורק..."
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2351
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2356
 msgid "Found "
-msgstr ""
+msgstr "נמצאו "
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2351
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2356
 msgid " controller(s)"
-msgstr ""
+msgstr " בקר/ים"
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2358
 msgid "No controllers found. Please connect a controller and try again."
-msgstr ""
+msgstr "לא נמצאו בקרים. אנא חבר בקר ונסה שוב."
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2414
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2415
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2416
 msgid "Controller data not available"
-msgstr ""
+msgstr "נתוני הבקר אינם זמינים"
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2434
 msgid "No button data available"
-msgstr ""
+msgstr "אין נתוני כפתורים זמינים"
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2470
 msgid "No axis data available"
-msgstr ""
+msgstr "אין נתוני צירים זמינים"
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2476
 msgid "Left X"
-msgstr ""
+msgstr "X שמאל"
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2477
 msgid "Left Y"
-msgstr ""
+msgstr "Y שמאל"
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2478
 msgid "Right X"
-msgstr ""
+msgstr "X ימין"
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2479
 msgid "Right Y"
-msgstr ""
+msgstr "Y ימין"
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2480
 msgid "L2 Trigger"
-msgstr ""
+msgstr "הדק L2"
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2481
 msgid "R2 Trigger"
-msgstr ""
+msgstr "הדק R2"
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2520
 msgid "Device Name"
-msgstr ""
+msgstr "שם התקן"
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2521
 msgid "Vendor/Product ID"
-msgstr ""
+msgstr "מזהה ספק/מוצר"
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2522
 msgid "Button Count"
-msgstr ""
+msgstr "מספר כפתורים"
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2523
 msgid "Axis Count"
-msgstr ""
+msgstr "מספר צירים"
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2524
 msgid "Operating System"
-msgstr ""
+msgstr "מערכת הפעלה"
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2525
 msgid "Browser"
-msgstr ""
+msgstr "דפדפן"
 
 #: plugins/RemoteControl/webroot/js/ui/search.js:82
 msgid "Culture Constellations"
-msgstr ""
+msgstr "קבוצות כוכבים של התרבות"
 
 #: plugins/RemoteControl/webroot/js/ui/search.js:83
 msgid "Culture Asterisms"
-msgstr ""
+msgstr "אסטריזמים של התרבות"
 
 #: plugins/RemoteControl/webroot/js/ui/search.js:84
 msgid "Culture Zodiac Signs"
-msgstr ""
+msgstr "מזלות של התרבות"
 
 #: plugins/RemoteControl/webroot/js/ui/search.js:85
 msgid "Culture Lunar Mansions"
-msgstr ""
+msgstr "תחנות ירח של התרבות"
 
 #: plugins/RemoteControl/webroot/js/ui/search.js:86
 msgid "Culture Notable Stars"
-msgstr ""
+msgstr "כוכבים בולטים של התרבות"
 
 #: plugins/RemoteControl/webroot/js/ui/search.js:132
 msgid "No items available for this culture"
-msgstr ""
+msgstr "אין פריטים זמינים לתרבות זו"
 
 #: plugins/RemoteControl/webroot/js/ui/search.js:432
 msgid "No current selection"
-msgstr ""
+msgstr "אין בחירה נוכחית"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture.js:515
 msgid "No data available"
-msgstr ""
+msgstr "אין נתונים זמינים"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture.js:517
 #: plugins/RemoteControl/webroot/js/ui/skyculture.js:964
 msgid "No constellations available for this culture"
-msgstr ""
+msgstr "אין קבוצות כוכבים זמינות לתרבות זו"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture.js:519
 #: plugins/RemoteControl/webroot/js/ui/skyculture.js:993
 msgid "No asterisms available for this culture"
-msgstr ""
+msgstr "אין אסטריזמים זמינים לתרבות זו"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture.js:521
 msgid "No zodiac data available for this culture"
-msgstr ""
+msgstr "אין נתוני מזלות זמינים לתרבות זו"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture.js:523
 msgid "No lunar mansions data available for this culture"
-msgstr ""
+msgstr "אין נתוני תחנות ירח זמינים לתרבות זו"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture.js:525
 msgid "No star name data available for this culture"
-msgstr ""
+msgstr "אין נתוני שמות כוכבים זמינים לתרבות זו"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture.js:1022
 msgid "No zodiac signs available for this culture"
-msgstr ""
+msgstr "אין מזלות זמינים לתרבות זו"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture.js:1049
 msgid "No lunar mansions available for this culture"
-msgstr ""
+msgstr "אין תחנות ירח זמינות לתרבות זו"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture.js:1075
 msgid "No star names available for this culture"
-msgstr ""
+msgstr "אין שמות כוכבים זמינים לתרבות זו"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture.js:1119
 msgid "Loading constellations..."
-msgstr ""
+msgstr "טוען קבוצות כוכבים..."
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture.js:1123
 msgid "Loading asterisms..."
-msgstr ""
+msgstr "טוען אסטריזמים..."
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture.js:1127
 msgid "Loading zodiac signs..."
-msgstr ""
+msgstr "טוען מזלות..."
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture.js:1131
 msgid "Loading lunar mansions..."
-msgstr ""
+msgstr "טוען תחנות ירח..."
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture.js:1135
 msgid "Loading star names..."
-msgstr ""
+msgstr "טוען שמות כוכבים..."
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture.js:1227
 msgid "No sky cultures available"
-msgstr ""
+msgstr "אין תרבויות שמיים זמינות"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture.js:1302
 msgid "Error loading sky cultures"
-msgstr ""
+msgstr "שגיאה בטעינת תרבויות השמיים"
 
 #: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:436
 #: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:460
 #: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:473
 #: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:488
 msgid "Centering on: "
-msgstr ""
+msgstr "מתמקד על: "
 
 #: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:563
 msgid "Center on zodiac sign: "
-msgstr ""
+msgstr "מרכז על המזל: "
 
 #: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:580
 msgid "Centering on asterism: "
-msgstr ""
+msgstr "מתמקד על אסטריזם: "
 
 #: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:628
 msgid "Center on lunar mansion: "
-msgstr ""
+msgstr "מרכז על תחנת ירח: "
 
 #: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:752
 msgid "Cleared highlight: "
-msgstr ""
+msgstr "ההדגשה נוקתה: "
 
 #: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:780
 msgid "Isolating constellation: "
-msgstr ""
+msgstr "מבודד קבוצת כוכבים: "
 
 #: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:802
 msgid "All constellations visible"
-msgstr ""
+msgstr "כל קבוצות הכוכבים גלויות"
 
 #: index.html:7 tablet7in.html:7
 msgid "Stellarium remote control plugin"
@@ -530,7 +531,7 @@ msgstr "סטלריום תוסף שלט רחוק"
 
 #: index.html:20 tablet7in.html:21
 msgid "Please wait, loading"
-msgstr ""
+msgstr "אנא המתן, טוען"
 
 #: index.html:29 tablet7in.html:30
 msgid "Stellarium remote control"
@@ -538,7 +539,7 @@ msgstr "סטלריום שלט רחוק"
 
 #: index.html:33 tablet7in.html:34
 msgid "Main controls"
-msgstr ""
+msgstr "פקדים ראשיים"
 
 #: index.html:36 tablet7in.html:41
 msgid "DSO"
@@ -546,27 +547,27 @@ msgstr "עצמי שמים עמוקים"
 
 #: index.html:39 tablet7in.html:44
 msgid "Statistics & Analysis"
-msgstr ""
+msgstr "סטטיסטיקה וניתוח"
 
 #: index.html:40
 msgid "Actions and scripts"
-msgstr ""
+msgstr "פעולות וסקריפטים"
 
 #: index.html:43 tablet7in.html:49
 msgid "Scenery3d"
-msgstr ""
+msgstr "Scenery3d"
 
 #: index.html:44 index.html:1301 tablet7in.html:50 tablet7in.html:1370
 msgid "Gamepad Controller"
-msgstr ""
+msgstr "בקר משחק"
 
 #: index.html:83
 msgid "Pause"
-msgstr ""
+msgstr "השהה"
 
 #: index.html:88 tablet7in.html:188
 msgid "Time jumps"
-msgstr ""
+msgstr "קפיצות זמן"
 
 #: index.html:92 tablet7in.html:192
 msgid "Solar hour"
@@ -574,51 +575,51 @@ msgstr "שעת שמש"
 
 #: index.html:97 tablet7in.html:197
 msgid "10 Calendar years"
-msgstr ""
+msgstr "10 שנים קלנדריות"
 
 #: index.html:98 tablet7in.html:198
 msgid "100 Calendar years"
-msgstr ""
+msgstr "100 שנים קלנדריות"
 
 #: index.html:102 tablet7in.html:202
 msgid "Sidereal century"
-msgstr ""
+msgstr "מאת כוכבים"
 
 #: index.html:111 tablet7in.html:211
 msgid "Anomalistic century"
-msgstr ""
+msgstr "מאה אנומליסטית"
 
 #: index.html:115 tablet7in.html:215
 msgid "Mean tropical century"
-msgstr ""
+msgstr "מאה טרופית ממוצעת"
 
 #: index.html:119 tablet7in.html:219
 msgid "Julian century"
-msgstr ""
+msgstr "מאה יוליאנית"
 
 #: index.html:133 tablet7in.html:106
 msgid "View towards horizon at Azimuth"
-msgstr ""
+msgstr "תצוגה אל האופק באזימוט"
 
 #: index.html:154 tablet7in.html:128
 msgid "Vertical View offset"
-msgstr ""
+msgstr "היסט תצוגה אנכי"
 
 #: index.html:224 tablet7in.html:239
 msgid "Enter search term. Use TAB to navigate results."
-msgstr ""
+msgstr "הזן מונח לחיפוש. השתמש ב-TAB לניווט בין התוצאות."
 
 #: index.html:225 tablet7in.html:240
 msgid "Select and focus"
-msgstr ""
+msgstr "בחר והתמקד"
 
 #: index.html:250 tablet7in.html:268
 msgid "Select current item"
-msgstr ""
+msgstr "בחר פריט נוכחי"
 
 #: index.html:254 tablet7in.html:272
 msgid "Selection mode"
-msgstr ""
+msgstr "מצב בחירה"
 
 #: index.html:254 tablet7in.html:272
 msgid "Center on object"
@@ -626,15 +627,15 @@ msgstr "מרכז על האובייקט"
 
 #: index.html:254 tablet7in.html:272
 msgid "Center and zoom to object"
-msgstr ""
+msgstr "מרכז והתקרב אל האובייקט"
 
 #: index.html:254 tablet7in.html:272
 msgid "Just mark the object"
-msgstr ""
+msgstr "רק סמן את האובייקט"
 
 #: index.html:256 tablet7in.html:274
 msgid "Quick select"
-msgstr ""
+msgstr "בחירה מהירה"
 
 #: index.html:260 tablet7in.html:278
 msgid "Pluto"
@@ -642,7 +643,7 @@ msgstr "פלוטו"
 
 #: index.html:266 tablet7in.html:307
 msgid "Current selection"
-msgstr ""
+msgstr "בחירה נוכחית"
 
 #: index.html:284 tablet7in.html:335
 msgid "Milky Way brightness:"
@@ -650,19 +651,19 @@ msgstr "Milky Way brightness:"
 
 #: index.html:295 tablet7in.html:354
 msgid "Dbl. stars"
-msgstr ""
+msgstr "כוכבים כפולים"
 
 #: index.html:296 tablet7in.html:355
 msgid "Var. stars"
-msgstr ""
+msgstr "כוכבים משתנים"
 
 #: index.html:297 tablet7in.html:356
 msgid "HIP"
-msgstr ""
+msgstr "HIP"
 
 #: index.html:300 tablet7in.html:360
 msgid "Digitized Sky Survey"
-msgstr ""
+msgstr "סקר שמיים דיגיטלי (DSS)"
 
 #: index.html:301 tablet7in.html:361
 msgid "HiPS Survey"
@@ -674,11 +675,11 @@ msgstr "Include nutation"
 
 #: index.html:312 tablet7in.html:374
 msgid "Include parallax"
-msgstr ""
+msgstr "כלול היסט"
 
 #: index.html:317 tablet7in.html:379
 msgid "Include aberration"
-msgstr ""
+msgstr "כלול אברציה"
 
 #: index.html:325 tablet7in.html:393
 msgid "Show planet markers"
@@ -690,7 +691,7 @@ msgstr "הצג מסלול כוכבי לכת"
 
 #: index.html:327 tablet7in.html:395
 msgid "Show planet orbits only"
-msgstr ""
+msgstr "הצג מסלולי כוכבי לכת בלבד"
 
 #: index.html:328 tablet7in.html:396
 msgid "Show orbit for selected planet"
@@ -698,7 +699,7 @@ msgstr "Show orbit for selected planet"
 
 #: index.html:329 tablet7in.html:397
 msgid "Show planet trails"
-msgstr ""
+msgstr "הצג שובלי כוכבי לכת"
 
 #: index.html:330 tablet7in.html:398
 msgid "Show trail only for selected planet"
@@ -710,23 +711,23 @@ msgstr "Scale Moon:"
 
 #: index.html:336 tablet7in.html:406
 msgid "Scale Sun:"
-msgstr ""
+msgstr "הגדלת שמש:"
 
 #: index.html:337 tablet7in.html:410
 msgid "Scale Planets:"
-msgstr ""
+msgstr "הגדלת כוכבי לכת:"
 
 #: index.html:338 tablet7in.html:414
 msgid "Scale minor bodies:"
-msgstr ""
+msgstr "הגדלת גופים קטנים:"
 
 #: index.html:343
 msgid "Mark minor bodies:"
-msgstr ""
+msgstr "סמן גופים קטנים:"
 
 #: index.html:371 tablet7in.html:446
 msgid "Bortle class:"
-msgstr ""
+msgstr "דרגת בורטל:"
 
 #: index.html:388 tablet7in.html:463
 msgid "Extinction Coefficient:"
@@ -734,19 +735,19 @@ msgstr "מקדם הפחתה:"
 
 #: index.html:389 tablet7in.html:464
 msgid "Only extinction/refraction, no blue skylight"
-msgstr ""
+msgstr "הכחדה ושבירה בלבד, ללא אור שמיים כחול"
 
 #: index.html:389 tablet7in.html:465
 msgid "Suppress scattering"
-msgstr ""
+msgstr "דכא פיזור אור"
 
 #: index.html:393 tablet7in.html:470
 msgid "Shooting Stars"
-msgstr ""
+msgstr "כוכבים נופלים"
 
 #: index.html:394 tablet7in.html:471
 msgid "ZHR:"
-msgstr ""
+msgstr "ZHR:"
 
 #: index.html:441 tablet7in.html:523
 msgid ""
@@ -758,7 +759,7 @@ msgstr ""
 
 #: index.html:458 tablet7in.html:540
 msgid "Center"
-msgstr ""
+msgstr "מרכז"
 
 #: index.html:474 tablet7in.html:558
 msgid "Solstices"
@@ -766,23 +767,23 @@ msgstr "נקודות היפוך"
 
 #: index.html:475 tablet7in.html:559
 msgid "Crossquarters"
-msgstr ""
+msgstr "נקודות אמצע-עונה"
 
 #: index.html:476 tablet7in.html:560
 msgid "Major Standstill"
-msgstr ""
+msgstr "עצירת ירח מרבית"
 
 #: index.html:477 tablet7in.html:561
 msgid "Minor Standstill"
-msgstr ""
+msgstr "עצירת ירח מזערית"
 
 #: index.html:481 tablet7in.html:566
 msgid "Line width:"
-msgstr ""
+msgstr "עובי קו:"
 
 #: index.html:491 tablet7in.html:576
 msgid "Current Planet:"
-msgstr ""
+msgstr "כוכב לכת נוכחי:"
 
 #: index.html:532 tablet7in.html:616
 msgid "Catalogue of Reflection Nebulae (Van den Bergh, 1966)"
@@ -791,11 +792,11 @@ msgstr "Catalogue of Reflection Nebulae (Van den Bergh, 1966)"
 #: index.html:579 tablet7in.html:634
 msgid ""
 "Catalogue of southern stars embedded in nebulosity (van den Bergh+, 1975)"
-msgstr ""
+msgstr "קטלוג כוכבים דרומיים הטמונים בערפולית (van den Bergh+, 1975)"
 
 #: index.html:617
 msgid "Objects without identifier"
-msgstr ""
+msgstr "אובייקטים ללא מזהה"
 
 #: index.html:635
 msgid "Open Star clusters"
@@ -823,7 +824,7 @@ msgstr "תוויות וסמנים"
 
 #: index.html:672 tablet7in.html:739
 msgid "Limit angular size (arcmin):"
-msgstr ""
+msgstr "הגבל גודל זוויתי (דקות קשת):"
 
 #: index.html:685 tablet7in.html:753
 msgid "Use associated planet and position"
@@ -835,93 +836,93 @@ msgstr "Show landscape labels"
 
 #: index.html:696 tablet7in.html:762
 msgid "Show illumination"
-msgstr ""
+msgstr "הצג תאורה"
 
 #: index.html:701 tablet7in.html:768
 msgid "Current landscape"
-msgstr ""
+msgstr "נוף נוכחי"
 
 #: index.html:717 tablet7in.html:783
 msgid "Current sky culture"
-msgstr ""
+msgstr "תרבות שמיים נוכחית"
 
 #: index.html:723 index.html:980 tablet7in.html:789 tablet7in.html:1045
 msgid "Loading sky cultures..."
-msgstr ""
+msgstr "טוען תרבויות שמיים..."
 
 #: index.html:732 index.html:998 index.html:1018 tablet7in.html:798
 #: tablet7in.html:1063 tablet7in.html:1083
 msgid "Zodiac Signs"
-msgstr ""
+msgstr "מזלות"
 
 #: index.html:733 index.html:1002 index.html:1019 tablet7in.html:799
 #: tablet7in.html:1067 tablet7in.html:1084
 msgid "Lunar Mansions"
-msgstr ""
+msgstr "תחנות ירח"
 
 #: index.html:734 tablet7in.html:800
 msgid "Notable Stars"
-msgstr ""
+msgstr "כוכבים בולטים"
 
 #: index.html:740 tablet7in.html:806
 msgid "Click on any constellation to highlight and isolate it"
-msgstr ""
+msgstr "לחץ על קבוצת כוכבים כלשהי כדי להדגיש ולבודד אותה"
 
 #: index.html:742 tablet7in.html:808
 msgid "Select a sky culture to view constellations"
-msgstr ""
+msgstr "בחר תרבות שמיים כדי להציג קבוצות כוכבים"
 
 #: index.html:748 tablet7in.html:814
 msgid "Traditional star patterns within constellations"
-msgstr ""
+msgstr "דפוסי כוכבים מסורתיים בתוך קבוצות כוכבים"
 
 #: index.html:750 tablet7in.html:816
 msgid "No asterisms available"
-msgstr ""
+msgstr "אין אסטריזמים זמינים"
 
 #: index.html:756 tablet7in.html:822
 msgid "The 12 signs of the zodiac"
-msgstr ""
+msgstr "12 המזלות של גלגל המזלות"
 
 #: index.html:758 tablet7in.html:824
 msgid "No zodiac data available"
-msgstr ""
+msgstr "אין נתוני מזלות זמינים"
 
 #: index.html:764 tablet7in.html:830
 msgid "Traditional lunar stations (mansions)"
-msgstr ""
+msgstr "תחנות ירח מסורתיות (בתים ירחיים)"
 
 #: index.html:766 tablet7in.html:832
 msgid "No lunar mansions data available"
-msgstr ""
+msgstr "אין נתוני תחנות ירח זמינים"
 
 #: index.html:772 tablet7in.html:838
 msgid "Named stars with cultural significance"
-msgstr ""
+msgstr "כוכבים בעלי שמות עם משמעות תרבותית"
 
 #: index.html:774 tablet7in.html:840
 msgid "No star name data available"
-msgstr ""
+msgstr "אין נתוני שמות כוכבים זמינים"
 
 #: index.html:798 tablet7in.html:864
 msgid "Label constellations with font size"
-msgstr ""
+msgstr "תוויות קבוצות כוכבים בגודל גופן"
 
 #: index.html:812 tablet7in.html:878
 msgid "Show lines with thickness"
-msgstr ""
+msgstr "הצג קווים בעובי"
 
 #: index.html:826 tablet7in.html:892
 msgid "Label asterisms with font size"
-msgstr ""
+msgstr "תוויות אסטריזמים בגודל גופן"
 
 #: index.html:840 tablet7in.html:906
 msgid "Show asterisms with thickness"
-msgstr ""
+msgstr "הצג אסטריזמים בעובי"
 
 #: index.html:854 tablet7in.html:920
 msgid "Show ray helpers with thickness"
-msgstr ""
+msgstr "הצג קווי עזר בעובי"
 
 #: index.html:868 tablet7in.html:934
 msgid "Show art in brightness"
@@ -929,359 +930,372 @@ msgstr "Show art in brightness"
 
 #: index.html:882 tablet7in.html:948
 msgid "Show boundaries with thickness"
-msgstr ""
+msgstr "הצג גבולות בעובי"
 
 #: index.html:896 tablet7in.html:962
 msgid "Show zodiac with thickness"
-msgstr ""
+msgstr "הצג גלגל מזלות בעובי"
 
 #: index.html:910 tablet7in.html:976
 msgid "Show lunar stations/mansions with thickness"
-msgstr ""
+msgstr "הצג תחנות ירח בעובי"
 
 #: index.html:927 tablet7in.html:993
 msgid "Short labels"
-msgstr ""
+msgstr "תוויות קצרות"
 
 #: index.html:932 tablet7in.html:998
 msgid "Constellation selection isolated"
-msgstr ""
+msgstr "בחירת קבוצת כוכבים מבודדת"
 
 #: index.html:937 tablet7in.html:1003
 msgid "Only last selected"
-msgstr ""
+msgstr "רק הבחירה האחרונה"
 
 #: index.html:954 tablet7in.html:1019
 msgid "Culture Data Inspector"
-msgstr ""
+msgstr "מפקח נתוני תרבות"
 
 #: index.html:956 tablet7in.html:1021
 msgid ""
 "This inspector displays the complete, unfiltered dataset extracted directly "
 "from the culture's"
 msgstr ""
+"מפקח זה מציג את מערך הנתונים המלא והלא-מסונן שחולץ ישירות מקובץ התרבות"
 
 #: index.html:958 tablet7in.html:1023
 msgid "file. Use this view to:"
-msgstr ""
+msgstr ". השתמש בתצוגה זו כדי:"
 
 #: index.html:960 tablet7in.html:1025
 msgid "Verify exact constellation and asterism counts (including ray helpers)"
-msgstr ""
+msgstr "לאמת ספירות מדויקות של קבוצות כוכבים ואסטריזמים (כולל קווי עזר)"
 
 #: index.html:961 tablet7in.html:1026
 msgid "Inspect raw IDs, native names, pronunciations, and IPA values"
-msgstr ""
+msgstr "לבדוק מזהים גולמיים, שמות בשפת מקור, הגיות וערכי IPA"
 
 #: index.html:962 tablet7in.html:1027
 msgid "Cross-reference star IDs (HIP, NGC, etc.) with their cultural names"
-msgstr ""
+msgstr "להצליב מזהי כוכבים (HIP, NGC וכו') עם שמותיהם התרבותיים"
 
 #: index.html:963 tablet7in.html:1028
 msgid "Export complete datasets to CSV/JSON for external analysis"
-msgstr ""
+msgstr "לייצא מערכי נתונים מלאים ל-CSV/JSON לניתוח חיצוני"
 
 #: index.html:964 tablet7in.html:1029
 msgid "Search across all fields to quickly locate specific entries"
-msgstr ""
+msgstr "לחפש בכל השדות כדי לאתר רשומות מסוימות במהירות"
 
 #: index.html:967 tablet7in.html:1032
 msgid ""
 "Each row is interactive — click to select and navigate to the object in "
 "Stellarium."
-msgstr ""
+msgstr "כל שורה היא אינטראקטיבית — לחץ כדי לבחור ולנווט אל האובייקט בסטלריום."
 
 #: index.html:976 tablet7in.html:1041
 msgid "Select Sky Culture"
-msgstr ""
+msgstr "בחר תרבות שמיים"
 
 #: index.html:994 tablet7in.html:1059
 msgid "Ray Helpers"
-msgstr ""
+msgstr "קווי עזר"
 
 #: index.html:1006 tablet7in.html:1071
 msgid "Named Objects"
-msgstr ""
+msgstr "עצמים בעלי שם"
 
 #: index.html:1020 tablet7in.html:1085
 msgid "Notable Stars & Objects"
-msgstr ""
+msgstr "כוכבים ועצמים בולטים"
 
 #: index.html:1027 tablet7in.html:1092
 msgid ""
 "Search constellations... (click row to isolate at 60° FOV) | ESC to reset"
 msgstr ""
+"חפש קבוצות כוכבים... (לחץ על שורה לבידוד בשדה ראייה של 60°) | ESC לאיפוס"
 
 #: index.html:1034 tablet7in.html:1099
 msgid ""
 "Complete constellation definitions from index.json. Click any row to isolate"
 " and highlight in Stellarium."
 msgstr ""
+"הגדרות מלאות של קבוצות כוכבים מתוך index.json. לחץ על שורה כלשהי לבידוד "
+"ולהדגשה בסטלריום."
 
 #: index.html:1041 index.html:1072 tablet7in.html:1106 tablet7in.html:1137
 msgid "ID"
-msgstr ""
+msgstr "מזהה"
 
 #: index.html:1043 index.html:1074 index.html:1095 index.html:1117
 #: index.html:1150 tablet7in.html:1108 tablet7in.html:1139 tablet7in.html:1160
 #: tablet7in.html:1182 tablet7in.html:1215
 msgid "English Name"
-msgstr ""
+msgstr "שם באנגלית"
 
 #: index.html:1044 index.html:1075 index.html:1096 index.html:1118
 #: index.html:1151 tablet7in.html:1109 tablet7in.html:1140 tablet7in.html:1161
 #: tablet7in.html:1183 tablet7in.html:1216
 msgid "Translation"
-msgstr ""
+msgstr "תרגום"
 
 #: index.html:1047 index.html:1078 tablet7in.html:1112 tablet7in.html:1143
 msgid "Star IDs"
-msgstr ""
+msgstr "מזהי כוכבים"
 
 #: index.html:1058 tablet7in.html:1123
 msgid "Search asterisms... (click row to center at 30° FOV) | ESC to reset"
-msgstr ""
+msgstr "חפש אסטריזמים... (לחץ על שורה למרכוז בשדה ראייה של 30°) | ESC לאיפוס"
 
 #: index.html:1065 tablet7in.html:1130
 msgid ""
 "All asterisms from index.json (ray helpers are excluded from this list). "
 "Click any row to center view."
 msgstr ""
+"כל האסטריזמים מתוך index.json (קווי עזר אינם כלולים ברשימה זו). לחץ על שורה "
+"כלשהי למרכוז התצוגה."
 
 #: index.html:1104 tablet7in.html:1169
 msgid ""
 "Zodiac signs defined in this culture. Click to center on the constellation."
-msgstr ""
+msgstr "מזלות המוגדרים בתרבות זו. לחץ כדי למרכז על קבוצת הכוכבים."
 
 #: index.html:1126 tablet7in.html:1191
 msgid ""
 "Lunar mansions (stations) defined in this culture. Click to center view."
-msgstr ""
+msgstr "בתים ירחיים (תחנות ירח) המוגדרים בתרבות זו. לחץ למרכוז התצוגה."
 
 #: index.html:1133 tablet7in.html:1198
 msgid ""
 "Search stars & objects... (click row to center at 15° FOV) | ESC to reset"
 msgstr ""
+"חפש כוכבים ועצמים... (לחץ על שורה למרכוז בשדה ראייה של 15°) | ESC לאיפוס"
 
 #: index.html:1140 tablet7in.html:1205
 msgid ""
 "All named celestial objects (stars, planets, deep-sky) defined in this "
 "culture's common_names section."
 msgstr ""
+"כל גרמי השמיים בעלי השם (כוכבים, כוכבי לכת, שמיים עמוקים) המוגדרים במקטע "
+"common_names של תרבות זו."
 
 #: index.html:1147 tablet7in.html:1212
 msgid "Original ID"
-msgstr ""
+msgstr "מזהה מקורי"
 
 #: index.html:1184 tablet7in.html:1261
 msgid "Active script:"
-msgstr ""
+msgstr "סקריפט פעיל:"
 
 #: index.html:1189 tablet7in.html:1266
 msgid "Run selected script"
-msgstr ""
+msgstr "הפעל סקריפט נבחר"
 
 #: index.html:1190 tablet7in.html:1267
 msgid "Stop current script"
-msgstr ""
+msgstr "עצור סקריפט נוכחי"
 
 #: index.html:1191 tablet7in.html:1268
 msgid "Reset to natural sky appearance (South, 40°, FOV 90°)"
-msgstr ""
+msgstr "אפס למראה שמיים טבעי (דרום, 40°, שדה ראייה 90°)"
 
 #: index.html:1200 tablet7in.html:45 tablet7in.html:1240
 msgid "Actions"
-msgstr ""
+msgstr "פעולות"
 
 #: index.html:1203 tablet7in.html:1243
 msgid "Run/toggle action"
-msgstr ""
+msgstr "הפעל/החלף פעולה"
 
 #: index.html:1217 tablet7in.html:1294
 msgid "Planet map"
-msgstr ""
+msgstr "מפת כוכב הלכת"
 
 #: index.html:1218 tablet7in.html:1295
 msgid "Planet map pointer"
-msgstr ""
+msgstr "מצביע מפת כוכב הלכת"
 
 #: index.html:1222 tablet7in.html:1299
 msgid "Type to search location"
-msgstr ""
+msgstr "הקלד לחיפוש מיקום"
 
 #: index.html:1258 tablet7in.html:1328
 msgid "Interaction"
-msgstr ""
+msgstr "אינטראקציה"
 
 #: index.html:1259 tablet7in.html:1329
 msgid "Current scene:"
-msgstr ""
+msgstr "סצנה נוכחית:"
 
 #: index.html:1262 tablet7in.html:1332
 msgid "View controls"
-msgstr ""
+msgstr "פקדי תצוגה"
 
 #: index.html:1268 tablet7in.html:1338
 msgid "Movement controls"
-msgstr ""
+msgstr "פקדי תנועה"
 
 #: index.html:1280 tablet7in.html:1350
 msgid "Torchlight"
-msgstr ""
+msgstr "פנס"
 
 #: index.html:1287 tablet7in.html:1357
 msgid "Scene selection"
-msgstr ""
+msgstr "בחירת סצנה"
 
 #: index.html:1291 tablet7in.html:1361
 msgid "Load selected scene"
-msgstr ""
+msgstr "טען סצנה נבחרת"
 
 #: index.html:1304 tablet7in.html:1373
 msgid "Scan"
-msgstr ""
+msgstr "סרוק"
 
 #: index.html:1311 tablet7in.html:1380
 msgid "Controller Settings"
-msgstr ""
+msgstr "הגדרות בקר"
 
 #: index.html:1314 tablet7in.html:1383
 msgid "Active Device:"
-msgstr ""
+msgstr "התקן פעיל:"
 
 #: index.html:1322 tablet7in.html:1391
 msgid "Device:"
-msgstr ""
+msgstr "התקן:"
 
 #: index.html:1330 tablet7in.html:1399
 msgid "Vendor:"
-msgstr ""
+msgstr "יצרן:"
 
 #: index.html:1334 tablet7in.html:1403
 msgid "Device ID:"
-msgstr ""
+msgstr "מזהה התקן:"
 
 #: index.html:1338 tablet7in.html:1407
 msgid "Buttons/Axes:"
-msgstr ""
+msgstr "כפתורים/צירים:"
 
 #: index.html:1344 tablet7in.html:1413
 msgid "Joystick Preview"
-msgstr ""
+msgstr "תצוגה מקדימה של ג'ויסטיק"
 
 #: index.html:1350 tablet7in.html:1419
 msgid "Left Stick"
-msgstr ""
+msgstr "סטיק שמאלי"
 
 #: index.html:1351 tablet7in.html:1420
 msgid "View movement"
-msgstr ""
+msgstr "הזזת תצוגה"
 
 #: index.html:1354 tablet7in.html:1423
 msgid "Direction:"
-msgstr ""
+msgstr "כיוון:"
 
 #: index.html:1360 tablet7in.html:1429
 msgid "Invert X"
-msgstr ""
+msgstr "הפוך X"
 
 #: index.html:1364 index.html:1383 tablet7in.html:1433 tablet7in.html:1452
 msgid "Invert Y"
-msgstr ""
+msgstr "הפוך Y"
 
 #: index.html:1373 tablet7in.html:1442
 msgid "Right Stick"
-msgstr ""
+msgstr "סטיק ימני"
 
 #: index.html:1374 tablet7in.html:1443
 msgid "Continuous zoom"
-msgstr ""
+msgstr "זום רציף"
 
 #: index.html:1377 tablet7in.html:1446
 msgid "Current FOV:"
-msgstr ""
+msgstr "שדה ראייה נוכחי:"
 
 #: index.html:1392 tablet7in.html:1461
 msgid "Joystick Calibration"
-msgstr ""
+msgstr "כיול ג'ויסטיק"
 
 #: index.html:1400 tablet7in.html:1469
 msgid ""
 "Move joysticks in circles to calibrate center position. Press any button to "
 "finish."
 msgstr ""
+"הזז את הג'ויסטיקים במעגלים כדי לכייל את מיקום המרכז. לחץ על כפתור כלשהו "
+"לסיום."
 
 #: index.html:1409 tablet7in.html:1478
 msgid "Test Vibration"
-msgstr ""
+msgstr "בדוק רטט"
 
 #: index.html:1410 tablet7in.html:1479
 msgid "Manual test (uses full intensity)"
-msgstr ""
+msgstr "בדיקה ידנית (משתמשת בעוצמה מלאה)"
 
 #: index.html:1415 tablet7in.html:1484
 msgid "Vibration Feedback"
-msgstr ""
+msgstr "משוב רטט"
 
 #: index.html:1416 tablet7in.html:1485
 msgid "works in Chrome/Edge"
-msgstr ""
+msgstr "עובד ב-Chrome/Edge"
 
 #: index.html:1422 tablet7in.html:1491
 msgid "Vibration Intensity:"
-msgstr ""
+msgstr "עוצמת רטט:"
 
 #: index.html:1431 tablet7in.html:1500
 msgid "Sensitivity:"
-msgstr ""
+msgstr "רגישות:"
 
 #: index.html:1440 tablet7in.html:1509
 msgid "Deadzone:"
-msgstr ""
+msgstr "אזור מת:"
 
 #: index.html:1449 tablet7in.html:1518
 msgid "Zoom Speed:"
-msgstr ""
+msgstr "מהירות זום:"
 
 #: index.html:1458 tablet7in.html:1527
 msgid "Movement Speed:"
-msgstr ""
+msgstr "מהירות תנועה:"
 
 #: index.html:1468 tablet7in.html:1537
 msgid "Button Customization"
-msgstr ""
+msgstr "התאמה אישית של כפתורים"
 
 #: index.html:1475 tablet7in.html:1544
 msgid ""
 "Each connected controller has its own independent profile. Select a device "
 "from 'Active Device' to customize."
 msgstr ""
+"לכל בקר מחובר יש פרופיל עצמאי משלו. בחר התקן מתוך 'התקן פעיל' כדי להתאים "
+"אישית."
 
 #: index.html:1479 tablet7in.html:1548
 msgid "Reset Mappings"
-msgstr ""
+msgstr "אפס מיפויים"
 
 #: index.html:1480 tablet7in.html:1549
 msgid "Save Mappings"
-msgstr ""
+msgstr "שמור מיפויים"
 
 #: index.html:1481 tablet7in.html:1550
 msgid "Export Profile"
-msgstr ""
+msgstr "ייצא פרופיל"
 
 #: index.html:1482 tablet7in.html:1551
 msgid "Import Profile"
-msgstr ""
+msgstr "ייבא פרופיל"
 
 #: index.html:1485 tablet7in.html:1554
 msgid ""
 "Profiles are saved per device and can be exported/imported for backup or "
 "sharing"
-msgstr ""
+msgstr "פרופילים נשמרים לכל התקן וניתן לייצא או לייבא אותם לגיבוי או שיתוף"
 
 #: index.html:1492 tablet7in.html:1561
 msgid "Live Input Monitor"
-msgstr ""
+msgstr "צג קלט חי"
 
 #: index.html:1493 tablet7in.html:1562
 msgid ""
@@ -1289,55 +1303,61 @@ msgid ""
 "state, Axes show visual meter. Use this panel to verify button and axis "
 "mappings."
 msgstr ""
+"ערכים גולמיים בזמן אמת מ-Gamepad API של הדפדפן. כפתורים מציגים מצב לחיצה, "
+"וצירים מציגים מד חזותי. השתמש בלוח זה כדי לאמת מיפויי כפתורים וצירים."
 
 #: index.html:1499 tablet7in.html:1568
 msgid "Buttons"
-msgstr ""
+msgstr "כפתורים"
 
 #: index.html:1501 index.html:1508 index.html:1516 tablet7in.html:1570
 #: tablet7in.html:1577 tablet7in.html:1585
 msgid "Waiting for controller input..."
-msgstr ""
+msgstr "ממתין לקלט מהבקר..."
 
 #: index.html:1506 tablet7in.html:1575
 msgid "Axes"
-msgstr ""
+msgstr "צירים"
 
 #: index.html:1514 tablet7in.html:1583
 msgid "Device Information"
-msgstr ""
+msgstr "פרטי ההתקן"
 
 #: index.html:1519 tablet7in.html:1588
 msgid "Understanding Raw Values"
-msgstr ""
+msgstr "הבנת הערכים הגולמיים"
 
 #: index.html:1520 tablet7in.html:1589
 msgid "Buttons: Range 0.0 (not pressed) to 1.0 (green = fully pressed)."
-msgstr ""
+msgstr "כפתורים: טווח מ-0.0 (לא לחוץ) עד 1.0 (ירוק = לחוץ במלואו)."
 
 #: index.html:1521 tablet7in.html:1590
 msgid ""
 "Axes: -1.0 to 1.0 with visual meter Center position is 0.0. Triggers (L2/R2)"
 " show gradual values."
 msgstr ""
+"צירים: מ--1.0 עד 1.0 עם מד חזותי. מיקום המרכז הוא 0.0. הדקים (L2/R2) מציגים "
+"ערכים הדרגתיים."
 
 #: index.html:1522 tablet7in.html:1591
 msgid ""
 "Note: Different browsers may report the same physical button on different "
 "indices. Use this panel to identify the correct mapping for your setup."
 msgstr ""
+"הערה: דפדפנים שונים עשויים לדווח על אותו כפתור פיזי באינדקסים שונים. השתמש "
+"בלוח זה כדי לזהות את המיפוי הנכון למערך שלך."
 
 #: index.html:1552 tablet7in.html:1620
 msgid "No response from server"
-msgstr ""
+msgstr "אין תגובה מהשרת"
 
 #: index.html:1553 tablet7in.html:1621
 msgid "No response from server for %1 seconds. Is Stellarium still running?"
-msgstr ""
+msgstr "אין תגובה מהשרת כבר %1 שניות. האם סטלריום עדיין פועל?"
 
 #: tablet7in.html:35
 msgid "Time Jump"
-msgstr ""
+msgstr "קפיצת זמן"
 
 #: tablet7in.html:40
 msgid "Grids"
@@ -1345,43 +1365,43 @@ msgstr "רשת"
 
 #: tablet7in.html:102
 msgid "Up/Left"
-msgstr ""
+msgstr "למעלה/שמאלה"
 
 #: tablet7in.html:102
 msgid "Up"
-msgstr ""
+msgstr "למעלה"
 
 #: tablet7in.html:102
 msgid "Up/Right"
-msgstr ""
+msgstr "למעלה/ימינה"
 
 #: tablet7in.html:102
 msgid "Left"
-msgstr ""
+msgstr "שמאלה"
 
 #: tablet7in.html:102
 msgid "Focus on selected object"
-msgstr ""
+msgstr "התמקד באובייקט הנבחר"
 
 #: tablet7in.html:102
 msgid "Focus on selection"
-msgstr ""
+msgstr "התמקד בבחירה"
 
 #: tablet7in.html:102
 msgid "Right"
-msgstr ""
+msgstr "ימינה"
 
 #: tablet7in.html:102
 msgid "Down/Left"
-msgstr ""
+msgstr "למטה/שמאלה"
 
 #: tablet7in.html:102
 msgid "Down"
-msgstr ""
+msgstr "למטה"
 
 #: tablet7in.html:102
 msgid "Down/Right"
-msgstr ""
+msgstr "למטה/ימינה"
 
 #: tablet7in.html:279
 msgid "Sirius"
@@ -1421,7 +1441,7 @@ msgstr "ערפילית אוריון"
 
 #: tablet7in.html:288
 msgid "Eta Carinae Nebula"
-msgstr ""
+msgstr "ערפילית אטא קרינה"
 
 #: tablet7in.html:289
 msgid "47 Tucanae Cluster"
@@ -1477,16 +1497,16 @@ msgstr "דגים"
 
 #: tablet7in.html:1279
 msgid "Favorites"
-msgstr ""
+msgstr "מועדפים"
 
 #: tablet7in.html:1281
 msgid "Show 1"
-msgstr ""
+msgstr "מופע 1"
 
 #: tablet7in.html:1282
 msgid "Remove Labels and Images"
-msgstr ""
+msgstr "הסר תוויות ותמונות"
 
 #: tablet7in.html:1282
 msgid "Cleanup Screen"
-msgstr ""
+msgstr "נקה מסך"
