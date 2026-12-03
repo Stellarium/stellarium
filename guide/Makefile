@@ -218,7 +218,7 @@ SUG SUG.pdf: guide_opt.pdf
 pdf2png: $(subst .pdf,.png, ${PICSpdf})
 
 Images/%.png : Images/%.pdf
-	convert $< $@
+	XDG_CONFIG_HOME="$(CURDIR)/imagemagick-config" convert "$<" "$@"
 
 %.xbb: %.png
 	ebb -x $<
