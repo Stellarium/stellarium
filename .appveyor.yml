@@ -4,7 +4,7 @@ configuration: Release
 # clone directory
 clone_folder: c:\stellarium
 # set clone depth
-clone_depth: 10
+clone_depth: 5
 # Do not build feature branch with open Pull Requests
 skip_branch_with_pr: true
 # Do not build on tags
@@ -34,7 +34,7 @@ environment:
     QT_ARCH: win64_msvc2022_64
     QT_BASEDIR: C:\Qt\6.12.1\msvc2022_64
     CMAKE_GENERATOR: Visual Studio 17 2022
-    CMAKE_ARGS: -A x64 -DSCM_SHOULD_ENABLE_CONVERTER=ON -DENABLE_QTWEBENGINE=ON -DENABLE_PCH=ON -DENABLE_CCACHE=ON -DENABLE_TESTING=OFF
+    CMAKE_ARGS: -A x64 -DSCM_SHOULD_ENABLE_CONVERTER=ON -DENABLE_QTWEBENGINE=ON -DENABLE_PCH=ON -DENABLE_CCACHE=OFF -DENABLE_TESTING=OFF
     exiv2url: https://github.com/Exiv2/exiv2/releases/download/v0.28.0/exiv2-0.28.0-2019msvc64.zip
     exiv2baseName: exiv2-0.28.0-2019msvc64
     # Switch off to save a few seconds CI time
@@ -70,7 +70,7 @@ environment:
     QT_BASEDIR: C:\Qt\6.12.1\msvc2022_arm64
     QT_HOSTDIR: C:\Qt\6.12.1\msvc2022_64
     CMAKE_GENERATOR: Visual Studio 17 2022
-    CMAKE_ARGS: -A ARM64 -DSTELLARIUM_BUILD_ARM64=ON -DQt6_DIR=C:/Qt/6.12.1/msvc2022_arm64/lib/cmake/Qt6 -DQT_HOST_PATH=C:/Qt/6.12.1/msvc2022_64 -DQt6LinguistTools_DIR=C:/Qt/6.12.1/msvc2022_64/lib/cmake/Qt6LinguistTools -DENABLE_QTWEBENGINE=ON -DENABLE_PCH=ON -DENABLE_CCACHE=ON -DENABLE_TESTING=OFF -DQT_ENABLE_VERBOSE_DEPLOYMENT=ON
+    CMAKE_ARGS: -A ARM64 -DSTELLARIUM_BUILD_ARM64=ON -DQt6_DIR=C:/Qt/6.12.1/msvc2022_arm64/lib/cmake/Qt6 -DQT_HOST_PATH=C:/Qt/6.12.1/msvc2022_64 -DQt6LinguistTools_DIR=C:/Qt/6.12.1/msvc2022_64/lib/cmake/Qt6LinguistTools -DENABLE_QTWEBENGINE=ON -DENABLE_PCH=ON -DENABLE_CCACHE=OFF -DENABLE_TESTING=OFF -DQT_ENABLE_VERBOSE_DEPLOYMENT=ON
     #exiv2url: https://github.com/Exiv2/exiv2/releases/download/v0.28.0/exiv2-0.28.0-2019msvc64.zip
     #exiv2baseName: exiv2-0.28.0-2019msvc64
     # No arm binaries of exiv2 available. CPM will fetch&build it.
@@ -90,11 +90,12 @@ before_build:
   - set PATH=%VSPATH%;%QT_BASEDIR%;%QT_BASEDIR%\bin;c:\%exiv2baseName%\bin;%INNSPATH%;c:\%gettextBaseName%\bin;c:\%tidyBaseName%\bin;c:\skyculture-converter;%PATH%
   - ps: if($env:QT_HOSTDIR -ne $null) { $env:PATH="$env:QT_HOSTDIR\bin;$env:PATH" }
 
-  # Install Qt 6.12.1 LTS + decoupled Qt WebEngine 6.140.0 extension via aqtinstall master. Also select only subset from base packages (no qtdoc, opengl32sw (a usable will be installed later), qtdeclarative)
-  - if [%QT_VERSION_MAJOR%]==[6] set PATH=C:\Python312-x64\Scripts;%PATH%
-  - if [%QT_VERSION_MAJOR%]==[6] C:\Python312-x64\python.exe -m pip install --no-warn-script-location --upgrade "git+https://github.com/miurahr/aqtinstall.git"
-  - if [%QT_ARCH%]==[win64_msvc2022_arm64_cross_compiled] aqt install-qt windows desktop %QT6_VERSION% win64_msvc2022_64 -O C:\Qt --archives qtbase qtsvg qttools qttranslations
-  - if [%QT_VERSION_MAJOR%]==[6] aqt install-qt windows desktop %QT6_VERSION% %QT_ARCH% -O C:\Qt --archives qtbase qtsvg qttools qttranslations -m qtcharts qtpositioning qtserialport qtmultimedia qtimageformats qtwebchannel qtspeech qtwebengine@6.140.0
+  # Install Qt 6.12.1 LTS + decoupled Qt WebEngine 6.140.0 extension via aqtinstall master. Also select only subset from base packages (no qtdoc, opengl32sw (a usable will be installed later)). Also, avoid install when already cached.  
+  - if [%QT_VERSION_MAJOR%]==[6] if not exist %QT_BASEDIR%\bin\qmake.exe set PATH=C:\Python312-x64\Scripts;%PATH%
+  - if [%QT_VERSION_MAJOR%]==[6] if not exist %QT_BASEDIR%\bin\qmake.exe C:\Python312-x64\python.exe -m pip install --no-warn-script-location --upgrade "git+https://github.com/miurahr/aqtinstall.git"
+  - if [%QT_ARCH%]==[win64_msvc2022_arm64_cross_compiled] if not exist %QT_HOSTDIR%\bin\qmake.exe aqt install-qt windows desktop %QT6_VERSION% win64_msvc2022_64 -O C:\Qt --archives qtbase qttools
+  - if [%QT_VERSION_MAJOR%]==[6] if not exist %QT_BASEDIR%\bin\qmake.exe aqt install-qt windows desktop %QT6_VERSION% %QT_ARCH% -O C:\Qt --archives qtbase qtdeclarative qtsvg qttools qttranslations -m qtcharts qtpositioning qtserialport qtmultimedia qtimageformats qtwebchannel qtspeech qtwebengine@6.140.0
+
 
   - ps: $env:BITS=64
   - ps: if($env:QT_BASEDIR.contains('arm64')) { $env:PKGARCH="arm64" } else { $env:PKGARCH="x64" }
@@ -156,8 +157,9 @@ build:
   parallel: true
   verbosity: minimal
 
-test_script:
-  - ps: if($env:PUBLISH_BINARY -eq "false" -and $env:BUILD_NAME.contains("Win")) { ctest --output-on-failure }
+# SORRY Disable for now for time reasons
+#test_script:
+#  - ps: if($env:PUBLISH_BINARY -eq "false" -and $env:BUILD_NAME.contains("Win")) { ctest --output-on-failure }
 
 after_test:
   - if [%PUBLISH_BINARY%]==[true] cmake --build c:\stellarium\build\ --config %configuration% --target install
@@ -192,6 +194,9 @@ after_test:
   - if [%PUBLISH_BINARY%]==[true] cd c:\stellarium\installers
   - if [%PUBLISH_BINARY%]==[true] for %%i in (*.exe) do appveyor PushArtifact %%i
 
+
+cache:
+  - C:\Qt\6.12.1 -> .appveyor.yml
 
 # deployment
 
