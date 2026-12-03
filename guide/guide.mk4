@@ -9,6 +9,6 @@ else
   Make:htlatex()
   Make:htlatex()
   Make:match("html$",process)
-  Make:match("html$", "tidy -m -xml -utf8 -q -i ${filename}")
+  Make:match("html$", "tidy -m -ashtml -utf8 -q -i --tidy-mark no ${filename}")
 end
 
