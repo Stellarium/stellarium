@@ -121,6 +121,20 @@
 \newcommand{\StelTOCdepth}{1}% reset this to 0 before appendix!
 \setcounter{secnumdepth}{3} % Number sections down to subsubsections, a value of 2 will number to subsections only and 1 to sections only
 
+% Command to store the current chapter image to use for all future chapters, can be changed any time in the document and can be empty
+\newcommand{\thechapterimage}{}
+\newcommand{\chapterimage}[1]{\renewcommand{\thechapterimage}{#1}}
+
+% Command to store the current whitespace above the chapter title box for all future chapters, can be changed at any time in the document
+\newcommand{\thechapterspaceabove}{}
+\newcommand{\chapterspaceabove}[1]{\renewcommand{\thechapterspaceabove}{#1}}
+
+% Command to store the current whitespace below the chapter title box for all future chapters, can be changed at any time in the document
+\newcommand{\thechapterspacebelow}{}
+\newcommand{\chapterspacebelow}[1]{\renewcommand{\thechapterspacebelow}{#1}}
+
+% Use TeX4ht's section headings in the HTML guide.
+\ifhtlatex\else
 \usepackage[
 	explicit, % Specify section names explicitly in \titleformat with #1
 	newparttoc, % Required for writing the part toc entry number in a standard way (overriding default LaTeX behavior) so the titletoc package can style it
@@ -152,18 +166,6 @@
 	[] % Code after the label
 
 %-------------------------------------------
-
-% Command to store the current chapter image to use for all future chapters, can be changed any time in the document and can be empty
-\newcommand{\thechapterimage}{}
-\newcommand{\chapterimage}[1]{\renewcommand{\thechapterimage}{#1}}
-
-% Command to store the current whitespace above the chapter title box for all future chapters, can be changed at any time in the document
-\newcommand{\thechapterspaceabove}{}
-\newcommand{\chapterspaceabove}[1]{\renewcommand{\thechapterspaceabove}{#1}}
-
-% Command to store the current whitespace below the chapter title box for all future chapters, can be changed at any time in the document
-\newcommand{\thechapterspacebelow}{}
-\newcommand{\chapterspacebelow}[1]{\renewcommand{\thechapterspacebelow}{#1}}
 
 % Command to output the chapter title with optional background image
 \newcommand{\outputchaptertitle}[2]{
@@ -301,6 +303,8 @@
 
 %\titlespacing*{\paragraph}{0pt}{0pt}{6pt} % Spacing around section titles, the order is: left, before and after
 \titlespacing*{\paragraph}{0pt}{0.5ex \@plus-.2ex \@minus .2ex}{.1ex} % GZ: A bit more flexible.
+
+\fi
 
 %----------------------------------------------------------------------------------------
 %	TABLE OF CONTENTS
@@ -565,6 +569,7 @@
 %	TITLE PAGE
 %----------------------------------------------------------------------------------------
 
+\ifhtlatex\else
 \renewcommand{\titlepage}[2]{
 	\thispagestyle{empty} % Suppress headers and footers on the title page
 
@@ -575,6 +580,7 @@
 	
 	\newpage
 }
+\fi
 
 %----------------------------------------------------------------------------------------
 %	THEOREM STYLES
