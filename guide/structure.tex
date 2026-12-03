@@ -423,6 +423,8 @@ linewidth=1pt]{wBox}
  \newcommand{\keyPageDown}{\keys{Page\,\arrowkeydown\,}}
 \else
  %TODO redefine \menu properly!
+ % Accept the optional path separator used by menukeys.
+ \providecommand{\directory}[2][/]{\file{#2}}
  \newcommand{\key}[1]{\fbox{\textbf{\textsf{\small #1}}} }
  \newcommand{\keys}[1]{\fbox{\textbf{\textsf{\small #1}}} }
  \newcommand{\keyPageUp}{\keys{Page\,$\uparrow$\,} }
