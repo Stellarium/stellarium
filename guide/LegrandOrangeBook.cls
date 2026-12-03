@@ -549,6 +549,7 @@
 %	BOOKMARKS
 %----------------------------------------------------------------------------------------
 
+\ifhtlatex\else
 \usepackage{bookmark} % Required for customizing PDF bookmarks
 
 \bookmarksetup{
@@ -563,6 +564,7 @@
 		\fi
 	}
 }
+\fi
 } %% GZ: end AtBeginDocument
 
 %----------------------------------------------------------------------------------------

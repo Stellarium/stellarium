@@ -92,6 +92,11 @@
 
 \newcommand{\DocumentEdition}{1}
 
+% Load Hyperref before TeX4ht configures its reference hooks.
+\ifhtlatex
+  \usepackage{hyperref}
+\fi
+
 \begin{document}
 \frontmatter
 \VerbatimFootnotes % Allow \verb|whatever| in footnotes 
