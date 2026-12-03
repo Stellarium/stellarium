@@ -657,7 +657,7 @@ observinglists\_dir         & string & Default path for saving and loading obser
 version                     & string & Version of Stellarium. This parameter may be used to detect necessary changes in config.ini file, do not edit.\\%\midrule
 use\_separate\_output\_file & bool   & Set to \emph{true} if you want to create a new file for script output for each start of Stellarium\\%\midrule
 restore\_defaults           & bool   & If \emph{true}, Stellarium will restore default settings at startup. 
-                                       This is equivalent to calling Stellarium with the \command{--restore-defaults} option.\\%\midrule
+                                       This is equivalent to calling Stellarium with the \command{-{}-restore-defaults} option.\\%\midrule
 ignore\_opengl\_warning     & bool   & Set to \emph{true} if you don't want to see OpenGL warnings for each start of Stellarium.\\%\midrule
 check\_requirements         & bool   & Set to \emph{false} if you want to disable and permanently ignore checking hardware requirements at startup. 
                                        Expect problems if hardware is below requirements!\\
@@ -903,7 +903,7 @@ flag\_show\_gravity\_ui           & bool    & false    & Set to \emph{true} to e
 flag\_show\_tui\_datetime         & bool    & false    & Set to \emph{true} if you want to see a date and time label suited for dome projections\\%\midrule
 flag\_show\_tui\_short\_obj\_info & bool    & false    & Set to \emph{true} if you want to see object info suited for dome projections\\%\midrule
 % TODO: DESCRIBE!
-tui\_admin\_shutdown\_command       & string  && e.g.\ for Linux: \command{shutdown --poweroff +2} \\\bottomrule
+tui\_admin\_shutdown\_command       & string  && e.g.\ for Linux: \command{shutdown -{}-poweroff +2} \\\bottomrule
 \end{tabularx}
 
 \subsection{\big[video\big]}
