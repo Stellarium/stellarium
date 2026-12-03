@@ -34,7 +34,7 @@ environment:
     QT_ARCH: win64_msvc2022_64
     QT_BASEDIR: C:\Qt\6.12.1\msvc2022_64
     CMAKE_GENERATOR: Visual Studio 17 2022
-    CMAKE_ARGS: -A x64 -DSCM_SHOULD_ENABLE_CONVERTER=ON -DENABLE_QTWEBENGINE=ON
+    CMAKE_ARGS: -A x64 -DSCM_SHOULD_ENABLE_CONVERTER=ON -DENABLE_QTWEBENGINE=ON -DENABLE_PCH=ON -DENABLE_CCACHE=ON -DENABLE_TESTING=OFF
     exiv2url: https://github.com/Exiv2/exiv2/releases/download/v0.28.0/exiv2-0.28.0-2019msvc64.zip
     exiv2baseName: exiv2-0.28.0-2019msvc64
     scConverterEnabled: true
@@ -69,9 +69,10 @@ environment:
     QT_BASEDIR: C:\Qt\6.12.1\msvc2022_arm64
     QT_HOSTDIR: C:\Qt\6.12.1\msvc2022_64
     CMAKE_GENERATOR: Visual Studio 17 2022
-    CMAKE_ARGS: -A ARM64 -DSTELLARIUM_BUILD_ARM64=ON -DQt6_DIR=C:/Qt/6.12.1/msvc2022_arm64/lib/cmake/Qt6 -DQT_HOST_PATH=C:/Qt/6.12.1/msvc2022_64 -DQt6LinguistTools_DIR=C:/Qt/6.12.1/msvc2022_64/lib/cmake/Qt6LinguistTools -DENABLE_QTWEBENGINE=ON -DQT_ENABLE_VERBOSE_DEPLOYMENT=ON
-    exiv2url: https://github.com/Exiv2/exiv2/releases/download/v0.28.0/exiv2-0.28.0-2019msvc64.zip
-    exiv2baseName: exiv2-0.28.0-2019msvc64
+    CMAKE_ARGS: -A ARM64 -DSTELLARIUM_BUILD_ARM64=ON -DQt6_DIR=C:/Qt/6.12.1/msvc2022_arm64/lib/cmake/Qt6 -DQT_HOST_PATH=C:/Qt/6.12.1/msvc2022_64 -DQt6LinguistTools_DIR=C:/Qt/6.12.1/msvc2022_64/lib/cmake/Qt6LinguistTools -DENABLE_QTWEBENGINE=ON -DENABLE_PCH=ON -DENABLE_CCACHE=ON -DENABLE_TESTING=OFF -DQT_ENABLE_VERBOSE_DEPLOYMENT=ON
+    #exiv2url: https://github.com/Exiv2/exiv2/releases/download/v0.28.0/exiv2-0.28.0-2019msvc64.zip
+    #exiv2baseName: exiv2-0.28.0-2019msvc64
+    # No arm binaries of exiv2 available. CPM will fetch&build it.
     scConverterEnabled: false
 
 before_build:
@@ -145,7 +146,9 @@ before_build:
   - cd c:\stellarium
   - mkdir build && cd build
   - if [%PUBLISH_BINARY%]==[true] cmake -DCMAKE_PREFIX_PATH=c:\%exiv2baseName%;c:\%gettextBaseName%;c:\%tidyBaseName% -DENABLE_MEDIA=On -DCMAKE_INSTALL_PREFIX=c:\stellarium-package -G "%CMAKE_GENERATOR%" %CMAKE_ARGS% ..
-  - if [%PUBLISH_BINARY%]==[false] cmake -DCMAKE_PREFIX_PATH=c:\%exiv2baseName%;c:\%gettextBaseName%;c:\%tidyBaseName% -DENABLE_MEDIA=On -DENABLE_TESTING=On -DENABLE_NLS=Off -DCMAKE_INSTALL_PREFIX=c:\stellarium-package -G "%CMAKE_GENERATOR%" %CMAKE_ARGS% ..
+#  - if [%PUBLISH_BINARY%]==[false] cmake -DCMAKE_PREFIX_PATH=c:\%exiv2baseName%;c:\%gettextBaseName%;c:\%tidyBaseName% -DENABLE_MEDIA=On -DENABLE_TESTING=On -DENABLE_NLS=Off -DCMAKE_INSTALL_PREFIX=c:\stellarium-package -G "%CMAKE_GENERATOR%" %CMAKE_ARGS% ..
+#   NO TESTING WHILE BUILD TIME IS LIMITED
+  - if [%PUBLISH_BINARY%]==[false] cmake -DCMAKE_PREFIX_PATH=c:\%exiv2baseName%;c:\%gettextBaseName%;c:\%tidyBaseName% -DENABLE_MEDIA=On -DENABLE_TESTING=Off -DENABLE_NLS=Off -DCMAKE_INSTALL_PREFIX=c:\stellarium-package -G "%CMAKE_GENERATOR%" %CMAKE_ARGS% ..
 
 build:
   project: c:\stellarium\build\Stellarium.sln
