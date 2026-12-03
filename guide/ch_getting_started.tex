@@ -34,13 +34,9 @@ The most important hardware requirement is a contemporary graphics subsystem.
   (e.g., ARM SBCs like Raspberry Pi~2/3/4). On Windows, some older cards
   may be supported via ANGLE when they support DirectX9.
 \item Screen resolution $1024\times768$\footnote{On Linux, an $800\times600$ screen can still be used by scaling the desktop e.g.\ to $1200\times900$:
-  \begin{commands}
-    xrandr --output HDMI-1 --scale 1.5x1.5
-  \end{commands}
+  \footnotecommand{xrandr -{}-output HDMI-1 -{}-scale 1.5x1.5}
   To reset after running Stellarium, run
-  \begin{commands}
-    xrandr --output HDMI-1 --scale 1x1
-  \end{commands}}
+  \footnotecommand*{xrandr -{}-output HDMI-1 -{}-scale 1x1}}
 \item 512 MB RAM
 \item 250 MB free on disk
 \item Keyboard
