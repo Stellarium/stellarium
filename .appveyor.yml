@@ -37,7 +37,8 @@ environment:
     CMAKE_ARGS: -A x64 -DSCM_SHOULD_ENABLE_CONVERTER=ON -DENABLE_QTWEBENGINE=ON -DENABLE_PCH=ON -DENABLE_CCACHE=ON -DENABLE_TESTING=OFF
     exiv2url: https://github.com/Exiv2/exiv2/releases/download/v0.28.0/exiv2-0.28.0-2019msvc64.zip
     exiv2baseName: exiv2-0.28.0-2019msvc64
-    scConverterEnabled: true
+    # Switch off to save a few seconds CI time
+    scConverterEnabled: false
   - BUILD_NAME: Win64 Qt5.12
     APPVEYOR_BUILD_WORKER_IMAGE: Visual Studio 2017
     VSPATH: C:\Program Files (x86)\Microsoft Visual Studio\2017\Community\SDK\ScopeCppSDK\VC\bin
@@ -89,11 +90,11 @@ before_build:
   - set PATH=%VSPATH%;%QT_BASEDIR%;%QT_BASEDIR%\bin;c:\%exiv2baseName%\bin;%INNSPATH%;c:\%gettextBaseName%\bin;c:\%tidyBaseName%\bin;c:\skyculture-converter;%PATH%
   - ps: if($env:QT_HOSTDIR -ne $null) { $env:PATH="$env:QT_HOSTDIR\bin;$env:PATH" }
 
-  # Install Qt 6.12.1 LTS + decoupled Qt WebEngine 6.140.0 extension via aqtinstall master
+  # Install Qt 6.12.1 LTS + decoupled Qt WebEngine 6.140.0 extension via aqtinstall master. Also select only subset from base packages (no qtdoc, opengl32sw (a usable will be installed later), qtdeclarative)
   - if [%QT_VERSION_MAJOR%]==[6] set PATH=C:\Python312-x64\Scripts;%PATH%
   - if [%QT_VERSION_MAJOR%]==[6] C:\Python312-x64\python.exe -m pip install --no-warn-script-location --upgrade "git+https://github.com/miurahr/aqtinstall.git"
-  - if [%QT_ARCH%]==[win64_msvc2022_arm64_cross_compiled] aqt install-qt windows desktop %QT6_VERSION% win64_msvc2022_64 -O C:\Qt 
-  - if [%QT_VERSION_MAJOR%]==[6] aqt install-qt windows desktop %QT6_VERSION% %QT_ARCH% -O C:\Qt -m qtcharts qtpositioning qtserialport qtmultimedia qtimageformats qtwebchannel qtspeech qtwebengine@6.140.0
+  - if [%QT_ARCH%]==[win64_msvc2022_arm64_cross_compiled] aqt install-qt windows desktop %QT6_VERSION% win64_msvc2022_64 -O C:\Qt --archives qtbase qtsvg qttools qttranslations
+  - if [%QT_VERSION_MAJOR%]==[6] aqt install-qt windows desktop %QT6_VERSION% %QT_ARCH% -O C:\Qt --archives qtbase qtsvg qttools qttranslations -m qtcharts qtpositioning qtserialport qtmultimedia qtimageformats qtwebchannel qtspeech qtwebengine@6.140.0
 
   - ps: $env:BITS=64
   - ps: if($env:QT_BASEDIR.contains('arm64')) { $env:PKGARCH="arm64" } else { $env:PKGARCH="x64" }
@@ -145,10 +146,10 @@ before_build:
 
   - cd c:\stellarium
   - mkdir build && cd build
-  - if [%PUBLISH_BINARY%]==[true] cmake -DCMAKE_PREFIX_PATH=c:\%exiv2baseName%;c:\%gettextBaseName%;c:\%tidyBaseName% -DENABLE_MEDIA=On -DCMAKE_INSTALL_PREFIX=c:\stellarium-package -G "%CMAKE_GENERATOR%" %CMAKE_ARGS% ..
+  - if [%PUBLISH_BINARY%]==[true] cmake -DCMAKE_PREFIX_PATH=c:\%exiv2baseName%;c:\%gettextBaseName%;c:\%tidyBaseName% -DENABLE_MEDIA=On -DENABLE_NLS=Off -DCMAKE_INSTALL_PREFIX=c:\stellarium-package -G "%CMAKE_GENERATOR%" %CMAKE_ARGS% ..
 #  - if [%PUBLISH_BINARY%]==[false] cmake -DCMAKE_PREFIX_PATH=c:\%exiv2baseName%;c:\%gettextBaseName%;c:\%tidyBaseName% -DENABLE_MEDIA=On -DENABLE_TESTING=On -DENABLE_NLS=Off -DCMAKE_INSTALL_PREFIX=c:\stellarium-package -G "%CMAKE_GENERATOR%" %CMAKE_ARGS% ..
 #   NO TESTING WHILE BUILD TIME IS LIMITED
-  - if [%PUBLISH_BINARY%]==[false] cmake -DCMAKE_PREFIX_PATH=c:\%exiv2baseName%;c:\%gettextBaseName%;c:\%tidyBaseName% -DENABLE_MEDIA=On -DENABLE_TESTING=Off -DENABLE_NLS=Off -DCMAKE_INSTALL_PREFIX=c:\stellarium-package -G "%CMAKE_GENERATOR%" %CMAKE_ARGS% ..
+  - if [%PUBLISH_BINARY%]==[false] cmake -DCMAKE_PREFIX_PATH=c:\%exiv2baseName%;c:\%gettextBaseName%;c:\%tidyBaseName% -DENABLE_MEDIA=On -DENABLE_NLS=Off -DENABLE_TESTING=Off -DENABLE_NLS=Off -DCMAKE_INSTALL_PREFIX=c:\stellarium-package -G "%CMAKE_GENERATOR%" %CMAKE_ARGS% ..
 
 build:
   project: c:\stellarium\build\Stellarium.sln
