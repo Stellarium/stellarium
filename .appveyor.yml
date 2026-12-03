@@ -155,6 +155,7 @@ test_script:
 
 after_test:
   - if [%PUBLISH_BINARY%]==[true] cmake --build c:\stellarium\build\ --config %configuration% --target install
+  - if [%PUBLISH_BINARY%]==[true] if not exist c:\stellarium-package\qtstuff mkdir c:\stellarium-package\qtstuff
   - if [%DEBUG_WINDEPLOYQT%]==[true] cd c:\stellarium\build\
   - if [%DEBUG_WINDEPLOYQT%]==[true] for %%i in (windeployqt.*) do appveyor PushArtifact %%i
   - if [%INSTALL_CONVERTER%]==[true] appveyor DownloadFile https://github.com/Stellarium/stellarium-skyculture-converter/releases/download/v0.0.1/stellarium-skyculture-converter-0.0.1-win64.zip -FileName c:\sc-converter.zip
@@ -175,15 +176,15 @@ after_test:
   - if [%USE_EXT_LIBSSL%]==[true] 7z e c:\stellarium-OpenSSL.zip -aoa -oc:\stellarium-package\qtstuff\
 #  - if [%PUBLISH_BINARY%]==[true] appveyor DownloadFile https://github.com/Stellarium/stellarium-data/releases/download/translations/translations.zip -FileName c:\translations.zip
 #  - if [%PUBLISH_BINARY%]==[true] 7z e c:\translations.zip -spf -oc:\stellarium-package\share\stellarium\
-  - if [%PUBLISH_BINARY%]==[true] if NOT [%exiv2url%] == [] copy c:%exiv2baseName%\bin\exiv2.dll c:\stellarium-package\bin\
+  - if [%PUBLISH_BINARY%]==[true] if NOT [%exiv2url%] == [] copy c:\%exiv2baseName%\bin\exiv2.dll c:\stellarium-package\bin\
 
-# Ensure Arm64 Qt6 DLLs and QtWebEngine resources are deployed using host windeployqt + target qtpaths
-
-  - ps: if($env:PUBLISH_BINARY -eq "true" -and $env:QT_BASEDIR.contains('arm64')) { C:\Qt\6.12.1\msvc2022_64\bin\windeployqt.exe --no-translations --compiler-runtime --verbose 2 --qtpaths C:\Qt\6.12.1\msvc2022_arm64\bin\qtpaths.bat --dir c:\stellarium-package\qtstuff\ c:\stellarium-package\bin\stellarium.exe }
+  # Ensure Qt6 DLLs and QtWebEngine resources are deployed into qtstuff for both Win64 and Arm64
+  - if [%PUBLISH_BINARY%]==[true] if [%QT_VERSION_MAJOR%]==[6] C:\Qt\6.12.1\msvc2022_64\bin\windeployqt.exe --compiler-runtime --verbose 2 --qtpaths %QT_BASEDIR%\bin\qtpaths.bat --dir c:\stellarium-package\qtstuff\ c:\stellarium-package\bin\stellarium.exe
   - if [%PUBLISH_BINARY%]==[true] cmake --build c:\stellarium\build\ --config %configuration% --target stellarium-installer
   - if [%USE_EXTRA_EXE%]==[true] cmake --build c:\stellarium\build\ --config %configuration% --target stellarium-patch-installer
   - if [%PUBLISH_BINARY%]==[true] cd c:\stellarium\installers
   - if [%PUBLISH_BINARY%]==[true] for %%i in (*.exe) do appveyor PushArtifact %%i
+
 
 # deployment
 
