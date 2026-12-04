@@ -425,14 +425,31 @@ linewidth=1pt]{wBox}
  %TODO redefine \menu properly!
  % Accept the optional path separator used by menukeys.
  \providecommand{\directory}[2][/]{\file{#2}}
- \newcommand{\key}[1]{\fbox{\textbf{\textsf{\small #1}}} }
- \newcommand{\keys}[1]{\fbox{\textbf{\textsf{\small #1}}} }
+ % Like menukeys, frame each key separately in a shortcut.
+ \newcommand{\afterGuideKeys}{}
+ \ExplSyntaxOn
+ \seq_new:N \l__sug_keys_seq
+ \NewDocumentCommand{\keys}{m}
+   {
+     \leavevmode
+     \group_begin:
+       \seq_set_split:Nnn \l__sug_keys_seq { + } { #1 }
+       \seq_map_indexed_inline:Nn \l__sug_keys_seq
+         {
+           \int_compare:nNnT { ##1 } > { 1 } { + }
+           \fbox{\textbf{\textsf{\small ##2}}}
+         }
+     \group_end:
+     \afterGuideKeys
+   }
+ \ExplSyntaxOff
+ \newcommand{\key}[1]{\keys{#1}}
  \newcommand{\keyPageUp}{\keys{Page\,$\uparrow$\,} }
  \newcommand{\keyPageDown}{\keys{Page\,$\downarrow$\,} }
- \newcommand{\arrowkeyleft}{\keys{$\leftarrow$} }
- \newcommand{\arrowkeyright}{\keys{$\rightarrow$} }
- \newcommand{\arrowkeydown}{\keys{$\downarrow$} }
- \newcommand{\arrowkeyup}{\keys{$\uparrow$} }
+ \newcommand{\arrowkeyleft}{$\leftarrow$}
+ \newcommand{\arrowkeyright}{$\rightarrow$}
+ \newcommand{\arrowkeydown}{$\downarrow$}
+ \newcommand{\arrowkeyup}{$\uparrow$}
  \newcommand{\Space}{Space}
  \newcommand{\ctrl}{Ctrl}
  \newcommand{\cmdmac}{Command}
