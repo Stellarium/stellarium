@@ -170,7 +170,9 @@
 \newcommand{\g}{\ensuremath{\,\mathrm{g}}}
 \newcommand{\px}{\ensuremath{\,\mathrm{px}}} % pixels
 \newcommand{\cy}{\ensuremath{\,\mathrm{cy}}} % century
-\newcommand{\cdpmQ}{\ensuremath{\,\mathrm{cd}/\mathrm{m}^2}} % candela
+% Use \sp so TeX4ht can emit a superscript. A literal ^ in this preamble
+% macro is read before TeX4ht enables its superscript handling.
+\newcommand{\cdpmQ}{\ensuremath{\,\mathrm{cd}/\mathrm{m}\sp{2}}} % candela per square metre
 
 
 % Define JavaScript for script listings
