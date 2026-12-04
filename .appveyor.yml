@@ -92,8 +92,8 @@ before_build:
 
   # Install Qt 6.12.1 LTS + decoupled Qt WebEngine 6.140.0 extension via aqtinstall master. Also select only subset from base packages (no qtdoc, opengl32sw (a usable will be installed later)). Also, avoid install when already cached.  
   - if [%QT_VERSION_MAJOR%]==[6] if not exist %QT_BASEDIR%\bin\qmake.exe set PATH=C:\Python312-x64\Scripts;%PATH%
-  - if [%QT_VERSION_MAJOR%]==[6] if not exist %QT_BASEDIR%\bin\qmake.exe C:\Python312-x64\python.exe -m pip install --no-warn-script-location --upgrade "git+https://github.com/miurahr/aqtinstall.git"
-  - if [%QT_ARCH%]==[win64_msvc2022_arm64_cross_compiled] if not exist %QT_HOSTDIR%\bin\qmake.exe aqt install-qt windows desktop %QT6_VERSION% win64_msvc2022_64 -O C:\Qt --archives qtbase qttools
+  - if [%QT_VERSION_MAJOR%]==[6] if not exist %QT_BASEDIR%\bin\qmake.exe C:\Python312-x64\python.exe -m pip install --disable-pip-version-check --no-warn-script-location --upgrade "git+https://github.com/miurahr/aqtinstall.git"
+  - if [%QT_ARCH%]==[win64_msvc2022_arm64_cross_compiled] if not exist %QT_HOSTDIR%\bin\qmake.exe aqt install-qt windows desktop %QT6_VERSION% win64_msvc2022_64 -O C:\Qt --archives qtbase qtdeclarative qttools
   - if [%QT_VERSION_MAJOR%]==[6] if not exist %QT_BASEDIR%\bin\qmake.exe aqt install-qt windows desktop %QT6_VERSION% %QT_ARCH% -O C:\Qt --archives qtbase qtdeclarative qtsvg qttools qttranslations -m qtcharts qtpositioning qtserialport qtmultimedia qtimageformats qtwebchannel qtspeech qtwebengine@6.140.0
 
 
