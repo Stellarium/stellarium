@@ -27,30 +27,30 @@ environment:
   tidyBaseName: tidy-5.8.0-win64
   QT6_VERSION: 6.12.1
   matrix:
-  - BUILD_NAME: Win64 Qt6.12
-    APPVEYOR_BUILD_WORKER_IMAGE: Visual Studio 2022
-    VSPATH: C:\Program Files\Microsoft Visual Studio\2022\Community\SDK\ScopeCppSDK\vc15\VC\bin
-    QT_VERSION_MAJOR: 6
-    QT_ARCH: win64_msvc2022_64
-    QT_BASEDIR: C:\Qt\6.12.1\msvc2022_64
-    CMAKE_GENERATOR: Visual Studio 17 2022
-    CMAKE_ARGS: -A x64 -DSCM_SHOULD_ENABLE_CONVERTER=ON -DENABLE_QTWEBENGINE=ON -DENABLE_PCH=ON -DENABLE_CCACHE=OFF -DENABLE_TESTING=OFF
-    exiv2url: https://github.com/Exiv2/exiv2/releases/download/v0.28.0/exiv2-0.28.0-2019msvc64.zip
-    exiv2baseName: exiv2-0.28.0-2019msvc64
-    # Switch off to save a few seconds CI time
-    scConverterEnabled: false
-  - BUILD_NAME: Win64 Qt5.12
-    APPVEYOR_BUILD_WORKER_IMAGE: Visual Studio 2017
-    VSPATH: C:\Program Files (x86)\Microsoft Visual Studio\2017\Community\SDK\ScopeCppSDK\VC\bin
-    QT_VERSION_MAJOR: 5
-    QT_BASEDIR: C:\Qt\5.12\msvc2017_64
-    CMAKE_GENERATOR: Visual Studio 15 2017
-    CMAKE_ARGS: -A x64 -DENABLE_XLSX=Off
-    cmakeURL: https://github.com/Kitware/CMake/releases/download/v3.18.6/cmake-3.18.6-win64-x64.zip
-    cmakeBaseName: cmake-3.18.6-win64-x64
-    exiv2url: https://github.com/10110111/exiv2/releases/download/ver0.28.0-final/exiv2-0.28.0-2017msvc64.zip
-    exiv2baseName: exiv2-0.28.0-2017msvc64
-    scConverterEnabled: false
+#  - BUILD_NAME: Win64 Qt6.12
+#    APPVEYOR_BUILD_WORKER_IMAGE: Visual Studio 2022
+#    VSPATH: C:\Program Files\Microsoft Visual Studio\2022\Community\SDK\ScopeCppSDK\vc15\VC\bin
+#    QT_VERSION_MAJOR: 6
+#    QT_ARCH: win64_msvc2022_64
+#    QT_BASEDIR: C:\Qt\6.12.1\msvc2022_64
+#    CMAKE_GENERATOR: Visual Studio 17 2022
+#    CMAKE_ARGS: -A x64 -DSCM_SHOULD_ENABLE_CONVERTER=ON -DENABLE_QTWEBENGINE=ON -DENABLE_PCH=ON -DENABLE_CCACHE=OFF -DENABLE_TESTING=OFF
+#    exiv2url: https://github.com/Exiv2/exiv2/releases/download/v0.28.0/exiv2-0.28.0-2019msvc64.zip
+#    exiv2baseName: exiv2-0.28.0-2019msvc64
+#    # Switch off to save a few seconds CI time
+#    scConverterEnabled: false
+#  - BUILD_NAME: Win64 Qt5.12
+#    APPVEYOR_BUILD_WORKER_IMAGE: Visual Studio 2017
+#    VSPATH: C:\Program Files (x86)\Microsoft Visual Studio\2017\Community\SDK\ScopeCppSDK\VC\bin
+#    QT_VERSION_MAJOR: 5
+#    QT_BASEDIR: C:\Qt\5.12\msvc2017_64
+#    CMAKE_GENERATOR: Visual Studio 15 2017
+#    CMAKE_ARGS: -A x64 -DENABLE_XLSX=Off
+#    cmakeURL: https://github.com/Kitware/CMake/releases/download/v3.18.6/cmake-3.18.6-win64-x64.zip
+#    cmakeBaseName: cmake-3.18.6-win64-x64
+#    exiv2url: https://github.com/10110111/exiv2/releases/download/ver0.28.0-final/exiv2-0.28.0-2017msvc64.zip
+#    exiv2baseName: exiv2-0.28.0-2017msvc64
+#    scConverterEnabled: false
     # The Qt5.15 CI has issues around memory use in translation tools. 
 #  - BUILD_NAME: Win64 Qt5.15
 #    APPVEYOR_BUILD_WORKER_IMAGE: Visual Studio 2022
@@ -70,7 +70,7 @@ environment:
     QT_BASEDIR: C:\Qt\6.12.1\msvc2022_arm64
     QT_HOSTDIR: C:\Qt\6.12.1\msvc2022_64
     CMAKE_GENERATOR: Visual Studio 17 2022
-    CMAKE_ARGS: -A ARM64 -DSTELLARIUM_BUILD_ARM64=ON -DQt6_DIR=C:/Qt/6.12.1/msvc2022_arm64/lib/cmake/Qt6 -DQT_HOST_PATH=C:/Qt/6.12.1/msvc2022_64 -DQt6LinguistTools_DIR=C:/Qt/6.12.1/msvc2022_64/lib/cmake/Qt6LinguistTools -DENABLE_QTWEBENGINE=ON -DENABLE_PCH=ON -DENABLE_CCACHE=OFF -DENABLE_TESTING=OFF -DQT_ENABLE_VERBOSE_DEPLOYMENT=ON
+    CMAKE_ARGS: -A ARM64 -DSTELLARIUM_BUILD_ARM64=ON -DQt6_DIR=C:/Qt/6.12.1/msvc2022_arm64/lib/cmake/Qt6 -DQT_HOST_PATH=C:/Qt/6.12.1/msvc2022_64 -DQt6LinguistTools_DIR=C:/Qt/6.12.1/msvc2022_64/lib/cmake/Qt6LinguistTools -DENABLE_QTWEBENGINE=ON -DENABLE_PCH=ON -DENABLE_CCACHE=OFF -DCMAKE_CXX_FLAGS="/MP2" -DENABLE_TESTING=OFF -DQT_ENABLE_VERBOSE_DEPLOYMENT=ON
     #exiv2url: https://github.com/Exiv2/exiv2/releases/download/v0.28.0/exiv2-0.28.0-2019msvc64.zip
     #exiv2baseName: exiv2-0.28.0-2019msvc64
     # No arm binaries of exiv2 available. CPM will fetch&build it.
