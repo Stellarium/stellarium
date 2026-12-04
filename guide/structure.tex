@@ -141,12 +141,16 @@
 %% TODO Decide on formatting etc.
 %% Starting with the 1.0 release, we suppress marginpar notes of new features for version hints starting with 0. 
 \usepackage{xstring}
+\newcommand{\featureVersionNote}[1]{%
+  % Keep notes at the start of a paragraph from disrupting TeX4ht's paragraph markup.
+  \ifhtlatex\leavevmode\fi
+  \marginpar{\centering{\small v #1}}%
+}
 \newcommand{\newFeature}[1]{%
-\IfBeginWith{\StelVersion}{0}%
-        {\marginpar{\centering{\small v #1}}}%
-        {\IfBeginWith{#1}{0}%
-                {}% Gobble content of 0.x numbers
-                {\marginpar{\centering{\small v #1}}}}}
+  \IfBeginWith{\StelVersion}{0}{\featureVersionNote{#1}}{%
+    \IfBeginWith{#1}{0}{}{\featureVersionNote{#1}}%
+  }%
+}
 
 %% A few units. Add what you need in the same style here.
 \newcommand{\m}{\ensuremath{\,\mathrm{m}}}
