@@ -28,7 +28,7 @@ parts. In addition, plugins can add a section named like the plugin
 (Exception: The Text User Interface plugin's section is named \texttt{[tui]}
 for historical reasons).
 
-\subsection{\big[astro\big]}
+\subsection{\configsectionname{astro}}
 %\label{sec:config.ini:astro}
 
 This section includes settings for the commonly displayed objects.
@@ -124,7 +124,7 @@ toast\_survey\_directory           & string & results & Directory name of Digiti
 toast\_survey\_levels              & int    & 11    & Count of levels for Digitized Sky Survey storage data.\\\bottomrule
 \end{longtable}
 
-\subsection{\big[astrocalc\big]}
+\subsection{\configsectionname{astrocalc}}
 %\label{sec:config.ini:astrocalc}
 
 This section includes settings for the Astronomical Calculations feature.
@@ -164,7 +164,7 @@ graphs\_first\_id              & int    & 1     & Identificator for left graph (
 graphs\_second\_id             & int    & 2     & Identificator for right graph (yellow line).\\\bottomrule
 \end{longtable}
 
-\subsection{\big[audio\big]}
+\subsection{\configsectionname{audio}}
 %\label{sec:config.ini:audio}
 
 This section includes settings for Audio features.
@@ -176,7 +176,7 @@ This section includes settings for Audio features.
 enabled           & bool        & true           & Enable sound output\\\bottomrule
 \end{longtable}
 
-\subsection{\big[color\big]}
+\subsection{\configsectionname{color}}
 %\label{sec:config.ini:color}
 
 This section defines the RGB colors for the various objects, lines,
@@ -373,7 +373,7 @@ flag\_show\_solar\_lunar      & bool & horizontal coordinates for Sun and Moon.\
 flag\_show\_extra             & bool & extra info for object.\\\bottomrule
 \end{longtable}
 
-\subsection{\big[custom\_time\_correction\big]}
+\subsection{\configsectionname{custom\_time\_correction}}
 %\label{sec:config.ini:custom_time_correction}
 
 Stellarium allows experiments with $\Delta T$. See \ref{sec:Concepts:DeltaT} for details.
@@ -386,7 +386,7 @@ ndot & float & n-dot value for custom equation of $\Delta T$\\%\midrule
 year & int   & Year for custom equation of $\Delta T$\\\bottomrule
 \end{tabularx}
 
-\subsection{\big[devel\big]}
+\subsection{\configsectionname{devel}}
 %\label{sec:config.ini:devel}
 
 This section is for developers only. 
@@ -409,7 +409,7 @@ convert\_dso\_decimal\_coord & bool & Set to \emph{true} to use decimal values f
 markers\_to\_logfile         & bool & Write marker coordinates to logfile. Useful when developing dark constellations. See p.~\pageref{SC:constellations:dark:markers}\\\bottomrule
 \end{tabularx}
 
-\subsection{\big[dso\_catalog\_filters\big]}
+\subsection{\configsectionname{dso\_catalog\_filters}}
 %\label{sec:config.ini:dso_catalog_filters}
 In this section you can fine-tune which of the deep-sky catalogs should be selected on startup.
 
@@ -447,7 +447,7 @@ flag\_show\_vdbha & bool & false & van den Bergh-Hagen Catalogue (vdB-Ha). \\%\m
 flag\_show\_other & bool & true & All objects without identifiers. \\\bottomrule
 \end{longtable}
 
-\subsection{\big[dso\_type\_filters\big]}
+\subsection{\configsectionname{dso\_type\_filters}}
 %\label{sec:config.ini:dso_type_filters}
 In this section you can fine-tune which types of the deep-sky objects should be selected on startup.
 
@@ -468,7 +468,7 @@ flag\_show\_galaxy\_clusters      & bool & true & display clusters of galaxies. 
 flag\_show\_other                 & bool & true & display other deep-sky objects.  \\\bottomrule
 \end{tabularx}
 
-\subsection{\big[fov\big]}
+\subsection{\configsectionname{fov}}
 In this section you can fine-tune 10 predefined values of field of view in degrees (all FOV may be set through keyboard hotkeys, see section~\ref{sec:tour:moving}).
 
 \noindent%
@@ -487,7 +487,7 @@ quick\_fov\_0 & float & 0.5  & predefined value for FOV \emph{0}.\\\bottomrule
 \end{tabularx}
 
 
-\subsection{\big[gui\big]}
+\subsection{\configsectionname{gui}}
 %\label{sec:config.ini:gui}
 
 This section includes settings for the graphical user interface. See sections \ref{sec:gui:configuration:extras}--\ref{sec:gui:configuration:tools} for most of these keys.
@@ -577,7 +577,7 @@ gps\_interface                  & string &  COM3  & Port number of serial/USB GP
 gps\_baudrate                   & int    &  4800  & baudrate of serial/USB GPS device (for direct serial connection only)\\\bottomrule
 \end{longtable}
 
-\subsection{\big[init\_location\big]}
+\subsection{\configsectionname{init\_location}}
 %\label{sec:config.ini:init_location}
 
 \begin{tabularx}{\textwidth}{l|l|X}\toprule
@@ -588,7 +588,7 @@ location          & string & Name of location on which to start stellarium.\\%\m
 last\_location    & string & Coordinates of last used location in stellarium.\\\bottomrule
 \end{tabularx}
 
-\subsection{\big[landscape\big]}
+\subsection{\configsectionname{landscape}}
 %% Totally crazy, one label, and tex limits are exceeded for tex4ht. 
 \ifhtlatex
 \else
@@ -623,7 +623,7 @@ pressure\_mbar                             & float & Set atmospheric pressure [m
 cache\_size\_mb                            & int   & Set the cache size for landscapes [megabytes]. Default: 100\\\bottomrule
 \end{longtable}
 
-\subsection{\big[localization\big]}
+\subsection{\configsectionname{localization}}
 %\label{sec:config.ini:localization}
 
 \begin{tabularx}{\textwidth}{l|l|X}\toprule
@@ -641,7 +641,7 @@ time\_display\_format & string & time display format: can be \emph{system\_defau
 date\_display\_format & string & date display format: can be \emph{system\_default}, \emph{mmddyyyy}, \emph{ddmmyyyy}, \emph{yyyymmdd} (ISO8601), \emph{wwmmddyyyy}, \emph{wwddmmyyyy}, \emph{wwyyyymmdd}.\\\bottomrule
 \end{tabularx}
 
-\subsection{\big[main\big]}
+\subsection{\configsectionname{main}}
 %\label{sec:config.ini:main}
 
 \begin{longtable}{l|l|p{77mm}}\toprule
@@ -665,7 +665,7 @@ geoip\_api\_url             & string & URL for JSON interface of GeoIP service.\
 \bottomrule
 \end{longtable}
 
-\subsection{\big[navigation\big]}
+\subsection{\configsectionname{navigation}}
 %\label{sec:config.ini:navigation}
 
 This section controls much of the look\&feel of Stellarium. Be careful if you change something here.
@@ -702,7 +702,7 @@ auto\_zoom\_out\_resets\_direction & bool & Set to \emph{true} if you want to au
 time\_correction\_algorithm     & string & Algorithm of DeltaT correction.\\\bottomrule %% TODO: list values! And write ref. chapter!
 \end{longtable}
 
-\subsection{\big[plugins\_load\_at\_startup\big]}
+\subsection{\configsectionname{plugins\_load\_at\_startup}}
 %\label{sec:config.ini:plugins_load_at_startup}
 
 This section lists which plugins are loaded at startup (those with
@@ -737,7 +737,7 @@ TelescopeControl      & bool & \ref{sec:plugins:TelescopeControl} Telescope Cont
 TextUserInterface     & bool & \ref{sec:plugins:TextUserInterface} Text User Interface plugin \\\bottomrule
 \end{longtable}
 
-\subsection{\big[projection\big]}
+\subsection{\configsectionname{projection}}
 %\label{sec:config.ini:projection}
 
 This section contains the projection of your choice and several
@@ -767,7 +767,7 @@ viewport\_center\_offset\_y & float & [-0.5\ldots+0.5] Use negative values to mo
 \bottomrule
 \end{longtable}
 
-\subsection{\big[proxy\big]}
+\subsection{\configsectionname{proxy}}
 %\label{sec:config.ini:proxy}
 This section has setting for connection to network through proxy server (proxy will be using when host of proxy is filled).
 
@@ -781,7 +781,7 @@ user       & string & Username for proxy. E.g. \emph{michael\_knight}\\%\midrule
 password   & string & Password for proxy. E.g. \emph{xxxxx}\\\bottomrule
 \end{tabularx}
 
-\subsection{\big[scripts\big]}
+\subsection{\configsectionname{scripts}}
 %\label{sec:config.ini:scripts}
 
 \begin{tabularx}{\textwidth}{l|l|l|X}\toprule
@@ -793,7 +793,7 @@ flag\_allow\_write\_absolute\_path         & bool   & false       & set true to 
                                                                     without checking what they are doing.\\\bottomrule 
 \end{tabularx}
 
-\subsection{\big[search\big]}
+\subsection{\configsectionname{search}}
 %\label{sec:config.ini:search}
 
 \begin{tabularx}{\textwidth}{l|l|X}\toprule
@@ -823,7 +823,7 @@ volume    & float  &  [0.0\ldots1.0]\\
 \bottomrule
 \end{tabularx}
 
-\subsection{\big[spheric\_mirror\big]}
+\subsection{\configsectionname{spheric\_mirror}}
 %\label{sec:config.ini:spheric_mirror}
 
 Stellarium can be used in planetarium domes. You can use a projector with a hemispheric mirror with geometric properties given in this section. 
@@ -863,7 +863,7 @@ viewportCenterY        & float && projected image center Y, pixels\\
 \bottomrule 
 \end{longtable}
 
-\subsection{\big[stars\big]}
+\subsection{\configsectionname{stars}}
 %\label{sec:config.ini:stars}
 
 This section controls how stars are rendered.
@@ -886,7 +886,7 @@ init\_light\_pollution\_luminance & float & initial zenith luminance for light p
                                           The default is the representative luminance for Bortle class~3.\\\bottomrule
 \end{tabularx}
 
-\subsection{\big[tui\big]}
+\subsection{\configsectionname{tui}}
 %\label{sec:config.ini:tui}
 
 The built-in text user interface (TUI) plugin (see chapter~\ref{sec:plugins:TextUserInterface}) is most useful for planetariums. You can even configure a system shutdown command. 
@@ -930,7 +930,7 @@ anisotropic\_filtering         & int  & Improves quality of rendering of incline
 \bottomrule
 \end{longtable}
 
-\subsection{\big[viewing\big]}
+\subsection{\configsectionname{viewing}}
 %\label{sec:config.ini:viewing}
 
 This section defines which objects, labels, lines, grids etc.\ you
@@ -1041,7 +1041,7 @@ flag\_show\_selection\_marker      & bool  & Enable/disable visibility of pointe
 
 
 
-\subsection{\big[DialogPositions\big]}
+\subsection{\configsectionname{DialogPositions}}
 %\label{sec:config.ini:DialogPositions}
 
 By default, GUI panels appear centered in the screen. You can move them to your favorite location, 
@@ -1060,7 +1060,7 @@ DateTime      & int,int     &  1338,944     & Position of time panel\\\bottomrul
 
 %\newpage
 
-\subsection{\big[DialogSizes\big]}
+\subsection{\configsectionname{DialogSizes}}
 %\label{sec:config.ini:DialogSizes}
 
 \newFeature{0.15.1}
