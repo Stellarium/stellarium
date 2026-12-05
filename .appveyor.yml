@@ -4,7 +4,7 @@ configuration: Release
 # clone directory
 clone_folder: c:\stellarium
 # set clone depth
-clone_depth: 10
+clone_depth: 5
 # Do not build feature branch with open Pull Requests
 skip_branch_with_pr: true
 # Do not build on tags
@@ -25,15 +25,16 @@ environment:
   gettextBaseName: gettext-tools-windows-0.23.1
   tidyURL: https://github.com/htacg/tidy-html5/releases/download/5.8.0/tidy-5.8.0-win64.zip
   tidyBaseName: tidy-5.8.0-win64
+  QT6_VERSION: 6.12.1
   matrix:
-# While testing, deactivate 2 builds that we know to be OK.  
-  - BUILD_NAME: Win64 Qt6.9
+  - BUILD_NAME: Win64 Qt6.12
     APPVEYOR_BUILD_WORKER_IMAGE: Visual Studio 2022
     VSPATH: C:\Program Files\Microsoft Visual Studio\2022\Community\SDK\ScopeCppSDK\vc15\VC\bin
     QT_VERSION_MAJOR: 6
-    QT_BASEDIR: C:\Qt\6.9\msvc2022_64
+    QT_ARCH: win64_msvc2022_64
+    QT_BASEDIR: C:\Qt\6.12.1\msvc2022_64
     CMAKE_GENERATOR: Visual Studio 17 2022
-    CMAKE_ARGS: -A x64 -DSCM_SHOULD_ENABLE_CONVERTER=ON
+    CMAKE_ARGS: -A x64 -DSCM_SHOULD_ENABLE_CONVERTER=ON -DENABLE_QTWEBENGINE=ON -DENABLE_PCH=ON -DENABLE_CCACHE=OFF
     exiv2url: https://github.com/Exiv2/exiv2/releases/download/v0.28.0/exiv2-0.28.0-2019msvc64.zip
     exiv2baseName: exiv2-0.28.0-2019msvc64
     scConverterEnabled: true
@@ -60,23 +61,18 @@ environment:
 #    exiv2url: https://github.com/Exiv2/exiv2/releases/download/v0.28.0/exiv2-0.28.0-2019msvc64.zip
 #    exiv2baseName: exiv2-0.28.0-2019msvc64
 #    scConverterEnabled: false
-    # TODO: This is not yet properly supported, or some config switch is missing. We postpone Qt6.9-based AppVeyor builds for Win/Arm64 to post-26.1.
-#  - BUILD_NAME: Arm64 Qt6.9
-#    APPVEYOR_BUILD_WORKER_IMAGE: Visual Studio 2022
-#    VSPATH: C:\Program Files\Microsoft Visual Studio\2022\Community\SDK\ScopeCppSDK\vc15\VC\bin
-#    QT_VERSION_MAJOR: 6
-#    QT_BASEDIR: C:\Qt\6.9\msvc2022_arm64
-#    CMAKE_GENERATOR: Visual Studio 17 2022
-#    # While tesing appveyor, disable all plugins and extras to minimize build time..
-#    CMAKE_ARGS: -A ARM64 -DSTELLARIUM_BUILD_ARM64=ON -DQT_HOST_PATH=C:/Qt/6.9/msvc2022_64 -DQt6LinguistTools_DIR=C:/Qt/6.9/msvc2022_64/lib/cmake/Qt6LinguistTools -DENABLE_QTWEBENGINE=OFF -DQT_ENABLE_VERBOSE_DEPLOYMENT=ON -DQMAKESPEC=C:/Qt/6.9/msvc2022_arm64/mkspecs -DUSE_PLUGIN_ANGLEMEASURE=OFF -DUSE_PLUGIN_ARCHAEOLINES=OFF -DUSE_PLUGIN_EQUATIONOFTIME=OFF -DUSE_PLUGIN_CALENDARS=OFF -DUSE_PLUGIN_EXOPLANETS=OFF -DUSE_PLUGIN_METEORSHOWERS=OFF -DUSE_PLUGIN_MOSAICCAMERA=OFF -DUSE_PLUGIN_NAVSTARS=OFF -DUSE_PLUGIN_NOVAE=OFF -DUSE_PLUGIN_NEBULATEXTURES=OFF -DUSE_PLUGIN_LENSDISTORTIONESTIMATOR=OFF -DUSE_PLUGIN_SOLARSYSTEMEDITOR=OFF -DUSE_PLUGIN_OBSERVABILITY=OFF -DUSE_PLUGIN_OCULARS=OFF -DUSE_PLUGIN_ONLINEQUERIES=OFF -DUSE_PLUGIN_POINTERCOORDINATES=OFF -DUSE_PLUGIN_PULSARS=OFF -DUSE_PLUGIN_QUASARS=OFF -DUSE_PLUGIN_REMOTECONTROL=OFF -DUSE_PLUGIN_REMOTESYNC=OFF -DUSE_PLUGIN_SATELLITES=OFF -DUSE_PLUGIN_SCENERY3D=OFF -DUSE_PLUGIN_SKYCULTUREMAKER=OFF -DUSE_PLUGIN_SUPERNOVAE=OFF -DUSE_PLUGIN_TELESCOPECONTROL=OFF -DUSE_PLUGIN_TEXTUSERINTERFACE=OFF -DENABLE_SHOWMYSKY=OFF -DENABLE_SPEECH=OFF -DENABLE_TESTING=OFF -DENABLE_SCRIPT_CONSOLE=OFF -DENABLE_SPOUT=OFF -DENABLE_XLSX=OFF -DENABLE_NLS=OFF
-#    scConverterEnabled: false
-    # Qt6.5 for Win/Arm64 is missing QtWebEngine. (Introduced in Qt6.10 only).
-  - BUILD_NAME: Arm64 Qt6.5
+  - BUILD_NAME: Arm64 Qt6.12
     APPVEYOR_BUILD_WORKER_IMAGE: Visual Studio 2022
+    VSPATH: C:\Program Files\Microsoft Visual Studio\2022\Community\SDK\ScopeCppSDK\vc15\VC\bin
     QT_VERSION_MAJOR: 6
-    QT_BASEDIR: C:\Qt\6.5\msvc2019_arm64
+    QT_ARCH: win64_msvc2022_arm64_cross_compiled
+    QT_BASEDIR: C:\Qt\6.12.1\msvc2022_arm64
+    QT_HOSTDIR: C:\Qt\6.12.1\msvc2022_64
     CMAKE_GENERATOR: Visual Studio 17 2022
-    CMAKE_ARGS: -A ARM64 -DSTELLARIUM_BUILD_ARM64=ON -DQT_HOST_PATH=C:/Qt/6.5/msvc2019_64 -DQt6LinguistTools_DIR=C:/Qt/6.5/msvc2019_64/lib/cmake/Qt6LinguistTools -DENABLE_QTWEBENGINE=OFF
+    CMAKE_ARGS: -A ARM64 -DSTELLARIUM_BUILD_ARM64=ON -DQt6_DIR=C:/Qt/6.12.1/msvc2022_arm64/lib/cmake/Qt6 -DQT_HOST_PATH=C:/Qt/6.12.1/msvc2022_64 -DQt6LinguistTools_DIR=C:/Qt/6.12.1/msvc2022_64/lib/cmake/Qt6LinguistTools -DENABLE_QTWEBENGINE=ON -DENABLE_PCH=ON -DENABLE_CCACHE=OFF -DCMAKE_CXX_FLAGS="/MP2" -DQT_ENABLE_VERBOSE_DEPLOYMENT=ON
+    #exiv2url: https://github.com/Exiv2/exiv2/releases/download/v0.28.0/exiv2-0.28.0-2019msvc64.zip
+    #exiv2baseName: exiv2-0.28.0-2019msvc64
+    # No arm binaries of exiv2 available. If needed, CPM will be used to fetch&build it.
     scConverterEnabled: false
 
 before_build:
@@ -91,12 +87,17 @@ before_build:
   - set INSTALL_CONVERTER_DEPS=false
   - set INNSPATH=C:\Program Files (x86)\Inno Setup 5;C:\Program Files (x86)\Inno Setup 6
   - set PATH=%VSPATH%;%QT_BASEDIR%;%QT_BASEDIR%\bin;c:\%exiv2baseName%\bin;%INNSPATH%;c:\%gettextBaseName%\bin;c:\%tidyBaseName%\bin;c:\skyculture-converter;%PATH%
+  - ps: if($env:QT_HOSTDIR -ne $null) { $env:PATH="$env:QT_HOSTDIR\bin;$env:PATH" }
 
-## We no longer build 32bit stuff
-#  - ps: if($env:QT_BASEDIR.contains('_64') -or $env:QT_BASEDIR.contains('arm64')) { $env:BITS=64 } else { $env:BITS=32 }
-#  - ps: if($env:QT_BASEDIR.contains('_64')) { $env:PKGARCH="x64" } else { $env:PKGARCH="x86" }
-  - ps:  $env:BITS=64 
-  - ps: if($env:QT_BASEDIR.contains('arm64')) { $env:PKGARCH="arm64" } else { $env:PKGARCH="x64" }    
+  # Install Qt 6.12.1 LTS + decoupled Qt WebEngine 6.140.0 extension via aqtinstall master. Also select only subset from base packages (no qtdoc, opengl32sw (a usable will be installed later)). Also, avoid install when already cached.  
+  - if [%QT_VERSION_MAJOR%]==[6] if not exist %QT_BASEDIR%\bin\qmake.exe set PATH=C:\Python312-x64\Scripts;%PATH%
+  - if [%QT_VERSION_MAJOR%]==[6] if not exist %QT_BASEDIR%\bin\qmake.exe C:\Python312-x64\python.exe -m pip install --disable-pip-version-check --no-warn-script-location --upgrade "git+https://github.com/miurahr/aqtinstall.git"
+  - if [%QT_ARCH%]==[win64_msvc2022_arm64_cross_compiled] if not exist %QT_HOSTDIR%\bin\qmlimportscanner.exe aqt install-qt windows desktop %QT6_VERSION% win64_msvc2022_64 -O C:\Qt --archives qtbase qtdeclarative qttools
+  - if [%QT_VERSION_MAJOR%]==[6] if not exist %QT_BASEDIR%\bin\qmake.exe aqt install-qt windows desktop %QT6_VERSION% %QT_ARCH% -O C:\Qt --archives qtbase qtdeclarative qtsvg qttools qttranslations -m qtcharts qtpositioning qtserialport qtmultimedia qtimageformats qtwebchannel qtspeech qtwebengine@6.140.0
+
+
+  - ps: $env:BITS=64
+  - ps: if($env:QT_BASEDIR.contains('arm64')) { $env:PKGARCH="arm64" } else { $env:PKGARCH="x64" }
   - ps: if($env:QT_VERSION_MAJOR -eq "6") { $env:SSL="OpenSSL-" } else { $env:SSL="OpenSSL-1-" }
   - ps: if($env:APPVEYOR_REPO_BRANCH -eq "stellarium-next") { $env:PUBLISH_BINARY = 'true' }
   - ps: if($env:APPVEYOR_REPO_BRANCH -eq "stellarium-stable") { $env:PUBLISH_BINARY = 'true' }
@@ -157,36 +158,10 @@ test_script:
   - ps: if($env:PUBLISH_BINARY -eq "false" -and $env:BUILD_NAME.contains("Win")) { ctest --output-on-failure }
 
 after_test:
-  ## A few comments and diagnostics useful for upgrading win/Arm64 build to Qt6.8 or higher.
-  # Where are we?
-  #- echo %cd%
-  # save current working dir before changing elsewhere
-  #- set after_test_dir=%cd%
-  # windeployqt complains about path element missing. Unable to read \mkspecs\qconfig.pri: The system cannot find the path specified.
-  #- path  
-  # Unsure: set path for host or target arch?
-  #- set PATH=C:\Qt\6.9\msvc2022_64\bin;%PATH%
-  #- set PATH=C:\Qt\6.9\msvc2022_arm64\bin;%PATH%
-  # CAVEAT: problem in next line? TODO: Change the following line so that windeployqt actually copies the arm dlls!
   - if [%PUBLISH_BINARY%]==[true] cmake --build c:\stellarium\build\ --config %configuration% --target install
-  # Where are we after cmake build?
-  #- echo %cd%
+  - if [%PUBLISH_BINARY%]==[true] if not exist c:\stellarium-package\qtstuff mkdir c:\stellarium-package\qtstuff
   - if [%DEBUG_WINDEPLOYQT%]==[true] cd c:\stellarium\build\
-  # what is pushed?
-  #- if [%DEBUG_WINDEPLOYQT%]==[true] dir /s windeployqt.*
-  # Make a few diagnostic files available when debugging
-  - if [%DEBUG_WINDEPLOYQT%]==[true] for %%i in (windeployqt.*) do appveyor PushArtifact %%i  
-  # Alternative while investigating the Arm64 cross-compile issue
-  #- if [%DEBUG_WINDEPLOYQT%]==[true] for %%i in (windeployqt.* c:\stellarium\build\Stellarium.sln) do appveyor PushArtifact %%i
-  #- echo %cd%
-  #- cd %after_test_dir%
-  #- echo %cd%
-  #- echo " we should be back"  
-  #- echo "Checking that qconfig.pri exists in the expected places"
-  #- dir C:\Qt\6.9\msvc2022_64\mkspecs\qconfig.pri
-  #- type C:\Qt\6.9\msvc2022_64\mkspecs\qconfig.pri
-  #- dir C:\Qt\6.9\msvc2022_arm64\mkspecs\qconfig.pri
-  #- type C:\Qt\6.9\msvc2022_arm64\mkspecs\qconfig.pri
+  - if [%DEBUG_WINDEPLOYQT%]==[true] for %%i in (windeployqt.*) do appveyor PushArtifact %%i
   - if [%INSTALL_CONVERTER%]==[true] appveyor DownloadFile https://github.com/Stellarium/stellarium-skyculture-converter/releases/download/v0.0.1/stellarium-skyculture-converter-0.0.1-win64.zip -FileName c:\sc-converter.zip
   - if [%INSTALL_CONVERTER%]==[true] 7z e c:\sc-converter.zip -aoa -oc:\sc-converter
   - if [%INSTALL_CONVERTER%]==[true] copy c:\sc-converter\lib*.dll c:\stellarium-package\bin\
@@ -206,26 +181,24 @@ after_test:
 #  - if [%PUBLISH_BINARY%]==[true] appveyor DownloadFile https://github.com/Stellarium/stellarium-data/releases/download/translations/translations.zip -FileName c:\translations.zip
 #  - if [%PUBLISH_BINARY%]==[true] 7z e c:\translations.zip -spf -oc:\stellarium-package\share\stellarium\
   - if [%PUBLISH_BINARY%]==[true] if NOT [%exiv2url%] == [] copy c:\%exiv2baseName%\bin\exiv2.dll c:\stellarium-package\bin\
-  # DEBUG: find if there is anything in qtstuff... 
-  # It appears that for Arm64 there is no directory qtstuff. This may cause issues later. Let's create it. But being empty, it still causes an error. Add a dummy file.
-  #- if not exist c:\stellarium-package\qtstuff mkdir c:\stellarium-package\qtstuff
-  #- echo "This is just to make Inno work." > c:\stellarium-package\qtstuff\dummy.txt
-  # Check the following output: Is there a compiled program to find? Feed it to windeployqt below...
-  #- echo %cd%
-  #- dir /s 
-  #- echo "======== ANOTHER DIR LISTING"
-  #- dir /s c:\stellarium-package\qtstuff\
-  # In case the first windeployqt from cmake has now worked, we don't need the second run which again failed because of path errors.
-  # Manually run windeployqt again for ARM builds? TBD: give location of Arm libraries?
-  # - ps: if($env:QT_BASEDIR.contains('arm64')) { C:\Qt\6.9\msvc2022_64\bin\windeployqt.exe --no-translations --compiler-runtime --verbose 2 --qtpaths C:\Qt\6.9\msvc2022_arm64\bin\qtpaths.bat --dir c:\stellarium-package\qtstuff\ c:\stellarium-package\bin\stellarium.exe}
-  #- echo "The qtstuff directory should include Qt6 dll libraries, not just the dummy file "
-  #- dir /s c:\stellarium-package\qtstuff\
+
+  # Ensure Qt6 DLLs and QtWebEngine resources are deployed into qtstuff for both Win64 and Arm64
+  - if [%PUBLISH_BINARY%]==[true] if [%QT_ARCH%]==[win64_msvc2022_64] C:\Qt\6.12.1\msvc2022_64\bin\windeployqt.exe --compiler-runtime --verbose 2 --dir c:\stellarium-package\qtstuff\ c:\stellarium-package\bin\stellarium.exe
+  - if [%PUBLISH_BINARY%]==[true] if [%QT_ARCH%]==[win64_msvc2022_arm64_cross_compiled] C:\Qt\6.12.1\msvc2022_64\bin\windeployqt.exe --compiler-runtime --verbose 2 --qtpaths %QT_BASEDIR%\bin\host-qtpaths.bat --dir c:\stellarium-package\qtstuff\ c:\stellarium-package\bin\stellarium.exe
   - if [%PUBLISH_BINARY%]==[true] cmake --build c:\stellarium\build\ --config %configuration% --target stellarium-installer
   - if [%USE_EXTRA_EXE%]==[true] cmake --build c:\stellarium\build\ --config %configuration% --target stellarium-patch-installer
   - if [%PUBLISH_BINARY%]==[true] cd c:\stellarium\installers
   - if [%PUBLISH_BINARY%]==[true] for %%i in (*.exe) do appveyor PushArtifact %%i
 
+
+cache:
+# This is too large.
+#  - C:\Qt\6.12.1 -> .appveyor.yml
+# This might save 20 seconds
+  - C:\Users\appveyor\AppData\Local\pip\cache -> .appveyor.yml
+
 # deployment
+
 deploy:
 - provider: Webhook
   url: https://app.signpath.io/API/v1/a6a9173a-feb5-41ae-8973-8ca75af5e233/Integrations/AppVeyor?ProjectKey=stellarium&SigningPolicyKey=release-signing
