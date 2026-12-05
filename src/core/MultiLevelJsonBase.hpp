@@ -102,6 +102,10 @@ protected:
 	//! Set to true if an error occurred with this tile and it should not be displayed
 	bool errorOccured;
 
+	//! Update the loading state and progress, emitting loadingStateChanged() and percentLoadedChanged().
+	//! A load runs while numToBeLoaded > 0, and its progress is the percentage of the tiles in view already loaded.
+	//! @param tot the number of tiles in view.
+	//! @param numToBeLoaded how many of these tiles are not ready to be displayed yet.
 	void updatePercent(int tot, int numToBeLoaded);
 
 	//! Delete all the subtiles which were not displayed since more than lastDrawTrigger seconds
