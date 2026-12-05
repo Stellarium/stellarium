@@ -62,12 +62,28 @@
 
 %% File names. 
 \newcommand{\file}[1]{\texttt{#1}}
+% Keep labelled config headings safe to write to TeX4ht's auxiliary files.
+\newcommand{\configsectionname}[1]{\ifhtlatex[#1]\else\big[#1\big]\fi}
 %% Parameters for some programs. Only tt seems meaningful.
 \newcommand{\parameter}[1]{\texttt{#1}}
 %% Map keys.
 \newcommand{\keymap}[1]{\texttt{#1}}
 %% console commands, CLI arguments, etc.
 \newcommand{\command}[1]{\texttt{#1}}
+% The old HTML commands environment used FancyVerb, which requires its
+% end marker to finish the input line. In \end{commands}}, FancyVerb
+% rejected the footnote's closing brace as extraneous input even with
+% \VerbatimFootnotes enabled. These single-line commands only need
+% monospace styling and explicit line breaks, so use \texttt with
+% ordinary LaTeX escaping instead of scanning a verbatim block.
+% The starred form omits the trailing line break at the end of a footnote.
+\NewDocumentCommand{\footnotecommand}{s m}{%
+  \unskip\newline
+  \ifhtlatex\HCode{<code class="footnote-command">}\fi
+  \texttt{#2}%
+  \ifhtlatex\HCode{</code>}\fi
+  \IfBooleanF{#1}{\newline}%
+}
 %% Names of 3rd-party software products like Photoshop, Sketchup etc. Not for OS names, they are too common. 
 %% The footnotesize is required for a better size match.
 \ifpdf
@@ -125,12 +141,16 @@
 %% TODO Decide on formatting etc.
 %% Starting with the 1.0 release, we suppress marginpar notes of new features for version hints starting with 0. 
 \usepackage{xstring}
+\newcommand{\featureVersionNote}[1]{%
+  % Keep notes at the start of a paragraph from disrupting TeX4ht's paragraph markup.
+  \ifhtlatex\leavevmode\fi
+  \marginpar{\centering{\small v #1}}%
+}
 \newcommand{\newFeature}[1]{%
-\IfBeginWith{\StelVersion}{0}%
-        {\marginpar{\centering{\small v #1}}}%
-        {\IfBeginWith{#1}{0}%
-                {}% Gobble content of 0.x numbers
-                {\marginpar{\centering{\small v #1}}}}}
+  \IfBeginWith{\StelVersion}{0}{\featureVersionNote{#1}}{%
+    \IfBeginWith{#1}{0}{}{\featureVersionNote{#1}}%
+  }%
+}
 
 %% A few units. Add what you need in the same style here.
 \newcommand{\m}{\ensuremath{\,\mathrm{m}}}
@@ -150,7 +170,9 @@
 \newcommand{\g}{\ensuremath{\,\mathrm{g}}}
 \newcommand{\px}{\ensuremath{\,\mathrm{px}}} % pixels
 \newcommand{\cy}{\ensuremath{\,\mathrm{cy}}} % century
-\newcommand{\cdpmQ}{\ensuremath{\,\mathrm{cd}/\mathrm{m}^2}} % candela
+% Use \sp so TeX4ht can emit a superscript. A literal ^ in this preamble
+% macro is read before TeX4ht enables its superscript handling.
+\newcommand{\cdpmQ}{\ensuremath{\,\mathrm{cd}/\mathrm{m}\sp{2}}} % candela per square metre
 
 
 % Define JavaScript for script listings
@@ -228,15 +250,6 @@
 %     {iIi}{i'i}{3}
 
 
-% It seems the lstenvironments are much too complicated or need big efforts for decorating in HTML/CSS. Just replace by something simpler.
-% We must repeat the same definitions with small and scriptsize (executed in PDF only), and later remove the optional size argument. 							 
-\ifhtlatex
-\DefineVerbatimEnvironment{commands}{Verbatim}{numbers=left,numbersep=2mm,frame=lines,framerule=1pt}
-\DefineVerbatimEnvironment{commandsScr}{Verbatim}{numbers=left,numbersep=2mm,frame=lines,framerule=1pt}
-\DefineVerbatimEnvironment{configfile}{Verbatim}{frame=single}
-\DefineVerbatimEnvironment{configfileScr}{Verbatim}{frame=single}
-\DefineVerbatimEnvironment{script}{Verbatim}{numbers=left,frame=single}
-\else
 \lstnewenvironment{commands}[1][\small]{\lstset{language=sh,basicstyle=\ttfamily#1,showstringspaces=false,%
                                      columns=fullflexible,keepspaces=true,%
                                      backgroundcolor=\color{black!5},frame=leftline,rulecolor=\color{blue},framerule=1pt}%
@@ -270,7 +283,6 @@
                                rulecolor=\color{blue},%
                                framerule=1pt}%
                          }{}%
-\fi
 %% Allow chapter authors where this seems appropriate.
 %% From http://tex.stackexchange.com/questions/156862/displaying-author-for-each-chapter-in-book
 \usepackage{suffix}
@@ -417,14 +429,33 @@ linewidth=1pt]{wBox}
  \newcommand{\keyPageDown}{\keys{Page\,\arrowkeydown\,}}
 \else
  %TODO redefine \menu properly!
- \newcommand{\key}[1]{\fbox{\textbf{\textsf{\small #1}}} }
- \newcommand{\keys}[1]{\fbox{\textbf{\textsf{\small #1}}} }
+ % Accept the optional path separator used by menukeys.
+ \providecommand{\directory}[2][/]{\file{#2}}
+ % Like menukeys, frame each key separately in a shortcut.
+ \newcommand{\afterGuideKeys}{}
+ \ExplSyntaxOn
+ \seq_new:N \l__sug_keys_seq
+ \NewDocumentCommand{\keys}{m}
+   {
+     \leavevmode
+     \group_begin:
+       \seq_set_split:Nnn \l__sug_keys_seq { + } { #1 }
+       \seq_map_indexed_inline:Nn \l__sug_keys_seq
+         {
+           \int_compare:nNnT { ##1 } > { 1 } { + }
+           \fbox{\textbf{\textsf{\small ##2}}}
+         }
+     \group_end:
+     \afterGuideKeys
+   }
+ \ExplSyntaxOff
+ \newcommand{\key}[1]{\keys{#1}}
  \newcommand{\keyPageUp}{\keys{Page\,$\uparrow$\,} }
  \newcommand{\keyPageDown}{\keys{Page\,$\downarrow$\,} }
- \newcommand{\arrowkeyleft}{\keys{$\leftarrow$} }
- \newcommand{\arrowkeyright}{\keys{$\rightarrow$} }
- \newcommand{\arrowkeydown}{\keys{$\downarrow$} }
- \newcommand{\arrowkeyup}{\keys{$\uparrow$} }
+ \newcommand{\arrowkeyleft}{$\leftarrow$}
+ \newcommand{\arrowkeyright}{$\rightarrow$}
+ \newcommand{\arrowkeydown}{$\downarrow$}
+ \newcommand{\arrowkeyup}{$\uparrow$}
  \newcommand{\Space}{Space}
  \newcommand{\ctrl}{Ctrl}
  \newcommand{\cmdmac}{Command}
@@ -432,7 +463,7 @@ linewidth=1pt]{wBox}
  \newcommand{\tab}{$\rightleftharpoons$}
  \newcommand{\shift}{$\Uparrow$}
  \newcommand{\return}{$\hookleftarrow$}
- \newcommand{\menu}[1]{\fbox{\textsf #1} }
+ \newcommand{\menu}[1]{\leavevmode\fbox{\textsf{#1}}}
 \fi
 
 \renewcommand{\topfraction}{0.9}
