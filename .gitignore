@@ -37,6 +37,8 @@ guide/*.xref
 guide/*.dvi
 guide/*.4tc
 guide/*.tmp
+guide/*.html
+guide/*.svg
 guide/*.synctex.gz
 guide/version.tex
 guide/guide.pdf
@@ -45,11 +47,17 @@ guide/Images/*.xbb
 guide/Images/GZ_*.png
 guide/Images/gz_*.png
 guide/Images/P_BSC*.png
+guide/pictures/
 guide/html/*
+guide/guide.css
+guide/guide.4ct
+guide/guide.idv
+guide/guide.lg
 ui_*.h
 qrc_*.cpp
 *_autogen
 * - Kopie.*
+* - Copy.*
 *.a
 *.~
 *~
