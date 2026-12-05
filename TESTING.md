@@ -162,3 +162,59 @@ may fail. When switching from serial to TCP, stop the `socat TCP:...` relay as w
 
 We haven't altered the OS, so the only cleanup to do is to terminate the `socat` processes, OmniSim and
 AlpacaScope, and delete the test telescope entries in Stellarium.
+
+## ASCOM Alpaca telescopes
+
+Here Stellarium talks to the ASCOM OmniSim telescope directly over the Alpaca protocol, without a wrapper.
+This works on Linux, macOS and Windows and doesn't need the ASCOM Platform.
+
+The automated tests in `testTelescopeControl_Alpaca` cover the client against a fake Alpaca server; this
+manual test checks the whole path through the GUI against a real Alpaca implementation.
+
+### Setup
+
+1. Get OmniSim: https://github.com/ASCOMInitiative/ASCOM.Alpaca.Simulators and extract it (tested with
+   0.4.0, `ascom.alpaca.simulators.linux-x64`).
+2. Run OmniSim's `ascom.alpaca.simulators` binary. By default it listens on all network interfaces on port
+   32323; to keep it on this machine, bind it to loopback:
+   ```bash
+   ./ascom.alpaca.simulators --urls=http://127.0.0.1:32323
+   ```
+3. Run Stellarium.
+4. Add a telescope in the Telescope Control plugin with the following settings:
+   - **Telescope controlled by:** → *ASCOM Alpaca*
+   - **ASCOM Alpaca Settings** → **Discover**, then pick *Alpaca Telescope Simulator (127.0.0.1:32323, #0)*.
+     Alternatively type **Host:** `127.0.0.1`, **Port:** 32323, **Device number:** 0.
+   - **Coordinate system:** → *Auto (from device)*, the default for Alpaca (OmniSim reports topocentric, i.e.
+     JNow, coordinates)
+
+### Testing
+
+After the telescope appears in the list of telescopes, **Start** it, then check each of the following:
+
+1. **Connect:** the telescope's status becomes *Connected* and its marker appears in the sky. Stellarium
+   connects the simulator itself if it isn't connected yet.
+2. **Goto:** select a star and slew to it (Ctrl+1, or the Slew dialog). The marker moves to the star.
+   OmniSim's tracking is switched on first, because Alpaca only slews to coordinates while tracking.
+3. **Abort:** start a long slew and press **Abort** in the Slew dialog while it is moving. The marker stops
+   short of the target.
+4. **Sync:** select another star and press **Sync** in the Slew dialog. The marker jumps to that star.
+5. **Parked mount:** park the simulator, for example with
+   ```bash
+   curl -X PUT -d "ClientID=1&ClientTransactionID=1" http://127.0.0.1:32323/api/v1/telescope/0/park
+   ```
+   then try a goto. Stellarium shows a warning that a parked telescope can't slew, and the simulator
+   doesn't move. Unpark it the same way with `.../telescope/0/unpark`.
+6. **Reconnect:** stop OmniSim with Ctrl+C and start it again. The marker stops updating while OmniSim is
+   down; once it is back, Stellarium reconnects it by itself within a few seconds (at most about 15 s),
+   without restarting the telescope. OmniSim comes back disconnected, and the client connects it again.
+7. **Shared connection:** **Stop** the telescope or close Stellarium. The simulator stays connected, because
+   Alpaca connection state is shared with other clients (capture or guiding software) and Stellarium never
+   disconnects the device.
+
+Check the Stellarium log (filter on `stel.Telescopes`) and OmniSim's console output for errors. A goto, sync
+or abort that the device refuses is also shown in a dialog with the device's own message.
+
+### Cleanup
+
+Stop OmniSim with Ctrl+C and delete the test telescope entry in Stellarium.

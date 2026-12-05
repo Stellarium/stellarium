@@ -29,6 +29,7 @@
 #include "StelVersion.hpp"
 #include "TelescopeControl.hpp"
 #include "TelescopeClient.hpp"
+#include "TelescopeClientAlpaca.hpp"
 #include "gui/TelescopeDialog.hpp"
 #include "gui/SlewDialog.hpp"
 
@@ -105,6 +106,7 @@ TelescopeControl::TelescopeControl()
 	connectionTypeNames.insert(ConnectionRTS2, "RTS2");
 	connectionTypeNames.insert(ConnectionINDI, "INDI");
 	connectionTypeNames.insert(ConnectionASCOM, "ASCOM");
+	connectionTypeNames.insert(ConnectionAlpaca, "Alpaca");
 }
 
 TelescopeControl::~TelescopeControl()
@@ -846,6 +848,7 @@ void TelescopeControl::loadTelescopes()
 		int rts2Refresh = DEFAULT_RTS2_REFRESH;
 		QString ascomDeviceId("");
 		bool ascomUseDeviceEqCoordType = true;
+		int alpacaDeviceNumber = 0;
 
 		if (connectionType == ConnectionInternal)
 		{
@@ -912,6 +915,20 @@ void TelescopeControl::loadTelescopes()
 			ascomUseDeviceEqCoordType = telescope.value("ascom_use_device_eq_coord_type").toBool();
 		}
 
+		if (connectionType == ConnectionAlpaca)
+		{
+			hostName = telescope.value("host_name").toString();
+			alpacaDeviceNumber = telescope.value("alpaca_device_number", 0).toInt();
+			ascomUseDeviceEqCoordType = telescope.value("alpaca_use_device_eq_coord_type", true).toBool();
+			if (hostName.isEmpty())
+			{
+				qCWarning(Telescopes) << TelescopeLogPrefix(slot)
+				                      << "loadTelescopes(): No Alpaca host name at slot" << key;
+				map.remove(key);
+				continue;
+			}
+		}
+
 		if (connectionType == ConnectionRTS2)
 		{
 			//Validation: Host name
@@ -934,7 +951,7 @@ void TelescopeControl::loadTelescopes()
 			{
 				//Validation: TCP port
 				portTCP = telescope.value("tcp_port").toInt();
-				if(!telescope.contains("tcp_port") || !isValidPort(portTCP))
+				if(!telescope.contains("tcp_port") || !isValidPortFor(connectionType, portTCP))
 				{
 					qCWarning(Telescopes) << TelescopeLogPrefix(slot)
 					                      << "Unable to load telescope: No valid TCP port at slot"
@@ -1032,7 +1049,7 @@ void TelescopeControl::loadTelescopes()
 			}
 			else
 			{
-				if(!startClientAtSlot(slot, connectionType, name, equinox, hostName, portTCP, delay, internalCircles, deviceModelName, portSerial, rts2Url, rts2Username, rts2Password, rts2Refresh, ascomDeviceId, ascomUseDeviceEqCoordType))
+				if(!startClientAtSlot(slot, connectionType, name, equinox, hostName, portTCP, delay, internalCircles, deviceModelName, portSerial, rts2Url, rts2Username, rts2Password, rts2Refresh, ascomDeviceId, ascomUseDeviceEqCoordType, alpacaDeviceNumber))
 				{
 					qCDebug(Telescopes) << TelescopeLogPrefix(slot)
 					                    << "Unable to create a telescope client at slot" << slot;
@@ -1056,7 +1073,7 @@ void TelescopeControl::loadTelescopes()
 	telescopeDescriptions = result;
 }
 
-bool TelescopeControl::addTelescopeAtSlot(int slot, ConnectionType connectionType, QString name, QString equinox, QString host, int portTCP, int delay, bool connectAtStartup, QList<double> circles, QString deviceModelName, QString portSerial, QString rts2Url, QString rts2Username, QString rts2Password, int rts2Refresh, QString ascomDeviceId, bool ascomUseDeviceEqCoordType)
+bool TelescopeControl::addTelescopeAtSlot(int slot, ConnectionType connectionType, QString name, QString equinox, QString host, int portTCP, int delay, bool connectAtStartup, QList<double> circles, QString deviceModelName, QString portSerial, QString rts2Url, QString rts2Username, QString rts2Password, int rts2Refresh, QString ascomDeviceId, bool ascomUseDeviceEqCoordType, int alpacaDeviceNumber)
 {
 	//Validation
 	if(!isValidSlotNumber(slot) || name.isEmpty() || equinox.isEmpty() || connectionType <= ConnectionNA || connectionType >= ConnectionTypeCount)
@@ -1079,6 +1096,16 @@ bool TelescopeControl::addTelescopeAtSlot(int slot, ConnectionType connectionTyp
 	{
 		telescope.insert("ascom_device_id", ascomDeviceId);
 		telescope.insert("ascom_use_device_eq_coord_type", ascomUseDeviceEqCoordType);
+	}
+
+	if (connectionType == ConnectionAlpaca)
+	{
+		if (host.isEmpty() || !isValidPortFor(connectionType, portTCP) || alpacaDeviceNumber < 0)
+			return false;
+		telescope.insert("host_name", host);
+		telescope.insert("tcp_port", portTCP);
+		telescope.insert("alpaca_device_number", alpacaDeviceNumber);
+		telescope.insert("alpaca_use_device_eq_coord_type", ascomUseDeviceEqCoordType);
 	}
 
 	if (connectionType == ConnectionRemote || connectionType == ConnectionLocal)
@@ -1130,7 +1157,7 @@ bool TelescopeControl::addTelescopeAtSlot(int slot, ConnectionType connectionTyp
 	{
 		if (connectionType != ConnectionRTS2)
 		{
-			if (!isValidPort(portTCP))
+			if (!isValidPortFor(connectionType, portTCP))
 				return false;
 			telescope.insert("tcp_port", portTCP);
 		}
@@ -1154,7 +1181,7 @@ bool TelescopeControl::addTelescopeAtSlot(int slot, ConnectionType connectionTyp
 	return true;
 }
 
-bool TelescopeControl::getTelescopeAtSlot(int slot, ConnectionType& connectionType, QString& name, QString& equinox, QString& host, int& portTCP, int& delay, bool& connectAtStartup, QList<double>& circles, QString& deviceModelName, QString& portSerial, QString& rts2Url, QString& rts2Username, QString& rts2Password, int& rts2Refresh, QString& ascomDeviceId, bool& ascomUseDeviceEqCoordType)
+bool TelescopeControl::getTelescopeAtSlot(int slot, ConnectionType& connectionType, QString& name, QString& equinox, QString& host, int& portTCP, int& delay, bool& connectAtStartup, QList<double>& circles, QString& deviceModelName, QString& portSerial, QString& rts2Url, QString& rts2Username, QString& rts2Password, int& rts2Refresh, QString& ascomDeviceId, bool& ascomUseDeviceEqCoordType, int& alpacaDeviceNumber)
 {
 	//Validation
 	if(!isValidSlotNumber(slot))
@@ -1206,6 +1233,12 @@ bool TelescopeControl::getTelescopeAtSlot(int slot, ConnectionType& connectionTy
 		ascomDeviceId = telescope.value("ascom_device_id").toString();
 		ascomUseDeviceEqCoordType = telescope.value("ascom_use_device_eq_coord_type").toBool();
 	}
+	alpacaDeviceNumber = 0;
+	if(connectionType == ConnectionAlpaca)
+	{
+		alpacaDeviceNumber = telescope.value("alpaca_device_number", 0).toInt();
+		ascomUseDeviceEqCoordType = telescope.value("alpaca_use_device_eq_coord_type", true).toBool();
+	}
 
 	return true;
 }
@@ -1243,8 +1276,9 @@ bool TelescopeControl::startTelescopeAtSlot(int slot)
 	int rts2Refresh=0;
 	QString ascomDeviceId;
 	bool ascomUseDeviceEqCoordType=false;
+	int alpacaDeviceNumber=0;
 
-	if(!getTelescopeAtSlot(slot, connectionType, name, equinox, host, portTCP, delay, connectAtStartup, circles, deviceModelName, portSerial, rts2Url, rts2Username, rts2Password, rts2Refresh, ascomDeviceId, ascomUseDeviceEqCoordType))
+	if(!getTelescopeAtSlot(slot, connectionType, name, equinox, host, portTCP, delay, connectAtStartup, circles, deviceModelName, portSerial, rts2Url, rts2Username, rts2Password, rts2Refresh, ascomDeviceId, ascomUseDeviceEqCoordType, alpacaDeviceNumber))
 	{
 		//TODO: Add debug
 		return false;
@@ -1283,7 +1317,7 @@ bool TelescopeControl::startTelescopeAtSlot(int slot)
 	}
 	else
 	{
-		if (startClientAtSlot(slot, connectionType, name, equinox, host, portTCP, delay, circles, deviceModelName, portSerial, rts2Url, rts2Username, rts2Password, rts2Refresh, ascomDeviceId, ascomUseDeviceEqCoordType))
+		if (startClientAtSlot(slot, connectionType, name, equinox, host, portTCP, delay, circles, deviceModelName, portSerial, rts2Url, rts2Username, rts2Password, rts2Refresh, ascomDeviceId, ascomUseDeviceEqCoordType, alpacaDeviceNumber))
 		{
 			emit clientConnected(slot, name);
 			return true;
@@ -1336,6 +1370,11 @@ bool TelescopeControl::isValidPort(uint port)
 {
 	//Check if the port number is in IANA's allowed range
 	return (port > 1023 && port <= 65535);
+}
+
+bool TelescopeControl::isValidPortFor(ConnectionType connectionType, int port)
+{
+	return connectionType == ConnectionAlpaca ? TelescopeClientAlpaca::isValidPort(port) : isValidPort(port);
 }
 
 bool TelescopeControl::isValidDelay(int delay)
@@ -1420,7 +1459,7 @@ bool TelescopeControl::stopServerAtSlot(int slotNumber)
 	return true;
 }
 
-bool TelescopeControl::startClientAtSlot(int slotNumber, ConnectionType connectionType, QString name, QString equinox, QString host, int portTCP, int delay, QList<double> circles, QString deviceModelName, QString portSerial, QString rts2Url, QString rts2Username, QString rts2Password, int rts2Refresh, QString ascomDeviceId, bool ascomUseDeviceEqCoordType)
+bool TelescopeControl::startClientAtSlot(int slotNumber, ConnectionType connectionType, QString name, QString equinox, QString host, int portTCP, int delay, QList<double> circles, QString deviceModelName, QString portSerial, QString rts2Url, QString rts2Username, QString rts2Password, int rts2Refresh, QString ascomDeviceId, bool ascomUseDeviceEqCoordType, int alpacaDeviceNumber)
 {
 	//Validation
 	if(!isValidSlotNumber(slotNumber))
@@ -1468,6 +1507,12 @@ bool TelescopeControl::startClientAtSlot(int slotNumber, ConnectionType connecti
 
 	case ConnectionASCOM:
 		initString = QString("%1:%2:%3:%4:%5").arg(name, "ASCOM", equinox, ascomDeviceId, ascomUseDeviceEqCoordType ? "true" : "false");
+		break;
+
+	case ConnectionAlpaca:
+		if (!host.isEmpty() && isValidPortFor(connectionType, portTCP))
+			initString = QString("%1:Alpaca:%2:%3:%4:%5:%6").arg(name, equinox, host, QString::number(portTCP),
+			  QString::number(alpacaDeviceNumber), ascomUseDeviceEqCoordType ? "true" : "false");
 		break;
 
 	case ConnectionRemote:
