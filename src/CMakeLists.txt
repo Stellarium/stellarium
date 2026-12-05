@@ -957,6 +957,16 @@ IF(ENABLE_TESTING)
      ADD_TEST(testAstrometry testAstrometry)
      SET_TARGET_PROPERTIES(testAstrometry PROPERTIES FOLDER "src/tests")
 
+     SET(tests_testStarMagnitude_SRCS
+          tests/testStarMagnitude.hpp
+          tests/testStarMagnitude.cpp
+     )
+     ADD_EXECUTABLE(testStarMagnitude ${tests_testStarMagnitude_SRCS})
+     TARGET_LINK_LIBRARIES(testStarMagnitude ${TESTS_LIBRARIES})
+     ADD_DEPENDENCIES(buildTests testStarMagnitude)
+     ADD_TEST(testStarMagnitude testStarMagnitude)
+     SET_TARGET_PROPERTIES(testStarMagnitude PROPERTIES FOLDER "src/tests")
+
      SET(tests_testGeomMath_SRCS
           tests/testGeomMath.hpp
           tests/testGeomMath.cpp

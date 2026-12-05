@@ -168,6 +168,22 @@ struct Star
 
       pos.set(u[0], u[1], u[2]);
    }
+   //! Change in apparent magnitude (in mag) caused by the star's changing distance,
+   //! @param dyrs years after the catalog epoch (STAR_CATALOG_JDEPOCH).
+   //! @return 5*log10(Plx0/Plx(t)); 0 for stars without precise (time-dependent) astrometry.
+   inline float getMagOffset(double dyrs) const
+   {
+      if (!getPreciseAstrometricFlag())
+         return 0.f;
+      const double pm0      = getDx0() * MAS2RAD;
+      const double pm1      = getDx1() * MAS2RAD;
+      const double pm2      = getDx2() * MAS2RAD;
+      const double pmr0     = getRV() * getPlx() / (AU / JYEAR_SECONDS) * MAS2RAD;
+      const double pmtotsqr = pm0 * pm0 + pm1 * pm1 + pm2 * pm2;
+      // f2 = (Plx(t)/Plx0)^2, same model as getEquatorialPos3D() and getFull6DSolution()
+      const double f2       = 1. / (1. + 2. * pmr0 * dyrs + (pmtotsqr + pmr0 * pmr0) * dyrs * dyrs);
+      return static_cast<float>(-2.5 * std::log10(f2));
+   }
    inline void getEquatorialPos2D(float dyrs, Vec3d & pos) const
    {
       StelUtils::spheToRect(getX0() + dyrs * getDx0() * MAS2RAD, getX1() + dyrs * getDx1() * MAS2RAD, pos);
