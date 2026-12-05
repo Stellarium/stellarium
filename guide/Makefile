@@ -270,29 +270,6 @@ guide.html: $(wildcard *.tex) guide.mk4 htFixes.cfg ${PICSbbx}
 
 
 
-# This throws an error by lua when processing the tex line. The currently used mk4 lacks the index related stuff.
-# Also, it seems ${filename} in the biber argument does not work properly. Should be target without extension.
-guide.mk4: 		
-	@echo if mode == "draft" then   > $@
-	@echo Make:htlatex()           >> $@
-	@echo else                     >> $@
-	@echo   Make:add("biber", "biber ${input}")                                                     >> $@
-	@echo   Make:add("texindex", "tex '\def\filename{{guide}{idx}{4dx}{ind}} \input  idxmake.4ht'") >> $@
-	@echo   Make:add("makeindex", "$makeindex ${filename}.idx -s indexstyle.ist")                   >> $@
-	@echo   local filter = require "make4ht-filter"                                                 >> $@
-	@echo   local process = filter{"cleanspan", "fixligatures", "hruletohr", "fix-links"}           >> $@
-	@echo   Make:htlatex()     >> $@
-	@echo   Make:biber()       >> $@
-	@echo   Make:texindex()    >> $@
-	@echo   Make:makeindex()   >> $@
-	@echo   Make:htlatex()     >> $@
-	@echo   Make:htlatex()     >> $@
-	@echo   Make:match("html$",process)                                 >> $@
-	@echo  Make:match("html$", "tidy -m -xml -utf8 -q -i ${filename}")  >> $@
-	@echo end                  >> $@
-
-
-
 # Totally non-tex4ht: Try pandoc? (start to collect arguments here, try "make pandoc")
 # Ubuntu on Windows only has pandoc 1.12. Maybe V2 would be more complete? In any case, tabu or some other package seems to be a problem.
 pandoc:
