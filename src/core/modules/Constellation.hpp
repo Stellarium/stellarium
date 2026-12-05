@@ -104,10 +104,10 @@ public:
 	//! @note: Dark constellations by definition cannot be found here.
 	const Constellation* isStarIn(const StelObject*) const;
 
-	//! Get the brightest star in a Constellation.
-	//! Checks all stars which make up the constellation lines, and returns
+	//! Get the brightest star/object in a Constellation.
+	//! Checks all stars/objects which make up the constellation lines, and returns
 	//! a pointer to the one with the brightest apparent magnitude.
-	//! @return a pointer to the brightest star
+	//! @return a pointer to the brightest star/object
 	StelObjectP getBrightestStarInConstellation(void) const;
 
 	//! Get the translated name for the Constellation.

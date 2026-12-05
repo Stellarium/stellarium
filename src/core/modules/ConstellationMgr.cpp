@@ -84,7 +84,7 @@ ConstellationMgr::ConstellationMgr(StarMgr *_hip_stars)
 
 ConstellationMgr::~ConstellationMgr()
 {
-	for (auto* constellation : constellations)
+	for (auto* constellation : std::as_const(constellations))
 	{
 		delete constellation;
 	}
@@ -363,6 +363,7 @@ void ConstellationMgr::deselectConstellation(const QString &englishName)
 		{
 			unsetSelectedConst(constellation);
 			found = true;
+			break;
 		}
 	}
 
@@ -1416,7 +1417,7 @@ void ConstellationMgr::setSelectedConst(QList<Constellation *> cList)
 					}
 				}
 			}
-			else
+			else // getFlagConstellationPick()
 			{
 				for (auto& constellation : constellations)
 				{
@@ -1614,7 +1615,7 @@ bool ConstellationMgr::loadBoundaries(const QJsonArray& boundaryData, const QStr
 		                               (edgeType == '_' && edgeDir == '_');
 		if (!edgeTypeDirValid)
 		{
-			qWarning().nospace() << "Bad edge type/direction: must be [PM_][-+_], but is " << QString("%1%2").arg(edgeType).arg(edgeDir)
+			qWarning().nospace() << "Bad edge type/direction: must be [PM_][-+_], but is " << QString("%1%2").arg(edgeType, edgeDir)
 			                     << ". Will not interpolate the edges.";
 			edgeType = '_';
 			edgeDir = '_';
