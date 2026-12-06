@@ -14,7 +14,7 @@
         ],
         "returnType": "void",
         "returnDescription": "none",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -31,7 +31,7 @@
         "parameters": [],
         "returnType": "double",
         "returnDescription": "Current Julian Day number",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -55,7 +55,7 @@
         ],
         "returnType": "void",
         "returnDescription": "none",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -72,7 +72,7 @@
         "parameters": [],
         "returnType": "double",
         "returnDescription": "Current Modified Julian Day number",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -110,7 +110,7 @@
         ],
         "returnType": "void",
         "returnDescription": "none",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -135,7 +135,7 @@
         ],
         "returnType": "QString",
         "returnDescription": "Date in ISO 8601 format like '2024-06-15T14:30:00'",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -159,7 +159,7 @@
         ],
         "returnType": "void",
         "returnDescription": "none",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -176,7 +176,7 @@
         "parameters": [],
         "returnType": "double",
         "returnDescription": "Current time speed multiplier",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -193,7 +193,7 @@
         "parameters": [],
         "returnType": "bool",
         "returnDescription": "true if time is real, false if accelerated or frozen",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -210,7 +210,7 @@
         "parameters": [],
         "returnType": "void",
         "returnDescription": "none",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -227,7 +227,7 @@
         "parameters": [],
         "returnType": "QString",
         "returnDescription": "DeltaT value in HMS format like '0h1m68.2s'",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -244,7 +244,7 @@
         "parameters": [],
         "returnType": "double",
         "returnDescription": "DeltaT value in seconds",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -261,7 +261,7 @@
         "parameters": [],
         "returnType": "QString",
         "returnDescription": "DeltaT algorithm name (e.g., 'EspenakMeeus' or 'JPLHorizons')",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -285,7 +285,7 @@
         ],
         "returnType": "void",
         "returnDescription": "none",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -302,7 +302,7 @@
         "parameters": [],
         "returnType": "bool",
         "returnDescription": "true for planetocentric (geocentric on Earth), false for topocentric",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -326,7 +326,7 @@
         ],
         "returnType": "void",
         "returnDescription": "none",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -357,7 +357,7 @@
         ],
         "returnType": "double",
         "returnDescription": "Julian Day number",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -414,7 +414,7 @@
         ],
         "returnType": "void",
         "returnDescription": "none",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -445,7 +445,7 @@
         ],
         "returnType": "void",
         "returnDescription": "none",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -462,7 +462,7 @@
         "parameters": [],
         "returnType": "QString",
         "returnDescription": "Location ID (e.g., 'Cairo, Egypt')",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -479,7 +479,7 @@
         "parameters": [],
         "returnType": "QVariantMap",
         "returnDescription": "Map containing location information",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -510,7 +510,7 @@
         ],
         "returnType": "void",
         "returnDescription": "none",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -527,7 +527,7 @@
         "parameters": [],
         "returnType": "QStringList",
         "returnDescription": "List of all timezone names",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -564,7 +564,7 @@
         ],
         "returnType": "QList<double>",
         "returnDescription": "[Easting(m), Northing(m), zone, gamma(deg), k] - UTM coordinates",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -606,7 +606,7 @@
         ],
         "returnType": "QList<double>",
         "returnDescription": "[longitude(deg), latitude(deg), refLong(deg), gamma(deg), k]",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -637,7 +637,7 @@
         ],
         "returnType": "void",
         "returnDescription": "none",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -662,7 +662,7 @@
         ],
         "returnType": "void",
         "returnDescription": "none",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -699,7 +699,7 @@
         ],
         "returnType": "void",
         "returnDescription": "none",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -736,7 +736,7 @@
         ],
         "returnType": "void",
         "returnDescription": "none",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -773,7 +773,7 @@
         ],
         "returnType": "void",
         "returnDescription": "none",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -810,7 +810,7 @@
         ],
         "returnType": "void",
         "returnDescription": "none",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -827,7 +827,7 @@
         "parameters": [],
         "returnType": "double",
         "returnDescription": "Altitude angle in degrees (range: -90 to 180)",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -844,7 +844,7 @@
         "parameters": [],
         "returnType": "double",
         "returnDescription": "Azimuth angle in degrees (range: 0 to 359.9)",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -861,7 +861,7 @@
         "parameters": [],
         "returnType": "double",
         "returnDescription": "Right Ascension in degrees (range: 0 to 360)",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -878,7 +878,7 @@
         "parameters": [],
         "returnType": "double",
         "returnDescription": "Declination in degrees (range: -90 to 90)",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -895,7 +895,7 @@
         "parameters": [],
         "returnType": "double",
         "returnDescription": "J2000 Right Ascension in degrees",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -912,7 +912,7 @@
         "parameters": [],
         "returnType": "double",
         "returnDescription": "J2000 Declination in degrees",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -936,7 +936,7 @@
         ],
         "returnType": "void",
         "returnDescription": "none",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -953,7 +953,7 @@
         "parameters": [],
         "returnType": "QString",
         "returnDescription": "Current mount mode",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -994,7 +994,7 @@
         "parameters": [],
         "returnType": "QString",
         "returnDescription": "Current projection identifier",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -1035,7 +1035,7 @@
         "parameters": [],
         "returnType": "bool",
         "returnDescription": "true if circular display is active, false if rectangular",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -1059,7 +1059,7 @@
         ],
         "returnType": "void",
         "returnDescription": "none",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -1083,7 +1083,7 @@
         ],
         "returnType": "void",
         "returnDescription": "none",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -1107,7 +1107,7 @@
         ],
         "returnType": "void",
         "returnDescription": "none",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -1124,7 +1124,7 @@
         "parameters": [],
         "returnType": "bool",
         "returnDescription": "true if horizontally flipped",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -1148,7 +1148,7 @@
         ],
         "returnType": "void",
         "returnDescription": "none",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -1165,7 +1165,7 @@
         "parameters": [],
         "returnType": "bool",
         "returnDescription": "true if vertically flipped",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -1189,7 +1189,7 @@
         ],
         "returnType": "void",
         "returnDescription": "none",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -1206,7 +1206,7 @@
         "parameters": [],
         "returnType": "bool",
         "returnDescription": "true if gravity labels are enabled",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -1237,7 +1237,7 @@
         ],
         "returnType": "void",
         "returnDescription": "none",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -1261,7 +1261,7 @@
         ],
         "returnType": "void",
         "returnDescription": "none",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -1278,7 +1278,7 @@
         "parameters": [],
         "returnType": "QVariantMap",
         "returnDescription": "Map containing comprehensive information about the selected object",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -1302,7 +1302,7 @@
         ],
         "returnType": "QVariantMap",
         "returnDescription": "Map containing comprehensive object information",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -1333,7 +1333,7 @@
         ],
         "returnType": "void",
         "returnDescription": "none",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -1364,7 +1364,7 @@
         ],
         "returnType": "QVariantMap",
         "returnDescription": "Map containing: rise, transit, set, status-code, status",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -1388,7 +1388,7 @@
         ],
         "returnType": "void",
         "returnDescription": "none",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -1412,7 +1412,7 @@
         ],
         "returnType": "void",
         "returnDescription": "none",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -1436,7 +1436,7 @@
         ],
         "returnType": "void",
         "returnDescription": "none",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -1453,7 +1453,7 @@
         "parameters": [],
         "returnType": "bool",
         "returnDescription": "true if night mode is enabled",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -1477,7 +1477,7 @@
         ],
         "returnType": "void",
         "returnDescription": "none",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -1529,7 +1529,7 @@
         ],
         "returnType": "void",
         "returnDescription": "none",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -1553,7 +1553,7 @@
         ],
         "returnType": "void",
         "returnDescription": "none",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -1570,7 +1570,7 @@
         "parameters": [],
         "returnType": "float",
         "returnDescription": "Minimum FPS",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -1594,7 +1594,7 @@
         ],
         "returnType": "void",
         "returnDescription": "none",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -1611,7 +1611,7 @@
         "parameters": [],
         "returnType": "float",
         "returnDescription": "Maximum FPS",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -1628,7 +1628,7 @@
         "parameters": [],
         "returnType": "int",
         "returnDescription": "Window width in pixels",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -1645,7 +1645,7 @@
         "parameters": [],
         "returnType": "int",
         "returnDescription": "Window height in pixels",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -1675,7 +1675,7 @@
         ],
         "returnType": "Vec2d",
         "returnDescription": "(actual width, actual height) after change",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -1733,7 +1733,7 @@
         "parameters": [],
         "returnType": "QString",
         "returnDescription": "Culture ID (e.g., 'western')",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -1750,7 +1750,7 @@
         "parameters": [],
         "returnType": "QString",
         "returnDescription": "English name",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -1767,7 +1767,7 @@
         "parameters": [],
         "returnType": "QString",
         "returnDescription": "Translated name",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -1784,7 +1784,7 @@
         "parameters": [],
         "returnType": "QStringList",
         "returnDescription": "List of culture IDs",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -2047,7 +2047,7 @@
         ],
         "returnType": "qint64",
         "returnDescription": "Position in milliseconds (0 if stopped, -1 on error)",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -2071,7 +2071,7 @@
         ],
         "returnType": "qint64",
         "returnDescription": "Duration in milliseconds (0 if unknown, -1 on error)",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -2502,7 +2502,7 @@
         ],
         "returnType": "qint64",
         "returnDescription": "Duration in milliseconds, -1 on error",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -2526,7 +2526,7 @@
         ],
         "returnType": "qint64",
         "returnDescription": "Position in milliseconds, -1 on error",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -2543,7 +2543,7 @@
         "parameters": [],
         "returnType": "bool",
         "returnDescription": "true if playback is supported",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -2639,7 +2639,7 @@
         ],
         "returnType": "void",
         "returnDescription": "none",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -2656,7 +2656,7 @@
         "parameters": [],
         "returnType": "double",
         "returnDescription": "Current speed multiplier",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -2673,7 +2673,7 @@
         "parameters": [],
         "returnType": "void",
         "returnDescription": "none",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -2731,7 +2731,7 @@
         ],
         "returnType": "void",
         "returnDescription": "none",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -2755,7 +2755,7 @@
         ],
         "returnType": "void",
         "returnDescription": "none",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -2772,7 +2772,7 @@
         "parameters": [],
         "returnType": "void",
         "returnDescription": "none",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -2796,7 +2796,7 @@
         ],
         "returnType": "void",
         "returnDescription": "none",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -2820,7 +2820,7 @@
         ],
         "returnType": "QString",
         "returnDescription": "Formatted text representing map contents",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -2845,7 +2845,7 @@
         ],
         "returnType": "void",
         "returnDescription": "none",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -2875,7 +2875,7 @@
         ],
         "returnType": "void",
         "returnDescription": "none",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -2899,7 +2899,7 @@
         ],
         "returnType": "QVariant",
         "returnDescription": "Current property value",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -2916,7 +2916,7 @@
         "parameters": [],
         "returnType": "QStringList",
         "returnDescription": "List of all properties",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -2940,7 +2940,7 @@
         ],
         "returnType": "void",
         "returnDescription": "none",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -2957,7 +2957,7 @@
         "parameters": [],
         "returnType": "int",
         "returnDescription": "Value from 1 to 9",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -2988,7 +2988,7 @@
         ],
         "returnType": "double",
         "returnDescription": "Altitude after refraction correction",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -3018,7 +3018,7 @@
         ],
         "returnType": "QVariantMap",
         "returnDescription": "{x: X coordinate in pixels, y: Y coordinate in pixels}",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -3035,7 +3035,7 @@
         "parameters": [],
         "returnType": "QString",
         "returnDescription": "Language code (e.g., 'en', 'ar', 'fr', 'de')",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -3059,7 +3059,7 @@
         ],
         "returnType": "void",
         "returnDescription": "none",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -3083,7 +3083,7 @@
         ],
         "returnType": "QString",
         "returnDescription": "Translated text",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -3107,7 +3107,7 @@
         ],
         "returnType": "bool",
         "returnDescription": "true if module is loaded",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -3124,7 +3124,7 @@
         "parameters": [],
         "returnType": "QString",
         "returnDescription": "'Windows', 'Linux', 'macOS', 'FreeBSD', etc.",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -3148,7 +3148,7 @@
         ],
         "returnType": "QString",
         "returnDescription": "Variable value or empty string",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -3172,7 +3172,7 @@
         ],
         "returnType": "void",
         "returnDescription": "none",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -3220,7 +3220,7 @@
         ],
         "returnType": "void",
         "returnDescription": "none",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -3237,7 +3237,7 @@
         "parameters": [],
         "returnType": "double",
         "returnDescription": "Luminance in candela per square meter",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -3261,7 +3261,7 @@
         ],
         "returnType": "void",
         "returnDescription": "none",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -3278,7 +3278,7 @@
         "parameters": [],
         "returnType": "double",
         "returnDescription": "Adaptation luminance value",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -3302,7 +3302,7 @@
         ],
         "returnType": "void",
         "returnDescription": "none",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -3319,7 +3319,7 @@
         "parameters": [],
         "returnType": "double",
         "returnDescription": "Gamma value",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -3355,7 +3355,7 @@
         ],
         "returnType": "Vec3d",
         "returnDescription": "3D vector object",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -3391,7 +3391,7 @@
         ],
         "returnType": "Vec3f",
         "returnDescription": "3D vector object",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
@@ -3415,7 +3415,7 @@
 				],
 				"returnType": "Vec3f",
 				"returnDescription": "A native Vec3f usable as an argument to functions that expect Vec3f, but not directly inspectable on Qt6",
-				"type": "static",
+				"type": "slot",
 				"compatibility": {
 						"qt5": true,
 						"qt6": true,
@@ -3432,7 +3432,7 @@
         "parameters": [],
         "returnType": "bool",
         "returnDescription": "true if using QtScript, false if using QML",
-        "type": "static",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": false,
