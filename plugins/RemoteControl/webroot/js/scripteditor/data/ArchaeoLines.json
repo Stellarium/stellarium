@@ -1,357 +1,1381 @@
 [
     {
-        "name": "enabled",
-        "category": "ArchaeoLines - Core",
-        "signature": "bool enabled",
-        "type": "property",
-        "access": "read-write",
-        "description": "Enable or disable the ArchaeoLines plugin.",
-        "example": "// Enable the plugin\ncore.setStelProperty(\"ArchaeoLines.enabled\", true);\n\n// Check if enabled\nvar isEnabled = core.getStelProperty(\"ArchaeoLines.enabled\");\n//Show response on stellarium Help:log\nconsole.log(\"ArchaeoLines enabled:\", isEnabled);\n//Show response on debug log\ncore.debug(\"ArchaeoLines enabled:\" + isEnabled);"
-    },
-    {
-        "name": "flagShowEquinox",
-        "category": "ArchaeoLines - Display",
-        "signature": "bool flagShowEquinox",
-        "type": "property",
-        "access": "read-write",
-        "description": "Show or hide the Equinox line (Celestial Equator).",
-        "example": "// Show the equinox line\ncore.setStelProperty(\"ArchaeoLines.flagShowEquinox\", true);"
-    },
-    {
-        "name": "flagShowSolstices",
-        "category": "ArchaeoLines - Display",
-        "signature": "bool flagShowSolstices",
-        "type": "property",
-        "access": "read-write",
-        "description": "Show or hide the Solstice lines (Summer and Winter).",
-        "example": "// Hide solstice lines\ncore.setStelProperty(\"ArchaeoLines.flagShowSolstices\", false);"
-    },
-    {
-        "name": "flagShowCrossquarters",
-        "category": "ArchaeoLines - Display",
-        "signature": "bool flagShowCrossquarters",
-        "type": "property",
-        "access": "read-write",
-        "description": "Show or hide the Cross-quarter day lines (days midway between solstices and equinoxes).",
-        "example": "// Show cross-quarter lines\ncore.setStelProperty(\"ArchaeoLines.flagShowCrossquarters\", true);"
-    },
-    {
-        "name": "flagShowMajorStandstills",
-        "category": "ArchaeoLines - Display",
-        "signature": "bool flagShowMajorStandstills",
-        "type": "property",
-        "access": "read-write",
-        "description": "Show or hide the Major Lunar Standstill lines.",
-        "example": "// Show major lunar standstill lines\ncore.setStelProperty(\"ArchaeoLines.flagShowMajorStandstills\", true);"
-    },
-    {
-        "name": "flagShowMinorStandstills",
-        "category": "ArchaeoLines - Display",
-        "signature": "bool flagShowMinorStandstills",
-        "type": "property",
-        "access": "read-write",
-        "description": "Show or hide the Minor Lunar Standstill lines.",
-        "example": "// Show minor lunar standstill lines\ncore.setStelProperty(\"ArchaeoLines.flagShowMinorStandstills\", true);"
-    },
-    {
-        "name": "flagShowPolarCircles",
-        "category": "ArchaeoLines - Display",
-        "signature": "bool flagShowPolarCircles",
-        "type": "property",
-        "access": "read-write",
-        "description": "Show or hide the Polar Circles (Arctic and Antarctic).",
-        "example": "// Show polar circles\ncore.setStelProperty(\"ArchaeoLines.flagShowPolarCircles\", true);"
-    },
-    {
-        "name": "flagShowZenithPassage",
-        "category": "ArchaeoLines - Display",
-        "signature": "bool flagShowZenithPassage",
-        "type": "property",
-        "access": "read-write",
-        "description": "Show or hide the Zenith Passage line (the declination line that passes through the zenith at the observer's latitude).",
-        "example": "// Show zenith passage line\ncore.setStelProperty(\"ArchaeoLines.flagShowZenithPassage\", true);"
-    },
-    {
-        "name": "flagShowNadirPassage",
-        "category": "ArchaeoLines - Display",
-        "signature": "bool flagShowNadirPassage",
-        "type": "property",
-        "access": "read-write",
-        "description": "Show or hide the Nadir Passage line.",
-        "example": "// Show nadir passage line\ncore.setStelProperty(\"ArchaeoLines.flagShowNadirPassage\", true);"
-    },
-    {
-        "name": "flagShowSelectedObject",
-        "category": "ArchaeoLines - Display",
-        "signature": "bool flagShowSelectedObject",
-        "type": "property",
-        "access": "read-write",
-        "description": "Show or hide the declination line of the currently selected object.",
-        "example": "// Show selected object's declination line\ncore.setStelProperty(\"ArchaeoLines.flagShowSelectedObject\", true);"
-    },
-    {
-        "name": "flagShowSelectedObjectAzimuth",
-        "category": "ArchaeoLines - Display",
-        "signature": "bool flagShowSelectedObjectAzimuth",
-        "type": "property",
-        "access": "read-write",
-        "description": "Show or hide the azimuth line of the currently selected object.",
-        "example": "// Show selected object's azimuth line\ncore.setStelProperty(\"ArchaeoLines.flagShowSelectedObjectAzimuth\", true);"
-    },
-    {
-        "name": "flagShowSelectedObjectHourAngle",
-        "category": "ArchaeoLines - Display",
-        "signature": "bool flagShowSelectedObjectHourAngle",
-        "type": "property",
-        "access": "read-write",
-        "description": "Show or hide the hour angle line of the currently selected object.",
-        "example": "// Show selected object's hour angle line\ncore.setStelProperty(\"ArchaeoLines.flagShowSelectedObjectHourAngle\", true);"
-    },
-    {
-        "name": "flagShowCurrentSun",
-        "category": "ArchaeoLines - Display",
-        "signature": "bool flagShowCurrentSun",
-        "type": "property",
-        "access": "read-write",
-        "description": "Show or hide the current declination line of the Sun.",
-        "example": "// Show Sun's current declination line\ncore.setStelProperty(\"ArchaeoLines.flagShowCurrentSun\", true);"
-    },
-    {
-        "name": "flagShowCurrentMoon",
-        "category": "ArchaeoLines - Display",
-        "signature": "bool flagShowCurrentMoon",
-        "type": "property",
-        "access": "read-write",
-        "description": "Show or hide the current declination line of the Moon.",
-        "example": "// Show Moon's current declination line\ncore.setStelProperty(\"ArchaeoLines.flagShowCurrentMoon\", true);"
-    },
-    {
-        "name": "flagShowGeographicLocation1",
-        "category": "ArchaeoLines - Geographic",
-        "signature": "bool flagShowGeographicLocation1",
-        "type": "property",
-        "access": "read-write",
-        "description": "Show or hide the azimuth line pointing to the first geographic location (e.g., Mecca).",
-        "example": "// Show Qibla direction (Mecca)\ncore.setStelProperty(\"ArchaeoLines.flagShowGeographicLocation1\", true);"
-    },
-    {
-        "name": "flagShowGeographicLocation2",
-        "category": "ArchaeoLines - Geographic",
-        "signature": "bool flagShowGeographicLocation2",
-        "type": "property",
-        "access": "read-write",
-        "description": "Show or hide the azimuth line pointing to the second geographic location (e.g., Jerusalem).",
-        "example": "// Show direction to second location\ncore.setStelProperty(\"ArchaeoLines.flagShowGeographicLocation2\", true);"
-    },
-    {
-        "name": "geographicLocation1Longitude",
-        "category": "ArchaeoLines - Geographic",
-        "signature": "double geographicLocation1Longitude",
-        "type": "property",
-        "access": "read-write",
-        "description": "Longitude (in degrees) for the first geographic location.",
-        "example": "// Set Mecca longitude (East positive)\ncore.setStelProperty(\"ArchaeoLines.geographicLocation1Longitude\", 39.826175);"
-    },
-    {
-        "name": "geographicLocation1Latitude",
-        "category": "ArchaeoLines - Geographic",
-        "signature": "double geographicLocation1Latitude",
-        "type": "property",
-        "access": "read-write",
-        "description": "Latitude (in degrees) for the first geographic location.",
-        "example": "// Set Mecca latitude\ncore.setStelProperty(\"ArchaeoLines.geographicLocation1Latitude\", 21.422476);"
-    },
-    {
-        "name": "geographicLocation1Label",
-        "category": "ArchaeoLines - Geographic",
-        "signature": "QString geographicLocation1Label",
-        "type": "property",
-        "access": "read-write",
-        "description": "Label text displayed for the first geographic location line.",
-        "example": "// Change the label\ncore.setStelProperty(\"ArchaeoLines.geographicLocation1Label\", \"Mecca (Qibla)\");"
-    },
-    {
-        "name": "flagShowCustomAzimuth1",
-        "category": "ArchaeoLines - Custom",
-        "signature": "bool flagShowCustomAzimuth1",
-        "type": "property",
-        "access": "read-write",
-        "description": "Show or hide the first custom azimuth line.",
-        "example": "// Show custom azimuth line\ncore.setStelProperty(\"ArchaeoLines.flagShowCustomAzimuth1\", true);"
-    },
-    {
-        "name": "customAzimuth1",
-        "category": "ArchaeoLines - Custom",
-        "signature": "double customAzimuth1",
-        "type": "property",
-        "access": "read-write",
-        "description": "Angle in degrees for the first custom azimuth line (measured from North towards East).",
-        "example": "// Set custom azimuth to 45 degrees (NE)\ncore.setStelProperty(\"ArchaeoLines.customAzimuth1\", 45.0);"
-    },
-    {
-        "name": "customAzimuth1Label",
-        "category": "ArchaeoLines - Custom",
-        "signature": "QString customAzimuth1Label",
-        "type": "property",
-        "access": "read-write",
-        "description": "Label text for the first custom azimuth line.",
-        "example": "// Label the custom line\ncore.setStelProperty(\"ArchaeoLines.customAzimuth1Label\", \"My Alignment\");"
-    },
-    {
-        "name": "flagShowCustomAltitude1",
-        "category": "ArchaeoLines - Custom",
-        "signature": "bool flagShowCustomAltitude1",
-        "type": "property",
-        "access": "read-write",
-        "description": "Show or hide the first custom altitude line (circle of constant altitude).",
-        "example": "// Show custom altitude circle\ncore.setStelProperty(\"ArchaeoLines.flagShowCustomAltitude1\", true);"
-    },
-    {
-        "name": "customAltitude1",
-        "category": "ArchaeoLines - Custom",
-        "signature": "double customAltitude1",
-        "type": "property",
-        "access": "read-write",
-        "description": "Altitude angle in degrees for the first custom altitude line.",
-        "example": "// Set altitude circle at 30 degrees\ncore.setStelProperty(\"ArchaeoLines.customAltitude1\", 30.0);"
-    },
-    {
-        "name": "flagShowCustomDeclination1",
-        "category": "ArchaeoLines - Custom",
-        "signature": "bool flagShowCustomDeclination1",
-        "type": "property",
-        "access": "read-write",
-        "description": "Show or hide the first custom declination line.",
-        "example": "// Show custom declination line\ncore.setStelProperty(\"ArchaeoLines.flagShowCustomDeclination1\", true);"
-    },
-    {
-        "name": "customDeclination1",
-        "category": "ArchaeoLines - Custom",
-        "signature": "double customDeclination1",
-        "type": "property",
-        "access": "read-write",
-        "description": "Declination angle in degrees for the first custom declination line.",
-        "example": "// Set declination line at +20 degrees\ncore.setStelProperty(\"ArchaeoLines.customDeclination1\", 20.0);"
-    },
-    {
-        "name": "equinoxColor",
-        "category": "ArchaeoLines - Colors",
-        "signature": "Vec3f equinoxColor",
-        "type": "property",
-        "access": "read-write (via method)",
-        "description": "Color of the Equinox line. To set: use ArchaeoLines.setEquinoxColor(). To read: use core.getStelProperty().",
-        "example": "// Change equinox color to cyan\nvar cyan = core.vec3f(0.0, 0.8, 0.9);\nArchaeoLines.setEquinoxColor(cyan);\n\n// Read current color\nvar colorStr = core.getStelProperty(\"ArchaeoLines.equinoxColor\");\ncore.debug(\"Current equinox color:\" + colorStr);"
-    },
-    {
-        "name": "solsticesColor",
-        "category": "ArchaeoLines - Colors",
-        "signature": "Vec3f solsticesColor",
-        "type": "property",
-        "access": "read-write (via method)",
-        "description": "Color of the Solstice lines.",
-        "example": "// Change solstice colors to red\nvar red = core.vec3f(1.0, 0.2, 0.2);\nArchaeoLines.setSolsticesColor(red);"
-    },
-    {
-        "name": "currentSunColor",
-        "category": "ArchaeoLines - Colors",
-        "signature": "Vec3f currentSunColor",
-        "type": "property",
-        "access": "read-write (via method)",
-        "description": "Color of the Sun's current declination line.",
-        "example": "// Get current sun's current declination line\nvar  prop = core.getStelProperty(\"ArchaeoLines.currentSunColor\");\ncore.debug(\"Sun's declination line color : \" + prop);\n\n// Change Sun's line color to yellow\nvar yellow = core.vec3f(1.0, 1.0, 0.0);\nArchaeoLines.setCurrentSunColor(yellow);"
-    },
-    {
-        "name": "lineWidth",
-        "category": "ArchaeoLines - Appearance",
-        "signature": "int lineWidth",
-        "type": "property",
-        "access": "read-write",
-        "description": "Width of all ArchaeoLines in pixels (default: 1, range: 1-8).",
-        "example": "// Increase line thickness for better visibility\ncore.setStelProperty(\"ArchaeoLines.lineWidth\", 3);"
-    },
-    {
         "name": "enableArchaeoLines",
         "category": "ArchaeoLines - Core",
         "signature": "void enableArchaeoLines(bool b)",
         "type": "slot",
-        "description": "Enables or disables the ArchaeoLines plugin. Equivalent to setting the 'enabled' property.",
+        "description": "Enables or disables the ArchaeoLines plugin.",
         "parameters": [
-            {
-                "name": "b",
-                "type": "bool",
-                "description": "true to enable, false to disable",
-                "required": true
-            }
+            { "name": "b", "type": "bool", "description": "true to enable, false to disable", "required": true }
         ],
         "returnType": "void",
-        "example": "// Enable using slot\nArchaeoLines.enableArchaeoLines(true);"
+        "example": "ArchaeoLines.enableArchaeoLines(true);",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "isEnabled",
+        "category": "ArchaeoLines - State Getters",
+        "signature": "bool isEnabled() const",
+        "type": "slot",
+        "description": "Returns whether the ArchaeoLines plugin is currently enabled.",
+        "returnType": "bool",
+        "example": "var on = ArchaeoLines.isEnabled();\ncore.debug(\"ArchaeoLines enabled: \" + on);",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "isEquinoxDisplayed",
+        "category": "ArchaeoLines - State Getters",
+        "signature": "bool isEquinoxDisplayed() const",
+        "type": "slot",
+        "description": "Returns whether the Equinox line is currently displayed.",
+        "returnType": "bool",
+        "example": "core.debug(\"Equinox shown: \" + ArchaeoLines.isEquinoxDisplayed());",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "isSolsticesDisplayed",
+        "category": "ArchaeoLines - State Getters",
+        "signature": "bool isSolsticesDisplayed() const",
+        "type": "slot",
+        "description": "Returns whether the Solstice lines are currently displayed.",
+        "returnType": "bool",
+        "example": "core.debug(\"Solstices shown: \" + ArchaeoLines.isSolsticesDisplayed());",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "isCrossquartersDisplayed",
+        "category": "ArchaeoLines - State Getters",
+        "signature": "bool isCrossquartersDisplayed() const",
+        "type": "slot",
+        "description": "Returns whether the Crossquarter lines are currently displayed.",
+        "returnType": "bool",
+        "example": "core.debug(\"Crossquarters shown: \" + ArchaeoLines.isCrossquartersDisplayed());",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "isMajorStandstillsDisplayed",
+        "category": "ArchaeoLines - State Getters",
+        "signature": "bool isMajorStandstillsDisplayed() const",
+        "type": "slot",
+        "description": "Returns whether the Major Lunar Standstill lines are currently displayed.",
+        "returnType": "bool",
+        "example": "core.debug(\"Major standstills shown: \" + ArchaeoLines.isMajorStandstillsDisplayed());",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "isMinorStandstillsDisplayed",
+        "category": "ArchaeoLines - State Getters",
+        "signature": "bool isMinorStandstillsDisplayed() const",
+        "type": "slot",
+        "description": "Returns whether the Minor Lunar Standstill lines are currently displayed.",
+        "returnType": "bool",
+        "example": "core.debug(\"Minor standstills shown: \" + ArchaeoLines.isMinorStandstillsDisplayed());",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "isPolarCirclesDisplayed",
+        "category": "ArchaeoLines - State Getters",
+        "signature": "bool isPolarCirclesDisplayed() const",
+        "type": "slot",
+        "description": "Returns whether the Polar Circle lines are currently displayed.",
+        "returnType": "bool",
+        "example": "core.debug(\"Polar circles shown: \" + ArchaeoLines.isPolarCirclesDisplayed());",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "isZenithPassageDisplayed",
+        "category": "ArchaeoLines - State Getters",
+        "signature": "bool isZenithPassageDisplayed() const",
+        "type": "slot",
+        "description": "Returns whether the Zenith passage line is currently displayed.",
+        "returnType": "bool",
+        "example": "core.debug(\"Zenith passage shown: \" + ArchaeoLines.isZenithPassageDisplayed());",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "isNadirPassageDisplayed",
+        "category": "ArchaeoLines - State Getters",
+        "signature": "bool isNadirPassageDisplayed() const",
+        "type": "slot",
+        "description": "Returns whether the Nadir passage line is currently displayed.",
+        "returnType": "bool",
+        "example": "core.debug(\"Nadir passage shown: \" + ArchaeoLines.isNadirPassageDisplayed());",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "isSelectedObjectDisplayed",
+        "category": "ArchaeoLines - State Getters",
+        "signature": "bool isSelectedObjectDisplayed() const",
+        "type": "slot",
+        "description": "Returns whether the Selected Object declination line is currently displayed.",
+        "returnType": "bool",
+        "example": "core.debug(\"Selected object shown: \" + ArchaeoLines.isSelectedObjectDisplayed());",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "isSelectedObjectAzimuthDisplayed",
+        "category": "ArchaeoLines - State Getters",
+        "signature": "bool isSelectedObjectAzimuthDisplayed() const",
+        "type": "slot",
+        "description": "Returns whether the Selected Object Azimuth line is currently displayed.",
+        "returnType": "bool",
+        "example": "core.debug(\"Selected object azimuth shown: \" + ArchaeoLines.isSelectedObjectAzimuthDisplayed());",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "isSelectedObjectHourAngleDisplayed",
+        "category": "ArchaeoLines - State Getters",
+        "signature": "bool isSelectedObjectHourAngleDisplayed() const",
+        "type": "slot",
+        "description": "Returns whether the Selected Object Hour Angle line is currently displayed.",
+        "returnType": "bool",
+        "example": "core.debug(\"Selected object hour angle shown: \" + ArchaeoLines.isSelectedObjectHourAngleDisplayed());",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "isCurrentSunDisplayed",
+        "category": "ArchaeoLines - State Getters",
+        "signature": "bool isCurrentSunDisplayed() const",
+        "type": "slot",
+        "description": "Returns whether the Sun's current declination line is currently displayed.",
+        "returnType": "bool",
+        "example": "core.debug(\"Current sun shown: \" + ArchaeoLines.isCurrentSunDisplayed());",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "isCurrentMoonDisplayed",
+        "category": "ArchaeoLines - State Getters",
+        "signature": "bool isCurrentMoonDisplayed() const",
+        "type": "slot",
+        "description": "Returns whether the Moon's current declination line is currently displayed.",
+        "returnType": "bool",
+        "example": "core.debug(\"Current moon shown: \" + ArchaeoLines.isCurrentMoonDisplayed());",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "whichCurrentPlanetDisplayed",
+        "category": "ArchaeoLines - State Getters",
+        "signature": "ArchaeoLine::Line whichCurrentPlanetDisplayed() const",
+        "type": "slot",
+        "description": "Returns which planet's current declination line is being displayed, as an ArchaeoLine::Line enum value (CurrentPlanetNone, CurrentPlanetMercury, ... CurrentPlanetSaturn).",
+        "returnType": "ArchaeoLine::Line",
+        "example": "var which = ArchaeoLines.whichCurrentPlanetDisplayed();\ncore.debug(\"Current planet enum: \" + which);",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "isGeographicLocation1Displayed",
+        "category": "ArchaeoLines - State Getters",
+        "signature": "bool isGeographicLocation1Displayed() const",
+        "type": "slot",
+        "description": "Returns whether Geographic Location 1 line is currently displayed.",
+        "returnType": "bool",
+        "example": "core.debug(\"Geo loc 1 shown: \" + ArchaeoLines.isGeographicLocation1Displayed());",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "isGeographicLocation2Displayed",
+        "category": "ArchaeoLines - State Getters",
+        "signature": "bool isGeographicLocation2Displayed() const",
+        "type": "slot",
+        "description": "Returns whether Geographic Location 2 line is currently displayed.",
+        "returnType": "bool",
+        "example": "core.debug(\"Geo loc 2 shown: \" + ArchaeoLines.isGeographicLocation2Displayed());",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "isCustomAzimuth1Displayed",
+        "category": "ArchaeoLines - State Getters",
+        "signature": "bool isCustomAzimuth1Displayed() const",
+        "type": "slot",
+        "description": "Returns whether Custom Azimuth 1 line is currently displayed.",
+        "returnType": "bool",
+        "example": "core.debug(\"Custom azimuth 1 shown: \" + ArchaeoLines.isCustomAzimuth1Displayed());",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "isCustomAzimuth2Displayed",
+        "category": "ArchaeoLines - State Getters",
+        "signature": "bool isCustomAzimuth2Displayed() const",
+        "type": "slot",
+        "description": "Returns whether Custom Azimuth 2 line is currently displayed.",
+        "returnType": "bool",
+        "example": "core.debug(\"Custom azimuth 2 shown: \" + ArchaeoLines.isCustomAzimuth2Displayed());",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "isCustomAltitude1Displayed",
+        "category": "ArchaeoLines - State Getters",
+        "signature": "bool isCustomAltitude1Displayed() const",
+        "type": "slot",
+        "description": "Returns whether Custom Altitude 1 line is currently displayed.",
+        "returnType": "bool",
+        "example": "core.debug(\"Custom altitude 1 shown: \" + ArchaeoLines.isCustomAltitude1Displayed());",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "isCustomAltitude2Displayed",
+        "category": "ArchaeoLines - State Getters",
+        "signature": "bool isCustomAltitude2Displayed() const",
+        "type": "slot",
+        "description": "Returns whether Custom Altitude 2 line is currently displayed.",
+        "returnType": "bool",
+        "example": "core.debug(\"Custom altitude 2 shown: \" + ArchaeoLines.isCustomAltitude2Displayed());",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "isCustomDeclination1Displayed",
+        "category": "ArchaeoLines - State Getters",
+        "signature": "bool isCustomDeclination1Displayed() const",
+        "type": "slot",
+        "description": "Returns whether Custom Declination 1 line is currently displayed.",
+        "returnType": "bool",
+        "example": "core.debug(\"Custom declination 1 shown: \" + ArchaeoLines.isCustomDeclination1Displayed());",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "isCustomDeclination2Displayed",
+        "category": "ArchaeoLines - State Getters",
+        "signature": "bool isCustomDeclination2Displayed() const",
+        "type": "slot",
+        "description": "Returns whether Custom Declination 2 line is currently displayed.",
+        "returnType": "bool",
+        "example": "core.debug(\"Custom declination 2 shown: \" + ArchaeoLines.isCustomDeclination2Displayed());",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "showEquinox",
+        "category": "ArchaeoLines - Show/Hide",
+        "signature": "void showEquinox(bool b)",
+        "type": "slot",
+        "description": "Shows or hides the Equinox line (equator).",
+        "parameters": [ { "name": "b", "type": "bool", "description": "true to show, false to hide", "required": true } ],
+        "returnType": "void",
+        "example": "ArchaeoLines.showEquinox(true);",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "showSolstices",
+        "category": "ArchaeoLines - Show/Hide",
+        "signature": "void showSolstices(bool b)",
+        "type": "slot",
+        "description": "Shows or hides the Solstice lines.",
+        "parameters": [ { "name": "b", "type": "bool", "description": "true to show, false to hide", "required": true } ],
+        "returnType": "void",
+        "example": "ArchaeoLines.showSolstices(true);",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "showCrossquarters",
+        "category": "ArchaeoLines - Show/Hide",
+        "signature": "void showCrossquarters(bool b)",
+        "type": "slot",
+        "description": "Shows or hides the Crossquarter lines.",
+        "parameters": [ { "name": "b", "type": "bool", "description": "true to show, false to hide", "required": true } ],
+        "returnType": "void",
+        "example": "ArchaeoLines.showCrossquarters(true);",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "showMajorStandstills",
+        "category": "ArchaeoLines - Show/Hide",
+        "signature": "void showMajorStandstills(bool b)",
+        "type": "slot",
+        "description": "Shows or hides the Major Lunar Standstill lines.",
+        "parameters": [ { "name": "b", "type": "bool", "description": "true to show, false to hide", "required": true } ],
+        "returnType": "void",
+        "example": "ArchaeoLines.showMajorStandstills(true);",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "showMinorStandstills",
+        "category": "ArchaeoLines - Show/Hide",
+        "signature": "void showMinorStandstills(bool b)",
+        "type": "slot",
+        "description": "Shows or hides the Minor Lunar Standstill lines.",
+        "parameters": [ { "name": "b", "type": "bool", "description": "true to show, false to hide", "required": true } ],
+        "returnType": "void",
+        "example": "ArchaeoLines.showMinorStandstills(true);",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "showPolarCircles",
+        "category": "ArchaeoLines - Show/Hide",
+        "signature": "void showPolarCircles(bool b)",
+        "type": "slot",
+        "description": "Shows or hides the Polar Circle lines.",
+        "parameters": [ { "name": "b", "type": "bool", "description": "true to show, false to hide", "required": true } ],
+        "returnType": "void",
+        "example": "ArchaeoLines.showPolarCircles(true);",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "showZenithPassage",
+        "category": "ArchaeoLines - Show/Hide",
+        "signature": "void showZenithPassage(bool b)",
+        "type": "slot",
+        "description": "Shows or hides the Zenith passage line.",
+        "parameters": [ { "name": "b", "type": "bool", "description": "true to show, false to hide", "required": true } ],
+        "returnType": "void",
+        "example": "ArchaeoLines.showZenithPassage(true);",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "showNadirPassage",
+        "category": "ArchaeoLines - Show/Hide",
+        "signature": "void showNadirPassage(bool b)",
+        "type": "slot",
+        "description": "Shows or hides the Nadir passage line.",
+        "parameters": [ { "name": "b", "type": "bool", "description": "true to show, false to hide", "required": true } ],
+        "returnType": "void",
+        "example": "ArchaeoLines.showNadirPassage(true);",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "showSelectedObject",
+        "category": "ArchaeoLines - Show/Hide",
+        "signature": "void showSelectedObject(bool b)",
+        "type": "slot",
+        "description": "Shows or hides the Selected Object declination line.",
+        "parameters": [ { "name": "b", "type": "bool", "description": "true to show, false to hide", "required": true } ],
+        "returnType": "void",
+        "example": "ArchaeoLines.showSelectedObject(true);",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "showSelectedObjectAzimuth",
+        "category": "ArchaeoLines - Show/Hide",
+        "signature": "void showSelectedObjectAzimuth(bool b)",
+        "type": "slot",
+        "description": "Shows or hides the Selected Object Azimuth line.",
+        "parameters": [ { "name": "b", "type": "bool", "description": "true to show, false to hide", "required": true } ],
+        "returnType": "void",
+        "example": "ArchaeoLines.showSelectedObjectAzimuth(true);",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "showSelectedObjectHourAngle",
+        "category": "ArchaeoLines - Show/Hide",
+        "signature": "void showSelectedObjectHourAngle(bool b)",
+        "type": "slot",
+        "description": "Shows or hides the Selected Object Hour Angle line.",
+        "parameters": [ { "name": "b", "type": "bool", "description": "true to show, false to hide", "required": true } ],
+        "returnType": "void",
+        "example": "ArchaeoLines.showSelectedObjectHourAngle(true);",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "showCurrentSun",
+        "category": "ArchaeoLines - Show/Hide",
+        "signature": "void showCurrentSun(bool b)",
+        "type": "slot",
+        "description": "Shows or hides the Sun's current declination line.",
+        "parameters": [ { "name": "b", "type": "bool", "description": "true to show, false to hide", "required": true } ],
+        "returnType": "void",
+        "example": "ArchaeoLines.showCurrentSun(true);",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "showCurrentMoon",
+        "category": "ArchaeoLines - Show/Hide",
+        "signature": "void showCurrentMoon(bool b)",
+        "type": "slot",
+        "description": "Shows or hides the Moon's current declination line.",
+        "parameters": [ { "name": "b", "type": "bool", "description": "true to show, false to hide", "required": true } ],
+        "returnType": "void",
+        "example": "ArchaeoLines.showCurrentMoon(true);",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "showCurrentPlanet",
+        "category": "ArchaeoLines - Planets",
+        "signature": "void showCurrentPlanet(ArchaeoLine::Line l)",
+        "type": "slot",
+        "description": "Selects which planet's current declination line to display, using the ArchaeoLine::Line enum. Allowed values: CurrentPlanetNone, CurrentPlanetMercury, CurrentPlanetVenus, CurrentPlanetMars, CurrentPlanetJupiter, CurrentPlanetSaturn.",
+        "parameters": [ { "name": "l", "type": "ArchaeoLine::Line", "description": "Enum value (CurrentPlanetNone ... CurrentPlanetSaturn)", "required": true } ],
+        "returnType": "void",
+        "example": "ArchaeoLines.showCurrentPlanet(ArchaeoLine.CurrentPlanetMars);",
+        "compatibility": { "qt5": true, "qt6": true }
     },
     {
         "name": "showCurrentPlanetNamed",
         "category": "ArchaeoLines - Planets",
         "signature": "void showCurrentPlanetNamed(const QString &planet)",
         "type": "slot",
-        "description": "Selects which planet's current declination line to display.",
-        "parameters": [
-            {
-                "name": "planet",
-                "type": "QString",
-                "description": "Planet name: 'none', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn'",
-                "required": true
-            }
-        ],
+        "description": "Selects which planet's current declination line to display, using a string name.",
+        "parameters": [ { "name": "planet", "type": "QString", "description": "Planet name: 'none', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn'", "required": true } ],
         "returnType": "void",
-        "example": "// Track Mars\nArchaeoLines.showCurrentPlanetNamed(\"Mars\");\n\n// Stop tracking planets\nArchaeoLines.showCurrentPlanetNamed(\"none\");"
+        "example": "ArchaeoLines.showCurrentPlanetNamed(\"Mars\");\nArchaeoLines.showCurrentPlanetNamed(\"none\");",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "showGeographicLocation1",
+        "category": "ArchaeoLines - Show/Hide",
+        "signature": "void showGeographicLocation1(bool b)",
+        "type": "slot",
+        "description": "Shows or hides Geographic Location 1 line.",
+        "parameters": [ { "name": "b", "type": "bool", "description": "true to show, false to hide", "required": true } ],
+        "returnType": "void",
+        "example": "ArchaeoLines.showGeographicLocation1(true);",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "showGeographicLocation2",
+        "category": "ArchaeoLines - Show/Hide",
+        "signature": "void showGeographicLocation2(bool b)",
+        "type": "slot",
+        "description": "Shows or hides Geographic Location 2 line.",
+        "parameters": [ { "name": "b", "type": "bool", "description": "true to show, false to hide", "required": true } ],
+        "returnType": "void",
+        "example": "ArchaeoLines.showGeographicLocation2(true);",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "setGeographicLocation1Longitude",
+        "category": "ArchaeoLines - Geographic Location 1",
+        "signature": "void setGeographicLocation1Longitude(double lng)",
+        "type": "slot",
+        "description": "Sets the longitude (degrees) of Geographic Location 1.",
+        "parameters": [ { "name": "lng", "type": "double", "description": "Longitude in degrees (-180 to 180)", "required": true } ],
+        "returnType": "void",
+        "example": "ArchaeoLines.setGeographicLocation1Longitude(39.826);",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "setGeographicLocation1Latitude",
+        "category": "ArchaeoLines - Geographic Location 1",
+        "signature": "void setGeographicLocation1Latitude(double lat)",
+        "type": "slot",
+        "description": "Sets the latitude (degrees) of Geographic Location 1.",
+        "parameters": [ { "name": "lat", "type": "double", "description": "Latitude in degrees (-90 to 90)", "required": true } ],
+        "returnType": "void",
+        "example": "ArchaeoLines.setGeographicLocation1Latitude(21.4276);",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "setGeographicLocation2Longitude",
+        "category": "ArchaeoLines - Geographic Location 2",
+        "signature": "void setGeographicLocation2Longitude(double lng)",
+        "type": "slot",
+        "description": "Sets the longitude (degrees) of Geographic Location 2.",
+        "parameters": [ { "name": "lng", "type": "double", "description": "Longitude in degrees (-180 to 180)", "required": true } ],
+        "returnType": "void",
+        "example": "ArchaeoLines.setGeographicLocation2Longitude(35.2358);",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "setGeographicLocation2Latitude",
+        "category": "ArchaeoLines - Geographic Location 2",
+        "signature": "void setGeographicLocation2Latitude(double lat)",
+        "type": "slot",
+        "description": "Sets the latitude (degrees) of Geographic Location 2.",
+        "parameters": [ { "name": "lat", "type": "double", "description": "Latitude in degrees (-90 to 90)", "required": true } ],
+        "returnType": "void",
+        "example": "ArchaeoLines.setGeographicLocation2Latitude(31.7781);",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "setGeographicLocation1Label",
+        "category": "ArchaeoLines - Geographic Location 1",
+        "signature": "void setGeographicLocation1Label(const QString &label)",
+        "type": "slot",
+        "description": "Sets the display label of Geographic Location 1.",
+        "parameters": [ { "name": "label", "type": "QString", "description": "Label text", "required": true } ],
+        "returnType": "void",
+        "example": "ArchaeoLines.setGeographicLocation1Label(\"Mecca (Qibla)\");",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "setGeographicLocation2Label",
+        "category": "ArchaeoLines - Geographic Location 2",
+        "signature": "void setGeographicLocation2Label(const QString &label)",
+        "type": "slot",
+        "description": "Sets the display label of Geographic Location 2.",
+        "parameters": [ { "name": "label", "type": "QString", "description": "Label text", "required": true } ],
+        "returnType": "void",
+        "example": "ArchaeoLines.setGeographicLocation2Label(\"Jerusalem\");",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "getGeographicLocation1Label",
+        "category": "ArchaeoLines - Geographic Location 1",
+        "signature": "QString getGeographicLocation1Label() const",
+        "type": "slot",
+        "description": "Returns the display label of Geographic Location 1.",
+        "returnType": "QString",
+        "example": "core.debug(\"Geo loc 1 label: \" + ArchaeoLines.getGeographicLocation1Label());",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "getGeographicLocation2Label",
+        "category": "ArchaeoLines - Geographic Location 2",
+        "signature": "QString getGeographicLocation2Label() const",
+        "type": "slot",
+        "description": "Returns the display label of Geographic Location 2.",
+        "returnType": "QString",
+        "example": "core.debug(\"Geo loc 2 label: \" + ArchaeoLines.getGeographicLocation2Label());",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "getGeographicLocation1Longitude",
+        "category": "ArchaeoLines - Geographic Location 1",
+        "signature": "double getGeographicLocation1Longitude() const",
+        "type": "slot",
+        "description": "Returns the longitude (degrees) of Geographic Location 1.",
+        "returnType": "double",
+        "example": "core.debug(\"Geo loc 1 lng: \" + ArchaeoLines.getGeographicLocation1Longitude());",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "getGeographicLocation1Latitude",
+        "category": "ArchaeoLines - Geographic Location 1",
+        "signature": "double getGeographicLocation1Latitude() const",
+        "type": "slot",
+        "description": "Returns the latitude (degrees) of Geographic Location 1.",
+        "returnType": "double",
+        "example": "core.debug(\"Geo loc 1 lat: \" + ArchaeoLines.getGeographicLocation1Latitude());",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "getGeographicLocation2Longitude",
+        "category": "ArchaeoLines - Geographic Location 2",
+        "signature": "double getGeographicLocation2Longitude() const",
+        "type": "slot",
+        "description": "Returns the longitude (degrees) of Geographic Location 2.",
+        "returnType": "double",
+        "example": "core.debug(\"Geo loc 2 lng: \" + ArchaeoLines.getGeographicLocation2Longitude());",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "getGeographicLocation2Latitude",
+        "category": "ArchaeoLines - Geographic Location 2",
+        "signature": "double getGeographicLocation2Latitude() const",
+        "type": "slot",
+        "description": "Returns the latitude (degrees) of Geographic Location 2.",
+        "returnType": "double",
+        "example": "core.debug(\"Geo loc 2 lat: \" + ArchaeoLines.getGeographicLocation2Latitude());",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "showCustomAzimuth1",
+        "category": "ArchaeoLines - Show/Hide",
+        "signature": "void showCustomAzimuth1(bool b)",
+        "type": "slot",
+        "description": "Shows or hides Custom Azimuth 1 line.",
+        "parameters": [ { "name": "b", "type": "bool", "description": "true to show, false to hide", "required": true } ],
+        "returnType": "void",
+        "example": "ArchaeoLines.showCustomAzimuth1(true);",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "showCustomAzimuth2",
+        "category": "ArchaeoLines - Show/Hide",
+        "signature": "void showCustomAzimuth2(bool b)",
+        "type": "slot",
+        "description": "Shows or hides Custom Azimuth 2 line.",
+        "parameters": [ { "name": "b", "type": "bool", "description": "true to show, false to hide", "required": true } ],
+        "returnType": "void",
+        "example": "ArchaeoLines.showCustomAzimuth2(true);",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "setCustomAzimuth1",
+        "category": "ArchaeoLines - Custom Azimuth 1",
+        "signature": "void setCustomAzimuth1(double az)",
+        "type": "slot",
+        "description": "Sets the azimuth angle (degrees, counted from North) of Custom Azimuth 1 line.",
+        "parameters": [ { "name": "az", "type": "double", "description": "Azimuth in degrees (0 to 360)", "required": true } ],
+        "returnType": "void",
+        "example": "ArchaeoLines.setCustomAzimuth1(45.0);",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "getCustomAzimuth1",
+        "category": "ArchaeoLines - Custom Azimuth 1",
+        "signature": "double getCustomAzimuth1() const",
+        "type": "slot",
+        "description": "Returns the defining azimuth angle (degrees) of Custom Azimuth 1 line.",
+        "returnType": "double",
+        "example": "core.debug(\"Custom azimuth 1: \" + ArchaeoLines.getCustomAzimuth1());",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "setCustomAzimuth2",
+        "category": "ArchaeoLines - Custom Azimuth 2",
+        "signature": "void setCustomAzimuth2(double az)",
+        "type": "slot",
+        "description": "Sets the azimuth angle (degrees, counted from North) of Custom Azimuth 2 line.",
+        "parameters": [ { "name": "az", "type": "double", "description": "Azimuth in degrees (0 to 360)", "required": true } ],
+        "returnType": "void",
+        "example": "ArchaeoLines.setCustomAzimuth2(135.0);",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "getCustomAzimuth2",
+        "category": "ArchaeoLines - Custom Azimuth 2",
+        "signature": "double getCustomAzimuth2() const",
+        "type": "slot",
+        "description": "Returns the defining azimuth angle (degrees) of Custom Azimuth 2 line.",
+        "returnType": "double",
+        "example": "core.debug(\"Custom azimuth 2: \" + ArchaeoLines.getCustomAzimuth2());",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "setCustomAzimuth1Label",
+        "category": "ArchaeoLines - Custom Azimuth 1",
+        "signature": "void setCustomAzimuth1Label(const QString &label)",
+        "type": "slot",
+        "description": "Sets the display label of Custom Azimuth 1 line.",
+        "parameters": [ { "name": "label", "type": "QString", "description": "Label text", "required": true } ],
+        "returnType": "void",
+        "example": "ArchaeoLines.setCustomAzimuth1Label(\"Sunrise\");",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "setCustomAzimuth2Label",
+        "category": "ArchaeoLines - Custom Azimuth 2",
+        "signature": "void setCustomAzimuth2Label(const QString &label)",
+        "type": "slot",
+        "description": "Sets the display label of Custom Azimuth 2 line.",
+        "parameters": [ { "name": "label", "type": "QString", "description": "Label text", "required": true } ],
+        "returnType": "void",
+        "example": "ArchaeoLines.setCustomAzimuth2Label(\"Sunset\");",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "getCustomAzimuth1Label",
+        "category": "ArchaeoLines - Custom Azimuth 1",
+        "signature": "QString getCustomAzimuth1Label() const",
+        "type": "slot",
+        "description": "Returns the display label of Custom Azimuth 1 line.",
+        "returnType": "QString",
+        "example": "core.debug(\"Custom azimuth 1 label: \" + ArchaeoLines.getCustomAzimuth1Label());",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "getCustomAzimuth2Label",
+        "category": "ArchaeoLines - Custom Azimuth 2",
+        "signature": "QString getCustomAzimuth2Label() const",
+        "type": "slot",
+        "description": "Returns the display label of Custom Azimuth 2 line.",
+        "returnType": "QString",
+        "example": "core.debug(\"Custom azimuth 2 label: \" + ArchaeoLines.getCustomAzimuth2Label());",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "showCustomAltitude1",
+        "category": "ArchaeoLines - Show/Hide",
+        "signature": "void showCustomAltitude1(bool b)",
+        "type": "slot",
+        "description": "Shows or hides Custom Altitude 1 line.",
+        "parameters": [ { "name": "b", "type": "bool", "description": "true to show, false to hide", "required": true } ],
+        "returnType": "void",
+        "example": "ArchaeoLines.showCustomAltitude1(true);",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "showCustomAltitude2",
+        "category": "ArchaeoLines - Show/Hide",
+        "signature": "void showCustomAltitude2(bool b)",
+        "type": "slot",
+        "description": "Shows or hides Custom Altitude 2 line.",
+        "parameters": [ { "name": "b", "type": "bool", "description": "true to show, false to hide", "required": true } ],
+        "returnType": "void",
+        "example": "ArchaeoLines.showCustomAltitude2(true);",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "setCustomAltitude1",
+        "category": "ArchaeoLines - Custom Altitude 1",
+        "signature": "void setCustomAltitude1(double alt)",
+        "type": "slot",
+        "description": "Sets the altitude angle (degrees) of Custom Altitude 1 line.",
+        "parameters": [ { "name": "alt", "type": "double", "description": "Altitude in degrees (-90 to 90)", "required": true } ],
+        "returnType": "void",
+        "example": "ArchaeoLines.setCustomAltitude1(10.0);",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "getCustomAltitude1",
+        "category": "ArchaeoLines - Custom Altitude 1",
+        "signature": "double getCustomAltitude1() const",
+        "type": "slot",
+        "description": "Returns the defining altitude angle (degrees) of Custom Altitude 1 line.",
+        "returnType": "double",
+        "example": "core.debug(\"Custom altitude 1: \" + ArchaeoLines.getCustomAltitude1());",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "setCustomAltitude2",
+        "category": "ArchaeoLines - Custom Altitude 2",
+        "signature": "void setCustomAltitude2(double alt)",
+        "type": "slot",
+        "description": "Sets the altitude angle (degrees) of Custom Altitude 2 line.",
+        "parameters": [ { "name": "alt", "type": "double", "description": "Altitude in degrees (-90 to 90)", "required": true } ],
+        "returnType": "void",
+        "example": "ArchaeoLines.setCustomAltitude2(-5.0);",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "getCustomAltitude2",
+        "category": "ArchaeoLines - Custom Altitude 2",
+        "signature": "double getCustomAltitude2() const",
+        "type": "slot",
+        "description": "Returns the defining altitude angle (degrees) of Custom Altitude 2 line.",
+        "returnType": "double",
+        "example": "core.debug(\"Custom altitude 2: \" + ArchaeoLines.getCustomAltitude2());",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "setCustomAltitude1Label",
+        "category": "ArchaeoLines - Custom Altitude 1",
+        "signature": "void setCustomAltitude1Label(const QString &label)",
+        "type": "slot",
+        "description": "Sets the display label of Custom Altitude 1 line.",
+        "parameters": [ { "name": "label", "type": "QString", "description": "Label text", "required": true } ],
+        "returnType": "void",
+        "example": "ArchaeoLines.setCustomAltitude1Label(\"Horizon +10\");",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "setCustomAltitude2Label",
+        "category": "ArchaeoLines - Custom Altitude 2",
+        "signature": "void setCustomAltitude2Label(const QString &label)",
+        "type": "slot",
+        "description": "Sets the display label of Custom Altitude 2 line.",
+        "parameters": [ { "name": "label", "type": "QString", "description": "Label text", "required": true } ],
+        "returnType": "void",
+        "example": "ArchaeoLines.setCustomAltitude2Label(\"Horizon -5\");",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "getCustomAltitude1Label",
+        "category": "ArchaeoLines - Custom Altitude 1",
+        "signature": "QString getCustomAltitude1Label() const",
+        "type": "slot",
+        "description": "Returns the display label of Custom Altitude 1 line.",
+        "returnType": "QString",
+        "example": "core.debug(\"Custom altitude 1 label: \" + ArchaeoLines.getCustomAltitude1Label());",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "getCustomAltitude2Label",
+        "category": "ArchaeoLines - Custom Altitude 2",
+        "signature": "QString getCustomAltitude2Label() const",
+        "type": "slot",
+        "description": "Returns the display label of Custom Altitude 2 line.",
+        "returnType": "QString",
+        "example": "core.debug(\"Custom altitude 2 label: \" + ArchaeoLines.getCustomAltitude2Label());",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "showCustomDeclination1",
+        "category": "ArchaeoLines - Show/Hide",
+        "signature": "void showCustomDeclination1(bool b)",
+        "type": "slot",
+        "description": "Shows or hides Custom Declination 1 line.",
+        "parameters": [ { "name": "b", "type": "bool", "description": "true to show, false to hide", "required": true } ],
+        "returnType": "void",
+        "example": "ArchaeoLines.showCustomDeclination1(true);",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "showCustomDeclination2",
+        "category": "ArchaeoLines - Show/Hide",
+        "signature": "void showCustomDeclination2(bool b)",
+        "type": "slot",
+        "description": "Shows or hides Custom Declination 2 line.",
+        "parameters": [ { "name": "b", "type": "bool", "description": "true to show, false to hide", "required": true } ],
+        "returnType": "void",
+        "example": "ArchaeoLines.showCustomDeclination2(true);",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "setCustomDeclination1",
+        "category": "ArchaeoLines - Custom Declination 1",
+        "signature": "void setCustomDeclination1(double dec)",
+        "type": "slot",
+        "description": "Sets the declination angle (degrees) of Custom Declination 1 line.",
+        "parameters": [ { "name": "dec", "type": "double", "description": "Declination in degrees (-90 to 90)", "required": true } ],
+        "returnType": "void",
+        "example": "ArchaeoLines.setCustomDeclination1(20.0);",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "getCustomDeclination1",
+        "category": "ArchaeoLines - Custom Declination 1",
+        "signature": "double getCustomDeclination1() const",
+        "type": "slot",
+        "description": "Returns the defining declination angle (degrees) of Custom Declination 1 line.",
+        "returnType": "double",
+        "example": "core.debug(\"Custom declination 1: \" + ArchaeoLines.getCustomDeclination1());",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "setCustomDeclination2",
+        "category": "ArchaeoLines - Custom Declination 2",
+        "signature": "void setCustomDeclination2(double dec)",
+        "type": "slot",
+        "description": "Sets the declination angle (degrees) of Custom Declination 2 line.",
+        "parameters": [ { "name": "dec", "type": "double", "description": "Declination in degrees (-90 to 90)", "required": true } ],
+        "returnType": "void",
+        "example": "ArchaeoLines.setCustomDeclination2(-15.0);",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "getCustomDeclination2",
+        "category": "ArchaeoLines - Custom Declination 2",
+        "signature": "double getCustomDeclination2() const",
+        "type": "slot",
+        "description": "Returns the defining declination angle (degrees) of Custom Declination 2 line.",
+        "returnType": "double",
+        "example": "core.debug(\"Custom declination 2: \" + ArchaeoLines.getCustomDeclination2());",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "setCustomDeclination1Label",
+        "category": "ArchaeoLines - Custom Declination 1",
+        "signature": "void setCustomDeclination1Label(const QString &label)",
+        "type": "slot",
+        "description": "Sets the display label of Custom Declination 1 line.",
+        "parameters": [ { "name": "label", "type": "QString", "description": "Label text", "required": true } ],
+        "returnType": "void",
+        "example": "ArchaeoLines.setCustomDeclination1Label(\"Dec +20\");",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "setCustomDeclination2Label",
+        "category": "ArchaeoLines - Custom Declination 2",
+        "signature": "void setCustomDeclination2Label(const QString &label)",
+        "type": "slot",
+        "description": "Sets the display label of Custom Declination 2 line.",
+        "parameters": [ { "name": "label", "type": "QString", "description": "Label text", "required": true } ],
+        "returnType": "void",
+        "example": "ArchaeoLines.setCustomDeclination2Label(\"Dec -15\");",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "getCustomDeclination1Label",
+        "category": "ArchaeoLines - Custom Declination 1",
+        "signature": "QString getCustomDeclination1Label() const",
+        "type": "slot",
+        "description": "Returns the display label of Custom Declination 1 line.",
+        "returnType": "QString",
+        "example": "core.debug(\"Custom declination 1 label: \" + ArchaeoLines.getCustomDeclination1Label());",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "getCustomDeclination2Label",
+        "category": "ArchaeoLines - Custom Declination 2",
+        "signature": "QString getCustomDeclination2Label() const",
+        "type": "slot",
+        "description": "Returns the display label of Custom Declination 2 line.",
+        "returnType": "QString",
+        "example": "core.debug(\"Custom declination 2 label: \" + ArchaeoLines.getCustomDeclination2Label());",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "getLineAngle",
+        "category": "ArchaeoLines - Helpers",
+        "signature": "double getLineAngle(ArchaeoLine::Line whichLine) const",
+        "type": "slot",
+        "description": "Queries a line for its current defining angle. Returns declination, azimuth, or altitude depending on the line type.",
+        "parameters": [ { "name": "whichLine", "type": "ArchaeoLine::Line", "description": "Enum identifying the line", "required": true } ],
+        "returnType": "double",
+        "example": "var angle = ArchaeoLines.getLineAngle(ArchaeoLine.Equinox);\ncore.debug(\"Equinox line angle: \" + angle);",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "getLineLabel",
+        "category": "ArchaeoLines - Helpers",
+        "signature": "QString getLineLabel(ArchaeoLine::Line whichLine) const",
+        "type": "slot",
+        "description": "Returns the display label of the requested line.",
+        "parameters": [ { "name": "whichLine", "type": "ArchaeoLine::Line", "description": "Enum identifying the line", "required": true } ],
+        "returnType": "QString",
+        "example": "core.debug(\"Equinox line label: \" + ArchaeoLines.getLineLabel(ArchaeoLine.Equinox));",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "getEquinoxColor",
+        "category": "ArchaeoLines - Color Getters",
+        "signature": "Vec3f getEquinoxColor() const",
+        "type": "slot",
+        "description": "Returns the Equinox line color as Vec3f. ALWAYS wrap the result in new Color(...) before accessing components (Rule 2). Do NOT print the raw Vec3f (Rule 6).",
+        "returnType": "Vec3f",
+        "example": "var c = new Color(ArchaeoLines.getEquinoxColor());\ncore.debug(\"Equinox color: \" + c.toRGBString());",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "getSolsticesColor",
+        "category": "ArchaeoLines - Color Getters",
+        "signature": "Vec3f getSolsticesColor() const",
+        "type": "slot",
+        "description": "Returns the Solstice lines color as Vec3f. Wrap in new Color(...) before use.",
+        "returnType": "Vec3f",
+        "example": "var c = new Color(ArchaeoLines.getSolsticesColor());\ncore.debug(\"Solstices color: \" + c.toRGBString());",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "getCrossquartersColor",
+        "category": "ArchaeoLines - Color Getters",
+        "signature": "Vec3f getCrossquartersColor() const",
+        "type": "slot",
+        "description": "Returns the Crossquarter lines color as Vec3f. Wrap in new Color(...) before use.",
+        "returnType": "Vec3f",
+        "example": "var c = new Color(ArchaeoLines.getCrossquartersColor());\ncore.debug(\"Crossquarters color: \" + c.toRGBString());",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "getMajorStandstillColor",
+        "category": "ArchaeoLines - Color Getters",
+        "signature": "Vec3f getMajorStandstillColor() const",
+        "type": "slot",
+        "description": "Returns the Major Lunar Standstill color as Vec3f. Wrap in new Color(...) before use.",
+        "returnType": "Vec3f",
+        "example": "var c = new Color(ArchaeoLines.getMajorStandstillColor());\ncore.debug(\"Major standstill color: \" + c.toRGBString());",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "getMinorStandstillColor",
+        "category": "ArchaeoLines - Color Getters",
+        "signature": "Vec3f getMinorStandstillColor() const",
+        "type": "slot",
+        "description": "Returns the Minor Lunar Standstill color as Vec3f. Wrap in new Color(...) before use.",
+        "returnType": "Vec3f",
+        "example": "var c = new Color(ArchaeoLines.getMinorStandstillColor());\ncore.debug(\"Minor standstill color: \" + c.toRGBString());",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "getPolarCirclesColor",
+        "category": "ArchaeoLines - Color Getters",
+        "signature": "Vec3f getPolarCirclesColor() const",
+        "type": "slot",
+        "description": "Returns the Polar Circles color as Vec3f. Wrap in new Color(...) before use.",
+        "returnType": "Vec3f",
+        "example": "var c = new Color(ArchaeoLines.getPolarCirclesColor());\ncore.debug(\"Polar circles color: \" + c.toRGBString());",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "getZenithPassageColor",
+        "category": "ArchaeoLines - Color Getters",
+        "signature": "Vec3f getZenithPassageColor() const",
+        "type": "slot",
+        "description": "Returns the Zenith passage color as Vec3f. Wrap in new Color(...) before use.",
+        "returnType": "Vec3f",
+        "example": "var c = new Color(ArchaeoLines.getZenithPassageColor());\ncore.debug(\"Zenith passage color: \" + c.toRGBString());",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "getNadirPassageColor",
+        "category": "ArchaeoLines - Color Getters",
+        "signature": "Vec3f getNadirPassageColor() const",
+        "type": "slot",
+        "description": "Returns the Nadir passage color as Vec3f. Wrap in new Color(...) before use.",
+        "returnType": "Vec3f",
+        "example": "var c = new Color(ArchaeoLines.getNadirPassageColor());\ncore.debug(\"Nadir passage color: \" + c.toRGBString());",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "getSelectedObjectColor",
+        "category": "ArchaeoLines - Color Getters",
+        "signature": "Vec3f getSelectedObjectColor() const",
+        "type": "slot",
+        "description": "Returns the Selected Object line color as Vec3f. Wrap in new Color(...) before use.",
+        "returnType": "Vec3f",
+        "example": "var c = new Color(ArchaeoLines.getSelectedObjectColor());\ncore.debug(\"Selected object color: \" + c.toRGBString());",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "getSelectedObjectAzimuthColor",
+        "category": "ArchaeoLines - Color Getters",
+        "signature": "Vec3f getSelectedObjectAzimuthColor() const",
+        "type": "slot",
+        "description": "Returns the Selected Object Azimuth color as Vec3f. Wrap in new Color(...) before use.",
+        "returnType": "Vec3f",
+        "example": "var c = new Color(ArchaeoLines.getSelectedObjectAzimuthColor());\ncore.debug(\"Selected object azimuth color: \" + c.toRGBString());",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "getSelectedObjectHourAngleColor",
+        "category": "ArchaeoLines - Color Getters",
+        "signature": "Vec3f getSelectedObjectHourAngleColor() const",
+        "type": "slot",
+        "description": "Returns the Selected Object Hour Angle color as Vec3f. Wrap in new Color(...) before use.",
+        "returnType": "Vec3f",
+        "example": "var c = new Color(ArchaeoLines.getSelectedObjectHourAngleColor());\ncore.debug(\"Selected object hour angle color: \" + c.toRGBString());",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "getCurrentSunColor",
+        "category": "ArchaeoLines - Color Getters",
+        "signature": "Vec3f getCurrentSunColor() const",
+        "type": "slot",
+        "description": "Returns the Sun's current declination line color as Vec3f. Wrap in new Color(...) before use.",
+        "returnType": "Vec3f",
+        "example": "var c = new Color(ArchaeoLines.getCurrentSunColor());\ncore.debug(\"Current sun color: \" + c.toRGBString());",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "getCurrentMoonColor",
+        "category": "ArchaeoLines - Color Getters",
+        "signature": "Vec3f getCurrentMoonColor() const",
+        "type": "slot",
+        "description": "Returns the Moon's current declination line color as Vec3f. Wrap in new Color(...) before use.",
+        "returnType": "Vec3f",
+        "example": "var c = new Color(ArchaeoLines.getCurrentMoonColor());\ncore.debug(\"Current moon color: \" + c.toRGBString());",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "getCurrentPlanetColor",
+        "category": "ArchaeoLines - Color Getters",
+        "signature": "Vec3f getCurrentPlanetColor() const",
+        "type": "slot",
+        "description": "Returns the current planet's declination line color as Vec3f. Wrap in new Color(...) before use.",
+        "returnType": "Vec3f",
+        "example": "var c = new Color(ArchaeoLines.getCurrentPlanetColor());\ncore.debug(\"Current planet color: \" + c.toRGBString());",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "getGeographicLocation1Color",
+        "category": "ArchaeoLines - Color Getters",
+        "signature": "Vec3f getGeographicLocation1Color() const",
+        "type": "slot",
+        "description": "Returns the Geographic Location 1 line color as Vec3f. Wrap in new Color(...) before use.",
+        "returnType": "Vec3f",
+        "example": "var c = new Color(ArchaeoLines.getGeographicLocation1Color());\ncore.debug(\"Geo loc 1 color: \" + c.toRGBString());",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "getGeographicLocation2Color",
+        "category": "ArchaeoLines - Color Getters",
+        "signature": "Vec3f getGeographicLocation2Color() const",
+        "type": "slot",
+        "description": "Returns the Geographic Location 2 line color as Vec3f. Wrap in new Color(...) before use.",
+        "returnType": "Vec3f",
+        "example": "var c = new Color(ArchaeoLines.getGeographicLocation2Color());\ncore.debug(\"Geo loc 2 color: \" + c.toRGBString());",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "getCustomAzimuth1Color",
+        "category": "ArchaeoLines - Color Getters",
+        "signature": "Vec3f getCustomAzimuth1Color() const",
+        "type": "slot",
+        "description": "Returns the Custom Azimuth 1 line color as Vec3f. Wrap in new Color(...) before use.",
+        "returnType": "Vec3f",
+        "example": "var c = new Color(ArchaeoLines.getCustomAzimuth1Color());\ncore.debug(\"Custom azimuth 1 color: \" + c.toRGBString());",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "getCustomAzimuth2Color",
+        "category": "ArchaeoLines - Color Getters",
+        "signature": "Vec3f getCustomAzimuth2Color() const",
+        "type": "slot",
+        "description": "Returns the Custom Azimuth 2 line color as Vec3f. Wrap in new Color(...) before use.",
+        "returnType": "Vec3f",
+        "example": "var c = new Color(ArchaeoLines.getCustomAzimuth2Color());\ncore.debug(\"Custom azimuth 2 color: \" + c.toRGBString());",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "getCustomAltitude1Color",
+        "category": "ArchaeoLines - Color Getters",
+        "signature": "Vec3f getCustomAltitude1Color() const",
+        "type": "slot",
+        "description": "Returns the Custom Altitude 1 line color as Vec3f. Wrap in new Color(...) before use.",
+        "returnType": "Vec3f",
+        "example": "var c = new Color(ArchaeoLines.getCustomAltitude1Color());\ncore.debug(\"Custom altitude 1 color: \" + c.toRGBString());",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "getCustomAltitude2Color",
+        "category": "ArchaeoLines - Color Getters",
+        "signature": "Vec3f getCustomAltitude2Color() const",
+        "type": "slot",
+        "description": "Returns the Custom Altitude 2 line color as Vec3f. Wrap in new Color(...) before use.",
+        "returnType": "Vec3f",
+        "example": "var c = new Color(ArchaeoLines.getCustomAltitude2Color());\ncore.debug(\"Custom altitude 2 color: \" + c.toRGBString());",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "getCustomDeclination1Color",
+        "category": "ArchaeoLines - Color Getters",
+        "signature": "Vec3f getCustomDeclination1Color() const",
+        "type": "slot",
+        "description": "Returns the Custom Declination 1 line color as Vec3f. Wrap in new Color(...) before use.",
+        "returnType": "Vec3f",
+        "example": "var c = new Color(ArchaeoLines.getCustomDeclination1Color());\ncore.debug(\"Custom declination 1 color: \" + c.toRGBString());",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "getCustomDeclination2Color",
+        "category": "ArchaeoLines - Color Getters",
+        "signature": "Vec3f getCustomDeclination2Color() const",
+        "type": "slot",
+        "description": "Returns the Custom Declination 2 line color as Vec3f. Wrap in new Color(...) before use.",
+        "returnType": "Vec3f",
+        "example": "var c = new Color(ArchaeoLines.getCustomDeclination2Color());\ncore.debug(\"Custom declination 2 color: \" + c.toRGBString());",
+        "compatibility": { "qt5": true, "qt6": true }
     },
     {
         "name": "setEquinoxColor",
-        "category": "ArchaeoLines - Colors",
-        "signature": "void setEquinoxColor(Vec3f color)",
+        "category": "ArchaeoLines - Color Setters",
+        "signature": "void setEquinoxColor(const Vec3f &color)",
         "type": "slot",
-        "description": "Sets the color of the Equinox line. Use core.vec3f(r, g, b) to create the color vector.",
-        "parameters": [
-            {
-                "name": "color",
-                "type": "Vec3f",
-                "description": "RGB color vector (values 0.0 to 1.0)",
-                "required": true
-            }
-        ],
+        "description": "Sets the Equinox line color. Pass Vec3f from core.vec3f(r,g,b) or new Color(r,g,b).toVec3f() (Rule 4).",
+        "parameters": [ { "name": "color", "type": "Vec3f", "description": "RGB color vector (0.0-1.0)", "required": true } ],
         "returnType": "void",
-        "example": "// Set equinox line to bright green\nvar green = core.vec3f(0.2, 0.9, 0.2);\nArchaeoLines.setEquinoxColor(green);"
+        "example": "ArchaeoLines.setEquinoxColor(core.vec3f(0.2, 0.9, 0.2));",
+        "compatibility": { "qt5": true, "qt6": true }
     },
     {
         "name": "setSolsticesColor",
-        "category": "ArchaeoLines - Colors",
-        "signature": "void setSolsticesColor(Vec3f color)",
+        "category": "ArchaeoLines - Color Setters",
+        "signature": "void setSolsticesColor(const Vec3f &color)",
         "type": "slot",
-        "description": "Sets the color of the Solstice lines.",
-        "parameters": [
-            {
-                "name": "color",
-                "type": "Vec3f",
-                "description": "RGB color vector",
-                "required": true
-            }
-        ],
+        "description": "Sets the Solstice lines color. Pass Vec3f from core.vec3f(r,g,b).",
+        "parameters": [ { "name": "color", "type": "Vec3f", "description": "RGB color vector (0.0-1.0)", "required": true } ],
         "returnType": "void",
-        "example": "var orange = core.vec3f(1.0, 0.65, 0.0);\nArchaeoLines.setSolsticesColor(orange);"
+        "example": "ArchaeoLines.setSolsticesColor(core.vec3f(1.0, 0.65, 0.0));",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "setCrossquartersColor",
+        "category": "ArchaeoLines - Color Setters",
+        "signature": "void setCrossquartersColor(const Vec3f &color)",
+        "type": "slot",
+        "description": "Sets the Crossquarter lines color. Pass Vec3f from core.vec3f(r,g,b).",
+        "parameters": [ { "name": "color", "type": "Vec3f", "description": "RGB color vector (0.0-1.0)", "required": true } ],
+        "returnType": "void",
+        "example": "ArchaeoLines.setCrossquartersColor(core.vec3f(1.0, 0.75, 0.25));",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "setMajorStandstillColor",
+        "category": "ArchaeoLines - Color Setters",
+        "signature": "void setMajorStandstillColor(const Vec3f &color)",
+        "type": "slot",
+        "description": "Sets the Major Lunar Standstill lines color. Pass Vec3f from core.vec3f(r,g,b).",
+        "parameters": [ { "name": "color", "type": "Vec3f", "description": "RGB color vector (0.0-1.0)", "required": true } ],
+        "returnType": "void",
+        "example": "ArchaeoLines.setMajorStandstillColor(core.vec3f(0.25, 1.0, 0.25));",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "setMinorStandstillColor",
+        "category": "ArchaeoLines - Color Setters",
+        "signature": "void setMinorStandstillColor(const Vec3f &color)",
+        "type": "slot",
+        "description": "Sets the Minor Lunar Standstill lines color. Pass Vec3f from core.vec3f(r,g,b).",
+        "parameters": [ { "name": "color", "type": "Vec3f", "description": "RGB color vector (0.0-1.0)", "required": true } ],
+        "returnType": "void",
+        "example": "ArchaeoLines.setMinorStandstillColor(core.vec3f(0.20, 0.75, 0.20));",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "setPolarCirclesColor",
+        "category": "ArchaeoLines - Color Setters",
+        "signature": "void setPolarCirclesColor(const Vec3f &color)",
+        "type": "slot",
+        "description": "Sets the Polar Circles color. Pass Vec3f from core.vec3f(r,g,b).",
+        "parameters": [ { "name": "color", "type": "Vec3f", "description": "RGB color vector (0.0-1.0)", "required": true } ],
+        "returnType": "void",
+        "example": "ArchaeoLines.setPolarCirclesColor(core.vec3f(0.6, 0.6, 1.0));",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "setZenithPassageColor",
+        "category": "ArchaeoLines - Color Setters",
+        "signature": "void setZenithPassageColor(const Vec3f &color)",
+        "type": "slot",
+        "description": "Sets the Zenith passage color. Pass Vec3f from core.vec3f(r,g,b).",
+        "parameters": [ { "name": "color", "type": "Vec3f", "description": "RGB color vector (0.0-1.0)", "required": true } ],
+        "returnType": "void",
+        "example": "ArchaeoLines.setZenithPassageColor(core.vec3f(1.0, 0.75, 0.75));",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "setNadirPassageColor",
+        "category": "ArchaeoLines - Color Setters",
+        "signature": "void setNadirPassageColor(const Vec3f &color)",
+        "type": "slot",
+        "description": "Sets the Nadir passage color. Pass Vec3f from core.vec3f(r,g,b).",
+        "parameters": [ { "name": "color", "type": "Vec3f", "description": "RGB color vector (0.0-1.0)", "required": true } ],
+        "returnType": "void",
+        "example": "ArchaeoLines.setNadirPassageColor(core.vec3f(1.0, 0.75, 0.75));",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "setSelectedObjectColor",
+        "category": "ArchaeoLines - Color Setters",
+        "signature": "void setSelectedObjectColor(const Vec3f &color)",
+        "type": "slot",
+        "description": "Sets the Selected Object line color. Pass Vec3f from core.vec3f(r,g,b).",
+        "parameters": [ { "name": "color", "type": "Vec3f", "description": "RGB color vector (0.0-1.0)", "required": true } ],
+        "returnType": "void",
+        "example": "ArchaeoLines.setSelectedObjectColor(core.vec3f(1.0, 1.0, 1.0));",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "setSelectedObjectAzimuthColor",
+        "category": "ArchaeoLines - Color Setters",
+        "signature": "void setSelectedObjectAzimuthColor(const Vec3f &color)",
+        "type": "slot",
+        "description": "Sets the Selected Object Azimuth color. Pass Vec3f from core.vec3f(r,g,b).",
+        "parameters": [ { "name": "color", "type": "Vec3f", "description": "RGB color vector (0.0-1.0)", "required": true } ],
+        "returnType": "void",
+        "example": "ArchaeoLines.setSelectedObjectAzimuthColor(core.vec3f(1.0, 0.5, 0.0));",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "setSelectedObjectHourAngleColor",
+        "category": "ArchaeoLines - Color Setters",
+        "signature": "void setSelectedObjectHourAngleColor(const Vec3f &color)",
+        "type": "slot",
+        "description": "Sets the Selected Object Hour Angle color. Pass Vec3f from core.vec3f(r,g,b).",
+        "parameters": [ { "name": "color", "type": "Vec3f", "description": "RGB color vector (0.0-1.0)", "required": true } ],
+        "returnType": "void",
+        "example": "ArchaeoLines.setSelectedObjectHourAngleColor(core.vec3f(0.5, 1.0, 0.5));",
+        "compatibility": { "qt5": true, "qt6": true }
     },
     {
         "name": "setCurrentSunColor",
-        "category": "ArchaeoLines - Colors",
-        "signature": "void setCurrentSunColor(Vec3f color)",
+        "category": "ArchaeoLines - Color Setters",
+        "signature": "void setCurrentSunColor(const Vec3f &color)",
         "type": "slot",
-        "description": "Sets the color of the Sun's current declination line.",
-        "parameters": [
-            {
-                "name": "color",
-                "type": "Vec3f",
-                "description": "RGB color vector",
-                "required": true
-            }
-        ],
+        "description": "Sets the Sun's current declination line color. Pass Vec3f from core.vec3f(r,g,b).",
+        "parameters": [ { "name": "color", "type": "Vec3f", "description": "RGB color vector (0.0-1.0)", "required": true } ],
         "returnType": "void",
-        "example": "var gold = core.vec3f(1.0, 0.84, 0.0);\nArchaeoLines.setCurrentSunColor(gold);"
+        "example": "ArchaeoLines.setCurrentSunColor(core.vec3f(1.0, 0.84, 0.0));",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "setCurrentMoonColor",
+        "category": "ArchaeoLines - Color Setters",
+        "signature": "void setCurrentMoonColor(const Vec3f &color)",
+        "type": "slot",
+        "description": "Sets the Moon's current declination line color. Pass Vec3f from core.vec3f(r,g,b).",
+        "parameters": [ { "name": "color", "type": "Vec3f", "description": "RGB color vector (0.0-1.0)", "required": true } ],
+        "returnType": "void",
+        "example": "ArchaeoLines.setCurrentMoonColor(core.vec3f(0.5, 1.0, 0.5));",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "setCurrentPlanetColor",
+        "category": "ArchaeoLines - Color Setters",
+        "signature": "void setCurrentPlanetColor(const Vec3f &color)",
+        "type": "slot",
+        "description": "Sets the current planet's declination line color. Pass Vec3f from core.vec3f(r,g,b).",
+        "parameters": [ { "name": "color", "type": "Vec3f", "description": "RGB color vector (0.0-1.0)", "required": true } ],
+        "returnType": "void",
+        "example": "ArchaeoLines.setCurrentPlanetColor(core.vec3f(0.25, 0.80, 1.0));",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "setGeographicLocation1Color",
+        "category": "ArchaeoLines - Color Setters",
+        "signature": "void setGeographicLocation1Color(const Vec3f &color)",
+        "type": "slot",
+        "description": "Sets the Geographic Location 1 line color. Pass Vec3f from core.vec3f(r,g,b).",
+        "parameters": [ { "name": "color", "type": "Vec3f", "description": "RGB color vector (0.0-1.0)", "required": true } ],
+        "returnType": "void",
+        "example": "ArchaeoLines.setGeographicLocation1Color(core.vec3f(0.25, 1.0, 0.25));",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "setGeographicLocation2Color",
+        "category": "ArchaeoLines - Color Setters",
+        "signature": "void setGeographicLocation2Color(const Vec3f &color)",
+        "type": "slot",
+        "description": "Sets the Geographic Location 2 line color. Pass Vec3f from core.vec3f(r,g,b).",
+        "parameters": [ { "name": "color", "type": "Vec3f", "description": "RGB color vector (0.0-1.0)", "required": true } ],
+        "returnType": "void",
+        "example": "ArchaeoLines.setGeographicLocation2Color(core.vec3f(0.25, 0.25, 1.0));",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "setCustomAzimuth1Color",
+        "category": "ArchaeoLines - Color Setters",
+        "signature": "void setCustomAzimuth1Color(const Vec3f &color)",
+        "type": "slot",
+        "description": "Sets the Custom Azimuth 1 line color. Pass Vec3f from core.vec3f(r,g,b).",
+        "parameters": [ { "name": "color", "type": "Vec3f", "description": "RGB color vector (0.0-1.0)", "required": true } ],
+        "returnType": "void",
+        "example": "ArchaeoLines.setCustomAzimuth1Color(core.vec3f(0.25, 1.0, 0.25));",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "setCustomAzimuth2Color",
+        "category": "ArchaeoLines - Color Setters",
+        "signature": "void setCustomAzimuth2Color(const Vec3f &color)",
+        "type": "slot",
+        "description": "Sets the Custom Azimuth 2 line color. Pass Vec3f from core.vec3f(r,g,b).",
+        "parameters": [ { "name": "color", "type": "Vec3f", "description": "RGB color vector (0.0-1.0)", "required": true } ],
+        "returnType": "void",
+        "example": "ArchaeoLines.setCustomAzimuth2Color(core.vec3f(0.25, 0.50, 0.75));",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "setCustomAltitude1Color",
+        "category": "ArchaeoLines - Color Setters",
+        "signature": "void setCustomAltitude1Color(const Vec3f &color)",
+        "type": "slot",
+        "description": "Sets the Custom Altitude 1 line color. Pass Vec3f from core.vec3f(r,g,b).",
+        "parameters": [ { "name": "color", "type": "Vec3f", "description": "RGB color vector (0.0-1.0)", "required": true } ],
+        "returnType": "void",
+        "example": "ArchaeoLines.setCustomAltitude1Color(core.vec3f(0.25, 1.0, 0.25));",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "setCustomAltitude2Color",
+        "category": "ArchaeoLines - Color Setters",
+        "signature": "void setCustomAltitude2Color(const Vec3f &color)",
+        "type": "slot",
+        "description": "Sets the Custom Altitude 2 line color. Pass Vec3f from core.vec3f(r,g,b).",
+        "parameters": [ { "name": "color", "type": "Vec3f", "description": "RGB color vector (0.0-1.0)", "required": true } ],
+        "returnType": "void",
+        "example": "ArchaeoLines.setCustomAltitude2Color(core.vec3f(0.25, 0.50, 0.75));",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "setCustomDeclination1Color",
+        "category": "ArchaeoLines - Color Setters",
+        "signature": "void setCustomDeclination1Color(const Vec3f &color)",
+        "type": "slot",
+        "description": "Sets the Custom Declination 1 line color. Pass Vec3f from core.vec3f(r,g,b).",
+        "parameters": [ { "name": "color", "type": "Vec3f", "description": "RGB color vector (0.0-1.0)", "required": true } ],
+        "returnType": "void",
+        "example": "ArchaeoLines.setCustomDeclination1Color(core.vec3f(0.45, 1.0, 0.15));",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "setCustomDeclination2Color",
+        "category": "ArchaeoLines - Color Setters",
+        "signature": "void setCustomDeclination2Color(const Vec3f &color)",
+        "type": "slot",
+        "description": "Sets the Custom Declination 2 line color. Pass Vec3f from core.vec3f(r,g,b).",
+        "parameters": [ { "name": "color", "type": "Vec3f", "description": "RGB color vector (0.0-1.0)", "required": true } ],
+        "returnType": "void",
+        "example": "ArchaeoLines.setCustomDeclination2Color(core.vec3f(0.45, 0.50, 0.65));",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "getLineWidth",
+        "category": "ArchaeoLines - Appearance",
+        "signature": "int getLineWidth() const",
+        "type": "slot",
+        "description": "Returns the current line width in pixels (range 1-8).",
+        "returnType": "int",
+        "example": "core.debug(\"Line width: \" + ArchaeoLines.getLineWidth());",
+        "compatibility": { "qt5": true, "qt6": true }
+    },
+    {
+        "name": "setLineWidth",
+        "category": "ArchaeoLines - Appearance",
+        "signature": "void setLineWidth(int width)",
+        "type": "slot",
+        "description": "Sets the line width in pixels (range 1-8).",
+        "parameters": [ { "name": "width", "type": "int", "description": "Line width in pixels (1-8)", "required": true } ],
+        "returnType": "void",
+        "example": "ArchaeoLines.setLineWidth(3);",
+        "compatibility": { "qt5": true, "qt6": true }
     }
 ]
