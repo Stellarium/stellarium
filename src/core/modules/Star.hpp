@@ -170,9 +170,28 @@ struct Star
    }
    //! Change in apparent magnitude (in mag) caused by the star's changing distance,
    //! @param dyrs years after the catalog epoch (STAR_CATALOG_JDEPOCH).
-   //! @return 5*log10(Plx0/Plx(t)); 0 for stars without precise (time-dependent) astrometry.
+   //! @return 5*log10(Plx0/Plx(t)), 0 at the catalog epoch. Members of a binary with orbital elements
+   //! follow the motion of the barycentre, as in getBinaryOrbit(); other stars need precise
+   //! (time-dependent) astrometry, else the offset is 0.
    inline float getMagOffset(double dyrs) const
    {
+      return getMagOffset(dyrs, StarMgr::getBinaryOrbitData(getGaia() == 0 ? getHip() : getGaia()));
+   }
+   //! As getMagOffset(double), with the star's binary orbit data given (bso.hip == 0 if not a binary).
+   inline float getMagOffset(double dyrs, const binaryorbitstar& bso) const
+   {
+      if (bso.hip != 0 && bso.bary_distance > 0.)
+      {
+         // Same barycentre motion as getBinaryOrbit(), where plx = 1000/bary_distance * f(t).
+         // Normalized to the catalog epoch, where the catalog magnitude applies.
+         const double dataEpoch = bso.data_epoch != 0. ? bso.data_epoch : STAR_CATALOG_JDEPOCH;
+         const double dyrs0     = (STAR_CATALOG_JDEPOCH - dataEpoch) / 365.25;  // catalog epoch, in years after the orbit data epoch
+         const double pmr0      = bso.bary_rv * (1000. / bso.bary_distance) / (AU / JYEAR_SECONDS) * MAS2RAD;
+         // the proper motion vector is (p*pmra + q*pmdec) with p, q orthonormal
+         const double pmtotsqr  = (bso.bary_pmra * bso.bary_pmra + bso.bary_pmdec * bso.bary_pmdec) * MAS2RAD * MAS2RAD;
+         return static_cast<float>(-2.5 * std::log10(parallaxRatioSqr(pmr0, pmtotsqr, dyrs0 + dyrs)
+                                                     / parallaxRatioSqr(pmr0, pmtotsqr, dyrs0)));
+      }
       if (!getPreciseAstrometricFlag())
          return 0.f;
       const double pm0      = getDx0() * MAS2RAD;
@@ -180,9 +199,13 @@ struct Star
       const double pm2      = getDx2() * MAS2RAD;
       const double pmr0     = getRV() * getPlx() / (AU / JYEAR_SECONDS) * MAS2RAD;
       const double pmtotsqr = pm0 * pm0 + pm1 * pm1 + pm2 * pm2;
-      // f2 = (Plx(t)/Plx0)^2, same model as getEquatorialPos3D() and getFull6DSolution()
-      const double f2       = 1. / (1. + 2. * pmr0 * dyrs + (pmtotsqr + pmr0 * pmr0) * dyrs * dyrs);
-      return static_cast<float>(-2.5 * std::log10(f2));
+      return static_cast<float>(-2.5 * std::log10(parallaxRatioSqr(pmr0, pmtotsqr, dyrs)));
+   }
+   //! (Plx(t)/Plx0)^2 for straight-line motion, same model as getEquatorialPos3D() and getFull6DSolution().
+   //! @param pmr0 radial proper motion [rad/yr], @param pmtotsqr squared total proper motion [rad^2/yr^2].
+   static inline double parallaxRatioSqr(double pmr0, double pmtotsqr, double dyrs)
+   {
+      return 1. / (1. + 2. * pmr0 * dyrs + (pmtotsqr + pmr0 * pmr0) * dyrs * dyrs);
    }
    inline void getEquatorialPos2D(float dyrs, Vec3d & pos) const
    {

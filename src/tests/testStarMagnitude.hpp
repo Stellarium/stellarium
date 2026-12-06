@@ -36,6 +36,7 @@ private slots:
 	void testMatchesFull6DSolution();
 	void testNoPreciseAstrometry();
 	void testVMagnitudeWithoutCore();
+	void testBinaryFollowsBarycentre();
 };
 
 #endif // TESTSTARMAGNITUDE_HPP

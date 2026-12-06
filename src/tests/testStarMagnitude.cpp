@@ -98,6 +98,37 @@ double expectedMagOffset(double plx, double pmra, double pmdec, double rv, doubl
 	const double ratio    = std::hypot(1. + vr * years / d0, mu * years);  // d(t)/d0
 	return 5. * std::log10(ratio);
 }
+
+// Alpha Centauri A (HIP 71683): its record in stars/hip_gaia3/stars_0_0v0_21.cat, and its row in
+// stars/hip_gaia3/binary_orbitparam.dat
+Star1 makeAlphaCenA(double rv = -15.3)
+{
+	return makeStar1(219.8685, -60.8319, 742.12, 1.40, -3680.37, 475.73, rv, 0.01);
+}
+
+binaryorbitstar alphaCenOrbit()
+{
+	binaryorbitstar bso{};
+	bso.hip              = 71683;
+	bso.primary          = true;
+	bso.binary_period    = 29133.0705;
+	bso.eccentricity     = 0.51947f;
+	bso.inclination      = 1.3830512591578665f;
+	bso.big_omega        = 3.5791990569423318f;
+	bso.small_omega      = 4.040768830924752f;
+	bso.periastron_epoch = 2435314.751;
+	bso.semi_major       = 17.493;
+	bso.bary_distance    = 1.3318948868555294;  // pc
+	bso.data_epoch       = 2458667.375;
+	bso.bary_ra          = 3.8372620814033906;
+	bso.bary_dec         = -1.0617122668888785;
+	bso.bary_rv          = -22.39;    // km/s
+	bso.bary_pmra        = -3639.95;  // mas/yr
+	bso.bary_pmdec       = 700.4;     // mas/yr
+	bso.primary_mass     = 1.0788f;
+	bso.secondary_mass   = 0.9092f;
+	return bso;
+}
 } // namespace
 
 void TestStarMagnitude::testZeroAtCatalogEpoch()
@@ -173,4 +204,34 @@ void TestStarMagnitude::testVMagnitudeWithoutCore()
 	StarWrapper1 wrapper(nullptr, nullptr, &altair);
 	const StelObject& object = wrapper;
 	QVERIFY(std::fabs(object.getVMagnitude(nullptr) - static_cast<float>(ALTAIR_VMAG)) < 1e-4f);
+}
+
+void TestStarMagnitude::testBinaryFollowsBarycentre()
+{
+	// Members of a binary with orbital elements take their distance from the barycentre's motion,
+	// like getBinaryOrbit() does for the position and the distance shown in the info panel.
+	const Star1 alphaCenA = makeAlphaCenA();
+	const binaryorbitstar bso = alphaCenOrbit();
+	const double baryPlx = 1000. / bso.bary_distance;
+	const double toCatalogEpoch = (STAR_CATALOG_JDEPOCH - bso.data_epoch) / 365.25;  // years after the orbit data epoch
+
+	QVERIFY(std::fabs(alphaCenA.getMagOffset(0., bso)) < 1e-6f);
+	for (const double years : { 1000., 10000., -10000. })
+	{
+		const double expected = expectedMagOffset(baryPlx, bso.bary_pmra, bso.bary_pmdec, bso.bary_rv, toCatalogEpoch + years)
+				      - expectedMagOffset(baryPlx, bso.bary_pmra, bso.bary_pmdec, bso.bary_rv, toCatalogEpoch);
+		QVERIFY2(std::fabs(alphaCenA.getMagOffset(years, bso) - expected) < 1e-3,
+			 qPrintable(QString("dyrs=%1: offset %2, expected %3").arg(years).arg(alphaCenA.getMagOffset(years, bso)).arg(expected)));
+	}
+	// Review case (PR #5219): 10,000 years from now Alpha Cen A is ~0.36 mag brighter with the
+	// barycentre's motion, but only ~0.2 mag with the star's own (orbit-perturbed) catalog motion.
+	const float binaryOffset = alphaCenA.getMagOffset(10000., bso);
+	const float singleOffset = alphaCenA.getMagOffset(10000., binaryorbitstar{});
+	QVERIFY2(binaryOffset < -0.33f && singleOffset > -0.25f,
+		 qPrintable(QString("binary %1, single %2").arg(binaryOffset).arg(singleOffset)));
+
+	// The barycentre's motion is used even without precise astrometry for the star itself
+	const Star1 noRV = makeAlphaCenA(0.);
+	QVERIFY(!noRV.getPreciseAstrometricFlag());
+	QCOMPARE(noRV.getMagOffset(10000., bso), binaryOffset);
 }
