@@ -66,24 +66,19 @@ With a completely configured system, all that should be required is
 make SUG
 ```
 
-* `make SUG` creates guide.pdf (full resolution) and a compressed version, SUG.pdf, which needs only about 33% of the size. 
-
-You will find guide.pdf (full resolution) and the compressed version, SUG.pdf.
+* `make pdf` writes its intermediate files to `build-pdf/`, and publishes the full-resolution `guide.pdf`.
+* `make SUG` also produces the compressed `SUG.pdf`, which needs about 33% of the space. Compression intermediates stay in `build-pdf/`.
 
 
 ## Building the HTML Guide
 
-Because of differences in the toolchains we must clean the stuff created with the PDF version.
-
 ```
-make clean
 make html
-make clean
 ```
 
-* `make html` creates the online version in a subdirectory. 
-* `make clean` removes intermediate files. PDF and HTML directory will remain.
-* `make distclean` deletes all created files, also the PDF and HTML files.
+* `make html` builds in `build-html/` and publishes the online guide in `html/`.
+* `make clean` removes intermediate files, including `build-pdf/` and `build-html/`, while keeping the PDFs and `html/`.
+* `make distclean` also removes the PDFs and `html/`.
 
 ## htlatex and TeX4ht
 The workhorse for HTML creation from TeX-based sources is very flexible, but needs some configuration. I am not familiar yet with it, and it seems there is no good online tutorial for NOOBs. I will add my observations here as the project will continue.
