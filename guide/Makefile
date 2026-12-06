@@ -42,6 +42,9 @@ HTLATEX=htlatex
 BIBER=biber
 MAKEINDEX=makeindex
 MAKE4HT=make4ht
+COPY=cp "$(1)" "$(2)"
+MKDIR=mkdir "$(1)"
+RMDIR=rm -rf "$(1)"
 
 ifeq ($(OS),Windows_NT) # variable OS not set under Win10/Ubuntu!
 	ifeq ($(findstring /sh, $(SHELL)),/sh)
@@ -61,6 +64,9 @@ ifeq ($(OS),Windows_NT) # variable OS not set under Win10/Ubuntu!
 	else # cmd shell. TODO: hide error message of "where".
 		RM=del /Q
 		MV=rename
+		COPY=copy /Y "$(subst /,\,$(1))" "$(subst /,\,$(2))"
+		MKDIR=mkdir "$(subst /,\,$(1))"
+		RMDIR=if exist "$(1)" rmdir /S /Q "$(1)"
 		ifeq ($(findstring gswin64c,$(shell where gswin64c)),gswin64c)
 				GS=gswin64c.exe
 			else
@@ -102,9 +108,25 @@ endif
 
 # htlatex needs bounding box files.
 PICSpdf=$(wildcard Images/*.pdf)
-PICSpng=$(wildcard Images/*.png) $(subst .pdf,.png, ${PICSpdf})
+PICSpdfpng=${PICSpdf:.pdf=.png}
+PICSpng=$(wildcard Images/*.png) ${PICSpdfpng}
 PICSjpg=$(wildcard Images/*.jpg)
 PICSbbx=$(subst .png,.xbb, ${PICSpng}) $(subst .jpg,.xbb, ${PICSjpg})
+
+GUIDEtex=$(sort $(wildcard *.tex *.cls *.bib *.def) version.tex)
+# Ignore PNGs left in Images/ by pdf2png or TeX4ht.
+GUIDEpng=$(filter-out ${PICSpdfpng} ${PICSpdf:.pdf=-.png},$(wildcard Images/*.png))
+# Keep source PDFs for figures that refer to them explicitly.
+GUIDEimages=${GUIDEpng} ${PICSjpg} ${PICSpdf} $(wildcard Images/*.svg Images/*.txt)
+
+PDFdir=build-pdf
+PDFcompile=${PDFLATEX} -output-directory="${PDFdir}"
+PDFindex=${MAKEINDEX} -s indexstyle.ist -o "${PDFdir}/guide.ind" -t "${PDFdir}/guide.ilg" "${PDFdir}/guide.idx"
+
+HTMLdir=build-html
+HTMLtex=$(addprefix ${HTMLdir}/,$(wildcard *.tex) htFixes.cfg guide.mk4)
+HTMLstaged=$(addprefix ${HTMLdir}/,${GUIDEtex} htFixes.cfg guide.mk4 ${GUIDEimages})
+HTMLassets=$(addprefix ${HTMLdir}/,${PICSpdfpng} $(addsuffix .xbb,$(basename ${GUIDEpng} ${PICSpdfpng} ${PICSjpg})))
 
 
 .DEFAULT:
@@ -132,6 +154,8 @@ help:
 clean:
 	${RM} *~ core *.aux *.log *.lof *.toc *.out *.blg *.bcf *.bbl *.idx *.ilg *.ind *.ptc
 	${RM} *.run.xml *.4ct *.4tc *.tmp *.dvi guide_meta.txt *.html *.lg *.idv *.css *.svg *.xref guide*.png 
+	$(call RMDIR,${PDFdir})
+	$(call RMDIR,${HTMLdir})
 
 distclean: clean
 	${RM} guide.pdf SUG.pdf ${PICSbbx} html
@@ -144,7 +168,7 @@ pdf: guide.pdf
 
 dvi: guide.dvi
 
-html: guide.html
+html: ${HTMLdir}/guide.html
 
 # Installation notes for some tools:
 # Use any recent LaTeX distribution like TeXlive (Linux) or MiKTeX 2.9 or later. 
@@ -162,20 +186,22 @@ html: guide.html
 
 # ================ GENERAL RULES ==================================
 
+${PDFdir} ${HTMLdir} ${HTMLdir}/Images:
+	$(call MKDIR,$@)
+${HTMLdir}/Images: | ${HTMLdir}
+
 # TODO: A rule that securely detects when guide.pdf is complete and no more action is required. Probably we need to make out own logfile grep for "Rerun Latex" and a stop file target.
 # Issue: bbl depends on bcf which is created on every run. Likewise, ind depends in idx. We should detect when pdflatex does not emit a warning about changed page numbers.
 # Currently, we assume page numbers have settled by the 3rd run, and artificially change the file ages with touch to convince make to stop.
 
-#%.tex : ;
-#Makefile: ;
-# we must call makeindex again just before final run to update page numbers. Not too intuitive, but seems necessary...
-guide.pdf : guide.ind guide.bbl 
-	${PDFLATEX} '\PassOptionsToPackage{draft}{graphicx}\input guide.tex'
-	${MAKEINDEX} guide.idx -s indexstyle.ist
-	${PDFLATEX} '\PassOptionsToPackage{draft}{graphicx}\input guide.tex'
-	${PDFLATEX} guide.tex
-	@touch -c guide.ind
-	@touch -c guide.bbl
+# Rerun MakeIndex after the first draft pass to pick up updated page numbers.
+guide.pdf: ${PDFdir}/guide.ind ${PDFdir}/guide.bbl
+	${PDFcompile} '\PassOptionsToPackage{draft}{graphicx}\input guide.tex'
+	${PDFindex}
+	${PDFcompile} '\PassOptionsToPackage{draft}{graphicx}\input guide.tex'
+	${PDFcompile} guide.tex
+	@touch -c "${PDFdir}/guide.ind" "${PDFdir}/guide.bbl"
+	$(call COPY,${PDFdir}/guide.pdf,$@)
 	@touch -c $@
 
 guide.dvi : guide.tex
@@ -183,37 +209,29 @@ guide.dvi : guide.tex
 	+make ${PICSbbx}
 	latex $<
 
-#guide.ind: guide.idx guide.toc
-guide.ind: guide.idx guide.aux
-	${MAKEINDEX} guide.idx -s indexstyle.ist
+${PDFdir}/guide.ind: ${PDFdir}/guide.idx ${PDFdir}/guide.aux
+	${PDFindex}
 
-guide.bbl: guide.bcf guide.bib
-	${BIBER} guide
+${PDFdir}/guide.bbl: ${PDFdir}/guide.bcf guide.bib
+	${BIBER} --output-directory "${PDFdir}" guide
 
-guide.idx: guide.log
+${PDFdir}/guide.idx ${PDFdir}/guide.toc ${PDFdir}/guide.bcf ${PDFdir}/guide.aux: ${PDFdir}/guide.log
 
-guide.toc: guide.log	
+${PDFdir}/guide.log: $(wildcard *.tex) LegrandOrangeBook.cls | ${PDFdir}
+	${PDFcompile} guide.tex
 
-guide.bcf: guide.log
+SUG SUG.pdf: ${PDFdir}/guide_opt.pdf
+	$(call COPY,$<,SUG.pdf)
+	cd "${PDFdir}" && ${RM} guide_opt.pdf
 
-guide.aux: guide.log
-
-guide.log: $(wildcard *.tex) LegrandOrangeBook.cls
-	${PDFLATEX} guide.tex
-
-SUG SUG.pdf: guide_opt.pdf
-	${MV} $< SUG.pdf
-
-%_meta.txt : %.pdf
-	${PDFTK} $< dump_data_utf8 > $@
-
+${PDFdir}/%_meta.txt: %.pdf | ${PDFdir}
+	${PDFTK} "$<" dump_data_utf8 > "$@"
 
 # Reduced file size by 65%. But we need to restore some meta info.
-%_opt.pdf : %.pdf %_meta.txt %_pdfmark.ps
-	${GS} -sDEVICE=pdfwrite -dCompatibilityLevel=1.6 -dNOPAUSE -dQUIET -dBATCH  -sOutputFile=$*_gswrite.pdf  $*.pdf $*_pdfmark.ps 
-	${PDFTK} $*_gswrite.pdf update_info_utf8 $*_meta.txt output $@
-	${RM} $*_gswrite.pdf $*_meta.txt 
-
+${PDFdir}/%_opt.pdf: %.pdf ${PDFdir}/%_meta.txt %_pdfmark.ps
+	${GS} -sDEVICE=pdfwrite -dCompatibilityLevel=1.6 -dNOPAUSE -dQUIET -dBATCH -sOutputFile="${PDFdir}/$*_gswrite.pdf" "$*.pdf" "$*_pdfmark.ps"
+	${PDFTK} "${PDFdir}/$*_gswrite.pdf" update_info_utf8 "${PDFdir}/$*_meta.txt" output "$@"
+	cd "${PDFdir}" && ${RM} $*_gswrite.pdf $*_meta.txt
 
 pdf2png: $(subst .pdf,.png, ${PICSpdf})
 
@@ -247,18 +265,27 @@ htdia:
 # See https://github.com/michal-h21/helpers4ht/wiki/tex4ht-tutorial
 # htlatex filename "options for tex4ht.sty" "options for tex4ht" "options for t4ht" "LaTeX options"
 
-html-draft: $(wildcard *.tex) ${PICSbbx}
+# Ubuntu 22.04 ships make4ht v0.3j in texlive-extra-utils. Its --output-dir
+# publishes the finished files but leaves intermediates in the working
+# directory, and it has no --build-dir option. Run from build-html/ and copy
+# the inputs there so LaTeX, Biber, and the image tools can use relative paths.
+${HTMLstaged}: ${HTMLdir}/%: % | ${HTMLdir}/Images
+	$(call COPY,$<,$@)
+
+${HTMLdir}/Images/%.png: Images/%.pdf | ${HTMLdir}/Images
+	XDG_CONFIG_HOME="$(CURDIR)/imagemagick-config" convert "$<" "$@"
+
+html-draft: ${HTMLstaged} ${HTMLassets}
 	@echo Shell is $(SHELL)
-	make4ht --output-dir html --utf8 guide -m draft guide "htFixes" 
-#	make4ht --output-dir html --utf8 guide -m draft guide "htFixes"
+	cd "${HTMLdir}" && make4ht --output-dir ../html --utf8 guide -m draft guide "htFixes"
 
 
 # GZ we don't use the htlatex command script because it does not call biber or makeindex. 
 # guide.mk4 is a config file for Stellarium HTML Guide to be processed by make4ht. See https://github.com/michal-h21/make4ht for details.
 
-guide.html: $(wildcard *.tex) guide.mk4 htFixes.cfg ${PICSbbx}
+${HTMLdir}/guide.html: ${HTMLtex} ${HTMLassets} | ${HTMLstaged}
 	@echo Shell is $(SHELL)
-	${MAKE4HT} --output-dir html --utf8 guide "htFixes" 
+	cd "${HTMLdir}" && ${MAKE4HT} --output-dir ../html --utf8 guide "htFixes"
 #	make4ht --output-dir html --utf8 guide "htFixes" " -cunihtf -utf8"
 #	${HTLATEX} guide "htFixes" " -cunihtf -utf8"
 # Currently, everything after running biber fails. :-(
