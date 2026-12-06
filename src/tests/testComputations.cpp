@@ -870,12 +870,12 @@ void TestComputations::testWrapText()
 	QString filler;
 	for (int i = 0; i < 25; i++)
 		filler.append(QStringLiteral(u"星"));
-		for (const QString& pair : QStringList{QStringLiteral(u"——"), QStringLiteral(u"……")})
-		{
-			const QString pairWrapped = StelUtils::wrapText(filler + QStringLiteral("b") + pair + filler, limit);
-			QVERIFY2(pairWrapped.contains(QStringLiteral("b") + pair), qPrintable(pairWrapped));
-			QVERIFY2(!pairWrapped.contains(QStringLiteral("<br />") + pair), qPrintable(pairWrapped));
-		}
+	for (const QString& pair : QStringList{QStringLiteral(u"——"), QStringLiteral(u"……")})
+	{
+		const QString pairWrapped = StelUtils::wrapText(filler + QStringLiteral("b") + pair + filler, limit);
+		QVERIFY2(pairWrapped.contains(QStringLiteral("b") + pair), qPrintable(pairWrapped));
+		QVERIFY2(!pairWrapped.contains(QStringLiteral("<br />") + pair), qPrintable(pairWrapped));
+	}
 
 	// Characters outside the BMP (emoji, rare ideographs) are stored as a surrogate pair and must
 	// not be torn apart by a line break either.
