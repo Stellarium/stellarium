@@ -6,7 +6,6 @@ I deliberately kept the *code* references accurate (function names, file names, 
 
 ---
 
-```markdown
 # Sky Culture Module — Architecture & Developer Guide
 
 > Stellarium Remote Control · Sky Culture Subsystem  
