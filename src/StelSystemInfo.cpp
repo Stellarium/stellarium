@@ -249,7 +249,7 @@ void printSystemInfo()
 	{
 		cpuOK = true;
 		bool readCpuModel = true;
-		#if defined(__powerpc__) || defined(__powerpc64__)
+		#if defined(__powerpc__) || defined(__powerpc64__) || defined(__e2k__)
 		bool readClock = true;
 		#endif
 		while(!infoFile.peek(1).isEmpty())
@@ -282,6 +282,14 @@ void printSystemInfo()
 			{
 				vendor = line.split(":").last().trimmed();
 				readVendorId = true;
+			}
+			#endif
+			#if defined(__e2k__)
+			if (line.startsWith("cpu MHz", Qt::CaseInsensitive) && readClock)
+			{
+				double frequency = line.split(":").last().trimmed().toDouble();
+				freq = QString("%1 MHz").arg(QString::number(qRound(frequency)));
+				readClock = false;
 			}
 			#endif
 			#if defined(__aarch64__) || defined(__arm__)
