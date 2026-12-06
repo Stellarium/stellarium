@@ -875,6 +875,10 @@ void TestConversions::testHoursToHMSStr()
 	data << "0h00m59.0s"	<< 0.016389;
 	data << "0h59m59.0s"	<< 0.999722;
 	data << "3h59m59.0s"	<< 3.999722;
+	data << "0h59m59.9s"	<< 0.999978;
+	data << "-0h30m00.0s"	<< -0.5;
+	data << "-0h00m30.0s"	<< -0.008333;
+	data << "-1h30m00.0s"	<< -1.5;
 
 	while (data.count() >= 2)
 	{
@@ -903,6 +907,8 @@ void TestConversions::testHoursToHMSStrLowPrecision()
 	data << "4h00m"	<< 3.999722;
 	data << "13h00m"	<< 12.9997;
 	data << "24h00m"	<< 23.999736;
+	data << "-0h30m"	<< -0.5;
+	data << "-1h00m"	<< -0.9999;
 
 	while (data.count() >= 2)
 	{
