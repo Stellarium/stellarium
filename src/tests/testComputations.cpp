@@ -850,17 +850,17 @@ void TestComputations::testWrapText()
 	         QStringLiteral("<br />abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuv"));
 
 	// Text which fits is not touched at all.
-	QCOMPARE(StelUtils::wrapText(QStringLiteral("北斗七星"), limit), QStringLiteral("北斗七星"));
+	QCOMPARE(StelUtils::wrapText(QStringLiteral(u"北斗七星"), limit), QStringLiteral(u"北斗七星"));
 
 	// CJK text contains no spaces, so it must be broken between characters.
-	const QString zh = QStringLiteral("猎户座腰带处的三颗恒星。该名称与“al-Jawza北角”、“al-Jawza南角”等星名皆源自沙特阿拉伯西部地区，被红海渔民广泛使用。");
+	const QString zh = QStringLiteral(u"猎户座腰带处的三颗恒星。该名称与“al-Jawza北角”、“al-Jawza南角”等星名皆源自沙特阿拉伯西部地区，被红海渔民广泛使用。");
 	QCOMPARE(StelUtils::wrapText(zh, limit),
-	         QStringLiteral("猎户座腰带处的三颗恒星。该名称与“al-Jawza北角”、“al-<br />Jawza南角”等星名皆源自沙特阿拉伯西部地区，被红海渔民<br />广泛使用。"));
+	         QStringLiteral(u"猎户座腰带处的三颗恒星。该名称与“al-Jawza北角”、“al-<br />Jawza南角”等星名皆源自沙特阿拉伯西部地区，被红海渔民<br />广泛使用。"));
 
 	// HTML markup must survive line breaking.
-	const QString html = QStringLiteral("<p>猎户座是最容易辨认的星座之一，<em>腰带三星</em>几乎排成一条直线，冬季夜空中非常醒目。</p>");
+	const QString html = QStringLiteral(u"<p>猎户座是最容易辨认的星座之一，<em>腰带三星</em>几乎排成一条直线，冬季夜空中非常醒目。</p>");
 	const QString wrapped = StelUtils::wrapText(html, limit);
-	QVERIFY2(wrapped.contains(QStringLiteral("<em>腰带三星</em>")), qPrintable(wrapped));
+	QVERIFY2(wrapped.contains(QStringLiteral(u"<em>腰带三星</em>")), qPrintable(wrapped));
 	QVERIFY2(wrapped.startsWith(QStringLiteral("<p>")), qPrintable(wrapped));
 	QVERIFY2(wrapped.endsWith(QStringLiteral("</p>")), qPrintable(wrapped));
 
@@ -869,8 +869,8 @@ void TestComputations::testWrapText()
 	// the second mark of the pair across the line width.
 	QString filler;
 	for (int i = 0; i < 25; i++)
-		filler.append(QStringLiteral("星"));
-		for (const QString& pair : QStringList{QStringLiteral("——"), QStringLiteral("……")})
+		filler.append(QStringLiteral(u"星"));
+		for (const QString& pair : QStringList{QStringLiteral(u"——"), QStringLiteral(u"……")})
 		{
 			const QString pairWrapped = StelUtils::wrapText(filler + QStringLiteral("b") + pair + filler, limit);
 			QVERIFY2(pairWrapped.contains(QStringLiteral("b") + pair), qPrintable(pairWrapped));
@@ -892,7 +892,7 @@ void TestComputations::testWrapText()
 	{
 		QVERIFY2(visibleColumns(line) <= limit + 2,
 		         qPrintable(QStringLiteral("%1 columns in %2").arg(visibleColumns(line)).arg(line)));
-		QVERIFY2(!QStringLiteral("。，、；：？！）").contains(firstVisibleChar(line)), qPrintable(line));
+		QVERIFY2(!QStringLiteral(u"。，、；：？！）").contains(firstVisibleChar(line)), qPrintable(line));
 	}
 }
 
