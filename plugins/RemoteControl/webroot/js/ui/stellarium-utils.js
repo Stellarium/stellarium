@@ -544,63 +544,120 @@ define(["jquery", "api/remotecontrol", "api/viewcontrol", "api/actions", "api/pr
 		}
 
 		/**
-		 * Navigates to a zodiac sign (constellation) with customizable FOV.
+		 * Navigate to a zodiac sign by focusing on its ecliptic longitude.
 		 * 
-		 * CRITICAL: This function now accepts an optional signId parameter
-		 * which is used for the objectSelected event. This enables proper
-		 * synchronization with both button and table interfaces.
+		 * Zodiac signs are NOT constellations — they are equal divisions of the
+		 * ecliptic. Using the `target` parameter would incorrectly match the
+		 * same-named constellation, so we compute the J2000 position of the
+		 * sign's midpoint and pass it via `position` instead.
 		 * 
-		 * The signId can be:
-		 * - Composite ID like "zodiac_modern_0" (from enhanced skyculture.js)
-		 * - Simple ID like "aries" (legacy format)
-		 * - undefined (when called with name only)
-		 * - Any other identifier that should be passed through the event
+		 * IMPORTANT: `position` must be sent as a NAMED parameter whose value
+		 * is a JSON array of 3 doubles. The correct form-urlencoded body is:
 		 * 
-		 * Flow:
-		 * 1. Clear any existing selection
-		 * 2. Center view on the zodiac sign by its English name
-		 * 3. Zoom to optimal FOV (customizable from UI, default: 40 degrees)
-		 * 4. Emit objectSelected event with the provided signId
-		 * 5. Both button and table UIs update based on this event
+		 *     position=[x,y,z]
 		 * 
-		 * @param {string} signName - Name of the zodiac sign (English name preferred)
-		 * @param {string} signId - Unique identifier (composite ID like "zodiac_modern_0") - OPTIONAL
-		 * @param {number} zoomFov - Zoom FOV (optional, default: 40)
-		 * @param {function} callback - Optional callback after navigation
+		 * Sending a bare array or a JSON object `{position:[...]}` will be
+		 * silently ignored by the server, and the legacy target-based lookup
+		 * will run instead — which is exactly the bug we are fixing.
+		 * 
+		 * @param {string} signName        - Display name (for logging/events)
+		 * @param {string} signId          - Composite ID
+		 * @param {number} zodiacLongitude - Ecliptic longitude in degrees (0–360)
+		 * @param {number} [zoomFov]       - Optional FOV to zoom to after focus
+		 * @returns {Promise}
 		 */
-		function goToZodiacSign(signName, signId, zoomFov, callback) {
-				// Handle optional parameters
-				if (typeof signId === 'function') {
-						callback = signId;
-						signId = null;
-						zoomFov = 40;
-				} else if (typeof zoomFov === 'function') {
-						callback = zoomFov;
-						zoomFov = 40;
-				} else if (typeof signId === 'number') {
-						zoomFov = signId;
-						signId = null;
+		function goToZodiacSign(signName, signId, zodiacLongitude, zoomFov) {
+				// -----------------------------------------------------------------
+				// Guard: if longitude is missing, fall back to legacy behavior.
+				// (This should not happen for cultures that define `zodiac`.)
+				// -----------------------------------------------------------------
+				if (typeof zodiacLongitude !== 'number' || isNaN(zodiacLongitude)) {
+						console.warn('[stellarium-utils] goToZodiacSign: missing zodiacLongitude, falling back to target');
+						return goToObject(signName, zoomFov, 'zodiac');
 				}
-				
-				zoomFov = zoomFov || 40;
-				
-				console.log("[StelUtils] goToZodiacSign called with:", {
-						signName: signName,
-						signId: signId,
-						zoomFov: zoomFov
+
+				// -----------------------------------------------------------------
+				// Compute the J2000 unit vector for the sign's midpoint.
+				// -----------------------------------------------------------------
+				var position = eclipticToJ2000Vector(zodiacLongitude, 0);
+
+				// -----------------------------------------------------------------
+				// Send `position` as a NAMED parameter (form-urlencoded).
+				// The server expects the value to be a JSON array of 3 doubles.
+				// -----------------------------------------------------------------
+				var focusPromise = $.ajax({
+						url: '/api/main/focus',
+						method: 'POST',
+						data: {
+								position: JSON.stringify(position)   // e.g. "position=[0.933,0.357,0.035]"
+						}
+						// Default contentType is application/x-www-form-urlencoded — correct.
 				});
-				
-				// Clear any existing selection to prevent view conflicts
-				clearSelection();
-				
-				setTimeout(function() {
-						// Center and zoom to the zodiac sign
-						// Use signName for navigation, signId for the emitted event
-						centerAndZoom(signName, zoomFov, 2, signId || signName, "zodiac", callback);
-						
-						// Show notification to user
-						showNotification(rc.tr("Center on zodiac sign: ") + signName + " (FOV: " + zoomFov + "°)");
-				}, 50);
+
+				// -----------------------------------------------------------------
+				// Optionally zoom to the requested FOV after focusing.
+				// `mode` has no effect when `position` is used, so we set FOV
+				// explicitly via /api/main/fov.
+				// -----------------------------------------------------------------
+				if (typeof zoomFov === 'number' && zoomFov > 0) {
+						focusPromise = focusPromise.then(function() {
+								return $.ajax({
+										url: '/api/main/fov',
+										method: 'POST',
+										data: { fov: zoomFov }
+								});
+						});
+				}
+
+				// -----------------------------------------------------------------
+				// Emit event for UI sync (same contract as other goTo* functions).
+				// -----------------------------------------------------------------
+				return focusPromise.then(function() {
+						$(document).trigger('objectSelected', {
+								name: signName,
+								id:   signId,
+								type: 'zodiac'
+						});
+				}).catch(function(err) {
+						console.error('[stellarium-utils] goToZodiacSign failed:', err);
+				});
+		}
+
+		/**
+		 * Convert ecliptic coordinates (λ, β) to a J2000 unit vector.
+		 * 
+		 * Uses the obliquity of the ecliptic at J2000 (ε ≈ 23.4392911°).
+		 * The result is a unit vector, suitable for the `position` parameter
+		 * of /api/main/focus.
+		 * 
+		 * @param {number} lambdaDeg - Ecliptic longitude in degrees (0–360)
+		 * @param {number} betaDeg   - Ecliptic latitude in degrees (default 0)
+		 * @returns {Array<number>} [x, y, z] unit vector in J2000 frame
+		 */
+		function eclipticToJ2000Vector(lambdaDeg, betaDeg) {
+				var lambda = lambdaDeg * Math.PI / 180;
+				var beta   = (betaDeg || 0) * Math.PI / 180;
+				var eps    = 23.4392911 * Math.PI / 180;   // obliquity of the ecliptic (J2000)
+
+				// Spherical (ecliptic) → Cartesian (ecliptic)
+				var xEcl = Math.cos(beta) * Math.cos(lambda);
+				var yEcl = Math.cos(beta) * Math.sin(lambda);
+				var zEcl = Math.sin(beta);
+
+				// Rotate around X axis by +eps to get equatorial J2000
+				var x = xEcl;
+				var y = yEcl * Math.cos(eps) - zEcl * Math.sin(eps);
+				var z = yEcl * Math.sin(eps) + zEcl * Math.cos(eps);
+
+				// Normalize (defensive: should already be unit length)
+				var len = Math.sqrt(x * x + y * y + z * z);
+				if (len > 0 && Math.abs(len - 1) > 1e-9) {
+						x /= len;
+						y /= len;
+						z /= len;
+				}
+
+				return [x, y, z];
 		}
 
 		/**

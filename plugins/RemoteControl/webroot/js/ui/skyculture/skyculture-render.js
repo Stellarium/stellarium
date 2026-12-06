@@ -319,14 +319,17 @@ define(["jquery", "./skyculture-config", "./skyculture-state"],
             var tooltip = (p.type === OBJECT_TYPES.STAR) ?
                 ' title="' + escapeHtml(p.id) + '"' : '';
 
-            html += '<button type="button" class="' + classNames + '"' +
-                ' data-pattern-id="' + escapeHtml(p.id) + '"' +
-                ' data-pattern-name="' + escapeHtml(p.name || '') + '"' +
-                ' data-pattern-type="' + escapeHtml(p.type || type) + '"' +
-                ' data-search-name="' + escapeHtml(p.searchName || p.name || '') + '"' +
-                ' data-display-name="' + escapeHtml(text) + '"' +
-                style + tooltip + '>' +
-                escapeHtml(text) + '</button>';
+						var zodiacAttr = (typeof p.zodiacLongitude === 'number')
+								? ' data-zodiac-longitude="' + p.zodiacLongitude + '"'
+								: '';
+
+						html += '<button type="button" class="' + classNames + '"' +
+								' data-pattern-id="' + escapeHtml(p.id) + '"' +
+								' data-pattern-name="' + escapeHtml(p.name || '') + '"' +
+								' data-pattern-type="' + escapeHtml(p.type || type) + '"' +
+								' data-search-name="' + escapeHtml(p.searchName || p.name || '') + '"' +
+								' data-display-name="' + escapeHtml(text) + '"' +	zodiacAttr + style + tooltip + '>' +
+								escapeHtml(text) + '</button>';
         }
         html += '</div>';
 
@@ -340,6 +343,7 @@ define(["jquery", "./skyculture-config", "./skyculture-state"],
             var patternId   = $btn.data('pattern-id');
             var patternName = $btn.data('pattern-name');
             var searchName  = $btn.data('search-name');
+						var zodiacLon   = $btn.data('zodiac-longitude');
 
             if (onClick) {
                 onClick({
@@ -347,6 +351,7 @@ define(["jquery", "./skyculture-config", "./skyculture-state"],
                     name:       patternName,
                     searchName: searchName,
                     type:       type,
+										zodiacLongitude:  (typeof zodiacLon === 'number') ? zodiacLon : undefined,										
                     $button:    $btn,
                     isActive:   $btn.hasClass('active')
                 });

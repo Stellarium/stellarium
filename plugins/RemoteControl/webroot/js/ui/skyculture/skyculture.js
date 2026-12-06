@@ -315,6 +315,8 @@ define([
             var stars          = Data.extractStars(rawData);
             var artworks       = Data.extractArtwork(rawData, constellations);
 
+						console.log('[SkyCulture] zodiac sample:', zodiac && zodiac[1]);
+						
             // Store original (unfiltered) data
             State.raw.original.constellations = constellations.slice();
             State.raw.original.asterisms      = asterisms.slice();
@@ -1342,23 +1344,30 @@ define([
         });
     }
 
-    /**
-     * Handle click on a zodiac button.
-     */
-    function handleZodiacClick(data) {
-        if (data.isActive) {
-            State.clearSelection();
-            Render.clearAllActiveButtons();
-            stelUtils.clearSelection();
-        } else {
-            State.setSelection(data.name, data.id, 'zodiac');
-            Render.highlightButton(State.raw.ui.containers.zodiac, data.id, data.name);
-            stelUtils.goToZodiacSign(
-                data.searchName || data.name,
-                data.id
-            );
-        }
-    }
+		/**
+		 * Handle click on a zodiac button.
+		 * 
+		 * Zodiac signs are mathematical divisions of the ecliptic, not
+		 * constellations. We pass `zodiacLongitude` (computed in
+		 * skyculture-data.js) to goToZodiacSign so it can focus by J2000
+		 * position instead of by name.
+		 */
+		function handleZodiacClick(data) {
+				if (data.isActive) {
+						State.clearSelection();
+						Render.clearAllActiveButtons();
+						stelUtils.clearSelection();
+				} else {
+						State.setSelection(data.name, data.id, 'zodiac');
+						Render.highlightButton(State.raw.ui.containers.zodiac, data.id, data.name);
+						stelUtils.goToZodiacSign(
+								data.searchName || data.name,
+								data.id,
+								data.zodiacLongitude,        // NEW: ecliptic longitude (0–360)
+								State.raw.fov.zodiac         // optional zoom FOV
+						);
+				}
+		}
 
     /**
      * Render the Lunar Mansions panel.

@@ -199,54 +199,78 @@ define(["./skyculture-config"], function(Config) {
     // ZODIAC
     // =====================================================================
 
-    /**
-     * Extract zodiac signs from culture data.
-     * 
-     * Composite IDs are generated as "zodiac_<cultureId>_<index>" to
-     * prevent partial matching issues (e.g., "zodiac_modern_0" should
-     * not match "zodiac_modern_10").
-     * 
-     * @param {Object} cultureData - Raw index.json data
-     * @param {string} cultureId - Current culture ID
-     * @returns {Array|null} Zodiac pattern objects or null
-     */
-    function extractZodiac(cultureData, cultureId) {
-        if (!cultureData || !cultureData.zodiac ||
-            !cultureData.zodiac.names ||
-            !cultureData.zodiac.names.length) {
-            return null;
-        }
+		/**
+		 * Extract zodiac signs from culture data.
+		 * 
+		 * Each sign is assigned a `zodiacLongitude` (ecliptic longitude in degrees,
+		 * 0–360) computed from the culture's `partitions` declaration. This is
+		 * required for correct navigation: zodiac signs are mathematical divisions
+		 * of the ecliptic, NOT the same-named constellations. Using `position`
+		 * (J2000) instead of `target` avoids the ambiguity where, e.g., "Taurus"
+		 * matches the constellation Taurus instead of the zodiac sign.
+		 * 
+		 * `partitions` is an array, e.g. [12, 3, 2, 5]. The first element is the
+		 * number of zodiac signs (usually 12). Each sign spans 360 / signCount
+		 * degrees; the midpoint of sign i is at (i + 0.5) * span.
+		 * 
+		 * @param {Object} cultureData - Raw index.json data
+		 * @param {string} cultureId - Current culture ID
+		 * @returns {Array|null} Zodiac pattern objects or null
+		 */
+		function extractZodiac(cultureData, cultureId) {
+				if (!cultureData || !cultureData.zodiac ||
+						!cultureData.zodiac.names ||
+						!cultureData.zodiac.names.length) {
+						return null;
+				}
 
-        var patterns  = [];
-        var signs     = cultureData.zodiac.names;
-        var culture   = cultureId || 'unknown';
+				var patterns = [];
+				var signs    = cultureData.zodiac.names;
+				var culture  = cultureId || 'unknown';
 
-        for (var i = 0; i < signs.length; i++) {
-            var sign     = signs[i];
-            var signName = sign.english || sign.native || ('Sign ' + (i + 1));
+				// -----------------------------------------------------------------
+				// Determine the number of main partitions (zodiac signs).
+				// Fall back to signs.length if `partitions` is missing or malformed.
+				// -----------------------------------------------------------------
+				var partitions = cultureData.zodiac.partitions;
+				var signCount  = (Array.isArray(partitions) && partitions.length > 0 &&
+													typeof partitions[0] === 'number' && partitions[0] > 0)
+						? partitions[0]
+						: signs.length;
 
-            // Simple ID for backward compatibility
-            var simpleId = signName.toLowerCase().replace(/\s+/g, '_');
+				// Each sign spans 360 / signCount degrees of ecliptic longitude.
+				var span = 360 / signCount;
 
-            // Composite ID prevents "zodiac_modern_0" matching "zodiac_modern_10"
-            var compositeId = 'zodiac_' + culture + '_' + i;
+				for (var i = 0; i < signs.length; i++) {
+						var sign     = signs[i];
+						var signName = sign.english || sign.native || ('Sign ' + (i + 1));
 
-            patterns.push({
-                id:          compositeId,
-                simpleId:    simpleId,
-                name:        signName,
-                searchName:  signName,
-                type:        Config.OBJECT_TYPES.ZODIAC,
-                englishName: sign.english || null,
-                nativeName:  sign.native  || null,
-                symbol:      sign.symbol  || null,
-                _displayName: signName
-            });
-        }
+						// Simple ID for backward compatibility
+						var simpleId = signName.toLowerCase().replace(/\s+/g, '_');
 
-        return patterns;
-    }
+						// Composite ID prevents "zodiac_modern_0" matching "zodiac_modern_10"
+						var compositeId = 'zodiac_' + culture + '_' + i;
 
+						// Ecliptic longitude of the sign's midpoint (0–360°)
+						var zodiacLongitude = ((i + 0.5) * span) % 360;
+
+						patterns.push({
+								id:              compositeId,
+								simpleId:        simpleId,
+								name:            signName,
+								searchName:      signName,
+								type:            Config.OBJECT_TYPES.ZODIAC,
+								englishName:     sign.english || null,
+								nativeName:      sign.native  || null,
+								symbol:          sign.symbol  || null,
+								zodiacLongitude: zodiacLongitude,   // NEW: for position-based focus
+								zodiacIndex:     i,                 // NEW: useful for debugging
+								_displayName:    signName
+						});
+				}
+
+				return patterns;
+		}
     // =====================================================================
     // LUNAR MANSIONS
     // =====================================================================
