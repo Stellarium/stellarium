@@ -44,8 +44,9 @@ public slots:
 	void saveSunAltitude(double alt);
 	void saveSunAltitudeCrossing(int index);
 	void saveOppositionPlanet(int index);
+	void saveSameAzAltTolerance(double tolerance);
 
-	//! Show or hide the Sun-at-altitude / Opposition group boxes depending on
+	//! Show or hide the Sun-at-altitude / Opposition / Same-azimuth-and-altitude group boxes depending on
 	//! which time step is currently selected in the main ephemeris combo box.
 	//! Call this from AstroCalcDialog whenever the step selection changes, and
 	//! also just before making the dialog visible.
