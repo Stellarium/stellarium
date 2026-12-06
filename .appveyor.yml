@@ -224,7 +224,7 @@ after_test:
   - ps: |
       if($env:USE_EXT_LIBSSL -eq "true") {
         $sslZip = "$env:DL_CACHE\$env:SSL`Win$env:BITS.zip"
-        if(!(Test-Path $sslZip)) { appveyor DownloadFile "https://github.com`Win$env:BITS.zip" -FileName $sslZip }
+        if(!(Test-Path $sslZip)) { appveyor DownloadFile "https://github.com/Stellarium/stellarium-data/releases/download/qt-5.6/$env:SSL`Win$env:BITS.zip" -FileName $sslZip }
         7z e $sslZip -aoa -oc:\stellarium-package\qtstuff\
       }
 #  - if [%PUBLISH_BINARY%]==[true] appveyor DownloadFile https://github.com/Stellarium/stellarium-data/releases/download/translations/translations.zip -FileName c:\translations.zip
