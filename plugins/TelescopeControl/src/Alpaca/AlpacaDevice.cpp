@@ -58,6 +58,8 @@ AlpacaDevice::AlpacaDevice(const QString& host, int port, int deviceNumber, QObj
 	connect(&mPollTimer, &QTimer::timeout, this, &AlpacaDevice::poll);
 	mReconnectTimer.setInterval(DEFAULT_RECONNECT_INTERVAL_MS);
 	connect(&mReconnectTimer, &QTimer::timeout, this, [this]() {
+		if (mConnecting)
+			return; // the previous attempt is still running (slow link); don't pile up a second one
 		qCDebug(Telescopes) << "Alpaca: reconnecting to" << mHost << mPort << mDeviceNumber;
 		connectSequence();
 	});

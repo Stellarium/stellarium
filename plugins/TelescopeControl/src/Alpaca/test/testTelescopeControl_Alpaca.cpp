@@ -250,6 +250,25 @@ void TestTelescopeControl_Alpaca::reconnectsAfterHubRestart()
 	QVERIFY(updated.wait(WAIT_MS)); // polling resumed
 }
 
+void TestTelescopeControl_Alpaca::doesNotOverlapReconnectAttempts()
+{
+	// A connect sequence on a slow link can take longer than the retry interval;
+	// the retry timer must not start a second sequence while one is still running.
+	FakeAlpacaServer server;
+	QScopedPointer<AlpacaDevice> dev(makeDevice(server));
+	dev->setReconnectInterval(20);
+	QSignalSpy updated(dev.data(), &AlpacaDevice::stateUpdated);
+	dev->start(50);
+	QVERIFY(updated.wait(WAIT_MS));
+
+	server.responseDelayMs = 50; // each step of the connect sequence now takes 50 ms
+	server.props["connected"] = false; // hub restarted
+	QTRY_VERIFY_WITH_TIMEOUT(!dev->isOnline(), WAIT_MS);
+	QTRY_VERIFY_WITH_TIMEOUT(dev->isOnline(), WAIT_MS);
+	QTest::qWait(200); // let any overlapping sequence finish
+	QCOMPARE(server.count("PUT", "connected"), 1);
+}
+
 void TestTelescopeControl_Alpaca::keepsRetryingWhileHubIsUnreachable()
 {
 	FakeAlpacaServer server;

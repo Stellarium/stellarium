@@ -52,6 +52,7 @@ private slots:
 
 	// Outages and reconnecting
 	void reconnectsAfterHubRestart();
+	void doesNotOverlapReconnectAttempts();
 	void keepsRetryingWhileHubIsUnreachable();
 	void retriesWhenHubIsUnreachableAtStartup();
 	void reprobesDeviceStateOnReconnect();
