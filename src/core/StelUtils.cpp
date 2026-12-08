@@ -3449,5 +3449,52 @@ double sunVisibilityDueToMoon(const double sunAngularRadius, const double moonAn
 	return visibleSolidAngleOfSun(sunAngularRadius, moonAngularRadius, angleBetweenSunAndMoon)/(M_PI*sqr(sunAngularRadius));
 }
 
+QList<double> findSameSkyPosition(const std::function<Vec3d(double)>& directionAt, const Vec3d& target,
+				  const double startJD, const double endJD, const double tolerance)
+{
+	QList<double> result;
+	if (endJD <= startJD)
+		return result;
+
+	auto wrapAngle = [](double a) { return std::remainder(a, 2.*M_PI); }; // to [-pi, pi]
+	// Angle between the hour circles of the object and of the target
+	const double targetPhase = std::atan2(target[1], target[0]);
+	auto phaseOffset = [&](const Vec3d& v) { return wrapAngle(std::atan2(v[1], v[0]) - targetPhase); };
+
+	// Rate of change of that angle (about -2pi per day on Earth; positive for planets with retrograde rotation)
+	// and the resulting length of the object's diurnal cycle
+	const double step = 0.01; // days
+	const double rate = wrapAngle(phaseOffset(directionAt(startJD + step)) - phaseOffset(directionAt(startJD))) / step; // rad/day
+	if (std::fabs(rate) < 1.e-6) // rad/day, i.e. less than one turn in ~17000 years
+		return result; // no diurnal motion
+	const double period = 2.*M_PI / std::fabs(rate);
+
+	// Each pass solves for the crossing nearest to t with Newton's method, then moves on by one cycle.
+	double t = startJD;
+	while (t < endJD + 0.5 * period)
+	{
+		double jd = t;
+		Vec3d v;
+		bool converged = false;
+		for (int i = 0; i < 10 && !converged; i++)
+		{
+			v = directionAt(jd);
+			const double dt = -phaseOffset(v) / rate;
+			jd += dt;
+			converged = std::fabs(dt) < 1.e-6; // days (~0.1 s)
+		}
+		if (!converged)
+		{
+			t += period; // e.g. object near the celestial pole: skip this cycle
+			continue;
+		}
+		const bool newCrossing = result.isEmpty() || jd - result.last() > 0.5 * period;
+		if (newCrossing && startJD <= jd && jd <= endJD && v.angle(target) <= tolerance)
+			result.append(jd);
+		t = jd + period; // the nearest crossing is at most half a cycle before t, so t always moves forward
+	}
+	return result;
+}
+
 } // end of the StelUtils namespace
 

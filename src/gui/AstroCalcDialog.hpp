@@ -281,6 +281,9 @@ public:
 	static constexpr int EphemerisTimeStepSunAtAltitude = 41;
 	//! Special time step mode: place markers at each opposition of a selected outer planet
 	static constexpr int EphemerisTimeStepOpposition = 42;
+	//! Special time step mode: place markers at the moments when the object is at the same azimuth and
+	//! altitude as at the current date and time (within a tolerance)
+	static constexpr int EphemerisTimeStepSameAzAlt = 46;
 
 	AstroCalcDialog(QObject* parent);
 	~AstroCalcDialog() override;

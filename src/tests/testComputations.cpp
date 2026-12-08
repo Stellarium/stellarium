@@ -914,3 +914,94 @@ void TestComputations::testIsWithin()
 	QVERIFY2( StelUtils::isWithin(j, j, k), qPrintable(QString("%1 in [%2, %3]")
 		.arg(QString::number(j,'f',3), QString::number(j,'f',3), QString::number(k,'f',3))));
 }
+
+namespace
+{
+//! Check StelUtils::findSameSkyPosition() on a synthetic sky: the object's hour angle grows linearly
+//! (one turn every periodDays, backwards if periodDays < 0) and its declination follows decAt().
+//! The object then returns to the target's hour angle exactly at tRef + k*|periodDays|, and its distance from
+//! the target there is |dec - decRef|, which gives the expected result independently of the search.
+//! The matches found are returned in @p found.
+void checkSameSkyPosition(double periodDays, const std::function<double(double)>& decAt,
+			  double tRef, double startJD, double endJD, double tolerance, QList<double>& found)
+{
+	int calls = 0;
+	auto directionAt = [&](double t) {
+		++calls;
+		const double hourAngle = 2.*M_PI * t / periodDays;
+		Vec3d v;
+		StelUtils::spheToRect(-hourAngle, decAt(t), v); // longitude in this frame is minus the hour angle
+		return v;
+	};
+	found = StelUtils::findSameSkyPosition(directionAt, directionAt(tRef), startJD, endJD, tolerance);
+
+	const double period = std::fabs(periodDays);
+	// A match must be within ~9 s of the exact crossing: much looser than the search's own convergence
+	// (1e-6 day), much tighter than the time between crossings.
+	const double matchTimeTolerance = 1e-4; // days
+	// Margin for rounding when comparing a separation with the tolerance (~0.2 arcsec)
+	const double angleMargin = 1e-6; // radians
+	auto isFound = [&found, matchTimeTolerance](double t) {
+		for (const double jd : found)
+			if (std::fabs(jd - t) < matchTimeTolerance)
+				return true;
+		return false;
+	};
+	int expectedCount = 0;
+	for (double t = tRef + std::ceil((startJD - tRef) / period) * period; t <= endJD; t += period)
+	{
+		const double separation = std::fabs(decAt(t) - decAt(tRef));
+		if (separation <= tolerance - angleMargin)
+		{
+			expectedCount++;
+			QVERIFY2(isFound(t), qPrintable(QString("missing match at t=%1 (separation %2 deg)").arg(t, 0, 'f', 5).arg(separation * M_180_PI)));
+		}
+	}
+	for (const double jd : found)
+	{
+		const double k = std::round((jd - tRef) / period);
+		QVERIFY2(std::fabs(jd - (tRef + k * period)) < matchTimeTolerance, qPrintable(QString("t=%1 is not at the target's hour angle").arg(jd, 0, 'f', 5)));
+		QVERIFY2(std::fabs(decAt(jd) - decAt(tRef)) <= tolerance + angleMargin, qPrintable(QString("t=%1 is outside the tolerance").arg(jd, 0, 'f', 5)));
+	}
+	QVERIFY2(found.size() >= expectedCount, qPrintable(QString("%1 matches found, %2 expected").arg(found.size()).arg(expectedCount)));
+	// Efficiency: one period after a crossing is already close to the next one, so each diurnal cycle takes
+	// 1-2 evaluations (1.0-1.1 in these cases). The bound of 6 leaves a margin and still fails for a search
+	// that samples the interval in small steps (hundreds of evaluations per cycle).
+	const double cycles = (endJD - startJD) / period + 2.;
+	QVERIFY2(calls <= 6 * cycles, qPrintable(QString("%1 evaluations for %2 cycles").arg(calls).arg(cycles, 0, 'f', 1)));
+}
+}
+
+void TestComputations::testFindSameSkyPosition()
+{
+	const double tolerance = 0.5 * M_PI_180;
+	QList<double> found;
+
+	// Sun-like: one turn per day, declination over a year. Searching the year before the reference moment
+	// finds matches near it and near its mirror date on the other side of the solstice.
+	// Declination: obliquity 23.44 deg, March equinox on day 80, tropical year 365.2422 days.
+	// tRef is ~12 August of the second year, as in the eclipse example of issue #4952.
+	auto sunDec = [](double t) { return 23.44 * M_PI_180 * std::sin(2.*M_PI * (t - 80.) / 365.2422); };
+	const double tRef = 589.81;
+	checkSameSkyPosition(1., sunDec, tRef, tRef - 365.25, tRef + 1., tolerance, found);
+	const QList<double> sunMatches = found;
+	QVERIFY(std::any_of(sunMatches.cbegin(), sunMatches.cend(), [&](double t) { return std::fabs(t - tRef) < 1e-4; })); // the reference moment itself
+	QVERIFY(std::any_of(sunMatches.cbegin(), sunMatches.cend(), [&](double t) { return tRef - t > 30.; })); // the mirror date
+	// Start time where the measured rate straddles the +-180 degree wrap (half a turn from the target's hour angle)
+	checkSameSkyPosition(1., sunDec, tRef, tRef - 29.5025, tRef + 1., tolerance, found);
+
+	// Moon-like: returns to the same hour angle every ~1.035 days (synodic month 29.530589 days);
+	// declination up to 28.5 deg, period of a draconic month (27.2122 days)
+	const double lunarDay = 1. / (1. - 1. / 29.530589);
+	auto moonDec = [](double t) { return 28.5 * M_PI_180 * std::sin(2.*M_PI * t / 27.2122); };
+	checkSameSkyPosition(lunarDay, moonDec, 1000.37, 900., 1100., 1. * M_PI_180, found);
+
+	// Planet with retrograde rotation (hour angle decreasing), e.g. an observer on Venus
+	auto slowDec = [](double t) { return 0.3 * std::sin(2.*M_PI * t / 1000.); };
+	checkSameSkyPosition(-116.75, slowDec, 3000., 0., 6000., 2. * M_PI_180, found);
+	// Short cycle (e.g. a planet seen from Mercury): no crossing may be skipped
+	checkSameSkyPosition(58.65, slowDec, 3000., 0., 2000., 2. * M_PI_180, found);
+
+	// Empty interval
+	QVERIFY(StelUtils::findSameSkyPosition([](double) { return Vec3d(1., 0., 0.); }, Vec3d(1., 0., 0.), 10., 5., tolerance).isEmpty());
+}

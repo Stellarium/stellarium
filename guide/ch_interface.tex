@@ -1407,6 +1407,15 @@ Fig.~\ref{fig:gui:AstroCalc:Ephemeris:PlanetOpposition}.
 It is only applicable for the outer planets, i.e. Mars through Neptune. The computation is quite intense, so showing 
 e.g. Neptune oppositions throughout its 165 year orbit might take a while if you're on a weak system.
 
+The time step \newFeature{26.4} \emph{Same azimuth and altitude} lists the moments when the object is at the same azimuth
+and altitude as at the current date and time. This helps to check in advance whether an event, e.g.\ a solar eclipse,
+can be seen from a particular spot: on any of these dates you can go there and see whether the object is hidden by
+buildings or terrain. Set the current date and time to the event, then choose the date range to search, e.g.\ the year
+before the event. The tolerance, i.e.\ the largest accepted distance from the current position, is set in the
+\guibutton[0.6]{0.1}{uibtTime.png}~\emph{Custom interval} window. For the Sun, the matches come in two groups per year
+of a few consecutive days each, one on each side of the solstice; those on the other side happen at a different time of day.
+Draw the ephemeris in horizontal coordinates to see the azimuth and altitude of each match.
+
 \subsection{The ``Risings, Transits, and Settings'' (RTS) Tab}
 \label{sec:gui:AstroCalc:RTS}
 
