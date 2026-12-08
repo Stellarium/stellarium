@@ -101,7 +101,7 @@ Yuyu is a freshwater crab. In Bali, yuyu can be found in rice fields. However, y
 
 ##### A Dog
 
-Asu is a dog. It is not a usual dog, but Balinese dog. Balinese dogs are Proto-dogs or street dogs.
+Asu is a dog. It is not an ordinary dog, but a Balinese dog (proto-dog). Balinese dogs are Proto-dogs or street dogs.
 
 <img width="255" src="illustrations/descr_pics/A_Po.png"/>
 
@@ -119,13 +119,13 @@ Sidamalung is a pig or wild boar. Pigs are animals that are almost always presen
 
 ##### Tears (Mourning the Dead)
 
-Tangis is tears of mourning person because a loved one died.
+Tangis refers to someone shedding tears because they are grieving (because someone has died).
 
 <img width="255" src="illustrations/descr_pics/Bu_U.png"/>
 
 ##### Elephantfish
 
-Gajahmina is an elephantfish. A sea-creature that has elephant head and fish body. It is a supranatural creature and helps the inhabitants. 
+Gajahmina is an elephantfish. It is a supernatural sea creature with an elephant’s head and a fish’s body.
 
 <img width="255" src="illustrations/descr_pics/Bu_Pa.png"/>
 
@@ -137,7 +137,7 @@ Lumbung is a granary or paddy storage. Lumbung is considered sacred by the Balin
 
 ##### Star
 
-Kartika is a star and also referring to Vedic Nakṣatra Kṛttika (Krittika).
+Kartika is a star and also refers to Vedic Nakṣatra Kṛttika (Krittika).
 
 <img width="255" src="illustrations/descr_pics/Bu_Wa.png"/>
 
@@ -155,7 +155,7 @@ Sangkatikěl is a broken hoe.
 
 ##### Error Measurement
 
-Salah Ukur is an error measurement. The man with keris tries to fight a big animal. The unbalance of the human size and the big animal stands for this lintang. 
+Salah Ukur is an measurement error. The man with keris tries to fight a big animal. The unbalance of the human size and the big animal stands for this lintang. 
 
 <img width="255" src="illustrations/descr_pics/Wra_Pa.png"/>
 
