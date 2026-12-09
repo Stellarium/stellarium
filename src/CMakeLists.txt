@@ -588,7 +588,7 @@ ENDIF()
 
 IF(WIN32 AND NOT MSVC)
      # explicit link to wbemuuid for mingw setup, otherwise CLSID_WbemLocator and IID_IWbemLocator are undefined.
-     SET(STELMAIN_DEPS ${STELMAIN_DEPS} wbemuuid)
+     SET(STELMAIN_DEPS ${STELMAIN_DEPS} wbemuuid ole32 oleaut32 dxgi)
 ENDIF()
 
 IF(ANDROID)
