@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: stellarium@googlegroups.com\n"
-"POT-Creation-Date: 2026-09-07 19:13+0700\n"
+"POT-Creation-Date: 2026-12-10 22:15+0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -30,16 +30,20 @@ msgid "Error sending action '%1' to server: "
 msgstr ""
 
 #: plugins/RemoteControl/webroot/js/api/location.js:33
-#: plugins/RemoteControl/webroot/js/api/location.js:61
+#: plugins/RemoteControl/webroot/js/api/location.js:76
 #: plugins/RemoteControl/webroot/js/api/search.js:381
 msgid "Error performing search"
 msgstr ""
 
-#: plugins/RemoteControl/webroot/js/api/location.js:125
+#: plugins/RemoteControl/webroot/js/api/location.js:157
+msgid "Could not retrieve location list"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/api/location.js:196
 msgid "Could not retrieve region list"
 msgstr ""
 
-#: plugins/RemoteControl/webroot/js/api/location.js:138
+#: plugins/RemoteControl/webroot/js/api/location.js:220
 msgid "Could not retrieve planet list"
 msgstr ""
 
@@ -47,12 +51,12 @@ msgstr ""
 msgid "Could not retrieve property list"
 msgstr ""
 
-#: plugins/RemoteControl/webroot/js/api/properties.js:89
-#: plugins/RemoteControl/webroot/js/api/properties.js:110
+#: plugins/RemoteControl/webroot/js/api/properties.js:96
+#: plugins/RemoteControl/webroot/js/api/properties.js:117
 msgid "Property '%1' not accepted by server: "
 msgstr ""
 
-#: plugins/RemoteControl/webroot/js/api/properties.js:96
+#: plugins/RemoteControl/webroot/js/api/properties.js:103
 msgid "Error sending property '%1' to server: "
 msgstr ""
 
@@ -101,6 +105,14 @@ msgstr ""
 msgid "Could not retrieve landscape list"
 msgstr ""
 
+#: plugins/RemoteControl/webroot/js/plugins/archaeolines.js:138
+msgid "No object selected. Please select an object in Stellarium first."
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/plugins/archaeolines.js:148
+msgid "Could not extract the requested coordinate from the selected object."
+msgstr ""
+
 #: plugins/RemoteControl/webroot/js/plugins/scenery3d.js:22
 #: plugins/RemoteControl/webroot/js/ui/scripts.js:242
 msgid "-none-"
@@ -137,18 +149,18 @@ msgid "Input did not match any item"
 msgstr ""
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:597
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1820
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1819
 msgid "No action"
 msgstr ""
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:710
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2065
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2072
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2092
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2299
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2064
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2071
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2091
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2298
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2405
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2406
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2407
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2408
 msgid "No controller connected"
 msgstr ""
 
@@ -212,195 +224,200 @@ msgstr ""
 msgid "slow"
 msgstr ""
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1543
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1542
 msgid "Connected"
 msgstr ""
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1544
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1543
 msgid "Disconnected"
 msgstr ""
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1579
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1578
 msgid "No devices connected"
 msgstr ""
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1778
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1777
 msgid "Connect a controller to customize buttons"
 msgstr ""
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1848
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1847
 msgid "Button %1 mapped to %2"
 msgstr ""
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1879
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1878
 msgid "Please connect a controller first"
 msgstr ""
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1893
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1892
 msgid "Calibrating..."
 msgstr ""
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1894
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1893
 msgid "Move both joysticks in circles, then press any button to finish"
 msgstr ""
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1943
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1949
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1975
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1942
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1948
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1974
 msgid "Calibrate"
 msgstr ""
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1976
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1975
 msgid "Calibration complete! "
 msgstr ""
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1976
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1975
 msgid " samples collected."
 msgstr ""
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1986
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1985
 msgid "Calibrating... Collected %1 samples"
 msgstr ""
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1988
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1987
 msgid "Move joysticks in circles, press any button to finish"
 msgstr ""
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1994
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1993
 msgid "Left X offset:"
 msgstr ""
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1995
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1994
 msgid "Left Y offset:"
 msgstr ""
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1996
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1995
 msgid "Right X offset:"
 msgstr ""
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1997
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1996
 msgid "Right Y offset:"
 msgstr ""
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2001
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2000
 msgid "Not calibrated"
 msgstr ""
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2014
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2013
 msgid "Calibration reset for "
 msgstr ""
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2063
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2062
 msgid "Button mappings reset to defaults for "
 msgstr ""
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2086
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2085
 msgid "Profile exported: "
 msgstr ""
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2103
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2102
 msgid "Profile imported successfully for "
 msgstr ""
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2105
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2104
 msgid "Failed to import profile"
 msgstr ""
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2109
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2108
 msgid "Invalid profile file"
 msgstr ""
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2183
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2277
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2182
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2276
 msgid "Vibration feedback enabled"
 msgstr ""
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2297
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2182
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2276
+msgid "Vibration feedback disabled"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2296
 msgid "Button mappings saved for "
 msgstr ""
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2321
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2320
 msgid "Scanning..."
 msgstr ""
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2351
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2356
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2350
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2355
 msgid "Found "
 msgstr ""
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2351
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2356
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2350
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2355
 msgid " controller(s)"
 msgstr ""
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2358
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2357
 msgid "No controllers found. Please connect a controller and try again."
 msgstr ""
 
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2413
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2414
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2415
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2416
 msgid "Controller data not available"
 msgstr ""
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2434
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2433
 msgid "No button data available"
 msgstr ""
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2470
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2469
 msgid "No axis data available"
 msgstr ""
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2476
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2475
 msgid "Left X"
 msgstr ""
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2477
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2476
 msgid "Left Y"
 msgstr ""
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2478
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2477
 msgid "Right X"
 msgstr ""
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2479
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2478
 msgid "Right Y"
 msgstr ""
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2480
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2479
 msgid "L2 Trigger"
 msgstr ""
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2481
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2480
 msgid "R2 Trigger"
 msgstr ""
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2520
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2519
 msgid "Device Name"
 msgstr ""
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2521
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2520
 msgid "Vendor/Product ID"
 msgstr ""
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2522
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2521
 msgid "Button Count"
 msgstr ""
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2523
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2522
 msgid "Axis Count"
 msgstr ""
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2524
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2523
 msgid "Operating System"
 msgstr ""
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2525
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2524
 msgid "Browser"
 msgstr ""
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2529
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2532
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2528
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2531
 msgid "Note"
 msgstr ""
 
@@ -432,99 +449,657 @@ msgstr ""
 msgid "No current selection"
 msgstr ""
 
-#: plugins/RemoteControl/webroot/js/ui/skyculture.js:515
-msgid "No data available"
-msgstr ""
-
-#: plugins/RemoteControl/webroot/js/ui/skyculture.js:517
-#: plugins/RemoteControl/webroot/js/ui/skyculture.js:964
-msgid "No constellations available for this culture"
-msgstr ""
-
-#: plugins/RemoteControl/webroot/js/ui/skyculture.js:519
-#: plugins/RemoteControl/webroot/js/ui/skyculture.js:993
-msgid "No asterisms available for this culture"
-msgstr ""
-
-#: plugins/RemoteControl/webroot/js/ui/skyculture.js:521
-msgid "No zodiac data available for this culture"
-msgstr ""
-
-#: plugins/RemoteControl/webroot/js/ui/skyculture.js:523
-msgid "No lunar mansions data available for this culture"
-msgstr ""
-
-#: plugins/RemoteControl/webroot/js/ui/skyculture.js:525
-msgid "No star name data available for this culture"
-msgstr ""
-
-#: plugins/RemoteControl/webroot/js/ui/skyculture.js:1022
-msgid "No zodiac signs available for this culture"
-msgstr ""
-
-#: plugins/RemoteControl/webroot/js/ui/skyculture.js:1049
-msgid "No lunar mansions available for this culture"
-msgstr ""
-
-#: plugins/RemoteControl/webroot/js/ui/skyculture.js:1075
-msgid "No star names available for this culture"
-msgstr ""
-
-#: plugins/RemoteControl/webroot/js/ui/skyculture.js:1119
-msgid "Loading constellations..."
-msgstr ""
-
-#: plugins/RemoteControl/webroot/js/ui/skyculture.js:1123
-msgid "Loading asterisms..."
-msgstr ""
-
-#: plugins/RemoteControl/webroot/js/ui/skyculture.js:1127
-msgid "Loading zodiac signs..."
-msgstr ""
-
-#: plugins/RemoteControl/webroot/js/ui/skyculture.js:1131
-msgid "Loading lunar mansions..."
-msgstr ""
-
-#: plugins/RemoteControl/webroot/js/ui/skyculture.js:1135
-msgid "Loading star names..."
-msgstr ""
-
-#: plugins/RemoteControl/webroot/js/ui/skyculture.js:1227
-msgid "No sky cultures available"
-msgstr ""
-
-#: plugins/RemoteControl/webroot/js/ui/skyculture.js:1302
-msgid "Error loading sky cultures"
-msgstr ""
-
-#: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:436
-#: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:460
-#: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:473
-#: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:488
+#: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:453
+#: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:477
+#: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:490
+#: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:505
 msgid "Centering on: "
 msgstr ""
 
-#: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:563
-msgid "Center on zodiac sign: "
-msgstr ""
-
-#: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:580
+#: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:699
 msgid "Centering on asterism: "
 msgstr ""
 
-#: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:628
+#: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:758
 msgid "Center on lunar mansion: "
 msgstr ""
 
-#: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:752
+#: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:890
 msgid "Cleared highlight: "
 msgstr ""
 
-#: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:780
+#: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:931
+msgid "Navigating to constellation: "
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:932
 msgid "Isolating constellation: "
 msgstr ""
 
-#: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:802
+#: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:954
 msgid "All constellations visible"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:1019
+#: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:1103
+msgid "Switch to"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/timezone.js:584
+msgid "Local Mean Solar Time"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/timezone.js:585
+msgid "Local True Solar Time"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/timezone.js:586
+msgid "System default"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:264
+msgid "Show only objects currently above horizon"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:265
+msgid "Visible above horizon only"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:276
+msgid "Time until next automatic refresh"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:282
+msgid "Visible items / total items"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:291
+msgid "Refresh visibility:"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:296
+msgid "Refresh every 60 seconds (balanced)"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:305
+msgid "Refresh every 180 seconds (less server load)"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:314
+msgid "Refresh every 7 minutes (minimal server load)"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:323
+msgid "Refresh manually only — click the Refresh button"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:327
+msgid "Manual"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:334
+msgid "Refresh visibility data now"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:336
+msgid "Refresh"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:357
+msgid "Location:"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:362
+msgid "Time:"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:387
+msgid "Navigate to constellation without isolation"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:388
+msgid "Navigate without Isolation"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:404
+msgid "Show names as:"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:406
+msgid "Default"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:409
+msgid "Cultural Names"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:412
+msgid "Translated Names"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:455
+msgid "Sort by:"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:480
+msgid "Order:"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:482
+msgid "Ascending"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:483
+msgid "Descending"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:492
+msgid "Apply"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:510
+msgid "Star Type:"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:512
+msgid "All"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:513
+msgid "Regular Stars"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:514
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2869
+msgid "Double Stars"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:515
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2873
+msgid "Variable Stars"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:535
+msgid "Navigation FOV:"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:541
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1879
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1890
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2249
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2260
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2523
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2534
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2744
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2755
+msgid "deg"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:559
+msgid "Enable to select custom array for tour generation"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:560
+msgid "Multi-Select"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:561
+msgid "Pick multiple"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:564
+msgid "selected"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:582
+msgid "How to use the controls"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:584
+msgid "Controls Help"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:1008
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:1053
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-render.js:554
+msgid "Close"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:1011
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:1056
+msgid "Got it"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-render.js:204
+msgid "No sky cultures available"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-render.js:383
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1418
+msgid "No star names available for this culture"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-render.js:406
+msgid "objects"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-render.js:414
+msgid "Select All"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-render.js:489
+msgid "No artwork available for this culture"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-render.js:516
+msgid "Image not found"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-render.js:518
+msgid "Zoom in"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-tours.js:2365
+msgid "How to use this section"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:251
+msgid "Error loading sky cultures"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:359
+msgid "Loading constellations..."
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:360
+msgid "Loading asterisms..."
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:361
+msgid "Loading zodiac signs..."
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:362
+msgid "Loading lunar mansions..."
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:363
+msgid "Loading star names..."
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:364
+msgid "Loading artwork..."
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1145
+msgid "Refreshing visibility..."
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1147
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1148
+msgid "Loading..."
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1202
+msgid "Error loading data"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1275
+msgid "No constellations available for this culture"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1309
+msgid "No asterisms available for this culture"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1343
+msgid "No zodiac signs available for this culture"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1383
+msgid "No lunar mansions available for this culture"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1746
+msgid "Generate Constellations Tour Script"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1747
+msgid "Generates script with embedded constellation name array"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1753
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2217
+msgid "Generate Asterisms Tour Script"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1754
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2216
+msgid "Generates script with embedded asterism name array"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1760
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2497
+msgid "Generate Lunar Mansions Tour Script"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1761
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2496
+msgid "Generates script with embedded lunar mansion name array"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1767
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2712
+msgid "Generate Stars Tour Script"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1768
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2711
+msgid "Generates script with embedded star/object array"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1790
+msgid "No data available for this tour"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1794
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2168
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2451
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2664
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2923
+msgid "Error generating tour script"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1822
+msgid "Constellations Tour Generator"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1824
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2199
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2479
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2694
+msgid "Tour Generator Help"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1841
+msgid ""
+"Uses ConstellationMgr.getConstellationsEnglishNames() - works with any "
+"culture"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1842
+msgid "Generate Dynamic Constellations Tour Script"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1846
+msgid ""
+"Embeds constellation names as a static array - portable and self-contained"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1847
+msgid "Generate Static Array Constellations Tour Script"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1852
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2222
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2717
+msgid "Use save_state.inc"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1861
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2231
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2505
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2726
+msgid "Duration:"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1868
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2238
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2512
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2733
+msgid "sec"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1872
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2242
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2516
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2737
+msgid "Zoom FOV:"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1883
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2253
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2527
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2748
+msgid "Overview FOV:"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1899
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2269
+msgid "Isolate Selected"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1905
+msgid "Select Last Only"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1912
+msgid "ARTWORK"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1916
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1946
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2029
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2069
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2280
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2326
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2374
+msgid "Show"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1919
+msgid "Intensity:"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1923
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1957
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1993
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2040
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2080
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2291
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2337
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2385
+msgid "Fade:"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1942
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2276
+msgid "LINES"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1949
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2032
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2072
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2283
+msgid "Thick:"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1966
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2300
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2583
+msgid "Lines Color"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1982
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2322
+msgid "LABELS"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1985
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2329
+msgid "Size:"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2002
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2346
+msgid "Labels Color"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2025
+msgid "BOUNDARIES"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2049
+msgid "Boundaries Color"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2065
+msgid "HULLS (Areas)"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2089
+msgid "Hulls Color"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2129
+msgid "Error generating dynamic script"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2197
+msgid "Asterisms Tour Generator"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2370
+msgid "RAY HELPERS"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2377
+msgid "Ray Thick:"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2394
+msgid "Ray Helpers Color"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2477
+msgid "Lunar Mansions Tour Generator"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2540
+msgid "SCREEN LABELS"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2544
+msgid "Show on Screen"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2547
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2845
+msgid "Font Size:"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2554
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2580
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2852
+msgid "px"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2566
+msgid "LUNAR SYSTEM LINES"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2570
+msgid "Show Lines"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2573
+msgid "Thickness:"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2605
+msgid "About Lunar Mansions"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2607
+msgid ""
+"Lunar mansions (also called lunar stations or lunar houses) are divisions of "
+"the Moon's path across the sky. Different cultures have different systems:"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2609
+msgid "Arabic: 28 mansions (Manazil al-Qamar)"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2611
+msgid "Chinese: 28 mansions (Xiu)"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2613
+msgid "Indian: 28 mansions (Nakshatras)"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2616
+msgid ""
+"Lines color can be customized above. Screen labels use a fixed color "
+"(#ffaa66) for readability."
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2692
+msgid "Stars Tour Generator"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2767
+msgid "STAR APPEARANCE"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2772
+msgid "Absolute Scale:"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2781
+msgid "Relative Scale:"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2792
+msgid "Twinkle"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2795
+msgid "Amount:"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2806
+msgid "Spiky Stars"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2810
+msgid "Star Halos"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2818
+msgid "Use Magnitude Limit"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2821
+msgid "Limit:"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2838
+msgid "STAR LABELS"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2842
+msgid "Show Labels"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2856
+msgid "Labels Amount:"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2865
+msgid "Additional Names"
+msgstr ""
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2877
+msgid "HIP Numbers"
 msgstr ""
