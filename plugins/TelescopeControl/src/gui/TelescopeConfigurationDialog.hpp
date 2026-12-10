@@ -32,6 +32,7 @@
 #if defined(Q_OS_WIN)
 #include "../ASCOM/TelescopeClientASCOMWidget.hpp"
 #endif
+#include "../Alpaca/TelescopeClientAlpacaWidget.hpp"
 
 #ifdef ENABLE_INDI
 #include "../INDI/TelescopeClientINDIWidget.hpp"
@@ -73,6 +74,7 @@ private slots:
 	void toggleTypeConnection(bool);
 	void toggleTypeVirtual(bool);
 	void toggleTypeRTS2(bool);
+	void toggleTypeAlpaca(bool enabled);
 	#ifdef ENABLE_INDI
 	void toggleTypeINDI(bool enabled);
 	#endif
@@ -101,6 +103,8 @@ private:
 	#if defined(Q_OS_WIN)
 	TelescopeClientASCOMWidget* ascomWidget;
 	#endif
+
+	TelescopeClientAlpacaWidget* alpacaWidget;
 
 	#ifdef ENABLE_INDI
 	TelescopeClientINDIWidget* indiWidget;

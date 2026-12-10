@@ -99,6 +99,7 @@ public:
 		ConnectionRTS2,
 		ConnectionINDI,
 		ConnectionASCOM,
+		ConnectionAlpaca,
 		ConnectionTypeCount
 	};
 	Q_ENUM(ConnectionType)
@@ -189,13 +190,14 @@ public:
 				bool connectAtStartup = false, QList<double> circles = QList<double>(), QString serverName = QString(),
 				QString portSerial = QString(), QString rts2Url = QString(), QString rts2Username = QString(),
 				QString rts2Password = QString(), int rts2Refresh = -1, QString ascomDeviceId = QString(""),
-				bool ascomUseDeviceEqCoordType = true);
+				bool ascomUseDeviceEqCoordType = true, int alpacaDeviceNumber = 0);
 	//! Retrieves a telescope description. Returns false if the slot is empty. Returns empty serverName and
 	//! portSerial if the description contains no server.
 	bool getTelescopeAtSlot(int slot, ConnectionType& connectionType, QString& name, QString& equinox,
 				QString& host, int& portTCP, int& delay, bool& connectAtStartup, QList<double>& circles,
 				QString& serverName, QString& portSerial, QString& rts2Url, QString& rts2Username,
-				QString& rts2Password, int& rts2Refresh, QString& ascomDeviceId, bool& ascomUseDeviceEqCoordType);
+				QString& rts2Password, int& rts2Refresh, QString& ascomDeviceId, bool& ascomUseDeviceEqCoordType,
+				int& alpacaDeviceNumber);
 	//! Removes info from the tree. Should it include stopTelescopeAtSlot()?
 	bool removeTelescopeAtSlot(int slot);
 
@@ -465,6 +467,8 @@ private:
 	//! Used internally. Checks if the argument is a valid slot number.
 	static bool isValidSlotNumber(int slot);
 	static bool isValidPort(uint port);
+	//! isValidPort(), except that Alpaca clients may connect to any port (e.g. 80).
+	static bool isValidPortFor(ConnectionType connectionType, int port);
 	static bool isValidDelay(int delay);
 
 	//! Start the telescope server defined for a given slot in a new QProcess
@@ -481,7 +485,7 @@ private:
 			       QString host, int portTCP, int delay, QList<double> circles, QString serverName = QString(),
 			       QString portSerial = QString(), QString rts2Url = QString(), QString rts2Username = QString(),
 			       QString rts2Password = QString(), int rts2Refresh = -1, QString ascomDeviceId = QString(""),
-			       bool ascomUseDeviceEqCoordType = true);
+			       bool ascomUseDeviceEqCoordType = true, int alpacaDeviceNumber = 0);
 
 	//! Returns true if the TelescopeClient at this slot has been stopped successfully or doesn't exist
 	bool stopClientAtSlot(int slot);

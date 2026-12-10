@@ -159,6 +159,16 @@
        </widget>
       </item>
       <item>
+       <widget class="QRadioButton" name="radioButtonTelescopeAlpaca">
+        <property name="toolTip">
+         <string>Telescope controlled over the network with the ASCOM Alpaca protocol</string>
+        </property>
+        <property name="text">
+         <string notr="true">ASCOM Alpaca</string>
+        </property>
+       </widget>
+      </item>
+      <item>
        <widget class="QRadioButton" name="radioButtonTelescopeVirtual">
         <property name="sizePolicy">
          <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
@@ -349,6 +359,16 @@
               <number>0</number>
              </property>
              <item>
+              <widget class="QRadioButton" name="radioButtonEquinoxAuto">
+               <property name="toolTip">
+                <string>Use the coordinate system the device reports (Alpaca EquatorialSystem). Most mounts report this correctly.</string>
+               </property>
+               <property name="text">
+                <string>Auto (from device)</string>
+               </property>
+              </widget>
+             </item>
+             <item>
               <widget class="QRadioButton" name="radioButtonJ2000">
                <property name="text">
                 <string>J2000 (default)</string>
@@ -402,6 +422,22 @@
        </item>
        <item>
         <layout class="QVBoxLayout" name="ASCOMLayout">
+         <property name="leftMargin">
+          <number>0</number>
+         </property>
+         <property name="topMargin">
+          <number>0</number>
+         </property>
+         <property name="rightMargin">
+          <number>0</number>
+         </property>
+         <property name="bottomMargin">
+          <number>0</number>
+         </property>
+        </layout>
+       </item>
+       <item>
+        <layout class="QVBoxLayout" name="AlpacaLayout">
          <property name="leftMargin">
           <number>0</number>
          </property>
