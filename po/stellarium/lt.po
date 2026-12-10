@@ -14,7 +14,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: stellarium@googlegroups.com\n"
-"POT-Creation-Date: 2026-12-08 20:21+0700\n"
+"POT-Creation-Date: 2026-12-10 17:45+0700\n"
 "PO-Revision-Date: 2022-10-05 14:25+0000\n"
 "Last-Translator: Gediminas Tauras, 2026\n"
 "Language-Team: Lithuanian (https://app.transifex.com/stellarium/teams/80998/lt/)\n"
@@ -47,8 +47,8 @@ msgstr "pasirinktinis objektas"
 #: src/gui/AstroCalcDialog.cpp:3763 src/gui/AstroCalcDialog.cpp:8154
 #: src/gui/ObsListDialog.cpp:296 src/ui_configurationDialog.h:2545
 #: plugins/Satellites/src/Satellite.cpp:341
-#: plugins/TelescopeControl/src/TelescopeClient.cpp:151
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:539
+#: plugins/TelescopeControl/src/TelescopeClient.cpp:156
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:540
 #: plugins/Supernovae/src/Supernova.cpp:144 plugins/Novae/src/Nova.cpp:150
 #: plugins/Quasars/src/Quasar.cpp:125 plugins/Pulsars/src/Pulsar.cpp:192
 #: plugins/Pulsars/src/Pulsar.cpp:194 plugins/Exoplanets/src/Exoplanet.cpp:320
@@ -3106,7 +3106,7 @@ msgstr "Perjungti GKO tipo filtrą"
 
 #: src/core/modules/NebulaMgr.cpp:1606 src/gui/StelDialog.cpp:338
 #: src/gui/ObsListDialog.cpp:601 src/StelMainView.cpp:1123
-#: plugins/TelescopeControl/src/TelescopeControl.cpp:777
+#: plugins/TelescopeControl/src/TelescopeControl.cpp:779
 msgid "Attention!"
 msgstr "Dėmesio!"
 
@@ -6472,7 +6472,7 @@ msgstr ""
 #: plugins/AngleMeasure/src/gui/AngleMeasureDialog.cpp:100
 #: plugins/Oculars/src/gui/OcularDialog.cpp:626
 #: plugins/Satellites/src/gui/SatellitesDialog.cpp:774
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:276
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:277
 #: plugins/SolarSystemEditor/src/gui/SolarSystemManagerWindow.cpp:256
 #: plugins/Supernovae/src/gui/SupernovaeDialog.cpp:116
 #: plugins/NavStars/src/gui/NavStarsWindow.cpp:299
@@ -7346,7 +7346,7 @@ msgstr "Padėkos"
 
 #: src/gui/ConfigurationDialog.cpp:1640
 #: plugins/Satellites/src/gui/SatellitesDialog.cpp:775
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:277
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:278
 #: plugins/NavStars/src/gui/NavStarsWindow.cpp:300
 #: plugins/RemoteControl/src/gui/RemoteControlDialog.cpp:137
 #: plugins/RemoteSync/src/gui/RemoteSyncDialog.cpp:210
@@ -7364,7 +7364,7 @@ msgstr "Susisiekite"
 #: plugins/AngleMeasure/src/gui/AngleMeasureDialog.cpp:99
 #: plugins/Oculars/src/gui/OcularDialog.cpp:625
 #: plugins/Satellites/src/gui/SatellitesDialog.cpp:773
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:275
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:276
 #: plugins/SolarSystemEditor/src/gui/SolarSystemManagerWindow.cpp:255
 #: plugins/Supernovae/src/gui/SupernovaeDialog.cpp:115
 #: plugins/NavStars/src/gui/NavStarsWindow.cpp:298
@@ -8054,7 +8054,7 @@ msgstr "Nuolatinė integracija: %1"
 #: plugins/AngleMeasure/src/gui/AngleMeasureDialog.cpp:102
 #: plugins/Oculars/src/gui/OcularDialog.cpp:628
 #: plugins/Satellites/src/gui/SatellitesDialog.cpp:777
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:282
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:283
 #: plugins/SolarSystemEditor/src/gui/SolarSystemManagerWindow.cpp:258
 #: plugins/RemoteControl/src/gui/RemoteControlDialog.cpp:139
 #: plugins/RemoteSync/src/gui/RemoteSyncDialog.cpp:212
@@ -8961,7 +8961,7 @@ msgstr ""
 #: src/gui/AstroCalcDialog.cpp:887 src/gui/AstroCalcDialog.cpp:991
 #: src/gui/AstroCalcDialog.cpp:1803 src/gui/AstroCalcDialog.cpp:2474
 #: src/gui/AstroCalcDialog.cpp:8126 src/ui_configurationDialog.h:2469
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:540
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:541
 #: plugins/TelescopeControl/src/gui/StoredPointsDialog.cpp:103
 #: plugins/Exoplanets/src/Exoplanet.cpp:360
 #: plugins/MeteorShowers/src/gui/MSSearchDialog.cpp:182
@@ -13613,7 +13613,7 @@ msgstr "&Pasirinkti"
 
 #: src/translations.h:847 src/ui_configurationDialog.h:2609
 #: src/ui_obsListDialog.h:365
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:692
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:719
 #: plugins/SkyCultureMaker/src/ui_scmStartDialog.h:147
 #: plugins/SkyCultureMaker/src/ui_scmConstellationDialog.h:396
 #: plugins/SkyCultureMaker/src/ui_scmSkyCultureExportDialog.h:151
@@ -15443,7 +15443,7 @@ msgid "Max. results "
 msgstr "Maks. rezultatų"
 
 #: src/ui_searchDialogGui.h:857
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:634
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:657
 msgid "Coordinate system:"
 msgstr "Koordinačių sistema:"
 
@@ -16920,7 +16920,7 @@ msgstr "Skaityti tekstą"
 
 #: src/ui_viewDialog.h:5321 src/ui_viewDialog.h:5370
 #: src/ui_configurationDialog.h:2880
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:1019
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:1022
 msgid "Stop"
 msgstr "Stabdyti"
 
@@ -20503,7 +20503,7 @@ msgstr "Telrad taikiklis"
 
 #: plugins/Oculars/src/Oculars.cpp:1574
 #: plugins/Satellites/src/Satellites.cpp:464
-#: plugins/TelescopeControl/src/TelescopeControl.cpp:202
+#: plugins/TelescopeControl/src/TelescopeControl.cpp:204
 #: plugins/NavStars/src/NavStars.cpp:126 plugins/Quasars/src/Quasars.cpp:180
 #: plugins/Pulsars/src/Pulsars.cpp:179
 #: plugins/Exoplanets/src/Exoplanets.cpp:182
@@ -21493,7 +21493,7 @@ msgstr "Binoklis"
 #: plugins/Oculars/src/ui_ocularDialog.h:1582
 #: plugins/Oculars/src/ui_ocularDialog.h:1597
 #: plugins/Satellites/src/ui_satellitesDialog.h:1298
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:629
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:652
 #: plugins/TelescopeControl/src/gui/ui_storedPointsDialog.h:203
 msgid "Name:"
 msgstr "Pavadinimas:"
@@ -23820,14 +23820,15 @@ msgstr "Pasirinktojo palydovo ryšio duomenys"
 msgid "Channel description:"
 msgstr "Kanalo aprašymas:"
 
-#: plugins/TelescopeControl/src/TelescopeControl.cpp:80
-#: plugins/TelescopeControl/src/TelescopeControl.cpp:162
-#: plugins/TelescopeControl/src/TelescopeControl.cpp:201
-#: plugins/TelescopeControl/src/TelescopeControl.cpp:202
+#: plugins/TelescopeControl/src/TelescopeControl.cpp:81
+#: plugins/TelescopeControl/src/TelescopeControl.cpp:164
+#: plugins/TelescopeControl/src/TelescopeControl.cpp:203
+#: plugins/TelescopeControl/src/TelescopeControl.cpp:204
+#: plugins/TelescopeControl/src/gui/TelescopeConfigurationDialog.cpp:671
 msgid "Telescope Control"
 msgstr "Teleskopo valdymas"
 
-#: plugins/TelescopeControl/src/TelescopeControl.cpp:83
+#: plugins/TelescopeControl/src/TelescopeControl.cpp:84
 msgid ""
 "This plug-in allows Stellarium to send \"slew\" commands to a telescope on a"
 " computerized mount (a \"GoTo telescope\")."
@@ -23835,45 +23836,45 @@ msgstr ""
 "Šis papildinys leidžia Stellarium nusiųsti \"pasisukimo\" komandas "
 "teleskopui ant kompiuterizuotos montuotės (\"GoTo teleskopas\")."
 
-#: plugins/TelescopeControl/src/TelescopeControl.cpp:169
-#: plugins/TelescopeControl/src/TelescopeControl.cpp:238
+#: plugins/TelescopeControl/src/TelescopeControl.cpp:171
+#: plugins/TelescopeControl/src/TelescopeControl.cpp:240
 #, qt-format
 msgid "Move telescope #%1 to selected object"
 msgstr "Pasukti teleskopą #%1 į pasirinktą objektą"
 
-#: plugins/TelescopeControl/src/TelescopeControl.cpp:175
-#: plugins/TelescopeControl/src/TelescopeControl.cpp:246
+#: plugins/TelescopeControl/src/TelescopeControl.cpp:177
+#: plugins/TelescopeControl/src/TelescopeControl.cpp:248
 #, qt-format
 msgid "Move telescope #%1 to the point currently in the center of the screen"
 msgstr "Pasukti teleskopą #%1 į centrinį ekrano tašką"
 
-#: plugins/TelescopeControl/src/TelescopeControl.cpp:181
+#: plugins/TelescopeControl/src/TelescopeControl.cpp:183
 #, qt-format
 msgid "Sync telescope #%1 position to selected object"
 msgstr "Sinchronizuokite teleskopo #%1 padėtį į pasirinktą objektą."
 
-#: plugins/TelescopeControl/src/TelescopeControl.cpp:187
-#: plugins/TelescopeControl/src/TelescopeControl.cpp:242
-#: plugins/TelescopeControl/src/TelescopeControl.cpp:250
+#: plugins/TelescopeControl/src/TelescopeControl.cpp:189
+#: plugins/TelescopeControl/src/TelescopeControl.cpp:244
+#: plugins/TelescopeControl/src/TelescopeControl.cpp:252
 #, qt-format
 msgid "Abort last slew command of telescope #%1"
 msgstr "Nutraukti paskutinę teleskopo nukreipimo komandą #%1"
 
-#: plugins/TelescopeControl/src/TelescopeControl.cpp:192
+#: plugins/TelescopeControl/src/TelescopeControl.cpp:194
 #, qt-format
 msgid "Centering screen by telescope coordinates #%1"
 msgstr "Ekrano centravimas pagal teleskopo koordinates #%1"
 
-#: plugins/TelescopeControl/src/TelescopeControl.cpp:201
+#: plugins/TelescopeControl/src/TelescopeControl.cpp:203
 msgid "Move a telescope to a given set of coordinates"
 msgstr "Pasukti teleskopą į nurodytas koordinates"
 
-#: plugins/TelescopeControl/src/TelescopeControl.cpp:254
+#: plugins/TelescopeControl/src/TelescopeControl.cpp:256
 #, qt-format
 msgid "Center the screen on telescope #%1 coordinates"
 msgstr "Centruokite ekraną pagal teleskopo #%1 koordinates"
 
-#: plugins/TelescopeControl/src/TelescopeControl.cpp:777
+#: plugins/TelescopeControl/src/TelescopeControl.cpp:779
 msgid ""
 "The existing version of the configuration data for telescopes in the "
 "Telescope Control plugin is obsolete."
@@ -23882,7 +23883,7 @@ msgstr ""
 "yra pasenusi."
 
 #. TRANSLATORS: Description for Meade AutoStar compatible mounts
-#: plugins/TelescopeControl/src/TelescopeControl.cpp:1822
+#: plugins/TelescopeControl/src/TelescopeControl.cpp:1867
 msgid ""
 "Any telescope or telescope mount compatible with Meade's AutoStar "
 "controller."
@@ -23891,13 +23892,13 @@ msgstr ""
 "valdikliu."
 
 #. TRANSLATORS: Description for Meade LX200 (compatible) mounts
-#: plugins/TelescopeControl/src/TelescopeControl.cpp:1824
+#: plugins/TelescopeControl/src/TelescopeControl.cpp:1869
 msgid "Any telescope or telescope mount compatible with Meade LX200."
 msgstr ""
 "Bet koks teleskopas ar teleskopo laikiklis, suderinamas su Meade LX200."
 
 #. TRANSLATORS: Description for Meade ETX70 (#494 Autostar, #506 CCS) mounts
-#: plugins/TelescopeControl/src/TelescopeControl.cpp:1826
+#: plugins/TelescopeControl/src/TelescopeControl.cpp:1871
 msgid ""
 "Meade's ETX70 with the #494 Autostar controller and the #506 Connector Cable"
 " Set."
@@ -23905,18 +23906,18 @@ msgstr ""
 "Meade's ETX70 su #494 Autostar valdikliu ir #506 jungties kabelių rinkiniu."
 
 #. TRANSLATORS: Description for Losmandy G-11 mounts
-#: plugins/TelescopeControl/src/TelescopeControl.cpp:1828
+#: plugins/TelescopeControl/src/TelescopeControl.cpp:1873
 msgid "Losmandy's G-11 telescope mount."
 msgstr "Losmandy's G-11 teleskopo laikiklis."
 
 #. TRANSLATORS: Description for Wildcard Innovations Argo Navis (Meade mode)
 #. mounts
-#: plugins/TelescopeControl/src/TelescopeControl.cpp:1830
+#: plugins/TelescopeControl/src/TelescopeControl.cpp:1875
 msgid "Wildcard Innovations' Argo Navis DTC in Meade LX200 emulation mode."
 msgstr "Wildcard Innovations' Argo Navis DTC Meade LX200 emuliacijos režimu."
 
 #. TRANSLATORS: Description for Celestron NexStar (compatible) mounts
-#: plugins/TelescopeControl/src/TelescopeControl.cpp:1832
+#: plugins/TelescopeControl/src/TelescopeControl.cpp:1877
 msgid "Any telescope or telescope mount compatible with Celestron NexStar."
 msgstr ""
 "Bet koks teleskopas ar teleskopo laikiklis, suderinamas su Celestron "
@@ -23924,7 +23925,7 @@ msgstr ""
 
 #. TRANSLATORS: Description for Sky-Watcher SynScan (version 3 or later)
 #. mounts
-#: plugins/TelescopeControl/src/TelescopeControl.cpp:1834
+#: plugins/TelescopeControl/src/TelescopeControl.cpp:1879
 msgid ""
 "Any Sky-Watcher mount that uses version 3 or later of the SynScan hand "
 "controller."
@@ -23933,18 +23934,18 @@ msgstr ""
 "rankinį valdiklį."
 
 #. TRANSLATORS: Description for Sky-Watcher SynScan AZ GOTO mounts
-#: plugins/TelescopeControl/src/TelescopeControl.cpp:1836
+#: plugins/TelescopeControl/src/TelescopeControl.cpp:1881
 msgid ""
 "The Sky-Watcher SynScan AZ GOTO mount used in a number of telescope models."
 msgstr ""
 "Sky-Watcher SynScan AZ GOTO laikiklis, naudojamas keliuose teleskopų "
 "modeliuose."
 
-#: plugins/TelescopeControl/src/TelescopeClient.cpp:163
+#: plugins/TelescopeControl/src/TelescopeClient.cpp:168
 msgid "QUICK!"
 msgstr "GREITAI!"
 
-#: plugins/TelescopeControl/src/TelescopeClient.cpp:163
+#: plugins/TelescopeControl/src/TelescopeClient.cpp:168
 msgid "This Telescope does not support Abort command!"
 msgstr "Šis teleskopas nepalaiko nutraukimo komandos!"
 
@@ -23969,19 +23970,19 @@ msgid "INDI Settings"
 msgstr "INDI Nustatymai"
 
 #: plugins/TelescopeControl/src/INDI/ui_TelescopeClientINDIWidget.h:127
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:663
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:690
 msgid "TCP port:"
 msgstr "TCP prievadas:"
 
 #: plugins/TelescopeControl/src/INDI/ui_TelescopeClientINDIWidget.h:129
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:661
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:688
 msgid ""
 "Host name or IPv4 address of the machine that hosts the telescope server"
 msgstr "Teleskopų serverio pavadinimas arba IPv4 adresas"
 
 #: plugins/TelescopeControl/src/INDI/ui_TelescopeClientINDIWidget.h:131
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:649
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:659
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:676
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:686
 msgid "Host:"
 msgstr "Serveris:"
 
@@ -24049,7 +24050,12 @@ msgstr ""
 msgid "Use Stellarium settings"
 msgstr "Naudokite Stellarium nustatymus"
 
-#: plugins/TelescopeControl/src/gui/TelescopeConfigurationDialog.cpp:193
+#: plugins/TelescopeControl/src/gui/TelescopeConfigurationDialog.cpp:129
+#: plugins/TelescopeControl/src/gui/TelescopeConfigurationDialog.cpp:548
+msgid "J2000"
+msgstr "J2000"
+
+#: plugins/TelescopeControl/src/gui/TelescopeConfigurationDialog.cpp:201
 msgid ""
 "The approximate time it takes for the signals from the telescope to reach "
 "Stellarium. Increase this value if the reticle is skipping."
@@ -24057,7 +24063,7 @@ msgstr ""
 "Apytiksliai tai užtrunka laiko, kol signalai iš teleskopo pasiekia "
 "Stellarium. Padidinkite šią vertę, jei taikinys praleidžiamas."
 
-#: plugins/TelescopeControl/src/gui/TelescopeConfigurationDialog.cpp:197
+#: plugins/TelescopeControl/src/gui/TelescopeConfigurationDialog.cpp:205
 msgid ""
 "Refresh rate of the RTS2 telescope. Delay before sending next telescope "
 "status request. The default value of 0.5 second works fine with most setups."
@@ -24066,13 +24072,26 @@ msgstr ""
 " būsenos užklausą. Numatytoji reikšmė 0,5 sekundės veikia gerai su dauguma "
 "nustatymų."
 
-#: plugins/TelescopeControl/src/gui/TelescopeConfigurationDialog.cpp:271
+#: plugins/TelescopeControl/src/gui/TelescopeConfigurationDialog.cpp:281
 msgid "Add New Telescope"
 msgstr "Pridėti naują teleskopą"
 
-#: plugins/TelescopeControl/src/gui/TelescopeConfigurationDialog.cpp:281
+#: plugins/TelescopeControl/src/gui/TelescopeConfigurationDialog.cpp:291
 msgid "Configure Telescope"
 msgstr "Konfigūruokite Teleskopą"
+
+#: plugins/TelescopeControl/src/gui/TelescopeConfigurationDialog.cpp:548
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:662
+msgid "J2000 (default)"
+msgstr "J2000 (numatytasis)"
+
+#: plugins/TelescopeControl/src/gui/TelescopeConfigurationDialog.cpp:672
+#, qt-format
+msgid ""
+"Could not save the telescope \"%1\": check the host, port and device number."
+msgstr ""
+"Nepavyko išsaugoti teleskopo „%1“: patikrinkite serverį, prievadą ir "
+"įrenginio numerį."
 
 #: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:67
 msgid "N/A"
@@ -24108,31 +24127,31 @@ msgstr ""
 "Jūsų ASCOM yra žemesnės nei 7 versijos. Atnaujinkite, kad išvengtumėte "
 "problemų!"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:274
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:275
 msgid "Telescope Control plug-in"
 msgstr "Teleskopų valdymo įskiepis"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:278
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:279
 msgid "Plug-in and GUI programming"
 msgstr "Įskiepių ir GUI programavimas"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:279
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:280
 msgid "ASCOM Telescope Client"
 msgstr "ASCOM Teleskopų klientas"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:280
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:281
 msgid "RTS2 support"
 msgstr "RTS2 palaikymas"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:281
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:282
 msgid "INDI Telescope Client"
 msgstr "INDI Teleskopo Klientas"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:285
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:286
 msgid "LX200 telescope control over TCP/IP"
 msgstr "LX200 teleskopo valdymas per TCP/IP"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:288
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:289
 msgid ""
 "This plug-in is based on and reuses a lot of code under the GNU General "
 "Public License:"
@@ -24140,7 +24159,7 @@ msgstr ""
 "Šis įskiepis yra pagrįstas ir perpanaudoja daugybę kodo pagal GNU General "
 "Public License:"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:289
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:290
 msgid ""
 "the Telescope, TelescopeDummy, TelescopeTcp and TelescopeMgr classes in "
 "Stellarium's code (the client side of Stellarium's original telescope "
@@ -24149,11 +24168,11 @@ msgstr ""
 "Teleskope, TelescopeDummy, TelescopeTcp ir TelescopeMgr klasės Stellarium "
 "kodo (Stellarium pradinio teleskopo valdymo funkcijos kliento pusėje);"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:290
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:291
 msgid "the telescope server core code (licensed under the LGPL)"
 msgstr "teleskopo serverio pagrindinės kodo dalies (licencijuota pagal LGPL)"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:291
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:292
 msgid ""
 "the TelescopeServerLx200 telescope server core code (originally licensed "
 "under the LGPL)"
@@ -24161,7 +24180,7 @@ msgstr ""
 "TelescopeServerLx200 teleskopų serverio pagrindinis kodas (pradinė licencija"
 " - LGPL)"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:292
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:293
 msgid ""
 "Author of all of the above - the client, the server core, and the LX200 "
 "server, along with the Stellarium telescope control network protocol (over "
@@ -24171,7 +24190,7 @@ msgstr ""
 "LX200 serveris, kartu su Stellarium teleskopų valdymo tinklo protokolu (per "
 "TCP/IP), yra  <b>Johanas Gajdosikas</b>."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:293
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:294
 msgid ""
 "the TelescopeServerNexStar telescope server core code (originally licensed "
 "under the LGPL, based on TelescopeServerLx200) by <b>Michael Heinz</b>."
@@ -24180,12 +24199,12 @@ msgstr ""
 "licencija - LGPL, pagrįstas TelescopeServerLx200), sukūrė <b>Michael "
 "Heinz</b>."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:294
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:295
 msgid "INDI by <b>Alessandro Siniscalchi</b>."
 msgstr "INDI, sukurtas <b>Alessandro Siniscalchi</b>."
 
 #. TRANSLATORS: The text between braces is the text of an HTML link.
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:301
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:302
 msgid ""
 "A more complete and up-to-date documentation for this plug-in can be found "
 "in the Stellarium User Guide."
@@ -24193,83 +24212,83 @@ msgstr ""
 " Išsamesnę ir naujausią šio papildinio dokumentaciją rasite „Stellarium“ "
 "naudotojo vadove."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:302
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:303
 msgid "Contents"
 msgstr "Turinys"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:303
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:318
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:304
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:319
 msgid "Abilities and limitations"
 msgstr "Galimybės ir apribojimai"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:304
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:326
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:305
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:327
 msgid "The original telescope control feature"
 msgstr "Originalus teleskopo valdymo funkcionalumas"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:305
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:330
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:306
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:331
 msgid "Using this plug-in"
 msgstr "Šio įskiepio naudojimas"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:306
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:354
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:307
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:355
 msgid "Main window ('Telescopes')"
 msgstr "Pagrindinis langas ('Teleskopai')"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:307
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:378
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:308
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:379
 msgid "Telescope configuration window"
 msgstr "Teleskopo konfigūracijos langas"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:308
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:380
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:309
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:381
 msgid "Connection type"
 msgstr "Ryšio tipas"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:309
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:394
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:628
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:310
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:395
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:651
 msgid "Telescope properties"
 msgstr "Teleskopo savybės"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:310
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:402
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:641
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:311
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:403
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:668
 msgid "Device settings"
 msgstr "Įrenginio nustatymai"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:311
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:426
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:658
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:312
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:427
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:685
 msgid "Connection settings"
 msgstr "Ryšio nustatymai"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:312
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:443
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:313
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:444
 msgid "Field of view indicators"
 msgstr "Regos lauko indikatoriai"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:313
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:454
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:314
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:455
 msgid "'Slew telescope to' window"
 msgstr "'Nukreipti teleskopą į' langas"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:314
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:315
 msgid "Telescope commands"
 msgstr "Teleskopo komandos"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:315
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:485
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:316
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:486
 msgid "Supported devices"
 msgstr "Palaikomi įrenginiai"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:316
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:508
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:317
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:509
 msgid "Virtual telescope"
 msgstr "Virtualus teleskopas"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:319
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:320
 msgid ""
 "This plug-in allows Stellarium to send only '<b>slew</b>' ('go to') commands"
 " to the device and to receive its current position. It cannot issue any "
@@ -24283,7 +24302,7 @@ msgstr ""
 " montavimo kolizijomis ir panašiomis situacijomis. (Norėdami nutraukti "
 "nukreipimą galite pradėti kitą į saugią poziciją.)"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:320
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:321
 msgid ""
 "As of the current version, this plug-in doesn't allow satellite tracking, "
 "and is not very suitable for lunar or planetary observations."
@@ -24291,7 +24310,7 @@ msgstr ""
 "Pagal dabartinę versiją, šis įskiepis neleidžia palydovų stebėjimo ir nėra "
 "labai tinkamas mėnulio ar planetų stebėjimui."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:321
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:322
 msgid ""
 "WARNING: Stellarium CANNOT prevent your telescope from being pointed at the "
 "Sun."
@@ -24299,7 +24318,7 @@ msgstr ""
 "ĮSPĖJIMAS: Stellarium NEĮGALINA apsaugoti jūsų teleskopą nuo nukreipimo į "
 "Saulę."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:322
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:323
 msgid ""
 "Never point your telescope at the Sun without a proper solar filter "
 "installed. The powerful light amplified by the telescope WILL cause "
@@ -24309,7 +24328,7 @@ msgstr ""
 "Teleskopu sustiprintas šviesos srautas gali sukelti negrįžtamą žalą jūsų "
 "akims ir/arba įrangai."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:323
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:324
 msgid ""
 "Even if you don't do it deliberately, a slew during daylight hours may cause"
 " your telescope to point at the sun on its way to the given destination, so "
@@ -24321,23 +24340,23 @@ msgstr ""
 "rekomenduojama iki saulėlydžio vengti naudoti teleskopo valdymo funkciją be "
 "tinkamos apsaugos."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:324
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:328
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:352
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:376
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:392
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:400
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:424
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:441
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:452
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:467
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:483
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:506
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:518
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:325
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:329
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:353
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:377
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:393
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:401
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:425
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:442
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:453
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:468
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:484
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:507
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:519
 msgid "Back to top"
 msgstr "Grįžti į viršų"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:327
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:328
 msgid ""
 "As of Stellarium 0.10.5, the original telescope control feature has been "
 "removed. There is no longer a way to control a telescope with Stellarium "
@@ -24347,7 +24366,7 @@ msgstr ""
 "funkcija buvo pašalinta. Stellarium daugiau neleidžia valdyti teleskopo be "
 "šio įskiepio."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:331
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:332
 msgid ""
 "Here are two general ways to control a device with this plug-in, depending "
 "on the situation:"
@@ -24355,12 +24374,12 @@ msgstr ""
 "Čia yra du bendri būdai valdyti įrenginį su šiuo įskiepiu, priklausomai nuo "
 "situacijos:"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:332
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:333
 msgid "DIRECT CONNECTION"
 msgstr "TIESIOGINIS RYŠYS"
 
 #. TRANSLATORS: The text between braces is the text of an HTML link.
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:335
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:336
 msgid ""
 "A {device supported by the plug-in} is connected with a cable to the "
 "computer running Stellarium;"
@@ -24368,12 +24387,12 @@ msgstr ""
 "Prie kompiuterio, kuriame veikia Stellarium, prijungtas {įskiepio palaikomas"
 " įrenginys} kabeliu;"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:337
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:338
 msgid "INDIRECT CONNECTION"
 msgstr "NETIESIOGINIS RYŠYS"
 
 #. TRANSLATORS: The text between braces is the text of an HTML link.
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:340
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:341
 msgid ""
 "A device is connected to the same computer but it is driven by a stand-alone"
 " telescope server program"
@@ -24382,13 +24401,13 @@ msgstr ""
 "teleskopo serverio programa."
 
 #. TRANSLATORS: The text between braces is the text of an HTML link.
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:342
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:343
 msgid "or a third-party application <b>that can 'talk' to Stellarium</b>;"
 msgstr ""
 " arba trečiosios šalies programa, <b>galinti „susikalbėti“ su "
 "„Stellarium“</b>;"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:344
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:345
 msgid ""
 "A device is connected to a remote computer and the software that drives it "
 "can 'talk' to Stellarium <i>over the network</i>; this software can be "
@@ -24401,7 +24420,7 @@ msgstr ""
 "trečiosios šalies programos viena iš jų."
 
 #. TRANSLATORS: The text between braces is the text of an HTML link.
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:347
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:348
 msgid ""
 "Most older telescopes use cables that connect to a {serial port} (RS-232), "
 "the newer ones use USB (Universal Serial Bus)."
@@ -24410,7 +24429,7 @@ msgstr ""
 "{nuosekliojo prievado} (RS-232), naujesni naudoja USB (Universal Serial "
 "Bus)."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:348
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:349
 msgid ""
 "On Linux and Mac OS X both cases are handled identically by the plug-in. On "
 "Windows, a USB connection may require a 'virtual serial port' software, if "
@@ -24420,7 +24439,7 @@ msgstr ""
 "atveju, jei USB ryšiui nėra pridėtas 'virtualus nuoseklusis prievadas' "
 "programinė įranga kartu su kabeliu ar teleskopu, gali prireikti jos."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:349
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:350
 msgid ""
 "Such a software creates a virtual ('fake') COM port that corresponds to the "
 "real USB port so it can be used by the plug-in."
@@ -24428,7 +24447,7 @@ msgstr ""
 "Tokio programinė įranga sukuria virtualų ('fake') COM prievadą, kuris "
 "atitinka tikrąjį USB prievadą, todėl jį galima naudoti įskiepyje."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:350
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:351
 msgid ""
 "On all three platforms, if the computer has no 'classic' serial ports and "
 "the telescope can connect only to a serial port, a serial-to-USB (RS-232-to-"
@@ -24438,7 +24457,7 @@ msgstr ""
 "prievadų ir teleskopas gali prisijungti tik prie nuosekliojo prievado, gali "
 "prireikti nuosekliojo-USB (RS-232-USB) adapterio."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:351
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:352
 msgid ""
 "Telescope set-up (setting geographical coordinates, performing alignment, "
 "etc.) should be done before connecting the telescope to Stellarium."
@@ -24446,11 +24465,11 @@ msgstr ""
 "Teleskopas turi būti sukonfigūruotas (nustatant geografines koordinates, "
 "atliekant lygiavimą ir kt.) prieš prijungiant teleskopą prie Stellarium."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:355
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:356
 msgid "The plug-in's main window can be opened:"
 msgstr "Pagrindinis įskiepio langas gali būti atidarytas:"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:356
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:357
 msgid ""
 "By pressing the 'configure' button for the plug-in in the 'Plugins' tab of "
 "Stellarium's Configuration window (opened by pressing <b>F2</b> or the "
@@ -24461,7 +24480,7 @@ msgstr ""
 "arba atitinkamą mygtuką kairėje įrankių juostoje)."
 
 #. TRANSLATORS: The text between braces is the text of an HTML link.
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:359
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:360
 #, qt-format
 msgid ""
 "By pressing the 'Configure telescopes...' button in the {'Slew to' window} "
@@ -24472,14 +24491,14 @@ msgstr ""
 "(atidaromas paspaudus<b> %1+0</b> arba atitinkamą mygtuką apatinėje įrankių "
 "juostoje)."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:361
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:362
 msgid ""
 "The <b>Telescopes</b> tab displays a list of the telescope connections that "
 "have been set up:"
 msgstr ""
 "Kortelėje <b>Teleskopai</b> rodomas nustatytų teleskopų jungčių sąrašas:"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:362
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:363
 #, qt-format
 msgid ""
 "The number (<b>#</b>) column shows the number used to control this "
@@ -24488,7 +24507,7 @@ msgstr ""
 "Stulpelyje „Numeris“ (<b>#</b>) nurodomas numeris, naudojamas šiam "
 "teleskopui valdyti. Pavyzdžiui, teleskopo Nr. 2 trumpinys yra %1+2."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:363
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:364
 msgid ""
 "The <b>Status</b> column indicates if this connection is currently active or"
 " not. Unfortunately, there are some cases in which 'Connected' is displayed "
@@ -24498,17 +24517,17 @@ msgstr ""
 "Deja, pasitaiko atvejų, kai rodoma \"Connected\", nors jokio veikiančio "
 "ryšio nėra."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:364
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:365
 msgid "The <b>Type</b> field indicates what kind of connection is this:"
 msgstr "Lauke <b>Tipas</b> nurodoma, koks tai ryšys:"
 
 #. TRANSLATORS: The text between braces is the text of an HTML link.
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:367
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:368
 msgid "<b>virtual</b> means a {virtual telescope};"
 msgstr "<b>virtualus</b> reiškia {virtualus teleskopas};"
 
 #. TRANSLATORS: The text between braces is the text of an HTML link.
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:371
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:372
 msgid ""
 "<b>direct, Stellarium</b> means a DIRECT connection to the telescope (see "
 "{above});"
@@ -24516,7 +24535,7 @@ msgstr ""
 "<b>tiesioginis, Stellarium </b> reiškia TIESIOGINĮ ryšį su teleskopu (žr. "
 "{aukščiau});"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:373
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:374
 msgid ""
 "<b>local, external</b> means an INDIRECT connection to a program running on "
 "the same computer;"
@@ -24524,7 +24543,7 @@ msgstr ""
 "<b>vietinis, išorinis</b> reiškia NE TIESIOGINĮ ryšį su programa, veikiančia"
 " tame  kompiuteryje;"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:374
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:375
 msgid ""
 "<b>remote, unknown</b> means an INDIRECT connection over a network to a "
 "remote machine."
@@ -24532,7 +24551,7 @@ msgstr ""
 "<b>nuotolinis, nežinomas</b> reiškia NETIESIOGINĮ ryšį per tinklą su "
 "nuotoliniu kompiuteriu."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:375
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:376
 msgid ""
 "To set up a new telescope connection, press the <b>Add</b> button. To modify"
 " the configuration of an existing connection, select it in the list and "
@@ -24545,7 +24564,7 @@ msgstr ""
 "konfigūracijos langas."
 
 #. TRANSLATORS: The text between braces is the text of an HTML link.
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:383
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:384
 msgid ""
 "The topmost field represents the choice between the two types of connections"
 " (see {above}):"
@@ -24553,12 +24572,12 @@ msgstr ""
 "Aukščiausias laukas leidžia pasirinkimą tarp dviejų ryšio tipų (žr. "
 "{aukščiau}):"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:385
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:614
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:386
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:634
 msgid "Telescope controlled by:"
 msgstr "Teleskopas valdomas:"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:386
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:387
 msgid ""
 "<b>Stellarium, directly (serial port or network)</b> is the DIRECT case. "
 "LX200-compatible and NexStar-compatible mounts can be connected either "
@@ -24569,14 +24588,14 @@ msgstr ""
 "prijungta tiek per nuoseklųjį prievadą, tiek per TCP/IP tinklą (žr. "
 "{Įrenginio nustatymai})."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:387
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:388
 msgid "<b>External software or a remote computer</b> is the INDIRECT case"
 msgstr ""
 "<b>Išorinė programa arba nuotolinis kompiuteris</b> yra NETIESIOGINIS "
 "atvejis"
 
 #. TRANSLATORS: The text between braces is the text of an HTML link.
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:390
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:391
 msgid ""
 "<b>Nothing, just simulate one (a moving reticle)</b> is a {virtual "
 "telescope} (no connection)"
@@ -24584,14 +24603,14 @@ msgstr ""
 "<b>Nieko, tiesiog simuliuokite vieną (judantį taikiklį) </b>yra {virtualus "
 "teleskopas} (be ryšio)"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:395
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:396
 msgid ""
 "<b>Name</b> is the label that will be displayed on the screen next to the "
 "telescope reticle."
 msgstr ""
 "<b>Vardas</b> yra žymė, kuri bus rodoma ekrane šalia teleskopo taikiklio."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:396
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:397
 msgid ""
 "<b>Connection delay</b>: If the movement of the telescope reticle on the "
 "screen is uneven, you can try increasing or decreasing this value."
@@ -24599,7 +24618,7 @@ msgstr ""
 "<b>Ryšio delsa</b> : Jei teleskopo tinklelio judėjimas ekrane yra netolygus,"
 " galite pabandyti padidinti arba sumažinti šią reikšmę."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:397
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:398
 msgid ""
 "<b>Coordinate system</b>: Some Celestron telescopes have had their firmware "
 "updated and now interpret the coordinates they receive as coordinates that "
@@ -24611,7 +24630,7 @@ msgstr ""
 "koordinates, naudojančias datos ekvinokciją (EOD, taip pat žinomą kaip "
 "JNow), todėl reikalingas šis perrašymas."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:398
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:399
 msgid ""
 "<b>Start/connect at startup</b>: Check this option if you want Stellarium to"
 " attempt to connect to the telescope immediately after it starts."
@@ -24619,7 +24638,7 @@ msgstr ""
 "<b>Pradėti/prijungti paleidžiant</b>: Pažymėkite šią parinktį, jei norite, "
 "kad Stellarium bandytų iš karto prisijungti prie teleskopo po paleidimo."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:399
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:400
 msgid ""
 "Otherwise, to start the telescope, you need to open the main window, select "
 "that telescope and press the 'Start/Connect' button."
@@ -24628,12 +24647,12 @@ msgstr ""
 "langą, pasirinkti tą teleskopą ir paspausti mygtuką „Pradėti / Prisijungti“."
 
 #. TRANSLATORS: The text between braces is the text of an HTML link.
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:405
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:406
 msgid "This section is active only for DIRECT connections (see {above})."
 msgstr "Ši sekcija yra aktyvi tik tiesioginiams ryšiams (žr. {aukščiau})."
 
 #. TRANSLATORS: The text between braces is the text of an HTML link.
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:409
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:410
 msgid ""
 "<b>Connection</b> selects how Stellarium reaches the telescope. Choose "
 "<b>Serial port</b> for a device attached through a serial or USB cable. For "
@@ -24650,21 +24669,21 @@ msgstr ""
 " arba programinį tiltą, kuris tinklo prievade naudotų „Meade LX200“ arba "
 "„Celestron NexStar“ protokolą."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:411
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:412
 msgid "<b>Serial port</b> sets the serial port used by the telescope."
 msgstr ""
 "<b>Nuoseklusis prievadas</b> nustato teleskopui naudojamą nuoseklųjį "
 "prievadą."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:412
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:413
 msgid "There is a pop-up box that suggests some default values:"
 msgstr "Yra iššokantis langas, siūlantis keletą numatytų reikšmių:"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:413
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:414
 msgid "On Windows, serial ports COM1 to COM10;"
 msgstr "Windows, nuosekliųjų portų COM1 iki COM10;"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:414
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:415
 msgid ""
 "On Linux, serial ports /dev/ttyS0 to /dev/ttyS3 and USB ports /dev/ttyUSB0 "
 "to /dev/ttyUSB3;"
@@ -24672,13 +24691,13 @@ msgstr ""
 "Linux, serijinius prievadus /dev/ttyS0 iki /dev/ttyS3 ir USB prievadus "
 "/dev/ttyUSB0 iki /dev/ttyUSB3;"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:415
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:416
 msgid ""
 "On Mac OS X, the list is empty as it names its ports in a peculiar way."
 msgstr ""
 "Mac OS X, sąrašas yra tuščias, nes jis pavadina savo prievadus keistu būdu."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:416
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:417
 msgid ""
 "If you are using an USB cable, the default serial port of your telescope "
 "most probably is not in the list of suggestions."
@@ -24686,14 +24705,14 @@ msgstr ""
 "Jei naudojate USB kabelį, jūsų teleskopo numatytasis serijinis prievadas "
 "tikriausiai nėra pasiūlymų sąraše."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:417
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:418
 msgid ""
 "To list all valid serial port names in Mac OS X, open a terminal and type:"
 msgstr ""
 "Visi galimi tinkami serijinio prievado pavadinimai „Mac OS X“ gali būti "
 "matomi atidarius terminalą ir įvedus šią komandą:"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:418
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:419
 msgid ""
 "This will list all devices, the full name of your serial port should be "
 "somewhere in the list (for example, '/dev/cu.usbserial-FTDFZVMK')."
@@ -24702,11 +24721,11 @@ msgstr ""
 "turėtų būti kažkur sąraše (pavyzdžiui, '/dev/cu.usbserial-FTDFZVMK')."
 
 #. TRANSLATORS: The text between braces is the text of an HTML link.
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:421
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:422
 msgid "<b>Device model</b>: see {Supported devices} below."
 msgstr "<b>Įrenginio modelis</b>: žr. {Palaikomi įrenginiai} žemiau."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:423
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:424
 msgid ""
 "When <b>Network (TCP)</b> is selected, the <b>Serial port</b> field is "
 "replaced by <b>Host</b> and <b>Port</b> fields: enter the host name or IP "
@@ -24722,12 +24741,12 @@ msgstr ""
 "įrenginių modeliams."
 
 #. TRANSLATORS: The text between braces is the text of an HTML link.
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:429
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:430
 msgid "Both fields here refer to communication over a network ({TCP/IP})."
 msgstr "Abu laukai čia nurodo ryšį per tinklą ({TCP/IP})."
 
 #. TRANSLATORS: The text between braces is the text of an HTML link.
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:431
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:432
 msgid ""
 "Doing something with them is necessary only for INDIRECT connections (see "
 "{above})."
@@ -24736,7 +24755,7 @@ msgstr ""
 "{aukščiau})."
 
 #. TRANSLATORS: The text between braces is the text of an HTML link.
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:435
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:436
 msgid ""
 "<b>Host</b> can be either a host name or an {IPv4} address such as "
 "'127.0.0.1'. The default value of 'localhost' means 'this computer'."
@@ -24744,7 +24763,7 @@ msgstr ""
 "<b>Įrenginys</b>gali būti tiek prietaiso pavadinimas, tiek {IPv4} adresas, "
 "pvz., '127.0.0.1'. Numatytoji reikšmė 'localhost' reiškia 'šis kompiuteris'."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:437
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:438
 msgid ""
 "<b>Port</b> refers to the TCP port used for communication. The default value"
 " depends on the telescope number and ranges between 10001 and 10009."
@@ -24752,11 +24771,11 @@ msgstr ""
 "<b>Prievadas</b> nurodo TCP prievadą, naudojamą ryšiui. Numatytoji reikšmė "
 "priklauso nuo teleskopo ir svyruoja nuo 10001 iki 10009."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:438
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:439
 msgid "Both values are ignored for DIRECT connections."
 msgstr "Abi vertės yra ignoruojamos tiesioginiams ryšiams."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:439
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:440
 msgid ""
 "For INDIRECT connections, modifying the default host name value makes sense "
 "only if you are attempting a remote connection over a network."
@@ -24764,7 +24783,7 @@ msgstr ""
 "Netiesioginiams ryšiams keisti numatytąją Įrenginio reikšmę turi prasmę tik "
 "tada, jei bandote atlikti nuotolinį ryšį per tinklą."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:440
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:441
 msgid ""
 "In this case, it should be the name or IP address of the computer that runs "
 "a program that runs the telescope."
@@ -24772,7 +24791,7 @@ msgstr ""
 "Šiuo atveju tai turėtų būti kompiuterio pavadinimas ar IP adresas, kuris "
 "vykdo programą,valdančią teleskopą."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:444
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:445
 msgid ""
 "A series of circles representing different fields of view can be added "
 "around the telescope marker. This is a relic from the times before the "
@@ -24782,13 +24801,13 @@ msgstr ""
 "aplink teleskopo žymeklį. Tai yra palikimas iš laikų, kai nebuvo "
 "<strong>Okuliarai</strong> įskiepio."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:445
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:446
 msgid ""
 "In the telescope configuration window, click on 'User Interface Settings'."
 msgstr ""
 "Teleskopo konfigūracijos lange spustelėkite „Vartotojo sąsajos nustatymai“."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:446
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:447
 msgid ""
 "Mark the 'Use field of view indicators' option, then enter a list of values "
 "separated with commas in the field below."
@@ -24796,12 +24815,12 @@ msgstr ""
 "Pažymėkite parinktį „Naudoti matymo lauko indikatorius“, tada įveskite "
 "reikšmių sąrašą, atskirtą kableliais, žemiau esančiame lauke."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:447
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:448
 msgid "The values are interpreted as degrees of arc."
 msgstr "Reikšmės interpretuojamos kaip kampo laipsniai."
 
 #. TRANSLATORS: The text between braces is the text of an HTML link.
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:450
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:451
 msgid ""
 "This can be used in combination with a {virtual telescope} to display a "
 "moving reticle with the Telrad circles."
@@ -24809,7 +24828,7 @@ msgstr ""
 "Tai gali būti naudojama kartu su {virtualiu teleskopu}, kad būtų rodomas "
 "judantis taikiklis su Telrad apskritimais."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:455
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:456
 #, qt-format
 msgid ""
 "The 'Slew telescope to' window can be opened by pressing <b>%1+0</b> or the "
@@ -24818,7 +24837,7 @@ msgstr ""
 "Langą „Pasukti teleskopą į“ galima atidaryti paspaudus <b>%1+0</b> arba "
 "atitinkamą mygtuką apatinėje įrankių juostoje."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:456
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:457
 msgid ""
 "It contains two fields for entering celestial coordinates, selectors for the"
 " preferred format (Hours-Minutes-Seconds, Degrees-Minutes-Seconds, or "
@@ -24828,12 +24847,12 @@ msgstr ""
 "formatui (valandos-minutės-sekundės, laipsniai-minutės-sekundės arba "
 "dešimtainiai laipsniai), išskleidžiamasis sąrašas ir du mygtukai."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:457
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:458
 msgid ""
 "The drop-down list contains the names of the currently connected devices."
 msgstr "Pridėjimo sąraše yra šiuo metu prijungtų įrenginių pavadinimai."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:458
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:459
 msgid ""
 "If no devices are connected, it will remain empty, and the 'Slew' button "
 "will be disabled."
@@ -24841,7 +24860,7 @@ msgstr ""
 "Jei nėra prijungtų įrenginių, tai liks tuščia, o mygtukas „Nukreipti“ bus "
 "išjungtas."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:459
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:460
 msgid ""
 "Pressing the <b>Slew</b> button slews the selected device to the selected "
 "set of coordinates."
@@ -24850,7 +24869,7 @@ msgstr ""
 "pasirinktą koordinačių rinkinį."
 
 #. TRANSLATORS: The text between braces is the text of an HTML link.
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:461
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:462
 msgid ""
 "See the section about {keyboard commands} below for other ways of "
 "controlling the device."
@@ -24859,7 +24878,7 @@ msgstr ""
 "valdyti įrenginį."
 
 #. TRANSLATORS: The text between braces is the text of an HTML link.
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:465
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:466
 msgid ""
 "Pressing the <b>Configure telescopes...</b> button opens the {main window} "
 "of the plug-in."
@@ -24867,11 +24886,11 @@ msgstr ""
 "Spaudžiant mygtuką <b>Konfigūruoti teleskopus...</b> atsidaro įskiepio "
 "{pagrindinis langas}."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:469
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:470
 msgid "Sending commands"
 msgstr "Siunčiant komandas"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:470
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:471
 msgid ""
 "Once a telescope is successfully started/connected, Stellarium displays a "
 "telescope reticle labelled with the telescope's name on its current position"
@@ -24880,7 +24899,7 @@ msgstr ""
 "Kai teleskopas sėkmingai pradėtas/prijungtas, Stellarium rodo teleskopo "
 "taikiklį, pažymėtą teleskopo pavadinimu, jo dabartine padėtimi danguje."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:471
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:472
 msgid ""
 "The reticle is an object like every other in Stellarium - it can be selected"
 " with the mouse, it can be tracked and it appears as an object in the "
@@ -24890,7 +24909,7 @@ msgstr ""
 "jį galima pasirinkti pele, jį galima stebėti ir jis rodomas kaip objektas "
 "\"Paieškos\" lange."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:472
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:473
 #, qt-format
 msgid ""
 "<b>To point a device to an object:</b> Select an object (e.g. a star) and "
@@ -24899,17 +24918,17 @@ msgstr ""
 "<b>Įrenginio nukreipimui į objektą:</b> Pasirinkite objektą (pvz. žvaigždę),"
 " ir paspauskite prietaiso numerį, laikydami nuspaustą <b>%1</b> klavišą."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:473
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:476
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:474
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:477
 #, qt-format
 msgid "For example, %1+1 for telescope #1."
 msgstr "Pavyzdžiui, %1+1 - teleskopas Nr. 1."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:474
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:475
 msgid "This will move the telescope to the selected object."
 msgstr "Tai pasuks teleskopą į pasirinktą objektą."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:475
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:476
 #, qt-format
 msgid ""
 "<b>To point a device to the center of the view:</b> Press the number of the "
@@ -24918,12 +24937,12 @@ msgstr ""
 "<b>Įrenginio nukreipimui į vaizdo centrą:</b> Paspauskite prietaiso numerį, "
 "laikydami nuspaustą klavišą <b>%1</b>."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:477
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:478
 msgid ""
 "This will slew the device to the point in the center of the current view."
 msgstr "Tai nukreips įrenginį į tašką, esantį dabartinio vaizdo centre."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:478
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:479
 msgid ""
 "If you move the view after issuing the command, the target won't change "
 "unless you issue another command."
@@ -24932,7 +24951,7 @@ msgstr ""
 "pateiksite kitą komandą."
 
 #. TRANSLATORS: The text between braces is the text of an HTML link.
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:481
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:482
 #, qt-format
 msgid ""
 "<b>To point a device to a given set of coordinates:</b> Use the {'Slew to' "
@@ -24942,7 +24961,7 @@ msgstr ""
 " \"Nukreipti į\"} (paspauskite <b>%1+0</b>)."
 
 #. TRANSLATORS: The text between braces is the text of an HTML link.
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:488
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:489
 msgid ""
 "All devices listed in the {'Device model' list} are convenience definitions "
 "using one of the two built-in interfaces: the Meade LX200 (the Meade "
@@ -24952,7 +24971,7 @@ msgstr ""
 "funkcijų aprašai, naudojami vienoje iš dviejų integruotų sąsajų: \"Meade "
 "LX200\" (\"Meade Autostar\" valdiklis) ir \"Celestron NexStar\" sąsaja."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:490
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:491
 msgid ""
 "Devices using the Meade LX200 or Celestron NexStar interface can be "
 "connected either through a serial/USB port or over a TCP/IP network."
@@ -24961,15 +24980,15 @@ msgstr ""
 "sąsaja, gali būti prijungti per nuoseklųjį/USB prievadą arba per TCP/IP "
 "tinklą."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:491
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:492
 msgid "The device list contains the following:"
 msgstr "Įrenginių sąrašas apima šiuos elementus:"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:492
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:493
 msgid "Any device using the NexStar interface."
 msgstr "Bet koks įrenginys, naudojantis NexStar sąsają."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:493
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:494
 msgid ""
 "A computerized telescope mount made by Losmandy (Meade LX-200/Autostar "
 "interface)."
@@ -24977,12 +24996,12 @@ msgstr ""
 "Kompiuterizuotas teleskopo laikiklis, pagamintas Losmandy (Meade "
 "LX-200/Autostar sąsaja)."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:494
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:499
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:495
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:500
 msgid "Any device using the LX-200/Autostar interface."
 msgstr "Bet koks įrenginys, naudojantis LX-200/Autostar sąsają."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:495
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:496
 msgid ""
 "The Meade ETX-70 telescope with the #494 Autostar controller and the #506 "
 "Connector Cable Set."
@@ -24990,7 +25009,7 @@ msgstr ""
 "Meade's ETX-70 su #494 Autostar valdikliu ir #506 jungties kabelių rinkiniu."
 
 #. TRANSLATORS: The text between braces is the text of an HTML link.
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:497
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:498
 #, qt-format
 msgid ""
 "According to the tester, it is a bit slow, so its default setting of "
@@ -24999,14 +25018,14 @@ msgstr ""
 "Pagal testuotojo tai yra šiek tiek lėtoka, todėl numatytoji %1'Prisijungimo "
 "delsa'%2 yra 1,5 sekundės, o ne 0,5 sekundės."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:500
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:501
 msgid ""
 "The Sky-Watcher SynScan AZ GoTo mount is used in a number of telescopes."
 msgstr ""
 "Sky-Watcher SynScan AZ GOTO laikiklis, naudojamas keliuose teleskopų "
 "modeliuose."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:501
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:502
 msgid ""
 "<b>SynScan</b> is also the name of the hand controller used in other Sky-"
 "Watcher GoTo mounts, and it seems that any mount that uses a SynScan "
@@ -25018,12 +25037,12 @@ msgstr ""
 "naudojantis SynScan valdiklio 3.0 ar naujesnės versijos, yra palaikomas šiuo"
 " įskiepiu, nes jis naudoja NexStar protokolą."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:502
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:503
 msgid "Argo Navis is a 'Digital Telescope Computer' by Wildcard Innovations."
 msgstr ""
 "Argo Navis yra „Wildcard Innovations“ „Skaitmeninis Teleskopo Kompiuteris“."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:503
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:504
 msgid ""
 "It is an advanced digital setting circle that turns an ordinary telescope "
 "(for example, a dobsonian) into a 'Push To' telescope (a telescope that uses"
@@ -25034,7 +25053,7 @@ msgstr ""
 "naudoja kompiuterį norint rasti tikslus ir žmogaus jėgą norint judinti patį "
 "teleskopą)."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:504
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:505
 msgid ""
 "Just don't forget to set it to Meade compatibility mode and set the baud "
 "rate to 9600B"
@@ -25042,7 +25061,7 @@ msgstr ""
 "Tik nepamirškite nustatyti jį Meade suderinamumo režimu ir nustatyti "
 "perdavimo greitį į 9600B."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:509
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:510
 msgid ""
 "If you want to test this plug-in without an actual device connected to the "
 "computer, choose <b>Nothing, just simulate one (a moving reticle)</b> in the"
@@ -25057,7 +25076,7 @@ msgstr ""
 "taikiklis."
 
 #. TRANSLATORS: The text between braces is the text of an HTML link.
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:512
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:513
 msgid ""
 "See the section above about {field of view indicators} for a possible "
 "practical application (emulating 'Telrad' circles)."
@@ -25066,7 +25085,7 @@ msgstr ""
 "taikymą (imituojant „Telrad“ apskritimus)."
 
 #. TRANSLATORS: The text between braces is the text of an HTML link.
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:516
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:517
 msgid ""
 "This feature is equivalent to the 'Dummy' type of telescope supported by "
 "Stellarium's original telescope control feature (~2006)."
@@ -25075,18 +25094,18 @@ msgstr ""
 "„Stellarium“ teleskopų valdymo funkcija (~2006 m.)."
 
 #. TRANSLATORS: Symbol for "number"
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:536
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:537
 #: plugins/TelescopeControl/src/gui/StoredPointsDialog.cpp:102
 msgctxt "numero sign"
 msgid "#"
 msgstr "#"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:538
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:539
 #: plugins/Planes/src/ui_planesDialog.h:272
 msgid "Status"
 msgstr "Būsena"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:557
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:558
 #, qt-format
 msgid ""
 "To slew a connected telescope to an object (for example, a star), select "
@@ -25102,7 +25121,7 @@ msgstr ""
 
 #. TRANSLATORS: Currently, it is very unlikely if not impossible to actually
 #. see this text. :)
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:564
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:565
 msgid ""
 "No device model descriptions are available. Stellarium will not be able to "
 "control a telescope on its own, but it is still possible to do it through an"
@@ -25114,75 +25133,80 @@ msgstr ""
 
 #. TRANSLATORS: The translated name of the Add button is automatically
 #. inserted.
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:569
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:570
 #, qt-format
 msgid "Press the \"%1\" button to set up a new telescope connection."
 msgstr "Paspauskite mygtuką \"%1\", kad nustatytumėte naują teleskopo ryšį."
 
 #. TRANSLATORS: Telescope connection type
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:580
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:581
 msgid "direct, Stellarium"
 msgstr "tiesiogiai, „Stellarium“"
 
 #. TRANSLATORS: Telescope connection type
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:582
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:583
 msgid "local, external"
 msgstr "vietinis, išorinis"
 
 #. TRANSLATORS: Telescope connection type
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:584
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:585
 msgid "remote, unknown"
 msgstr "nuotolinis, nežinomas"
 
 #. TRANSLATORS: Telescope connection type
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:586
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:587
 msgid "virtual"
 msgstr "virtualus"
 
 #. TRANSLATORS: Telescope connection type
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:588
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:589
 msgid "remote, RTS2"
 msgstr "nuotolinis, RTS2"
 
 #. TRANSLATORS: Telescope connection type
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:590
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:591
 msgid "remote, INDI/INDIGO"
 msgstr "nuotolinis, INDI/INDIGO"
 
 #. TRANSLATORS: Telescope connection type
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:592
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:593
 msgid "local, ASCOM"
 msgstr "vietinis, ASCOM"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:1012
+#. TRANSLATORS: Telescope connection type
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:595
+msgid "remote, ASCOM Alpaca"
+msgstr "nutolęs, ASCOM Alpaca"
+
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:1015
 msgid "Start"
 msgstr "Pradėti"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:1014
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:1017
 msgid "Start the selected local telescope"
 msgstr "Įjunkite pasirinktą vietinį teleskopą."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:1021
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:1024
 msgid "Stop the selected local telescope"
 msgstr "Sustabdykite pasirinktą vietinį teleskopą."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:1026
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:1029
 msgid "Connect"
 msgstr "Prisijungti"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:1028
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:1031
 msgid "Connect to the selected telescope"
 msgstr "Prisijungti prie pasirinkto teleskopo"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:1033
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:1036
 msgid "Disconnect"
 msgstr "Atjungti"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:1035
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:1038
 msgid "Disconnect from the selected telescope"
 msgstr "Atsijungti nuo pasirinkto teleskopo"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:1050
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:1053
 msgid "Select a directory"
 msgstr "Pasirinkite katalogą"
 
@@ -25302,11 +25326,11 @@ msgstr "Nutraukti pasukimą"
 msgid "Configure &telescopes..."
 msgstr "Konfigūruokite &teleskopus..."
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:613
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:633
 msgid "Telescope Configuration"
 msgstr "Teleskopų konfigūracija"
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:616
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:636
 msgid ""
 "A telescope connected to this computer via a serial port and controlled "
 "directly by Stellarium."
@@ -25314,11 +25338,11 @@ msgstr ""
 "Teleskopas, prijungtas prie šio kompiuterio per nuoseklųjį prievadą ir "
 "tiesiogiai valdomas Stellarium."
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:618
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:638
 msgid "Stellarium, directly (serial port or network)"
 msgstr "Stellarium, tiesiogiai (nuoseklusis prievadas arba tinklas)"
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:620
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:640
 msgid ""
 "A telescope controlled by an external application, either at this computer "
 "or at a remote machine."
@@ -25326,35 +25350,47 @@ msgstr ""
 "Teleskopas, kurį valdo išorinė programa, arba šiame kompiuteryje, arba "
 "nuotoliniame įrenginyje."
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:622
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:642
 msgid "External software or a remote computer"
 msgstr "Išorinė programa arba nuotolinis kompiuteris"
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:624
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:644
 msgid "Telescope which is accessible through RTS2(.org) JSON API"
 msgstr "Teleskopas, kuris yra pasiekiamas per RTS2(.org) JSON API"
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:626
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:646
 msgid "RTS2 telescope"
 msgstr "RTS2 teleskopas"
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:627
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:648
+msgid "Telescope controlled over the network with the ASCOM Alpaca protocol"
+msgstr "Teleskopas, valdomas per tinklą naudojant ASCOM Alpaca protokolą"
+
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:650
 msgid "Nothing, just simulate one (a moving reticle)"
 msgstr "Nieko, tiesiog simuliuoti vieną (judantį taikiklį)"
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:630
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:653
 msgid "Connection delay:"
 msgstr "Prisijungimo delsa:"
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:635
-msgid "J2000 (default)"
-msgstr "J2000 (numatytasis)"
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:659
+msgid ""
+"Use the coordinate system the device reports (Alpaca EquatorialSystem). Most"
+" mounts report this correctly."
+msgstr ""
+"Naudokite koordinačių sistemą, kurią nurodo prietaisas („Alpaca "
+"EquatorialSystem“). Dauguma laikiklių tai nurodo teisingai."
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:636
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:661
+msgid "Auto (from device)"
+msgstr "Auto (iš prietaiso)"
+
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:663
 msgid "Equinox of the date (JNow)"
 msgstr "Lygiadienio data (JNow)"
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:638
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:665
 msgid ""
 "Automatically attempt to start the telescope or establish connection when "
 "Stellarium starts"
@@ -25362,19 +25398,19 @@ msgstr ""
 "Automatiškai bandyti paleisti teleskopą arba nustatyti ryšį, kai Stellarium "
 "pasileidžia."
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:640
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:667
 msgid "Start/connect at startup"
 msgstr "Pradėti/prijungti paleidžiant"
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:642
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:669
 msgid "Connection:"
 msgstr "Jungtis:"
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:643
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:670
 msgid "Serial port"
 msgstr "Nuoseklusis prievadas"
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:645
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:672
 msgid ""
 "Communicate with the telescope using the LX200 or NexStar protocol over a "
 "TCP/IP network connection"
@@ -25382,83 +25418,83 @@ msgstr ""
 "Komunikuokite su teleskopu naudodami LX200 arba NexStar protokolą per TCP/IP"
 " tinklo ryšį"
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:647
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:674
 msgid "Network (TCP)"
 msgstr "Tinklas (TCP)"
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:648
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:675
 msgid "Serial port:"
 msgstr "Nuoseklusis prievadas:"
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:651
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:678
 msgid "Host name or IP address of the telescope"
 msgstr "Teleskopo mazgo pavadinimas arba IP adresas"
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:653
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:680
 msgid "Port:"
 msgstr "Prievadas:"
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:655
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:682
 msgid "TCP port the telescope is listening on"
 msgstr "TCP prievadas, kuriame veikia teleskopas"
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:657
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:684
 msgid "Device model:"
 msgstr "Įrenginio modelis:"
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:664
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:691
 msgid "RTS2 telescope settings"
 msgstr "RTS2 teleskopo nustatymai"
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:665
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:692
 msgid "URL:"
 msgstr "URL:"
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:666
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:693
 msgid "Username:"
 msgstr "Vartotojo vardas:"
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:667
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:694
 msgid "Password:"
 msgstr "Slaptažodis:"
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:669
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:696
 msgid "RTS2 username"
 msgstr "RTS2 naudotojo vardas"
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:672
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:699
 msgid "RTS2 password"
 msgstr "RTS2 slaptažodis"
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:675
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:702
 msgid "URL of the machine that hosts the RTS2 JSON (httpd) server"
 msgstr "URL mašinos, kurioje talpinamas RTS2 JSON (httpd) serveris"
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:677
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:704
 msgid "Refresh every:"
 msgstr "Atnaujinti kas:"
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:681
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:708
 msgid "User interface settings"
 msgstr "Vartotojo sąsajos nustatymai"
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:683
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:710
 msgid "Show circles with fixed angular size around the telescope reticle"
 msgstr "Rodyti apie teleskopo taikiklį fiksuoto kampo dydžio apskritimus"
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:685
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:712
 msgid "Use field of view indicators"
 msgstr "Naudoti regos lauko indikatorius"
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:686
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:713
 msgid "Circle size(s):"
 msgstr "Apskritimo dydis(-iai):"
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:688
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:715
 msgid "Up to ten decimal values in degrees of arc, separated with commas"
 msgstr "Iki dešimties dešimtainių laipsnių verčių, atskirtų kableliais."
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:691
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:718
 msgid "OK"
 msgstr "Gerai"
 
