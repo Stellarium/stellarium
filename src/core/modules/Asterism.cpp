@@ -483,6 +483,19 @@ QString Asterism::getInfoString(const StelCore *core, const InfoStringGroup &fla
 	return str;
 }
 
+const Asterism* Asterism::isStarIn(const StelObject* s) const
+{
+	if (asterism.empty() || typeOfAsterism==Asterism::Type::RayHelper)
+		return nullptr;
+
+	for (unsigned int i = 0; i < asterism.size(); i+=2)
+	{
+		if (asterism.at(i)->getID() == s->getID())
+			return this;
+	}
+	return nullptr;
+}
+
 StelObjectP Asterism::getBrightestStarInAsterism(void) const
 {
 	if (asterism.empty())

@@ -82,6 +82,13 @@ public:
 	//! Draw the asterism name
 	void drawName(const Vec3d &xyName, StelPainter& sPainter) const;
 
+	//! Test if a star is part of an Asterism.
+	//! This member tests to see if a star is one of those which make up
+	//! the lines of a Asterism.
+	//! @return a pointer to the asterism which the star is a part of,
+	//! or nullptr if the star is not part of an asterism
+	const Asterism* isStarIn(const StelObject*) const;
+
 	//! Get the brightest star/object in an Asterism.
 	//! Checks all stars/objects which make up the asterism lines, and returns
 	//! a pointer to the one with the brightest apparent magnitude.
@@ -167,7 +174,7 @@ private:
 	//! Type of asterism
 	Type typeOfAsterism = Type::Asterism;
 	bool flagAsterism; //!< True for genuine asterisms, false for ray helpers
-	//! List of stars forming the segments
+	//! List of stars forming the segments: [0, 1, 1, 2, 2, 3, ...]
 	std::vector<StelObjectP> asterism;
 	//! In case this describes a single-star asterism (i.e. just one line segment that starts and ends at the same star),
 	//! or we have a line segment with such single star somewhere within the asterism,

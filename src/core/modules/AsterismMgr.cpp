@@ -603,6 +603,28 @@ QList<Asterism *> AsterismMgr::getSelected(void) const
 	return selected;
 }
 
+void AsterismMgr::setSelected(const StelObject *s)
+{
+	if (!s)
+		setSelectedAsterism(QList<Asterism*>()); // actually deselect...
+	else
+		setSelectedAsterism(isObjectIn(s));
+}
+
+// Return a QList<Asterism*>, will allow result from overlapping asterisms
+QList<Asterism*> AsterismMgr::isObjectIn(const StelObject *s) const
+{
+	StelCore *core = StelApp::getInstance().getCore();
+	QList<Asterism*> result;
+	for (auto* asterism : asterisms)
+	{
+		// Check if the object is in the constellation
+		if(asterism->isStarIn(s))
+			result.append(asterism);
+	}
+	return result;
+}
+
 void AsterismMgr::setSelected(const QString& abbreviation)
 {
 	Asterism * c = findFromAbbreviation(abbreviation);
@@ -645,9 +667,9 @@ void AsterismMgr::setSelectedAsterism(QList<Asterism *> aList)
 				for (auto& asterism : std::as_const(asterisms))
 				{
 					bool match = false;
-					for (auto* selected_asterisms : std::as_const(asterisms))
+					for (auto& selected_asterism : std::as_const(selected))
 					{
-						if (asterism == selected_asterisms)
+						if (asterism == selected_asterism)
 						{
 							match=true; // this is a selected asterism
 							break;
@@ -721,7 +743,7 @@ void AsterismMgr::unsetSelectedAsterism(Asterism *a)
 		if (selected.empty())
 		{
 			// Otherwise apply standard flags to all asterisms
-			for (auto* asterism : std::as_const(asterisms))
+			for (auto& asterism : std::as_const(asterisms))
 			{
 				asterism->setFlagLines(getFlagLines());
 				asterism->setFlagLabels(getFlagLabels());
@@ -755,6 +777,13 @@ void AsterismMgr::selectAsterism(const QString &englishName)
 	}
 	if (!found)
 		qDebug() << "The asterism" << englishName << "was not found";
+}
+
+void AsterismMgr::selectAsterismByObjectName(const QString& englishName)
+{
+	if (!getFlagIsolateSelected())
+		setFlagIsolateSelected(true); // Enable isolated selection
+		setSelectedAsterism(isObjectIn(GETSTELMODULE(StelObjectMgr)->searchByName(englishName).data()));
 }
 
 void AsterismMgr::deselectAsterism(const QString &englishName)
@@ -836,7 +865,7 @@ void AsterismMgr::selectAllAsterisms()
 
 void AsterismMgr::selectedObjectChange(StelModule::StelModuleSelectAction action)
 {
-	StelObjectMgr* omgr = GETSTELMODULE(StelObjectMgr);
+	static StelObjectMgr* omgr = GETSTELMODULE(StelObjectMgr);
 	Q_ASSERT(omgr);
 	const QList<StelObjectP> newSelected = omgr->getSelectedObject();
 	if (newSelected.empty())
@@ -864,15 +893,22 @@ void AsterismMgr::selectedObjectChange(StelModule::StelModuleSelectAction action
 		else
 		{
 			// Add asterism to selected list (do not select a star, just the asterism)
-			QList<Asterism*>cList;
-			cList.append(static_cast<Asterism *>(newSelectedAsterisms[0].data()));
-			setSelectedAsterism(cList);
+			QList<Asterism*>list;
+			list.append(static_cast<Asterism *>(newSelectedAsterisms[0].data()));
+			setSelectedAsterism(list);
 		}
 	}
 	else
-		// Not sure if useful: explicitly delete?
 	{
-		setSelectedAsterism(QList<Asterism *>());
+		QList<StelObjectP> newSelectedObject = omgr->getSelectedObject();
+		if (!newSelectedObject.empty())
+		{
+			setSelected(newSelectedObject[0].data());
+		}
+		else
+		{
+			setSelected(nullptr);
+		}
 	}
 }
 

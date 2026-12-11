@@ -98,6 +98,9 @@ public:
 	QString getName() const override { return "Asterisms"; }
 	QString getStelObjectType() const override;
 
+	//! Return a QList<Asterism*>, will allow result from overlapping asterisms
+	QList<Asterism*> isObjectIn(const StelObject *s) const;
+
 	///////////////////////////////////////////////////////////////////////////
 	// Properties setters and getters
 public slots:	
@@ -187,6 +190,17 @@ public slots:
 	//! AsterismMgr.selectAsterism("Summer Triangle");
 	//! @endcode
 	void selectAsterism(const QString& englishName);
+	//! Select the asterisms where celestial body with English name is in the line definition.
+	//! Calling this method will enable isolated selection for the asterisms if it is
+	//! not enabled yet.
+	//! @param englishName the English name of the celestial body
+	//! @code
+	//! // example of usage in scripts: select asterism where Vega is included
+	//! AsterismMgr.selectConstellationByObjectName("Vega");
+	//! @endcode
+	//! @note you can only use star or object names from asterism lines as object names
+	void selectAsterismByObjectName(const QString& englishName);
+
 
 	//! Remove the asterism from list of selected asterisms by his English
 	//! name. Calling this method will enable isolated selection for the asterisms
@@ -272,7 +286,7 @@ private:
 	void setSelected(const QString& abbreviation);
 	//! Define which asterism is selected and return brightest star.
 	StelObjectP setSelectedStar(const QString& abbreviation);
-	//! Define which constellation is selected from a star number.
+	//! Define which asterism is selected from a star or other object defining it.
 	void setSelected(const StelObject* s);
 	//! Remove all selected constellations.
 	void deselect() { setSelected(Q_NULLPTR); }
