@@ -54,6 +54,7 @@ void ConfigureScreenshotsDialog::createDialogContent()
 	connectStringProperty(ui->maskLineEdit, "MainView.screenShotFileMask");
 #ifdef HAVE_EXIV2
 	connectBoolProperty(ui->exifGroupBox, "MainView.flagScreenShotWriteExif");
+	connectBoolProperty(ui->exifHostIDCheckBox, "MainView.flagScreenShotWriteHostID");
 	connectStringProperty(ui->artistLineEdit, "MainView.screenShotArtist");
 	connectStringProperty(ui->copyrightLineEdit, "MainView.screenShotCopyright");
 	connectStringProperty(ui->copyrightTermsLineEdit, "MainView.screenShotTerms");

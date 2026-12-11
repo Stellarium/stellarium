@@ -63,6 +63,7 @@ class StelMainView : public QGraphicsView
 	Q_PROPERTY(QString screenShotFormat        READ getScreenshotFormat           WRITE setScreenshotFormat           NOTIFY screenshotFormatChanged)
 #ifdef HAVE_EXIV2
 	Q_PROPERTY(bool flagScreenShotWriteExif    READ getFlagScreenshotWriteExif    WRITE setFlagScreenshotWriteExif    NOTIFY flagScreenshotWriteExifChanged)
+	Q_PROPERTY(bool flagScreenShotWriteHostID  READ getFlagScreenshotWriteHostID  WRITE setFlagScreenshotWriteHostID  NOTIFY flagScreenshotWriteHostIDChanged)
 	Q_PROPERTY(QString screenShotArtist        READ getScreenshotArtist           WRITE setScreenshotArtist           NOTIFY screenshotArtistChanged)
 	Q_PROPERTY(QString screenShotCopyright     READ getScreenshotCopyright        WRITE setScreenshotCopyright        NOTIFY screenshotCopyrightChanged)
 	Q_PROPERTY(QString screenShotTerms         READ getScreenshotTerms            WRITE setScreenshotTerms            NOTIFY screenshotTermsChanged)
@@ -167,9 +168,13 @@ public slots:
 	QString getScreenshotFormat() const {return screenShotFormat;}
 
 #ifdef HAVE_EXIV2
-	//! @arg artistName Name of artist to be used in the EXIF information of a screenshot (TIF(F), JP(E)G, PNG only)
+	//! @arg writeEfif true to write EXIF and other metadata into screenshots
 	void setFlagScreenshotWriteExif(const bool writeExif);
 	bool getFlagScreenshotWriteExif() const {return flagScreenShotWriteExif;}
+
+	//! @arg writeEfif true to write hostname and OS version into screenshots
+	void setFlagScreenshotWriteHostID(const bool writeHostID);
+	bool getFlagScreenshotWriteHostID() const {return flagScreenShotWriteHostID;}
 
 	//! @arg artistName Name of artist to be used in the EXIF information of a screenshot (TIF(F), JP(E)G, PNG only)
 	void setScreenshotArtist(const QString artistName);
@@ -304,6 +309,7 @@ signals:
 	void screenshotFileMaskChanged(QString format);
 #ifdef HAVE_EXIV2
 	void flagScreenshotWriteExifChanged(bool writeExif);
+	void flagScreenshotWriteHostIDChanged(bool writeHostID);
 	void screenshotArtistChanged(QString artist);
 	void screenshotCopyrightChanged(QString copyright);
 	void screenshotTermsChanged(QString terms);
@@ -402,6 +408,7 @@ private:
 	//! - Exif.Photo.UserComment other data in JSON format. If an object is selected, its infoMap is integrated into the JSON.
 	void writeExif(StelCore *core, QFileInfo shotPath, const int imWidth, const int imHeight, const double centerPixelPerRadForMercator);
 	bool flagScreenShotWriteExif; // Write metadata EXIF/XMP tags into screenshots, including anything of the following
+	bool flagScreenShotWriteHostID; // Write computer name and OS
 	QString screenShotArtist;
 	QString screenShotCopyright;
 	QString screenShotTerms;
