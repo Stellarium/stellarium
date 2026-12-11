@@ -37,7 +37,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: stellarium@googlegroups.com\n"
-"POT-Creation-Date: 2026-12-08 20:21+0700\n"
+"POT-Creation-Date: 2026-12-10 17:45+0700\n"
 "PO-Revision-Date: 2022-10-05 14:25+0000\n"
 "Last-Translator: Djhodison, 2026\n"
 "Language-Team: Portuguese (Brazil) (https://app.transifex.com/stellarium/teams/80998/pt_BR/)\n"
@@ -70,8 +70,8 @@ msgstr "objeto personalizado"
 #: src/gui/AstroCalcDialog.cpp:3763 src/gui/AstroCalcDialog.cpp:8154
 #: src/gui/ObsListDialog.cpp:296 src/ui_configurationDialog.h:2545
 #: plugins/Satellites/src/Satellite.cpp:341
-#: plugins/TelescopeControl/src/TelescopeClient.cpp:151
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:539
+#: plugins/TelescopeControl/src/TelescopeClient.cpp:156
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:540
 #: plugins/Supernovae/src/Supernova.cpp:144 plugins/Novae/src/Nova.cpp:150
 #: plugins/Quasars/src/Quasar.cpp:125 plugins/Pulsars/src/Pulsar.cpp:192
 #: plugins/Pulsars/src/Pulsar.cpp:194 plugins/Exoplanets/src/Exoplanet.cpp:320
@@ -3129,7 +3129,7 @@ msgstr "Alternar tipo de filtro DSO"
 
 #: src/core/modules/NebulaMgr.cpp:1606 src/gui/StelDialog.cpp:338
 #: src/gui/ObsListDialog.cpp:601 src/StelMainView.cpp:1123
-#: plugins/TelescopeControl/src/TelescopeControl.cpp:777
+#: plugins/TelescopeControl/src/TelescopeControl.cpp:779
 msgid "Attention!"
 msgstr "Atenção!"
 
@@ -6503,7 +6503,7 @@ msgstr ""
 #: plugins/AngleMeasure/src/gui/AngleMeasureDialog.cpp:100
 #: plugins/Oculars/src/gui/OcularDialog.cpp:626
 #: plugins/Satellites/src/gui/SatellitesDialog.cpp:774
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:276
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:277
 #: plugins/SolarSystemEditor/src/gui/SolarSystemManagerWindow.cpp:256
 #: plugins/Supernovae/src/gui/SupernovaeDialog.cpp:116
 #: plugins/NavStars/src/gui/NavStarsWindow.cpp:299
@@ -7382,7 +7382,7 @@ msgstr "Agradecimentos"
 
 #: src/gui/ConfigurationDialog.cpp:1640
 #: plugins/Satellites/src/gui/SatellitesDialog.cpp:775
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:277
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:278
 #: plugins/NavStars/src/gui/NavStarsWindow.cpp:300
 #: plugins/RemoteControl/src/gui/RemoteControlDialog.cpp:137
 #: plugins/RemoteSync/src/gui/RemoteSyncDialog.cpp:210
@@ -7400,7 +7400,7 @@ msgstr "Contato"
 #: plugins/AngleMeasure/src/gui/AngleMeasureDialog.cpp:99
 #: plugins/Oculars/src/gui/OcularDialog.cpp:625
 #: plugins/Satellites/src/gui/SatellitesDialog.cpp:773
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:275
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:276
 #: plugins/SolarSystemEditor/src/gui/SolarSystemManagerWindow.cpp:255
 #: plugins/Supernovae/src/gui/SupernovaeDialog.cpp:115
 #: plugins/NavStars/src/gui/NavStarsWindow.cpp:298
@@ -8095,7 +8095,7 @@ msgstr "Integração contínua: %1"
 #: plugins/AngleMeasure/src/gui/AngleMeasureDialog.cpp:102
 #: plugins/Oculars/src/gui/OcularDialog.cpp:628
 #: plugins/Satellites/src/gui/SatellitesDialog.cpp:777
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:282
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:283
 #: plugins/SolarSystemEditor/src/gui/SolarSystemManagerWindow.cpp:258
 #: plugins/RemoteControl/src/gui/RemoteControlDialog.cpp:139
 #: plugins/RemoteSync/src/gui/RemoteSyncDialog.cpp:212
@@ -9007,7 +9007,7 @@ msgstr ""
 #: src/gui/AstroCalcDialog.cpp:887 src/gui/AstroCalcDialog.cpp:991
 #: src/gui/AstroCalcDialog.cpp:1803 src/gui/AstroCalcDialog.cpp:2474
 #: src/gui/AstroCalcDialog.cpp:8126 src/ui_configurationDialog.h:2469
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:540
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:541
 #: plugins/TelescopeControl/src/gui/StoredPointsDialog.cpp:103
 #: plugins/Exoplanets/src/Exoplanet.cpp:360
 #: plugins/MeteorShowers/src/gui/MSSearchDialog.cpp:182
@@ -13672,7 +13672,7 @@ msgstr "&Escolher"
 
 #: src/translations.h:847 src/ui_configurationDialog.h:2609
 #: src/ui_obsListDialog.h:365
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:692
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:719
 #: plugins/SkyCultureMaker/src/ui_scmStartDialog.h:147
 #: plugins/SkyCultureMaker/src/ui_scmConstellationDialog.h:396
 #: plugins/SkyCultureMaker/src/ui_scmSkyCultureExportDialog.h:151
@@ -15504,7 +15504,7 @@ msgid "Max. results "
 msgstr "Máx. resultados"
 
 #: src/ui_searchDialogGui.h:857
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:634
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:657
 msgid "Coordinate system:"
 msgstr "Sistema de coordenadas:"
 
@@ -16997,7 +16997,7 @@ msgstr "Ler texto"
 
 #: src/ui_viewDialog.h:5321 src/ui_viewDialog.h:5370
 #: src/ui_configurationDialog.h:2880
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:1019
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:1022
 msgid "Stop"
 msgstr "Parar"
 
@@ -20591,7 +20591,7 @@ msgstr "Mira Telrad"
 
 #: plugins/Oculars/src/Oculars.cpp:1574
 #: plugins/Satellites/src/Satellites.cpp:464
-#: plugins/TelescopeControl/src/TelescopeControl.cpp:202
+#: plugins/TelescopeControl/src/TelescopeControl.cpp:204
 #: plugins/NavStars/src/NavStars.cpp:126 plugins/Quasars/src/Quasars.cpp:180
 #: plugins/Pulsars/src/Pulsars.cpp:179
 #: plugins/Exoplanets/src/Exoplanets.cpp:182
@@ -21587,7 +21587,7 @@ msgstr "Binóculo"
 #: plugins/Oculars/src/ui_ocularDialog.h:1582
 #: plugins/Oculars/src/ui_ocularDialog.h:1597
 #: plugins/Satellites/src/ui_satellitesDialog.h:1298
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:629
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:652
 #: plugins/TelescopeControl/src/gui/ui_storedPointsDialog.h:203
 msgid "Name:"
 msgstr "Nome:"
@@ -23937,14 +23937,15 @@ msgstr "Dados de comunicação do satélite selecionado"
 msgid "Channel description:"
 msgstr "Descrição do canal:"
 
-#: plugins/TelescopeControl/src/TelescopeControl.cpp:80
-#: plugins/TelescopeControl/src/TelescopeControl.cpp:162
-#: plugins/TelescopeControl/src/TelescopeControl.cpp:201
-#: plugins/TelescopeControl/src/TelescopeControl.cpp:202
+#: plugins/TelescopeControl/src/TelescopeControl.cpp:81
+#: plugins/TelescopeControl/src/TelescopeControl.cpp:164
+#: plugins/TelescopeControl/src/TelescopeControl.cpp:203
+#: plugins/TelescopeControl/src/TelescopeControl.cpp:204
+#: plugins/TelescopeControl/src/gui/TelescopeConfigurationDialog.cpp:671
 msgid "Telescope Control"
 msgstr "Controle de telescópio"
 
-#: plugins/TelescopeControl/src/TelescopeControl.cpp:83
+#: plugins/TelescopeControl/src/TelescopeControl.cpp:84
 msgid ""
 "This plug-in allows Stellarium to send \"slew\" commands to a telescope on a"
 " computerized mount (a \"GoTo telescope\")."
@@ -23952,47 +23953,47 @@ msgstr ""
 "Este complemento permite ao Stellarium enviar comandos de viragem para um "
 "telescópio em uma montagem computadorizada (um telescópio GoTo)."
 
-#: plugins/TelescopeControl/src/TelescopeControl.cpp:169
-#: plugins/TelescopeControl/src/TelescopeControl.cpp:238
+#: plugins/TelescopeControl/src/TelescopeControl.cpp:171
+#: plugins/TelescopeControl/src/TelescopeControl.cpp:240
 #, qt-format
 msgid "Move telescope #%1 to selected object"
 msgstr "Mover o telescópio nº %1 para o objeto selecionado"
 
-#: plugins/TelescopeControl/src/TelescopeControl.cpp:175
-#: plugins/TelescopeControl/src/TelescopeControl.cpp:246
+#: plugins/TelescopeControl/src/TelescopeControl.cpp:177
+#: plugins/TelescopeControl/src/TelescopeControl.cpp:248
 #, qt-format
 msgid "Move telescope #%1 to the point currently in the center of the screen"
 msgstr ""
 "Mover o telescópio nº %1 para o ponto que, no presente momento, está no "
 "centro da tela"
 
-#: plugins/TelescopeControl/src/TelescopeControl.cpp:181
+#: plugins/TelescopeControl/src/TelescopeControl.cpp:183
 #, qt-format
 msgid "Sync telescope #%1 position to selected object"
 msgstr "Sincronizar a posição do telescópio nº %1 com o objeto selecionado"
 
-#: plugins/TelescopeControl/src/TelescopeControl.cpp:187
-#: plugins/TelescopeControl/src/TelescopeControl.cpp:242
-#: plugins/TelescopeControl/src/TelescopeControl.cpp:250
+#: plugins/TelescopeControl/src/TelescopeControl.cpp:189
+#: plugins/TelescopeControl/src/TelescopeControl.cpp:244
+#: plugins/TelescopeControl/src/TelescopeControl.cpp:252
 #, qt-format
 msgid "Abort last slew command of telescope #%1"
 msgstr "Abortar o último comando de viragem do telescópio nº %1"
 
-#: plugins/TelescopeControl/src/TelescopeControl.cpp:192
+#: plugins/TelescopeControl/src/TelescopeControl.cpp:194
 #, qt-format
 msgid "Centering screen by telescope coordinates #%1"
 msgstr "Centralizando a tela pelas coordenadas do telescópio #%1"
 
-#: plugins/TelescopeControl/src/TelescopeControl.cpp:201
+#: plugins/TelescopeControl/src/TelescopeControl.cpp:203
 msgid "Move a telescope to a given set of coordinates"
 msgstr "Mover o telescópio para um dado conjunto de coordenadas"
 
-#: plugins/TelescopeControl/src/TelescopeControl.cpp:254
+#: plugins/TelescopeControl/src/TelescopeControl.cpp:256
 #, qt-format
 msgid "Center the screen on telescope #%1 coordinates"
 msgstr "Centralizar a tela nas coordenadas do telescópio #%1"
 
-#: plugins/TelescopeControl/src/TelescopeControl.cpp:777
+#: plugins/TelescopeControl/src/TelescopeControl.cpp:779
 msgid ""
 "The existing version of the configuration data for telescopes in the "
 "Telescope Control plugin is obsolete."
@@ -24001,7 +24002,7 @@ msgstr ""
 "Controle do Telescópio está obsoleta."
 
 #. TRANSLATORS: Description for Meade AutoStar compatible mounts
-#: plugins/TelescopeControl/src/TelescopeControl.cpp:1822
+#: plugins/TelescopeControl/src/TelescopeControl.cpp:1867
 msgid ""
 "Any telescope or telescope mount compatible with Meade's AutoStar "
 "controller."
@@ -24009,12 +24010,12 @@ msgstr ""
 "Qualquer telescópio ou montagem compatível com o controle AutoStar da Meade."
 
 #. TRANSLATORS: Description for Meade LX200 (compatible) mounts
-#: plugins/TelescopeControl/src/TelescopeControl.cpp:1824
+#: plugins/TelescopeControl/src/TelescopeControl.cpp:1869
 msgid "Any telescope or telescope mount compatible with Meade LX200."
 msgstr "Qualquer telescópio ou montagem compatível com Meade LX200."
 
 #. TRANSLATORS: Description for Meade ETX70 (#494 Autostar, #506 CCS) mounts
-#: plugins/TelescopeControl/src/TelescopeControl.cpp:1826
+#: plugins/TelescopeControl/src/TelescopeControl.cpp:1871
 msgid ""
 "Meade's ETX70 with the #494 Autostar controller and the #506 Connector Cable"
 " Set."
@@ -24023,25 +24024,25 @@ msgstr ""
 "Conectores #506."
 
 #. TRANSLATORS: Description for Losmandy G-11 mounts
-#: plugins/TelescopeControl/src/TelescopeControl.cpp:1828
+#: plugins/TelescopeControl/src/TelescopeControl.cpp:1873
 msgid "Losmandy's G-11 telescope mount."
 msgstr "Montagem de telescópio Losmandy G-11."
 
 #. TRANSLATORS: Description for Wildcard Innovations Argo Navis (Meade mode)
 #. mounts
-#: plugins/TelescopeControl/src/TelescopeControl.cpp:1830
+#: plugins/TelescopeControl/src/TelescopeControl.cpp:1875
 msgid "Wildcard Innovations' Argo Navis DTC in Meade LX200 emulation mode."
 msgstr ""
 "Argo Navis DTC da Wildcard Innovations em modo de emulação Meade LX200."
 
 #. TRANSLATORS: Description for Celestron NexStar (compatible) mounts
-#: plugins/TelescopeControl/src/TelescopeControl.cpp:1832
+#: plugins/TelescopeControl/src/TelescopeControl.cpp:1877
 msgid "Any telescope or telescope mount compatible with Celestron NexStar."
 msgstr "Qualquer telescópio ou montagem compatível com Celestron NexStar."
 
 #. TRANSLATORS: Description for Sky-Watcher SynScan (version 3 or later)
 #. mounts
-#: plugins/TelescopeControl/src/TelescopeControl.cpp:1834
+#: plugins/TelescopeControl/src/TelescopeControl.cpp:1879
 msgid ""
 "Any Sky-Watcher mount that uses version 3 or later of the SynScan hand "
 "controller."
@@ -24050,18 +24051,18 @@ msgstr ""
 " mão SynScan."
 
 #. TRANSLATORS: Description for Sky-Watcher SynScan AZ GOTO mounts
-#: plugins/TelescopeControl/src/TelescopeControl.cpp:1836
+#: plugins/TelescopeControl/src/TelescopeControl.cpp:1881
 msgid ""
 "The Sky-Watcher SynScan AZ GOTO mount used in a number of telescope models."
 msgstr ""
 "A montagem Sky-Watcher SynScan AZ GOTO usada em vários modelos de "
 "telescópio."
 
-#: plugins/TelescopeControl/src/TelescopeClient.cpp:163
+#: plugins/TelescopeControl/src/TelescopeClient.cpp:168
 msgid "QUICK!"
 msgstr "RÁPIDO!"
 
-#: plugins/TelescopeControl/src/TelescopeClient.cpp:163
+#: plugins/TelescopeControl/src/TelescopeClient.cpp:168
 msgid "This Telescope does not support Abort command!"
 msgstr "Este telescópio não suporta o comando Abortar!"
 
@@ -24086,12 +24087,12 @@ msgid "INDI Settings"
 msgstr "Configurações do INDI"
 
 #: plugins/TelescopeControl/src/INDI/ui_TelescopeClientINDIWidget.h:127
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:663
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:690
 msgid "TCP port:"
 msgstr "Porta TCP:"
 
 #: plugins/TelescopeControl/src/INDI/ui_TelescopeClientINDIWidget.h:129
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:661
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:688
 msgid ""
 "Host name or IPv4 address of the machine that hosts the telescope server"
 msgstr ""
@@ -24099,8 +24100,8 @@ msgstr ""
 "telescópio"
 
 #: plugins/TelescopeControl/src/INDI/ui_TelescopeClientINDIWidget.h:131
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:649
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:659
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:676
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:686
 msgid "Host:"
 msgstr "Hospedeiro:"
 
@@ -24169,7 +24170,12 @@ msgstr ""
 msgid "Use Stellarium settings"
 msgstr "Usar as configurações do Stellarium"
 
-#: plugins/TelescopeControl/src/gui/TelescopeConfigurationDialog.cpp:193
+#: plugins/TelescopeControl/src/gui/TelescopeConfigurationDialog.cpp:129
+#: plugins/TelescopeControl/src/gui/TelescopeConfigurationDialog.cpp:548
+msgid "J2000"
+msgstr "J2000"
+
+#: plugins/TelescopeControl/src/gui/TelescopeConfigurationDialog.cpp:201
 msgid ""
 "The approximate time it takes for the signals from the telescope to reach "
 "Stellarium. Increase this value if the reticle is skipping."
@@ -24177,7 +24183,7 @@ msgstr ""
 "O tempo aproximado que leva para os sinais do telescópio chegarem ao "
 "Stellarium. Aumente este valor se o retículo estiver falhando."
 
-#: plugins/TelescopeControl/src/gui/TelescopeConfigurationDialog.cpp:197
+#: plugins/TelescopeControl/src/gui/TelescopeConfigurationDialog.cpp:205
 msgid ""
 "Refresh rate of the RTS2 telescope. Delay before sending next telescope "
 "status request. The default value of 0.5 second works fine with most setups."
@@ -24186,13 +24192,26 @@ msgstr ""
 "solicitação de status do telescópio. O valor padrão de 0,5 segundo funciona "
 "bem com a maioria dos equipamentos."
 
-#: plugins/TelescopeControl/src/gui/TelescopeConfigurationDialog.cpp:271
+#: plugins/TelescopeControl/src/gui/TelescopeConfigurationDialog.cpp:281
 msgid "Add New Telescope"
 msgstr "Adicionar um novo telescópio"
 
-#: plugins/TelescopeControl/src/gui/TelescopeConfigurationDialog.cpp:281
+#: plugins/TelescopeControl/src/gui/TelescopeConfigurationDialog.cpp:291
 msgid "Configure Telescope"
 msgstr "Configurar telescópio"
+
+#: plugins/TelescopeControl/src/gui/TelescopeConfigurationDialog.cpp:548
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:662
+msgid "J2000 (default)"
+msgstr "J2000 (padrão)"
+
+#: plugins/TelescopeControl/src/gui/TelescopeConfigurationDialog.cpp:672
+#, qt-format
+msgid ""
+"Could not save the telescope \"%1\": check the host, port and device number."
+msgstr ""
+"Não foi possível salvar o telescópio \"%1\": verifique o host, a porta e o "
+"número do dispositivo."
 
 #: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:67
 msgid "N/A"
@@ -24226,31 +24245,31 @@ msgstr "ASCOM desatualizado!"
 msgid "Your ASCOM is below version 7. Upgrade to avoid problems!"
 msgstr "Seu ASCOM está abaixo da versão 7. Atualize para evitar problemas!"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:274
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:275
 msgid "Telescope Control plug-in"
 msgstr "Complemento de controle de telescópio"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:278
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:279
 msgid "Plug-in and GUI programming"
 msgstr "Programação de plug-in e GUI"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:279
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:280
 msgid "ASCOM Telescope Client"
 msgstr "Cliente de telescópio ASCOM"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:280
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:281
 msgid "RTS2 support"
 msgstr "Suporte RTS2"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:281
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:282
 msgid "INDI Telescope Client"
 msgstr "Cliente de telescópio INDI"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:285
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:286
 msgid "LX200 telescope control over TCP/IP"
 msgstr "Controle de telescópio LX200 via TCP/IP"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:288
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:289
 msgid ""
 "This plug-in is based on and reuses a lot of code under the GNU General "
 "Public License:"
@@ -24258,7 +24277,7 @@ msgstr ""
 "Este complemento é baseado e reutiliza uma grande quantidade de código sob a"
 " GNU General Public License:"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:289
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:290
 msgid ""
 "the Telescope, TelescopeDummy, TelescopeTcp and TelescopeMgr classes in "
 "Stellarium's code (the client side of Stellarium's original telescope "
@@ -24268,11 +24287,11 @@ msgstr ""
 "do Stellarium (o lado do cliente da funcionalidade original de controle de "
 "telescópio do Stellarium);"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:290
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:291
 msgid "the telescope server core code (licensed under the LGPL)"
 msgstr "o código principal do servidor do telescópio (licenciado sob a LGPL)"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:291
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:292
 msgid ""
 "the TelescopeServerLx200 telescope server core code (originally licensed "
 "under the LGPL)"
@@ -24280,7 +24299,7 @@ msgstr ""
 "o código principal do servidor de telescópio TelescopeServerLx200 "
 "(originalmente licenciado sob a LGPL)"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:292
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:293
 msgid ""
 "Author of all of the above - the client, the server core, and the LX200 "
 "server, along with the Stellarium telescope control network protocol (over "
@@ -24290,7 +24309,7 @@ msgstr ""
 "servidor LX200, juntamente com o protocolo de rede de controle de telescópio"
 " do Stellarium (via TCP/IP) - é <b>Johannes Gajdosik</b>."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:293
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:294
 msgid ""
 "the TelescopeServerNexStar telescope server core code (originally licensed "
 "under the LGPL, based on TelescopeServerLx200) by <b>Michael Heinz</b>."
@@ -24299,12 +24318,12 @@ msgstr ""
 "(originalmente licenciado sob a LGPL, baseado no TelescopeServerLx200) por "
 "<b>Michael Heinz</b>."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:294
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:295
 msgid "INDI by <b>Alessandro Siniscalchi</b>."
 msgstr "INDI por <b>Alessandro Siniscalchi</b>."
 
 #. TRANSLATORS: The text between braces is the text of an HTML link.
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:301
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:302
 msgid ""
 "A more complete and up-to-date documentation for this plug-in can be found "
 "in the Stellarium User Guide."
@@ -24312,83 +24331,83 @@ msgstr ""
 "Uma documentação mais completa e atualizada para este plug-in pode ser "
 "encontrada no Guia do Usuário do Stellarium."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:302
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:303
 msgid "Contents"
 msgstr "Conteúdos"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:303
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:318
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:304
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:319
 msgid "Abilities and limitations"
 msgstr "Habilidades e limitações"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:304
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:326
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:305
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:327
 msgid "The original telescope control feature"
 msgstr "A funcionalidade original de controle de telescópio"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:305
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:330
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:306
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:331
 msgid "Using this plug-in"
 msgstr "Usando este complemento"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:306
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:354
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:307
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:355
 msgid "Main window ('Telescopes')"
 msgstr "Janela principal ('Telescópios')"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:307
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:378
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:308
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:379
 msgid "Telescope configuration window"
 msgstr "Janela de configuração do telescópio"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:308
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:380
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:309
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:381
 msgid "Connection type"
 msgstr "Tipo de conexão"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:309
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:394
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:628
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:310
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:395
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:651
 msgid "Telescope properties"
 msgstr "Propriedades do telescópio"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:310
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:402
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:641
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:311
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:403
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:668
 msgid "Device settings"
 msgstr "Configurações do dispositivo"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:311
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:426
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:658
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:312
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:427
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:685
 msgid "Connection settings"
 msgstr "Configurações de conexão"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:312
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:443
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:313
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:444
 msgid "Field of view indicators"
 msgstr "Indicadores de campo de visão"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:313
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:454
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:314
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:455
 msgid "'Slew telescope to' window"
 msgstr "Janela 'Virar o telescópio para'"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:314
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:315
 msgid "Telescope commands"
 msgstr "Comandos do telescópio"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:315
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:485
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:316
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:486
 msgid "Supported devices"
 msgstr "Dispositivos suportados"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:316
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:508
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:317
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:509
 msgid "Virtual telescope"
 msgstr "Telescópio virtual"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:319
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:320
 msgid ""
 "This plug-in allows Stellarium to send only '<b>slew</b>' ('go to') commands"
 " to the device and to receive its current position. It cannot issue any "
@@ -24403,7 +24422,7 @@ msgstr ""
 "semelhantes. (Para abortar um movimento, você pode iniciar outro para uma "
 "posição segura.)"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:320
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:321
 msgid ""
 "As of the current version, this plug-in doesn't allow satellite tracking, "
 "and is not very suitable for lunar or planetary observations."
@@ -24411,14 +24430,14 @@ msgstr ""
 "Na versão atual, este complemento não permite o rastreamento de satélite e "
 "não é muito adequado para observações lunares ou planetárias."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:321
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:322
 msgid ""
 "WARNING: Stellarium CANNOT prevent your telescope from being pointed at the "
 "Sun."
 msgstr ""
 "AVISO: O Stellarium NÃO impede que seu telescópio seja apontado para o Sol."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:322
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:323
 msgid ""
 "Never point your telescope at the Sun without a proper solar filter "
 "installed. The powerful light amplified by the telescope WILL cause "
@@ -24428,7 +24447,7 @@ msgstr ""
 "instalado. A poderosa luz amplificada pelo telescópio IRÁ causar danos "
 "irreversíveis aos seus olhos e/ou ao seu equipamento."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:323
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:324
 msgid ""
 "Even if you don't do it deliberately, a slew during daylight hours may cause"
 " your telescope to point at the sun on its way to the given destination, so "
@@ -24441,23 +24460,23 @@ msgstr ""
 "funcionalidade de controle do telescópio antes do pôr do sol sem a proteção "
 "adequada."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:324
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:328
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:352
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:376
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:392
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:400
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:424
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:441
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:452
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:467
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:483
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:506
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:518
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:325
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:329
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:353
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:377
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:393
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:401
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:425
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:442
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:453
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:468
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:484
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:507
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:519
 msgid "Back to top"
 msgstr "Voltar ao topo"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:327
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:328
 msgid ""
 "As of Stellarium 0.10.5, the original telescope control feature has been "
 "removed. There is no longer a way to control a telescope with Stellarium "
@@ -24467,7 +24486,7 @@ msgstr ""
 "telescópio foi removida. Não há mais uma maneira de controlar um telescópio "
 "com o Stellarium sem este plug-in."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:331
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:332
 msgid ""
 "Here are two general ways to control a device with this plug-in, depending "
 "on the situation:"
@@ -24475,12 +24494,12 @@ msgstr ""
 "Aqui estão duas maneiras gerais de controlar um dispositivo com este plug-"
 "in, dependendo da situação:"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:332
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:333
 msgid "DIRECT CONNECTION"
 msgstr "CONEXÃO DIRETA"
 
 #. TRANSLATORS: The text between braces is the text of an HTML link.
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:335
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:336
 msgid ""
 "A {device supported by the plug-in} is connected with a cable to the "
 "computer running Stellarium;"
@@ -24488,12 +24507,12 @@ msgstr ""
 "Um {dispositivo compatível com este complemento} está conectado com um cabo "
 "ao computador que executa o Stellarium;"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:337
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:338
 msgid "INDIRECT CONNECTION"
 msgstr "CONEXÃO INDIRETA"
 
 #. TRANSLATORS: The text between braces is the text of an HTML link.
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:340
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:341
 msgid ""
 "A device is connected to the same computer but it is driven by a stand-alone"
 " telescope server program"
@@ -24502,13 +24521,13 @@ msgstr ""
 "programa servidor de telescópio independente"
 
 #. TRANSLATORS: The text between braces is the text of an HTML link.
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:342
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:343
 msgid "or a third-party application <b>that can 'talk' to Stellarium</b>;"
 msgstr ""
 "ou um aplicativo de terceiros que <b>consiga 'conversar' com o "
 "Stellarium</b>;"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:344
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:345
 msgid ""
 "A device is connected to a remote computer and the software that drives it "
 "can 'talk' to Stellarium <i>over the network</i>; this software can be "
@@ -24521,7 +24540,7 @@ msgstr ""
 "aplicativo de terceiros."
 
 #. TRANSLATORS: The text between braces is the text of an HTML link.
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:347
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:348
 msgid ""
 "Most older telescopes use cables that connect to a {serial port} (RS-232), "
 "the newer ones use USB (Universal Serial Bus)."
@@ -24529,7 +24548,7 @@ msgstr ""
 "A maioria dos telescópios mais antigos usa cabos que se conectam a uma "
 "{porta serial} (RS-232), os mais novos usam USB (Universal Serial Bus)."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:348
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:349
 msgid ""
 "On Linux and Mac OS X both cases are handled identically by the plug-in. On "
 "Windows, a USB connection may require a 'virtual serial port' software, if "
@@ -24540,7 +24559,7 @@ msgstr ""
 "serial virtual', caso este não seja fornecido com o cabo ou com o "
 "telescópio."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:349
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:350
 msgid ""
 "Such a software creates a virtual ('fake') COM port that corresponds to the "
 "real USB port so it can be used by the plug-in."
@@ -24548,7 +24567,7 @@ msgstr ""
 "Esse tipo de software cria uma porta COM virtual ('fictícia') que "
 "corresponde à porta USB real para que ela possa ser usada pelo plug-in."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:350
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:351
 msgid ""
 "On all three platforms, if the computer has no 'classic' serial ports and "
 "the telescope can connect only to a serial port, a serial-to-USB (RS-232-to-"
@@ -24558,7 +24577,7 @@ msgstr ""
 "'clássicas' e o telescópio só puder se conectar a uma porta serial, um "
 "adaptador serial-para-USB (RS-232-para-USB) pode ser necessário."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:351
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:352
 msgid ""
 "Telescope set-up (setting geographical coordinates, performing alignment, "
 "etc.) should be done before connecting the telescope to Stellarium."
@@ -24567,11 +24586,11 @@ msgstr ""
 " alinhamento, etc.) deve ser feita antes de conectar o telescópio ao "
 "Stellarium."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:355
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:356
 msgid "The plug-in's main window can be opened:"
 msgstr "A janela principal do plug-in pode ser aberta:"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:356
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:357
 msgid ""
 "By pressing the 'configure' button for the plug-in in the 'Plugins' tab of "
 "Stellarium's Configuration window (opened by pressing <b>F2</b> or the "
@@ -24582,7 +24601,7 @@ msgstr ""
 "respectivo na barra de ferramentas esquerda)."
 
 #. TRANSLATORS: The text between braces is the text of an HTML link.
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:359
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:360
 #, qt-format
 msgid ""
 "By pressing the 'Configure telescopes...' button in the {'Slew to' window} "
@@ -24593,7 +24612,7 @@ msgstr ""
 "(aberta pressionando <b>%1+0</b> ou o botão respectivo na barra de "
 "ferramentas inferior)."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:361
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:362
 msgid ""
 "The <b>Telescopes</b> tab displays a list of the telescope connections that "
 "have been set up:"
@@ -24601,7 +24620,7 @@ msgstr ""
 "A aba <b>Telescópios</b> exibe uma lista das conexões de telescópio que "
 "foram configuradas:"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:362
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:363
 #, qt-format
 msgid ""
 "The number (<b>#</b>) column shows the number used to control this "
@@ -24610,7 +24629,7 @@ msgstr ""
 "A coluna número (<b>#</b>) mostra o número usado para controlar este "
 "telescópio. Por exemplo, para o telescópio nº 2, o atalho é %1+2."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:363
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:364
 msgid ""
 "The <b>Status</b> column indicates if this connection is currently active or"
 " not. Unfortunately, there are some cases in which 'Connected' is displayed "
@@ -24620,17 +24639,17 @@ msgstr ""
 "Infelizmente, existem alguns casos nos quais 'Conectado' é exibido mesmo "
 "quando não há uma conexão funcional ativa."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:364
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:365
 msgid "The <b>Type</b> field indicates what kind of connection is this:"
 msgstr "O campo <b>Tipo</b> indica que tipo de conexão é esta:"
 
 #. TRANSLATORS: The text between braces is the text of an HTML link.
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:367
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:368
 msgid "<b>virtual</b> means a {virtual telescope};"
 msgstr "<b>virtual</b> significa {telescópio virtual};"
 
 #. TRANSLATORS: The text between braces is the text of an HTML link.
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:371
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:372
 msgid ""
 "<b>direct, Stellarium</b> means a DIRECT connection to the telescope (see "
 "{above});"
@@ -24638,7 +24657,7 @@ msgstr ""
 "<b>direta, no Stellarium</b> significa uma conexão DIRETA com o telescópio "
 "(veja {acima});"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:373
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:374
 msgid ""
 "<b>local, external</b> means an INDIRECT connection to a program running on "
 "the same computer;"
@@ -24646,7 +24665,7 @@ msgstr ""
 "<b>local, externa</b> significa uma conexão INDIRETA com um programa em "
 "execução no mesmo computador;"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:374
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:375
 msgid ""
 "<b>remote, unknown</b> means an INDIRECT connection over a network to a "
 "remote machine."
@@ -24654,7 +24673,7 @@ msgstr ""
 "<b>remota, desconhecida</b> significa uma conexão INDIRETA através de uma "
 "rede com uma máquina remota."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:375
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:376
 msgid ""
 "To set up a new telescope connection, press the <b>Add</b> button. To modify"
 " the configuration of an existing connection, select it in the list and "
@@ -24667,7 +24686,7 @@ msgstr ""
 "casos, uma janela de configuração de conexão do telescópio será aberta."
 
 #. TRANSLATORS: The text between braces is the text of an HTML link.
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:383
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:384
 msgid ""
 "The topmost field represents the choice between the two types of connections"
 " (see {above}):"
@@ -24675,12 +24694,12 @@ msgstr ""
 "O campo superior representa a escolha entre os dois tipos de conexão (veja "
 "{acima}):"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:385
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:614
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:386
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:634
 msgid "Telescope controlled by:"
 msgstr "Telescópio controlado por:"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:386
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:387
 msgid ""
 "<b>Stellarium, directly (serial port or network)</b> is the DIRECT case. "
 "LX200-compatible and NexStar-compatible mounts can be connected either "
@@ -24691,12 +24710,12 @@ msgstr ""
 " por uma porta serial quanto por uma rede TCP/IP (consulte {Configurações do"
 " dispositivo})."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:387
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:388
 msgid "<b>External software or a remote computer</b> is the INDIRECT case"
 msgstr "<b>Software externo ou um computador remoto</b> é o caso INDIRETO"
 
 #. TRANSLATORS: The text between braces is the text of an HTML link.
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:390
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:391
 msgid ""
 "<b>Nothing, just simulate one (a moving reticle)</b> is a {virtual "
 "telescope} (no connection)"
@@ -24704,7 +24723,7 @@ msgstr ""
 "<b>Nada, apenas simular um (um retículo em movimento)</b> é um {telescópio "
 "virtual} (sem conexão)"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:395
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:396
 msgid ""
 "<b>Name</b> is the label that will be displayed on the screen next to the "
 "telescope reticle."
@@ -24712,7 +24731,7 @@ msgstr ""
 "<b>Nome</b> é o rótulo que será exibido na tela ao lado do retículo do "
 "telescópio."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:396
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:397
 msgid ""
 "<b>Connection delay</b>: If the movement of the telescope reticle on the "
 "screen is uneven, you can try increasing or decreasing this value."
@@ -24720,7 +24739,7 @@ msgstr ""
 "<b>Atraso de conexão</b>: Se o movimento do retículo do telescópio na tela "
 "estiver irregular, você pode tentar aumentar ou diminuir este valor."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:397
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:398
 msgid ""
 "<b>Coordinate system</b>: Some Celestron telescopes have had their firmware "
 "updated and now interpret the coordinates they receive as coordinates that "
@@ -24732,7 +24751,7 @@ msgstr ""
 "coordenadas que usam o equinócio da data (EOD, também conhecido como JNow), "
 "tornando essa substituição necessária."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:398
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:399
 msgid ""
 "<b>Start/connect at startup</b>: Check this option if you want Stellarium to"
 " attempt to connect to the telescope immediately after it starts."
@@ -24740,7 +24759,7 @@ msgstr ""
 "<b>Iniciar/conectar na inicialização</b>: Marque esta opção se você deseja "
 "que o Stellarium tente conectar ao telescópio imediatamente após o início."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:399
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:400
 msgid ""
 "Otherwise, to start the telescope, you need to open the main window, select "
 "that telescope and press the 'Start/Connect' button."
@@ -24749,12 +24768,12 @@ msgstr ""
 "principal, selecionar o telescópio e pressionar o botão 'Iniciar/Conectar'."
 
 #. TRANSLATORS: The text between braces is the text of an HTML link.
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:405
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:406
 msgid "This section is active only for DIRECT connections (see {above})."
 msgstr "Esta seção está ativa apenas para conexões DIRETAS (veja {acima})."
 
 #. TRANSLATORS: The text between braces is the text of an HTML link.
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:409
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:410
 msgid ""
 "<b>Connection</b> selects how Stellarium reaches the telescope. Choose "
 "<b>Serial port</b> for a device attached through a serial or USB cable. For "
@@ -24771,19 +24790,19 @@ msgstr ""
 "uma ponte de software que disponibilize o protocolo Meade LX200 ou Celestron"
 " NexStar em uma porta de rede."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:411
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:412
 msgid "<b>Serial port</b> sets the serial port used by the telescope."
 msgstr "<b>Porta serial</b> define a porta serial usada pelo telescópio."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:412
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:413
 msgid "There is a pop-up box that suggests some default values:"
 msgstr "Há uma caixa pop-up que sugere alguns valores padrão:"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:413
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:414
 msgid "On Windows, serial ports COM1 to COM10;"
 msgstr "No Windows, portas seriais COM1 a COM10;"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:414
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:415
 msgid ""
 "On Linux, serial ports /dev/ttyS0 to /dev/ttyS3 and USB ports /dev/ttyUSB0 "
 "to /dev/ttyUSB3;"
@@ -24791,14 +24810,14 @@ msgstr ""
 "No Linux, as portas seriais /dev/ttyS0 a /dev/ttyS3 e as portas USB "
 "/dev/ttyUSB0 a /dev/ttyUSB3;"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:415
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:416
 msgid ""
 "On Mac OS X, the list is empty as it names its ports in a peculiar way."
 msgstr ""
 "No Mac OS X, a lista está vazia, pois o sistema nomeia suas portas de uma "
 "maneira peculiar."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:416
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:417
 msgid ""
 "If you are using an USB cable, the default serial port of your telescope "
 "most probably is not in the list of suggestions."
@@ -24806,14 +24825,14 @@ msgstr ""
 "Se você estiver usando um cabo USB, a porta serial padrão do seu telescópio "
 "muito provavelmente não estará na lista de sugestões."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:417
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:418
 msgid ""
 "To list all valid serial port names in Mac OS X, open a terminal and type:"
 msgstr ""
 "Para listar todos os nomes de portas seriais válidos no Mac OS X, abra um "
 "terminal e digite:"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:418
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:419
 msgid ""
 "This will list all devices, the full name of your serial port should be "
 "somewhere in the list (for example, '/dev/cu.usbserial-FTDFZVMK')."
@@ -24822,11 +24841,11 @@ msgstr ""
 " estar em algum lugar da lista (por exemplo, '/dev/cu.usbserial-FTDFZVMK')."
 
 #. TRANSLATORS: The text between braces is the text of an HTML link.
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:421
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:422
 msgid "<b>Device model</b>: see {Supported devices} below."
 msgstr "<b>Modelo do dispositivo</b>: veja {Dispositivos suportados} abaixo."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:423
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:424
 msgid ""
 "When <b>Network (TCP)</b> is selected, the <b>Serial port</b> field is "
 "replaced by <b>Host</b> and <b>Port</b> fields: enter the host name or IP "
@@ -24842,12 +24861,12 @@ msgstr ""
 "com LX200 e NexStar."
 
 #. TRANSLATORS: The text between braces is the text of an HTML link.
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:429
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:430
 msgid "Both fields here refer to communication over a network ({TCP/IP})."
 msgstr "Ambos os campos aqui se referem à comunicação em uma rede ({TCP/IP})."
 
 #. TRANSLATORS: The text between braces is the text of an HTML link.
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:431
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:432
 msgid ""
 "Doing something with them is necessary only for INDIRECT connections (see "
 "{above})."
@@ -24856,7 +24875,7 @@ msgstr ""
 "{acima})."
 
 #. TRANSLATORS: The text between braces is the text of an HTML link.
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:435
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:436
 msgid ""
 "<b>Host</b> can be either a host name or an {IPv4} address such as "
 "'127.0.0.1'. The default value of 'localhost' means 'this computer'."
@@ -24864,7 +24883,7 @@ msgstr ""
 "<b>Host</b> pode ser um nome de host ou um endereço {IPv4}, como "
 "'127.0.0.1'. O valor padrão 'localhost' significa 'este computador'."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:437
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:438
 msgid ""
 "<b>Port</b> refers to the TCP port used for communication. The default value"
 " depends on the telescope number and ranges between 10001 and 10009."
@@ -24872,11 +24891,11 @@ msgstr ""
 "<b>Porta</b> refere-se à porta TCP usada para comunicação. O valor padrão "
 "depende do número do telescópio e varia entre 10001 e 10009."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:438
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:439
 msgid "Both values are ignored for DIRECT connections."
 msgstr "Ambos os valores são ignorados para conexões DIRETAS."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:439
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:440
 msgid ""
 "For INDIRECT connections, modifying the default host name value makes sense "
 "only if you are attempting a remote connection over a network."
@@ -24885,7 +24904,7 @@ msgstr ""
 "sentido apenas se você estiver tentando uma conexão remota através de uma "
 "rede."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:440
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:441
 msgid ""
 "In this case, it should be the name or IP address of the computer that runs "
 "a program that runs the telescope."
@@ -24893,7 +24912,7 @@ msgstr ""
 "Nesse caso, deve ser o nome ou o endereço IP do computador que executa o "
 "programa que controla o telescópio."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:444
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:445
 msgid ""
 "A series of circles representing different fields of view can be added "
 "around the telescope marker. This is a relic from the times before the "
@@ -24903,14 +24922,14 @@ msgstr ""
 "adicionada ao redor do marcador do telescópio. Esta é uma relíquia dos "
 "tempos anteriores à existência do complemento de <strong>Oculares</strong>."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:445
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:446
 msgid ""
 "In the telescope configuration window, click on 'User Interface Settings'."
 msgstr ""
 "Na janela de configuração do telescópio, clique em 'Configurações da "
 "Interface do Usuário'."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:446
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:447
 msgid ""
 "Mark the 'Use field of view indicators' option, then enter a list of values "
 "separated with commas in the field below."
@@ -24918,12 +24937,12 @@ msgstr ""
 "Marque a opção 'Usar indicadores de campo de visão' e, em seguida, insira "
 "uma lista de valores separados por vírgulas no campo abaixo."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:447
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:448
 msgid "The values are interpreted as degrees of arc."
 msgstr "Os valores são interpretados como graus de arco."
 
 #. TRANSLATORS: The text between braces is the text of an HTML link.
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:450
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:451
 msgid ""
 "This can be used in combination with a {virtual telescope} to display a "
 "moving reticle with the Telrad circles."
@@ -24931,7 +24950,7 @@ msgstr ""
 "Isso pode ser usado em combinação com um {telescópio virtual} para exibir um"
 " retículo em movimento com os círculos Telrad."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:455
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:456
 #, qt-format
 msgid ""
 "The 'Slew telescope to' window can be opened by pressing <b>%1+0</b> or the "
@@ -24940,7 +24959,7 @@ msgstr ""
 "A janela 'Mover telescópio para' pode ser aberta pressionando <b>%1+0</b> ou"
 " o respectivo botão na barra de ferramentas inferior."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:456
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:457
 msgid ""
 "It contains two fields for entering celestial coordinates, selectors for the"
 " preferred format (Hours-Minutes-Seconds, Degrees-Minutes-Seconds, or "
@@ -24950,13 +24969,13 @@ msgstr ""
 " o formato de preferência (Horas-Minutos-Segundos, Graus-Minutos-Segundos ou"
 " Graus decimais), uma lista suspensa e dois botões."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:457
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:458
 msgid ""
 "The drop-down list contains the names of the currently connected devices."
 msgstr ""
 "A lista suspensa contém os nomes dos dispositivos conectados no momento."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:458
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:459
 msgid ""
 "If no devices are connected, it will remain empty, and the 'Slew' button "
 "will be disabled."
@@ -24964,7 +24983,7 @@ msgstr ""
 "Se nenhum dispositivo estiver conectado, ele permanecerá vazio e o botão "
 "'Virar' será desabilitado."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:459
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:460
 msgid ""
 "Pressing the <b>Slew</b> button slews the selected device to the selected "
 "set of coordinates."
@@ -24973,7 +24992,7 @@ msgstr ""
 "conjunto de coordenadas selecionado."
 
 #. TRANSLATORS: The text between braces is the text of an HTML link.
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:461
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:462
 msgid ""
 "See the section about {keyboard commands} below for other ways of "
 "controlling the device."
@@ -24982,7 +25001,7 @@ msgstr ""
 "controlar o dispositivo."
 
 #. TRANSLATORS: The text between braces is the text of an HTML link.
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:465
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:466
 msgid ""
 "Pressing the <b>Configure telescopes...</b> button opens the {main window} "
 "of the plug-in."
@@ -24990,11 +25009,11 @@ msgstr ""
 "Pressionar o botão <b>Configurar telescópios...</b> abre a {janela "
 "principal} do plug-in."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:469
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:470
 msgid "Sending commands"
 msgstr "Enviando comandos"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:470
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:471
 msgid ""
 "Once a telescope is successfully started/connected, Stellarium displays a "
 "telescope reticle labelled with the telescope's name on its current position"
@@ -25004,7 +25023,7 @@ msgstr ""
 "exibe uma retícula de telescópio rotulado com o nome do telescópio em sua "
 "posição atual no céu."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:471
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:472
 msgid ""
 "The reticle is an object like every other in Stellarium - it can be selected"
 " with the mouse, it can be tracked and it appears as an object in the "
@@ -25014,7 +25033,7 @@ msgstr ""
 "selecionado com o mouse, pode ser rastreado e aparece como um objeto na "
 "janela de 'Pesquisa'."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:472
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:473
 #, qt-format
 msgid ""
 "<b>To point a device to an object:</b> Select an object (e.g. a star) and "
@@ -25024,17 +25043,17 @@ msgstr ""
 "exemplo, uma estrela) e pressione o número do dispositivo enquanto mantém "
 "pressionada a tecla <b>%1</b>."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:473
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:476
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:474
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:477
 #, qt-format
 msgid "For example, %1+1 for telescope #1."
 msgstr "Por exemplo, %1+1 para o telescópio #1."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:474
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:475
 msgid "This will move the telescope to the selected object."
 msgstr "Isto moverá o telescópio para o objeto selecionado"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:475
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:476
 #, qt-format
 msgid ""
 "<b>To point a device to the center of the view:</b> Press the number of the "
@@ -25043,13 +25062,13 @@ msgstr ""
 "<b>Para apontar um dispositivo para o centro da visualização:</b> Pressione "
 "o número do dispositivo enquanto mantém pressionada a tecla <b>%1</b>."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:477
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:478
 msgid ""
 "This will slew the device to the point in the center of the current view."
 msgstr ""
 "Isso virará o dispositivo para o ponto no centro da visualização atual."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:478
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:479
 msgid ""
 "If you move the view after issuing the command, the target won't change "
 "unless you issue another command."
@@ -25058,7 +25077,7 @@ msgstr ""
 "menos que você envie outro comando."
 
 #. TRANSLATORS: The text between braces is the text of an HTML link.
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:481
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:482
 #, qt-format
 msgid ""
 "<b>To point a device to a given set of coordinates:</b> Use the {'Slew to' "
@@ -25068,7 +25087,7 @@ msgstr ""
 "fornecido:</b> Use a {janela 'Mover para'} (pressione <b>%1+0</b>)."
 
 #. TRANSLATORS: The text between braces is the text of an HTML link.
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:488
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:489
 msgid ""
 "All devices listed in the {'Device model' list} are convenience definitions "
 "using one of the two built-in interfaces: the Meade LX200 (the Meade "
@@ -25079,7 +25098,7 @@ msgstr ""
 "interface Meade LX200 (o controlador Meade Autostar) e a interface Celestron"
 " NexStar."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:490
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:491
 msgid ""
 "Devices using the Meade LX200 or Celestron NexStar interface can be "
 "connected either through a serial/USB port or over a TCP/IP network."
@@ -25087,15 +25106,15 @@ msgstr ""
 "Dispositivos que utilizam a interface Meade LX200 ou Celestron NexStar podem"
 " ser conectados tanto por uma porta serial/USB quanto por uma rede TCP/IP."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:491
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:492
 msgid "The device list contains the following:"
 msgstr "A lista de dispositivos contém o seguinte:"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:492
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:493
 msgid "Any device using the NexStar interface."
 msgstr "Qualquer dispositivo usando a interface NexStar."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:493
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:494
 msgid ""
 "A computerized telescope mount made by Losmandy (Meade LX-200/Autostar "
 "interface)."
@@ -25103,12 +25122,12 @@ msgstr ""
 "Uma montagem computadorizada de telescópio fabricada pela Losmandy "
 "(interface Meade LX-200/Autostar)."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:494
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:499
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:495
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:500
 msgid "Any device using the LX-200/Autostar interface."
 msgstr "Qualquer dispositivo que use a interface LX-200/Autostar."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:495
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:496
 msgid ""
 "The Meade ETX-70 telescope with the #494 Autostar controller and the #506 "
 "Connector Cable Set."
@@ -25117,7 +25136,7 @@ msgstr ""
 "Cabos Conectores #506."
 
 #. TRANSLATORS: The text between braces is the text of an HTML link.
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:497
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:498
 #, qt-format
 msgid ""
 "According to the tester, it is a bit slow, so its default setting of "
@@ -25126,13 +25145,13 @@ msgstr ""
 "De acordo com o testador, ele é um pouco lento, portanto, sua configuração "
 "padrão de %1'Atraso de conexão'%2 é de 1,5 segundo em vez de 0,5 segundo."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:500
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:501
 msgid ""
 "The Sky-Watcher SynScan AZ GoTo mount is used in a number of telescopes."
 msgstr ""
 "A montagem Sky-Watcher SynScan AZ GoTo é utilizada em vários telescópios."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:501
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:502
 msgid ""
 "<b>SynScan</b> is also the name of the hand controller used in other Sky-"
 "Watcher GoTo mounts, and it seems that any mount that uses a SynScan "
@@ -25144,13 +25163,13 @@ msgstr ""
 " do controle SynScan 3.0 ou superior é suportada pelo plug-in, já que "
 "utiliza o protocolo NexStar."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:502
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:503
 msgid "Argo Navis is a 'Digital Telescope Computer' by Wildcard Innovations."
 msgstr ""
 "O Argo Navis é um 'Computador Digital de Telescópio' fabricado pela Wildcard"
 " Innovations."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:503
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:504
 msgid ""
 "It is an advanced digital setting circle that turns an ordinary telescope "
 "(for example, a dobsonian) into a 'Push To' telescope (a telescope that uses"
@@ -25161,7 +25180,7 @@ msgstr ""
 " que usa um computador para encontrar os alvos e a ação humana para mover o "
 "telescópio em si)."
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:504
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:505
 msgid ""
 "Just don't forget to set it to Meade compatibility mode and set the baud "
 "rate to 9600B"
@@ -25169,7 +25188,7 @@ msgstr ""
 "Apenas não se esqueça de configurá-lo para o modo de compatibilidade Meade e"
 " definir a taxa de transmissão para 9600B"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:509
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:510
 msgid ""
 "If you want to test this plug-in without an actual device connected to the "
 "computer, choose <b>Nothing, just simulate one (a moving reticle)</b> in the"
@@ -25184,7 +25203,7 @@ msgstr ""
 "controlado pelo plug-in."
 
 #. TRANSLATORS: The text between braces is the text of an HTML link.
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:512
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:513
 msgid ""
 "See the section above about {field of view indicators} for a possible "
 "practical application (emulating 'Telrad' circles)."
@@ -25193,7 +25212,7 @@ msgstr ""
 "possível aplicação prática (emulando círculos 'Telrad')."
 
 #. TRANSLATORS: The text between braces is the text of an HTML link.
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:516
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:517
 msgid ""
 "This feature is equivalent to the 'Dummy' type of telescope supported by "
 "Stellarium's original telescope control feature (~2006)."
@@ -25202,18 +25221,18 @@ msgstr ""
 "recurso original de controle de telescópio do Stellarium (~2006)."
 
 #. TRANSLATORS: Symbol for "number"
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:536
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:537
 #: plugins/TelescopeControl/src/gui/StoredPointsDialog.cpp:102
 msgctxt "numero sign"
 msgid "#"
 msgstr "#"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:538
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:539
 #: plugins/Planes/src/ui_planesDialog.h:272
 msgid "Status"
 msgstr "Status"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:557
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:558
 #, qt-format
 msgid ""
 "To slew a connected telescope to an object (for example, a star), select "
@@ -25229,7 +25248,7 @@ msgstr ""
 
 #. TRANSLATORS: Currently, it is very unlikely if not impossible to actually
 #. see this text. :)
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:564
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:565
 msgid ""
 "No device model descriptions are available. Stellarium will not be able to "
 "control a telescope on its own, but it is still possible to do it through an"
@@ -25242,75 +25261,80 @@ msgstr ""
 
 #. TRANSLATORS: The translated name of the Add button is automatically
 #. inserted.
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:569
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:570
 #, qt-format
 msgid "Press the \"%1\" button to set up a new telescope connection."
 msgstr "Pressione o botão \"%1\" para configurar uma nova conexão de telescópio."
 
 #. TRANSLATORS: Telescope connection type
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:580
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:581
 msgid "direct, Stellarium"
 msgstr "direta, Stellarium"
 
 #. TRANSLATORS: Telescope connection type
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:582
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:583
 msgid "local, external"
 msgstr "local, externa"
 
 #. TRANSLATORS: Telescope connection type
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:584
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:585
 msgid "remote, unknown"
 msgstr "remota, desconhecida"
 
 #. TRANSLATORS: Telescope connection type
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:586
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:587
 msgid "virtual"
 msgstr "virtual"
 
 #. TRANSLATORS: Telescope connection type
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:588
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:589
 msgid "remote, RTS2"
 msgstr "remoto, RTS2"
 
 #. TRANSLATORS: Telescope connection type
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:590
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:591
 msgid "remote, INDI/INDIGO"
 msgstr "remoto, INDI/INDIGO"
 
 #. TRANSLATORS: Telescope connection type
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:592
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:593
 msgid "local, ASCOM"
 msgstr "local, ASCOM"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:1012
+#. TRANSLATORS: Telescope connection type
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:595
+msgid "remote, ASCOM Alpaca"
+msgstr "remoto, ASCOM Alpaca"
+
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:1015
 msgid "Start"
 msgstr "Iniciar"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:1014
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:1017
 msgid "Start the selected local telescope"
 msgstr "Inicia o telescópio local selecionado"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:1021
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:1024
 msgid "Stop the selected local telescope"
 msgstr "Parar o telescópio local selecionado"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:1026
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:1029
 msgid "Connect"
 msgstr "Conectar"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:1028
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:1031
 msgid "Connect to the selected telescope"
 msgstr "Conectar ao telescópio selecionado"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:1033
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:1036
 msgid "Disconnect"
 msgstr "Desconectar"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:1035
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:1038
 msgid "Disconnect from the selected telescope"
 msgstr "Desconectar do telescópio selecionado"
 
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:1050
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:1053
 msgid "Select a directory"
 msgstr "Selecione uma pasta"
 
@@ -25430,11 +25454,11 @@ msgstr "Abortar movimento"
 msgid "Configure &telescopes..."
 msgstr "Configurar &telescópios…"
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:613
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:633
 msgid "Telescope Configuration"
 msgstr "Configuração do telescópio"
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:616
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:636
 msgid ""
 "A telescope connected to this computer via a serial port and controlled "
 "directly by Stellarium."
@@ -25442,11 +25466,11 @@ msgstr ""
 "Um telescópio conectado a este computador por uma porta serial e controlado "
 "diretamente pelo Stellarium"
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:618
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:638
 msgid "Stellarium, directly (serial port or network)"
 msgstr "Stellarium, diretamente (porta serial ou rede)"
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:620
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:640
 msgid ""
 "A telescope controlled by an external application, either at this computer "
 "or at a remote machine."
@@ -25454,35 +25478,47 @@ msgstr ""
 "Um telescópio controlado por uma aplicação externa, quer neste computador, "
 "quer numa máquina remota"
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:622
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:642
 msgid "External software or a remote computer"
 msgstr "Programa externo ou um computador remoto"
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:624
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:644
 msgid "Telescope which is accessible through RTS2(.org) JSON API"
 msgstr "Telescópio acessível através da API JSON RTS2(.org)"
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:626
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:646
 msgid "RTS2 telescope"
 msgstr "Telescópio RTS2"
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:627
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:648
+msgid "Telescope controlled over the network with the ASCOM Alpaca protocol"
+msgstr "Telescópio controlado pela rede com o protocolo ASCOM Alpaca"
+
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:650
 msgid "Nothing, just simulate one (a moving reticle)"
 msgstr "Nada, apenas simular um (um retículo em movimento)"
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:630
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:653
 msgid "Connection delay:"
 msgstr "Atraso de conexão:"
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:635
-msgid "J2000 (default)"
-msgstr "J2000 (padrão)"
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:659
+msgid ""
+"Use the coordinate system the device reports (Alpaca EquatorialSystem). Most"
+" mounts report this correctly."
+msgstr ""
+"Usar o sistema de coordenadas informado pelo dispositivo (Alpaca "
+"EquatorialSystem). A maioria das montagens indica esse dado corretamente."
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:636
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:661
+msgid "Auto (from device)"
+msgstr "Automático (do dispositivo)"
+
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:663
 msgid "Equinox of the date (JNow)"
 msgstr "Equinócio da data (JNow)"
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:638
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:665
 msgid ""
 "Automatically attempt to start the telescope or establish connection when "
 "Stellarium starts"
@@ -25490,19 +25526,19 @@ msgstr ""
 "Tenta iniciar automaticamente o telescópio ou estabelecer conexão quando o "
 "Stellarium iniciar"
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:640
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:667
 msgid "Start/connect at startup"
 msgstr "Iniciar/Conectar na inicialização"
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:642
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:669
 msgid "Connection:"
 msgstr "Conexão:"
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:643
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:670
 msgid "Serial port"
 msgstr "Porta serial"
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:645
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:672
 msgid ""
 "Communicate with the telescope using the LX200 or NexStar protocol over a "
 "TCP/IP network connection"
@@ -25510,84 +25546,84 @@ msgstr ""
 "Comunicar-se com o telescópio usando o protocolo LX200 ou NexStar por meio "
 "de uma conexão de rede TCP/IP"
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:647
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:674
 msgid "Network (TCP)"
 msgstr "Rede (TCP)"
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:648
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:675
 msgid "Serial port:"
 msgstr "Porta serial:"
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:651
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:678
 msgid "Host name or IP address of the telescope"
 msgstr "Nome do host ou endereço IP do telescópio"
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:653
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:680
 msgid "Port:"
 msgstr "Porta:"
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:655
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:682
 msgid "TCP port the telescope is listening on"
 msgstr "Porta TCP na qual o telescópio está aguardando conexões"
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:657
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:684
 msgid "Device model:"
 msgstr "Modelo do dispositivo:"
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:664
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:691
 msgid "RTS2 telescope settings"
 msgstr "Configurações do telescópio RTS2"
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:665
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:692
 msgid "URL:"
 msgstr "URL:"
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:666
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:693
 msgid "Username:"
 msgstr "Nome de usuário:"
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:667
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:694
 msgid "Password:"
 msgstr "Senha:"
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:669
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:696
 msgid "RTS2 username"
 msgstr "Nome de usuário RTS2"
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:672
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:699
 msgid "RTS2 password"
 msgstr "Senha RTS2"
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:675
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:702
 msgid "URL of the machine that hosts the RTS2 JSON (httpd) server"
 msgstr "URL da máquina que hospeda o servidor (httpd) RTS2 JSON"
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:677
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:704
 msgid "Refresh every:"
 msgstr "Atualizar a cada:"
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:681
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:708
 msgid "User interface settings"
 msgstr "Configurações da interface de usuário"
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:683
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:710
 msgid "Show circles with fixed angular size around the telescope reticle"
 msgstr ""
 "Exibe círculos com tamanho angular fixo ao redor do retículo do telescópio"
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:685
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:712
 msgid "Use field of view indicators"
 msgstr "Usar indicadores de campo de visão"
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:686
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:713
 msgid "Circle size(s):"
 msgstr "Tamanho(s) do(s) círculo(s):"
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:688
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:715
 msgid "Up to ten decimal values in degrees of arc, separated with commas"
 msgstr "Até dez valores decimais em graus de arco, separados por vírgulas"
 
-#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:691
+#: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:718
 msgid "OK"
 msgstr "OK"
 
