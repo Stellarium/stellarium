@@ -2990,12 +2990,12 @@ msgstr "en emissionsnebulosa"
 #: src/core/modules/Nebula.cpp:1898 src/translations.h:1000
 msgctxt "Nebula narration"
 msgid "a cluster associated with nebulosity"
-msgstr "en hop förknippad med nebulositet"
+msgstr "en hop knuten till nebulositet"
 
 #: src/core/modules/Nebula.cpp:1899
 msgctxt "Nebula narration"
 msgid "H two region"
-msgstr "H-två-region"
+msgstr "H II-region"
 
 #: src/core/modules/Nebula.cpp:1900 src/translations.h:1002
 msgctxt "Nebula narration"
@@ -3060,7 +3060,7 @@ msgstr "en symbiotisk stjärna"
 #: src/core/modules/Nebula.cpp:1912 src/translations.h:1014
 msgctxt "Nebula narration"
 msgid "an Emission-line Star"
-msgstr "en emissionslinje-stjärna"
+msgstr "en emissionslinjestjärna"
 
 #: src/core/modules/Nebula.cpp:1913 src/translations.h:1015
 msgctxt "Nebula narration"
@@ -3080,7 +3080,7 @@ msgstr "en galaxhop"
 #: src/core/modules/Nebula.cpp:1916 src/translations.h:1018
 msgctxt "Nebula narration"
 msgid "a part of a Galaxy"
-msgstr "en del av galax"
+msgstr "en del av en galax"
 
 #: src/core/modules/Nebula.cpp:1917 src/translations.h:1019
 msgctxt "Nebula narration"
@@ -3858,7 +3858,7 @@ msgstr "Solförmörkelsens centrum är vid latitud %1 och longitud %2"
 #, qt-format
 msgctxt "object narration"
 msgid "The shadow center point is %1 km towards azimuth %2 degrees"
-msgstr "Centrumpunkten för skuggan är %1 km mot azimut %2 grader"
+msgstr "Skuggans centrum ligger %1 km i riktning mot azimut %2 grader"
 
 #: src/core/modules/Planet.cpp:1910
 #, qt-format
@@ -3995,12 +3995,12 @@ msgstr "en cubewano"
 #: src/core/modules/Planet.cpp:2195 src/translations.h:1031
 msgctxt "object narration"
 msgid "a scattered disc object"
-msgstr "ett scattered-disc-objekt"
+msgstr "ett objekt i den spridda skivan"
 
 #: src/core/modules/Planet.cpp:2196 src/translations.h:1032
 msgctxt "object narration"
 msgid "an Oort Cloud Object"
-msgstr "ett objekt från Oorts kometmoln"
+msgstr "ett objekt i Oorts kometmoln"
 
 #: src/core/modules/Planet.cpp:2197 src/translations.h:1033
 msgctxt "object narration"
@@ -4016,7 +4016,7 @@ msgstr "ett interstellärt objekt"
 #: src/translations.h:1035
 msgctxt "object narration"
 msgid "an object of undefined type"
-msgstr "ett objekt av okänd natur"
+msgstr "ett objekt av odefinierad typ"
 
 #: src/core/modules/Planet.cpp:2211
 msgctxt "object narration"
@@ -4043,7 +4043,7 @@ msgstr "I den här himmelskulturen ligger den inom arean"
 #, qt-format
 msgctxt "object narration"
 msgid "Its %1 Position is %2"
-msgstr "Dess %1 position är %2"
+msgstr "Dess position i %1 är %2"
 
 #: src/core/modules/Planet.cpp:2280
 #, qt-format
@@ -4341,7 +4341,7 @@ msgstr "antingen %1 eller %2"
 msgctxt "object narration"
 msgid "Its magnitude range goes from %1 to %2 in the Photometric system %3."
 msgstr ""
-"Dess magnitudomfång går från %1 till %2 i det fotometriska systemet %3."
+"Dess magnitudintervall är från %1 till %2 i det fotometriska systemet %3."
 
 #: src/core/modules/StarWrapper.hpp:209 plugins/Quasars/src/Quasar.cpp:142
 #: plugins/Exoplanets/src/Exoplanet.cpp:329
@@ -4394,14 +4394,13 @@ msgstr "Nästa ljusminima kommer ske %1 UTC"
 #, qt-format
 msgctxt "object narration"
 msgid "Next maximum light will be at %1 UTC"
-msgstr "Nästa ljusmaxima kommer ske %1 UTC"
+msgstr "Nästa ljusmaximum inträffar %1 UTC"
 
 #: src/core/modules/StarWrapper.hpp:272
 #, qt-format
 msgctxt "object narration"
 msgid "The duration fraction of an eclipse is %1 percent, that is, %2"
-msgstr ""
-"Varaktighetsfraktionen på en förmörkelse är %1 procent, det vill säga, %2"
+msgstr "Förmörkelsens varaktighetsandel är %1 procent, det vill säga %2"
 
 #. TRANSLATORS: "Rising" here is not a rise above the horizon, but the growing
 #. stage of a stellar light curve
@@ -4433,8 +4432,9 @@ msgid ""
 " axes, %3 milli-arcseconds per year in right ascension and %4 in "
 "declination."
 msgstr ""
-"Dess egenrörelse är %1 millibågsekunder per år mot %2 grader, eller, efter "
-"axlar, %3 millibågsekunder per år i rektascension och %4 i deklination."
+"Dess egenrörelse är %1 millibågsekunder per år i riktning mot %2 grader, "
+"eller, uppdelad på koordinataxlarna, %3 millibågsekunder per år i "
+"rektascension och %4 i deklination."
 
 #. TRANSLATORS: Its distance is x plus/minus y light years
 #: src/core/modules/StarWrapper.hpp:358
@@ -5747,7 +5747,7 @@ msgstr "Objektets skenbara magnitud är"
 #, qt-format
 msgctxt "object narration"
 msgid "Its B minus V Color Index is %1"
-msgstr "Dess B minus V färgindex är %1"
+msgstr "Dess B−V-färgindex är %1"
 
 #: src/core/StelObject.cpp:409 src/core/StelObject.cpp:1142
 msgid "(apparent)"
@@ -5989,7 +5989,7 @@ msgstr "Ekvatoriella koordinater för datum: "
 #: src/core/StelObject.cpp:1245
 msgctxt "object narration"
 msgid "Fixed-Equatorial coordinates of date:"
-msgstr "Fixerade ekvatoriella koordinater för datum:"
+msgstr "Fasta ekvatoriella koordinater för datum:"
 
 #: src/core/StelObject.cpp:1246
 #, qt-format
@@ -6000,7 +6000,7 @@ msgstr "Timvinkel %1, och %2 %3. "
 #: src/core/StelObject.cpp:1292
 msgctxt "object narration"
 msgid "Azimuthal coordinates are:"
-msgstr "Azimutala koordinater är:"
+msgstr "Azimutkoordinaterna är:"
 
 #: src/core/StelObject.cpp:1293
 #, qt-format
@@ -6048,7 +6048,7 @@ msgstr "Genomsnittlig siderisk tid är"
 #: src/core/StelObject.cpp:1418
 msgctxt "object narration"
 msgid "The Apparent Sidereal Time is"
-msgstr "Skenbar siderisk tid är"
+msgstr "Den skenbara sideriska tiden är"
 
 #: src/core/StelObject.cpp:1451
 msgctxt "object narration; celestial event; passage across a meridian"
@@ -6063,7 +6063,7 @@ msgstr "Uppgång på detta datum är:"
 #: src/core/StelObject.cpp:1453
 msgctxt "object narration"
 msgid "Set on this day is at:"
-msgstr "Nedgång på detta datum är:"
+msgstr "Nedgången denna dag sker:"
 
 #: src/core/StelObject.cpp:1463
 msgctxt "object narration"
@@ -12659,7 +12659,7 @@ msgstr "Massiv stjärna"
 #: src/translations.h:628
 msgctxt "SIMBAD object type"
 msgid "beta Cep Variable"
-msgstr "beta Cep-variabel"
+msgstr "β Cep-variabel"
 
 #: src/translations.h:629
 msgctxt "SIMBAD object type"
@@ -12754,7 +12754,7 @@ msgstr "SX Phe-variabel"
 #: src/translations.h:647
 msgctxt "SIMBAD object type"
 msgid "gamma Dor Variable"
-msgstr "gamma Dor-variabel"
+msgstr "γ Dor-variabel"
 
 #: src/translations.h:648
 msgctxt "SIMBAD object type"
@@ -12769,7 +12769,7 @@ msgstr "Utvecklad stjärna"
 #: src/translations.h:650
 msgctxt "SIMBAD object type"
 msgid "Red Giant Branch star"
-msgstr "Stjärna i rödjättegrenen"
+msgstr "Stjärna på den röda jättegrenen"
 
 #: src/translations.h:651
 msgctxt "SIMBAD object type"
@@ -12789,12 +12789,12 @@ msgstr "RR Lyrae-variabel"
 #: src/translations.h:654
 msgctxt "SIMBAD object type"
 msgid "Red Clump Star"
-msgstr "Stjärna i röda klumpen"
+msgstr "Stjärna i den röda klumpen"
 
 #: src/translations.h:655
 msgctxt "SIMBAD object type"
 msgid "Type II Cepheid Variable"
-msgstr "Type II Cepheid-variabel"
+msgstr "Typ II-cepheidvariabel"
 
 #: src/translations.h:656
 msgctxt "SIMBAD object type"
@@ -12819,7 +12819,7 @@ msgstr "S-stjärna"
 #: src/translations.h:660
 msgctxt "SIMBAD object type"
 msgid "Long-Period Variable"
-msgstr "Långperiodsvariabel"
+msgstr "Långperiodisk variabel"
 
 #: src/translations.h:661
 msgctxt "SIMBAD object type"
@@ -12834,7 +12834,7 @@ msgstr "Miravariabel"
 #: src/translations.h:663
 msgctxt "SIMBAD object type"
 msgid "O-rich AGB Star"
-msgstr "O-rik AGB-stjärna"
+msgstr "Syrerik AGB-stjärna"
 
 #: src/translations.h:664
 msgctxt "SIMBAD object type"
@@ -12869,7 +12869,7 @@ msgstr "ELMWD=vit dvärg med extremt låg massa"
 #: src/translations.h:670
 msgctxt "SIMBAD object type"
 msgid "Chemically Peculiar Star"
-msgstr "Kemiskt märkvärdig stjärna"
+msgstr "Stjärna med avvikande kemisk sammansättning"
 
 #: src/translations.h:671
 msgctxt "SIMBAD object type"
@@ -12899,7 +12899,7 @@ msgstr "Dvärgkolstjärna"
 #: src/translations.h:676
 msgctxt "SIMBAD object type"
 msgid "Carbon-Enhanced Metal Poor Star"
-msgstr "Kolrik metallfattig stjärna"
+msgstr "Kolberikad metallfattig stjärna"
 
 #: src/translations.h:677
 msgctxt "SIMBAD object type"
@@ -12909,7 +12909,7 @@ msgstr "Dubbel- eller multipelstjärna"
 #: src/translations.h:678
 msgctxt "SIMBAD object type"
 msgid "Eclipsing Binary"
-msgstr "Förmörkelsedubbel"
+msgstr "Förmörkelsevariabel dubbelstjärna"
 
 #: src/translations.h:679
 msgctxt "SIMBAD object type"
@@ -12979,7 +12979,7 @@ msgstr "Brun dvärg"
 #: src/translations.h:692
 msgctxt "SIMBAD object type"
 msgid "Extra-solar Planet"
-msgstr "Planet utanför solsystemet"
+msgstr "Extrasolär planet"
 
 #: src/translations.h:693
 msgctxt "SIMBAD object type"
@@ -12994,7 +12994,7 @@ msgstr "Oregelbunden variabel"
 #: src/translations.h:695
 msgctxt "SIMBAD object type"
 msgid "Irregular Variable with rapid variations"
-msgstr "Oregelbunden variabel med snabba förändringar"
+msgstr "Oregelbunden variabel med snabba ljusstyrkevariationer"
 
 #: src/translations.h:696
 msgctxt "SIMBAD object type"
@@ -13019,7 +13019,7 @@ msgstr "Stjärna som förmörkas av sin planet"
 #: src/translations.h:700
 msgctxt "SIMBAD object type"
 msgid "Emission-line Star"
-msgstr "Stjärna med emissionslinje"
+msgstr "Emissionslinjestjärna"
 
 #: src/translations.h:701
 msgctxt "SIMBAD object type"
@@ -13059,12 +13059,12 @@ msgstr "Stjärnström"
 #: src/translations.h:708
 msgctxt "SIMBAD object type"
 msgid "Moving Group"
-msgstr "Grupp i rörelse"
+msgstr "Rörlig grupp"
 
 #: src/translations.h:709
 msgctxt "SIMBAD object type"
 msgid "Interstellar Medium Object"
-msgstr "Interstellärt medium-objekt"
+msgstr "Objekt i det interstellära mediet"
 
 #: src/translations.h:710
 msgctxt "SIMBAD object type"
@@ -13109,7 +13109,7 @@ msgstr "Globul (mörkt moln med låg massa)"
 #: src/translations.h:718
 msgctxt "SIMBAD object type"
 msgid "Cometary Globule / Pillar"
-msgstr "Kometiskt litet klot / pelare"
+msgstr "Kometärt klot / pelare"
 
 #: src/translations.h:719
 msgctxt "SIMBAD object type"
@@ -13164,7 +13164,7 @@ msgstr "Starburstgalax"
 #: src/translations.h:729
 msgctxt "SIMBAD object type"
 msgid "HII Galaxy"
-msgstr "HII-galax"
+msgstr "H II-galax"
 
 #: src/translations.h:730
 msgctxt "SIMBAD object type"
@@ -13219,12 +13219,12 @@ msgstr "BL Lac"
 #: src/translations.h:740
 msgctxt "SIMBAD object type"
 msgid "ULIRG, Ultra Luminous Infrared Galaxy"
-msgstr "ULIRG, ultraluminös infraröd galax"
+msgstr "ULIRG, ultraljusstark infraröd galax"
 
 #: src/translations.h:741
 msgctxt "SIMBAD object type"
 msgid "Galaxy in Pair of Galaxies"
-msgstr "Galax i galaxpar"
+msgstr "Galax i ett galaxpar"
 
 #: src/translations.h:742
 msgctxt "SIMBAD object type"
@@ -13239,7 +13239,7 @@ msgstr "Galax i riktning mot en galaxhop"
 #: src/translations.h:744
 msgctxt "SIMBAD object type"
 msgid "Brightest Galaxy in a Cluster (BCG)"
-msgstr "Ljusaste galaxen i en grupp (BCG)"
+msgstr "Ljusstarkaste galaxen i en galaxhop (BCG)"
 
 #: src/translations.h:745
 msgctxt "SIMBAD object type"
@@ -13279,7 +13279,7 @@ msgstr "Superhop av galaxer"
 #: src/translations.h:752
 msgctxt "SIMBAD object type"
 msgid "Underdense Region of the Universe"
-msgstr "Lågtät region av universum"
+msgstr "Underdensitetsområde i universum"
 
 #: src/translations.h:753
 msgctxt "SIMBAD object type"
@@ -13289,7 +13289,7 @@ msgstr "Gravitationskälla"
 #: src/translations.h:754
 msgctxt "SIMBAD object type"
 msgid "(Micro)Lensing Event"
-msgstr "(Mikro-)Linseringshändelse"
+msgstr "(Mikro)linsningshändelse"
 
 #: src/translations.h:755
 msgctxt "SIMBAD object type"
@@ -13314,7 +13314,7 @@ msgstr "Gravitationslinsad bild av en galax"
 #: src/translations.h:759
 msgctxt "SIMBAD object type"
 msgid "Gravitationally Lensed Image of a Quasar"
-msgstr "Gravitationslinsbild av kvasar"
+msgstr "Gravitationslinsad bild av en kvasar"
 
 #: src/translations.h:760
 msgctxt "SIMBAD object type"
@@ -13354,12 +13354,12 @@ msgstr "Centimetrisk radiokälla"
 #: src/translations.h:767
 msgctxt "SIMBAD object type"
 msgid "Millimetric Radio Source"
-msgstr "Millimetrisk radiokälla"
+msgstr "Millimetervågskälla"
 
 #: src/translations.h:768
 msgctxt "SIMBAD object type"
 msgid "Sub-Millimetric Source"
-msgstr "Sub-millimetrisk källa"
+msgstr "Submillimetervågskälla"
 
 #: src/translations.h:769
 msgctxt "SIMBAD object type"
@@ -13389,12 +13389,12 @@ msgstr "Långvågig IR-källa (λ >= 30 µm)"
 #: src/translations.h:774
 msgctxt "SIMBAD object type"
 msgid "Mid-IR Source (3 to 30 µm)"
-msgstr "Medel-IR-källa (3–30 µm)"
+msgstr "Mellaninfraröd källa (3–30 µm)"
 
 #: src/translations.h:775
 msgctxt "SIMBAD object type"
 msgid "Near-IR Source (λ < 3 µm)"
-msgstr "Nära-IR-källa (λ < 3 µm)"
+msgstr "Nära-infraröd källa (λ < 3 µm)"
 
 #: src/translations.h:776
 msgctxt "SIMBAD object type"
@@ -13439,12 +13439,12 @@ msgstr "Gammablixt"
 #: src/translations.h:784
 msgctxt "SIMBAD object type"
 msgid "Composite Object, Blend"
-msgstr "Sammansatt objekt, blandning"
+msgstr "Sammansatt objekt (blandning)"
 
 #: src/translations.h:785
 msgctxt "SIMBAD object type"
 msgid "Not an Object (Error, Artefact, ...)"
-msgstr "Ej ett objekt (fel, artefakt,...)"
+msgstr "Ej ett objekt (fel, artefakt m.m.)"
 
 #: src/translations.h:786
 msgctxt "SIMBAD object type"
@@ -13454,7 +13454,7 @@ msgstr "Del av ett moln"
 #: src/translations.h:787
 msgctxt "SIMBAD object type"
 msgid "Part of a Galaxy"
-msgstr "Del av galax"
+msgstr "Del av en galax"
 
 #: src/translations.h:788
 msgctxt "SIMBAD object type"
@@ -13464,7 +13464,7 @@ msgstr "Objekt av okänd natur"
 #: src/translations.h:789
 msgctxt "SIMBAD object type"
 msgid "Region defined in the Sky"
-msgstr "Region definierad på himlen"
+msgstr "Område definierat på himlen"
 
 #. TRANSLATORS: This is a filter checkbox meaning "include penumbral lunar
 #. eclipses", so the adjective should be in plural (if applicable)
@@ -13807,7 +13807,7 @@ msgstr "Filen eller katalogen finns inte"
 #: src/translations.h:1001
 msgctxt "Nebula narration"
 msgid "an H two region"
-msgstr "en H-2-region"
+msgstr "en H II-region"
 
 #: src/translations.h:1016
 msgctxt "Nebula narration"
