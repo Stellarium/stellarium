@@ -213,7 +213,7 @@ public slots:
 	//! @param id the sky culture ID.
 	//! @return true on success; else false.
 	bool setCurrentSkyCultureID(const QString& id);
-	//! Reload the current sky culture
+	//! Reload all skycultures and re-activate the current sky culture
 	void reloadSkyCulture();
 
 	//! Get the type of boundaries of the current sky culture

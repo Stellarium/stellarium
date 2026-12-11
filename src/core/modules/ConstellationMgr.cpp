@@ -158,8 +158,6 @@ void ConstellationMgr::init()
 	addAction("actionShow_Constellation_Isolated", displayGroup, N_("Select single constellation"), "isolateSelected"); // no shortcut, sync with GUI
 	addAction("actionShow_Constellation_Deselect", displayGroup, N_("Remove selection of constellations"), this, "deselectConstellations()", "W");
 	addAction("actionShow_Constellation_Select", displayGroup, N_("Select all constellations"), this, "selectAllConstellations()", "Alt+W");
-	// Reload the current sky culture
-	addAction("actionShow_SkyCulture_Reload", displayGroup, N_("Reload the sky culture"), this, "reloadSkyCulture()", "Ctrl+Alt+I");
 }
 
 /*************************************************************************
@@ -172,6 +170,7 @@ double ConstellationMgr::getCallOrder(StelModuleActionName actionName) const
 	return 0;
 }
 
+// DEPRECATED in 26.4.
 void ConstellationMgr::reloadSkyCulture()
 {
 	StelApp::getInstance().getSkyCultureMgr().reloadSkyCulture();
@@ -217,7 +216,7 @@ void ConstellationMgr::updateSkyCulture(const StelSkyCulture& skyCulture)
 
 void ConstellationMgr::selectedObjectChange(StelModule::StelModuleSelectAction action)
 {
-	StelObjectMgr* omgr = GETSTELMODULE(StelObjectMgr);
+	static StelObjectMgr* omgr = GETSTELMODULE(StelObjectMgr);
 	Q_ASSERT(omgr);
 	const QList<StelObjectP> newSelected = omgr->getSelectedObject();
 	if (newSelected.empty())
@@ -247,9 +246,9 @@ void ConstellationMgr::selectedObjectChange(StelModule::StelModuleSelectAction a
 		else
 		{
 			// Add constellation to selected list (do not select a star, just the constellation)
-			QList<Constellation*>cList;
-			cList.append(static_cast<Constellation *>(newSelectedConst[0].data()));
-			setSelectedConst(cList);
+			QList<Constellation*>list;
+			list.append(static_cast<Constellation *>(newSelectedConst[0].data()));
+			setSelectedConst(list);
 		}
 	}
 	else

@@ -354,6 +354,8 @@ void StelSkyCultureMgr::init()
 	if (defaultSkyCultureID=="western") // switch to new Sky Culture ID
 		defaultSkyCultureID = "modern";
 	setCurrentSkyCultureID(defaultSkyCultureID);
+	// Reload the current sky culture
+	addAction("actionShow_SkyCulture_Reload", N_("Miscellaneous"), N_("Reload sky cultures"), this, "reloadSkyCulture()", "Ctrl+Alt+I");
 }
 
 void StelSkyCultureMgr::reloadSkyCulture()

@@ -465,6 +465,7 @@ private slots:
 	//! in translations.h
 	void updateI18n();
 
+	Q_DECL_DEPRECATED_X("Please use SkycultureMgr.reloadSkyCulture() instead.")
 	void reloadSkyCulture(void);
 
 private:
