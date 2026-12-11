@@ -295,7 +295,11 @@ private:
 
 	Asterism* findFromAbbreviation(const QString& abbreviation) const;
 
+#if  (QT_VERSION<QT_VERSION_CHECK(6,0,0))
+	QVector<Asterism*> asterisms; //!< Asterisms in the current SkyCulture
+#else
 	QList<Asterism*> asterisms; //!< Asterisms in the current SkyCulture
+#endif
 	QList<Asterism*> selected;  //!< More than one can be selected at a time
 	StarMgr* hipStarMgr;
 
