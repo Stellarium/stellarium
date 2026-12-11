@@ -910,7 +910,7 @@ A telescopic asterism.
  - [#57]: [Mural Quadrant](https://de.wikipedia.org/wiki/Mauerquadrant_(Sternbild))
  - [#58]: WAA/Alexander Pikhard. Own creation, 2001. https://www.waa.at/bericht/2001/06_sofiexp/20010612/bb20010612.html. 
  - [#59]: [Lorenzin asterisms](https://www.freunde-der-nacht.net/beobachtungsprojekte/tribut-an-tom/)
- - [#60]: https://www.constellation-guide.com/asterisms/ 
+ - [#60]: (https://www.constellation-guide.com/asterisms/) 
 
 ## Authors
 
