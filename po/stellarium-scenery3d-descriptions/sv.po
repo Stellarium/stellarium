@@ -6,8 +6,8 @@
 # Translators:
 # cardinot <mcardinot@gmail.com>, 2022
 # Tomas Marklund, 2025
-# Daniel Nylander <po@danielnylander.se>, 2025
 # Jonatan Nyberg, 2026
+# Daniel Nylander <po@danielnylander.se>, 2026
 # 
 #, fuzzy
 msgid ""
@@ -16,7 +16,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: stellarium@googlegroups.com\n"
 "POT-Creation-Date: 2023-11-28 13:04+0700\n"
 "PO-Revision-Date: 2022-10-05 17:03+0000\n"
-"Last-Translator: Jonatan Nyberg, 2026\n"
+"Last-Translator: Daniel Nylander <po@danielnylander.se>, 2026\n"
 "Language-Team: Swedish (https://app.transifex.com/stellarium/teams/80998/sv/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -59,14 +59,14 @@ msgid ""
 "absolutely and always point west-east, the grid lines hit the northern "
 "horizon slightly (4.2 deg) left of north!"
 msgstr ""
-"Pelarna som visas här ger, sedda från konstruktionens mitt, en ungefärlig "
-"bild (inte med hög precision!) av solens uppgångs- och nedgångspunkter vid "
-"solstånd och dagjämningar på centraleuropeiska breddgrader. De centrala "
-"pelarna bildar en öst–västlig linje. Mätkoordinatnätet på golvet är inte "
-"inriktat mot geografiskt norr. En vridning på -4,2 grader (test av "
-"meridiankonvergens) måste kompenseras. Medan de centrala pelarna alltid "
-"måste peka exakt i väst–östlig riktning, träffar rutnätslinjerna alltså den "
-"norra horisonten något (4,2 grader) till vänster om norr!"
+"Pelarna ger, sedda från konstruktionens mitt, en ungefärlig bild (inte "
+"särskilt exakt) av solens uppgångs- och nedgångspunkter vid solstånd och "
+"dagjämningar på centraleuropeiska breddgrader. De centrala pelarna markerar "
+"en öst–västlig linje. Koordinatnätet på golvet är inte inriktat mot "
+"geografiskt norr. En vridning på −4,2 grader (ett test av "
+"meridiankonvergens) måste kompenseras. De centrala pelarna ska alltid peka "
+"exakt i väst–östlig riktning, medan rutnätslinjerna träffar den norra "
+"horisonten något (4,2 grader) till vänster om norr!"
 
 #. type: Content of: <p>
 #: ../../scenery3d/Testscene/description.en.utf8:19
@@ -74,8 +74,8 @@ msgid ""
 "Walkaround ground coordinates (Ctrl-R, T) should display the coordinates "
 "visible along the south and west border of the ground."
 msgstr ""
-"Markkoordinaterna i vandringsläget (Ctrl-R, T) ska visa de koordinater som "
-"syns längs markytans södra och västra kant."
+"Vandringslägets markkoordinater (Ctrl-R, T) ska visa de koordinater som syns"
+" längs markytans södra och västra kanter."
 
 #. type: Content of: <h4>
 #: ../../scenery3d/Testscene/description.en.utf8:23
@@ -129,8 +129,8 @@ msgid ""
 "Sterngarten (\"Star Garden\") is an open-air planetarium in the south-west "
 "of Vienna, demonstrating the solar year."
 msgstr ""
-"Sterngarten (\"Stjärnträdgården\") är ett utomhusplanetarium i sydvästra "
-"Wien som visar solåret."
+"Sterngarten (”stjärnträdgården”) är ett utomhusplanetarium i sydvästra Wien "
+"som visar solåret."
 
 #. type: Content of: <h4>
 #: ../../scenery3d/Sterngarten/description.en.utf8:7
@@ -144,9 +144,10 @@ msgid ""
 "Astronomical Bureau (1907) and Austrian Astronomical Society (1924). "
 "Director of first Vienna Planetarium (1927) and Urania observatory."
 msgstr ""
-"Professor dr Oswald Thomas (1882, Kronstadt – 1963, Wien). Grundare av "
-"Astronomiska byrån (1907) och Österrikiska astronomiska sällskapet (1924). "
-"Föreståndare för Wiens första planetarium (1927) och Uraniaobservatoriet."
+"Oswald Thomas (universitetsprofessor, 1882 i Kronstadt–1963 i Wien) grundade"
+" Astronomiska byrån 1907 och Österrikiska astronomiska sällskapet 1924. Han "
+"blev föreståndare för Wiens första planetarium 1927 och för "
+"Uraniaobservatoriet."
 
 #. type: Content of: <h4>
 #: ../../scenery3d/Sterngarten/description.en.utf8:14
@@ -165,13 +166,13 @@ msgid ""
 "Calendar)  and the monthly journal \"Der Sternenbote\" (The Starry "
 "Messenger)."
 msgstr ""
-"Sterngarten utvecklades av Thomas elev och efterträdare på Astronomiska "
-"byrån Prof. Hermann Mucke (1935-2019) tillsammans med hans medarbetare.  "
+"Sterngarten utvecklades av professor Hermann Mucke (1935–2019), Thomas elev "
+"och efterträdare vid Astronomiska byrån, tillsammans med sina medarbetare. "
 "Mucke var också sekreterare i Österrikiska astronomiska sällskapet "
-"1963-2018, chef för Wiens planetarium 1963-2001 och Wiens offentliga "
-"observatorium Urania 1971-2001. Under mer än 60 år publicerade Mucke och "
-"sällskapet \"Österreichischer Himmelskalender\" (Österrikiska "
-"himlakalendern) och månadsskriften \"Der Sternenbote\" (Stjärnbudbäraren)."
+"1963–2018, föreståndare för Wiens planetarium 1963–2001 och för Wiens "
+"offentliga Uraniaobservatorium 1971–2001. I över 60 år gav Mucke och "
+"sällskapet ut ”Österreichischer Himmelskalender” (Österrikiska "
+"himlakalendern) och månadstidskriften ”Der Sternenbote” (Stjärnbudbäraren)."
 
 #. type: Content of: <p>
 #: ../../scenery3d/Sterngarten/description.en.utf8:22
@@ -196,11 +197,11 @@ msgid ""
 "southwest of Vienna; always open privately for everybody free of charge. "
 "Frequently guided tours."
 msgstr ""
-"Att förbättra allmänhetens grundläggande kunskaper i astronomi. På vår "
-"anläggning längst i sydvästra Wien kan du med blotta ögat, eller med kikare,"
-" se astronomiska fenomen och förändringar på himlen. Anläggningen är alltid "
-"öppen för enskilda besök och alla har fritt inträde. Guidade visningar hålls"
-" ofta."
+"Anläggningen ska stärka allmänhetens grundläggande astronomikunskaper. Här, "
+"längst i sydvästra Wien, kan besökare med blotta ögat eller med kikare följa"
+" astronomiska fenomen och förändringar på himlen. Anläggningen är alltid "
+"öppen för enskilda besök, och alla har fritt inträde. Guidade visningar "
+"ordnas ofta."
 
 #. type: Content of: <h4>
 #: ../../scenery3d/Sterngarten/description.en.utf8:32
@@ -213,19 +214,20 @@ msgid ""
 "Pyramid with platform 7x7m. Seen from 1.5m above Center Plate all angles "
 "fit."
 msgstr ""
-"Pyramid med en plattform på 7 × 7 m. Sedda från 1,5 m ovanför mittplattan "
+"Pyramid med en plattform på 7 × 7 m. Från 1,5 m höjd över mittplattan "
 "stämmer alla vinklar."
 
 #. type: Content of: <ul><li>
 #: ../../scenery3d/Sterngarten/description.en.utf8:36
 msgid "Horizon Railing, representing the mathematical horizon."
-msgstr "Horisontsräcke som representerar den matematiska horisonten."
+msgstr "Räcke som markerar den matematiska horisonten."
 
 #. type: Content of: <ul><li>
 #: ../../scenery3d/Sterngarten/description.en.utf8:37
 msgid ""
 "Surrounding Steps; 200 seats. Entrance by staircase and wheelchair ramp."
-msgstr "Omgivande trappor; 200 platser. Ingång via trappa och rullstolsramp."
+msgstr ""
+"Omgivande trappsteg med 200 sittplatser. Entré via trappa och rullstolsramp."
 
 #. type: Content of: <ul><li>
 #: ../../scenery3d/Sterngarten/description.en.utf8:38
@@ -238,9 +240,9 @@ msgid ""
 msgstr ""
 "Pelare för solens uppgång och nedgång vid årstidernas början. Pelarnas lägen"
 " motsvarar exakt azimuterna vid dagjämningar och solstånd. Armarna visar "
-"horisonten och förskjutningen till följd av refraktion. (På plats går det "
-"inte att observera uppgång och nedgång vid den matematiska horisonten på "
-"grund av vegetation och landskap.)"
+"horisonten och den skenbara förskjutning som refraktionen ger (på plats går "
+"det inte att observera solens uppgång eller nedgång vid den matematiska "
+"horisonten på grund av vegetation och landskap)."
 
 #. type: Content of: <ul><li>
 #: ../../scenery3d/Sterngarten/description.en.utf8:42
@@ -257,8 +259,8 @@ msgid ""
 "North Pillar, marked (10&deg;/10&deg; altitude); on top Shadow Disc with "
 "central hole: North celestial Pole."
 msgstr ""
-"Norra pelaren, graderad i höjdled (10&deg;/10&deg;), med en skuggskiva med "
-"hål i mitten högst upp: norra himmelspolen."
+"Norra pelaren, markerad i höjdled (10&deg;/10&deg;), med en skuggskiva högst"
+" upp vars mitthål pekar mot norra himmelspolen."
 
 #. type: Content of: <ul><li>
 #: ../../scenery3d/Sterngarten/description.en.utf8:44
@@ -268,10 +270,10 @@ msgid ""
 " longitude, with zodiacal signs. Ascending part serves as polar gnomon for "
 "the"
 msgstr ""
-"Vinklat analemma, med indelning. Vår- och sommardatum på den horisontella "
-"delen, höst- och vinterdatum på den uppåtgående delen, med markeringar "
-"(10&deg;/10&deg;) för solens longitud och zodiakens tecken. Den uppåtgående "
-"delen fungerar som polär gnomon för"
+"Vinklat analemma med markeringar. Vår- och sommardatum anges på den "
+"horisontella delen, höst- och vinterdatum på den uppåtgående. Markeringar "
+"för solens longitud (10&deg;/10&deg;) visar zodiakens tecken. Den "
+"uppåtgående delen fungerar som polär gnomon."
 
 #. type: Content of: <ul><li>
 #: ../../scenery3d/Sterngarten/description.en.utf8:45
@@ -286,7 +288,7 @@ msgstr "Informationspaneler."
 #. type: Content of: <h4>
 #: ../../scenery3d/Sterngarten/description.en.utf8:49
 msgid "Further Information"
-msgstr "Vidare information"
+msgstr "Mer information"
 
 #. type: Content of: <p>
 #: ../../scenery3d/Sterngarten/description.en.utf8:50
@@ -308,8 +310,9 @@ msgid ""
 "German Wikipedia article on the <a "
 "href=\"https://de.wikipedia.org/wiki/Sterngarten\">Sterngarten</a>"
 msgstr ""
-"Artikel i tyska Wikipedia om <a "
-"href=\"https://de.wikipedia.org/wiki/Sterngarten\">Sterngarten</a>"
+"Artikel om <a "
+"href=\"https://de.wikipedia.org/wiki/Sterngarten\">Sterngarten</a> på "
+"tyskspråkiga Wikipedia"
 
 #. type: Content of: <p>
 #: ../../scenery3d/Sterngarten/description.en.utf8:57
@@ -320,9 +323,9 @@ msgid ""
 " Sterngarten."
 msgstr ""
 "Skapad av Georg Zotti efter ritningar av H. Mucke. Liksom otaliga "
-"amatörastronomer och yrkesastronomer i Österrike introducerades Zotti till "
-"astronomin av Mucke under sin grundskoletid. Muckes anda kommer att leva "
-"vidare i Sterngarten."
+"amatörastronomer och yrkesastronomer i Österrike väckte Mucke Zottis "
+"astronomiintresse redan under hans grundskoletid. Muckes anda kommer att "
+"leva vidare i Sterngarten."
 
 #. type: Content of: <p>
 #: ../../scenery3d/Sterngarten/description.en.utf8:60
@@ -330,5 +333,5 @@ msgid ""
 "Model created in 2010 with Google Sketchup 8, exported from Google Sketchup "
 "8.0.14346."
 msgstr ""
-"Modell skapad 2010 med Google Sketchup 8, exporterad från Google Sketchup "
+"Modell skapad 2010 med Google SketchUp 8, exporterad från Google SketchUp "
 "8.0.14346."
