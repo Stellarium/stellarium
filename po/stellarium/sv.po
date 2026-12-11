@@ -4103,7 +4103,7 @@ msgstr "medan den heliocentriska hastigheten är %1 kilometer per sekund"
 
 #: src/core/modules/MinorPlanet.cpp:226
 msgid " or "
-msgstr "eller"
+msgstr " eller "
 
 #: src/core/modules/MinorPlanet.cpp:229 src/core/modules/Comet.cpp:185
 #, qt-format
@@ -4264,7 +4264,7 @@ msgstr "Separation på komponent"
 #: src/core/modules/StarWrapper.cpp:418
 msgctxt "object narration"
 msgid "This star is described as "
-msgstr "Stjärnan beskrivs som"
+msgstr "Stjärnan beskrivs som "
 
 #: src/core/modules/StarWrapper.cpp:450
 msgctxt "object narration"
@@ -4294,7 +4294,7 @@ msgstr "nuvarande datum"
 #, qt-format
 msgctxt "object narration"
 msgid "Its component separation for %1 is %2 arc-seconds (%3). "
-msgstr "Dess separation på komponenter för %1 är %2 bågsekunder (%3)."
+msgstr "Dess separation på komponenter för %1 är %2 bågsekunder (%3). "
 
 #. TRANSLATORS: This is about the angular separation between components of a
 #. binary star.
@@ -4302,7 +4302,7 @@ msgstr "Dess separation på komponenter för %1 är %2 bågsekunder (%3)."
 #, qt-format
 msgctxt "object narration"
 msgid "Its component separation for %1 is %2 arc-seconds. "
-msgstr "Dess separation på komponenter för %1 är %2 bågsekunder."
+msgstr "Dess separation på komponenter för %1 är %2 bågsekunder. "
 
 #: src/core/modules/StarWrapper.cpp:670 src/core/modules/StarWrapper.cpp:789
 #, qt-format
@@ -5961,13 +5961,13 @@ msgstr "Stjärnbilder"
 #: src/core/StelObject.cpp:1181
 msgctxt "object narration"
 msgid "Equatorial coordinates for J2000: "
-msgstr "Ekvatoriella koordinater för J2000:"
+msgstr "Ekvatoriella koordinater för J2000: "
 
 #: src/core/StelObject.cpp:1182 src/core/StelObject.cpp:1207
 #, qt-format
 msgctxt "object narration"
 msgid "Right Ascension %1, and %2 %3. "
-msgstr "Rektascension %1, och %2 %3."
+msgstr "Rektascension %1, och %2 %3. "
 
 #: src/core/StelObject.cpp:1183 src/core/StelObject.cpp:1208
 #: src/core/StelObject.cpp:1247
@@ -5984,7 +5984,7 @@ msgstr "Deklination"
 #: src/core/StelObject.cpp:1206
 msgctxt "object narration"
 msgid "Equatorial coordinates of date: "
-msgstr "Ekvatoriella koordinater för datum:"
+msgstr "Ekvatoriella koordinater för datum: "
 
 #: src/core/StelObject.cpp:1245
 msgctxt "object narration"
@@ -5995,7 +5995,7 @@ msgstr "Fixerade ekvatoriella koordinater för datum:"
 #, qt-format
 msgctxt "object narration"
 msgid "Hour Angle %1, and %2 %3. "
-msgstr "Timvinkel %1, och %2 %3."
+msgstr "Timvinkel %1, och %2 %3. "
 
 #: src/core/StelObject.cpp:1292
 msgctxt "object narration"
@@ -6006,7 +6006,7 @@ msgstr "Azimutala koordinater är:"
 #, qt-format
 msgctxt "object narration"
 msgid "Azimuth %1, and altitude %2. "
-msgstr "Azimut %1, och altitud %2."
+msgstr "Azimut %1, och altitud %2. "
 
 #: src/core/StelObject.cpp:1313
 msgctxt "object narration"
@@ -6018,7 +6018,7 @@ msgstr "Galaktiska koordinater är:"
 #, qt-format
 msgctxt "object narration"
 msgid "Longitude %1, and latitude %2. "
-msgstr "Longitud %1, och latitud %2."
+msgstr "Longitud %1, och latitud %2. "
 
 #: src/core/StelObject.cpp:1334
 msgctxt "object narration"
@@ -6084,13 +6084,13 @@ msgstr "Objektet går inte ner denna dag."
 #, qt-format
 msgctxt "celestial event"
 msgid "Morning twilight for a Solar altitude of %1 degrees begins at %2. "
-msgstr "Gryningen vid solaltitud på %1 grader börjar vid %2."
+msgstr "Gryningen vid solaltitud på %1 grader börjar vid %2. "
 
 #: src/core/StelObject.cpp:1506
 #, qt-format
 msgctxt "celestial event"
 msgid "Evening twilight for a Solar altitude of %1 degrees ends at %2. "
-msgstr "Skymningen vid solaltitud på %1 grader slutar vid %2."
+msgstr "Skymningen vid solaltitud på %1 grader slutar vid %2. "
 
 #: src/core/StelObject.cpp:1517
 msgctxt "object narration"
@@ -17738,7 +17738,7 @@ msgstr ""
 
 #: src/ui_configurationDialog.h:2629
 msgid "Allow negative hour angles "
-msgstr "Tillåt negativa timvinklar"
+msgstr "Tillåt negativa timvinklar "
 
 #: src/ui_configurationDialog.h:2631
 msgid "Activate this option to calculate azimuth from south towards west."
@@ -24496,7 +24496,7 @@ msgid ""
 "{above});"
 msgstr ""
 "<b>direkt, Stellarium</b> betyder en DIREKT anslutning till teleskopet (se "
-"{ovan});"
+"{above});"
 
 #: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:374
 msgid ""
@@ -40387,12 +40387,13 @@ msgstr "Flygplansmodell"
 
 #: plugins/Planes/src/gui/PlanesDialog.cpp:245
 msgid "Planes Plug-in"
-msgstr "Flygplansplugin"
+msgstr "Flygplansinsticksmodul"
 
 #: plugins/Planes/src/gui/PlanesDialog.cpp:250
 msgid "This plug-in shows live ADS-B aircraft as native Stellarium objects."
 msgstr ""
-"Det här pluginet visar flygplan live som Stellarium-objekt via ADS-B-data."
+"Den här insticksmodulen visar ADS-B-flygplan i realtid som Stellarium-"
+"objekt."
 
 #: plugins/Planes/src/gui/PlanesDialog.cpp:251
 msgid ""
@@ -40408,22 +40409,22 @@ msgid ""
 "enabled, the plugin sends the current observer latitude, longitude, and "
 "search radius to the configured data source."
 msgstr ""
-"Live-förfrågningar är avaktiverade tills du väljer att visa flygplanen. När "
-"de är aktiverade skickar pluginet nuvarande observatörsplats latitud, "
-"longitud och sökradie till konfigurerad datakälla."
+"Förfrågningar i realtid skickas inte förrän flygplansvisning har aktiverats."
+" När den är aktiverad skickar insticksmodulen observatörens aktuella latitud"
+" och longitud samt sökradien till den konfigurerade datakällan."
 
 #: plugins/Planes/src/gui/PlanesDialog.cpp:253
 msgid ""
 "The plugin is not loaded at Stellarium startup unless you explicitly enable "
 "it in the plug-in manager."
 msgstr ""
-"Pluginet laddas inte i Stellarium om du inte uttryckligen väljer att slå på "
-"det i pluginhanteraren."
+"Insticksmodulen läses inte in när Stellarium startas om du inte uttryckligen"
+" aktiverar den i insticksmodulhanteraren."
 
 #: plugins/Planes/src/ui_planesDialog.h:254
 #: plugins/Planes/src/ui_planesDialog.h:255
 msgid "Planes Plug-in Configuration"
-msgstr "Konfiguration för pluginet Flygplan"
+msgstr "Konfiguration av flygplansinsticksmodulen"
 
 #: plugins/Planes/src/ui_planesDialog.h:257
 msgid "Show live aircraft"
@@ -41484,10 +41485,9 @@ msgid ""
 "forward or backward by common astronomical periods, and for jumping to "
 "specific events such as risings, transits, settings, and twilight times."
 msgstr ""
-"Det här pluginet innehåller en panel där man kan stega simulationstiden "
-"framåt eller bakåt enligt vanliga astronomiska perioder, och för att hoppa "
-"till specifika händelser som t.ex. uppgångar, meridianpassager, nedgångar "
-"och grynings-/skymningstider."
+"Den här insticksmodulen har en panel där simuleringstiden kan stegas framåt "
+"eller bakåt i vanliga astronomiska intervall och där du kan hoppa till "
+"händelser som uppgångar, meridianpassager, nedgångar och skymningstider."
 
 #: plugins/TimeNavigator/src/TimeNavigator.cpp:85
 msgid "Show Time Navigator window"
@@ -41800,7 +41800,7 @@ msgstr "Tidsnavigatören är bara tillgänglig från jorden"
 
 #: plugins/TimeNavigator/src/gui/TimeNavigatorDialog.cpp:267
 msgid "Time Navigator Plug-in"
-msgstr "Plugin för Tidsnavigatör"
+msgstr "Insticksmodulen Tidsnavigator"
 
 #: plugins/TimeNavigator/src/gui/TimeNavigatorDialog.cpp:274
 msgid ""
