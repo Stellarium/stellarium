@@ -836,8 +836,8 @@ QString StelSkyCultureMgr::convertMarkdownLevel2Section(const QString& markdown,
 
 			if (ast)
 				reinterpret_cast<Asterism *>(ast.data())->setNarration(trans.qtranslate(entry.second.trimmed()));
-			else
-				qDebug() << "convertMarkdownLevel2Section: ast not found: " << astName;
+			//else
+			//	qDebug() << "convertMarkdownLevel2Section: ast not found: " << astName;
 		}
 		return textTr;
 	}
