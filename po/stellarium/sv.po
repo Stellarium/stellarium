@@ -1483,7 +1483,7 @@ msgstr "är en %1 (eller %2), det vill säga: %3, på %4"
 #, qt-format
 msgctxt "object narration"
 msgid "is a %1 (or %2), on %3"
-msgstr "är en %1 (eller %2), på %3"
+msgstr "är en %1 (eller %2) på %3"
 
 #: src/core/modules/NomenclatureItem.cpp:352
 #, qt-format
@@ -1536,7 +1536,7 @@ msgstr "och"
 #: src/core/modules/NomenclatureItem.cpp:405
 msgctxt "object narration"
 msgid "Solar altitude over the feature is"
-msgstr "Solhöjd över objektet är"
+msgstr "Solens höjd över objektet är"
 
 #: src/core/modules/NomenclatureItem.cpp:405
 #: src/core/StelSkyCultureSkyPartition.cpp:529 src/core/StelUtils.cpp:250
@@ -3190,7 +3190,7 @@ msgstr "interstellärt objekt"
 #, qt-format
 msgctxt "add-on to planet name in planet narration"
 msgid " (Moon %1)"
-msgstr " (Måne %1)"
+msgstr " (måne %1)"
 
 #: src/core/modules/Planet.cpp:595
 #, qt-format
@@ -3319,7 +3319,7 @@ msgstr "Diameter vid ekvatorn"
 #, qt-format
 msgctxt "planet narration"
 msgid "%1, or, with rings, %2"
-msgstr "%1, eller, med ringar, %2"
+msgstr "%1, eller %2 med ringar"
 
 #: src/core/modules/Planet.cpp:970
 #, qt-format
@@ -3377,7 +3377,7 @@ msgstr "Fasvinkeln är %1"
 #, qt-format
 msgctxt "planet narration"
 msgid "The illuminated fraction is %1 percent"
-msgstr "Den upplysta delen är %1 procent"
+msgstr "Den belysta andelen är %1 procent"
 
 #: src/core/modules/Planet.cpp:1089
 #, qt-format
@@ -3405,7 +3405,7 @@ msgstr "Synodisk omloppstid"
 #, qt-format
 msgctxt "planet narration"
 msgid "The Sidereal period is %1 days or %2 years"
-msgstr "Den sideriska perioden är %1 dagar eller %2 år"
+msgstr "Den sideriska omloppstiden är %1 dagar eller %2 år"
 
 #: src/core/modules/Planet.cpp:1154
 #, qt-format
@@ -3631,7 +3631,7 @@ msgstr "Rotationshastigheten vid ekvatorn är %1 %2"
 #, qt-format
 msgctxt "planet narration"
 msgid "The Moon is %1 days old and appears as %2"
-msgstr "Månen är %1 dagar gammal och visas som %2"
+msgstr "Månen är %1 dagar gammal och ser ut som %2"
 
 #: src/core/modules/Planet.cpp:1706
 #, qt-format
@@ -3643,7 +3643,7 @@ msgstr "Månen är %1 dagar gammal"
 #, qt-format
 msgctxt "planet narration"
 msgid "The position angle of the bright limb is %1"
-msgstr "Positionsvinkel för den ljusa kanten är %1"
+msgstr "Den ljusa kantens positionsvinkel är %1"
 
 #: src/core/modules/Planet.cpp:1726
 msgctxt "compass direction narration"
@@ -3728,17 +3728,17 @@ msgstr "Sydsydost"
 #: src/core/modules/Planet.cpp:1756
 msgctxt "object narration: emphasis stage 1/3"
 msgid "nicely"
-msgstr "trevligt"
+msgstr "ganska tydligt"
 
 #: src/core/modules/Planet.cpp:1758
 msgctxt "object narration: emphasis stage 2/3"
 msgid "strongly"
-msgstr "starkt"
+msgstr "tydligt"
 
 #: src/core/modules/Planet.cpp:1760
 msgctxt "object narration: emphasis stage 3/3"
 msgid "extremely"
-msgstr "extremt"
+msgstr "mycket tydligt"
 
 #: src/core/modules/Planet.cpp:1790
 #, qt-format
@@ -3752,19 +3752,20 @@ msgstr "Positionsvinkeln för månaxeln är %1"
 #, qt-format
 msgctxt "planet narration"
 msgid "The libration is %1 towards %2, which %3 prefers the limb at the %4"
-msgstr "Librationen är %1 mot %2, vilket %3 placerar kanten vid %4"
+msgstr ""
+"Librationen är %1 mot %2, vilket gör att månens rand framträder %3 åt %4"
 
 #: src/core/modules/Planet.cpp:1793
 #, qt-format
 msgctxt "planet narration"
 msgid "The Libration in longitude is %1, and in latitude %2"
-msgstr "Librationen i longitud är %1, och i latitud %2"
+msgstr "Librationen i longitud är %1 och i latitud %2"
 
 #: src/core/modules/Planet.cpp:1794
 #, qt-format
 msgctxt "planet narration"
 msgid "The subsolar point is at longitude %1 and latitude %2"
-msgstr "Punkten under solen är vid longitud %1 och latitud %2"
+msgstr "Punkten rakt under solen ligger på longitud %1 och latitud %2"
 
 #: src/core/modules/Planet.cpp:1795
 #, qt-format
@@ -3775,12 +3776,12 @@ msgstr "Kolongituden är %1"
 #: src/core/modules/Planet.cpp:1806
 msgctxt "Jupiter longitude system II, narration"
 msgid "in system two"
-msgstr "i system två"
+msgstr "i system II"
 
 #: src/core/modules/Planet.cpp:1807
 msgctxt "Saturn longitude system III, narration"
 msgid "in system three"
-msgstr "i system tre"
+msgstr "i system III"
 
 #: src/core/modules/Planet.cpp:1823
 #, qt-format
@@ -3797,31 +3798,31 @@ msgstr "Centrumpunkten %1 har longitud %2 och latitud %3"
 #, qt-format
 msgctxt "planet narration"
 msgid "The Subsolar point %1 has longitude %2 and latitude %3"
-msgstr "Punkten under solen %1 har longitud %2 och latitud %3"
+msgstr "Punkten rakt under solen %1 har longitud %2 och latitud %3"
 
 #: src/core/modules/Planet.cpp:1848
 #, qt-format
 msgctxt "planet narration"
 msgid "We have a Solar eclipse of magnitude %1"
-msgstr "Vi har en solförmörkelse med magnitud %1"
+msgstr "Det pågår en solförmörkelse med magnitud %1"
 
 #: src/core/modules/Planet.cpp:1851
 #, qt-format
 msgctxt "planet narration"
 msgid "The eclipse obscuration is %1 percent"
-msgstr "Förmörkelsetäckningen är %1 procent"
+msgstr "Förmörkelsens täckningsgrad är %1 procent"
 
 #: src/core/modules/Planet.cpp:1853
 #, qt-format
 msgctxt "planet narration"
 msgid "The crescent angle is at %1 degrees"
-msgstr "Månskärans vinkel är på %1 grader"
+msgstr "Månskärans vinkel är %1 grader"
 
 #: src/core/modules/Planet.cpp:1880
 #, qt-format
 msgctxt "planet narration"
 msgid "The Moon to Sun diameter ratio is %1"
-msgstr "Kvoten mellan månen och solen är %1"
+msgstr "Kvoten mellan månens och solens diametrar är %1"
 
 #: src/core/modules/Planet.cpp:1883
 msgctxt "type of solar eclipse"
@@ -3864,19 +3865,19 @@ msgstr "Skuggans centrum ligger %1 km i riktning mot azimut %2 grader"
 #, qt-format
 msgctxt "planet narration"
 msgid "The width of the antumbra is %1 kilometers"
-msgstr "Bredden på anti-kärnskuggan är %1 kilometer"
+msgstr "Antumbrans bredd är %1 kilometer"
 
 #: src/core/modules/Planet.cpp:1912
 #, qt-format
 msgctxt "planet narration"
 msgid "The width of the umbra is %1 kilometers"
-msgstr "Bredden på kärnskuggan är %1 kilometer"
+msgstr "Kärnskuggans bredd är %1 kilometer"
 
 #: src/core/modules/Planet.cpp:1928
 #, qt-format
 msgctxt "planet narration"
 msgid "The penumbral eclipse magnitude is %1 percent"
-msgstr "Magnituden på halvskuggeförmörkelsen är %1 procent"
+msgstr "Halvskuggeförmörkelsens magnitud är %1 procent"
 
 #: src/core/modules/Planet.cpp:1930
 #, qt-format
@@ -3895,7 +3896,7 @@ msgstr "Upptäckt"
 #, qt-format
 msgctxt "planet narration"
 msgid "%1 was discovered on %3 %2, %4"
-msgstr "%1 upptäcktes %3 %2, %4"
+msgstr "%1 upptäcktes %2 %3 %4"
 
 #. TRANSLATORS: Narration, %1=planet name, only year and month of discovery
 #. given in %2
@@ -3919,7 +3920,7 @@ msgstr "%1 upptäcktes %2"
 #, qt-format
 msgctxt "planet narration"
 msgid "%1 was discovered on %3 %2, %4 by %5"
-msgstr "%1 upptäcktes %3 %2, %4 av %5"
+msgstr "%1 upptäcktes %2 %3 %4 av %5"
 
 #. TRANSLATORS: Narration, %1=planet name, only month %2 and year %3 of
 #. discovery given. %4 is discoverer name.
@@ -4027,7 +4028,8 @@ msgstr "har just nu en skenbar magnitud på"
 #, qt-format
 msgctxt "object narration: reduced magnitude by extinction"
 msgid "reduced to %1 by %2 airmasses of atmospheric extinction"
-msgstr "reducerat till %1 av %2 luftmassors atmosfärsextinktion"
+msgstr ""
+"reducerad till %1 till följd av atmosfärisk extinktion vid luftmassa %2"
 
 #: src/core/modules/Planet.cpp:2244 src/core/StelObject.cpp:1636
 msgctxt "object narration"
@@ -4059,13 +4061,13 @@ msgstr ""
 #: src/core/modules/Planet.cpp:2294
 msgctxt "distance, astronomical unit"
 msgid "Astronomical Units"
-msgstr "Astronomiska enheter"
+msgstr "astronomiska enheter"
 
 #. TRANSLATORS: Distance measured in terms of the speed of light
 #: src/core/modules/Planet.cpp:2296
 msgctxt "object narration"
 msgid "or, in light time,"
-msgstr "eller, i ljustid,"
+msgstr "eller uttryckt som ljusets gångtid,"
 
 #. TRANSLATORS: Unit of measure for distance - kilometers
 #: src/core/modules/Planet.cpp:2305 src/core/modules/Planet.cpp:2328
@@ -4077,7 +4079,7 @@ msgstr "kilometer"
 #: src/core/modules/Planet.cpp:2312 src/core/modules/Planet.cpp:2335
 msgctxt "distance"
 msgid "Million kilometers"
-msgstr "Miljoner kilometer"
+msgstr "miljoner kilometer"
 
 #: src/core/modules/Planet.cpp:2315
 msgctxt "object narration"
@@ -4087,7 +4089,7 @@ msgstr "Dess nuvarande avstånd från solen uppgår till"
 #: src/core/modules/Planet.cpp:2338
 msgctxt "object narration"
 msgid "The current distance amounts to"
-msgstr "Dess nuvarande avstånd uppgår till"
+msgstr "Det nuvarande avståndet är"
 
 #: src/core/modules/Planet.cpp:2352
 #, qt-format
@@ -4138,7 +4140,7 @@ msgstr "SMASSII-spektraltypen är"
 #, qt-format
 msgctxt "comet narration"
 msgid "The comet is listed with an absolute magnitude of %1"
-msgstr "Kometen är listad att ha en absolut magnitud på %1"
+msgstr "Kometen anges ha den absoluta magnituden %1"
 
 #: src/core/modules/Comet.cpp:239
 msgid "Core diameter"
@@ -4156,19 +4158,20 @@ msgstr "Gassvansens längd (uppskattningsvis)"
 #, qt-format
 msgctxt "comet narration"
 msgid "Its core diameter is estimated at %1 kilometers"
-msgstr "Dess diameter på kärnan uppskattas vara %1 kilometer"
+msgstr "Kärnans diameter uppskattas till %1 kilometer"
 
 #: src/core/modules/Comet.cpp:303
 #, qt-format
 msgctxt "comet narration"
 msgid "and the coma diameter at %1 million kilometers (or %2 degrees)"
-msgstr "och diameter på koman %1 miljoner kilometer (eller %2 grader)"
+msgstr ""
+"Komans uppskattade diameter är %1 miljoner kilometer (eller %2 grader)"
 
 #: src/core/modules/Comet.cpp:305
 #, qt-format
 msgctxt "comet narration"
 msgid "and the coma diameter at %1 kilometers (or %2 degrees)"
-msgstr "och diameter på koman %1 kilometer (eller %2 grader)"
+msgstr "Komans uppskattade diameter är %1 kilometer (eller %2 grader)"
 
 #: src/core/modules/Comet.cpp:306
 #, qt-format
@@ -4177,8 +4180,8 @@ msgid ""
 "The gas tail length is estimated to be %1 million kilometers long, or %2 "
 "degrees in the sky"
 msgstr ""
-"Längden på gassvansen uppskattas vara %1 miljoner kilometer lång, eller %2 "
-"grader på himlen"
+"Gassvansens uppskattade längd är %1 miljoner kilometer, eller %2 grader på "
+"himlen"
 
 #: src/core/modules/Comet.cpp:600 src/core/StelProjectorClasses.cpp:873
 msgid "Orthographic"
@@ -4281,7 +4284,7 @@ msgstr "Dess radialhastighet är %1 kilometer per sekund."
 #, qt-format
 msgctxt "object narration"
 msgid "Its position angle as given for %1 is %2 degrees."
-msgstr "Dess positionsvinkel givet för %1 är %2 grader."
+msgstr "Dess positionsvinkel för %1 är %2 grader."
 
 #: src/core/modules/StarWrapper.cpp:479 src/core/modules/StarWrapper.cpp:486
 msgctxt "coordinates for current epoch"
@@ -4388,7 +4391,7 @@ msgstr "Den har en period på %1 dagar"
 #, qt-format
 msgctxt "object narration"
 msgid "Next minimum light will be at %1 UTC"
-msgstr "Nästa ljusminima kommer ske %1 UTC"
+msgstr "Nästa ljusminimum inträffar %1 UTC"
 
 #: src/core/modules/StarWrapper.hpp:266
 #, qt-format
@@ -4408,7 +4411,8 @@ msgstr "Förmörkelsens varaktighetsandel är %1 procent, det vill säga %2"
 #, qt-format
 msgctxt "object narration: light curve"
 msgid "The rising time fraction is %1 percent, that is, %2"
-msgstr "Tidsfaktorn för ökning är %1 procent, det vill säga, %2"
+msgstr ""
+"Andelen av perioden med ökande ljusstyrka är %1 procent, det vill säga %2"
 
 #: src/core/modules/StarWrapper.hpp:290 plugins/Pulsars/src/Pulsar.cpp:205
 msgid "Proper motion"
@@ -5973,7 +5977,7 @@ msgstr "Rektascension %1, och %2 %3. "
 #: src/core/StelObject.cpp:1247
 msgctxt "object narration"
 msgid "Polar Distance"
-msgstr "Polärt avstånd"
+msgstr "Polavstånd"
 
 #: src/core/StelObject.cpp:1183 src/core/StelObject.cpp:1208
 #: src/core/StelObject.cpp:1247
@@ -6023,12 +6027,12 @@ msgstr "Longitud %1, och latitud %2. "
 #: src/core/StelObject.cpp:1334
 msgctxt "object narration"
 msgid "Supergalactic coordinates are:"
-msgstr "Supergalaktiska koordinater är:"
+msgstr "De supergalaktiska koordinaterna är:"
 
 #: src/core/StelObject.cpp:1363
 msgctxt "object narration"
 msgid "Ecliptical coordinates for Equinox 2000 are:"
-msgstr "Ekliptiska koordinater för dagjämning 2000 är:"
+msgstr "Ekliptiska koordinater för epok 2000 är:"
 
 #: src/core/StelObject.cpp:1388
 msgctxt "object narration"
@@ -6038,12 +6042,12 @@ msgstr "Ekliptiska koordinater för datum är:"
 #: src/core/StelObject.cpp:1393
 msgctxt "object narration"
 msgid "The Ecliptic obliquity of date is"
-msgstr "Ekliptikans snedhet för datum är"
+msgstr "Ekliptikans lutning för datumet är"
 
 #: src/core/StelObject.cpp:1409
 msgctxt "object narration"
 msgid "The Mean Sidereal Time is"
-msgstr "Genomsnittlig siderisk tid är"
+msgstr "Den medelsideriska tiden är"
 
 #: src/core/StelObject.cpp:1418
 msgctxt "object narration"
@@ -6053,12 +6057,12 @@ msgstr "Den skenbara sideriska tiden är"
 #: src/core/StelObject.cpp:1451
 msgctxt "object narration; celestial event; passage across a meridian"
 msgid "Transit on this day is at:"
-msgstr "Meridianpassage på detta datum är:"
+msgstr "Meridianpassagen denna dag sker:"
 
 #: src/core/StelObject.cpp:1452
 msgctxt "object narration"
 msgid "Rise on this day is at:"
-msgstr "Uppgång på detta datum är:"
+msgstr "Uppgången denna dag sker:"
 
 #: src/core/StelObject.cpp:1453
 msgctxt "object narration"
@@ -6095,7 +6099,7 @@ msgstr "Skymningen vid solaltitud på %1 grader slutar vid %2. "
 #: src/core/StelObject.cpp:1517
 msgctxt "object narration"
 msgid "Duration of Daytime"
-msgstr "Varaktighet på dagsljus"
+msgstr "Dagsljusets längd"
 
 #: src/core/StelObject.cpp:1525
 msgctxt "object narration"
@@ -6125,7 +6129,7 @@ msgstr "Största västliga digression är vid azimut %1, timvinkel %2"
 #: src/core/StelObject.cpp:1607
 msgctxt "object narration"
 msgid "The Parallactic Angle is"
-msgstr "Parallaxvinkeln är"
+msgstr "Den parallaktiska vinkeln är"
 
 #. TRANSLATORS: Azimuth/Altitude
 #: src/core/StelObject.cpp:2024
@@ -6941,7 +6945,7 @@ msgstr "Mer information finns i {utvecklardokumentationen}."
 #: src/core/StelUtils.cpp:155
 msgctxt "duration"
 msgid "d"
-msgstr "v"
+msgstr "d"
 
 #: src/core/StelUtils.cpp:156
 msgctxt "duration"
@@ -10789,7 +10793,7 @@ msgstr "tritos"
 #: src/gui/AstroCalcCustomStepsDialog.cpp:133
 msgctxt "unit of measurement"
 msgid "Metonic cycle"
-msgstr "Metonisk cykel"
+msgstr "Metons cykel"
 
 #. TRANSLATORS: The name of season
 #: src/gui/AstroCalcAlmanacWidget.cpp:196
@@ -16847,17 +16851,17 @@ msgstr "Rutnätsmellanrum:"
 #: src/ui_viewDialog.h:5291
 msgctxt "grid density"
 msgid "Fine"
-msgstr "Fint"
+msgstr "Fin"
 
 #: src/ui_viewDialog.h:5292
 msgctxt "grid density"
 msgid "Normal"
-msgstr "Normalt"
+msgstr "Normal"
 
 #: src/ui_viewDialog.h:5293
 msgctxt "grid density"
 msgid "Coarse"
-msgstr "Grovt"
+msgstr "Grov"
 
 #: src/ui_viewDialog.h:5296
 msgid "Select grid line spacing density"
@@ -17219,7 +17223,7 @@ msgstr "Filter"
 #: src/ui_viewDialog.h:5533
 msgctxt "Short for \"list only enabled surveys\""
 msgid "Enabled only"
-msgstr "Endast påslagna"
+msgstr "Endast aktiverade"
 
 #: src/ui_viewDialog.h:5534
 msgid "Layer appearance"
@@ -33012,7 +33016,7 @@ msgctxt ""
 "Prompt for missing celestial object identifier (e.g. HIP number, Gaia DR3 "
 "ID, orplanet name, DSO catalog designation)"
 msgid "Please enter an object identifier."
-msgstr "Vänligen ange en objektidentifierare."
+msgstr "Ange en objektidentifierare."
 
 #: plugins/SkyCultureMaker/src/gui/ScmSkyCultureDialog.cpp:1344
 msgid ""
