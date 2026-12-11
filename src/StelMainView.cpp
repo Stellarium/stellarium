@@ -600,6 +600,7 @@ StelMainView::StelMainView(QSettings* settings)
 	  screenShotFileMask("yyyyMMdd-hhmmssz"),
 	  screenShotDir(""),
 	  flagScreenShotWriteExif(true),
+	  flagScreenShotWriteHostID(false),
 	  flagCursorTimeout(false),
 	  lastEventTimeSec(0.0),
 	  minfps(1.f),
@@ -1056,6 +1057,7 @@ void StelMainView::init()
 	screenshotDpi=configuration->value("main/screenshot_dpi", 72).toInt();
 #ifdef HAVE_EXIV2
 	setFlagScreenshotWriteExif(configuration->value("main/screenshot_exif", true).toBool());
+	setFlagScreenshotWriteHostID(configuration->value("main/screenshot_exif_hostID", false).toBool());
 	setScreenshotArtist(configuration->value("main/screenshot_artist", "").toString());
 	setScreenshotCopyright(configuration->value("main/screenshot_copyright", "").toString());
 	setScreenshotTerms(configuration->value("main/screenshot_terms", "").toString());
@@ -2049,6 +2051,13 @@ void StelMainView::setFlagScreenshotWriteExif(const bool writeExif)
 	emit flagScreenshotWriteExifChanged(flagScreenShotWriteExif);
 }
 
+void StelMainView::setFlagScreenshotWriteHostID(const bool writeHostID)
+{
+	flagScreenShotWriteHostID = writeHostID;
+	StelApp::getInstance().getSettings()->setValue("main/screenshot_exif_hostID", flagScreenShotWriteHostID);
+	emit flagScreenshotWriteHostIDChanged(flagScreenShotWriteHostID);
+}
+
 void StelMainView::setScreenshotArtist(const QString artistName)
 {
 	screenShotArtist = artistName;
@@ -2231,15 +2240,15 @@ void StelMainView::writeExif(StelCore *core, QFileInfo shotPath, const int imWid
 
 		// TECHNICALITIES
 
-		exifData["Exif.Image.Make"]           = "Stellarium"; // Or CPU architecture?
-		exifData["Exif.Image.Model"]          = StelUtils::getApplicationVersion().toStdString();
+		exifData["Exif.Image.Software"]       = "Stellarium " + StelUtils::getApplicationVersion().toStdString();
 		exifData["Exif.Image.ImageWidth"]     = std::to_string(imWidth);
 		exifData["Exif.Image.ImageLength"]    = std::to_string(imHeight);
 		exifData["Exif.Image.XResolution"]    = QString("%1/1").arg(screenshotDpi).toStdString();
 		exifData["Exif.Image.YResolution"]    = QString("%1/1").arg(screenshotDpi).toStdString();
 		exifData["Exif.Image.ResolutionUnit"] = "2"; // 2=inches
 		exifData["Exif.Image.Artist"]         = screenShotArtist.toStdString();
-		exifData["Exif.Image.HostComputer"]   = QString("%1 (%2)").arg(QSysInfo::machineHostName(), StelUtils::getOperatingSystemInfo()).toStdString();
+		if (flagScreenShotWriteHostID)
+			exifData["Exif.Image.HostComputer"]   = QString("%1 (%2)").arg(QSysInfo::machineHostName(), StelUtils::getOperatingSystemInfo()).toStdString();
 		if (screenShotCopyright.length()>0)
 			exifData["Exif.Image.Copyright"] = QString("%1, %2. %3").
 								arg(QString::number(QDate::currentDate().year()),
