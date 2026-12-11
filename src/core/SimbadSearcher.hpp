@@ -27,6 +27,7 @@
 
 class QNetworkReply;
 class QNetworkAccessManager;
+class QTimer;
 class SimbadLookupReply;
 
 //! @class SimbadSearcher
@@ -63,6 +64,15 @@ public:
 	SimbadLookupReply* lookupCoords(const QString& serverUrl, const Vec3d coordsJ2000, int maxNbResult=1, int delayMs=500,
 					int radius=30, bool IDs=false, bool types=false, bool spectrum=false, bool morpho=false, bool dim=false);
 
+	//! Set the time in ms after which a query that got no answer is given up and reported as an error.
+	//! It applies to the lookups started afterwards. 0 or less waits without limit.
+	void setTimeout(int ms) { timeoutMs = ms; }
+	//! Get the time in ms after which a query that got no answer is given up.
+	int getTimeout() const { return timeoutMs; }
+
+	//! Default for setTimeout(): an answer from SIMBAD usually takes about a second.
+	static constexpr int DefaultTimeoutMs = 15000;
+
 	struct Result
 	{
 		QString name;   //!< Object name
@@ -80,6 +90,7 @@ public:
 private:
 	//! The network manager used query simbad
 	QNetworkAccessManager* networkMgr;
+	int timeoutMs = DefaultTimeoutMs;
 };
 
 //! @class SimbadLookupReply
@@ -123,21 +134,33 @@ public:
 
 signals:
 	//! Triggered when the lookup status change.
+	//! It is emitted once, when the lookup ends: with results, without results, or with an error.
 	void statusChanged();
 
 private slots:
 	void httpQueryFinished();
 	void delayTimerCompleted();
+	void queryTimedOut();
 
 private:
 	//! Private constructor can be called by SimbadSearcher only.
-	SimbadLookupReply(const QString& url, QNetworkAccessManager* mgr, int delayMs=500);
+	SimbadLookupReply(const QString& url, QNetworkAccessManager* mgr, int delayMs=500,
+			  int timeoutMs=SimbadSearcher::DefaultTimeoutMs);
+
+	//! End the lookup with an error.
+	void setError(const QString& message);
+	//! A short description of the failure of the network query, without the query URL.
+	QString networkErrorString() const;
 
 	QString url;
 
 	//! The reply used internally.
 	QNetworkReply* reply;
 	QNetworkAccessManager* netMgr;
+
+	//! Gives up a query which got no answer.
+	QTimer* timeoutTimer;
+	bool timedOut = false;
 
 	//! The list of results.
 	std::set<SimbadSearcher::Result> results;

@@ -27,6 +27,7 @@
 #include <QFont>
 #include <QMap>
 #include <QHash>
+#include <QSet>
 #include <QDialog>
 #include "StelDialog.hpp"
 #include "StelObjectType.hpp"
@@ -303,6 +304,11 @@ private:
 	class SimbadSearcher* simbadSearcher;
 	class SimbadLookupReply* simbadReply;
 	std::set<SimbadSearcher::Result> simbadResults; //! Simbad object name, type, and J2000.0 coordinates
+	//! Type and ID of the objects found in the local catalogs for the current search text.
+	//! SIMBAD results for the same objects are not listed again.
+	QSet<QString> localMatchKeys;
+	//! Stop the SIMBAD lookup in progress, if any, without reporting it.
+	void cancelSimbadLookup();
 	class StelObjectMgr* objectMgr;
 	class QSettings* conf;
 	QStringListModel* listModel;
