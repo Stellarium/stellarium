@@ -5,20 +5,20 @@
 # 
 # Translators:
 # spcsmrf <spcsmrf@gmail.com>, 2022
-# Alexander V. Wolf <alex.v.wolf@gmail.com>, 2022
-# cardinot <mcardinot@gmail.com>, 2025
+# Jonatan Nyberg, 2026
+# cardinot <mcardinot@gmail.com>, 2026
+# Alexander V. Wolf <alex.v.wolf@gmail.com>, 2026
 # Karl Birgersson <birgerssonkarl@outlook.com>, 2026
 # Daniel Nylander <po@danielnylander.se>, 2026
-# Jonatan Nyberg, 2026
 # 
 #, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: stellarium-remotecontrol\n"
 "Report-Msgid-Bugs-To: stellarium@googlegroups.com\n"
-"POT-Creation-Date: 2026-09-07 19:13+0700\n"
+"POT-Creation-Date: 2026-12-10 22:15+0700\n"
 "PO-Revision-Date: 2022-10-05 14:25+0000\n"
-"Last-Translator: Jonatan Nyberg, 2026\n"
+"Last-Translator: Daniel Nylander <po@danielnylander.se>, 2026\n"
 "Language-Team: Swedish (https://app.transifex.com/stellarium/teams/80998/sv/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -39,16 +39,20 @@ msgid "Error sending action '%1' to server: "
 msgstr "Fel vid sändning av åtgärd \"%1\" till servern: "
 
 #: plugins/RemoteControl/webroot/js/api/location.js:33
-#: plugins/RemoteControl/webroot/js/api/location.js:61
+#: plugins/RemoteControl/webroot/js/api/location.js:76
 #: plugins/RemoteControl/webroot/js/api/search.js:381
 msgid "Error performing search"
 msgstr "Fel vid sökning"
 
-#: plugins/RemoteControl/webroot/js/api/location.js:125
+#: plugins/RemoteControl/webroot/js/api/location.js:157
+msgid "Could not retrieve location list"
+msgstr "Det gick inte att hämta platslistan"
+
+#: plugins/RemoteControl/webroot/js/api/location.js:196
 msgid "Could not retrieve region list"
 msgstr "Kunde inte hämta områdeslistan"
 
-#: plugins/RemoteControl/webroot/js/api/location.js:138
+#: plugins/RemoteControl/webroot/js/api/location.js:220
 msgid "Could not retrieve planet list"
 msgstr "Planetlistan kunde inte hämtas"
 
@@ -56,12 +60,12 @@ msgstr "Planetlistan kunde inte hämtas"
 msgid "Could not retrieve property list"
 msgstr "Kunde inte hämta egenskapslistan"
 
-#: plugins/RemoteControl/webroot/js/api/properties.js:89
-#: plugins/RemoteControl/webroot/js/api/properties.js:110
+#: plugins/RemoteControl/webroot/js/api/properties.js:96
+#: plugins/RemoteControl/webroot/js/api/properties.js:117
 msgid "Property '%1' not accepted by server: "
 msgstr "Egenskapen '%1' accepteras inte av servern: "
 
-#: plugins/RemoteControl/webroot/js/api/properties.js:96
+#: plugins/RemoteControl/webroot/js/api/properties.js:103
 msgid "Error sending property '%1' to server: "
 msgstr "Fel vid sändning av egenskapen '%1' till servern: "
 
@@ -106,9 +110,18 @@ msgstr "Det gick inte att hämta projektionslistan"
 msgid "Could not retrieve landscape list"
 msgstr "Kunde inte hämta landskapslistan"
 
+#: plugins/RemoteControl/webroot/js/plugins/archaeolines.js:138
+msgid "No object selected. Please select an object in Stellarium first."
+msgstr "Inget objekt valt. Välj först ett objekt i Stellarium."
+
+#: plugins/RemoteControl/webroot/js/plugins/archaeolines.js:148
+msgid "Could not extract the requested coordinate from the selected object."
+msgstr ""
+"Det gick inte att hämta den begärda koordinaten från det valda objektet."
+
 #: plugins/RemoteControl/webroot/js/plugins/scenery3d.js:22
-#: plugins/RemoteControl/webroot/js/ui/scripts.js:242 index.html:1184
-#: index.html:1260 tablet7in.html:1261 tablet7in.html:1330
+#: plugins/RemoteControl/webroot/js/ui/scripts.js:242 index.html:1767
+#: index.html:2786 tablet7in.html:2415 tablet7in.html:2484
 msgid "-none-"
 msgstr "-ingen-"
 
@@ -120,7 +133,8 @@ msgstr "(Aktuell laddning: %1)"
 msgid "Could not retrieve Scenery3d list"
 msgstr "Det gick inte att hämta Scenery3d-listan"
 
-#: plugins/RemoteControl/webroot/js/ui/actions.js:170 tablet7in.html:1242
+#: plugins/RemoteControl/webroot/js/ui/actions.js:170 index.html:1746
+#: tablet7in.html:2007
 msgid "Search actions..."
 msgstr "Sök händelser..."
 
@@ -143,18 +157,18 @@ msgid "Input did not match any item"
 msgstr "Inmatningen matchade inte någon post"
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:597
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1820
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1819
 msgid "No action"
 msgstr "Ingen åtgärd"
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:710
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2065
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2072
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2092
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2299
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2064
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2071
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2091
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2298
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2405
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2406
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2407
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2408
 msgid "No controller connected"
 msgstr "Ingen handkontroll ansluten"
 
@@ -170,8 +184,8 @@ msgstr "Vibration stöds inte på den här enheten eller i den här webbläsaren
 msgid "Warning: This profile was created for a different controller type."
 msgstr "Varning: Den här profilen skapades för en annan typ av handkontroll."
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1251 index.html:1355
-#: tablet7in.html:1424
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1251 index.html:4241
+#: tablet7in.html:2577
 msgid "centered"
 msgstr "centrerad"
 
@@ -219,186 +233,191 @@ msgstr "medel"
 msgid "slow"
 msgstr "långsam"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1579 index.html:1316
-#: tablet7in.html:1385
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1578 index.html:4202
+#: tablet7in.html:2538
 msgid "No devices connected"
 msgstr "Inga enheter kopplade"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1778
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1777
 msgid "Connect a controller to customize buttons"
 msgstr "Anslut en handkontroll för att anpassa knapparna"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1848
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1847
 msgid "Button %1 mapped to %2"
 msgstr "Knapp %1 kopplad till %2"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1879
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1878
 msgid "Please connect a controller first"
 msgstr "Anslut en handkontroll först"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1893
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1892
 msgid "Calibrating..."
 msgstr "Kalibrerar..."
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1894
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1893
 msgid "Move both joysticks in circles, then press any button to finish"
 msgstr ""
 "Rör båda styrspakarna i cirklar och tryck sedan på valfri knapp för att "
 "avsluta"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1943
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1949
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1975 index.html:1394
-#: tablet7in.html:1463
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1942
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1948
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1974 index.html:4280
+#: tablet7in.html:2616
 msgid "Calibrate"
 msgstr "Kalibrera"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1976
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1975
 msgid "Calibration complete! "
 msgstr "Kalibreringen är klar! "
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1976
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1975
 msgid " samples collected."
 msgstr " mätvärden insamlade."
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1986
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1985
 msgid "Calibrating... Collected %1 samples"
 msgstr "Kalibrerar... %1 mätvärden insamlade"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1988
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1987
 msgid "Move joysticks in circles, press any button to finish"
 msgstr "Rör styrspakarna i cirklar och tryck på valfri knapp för att avsluta"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1994
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1993
 msgid "Left X offset:"
 msgstr "Vänster X-förskjutning:"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1995
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1994
 msgid "Left Y offset:"
 msgstr "Vänster Y-förskjutning:"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1996
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1995
 msgid "Right X offset:"
 msgstr "Höger X-förskjutning:"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1997
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1996
 msgid "Right Y offset:"
 msgstr "Höger Y-förskjutning:"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2001
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2000
 msgid "Not calibrated"
 msgstr "Inte kalibrerad"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2014
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2013
 msgid "Calibration reset for "
 msgstr "Kalibreringen återställd för "
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2063
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2062
 msgid "Button mappings reset to defaults for "
 msgstr "Knapptilldelningarna återställda till standardvärdena för "
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2086
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2085
 msgid "Profile exported: "
 msgstr "Profil exporterad: "
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2103
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2102
 msgid "Profile imported successfully for "
 msgstr "Profilen importerades för "
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2105
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2104
 msgid "Failed to import profile"
 msgstr "Det gick inte att importera profilen"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2109
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2108
 msgid "Invalid profile file"
 msgstr "Ogiltig profilfil"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2183
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2277
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2182
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2276
 msgid "Vibration feedback enabled"
 msgstr "Vibrationsåterkoppling aktiverad"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2297
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2182
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2276
+msgid "Vibration feedback disabled"
+msgstr "Vibrationsåterkoppling inaktiverad"
+
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2296
 msgid "Button mappings saved for "
 msgstr "Knapptilldelningarna sparade för "
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2321
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2320
 msgid "Scanning..."
 msgstr "Söker..."
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2351
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2356
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2350
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2355
 msgid "Found "
 msgstr "Hittade "
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2351
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2356
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2350
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2355
 msgid " controller(s)"
 msgstr " handkontroll(er)"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2358
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2357
 msgid "No controllers found. Please connect a controller and try again."
 msgstr "Inga handkontroller hittades. Anslut en handkontroll och försök igen."
 
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2413
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2414
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2415
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2416
 msgid "Controller data not available"
 msgstr "Data för handkontrollen saknas"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2434
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2433
 msgid "No button data available"
 msgstr "Inga knappdata tillgängliga"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2470
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2469
 msgid "No axis data available"
 msgstr "Inga axeldata tillgängliga"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2476
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2475
 msgid "Left X"
 msgstr "Vänster X"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2477
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2476
 msgid "Left Y"
 msgstr "Vänster Y"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2478
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2477
 msgid "Right X"
 msgstr "Höger X"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2479
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2478
 msgid "Right Y"
 msgstr "Höger Y"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2480
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2479
 msgid "L2 Trigger"
 msgstr "L2-avtryckare"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2481
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2480
 msgid "R2 Trigger"
 msgstr "R2-avtryckare"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2520
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2519
 msgid "Device Name"
 msgstr "Enhetsnamn"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2521
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2520
 msgid "Vendor/Product ID"
 msgstr "Tillverkar-/produkt-ID"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2522
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2521
 msgid "Button Count"
 msgstr "Antal knappar"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2523
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2522
 msgid "Axis Count"
 msgstr "Antal axlar"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2524
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2523
 msgid "Operating System"
 msgstr "Operativsystem"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2525
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2524
 msgid "Browser"
 msgstr "Webbläsare"
 
@@ -430,328 +449,899 @@ msgstr "Inga objekt tillgängliga för denna kultur"
 msgid "No current selection"
 msgstr "Inget aktuellt val"
 
-#: plugins/RemoteControl/webroot/js/ui/skyculture.js:515
-msgid "No data available"
-msgstr "Inga data tillgängliga"
-
-#: plugins/RemoteControl/webroot/js/ui/skyculture.js:517
-#: plugins/RemoteControl/webroot/js/ui/skyculture.js:964
-msgid "No constellations available for this culture"
-msgstr "Inga stjärnbilder tillgängliga för denna himmelskultur"
-
-#: plugins/RemoteControl/webroot/js/ui/skyculture.js:519
-#: plugins/RemoteControl/webroot/js/ui/skyculture.js:993
-msgid "No asterisms available for this culture"
-msgstr "Inga asterismer tillgängliga för denna himmelskultur"
-
-#: plugins/RemoteControl/webroot/js/ui/skyculture.js:521
-msgid "No zodiac data available for this culture"
-msgstr "Inga zodiakdata tillgängliga för denna himmelskultur"
-
-#: plugins/RemoteControl/webroot/js/ui/skyculture.js:523
-msgid "No lunar mansions data available for this culture"
-msgstr "Inga data om månhus tillgängliga för denna himmelskultur"
-
-#: plugins/RemoteControl/webroot/js/ui/skyculture.js:525
-msgid "No star name data available for this culture"
-msgstr "Inga stjärnnamnsdata tillgängliga för denna himmelskultur"
-
-#: plugins/RemoteControl/webroot/js/ui/skyculture.js:1022
-msgid "No zodiac signs available for this culture"
-msgstr "Inga zodiaktecken tillgängliga för denna himmelskultur"
-
-#: plugins/RemoteControl/webroot/js/ui/skyculture.js:1049
-msgid "No lunar mansions available for this culture"
-msgstr "Inga månhus tillgängliga för denna himmelskultur"
-
-#: plugins/RemoteControl/webroot/js/ui/skyculture.js:1075
-msgid "No star names available for this culture"
-msgstr "Inga stjärnnamn tillgängliga för denna himmelskultur"
-
-#: plugins/RemoteControl/webroot/js/ui/skyculture.js:1119
-msgid "Loading constellations..."
-msgstr "Läser in stjärnbilder..."
-
-#: plugins/RemoteControl/webroot/js/ui/skyculture.js:1123
-msgid "Loading asterisms..."
-msgstr "Läser in asterismer..."
-
-#: plugins/RemoteControl/webroot/js/ui/skyculture.js:1127
-msgid "Loading zodiac signs..."
-msgstr "Läser in zodiaktecken..."
-
-#: plugins/RemoteControl/webroot/js/ui/skyculture.js:1131
-msgid "Loading lunar mansions..."
-msgstr "Läser in månhus..."
-
-#: plugins/RemoteControl/webroot/js/ui/skyculture.js:1135
-msgid "Loading star names..."
-msgstr "Läser in stjärnnamn..."
-
-#: plugins/RemoteControl/webroot/js/ui/skyculture.js:1227
-msgid "No sky cultures available"
-msgstr "Inga himmelskulturer tillgängliga"
-
-#: plugins/RemoteControl/webroot/js/ui/skyculture.js:1302
-msgid "Error loading sky cultures"
-msgstr "Fel vid inläsning av himmelskulturer"
-
-#: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:436
-#: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:460
-#: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:473
-#: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:488
+#: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:453
+#: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:477
+#: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:490
+#: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:505
 msgid "Centering on: "
 msgstr "Centrerar på: "
 
-#: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:563
-msgid "Center on zodiac sign: "
-msgstr "Centrera på zodiaktecken: "
-
-#: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:580
+#: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:699
 msgid "Centering on asterism: "
 msgstr "Centrerar på asterism: "
 
-#: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:628
+#: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:758
 msgid "Center on lunar mansion: "
 msgstr "Centrera på månhus: "
 
-#: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:752
+#: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:890
 msgid "Cleared highlight: "
 msgstr "Markering borttagen: "
 
-#: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:780
+#: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:931
+msgid "Navigating to constellation: "
+msgstr "Navigerar till stjärnbilden: "
+
+#: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:932
 msgid "Isolating constellation: "
 msgstr "Isolerar stjärnbild: "
 
-#: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:802
+#: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:954
 msgid "All constellations visible"
 msgstr "Alla stjärnbilder synliga"
+
+#: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:1019
+#: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:1103
+msgid "Switch to"
+msgstr "Byt till"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:264
+#: tablet7in.html:1009
+msgid "Show only objects currently above horizon"
+msgstr "Visa endast objekt som befinner sig ovanför horisonten"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:265
+#: index.html:4458 index.html:4526 index.html:4568 index.html:4610
+#: index.html:4884 tablet7in.html:896 tablet7in.html:935 tablet7in.html:967
+#: tablet7in.html:1010
+msgid "Visible above horizon only"
+msgstr "Endast synliga ovanför horisonten"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:276
+msgid "Time until next automatic refresh"
+msgstr "Tid till nästa automatiska uppdatering"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:282
+msgid "Visible items / total items"
+msgstr "Synliga objekt / totalt antal objekt"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:291
+msgid "Refresh visibility:"
+msgstr "Uppdateringsintervall för synlighet:"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:296
+msgid "Refresh every 60 seconds (balanced)"
+msgstr "Uppdatera var 60:e sekund (balanserat)"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:305
+msgid "Refresh every 180 seconds (less server load)"
+msgstr "Uppdatera var 180:e sekund (lägre serverbelastning)"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:314
+msgid "Refresh every 7 minutes (minimal server load)"
+msgstr "Uppdatera var 7:e minut (minimal serverbelastning)"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:323
+msgid "Refresh manually only — click the Refresh button"
+msgstr "Uppdatera endast manuellt – klicka på knappen Uppdatera"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:327
+msgid "Manual"
+msgstr "Manuellt"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:334
+msgid "Refresh visibility data now"
+msgstr "Uppdatera synlighetsdata nu"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:357
+msgid "Location:"
+msgstr "Plats:"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:362
+msgid "Time:"
+msgstr "Tid:"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:387
+#: tablet7in.html:902
+msgid "Navigate to constellation without isolation"
+msgstr "Gå till stjärnbilden utan att isolera den"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:388
+#: index.html:4481 tablet7in.html:903
+msgid "Navigate without Isolation"
+msgstr "Gå dit utan isolering"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:404
+#: tablet7in.html:914 tablet7in.html:1015
+msgid "Show names as:"
+msgstr "Visa namn som:"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:406
+#: index.html:4632 tablet7in.html:916 tablet7in.html:1017
+msgid "Default"
+msgstr "Standard"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:409
+#: index.html:4633 tablet7in.html:1018
+msgid "Cultural Names"
+msgstr "Kulturella namn"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:412
+#: index.html:4634 tablet7in.html:917 tablet7in.html:1019
+msgid "Translated Names"
+msgstr "Översatta namn"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:455
+#: tablet7in.html:990
+msgid "Sort by:"
+msgstr "Sortera efter:"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:480
+#: tablet7in.html:1000
+msgid "Order:"
+msgstr "Ordning:"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:482
+#: tablet7in.html:1002
+msgid "Ascending"
+msgstr "Stigande"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:483
+#: tablet7in.html:1003
+msgid "Descending"
+msgstr "Fallande"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:510
+msgid "Star Type:"
+msgstr "Stjärntyp:"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:512
+msgid "All"
+msgstr "Alla"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:513
+msgid "Regular Stars"
+msgstr "Vanliga stjärnor"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:514
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2869
+msgid "Double Stars"
+msgstr "Dubbelstjärnor"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:515
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2873
+msgid "Variable Stars"
+msgstr "Variabla stjärnor"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:535
+#: tablet7in.html:908 tablet7in.html:940 tablet7in.html:972
+#: tablet7in.html:1030
+msgid "Navigation FOV:"
+msgstr "Synfält för navigering:"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:541
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1879
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1890
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2249
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2260
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2523
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2534
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2744
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2755
+#: index.html:2266 index.html:2272 tablet7in.html:910 tablet7in.html:942
+#: tablet7in.html:974 tablet7in.html:1032
+msgid "deg"
+msgstr "grader"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:559
+msgid "Enable to select custom array for tour generation"
+msgstr "Aktivera för att välja en egen lista till rundturen"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:560
+#: index.html:2226 index.html:4719 index.html:4766 index.html:4795
+msgid "Multi-Select"
+msgstr "Flerval"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:561
+msgid "Pick multiple"
+msgstr "Välj flera"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:564
+#: index.html:2230 index.html:4138
+msgid "selected"
+msgstr "valda"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:582
+msgid "How to use the controls"
+msgstr "Så använder du kontrollerna"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:584
+msgid "Controls Help"
+msgstr "Hjälp för kontrollerna"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:1008
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:1053
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-render.js:554
+msgid "Close"
+msgstr "Stäng"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:1011
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:1056
+msgid "Got it"
+msgstr "Jag förstår"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-render.js:204
+msgid "No sky cultures available"
+msgstr "Inga himmelskulturer tillgängliga"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-render.js:383
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1418
+msgid "No star names available for this culture"
+msgstr "Inga stjärnnamn tillgängliga för denna himmelskultur"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-render.js:406
+msgid "objects"
+msgstr "objekt"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-render.js:489
+#: index.html:836 tablet7in.html:1056
+msgid "No artwork available for this culture"
+msgstr "Det finns ingen illustration för den här kulturen"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-render.js:516
+msgid "Image not found"
+msgstr "Bilden hittades inte"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-render.js:518
+#: index.html:2629
+msgid "Zoom in"
+msgstr "Zooma in"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-tours.js:2365
+msgid "How to use this section"
+msgstr "Så använder du det här avsnittet"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:251
+msgid "Error loading sky cultures"
+msgstr "Fel vid inläsning av himmelskulturer"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:359
+msgid "Loading constellations..."
+msgstr "Läser in stjärnbilder..."
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:360
+msgid "Loading asterisms..."
+msgstr "Läser in asterismer..."
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:361
+msgid "Loading zodiac signs..."
+msgstr "Läser in zodiaktecken..."
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:362
+msgid "Loading lunar mansions..."
+msgstr "Läser in månhus..."
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:363
+msgid "Loading star names..."
+msgstr "Läser in stjärnnamn..."
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:364
+msgid "Loading artwork..."
+msgstr "Läser in illustration …"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1145
+msgid "Refreshing visibility..."
+msgstr "Uppdaterar synlighet …"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1202
+msgid "Error loading data"
+msgstr "Det gick inte att läsa in data"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1275
+msgid "No constellations available for this culture"
+msgstr "Inga stjärnbilder tillgängliga för denna himmelskultur"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1309
+msgid "No asterisms available for this culture"
+msgstr "Inga asterismer tillgängliga för denna himmelskultur"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1343
+msgid "No zodiac signs available for this culture"
+msgstr "Inga zodiaktecken tillgängliga för denna himmelskultur"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1383
+msgid "No lunar mansions available for this culture"
+msgstr "Inga månhus tillgängliga för denna himmelskultur"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1746
+msgid "Generate Constellations Tour Script"
+msgstr "Skapa rundtursskript för stjärnbilder"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1747
+msgid "Generates script with embedded constellation name array"
+msgstr "Skapar ett skript med en inbäddad lista över stjärnbildernas namn"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1753
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2217
+msgid "Generate Asterisms Tour Script"
+msgstr "Skapa rundtursskript för asterismer"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1754
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2216
+msgid "Generates script with embedded asterism name array"
+msgstr "Skapar ett skript med en inbäddad lista över asterismernas namn"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1760
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2497
+msgid "Generate Lunar Mansions Tour Script"
+msgstr "Skapa rundtursskript för månstationer/månhus"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1761
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2496
+msgid "Generates script with embedded lunar mansion name array"
+msgstr ""
+"Skapar ett skript med en inbäddad lista över månstationernas/månhusens namn"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1767
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2712
+msgid "Generate Stars Tour Script"
+msgstr "Skapa rundtursskript för stjärnor"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1768
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2711
+msgid "Generates script with embedded star/object array"
+msgstr "Skapar ett skript med en inbäddad lista över stjärnor och objekt"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1790
+msgid "No data available for this tour"
+msgstr "Det finns inga data för den här rundturen"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1794
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2168
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2451
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2664
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2923
+msgid "Error generating tour script"
+msgstr "Det gick inte att skapa rundtursskriptet"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1822
+#: index.html:4697
+msgid "Constellations Tour Generator"
+msgstr "Rundtursskapare för stjärnbilder"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1824
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2199
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2479
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2694
+#: index.html:2546
+msgid "Tour Generator Help"
+msgstr "Hjälp för rundtursskaparen"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1841
+msgid ""
+"Uses ConstellationMgr.getConstellationsEnglishNames() - works with any "
+"culture"
+msgstr ""
+"Använder ConstellationMgr.getConstellationsEnglishNames() – fungerar med "
+"alla kulturer"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1842
+msgid "Generate Dynamic Constellations Tour Script"
+msgstr "Skapa dynamiskt rundtursskript för stjärnbilder"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1846
+msgid ""
+"Embeds constellation names as a static array - portable and self-contained"
+msgstr ""
+"Bäddar in stjärnbildsnamn i en statisk lista – portabelt och fristående"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1847
+msgid "Generate Static Array Constellations Tour Script"
+msgstr "Skapa rundtursskript för stjärnbilder med statisk lista"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1852
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2222
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2717
+#: index.html:2309
+msgid "Use save_state.inc"
+msgstr "Använd save_state.inc"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1868
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2238
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2512
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2733
+#: index.html:2260 index.html:2468
+msgid "sec"
+msgstr "s"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1872
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2242
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2516
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2737
+#: index.html:2264
+msgid "Zoom FOV:"
+msgstr "Zoomsynfält:"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1883
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2253
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2527
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2748
+#: index.html:2270
+msgid "Overview FOV:"
+msgstr "Översiktssynfält:"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1899
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2269
+msgid "Isolate Selected"
+msgstr "Isolera markerade"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1905
+msgid "Select Last Only"
+msgstr "Markera endast den senaste"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1912
+msgid "ARTWORK"
+msgstr "ILLUSTRATIONER"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1916
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1946
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2029
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2069
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2280
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2326
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2374
+msgid "Show"
+msgstr "Visa"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1919
+msgid "Intensity:"
+msgstr "Intensitet:"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1923
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1957
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1993
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2040
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2080
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2291
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2337
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2385
+msgid "Fade:"
+msgstr "Toning:"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1942
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2276
+msgid "LINES"
+msgstr "LINJER"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1949
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2032
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2072
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2283
+msgid "Thick:"
+msgstr "Tjocklek:"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1966
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2300
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2583
+msgid "Lines Color"
+msgstr "Linjefärg"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1982
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2322
+msgid "LABELS"
+msgstr "ETIKETTER"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1985
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2329
+#: index.html:2380
+msgid "Size:"
+msgstr "Storlek:"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2002
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2346
+msgid "Labels Color"
+msgstr "Etikettfärg"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2025
+msgid "BOUNDARIES"
+msgstr "GRÄNSER"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2049
+msgid "Boundaries Color"
+msgstr "Gränsfärg"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2065
+msgid "HULLS (Areas)"
+msgstr "YTOR (OMRÅDEN)"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2089
+msgid "Hulls Color"
+msgstr "Ytfärg"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2129
+msgid "Error generating dynamic script"
+msgstr "Det gick inte att skapa det dynamiska skriptet"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2197
+#: index.html:4755
+msgid "Asterisms Tour Generator"
+msgstr "Rundtursskapare för asterismer"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2370
+msgid "RAY HELPERS"
+msgstr "HJÄLPLINJER"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2377
+msgid "Ray Thick:"
+msgstr "Hjälplinjernas tjocklek:"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2394
+msgid "Ray Helpers Color"
+msgstr "Färg på hjälplinjer"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2477
+#: index.html:4784
+msgid "Lunar Mansions Tour Generator"
+msgstr "Rundtursskapare för månhus"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2540
+msgid "SCREEN LABELS"
+msgstr "SKÄRMTEXTER"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2544
+msgid "Show on Screen"
+msgstr "Visa på skärmen"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2547
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2845
+#: index.html:2276
+msgid "Font Size:"
+msgstr "Teckenstorlek:"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2554
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2580
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2852
+msgid "px"
+msgstr "px"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2566
+msgid "LUNAR SYSTEM LINES"
+msgstr "LINJER FÖR MÅNSYSTEMET"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2570
+msgid "Show Lines"
+msgstr "Visa linjer"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2605
+#: index.html:4790
+msgid "About Lunar Mansions"
+msgstr "Om månhus"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2607
+msgid ""
+"Lunar mansions (also called lunar stations or lunar houses) are divisions of"
+" the Moon's path across the sky. Different cultures have different systems:"
+msgstr ""
+"Månhus (även kallade månstationer) delar in månens bana över himlen. Olika "
+"kulturer har olika system:"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2609
+msgid "Arabic: 28 mansions (Manazil al-Qamar)"
+msgstr "Arabiskt: 28 månhus (Manāzil al-Qamar)"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2611
+msgid "Chinese: 28 mansions (Xiu)"
+msgstr "Kinesiskt: 28 månhus (Xiu)"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2613
+msgid "Indian: 28 mansions (Nakshatras)"
+msgstr "Indiskt: 28 månhus (nakshatras)"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2616
+msgid ""
+"Lines color can be customized above. Screen labels use a fixed color "
+"(#ffaa66) for readability."
+msgstr ""
+"Linjernas färg kan ändras ovan. Etiketterna på skärmen har en fast färg "
+"(#ffaa66) för att vara lättlästa."
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2692
+#: index.html:4813
+msgid "Stars Tour Generator"
+msgstr "Rundtursskapare för stjärnor"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2767
+msgid "STAR APPEARANCE"
+msgstr "STJÄRNORNAS UTSEENDE"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2772
+msgid "Absolute Scale:"
+msgstr "Absolut skala:"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2781
+msgid "Relative Scale:"
+msgstr "Relativ skala:"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2792
+msgid "Twinkle"
+msgstr "Flimmer"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2795
+msgid "Amount:"
+msgstr "Mängd:"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2806
+msgid "Spiky Stars"
+msgstr "Spetsiga stjärnor"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2810
+msgid "Star Halos"
+msgstr "Stjärnglorior"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2818
+msgid "Use Magnitude Limit"
+msgstr "Använd magnitudgräns"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2821
+msgid "Limit:"
+msgstr "Gräns:"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2838
+msgid "STAR LABELS"
+msgstr "STJÄRNETIKETTER"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2842
+msgid "Show Labels"
+msgstr "Visa etiketter"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2856
+msgid "Labels Amount:"
+msgstr "Antal etiketter:"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2865
+msgid "Additional Names"
+msgstr "Ytterligare namn"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2877
+msgid "HIP Numbers"
+msgstr "HIP-nummer"
 
 #: index.html:7 tablet7in.html:7
 msgid "Stellarium remote control plugin"
 msgstr "Stellarium fjärrstyrningsplugin"
 
-#: index.html:20 tablet7in.html:21
+#: index.html:103 tablet7in.html:103
 msgid "Please wait, loading"
 msgstr "Vänta, läser in"
 
-#: index.html:29 tablet7in.html:30
+#: index.html:112 tablet7in.html:112
 msgid "Stellarium remote control"
 msgstr "Stellarium fjärrkontroll"
 
-#: index.html:33 tablet7in.html:34
+#: index.html:116 tablet7in.html:116
 msgid "Main controls"
 msgstr "Huvudkontroller"
 
-#: index.html:36 tablet7in.html:41
+#: index.html:119 tablet7in.html:123
 msgid "DSO"
 msgstr "DSO"
 
-#: index.html:39 tablet7in.html:44
+#: index.html:122 tablet7in.html:126
 msgid "Statistics & Analysis"
 msgstr "Statistik och analys"
 
-#: index.html:40
+#: index.html:123
 msgid "Actions and scripts"
 msgstr "Åtgärder och skript"
 
-#: index.html:43 tablet7in.html:49
-msgid "Scenery3d"
-msgstr "Scenery3d"
-
-#: index.html:44 index.html:1301 tablet7in.html:50 tablet7in.html:1370
+#: index.html:127 tablet7in.html:132
 msgid "Gamepad Controller"
 msgstr "Gamepad-kontroll"
 
-#: index.html:83
+#: index.html:166
 msgid "Pause"
 msgstr "Paus"
 
-#: index.html:88 tablet7in.html:188
+#: index.html:171 tablet7in.html:270
 msgid "Time jumps"
 msgstr "Tidshopp"
 
-#: index.html:92 tablet7in.html:192
+#: index.html:175 tablet7in.html:274
 msgid "Solar hour"
 msgstr "Soltimme"
 
-#: index.html:97 tablet7in.html:197
+#: index.html:180 tablet7in.html:279
 msgid "10 Calendar years"
 msgstr "10 kalenderår"
 
-#: index.html:98 tablet7in.html:198
+#: index.html:181 tablet7in.html:280
 msgid "100 Calendar years"
 msgstr "100 kalenderår"
 
-#: index.html:102 tablet7in.html:202
+#: index.html:185 tablet7in.html:284
 msgid "Sidereal century"
 msgstr "Sideriskt århundrade"
 
-#: index.html:111 tablet7in.html:211
+#: index.html:194 tablet7in.html:293
 msgid "Anomalistic century"
 msgstr "Anomalistiskt århundrade"
 
-#: index.html:115 tablet7in.html:215
+#: index.html:198 tablet7in.html:297
 msgid "Mean tropical century"
 msgstr "Genomsnittligt tropiskt århundrade"
 
-#: index.html:119 tablet7in.html:219
+#: index.html:202 tablet7in.html:301
 msgid "Julian century"
 msgstr "Julianskt århundrade"
 
-#: index.html:133 tablet7in.html:106
+#: index.html:215
+msgid ""
+"Mouse wheel over joystick then scroll up to zoom in scroll down to zoom out"
+msgstr ""
+"Rulla mushjulet över styrspaken. Rulla uppåt för att zooma in och nedåt för "
+"att zooma ut"
+
+#: index.html:216
+msgid "Zoom speed with mouse wheel"
+msgstr "Zoomhastighet med mushjulet"
+
+#: index.html:218
+msgid "Speed:"
+msgstr "Hastighet:"
+
+#: index.html:226 tablet7in.html:188
 msgid "View towards horizon at Azimuth"
 msgstr "Vy mot horisonten vid Azimut"
 
-#: index.html:154 tablet7in.html:128
+#: index.html:245 tablet7in.html:210
 msgid "Vertical View offset"
 msgstr "Vertikal vyförskjutning"
 
-#: index.html:224 tablet7in.html:239
+#: index.html:313 tablet7in.html:321
 msgid "Enter search term. Use TAB to navigate results."
 msgstr "Ange sökterm. Använd TAB för att navigera bland resultaten."
 
-#: index.html:225 tablet7in.html:240
+#: index.html:314 tablet7in.html:322
 msgid "Select and focus"
 msgstr "Välj och fokusera"
 
-#: index.html:250 tablet7in.html:268
+#: index.html:339 tablet7in.html:350
 msgid "Select current item"
 msgstr "Välj aktuellt objekt"
 
-#: index.html:254 tablet7in.html:272
+#: index.html:343 tablet7in.html:354
 msgid "Selection mode"
 msgstr "Val av läge"
 
-#: index.html:254 tablet7in.html:272
+#: index.html:343 tablet7in.html:354
 msgid "Center on object"
 msgstr "Centrera på objektet"
 
-#: index.html:254 tablet7in.html:272
+#: index.html:343 tablet7in.html:354
 msgid "Center and zoom to object"
 msgstr "Centrera och zooma till objektet"
 
-#: index.html:254 tablet7in.html:272
+#: index.html:343 tablet7in.html:354
 msgid "Just mark the object"
 msgstr "Markera bara objektet"
 
-#: index.html:256 tablet7in.html:274
+#: index.html:345 tablet7in.html:356
 msgid "Quick select"
 msgstr "Snabbval"
 
-#: index.html:260 tablet7in.html:278
+#: index.html:349 tablet7in.html:360
 msgid "Pluto"
 msgstr "Pluto"
 
-#: index.html:266 tablet7in.html:307
+#: index.html:355 tablet7in.html:389
 msgid "Current selection"
 msgstr "Aktuellt val"
 
-#: index.html:284 tablet7in.html:335
+#: index.html:373 tablet7in.html:417
 msgid "Milky Way brightness:"
 msgstr "Ljusstyrka för Vintergatan:"
 
-#: index.html:295 tablet7in.html:354
+#: index.html:385 tablet7in.html:436
 msgid "Dbl. stars"
 msgstr "Dubbelstjärnor"
 
-#: index.html:296 tablet7in.html:355
+#: index.html:386 tablet7in.html:437
 msgid "Var. stars"
 msgstr "Var. stjärnor"
 
-#: index.html:297 tablet7in.html:356
+#: index.html:387 tablet7in.html:438
 msgid "HIP"
 msgstr "HIP"
 
-#: index.html:300 tablet7in.html:360
+#: index.html:391 tablet7in.html:442
 msgid "Digitized Sky Survey"
 msgstr "Digitized Sky Survey"
 
-#: index.html:301 tablet7in.html:361
+#: index.html:392 tablet7in.html:443
 msgid "HiPS Survey"
 msgstr "HiPS-kartering"
 
-#: index.html:310 tablet7in.html:372
+#: index.html:395 tablet7in.html:454
 msgid "Include nutation"
 msgstr "Inkludera nutation"
 
-#: index.html:312 tablet7in.html:374
+#: index.html:397 tablet7in.html:456
 msgid "Include parallax"
 msgstr "Inkludera parallax"
 
-#: index.html:317 tablet7in.html:379
+#: index.html:402 tablet7in.html:461
 msgid "Include aberration"
 msgstr "Inkludera aberration"
 
-#: index.html:325 tablet7in.html:393
+#: index.html:410 tablet7in.html:475
 msgid "Show planet markers"
 msgstr "Visa planetmarkörer"
 
-#: index.html:326 tablet7in.html:394
+#: index.html:411 tablet7in.html:476
 msgid "Show planet orbits"
 msgstr "Visa planeters omloppsbanor"
 
-#: index.html:327 tablet7in.html:395
+#: index.html:412 tablet7in.html:477
 msgid "Show planet orbits only"
 msgstr "Visa endast planeters omloppsbanor"
 
-#: index.html:328 tablet7in.html:396
+#: index.html:413 tablet7in.html:478
 msgid "Show orbit for selected planet"
 msgstr "Visa omloppsbana för vald planet"
 
-#: index.html:329 tablet7in.html:397
+#: index.html:414 tablet7in.html:479
 msgid "Show planet trails"
 msgstr "Visa planetspår"
 
-#: index.html:330 tablet7in.html:398
+#: index.html:415 tablet7in.html:480
 msgid "Show trail only for selected planet"
 msgstr "Visa endast spår för vald planet"
 
-#: index.html:335 tablet7in.html:402
+#: index.html:420 tablet7in.html:484
 msgid "Scale Moon:"
 msgstr "Skala månen:"
 
-#: index.html:336 tablet7in.html:406
+#: index.html:421 tablet7in.html:488
 msgid "Scale Sun:"
 msgstr "Skala solen:"
 
-#: index.html:337 tablet7in.html:410
+#: index.html:422 tablet7in.html:492
 msgid "Scale Planets:"
 msgstr "Skala planeter:"
 
-#: index.html:338 tablet7in.html:414
+#: index.html:423 tablet7in.html:496
 msgid "Scale minor bodies:"
 msgstr "Skala mindre kroppar:"
 
-#: index.html:343
+#: index.html:429
 msgid "Mark minor bodies:"
 msgstr "Markera mindre kroppar:"
 
-#: index.html:371 tablet7in.html:446
+#: index.html:458 tablet7in.html:528
 msgid "Bortle class:"
 msgstr "Bortle-klass:"
 
-#: index.html:388 tablet7in.html:463
+#: index.html:475 tablet7in.html:545
 msgid "Extinction Coefficient:"
 msgstr "Absorptionskoefficient:"
 
-#: index.html:389 tablet7in.html:464
+#: index.html:476 tablet7in.html:546
 msgid "Only extinction/refraction, no blue skylight"
 msgstr "Endast extinktion/refraktion, inget blått himmelsljus"
 
-#: index.html:389 tablet7in.html:465
+#: index.html:476 tablet7in.html:547
 msgid "Suppress scattering"
 msgstr "Dölj spridning"
 
-#: index.html:393 tablet7in.html:470
+#: index.html:480 tablet7in.html:552
 msgid "Shooting Stars"
 msgstr "Stjärnfall"
 
-#: index.html:394 tablet7in.html:471
+#: index.html:481 tablet7in.html:553
 msgid "ZHR:"
 msgstr "ZHR:"
 
-#: index.html:441 tablet7in.html:523
+#: index.html:526 tablet7in.html:605
 msgid ""
 "Instantaneous circles of earth´s axis on its motion around ecliptical poles."
 " Displayed on Earth only."
@@ -759,207 +1349,212 @@ msgstr ""
 "Momentana cirklar av jordens axel vid dess rörelse runt de ekliptiska "
 "polerna. Visas endast på jorden."
 
-#: index.html:458 tablet7in.html:540
+#: index.html:544 tablet7in.html:622
 msgid "Center"
 msgstr "Centrera"
 
-#: index.html:474 tablet7in.html:558
-msgid "Solstices"
-msgstr "Solstånd"
-
-#: index.html:475 tablet7in.html:559
-msgid "Crossquarters"
-msgstr "Korsningsdagar"
-
-#: index.html:476 tablet7in.html:560
-msgid "Major Standstill"
-msgstr "Högsta månstillestånd"
-
-#: index.html:477 tablet7in.html:561
-msgid "Minor Standstill"
-msgstr "Lägsta månstillestånd"
-
-#: index.html:481 tablet7in.html:566
-msgid "Line width:"
-msgstr "Linjebredd:"
-
-#: index.html:491 tablet7in.html:576
-msgid "Current Planet:"
-msgstr "Aktuell planet:"
-
-#: index.html:532 tablet7in.html:616
+#: index.html:571 tablet7in.html:698
 msgid "Catalogue of Reflection Nebulae (Van den Bergh, 1966)"
 msgstr "Katalog över reflektionsnebulosor (Van den Bergh, 1966)"
 
-#: index.html:579 tablet7in.html:634
+#: index.html:618 tablet7in.html:716
 msgid ""
 "Catalogue of southern stars embedded in nebulosity (van den Bergh+, 1975)"
 msgstr ""
 "Katalog över sydliga stjärnor inbäddade i nebulositet (van den Bergh+, 1975)"
 
-#: index.html:617
+#: index.html:656
 msgid "Objects without identifier"
 msgstr "Objekt utan identifierare"
 
-#: index.html:635
+#: index.html:674
 msgid "Open Star clusters"
 msgstr "Öppna stjärnhopar"
 
-#: index.html:636 tablet7in.html:702
+#: index.html:675 tablet7in.html:784
 msgid "Globular Star clusters"
 msgstr "Klothopar"
 
-#: index.html:642 tablet7in.html:708
+#: index.html:679 tablet7in.html:790
 msgid "Bright Nebulae"
 msgstr "Ljusa nebulosor"
 
-#: index.html:643 tablet7in.html:709
+#: index.html:680 tablet7in.html:791
 msgid "Dark Nebulae"
 msgstr "Mörka nebulosor"
 
-#: index.html:644 tablet7in.html:710
+#: index.html:681 tablet7in.html:792
 msgid "Planetary Nebulae"
 msgstr "Planetariska nebulosor"
 
-#: index.html:654 tablet7in.html:720
+#: index.html:689 tablet7in.html:802
 msgid "Labels and markers"
 msgstr "Etiketter och markörer"
 
-#: index.html:672 tablet7in.html:739
+#: index.html:707 tablet7in.html:821
 msgid "Limit angular size (arcmin):"
 msgstr "Begränsa vinkelstorlek (bågminuter):"
 
-#: index.html:685 tablet7in.html:753
+#: index.html:721 tablet7in.html:835
 msgid "Use associated planet and position"
 msgstr "Använd associerad planet och position"
 
-#: index.html:695 tablet7in.html:761
+#: index.html:727 tablet7in.html:843
 msgid "Show landscape labels"
 msgstr "Visa landskapsetiketter"
 
-#: index.html:696 tablet7in.html:762
+#: index.html:728 tablet7in.html:844
 msgid "Show illumination"
 msgstr "Visa belysning"
 
-#: index.html:701 tablet7in.html:768
+#: index.html:738 tablet7in.html:850
 msgid "Current landscape"
 msgstr "Nuvarande landskap"
 
-#: index.html:717 tablet7in.html:783
+#: index.html:755 tablet7in.html:866
 msgid "Current sky culture"
 msgstr "Nuvarande himmelskultur"
 
-#: index.html:723 index.html:980 tablet7in.html:789 tablet7in.html:1045
+#: index.html:761 index.html:1195 tablet7in.html:872 tablet7in.html:1459
 msgid "Loading sky cultures..."
 msgstr "Laddar himmelskulturer..."
 
-#: index.html:732 index.html:998 index.html:1018 tablet7in.html:798
-#: tablet7in.html:1063 tablet7in.html:1083
+#: index.html:770 index.html:1213 index.html:1233 tablet7in.html:881
+#: tablet7in.html:1477 tablet7in.html:1497
 msgid "Zodiac Signs"
 msgstr "Zodiaktecken"
 
-#: index.html:733 index.html:1002 index.html:1019 tablet7in.html:799
-#: tablet7in.html:1067 tablet7in.html:1084
+#: index.html:771 index.html:1217 index.html:1234 tablet7in.html:882
+#: tablet7in.html:1481 tablet7in.html:1498
 msgid "Lunar Mansions"
 msgstr "Månhus"
 
-#: index.html:734 tablet7in.html:800
+#: index.html:772 tablet7in.html:883
 msgid "Notable Stars"
 msgstr "Anmärkningsvärda stjärnor"
 
-#: index.html:740 tablet7in.html:806
+#: index.html:781 tablet7in.html:890
 msgid "Click on any constellation to highlight and isolate it"
 msgstr "Klicka på en stjärnbild för att markera och isolera den"
 
-#: index.html:742 tablet7in.html:808
+#: index.html:784 tablet7in.html:922
 msgid "Select a sky culture to view constellations"
 msgstr "Välj en himmelskultur för att visa stjärnbilder"
 
-#: index.html:748 tablet7in.html:814
+#: index.html:790 tablet7in.html:929
 msgid "Traditional star patterns within constellations"
 msgstr "Traditionella stjärnmönster inom stjärnbilder"
 
-#: index.html:750 tablet7in.html:816
+#: index.html:792 tablet7in.html:947
 msgid "No asterisms available"
 msgstr "Inga asterismer tillgängliga"
 
-#: index.html:756 tablet7in.html:822
+#: index.html:798 tablet7in.html:953
 msgid "The 12 signs of the zodiac"
 msgstr "De 12 tecknen i zodiaken"
 
-#: index.html:758 tablet7in.html:824
+#: index.html:800 tablet7in.html:955
 msgid "No zodiac data available"
 msgstr "Inga zodiakdata tillgängliga"
 
-#: index.html:764 tablet7in.html:830
+#: index.html:806 tablet7in.html:961
 msgid "Traditional lunar stations (mansions)"
 msgstr "Traditionella månstationer (månhus)"
 
-#: index.html:766 tablet7in.html:832
+#: index.html:809 tablet7in.html:979
 msgid "No lunar mansions data available"
 msgstr "Inga månhusdata tillgängliga"
 
-#: index.html:772 tablet7in.html:838
+#: index.html:815 tablet7in.html:985
 msgid "Named stars with cultural significance"
 msgstr "Namngivna stjärnor med kulturell betydelse"
 
-#: index.html:774 tablet7in.html:840
+#: index.html:818 tablet7in.html:1038
 msgid "No star name data available"
 msgstr "Inga stjärnnamnsdata tillgängliga"
 
-#: index.html:798 tablet7in.html:864
+#: index.html:826 tablet7in.html:1046
+msgid "Switch to RTL"
+msgstr "Växla till RTL"
+
+#: index.html:834 tablet7in.html:1054
+msgid ""
+"Constellation illustrations from the current sky culture. Click an image to "
+"locate the constellation in the sky."
+msgstr ""
+"Illustrationer av stjärnbilder från den aktuella himmelskulturen. Klicka på "
+"en bild för att hitta stjärnbilden på himlen."
+
+#: index.html:859 tablet7in.html:1079
 msgid "Label constellations with font size"
 msgstr "Märk konstellationer med teckenstorlek"
 
-#: index.html:812 tablet7in.html:878
+#: index.html:871 index.html:899 index.html:927 index.html:957 index.html:982
+#: index.html:1010 index.html:1038 index.html:1068 index.html:1096
+#: index.html:1124 tablet7in.html:1091 tablet7in.html:1124 tablet7in.html:1157
+#: tablet7in.html:1190 tablet7in.html:1215 tablet7in.html:1248
+#: tablet7in.html:1281 tablet7in.html:1317 tablet7in.html:1350
+#: tablet7in.html:1383
+msgid "Fade duration"
+msgstr "Borttoningstid"
+
+#: index.html:887 tablet7in.html:1112
 msgid "Show lines with thickness"
 msgstr "Visa linjer med tjocklek"
 
-#: index.html:826 tablet7in.html:892
-msgid "Label asterisms with font size"
-msgstr "Markera asterismer med teckenstorlek"
-
-#: index.html:840 tablet7in.html:906
-msgid "Show asterisms with thickness"
-msgstr "Visa asterismer med tjocklek"
-
-#: index.html:854 tablet7in.html:920
-msgid "Show ray helpers with thickness"
-msgstr "Visar hjälplinjer med tjocklek"
-
-#: index.html:868 tablet7in.html:934
-msgid "Show art in brightness"
-msgstr "Visa grafik med ljusstyrka"
-
-#: index.html:882 tablet7in.html:948
+#: index.html:915 tablet7in.html:1145
 msgid "Show boundaries with thickness"
 msgstr "Visa gränser med tjocklek"
 
-#: index.html:896 tablet7in.html:962
+#: index.html:945 tablet7in.html:1178
+msgid "Show art in brightness"
+msgstr "Visa grafik med ljusstyrka"
+
+#: index.html:970 tablet7in.html:1203
+msgid "Label asterisms with font size"
+msgstr "Markera asterismer med teckenstorlek"
+
+#: index.html:998 tablet7in.html:1236
+msgid "Show asterisms with thickness"
+msgstr "Visa asterismer med tjocklek"
+
+#: index.html:1026 tablet7in.html:1269
+msgid "Show ray helpers with thickness"
+msgstr "Visar hjälplinjer med tjocklek"
+
+#: index.html:1052 tablet7in.html:1301
+msgid "Hulls"
+msgstr "Ytor"
+
+#: index.html:1056 tablet7in.html:1305
 msgid "Show zodiac with thickness"
 msgstr "Visa zodiaken med tjocklek"
 
-#: index.html:910 tablet7in.html:976
+#: index.html:1084 tablet7in.html:1338
 msgid "Show lunar stations/mansions with thickness"
 msgstr "Visa månstationer/-hus med tjocklek"
 
-#: index.html:927 tablet7in.html:993
+#: index.html:1112 tablet7in.html:1371
+msgid "Show hulls with thickness"
+msgstr "Visa ytor med angiven linjetjocklek"
+
+#: index.html:1142 tablet7in.html:1406
 msgid "Short labels"
 msgstr "Korta etiketter"
 
-#: index.html:932 tablet7in.html:998
+#: index.html:1147 index.html:4486 tablet7in.html:1411
 msgid "Constellation selection isolated"
 msgstr "Isolerade stjärnbilder"
 
-#: index.html:937 tablet7in.html:1003
+#: index.html:1152 index.html:4490 tablet7in.html:1416
 msgid "Only last selected"
 msgstr "Endast senast valda"
 
-#: index.html:954 tablet7in.html:1019
+#: index.html:1169 tablet7in.html:1433
 msgid "Culture Data Inspector"
 msgstr "Kulturdatainspektion"
 
-#: index.html:956 tablet7in.html:1021
+#: index.html:1171 tablet7in.html:1435
 msgid ""
 "This inspector displays the complete, unfiltered dataset extracted directly "
 "from the culture's"
@@ -967,32 +1562,32 @@ msgstr ""
 "Denna inspektion visar det kompletta, ofiltrerade datasetet extraherat "
 "direkt från kulturens"
 
-#: index.html:958 tablet7in.html:1023
+#: index.html:1173 tablet7in.html:1437
 msgid "file. Use this view to:"
 msgstr "fil. Använd denna vy för att:"
 
-#: index.html:960 tablet7in.html:1025
+#: index.html:1175 tablet7in.html:1439
 msgid "Verify exact constellation and asterism counts (including ray helpers)"
 msgstr ""
 "Verifiera exakt antal stjärnbilder och asterismer (hjälplinjer inkluderat)"
 
-#: index.html:961 tablet7in.html:1026
+#: index.html:1176 tablet7in.html:1440
 msgid "Inspect raw IDs, native names, pronunciations, and IPA values"
 msgstr "Inspektera råa ID:n, inhemska namn, uttal och IPA-värden"
 
-#: index.html:962 tablet7in.html:1027
+#: index.html:1177 tablet7in.html:1441
 msgid "Cross-reference star IDs (HIP, NGC, etc.) with their cultural names"
 msgstr "Korsreferera stjärn-ID:n (HIP, NGC etc) med deras kulturella namn"
 
-#: index.html:963 tablet7in.html:1028
+#: index.html:1178 tablet7in.html:1442
 msgid "Export complete datasets to CSV/JSON for external analysis"
 msgstr "Exportera kompletta datasetet till CSV/JSON för extern analys"
 
-#: index.html:964 tablet7in.html:1029
+#: index.html:1179 tablet7in.html:1443
 msgid "Search across all fields to quickly locate specific entries"
 msgstr "Sök över alla fält för att snabbt lokalisera specifika inmatningar"
 
-#: index.html:967 tablet7in.html:1032
+#: index.html:1182 tablet7in.html:1446
 msgid ""
 "Each row is interactive — click to select and navigate to the object in "
 "Stellarium."
@@ -1000,30 +1595,30 @@ msgstr ""
 "Varje rad är interaktiv — klicka för att selektera och navigera till "
 "objektet i Stellarium."
 
-#: index.html:976 tablet7in.html:1041
+#: index.html:1191 tablet7in.html:1455
 msgid "Select Sky Culture"
 msgstr "Välj himmelskultur"
 
-#: index.html:994 tablet7in.html:1059
+#: index.html:1209 index.html:4761 tablet7in.html:1473
 msgid "Ray Helpers"
 msgstr "Hjälplinjer"
 
-#: index.html:1006 tablet7in.html:1071
+#: index.html:1221 tablet7in.html:1485
 msgid "Named Objects"
 msgstr "Namngivna objekt"
 
-#: index.html:1020 tablet7in.html:1085
+#: index.html:1235 tablet7in.html:1499
 msgid "Notable Stars & Objects"
 msgstr "Anmärkningsvärda stjärnor och objekt"
 
-#: index.html:1027 tablet7in.html:1092
+#: index.html:1242 tablet7in.html:1506
 msgid ""
 "Search constellations... (click row to isolate at 60° FOV) | ESC to reset"
 msgstr ""
 "Välj stjärnbilder... (klicka på en rad för att isolera vid 60° synfält) | "
 "ESC återställer"
 
-#: index.html:1034 tablet7in.html:1099
+#: index.html:1249 tablet7in.html:1513
 msgid ""
 "Complete constellation definitions from index.json. Click any row to isolate"
 " and highlight in Stellarium."
@@ -1031,33 +1626,33 @@ msgstr ""
 "Kompletta stjärnbildsdefinitioner från index.json. Klicka på en rad för att "
 "isolera och markera i Stellarium"
 
-#: index.html:1041 index.html:1072 tablet7in.html:1106 tablet7in.html:1137
+#: index.html:1256 index.html:1287 tablet7in.html:1520 tablet7in.html:1551
 msgid "ID"
 msgstr "ID"
 
-#: index.html:1043 index.html:1074 index.html:1095 index.html:1117
-#: index.html:1150 tablet7in.html:1108 tablet7in.html:1139 tablet7in.html:1160
-#: tablet7in.html:1182 tablet7in.html:1215
+#: index.html:1258 index.html:1289 index.html:1313 index.html:1335
+#: index.html:1365 tablet7in.html:1522 tablet7in.html:1553 tablet7in.html:1574
+#: tablet7in.html:1596 tablet7in.html:1629
 msgid "English Name"
 msgstr "Engelskt namn"
 
-#: index.html:1044 index.html:1075 index.html:1096 index.html:1118
-#: index.html:1151 tablet7in.html:1109 tablet7in.html:1140 tablet7in.html:1161
-#: tablet7in.html:1183 tablet7in.html:1216
+#: index.html:1259 index.html:1290 index.html:1314 index.html:1336
+#: index.html:1366 tablet7in.html:1523 tablet7in.html:1554 tablet7in.html:1575
+#: tablet7in.html:1597 tablet7in.html:1630
 msgid "Translation"
 msgstr "Översättning"
 
-#: index.html:1047 index.html:1078 tablet7in.html:1112 tablet7in.html:1143
+#: index.html:1262 index.html:1293 tablet7in.html:1526 tablet7in.html:1557
 msgid "Star IDs"
 msgstr "Stjärn-ID:n"
 
-#: index.html:1058 tablet7in.html:1123
+#: index.html:1273 tablet7in.html:1537
 msgid "Search asterisms... (click row to center at 30° FOV) | ESC to reset"
 msgstr ""
 "Välj asterismer... (klicka på en rad för att isolera vid 30° synfält) | ESC "
 "återställer"
 
-#: index.html:1065 tablet7in.html:1130
+#: index.html:1280 tablet7in.html:1544
 msgid ""
 "All asterisms from index.json (ray helpers are excluded from this list). "
 "Click any row to center view."
@@ -1065,28 +1660,28 @@ msgstr ""
 "Alla asterismer från index.json (hjälplinjer är exkluderade från denna "
 "lista). Klicka på en rad för att centrera vyn."
 
-#: index.html:1104 tablet7in.html:1169
+#: index.html:1304 tablet7in.html:1583
 msgid ""
 "Zodiac signs defined in this culture. Click to center on the constellation."
 msgstr ""
 "Zodiaktecken definierade i denna kultur. Klicka för att centrera på "
 "stjärnbilden."
 
-#: index.html:1126 tablet7in.html:1191
+#: index.html:1326 tablet7in.html:1605
 msgid ""
 "Lunar mansions (stations) defined in this culture. Click to center view."
 msgstr ""
 "Månhus (månstationer) definierade i denna kultur. Klicka för att centrera "
 "vy."
 
-#: index.html:1133 tablet7in.html:1198
+#: index.html:1348 tablet7in.html:1612
 msgid ""
 "Search stars & objects... (click row to center at 15° FOV) | ESC to reset"
 msgstr ""
 "Välj stjärnor och objekt... (klicka på en rad för att isolera vid 15° "
 "synfält) | ESC återställer"
 
-#: index.html:1140 tablet7in.html:1205
+#: index.html:1355 tablet7in.html:1619
 msgid ""
 "All named celestial objects (stars, planets, deep-sky) defined in this "
 "culture's common_names section."
@@ -1094,144 +1689,1048 @@ msgstr ""
 "Alla namngivna himmelsobjekt (stjärnor, planeter, djuprymdsobjekt) "
 "definierade i denna kulturs common_names-sektion."
 
-#: index.html:1147 tablet7in.html:1212
+#: index.html:1362 tablet7in.html:1626
 msgid "Original ID"
 msgstr "Ursprungligt ID"
 
-#: index.html:1184 tablet7in.html:1261
-msgid "Active script:"
-msgstr "Aktivt skript:"
+#: index.html:1391 index.html:1408 tablet7in.html:1655 tablet7in.html:1670
+msgid "Script Editor"
+msgstr "Skripteditor"
 
-#: index.html:1189 tablet7in.html:1266
-msgid "Run selected script"
-msgstr "Kör valt skript"
+#: index.html:1392 index.html:2179
+msgid "Scripts Generator"
+msgstr "Skriptgenerator"
 
-#: index.html:1190 tablet7in.html:1267
-msgid "Stop current script"
-msgstr "Stoppa aktuellt skript"
+#: index.html:1393 index.html:1718 index.html:1744 tablet7in.html:127
+#: tablet7in.html:1656 tablet7in.html:1979 tablet7in.html:2005
+msgid "Actions"
+msgstr "Åtgärder"
 
-#: index.html:1191 tablet7in.html:1268
+#: index.html:1395 index.html:1788 tablet7in.html:1657 tablet7in.html:2022
+msgid "Code Generator"
+msgstr "Kodgenerator"
+
+#: index.html:1396 index.html:1892 tablet7in.html:1658 tablet7in.html:2126
+msgid "Button Generator"
+msgstr "Knappgenerator"
+
+#: index.html:1397 index.html:2011 tablet7in.html:1659 tablet7in.html:2244
+msgid "API Explorer"
+msgstr "API-utforskare"
+
+#: index.html:1416
+msgid "Open script from file (Ctrl+O)"
+msgstr "Öppna skript från fil (Ctrl+O)"
+
+#: index.html:1417 index.html:1645 tablet7in.html:1679 tablet7in.html:1906
+msgid "Open"
+msgstr "Öppna"
+
+#: index.html:1419
+msgid "Save script to file (Ctrl+S)"
+msgstr "Spara skript till fil (Ctrl+S)"
+
+#: index.html:1422
+msgid "Clear editor"
+msgstr "Rensa redigeraren"
+
+#: index.html:1425
+msgid "Copy entire script to clipboard"
+msgstr "Kopiera hela skriptet till urklipp"
+
+#: index.html:1426 index.html:1849 index.html:1948 index.html:2539
+#: index.html:4924 tablet7in.html:1688 tablet7in.html:2083 tablet7in.html:2181
+msgid "Copy"
+msgstr "Kopiera"
+
+#: index.html:1434
+msgid "Run script (Ctrl+Enter)"
+msgstr "Kör skript (Ctrl+Enter)"
+
+#: index.html:1435 index.html:1624 tablet7in.html:1697 tablet7in.html:1885
+msgid "Run"
+msgstr "Kör"
+
+#: index.html:1437
+msgid "Run selected code (Ctrl+Shift+Enter)"
+msgstr "Kör markerad kod (Ctrl+Skift+Enter)"
+
+#: index.html:1438 index.html:1625 tablet7in.html:1700 tablet7in.html:1886
+msgid "Run Selection"
+msgstr "Kör markering"
+
+#: index.html:1444 tablet7in.html:1706
+msgid "No script running"
+msgstr "Inget skript körs"
+
+#: index.html:1446 index.html:1773 tablet7in.html:2422
 msgid "Reset to natural sky appearance (South, 40°, FOV 90°)"
 msgstr ""
 "Återställ naturligt himmelsutseende (sydlig riktning, 40°, synfält 90°)"
 
-#: index.html:1200 tablet7in.html:45 tablet7in.html:1240
-msgid "Actions"
-msgstr "Åtgärder"
+#: index.html:1453 index.html:1454 index.html:1650 index.html:1651
+#: tablet7in.html:1715 tablet7in.html:1911 tablet7in.html:1912
+msgid "Go to Line"
+msgstr "Gå till rad"
 
-#: index.html:1203 tablet7in.html:1243
+#: index.html:1456
+msgid "Add script header/metadata"
+msgstr "Lägg till skriptrubrik/metadata"
+
+#: index.html:1457 tablet7in.html:1718
+msgid "Header"
+msgstr "Rubrik"
+
+#: index.html:1459
+msgid "Load examples from module JSON files"
+msgstr "Läs in exempel från modulernas JSON-filer"
+
+#: index.html:1460 tablet7in.html:1721
+msgid "Load Examples"
+msgstr "Läs in exempel"
+
+#: index.html:1462
+msgid "Show all keyboard shortcuts"
+msgstr "Visa alla kortkommandon"
+
+#: index.html:1474 index.html:1475 tablet7in.html:1736
+msgid "Redo"
+msgstr "Gör om"
+
+#: index.html:1477 index.html:1478 index.html:1648 tablet7in.html:1739
+#: tablet7in.html:1909
+msgid "Find"
+msgstr "Sök"
+
+#: index.html:1480 index.html:1481 index.html:1649 tablet7in.html:1742
+#: tablet7in.html:1910
+msgid "Replace"
+msgstr "Ersätt"
+
+#: index.html:1489 index.html:1629 tablet7in.html:1890
+msgid "Toggle Comment"
+msgstr "Växla kommentar"
+
+#: index.html:1490 tablet7in.html:1751
+msgid "Comment"
+msgstr "Kommentera"
+
+#: index.html:1492 index.html:1493 index.html:1630 tablet7in.html:1754
+#: tablet7in.html:1891
+msgid "Indent"
+msgstr "Öka indrag"
+
+#: index.html:1495 index.html:1496 tablet7in.html:1757
+msgid "Outdent"
+msgstr "Minska indrag"
+
+#: index.html:1498
+msgid "Auto Format"
+msgstr "Formatera automatiskt"
+
+#: index.html:1499 tablet7in.html:1760
+msgid "Format"
+msgstr "Format"
+
+#: index.html:1507 index.html:1508 tablet7in.html:1769
+msgid "Fold All"
+msgstr "Fäll ihop alla"
+
+#: index.html:1510 index.html:1511 tablet7in.html:1772
+msgid "Unfold All"
+msgstr "Fäll ut alla"
+
+#: index.html:1521 tablet7in.html:1782
+msgid "Theme"
+msgstr "Tema"
+
+#: index.html:1598
+msgid "Revalidate all functions (refresh colors)"
+msgstr "Validera alla funktioner igen (uppdatera färger)"
+
+#: index.html:1599 tablet7in.html:1860
+msgid "Revalidate"
+msgstr "Validera igen"
+
+#: index.html:1601
+msgid "Automatically validate functions while typing"
+msgstr "Validera funktioner automatiskt medan du skriver"
+
+#: index.html:1604 tablet7in.html:1865
+msgid "Auto Validation"
+msgstr "Automatisk validering"
+
+#: index.html:1606 tablet7in.html:1867
+msgid "Total lines in editor"
+msgstr "Totalt antal rader i redigeraren"
+
+#: index.html:1608 tablet7in.html:1869
+msgid "lines"
+msgstr "linjer"
+
+#: index.html:1621 tablet7in.html:1882
+msgid "Shortcuts:"
+msgstr "Kortkommandon:"
+
+#: index.html:1628 tablet7in.html:1889
+msgid "Autocomplete"
+msgstr "Automatisk komplettering"
+
+#: index.html:1631 tablet7in.html:1892
+msgid "Indent More"
+msgstr "Öka indrag"
+
+#: index.html:1632 tablet7in.html:1893
+msgid "Indent Less"
+msgstr "Minska indrag"
+
+#: index.html:1635 tablet7in.html:1896
+msgid "Delete Line"
+msgstr "Ta bort rad"
+
+#: index.html:1636 tablet7in.html:1897
+msgid "Kill to Line End"
+msgstr "Ta bort till radslut"
+
+#: index.html:1637 tablet7in.html:1898
+msgid "Copy Curret Line"
+msgstr "Kopiera aktuell rad"
+
+#: index.html:1638 tablet7in.html:1899
+msgid "Move Line Up"
+msgstr "Flytta rad uppåt"
+
+#: index.html:1639 tablet7in.html:1900
+msgid "Move Line Down"
+msgstr "Flytta rad nedåt"
+
+#: index.html:1640 tablet7in.html:1901
+msgid "Copy Line Up"
+msgstr "Kopiera rad uppåt"
+
+#: index.html:1641 tablet7in.html:1902
+msgid "Copy Line Down"
+msgstr "Kopiera rad nedåt"
+
+#: index.html:1652 tablet7in.html:1913
+msgid "Go to Start"
+msgstr "Gå till början"
+
+#: index.html:1653 tablet7in.html:1914
+msgid "Go to End"
+msgstr "Gå till slutet"
+
+#: index.html:1661 tablet7in.html:1922
+msgid "Clear output"
+msgstr "Rensa utdata"
+
+#: index.html:1664 tablet7in.html:1925
+msgid "Output will appear here after running scripts..."
+msgstr "Utdata visas här när skript har körts …"
+
+#: index.html:1674 tablet7in.html:1935
+msgid "Quick Reference"
+msgstr "Snabböversikt"
+
+#: index.html:1676 tablet7in.html:1937
+msgid "Search functions..."
+msgstr "Sök efter funktioner …"
+
+#: index.html:1688 tablet7in.html:1949
+msgid "Installed Scripts"
+msgstr "Installerade skript"
+
+#: index.html:1691 tablet7in.html:1952
+msgid "Filter scripts..."
+msgstr "Filtrera skript …"
+
+#: index.html:1693 tablet7in.html:1954
+msgid "Loading scripts..."
+msgstr "Läser in skript …"
+
+#: index.html:1701 tablet7in.html:1962
+msgid "Execution History"
+msgstr "Körhistorik"
+
+#: index.html:1704 tablet7in.html:1965
+msgid "No execution history yet"
+msgstr "Ingen körhistorik ännu"
+
+#: index.html:1732 tablet7in.html:1993
+msgid "Search categorized actions... | Esc to reset"
+msgstr "Sök bland kategoriserade åtgärder … | Esc återställer"
+
+#: index.html:1747 tablet7in.html:2008
 msgid "Run/toggle action"
 msgstr "Kör/växla åtgärd"
 
-#: index.html:1217 tablet7in.html:1294
-msgid "Planet map"
-msgstr "Planetkarta"
+#: index.html:1767 tablet7in.html:2415
+msgid "Active script:"
+msgstr "Aktivt skript:"
 
-#: index.html:1218 tablet7in.html:1295
+#: index.html:1771 tablet7in.html:2420
+msgid "Run selected script"
+msgstr "Kör valt skript"
+
+#: index.html:1772 tablet7in.html:2421
+msgid "Stop current script"
+msgstr "Stoppa aktuellt skript"
+
+#: index.html:1794 tablet7in.html:2028
+msgid "Category"
+msgstr "Kategori"
+
+#: index.html:1804 tablet7in.html:2038
+msgid "Parameters"
+msgstr "Parametrar"
+
+#: index.html:1815 tablet7in.html:2049
+msgid "What do you want to do?"
+msgstr "Vad vill du göra?"
+
+#: index.html:1821 tablet7in.html:2055
+msgid "Select action"
+msgstr "Välj åtgärd"
+
+#: index.html:1828 tablet7in.html:2062
+msgid "Enter parameters"
+msgstr "Ange parametrar"
+
+#: index.html:1831 tablet7in.html:2065
+msgid "Generate Code"
+msgstr "Skapa kod"
+
+#: index.html:1836 tablet7in.html:2070
+msgid "Generated Code"
+msgstr "Skapad kod"
+
+#: index.html:1850 tablet7in.html:2084
+msgid "Send to Stellarium"
+msgstr "Skicka till Stellarium"
+
+#: index.html:1851 tablet7in.html:2085
+msgid "Insert in Editor"
+msgstr "Infoga i redigeraren"
+
+#: index.html:1863 tablet7in.html:2097
+msgid "Quick Examples"
+msgstr "Snabbexempel"
+
+#: index.html:1865 tablet7in.html:2099
+msgid "View the Moon"
+msgstr "Visa månen"
+
+#: index.html:1866 tablet7in.html:2100
+msgid "Observe from Cairo, Egypt"
+msgstr "Observera från Kairo i Egypten"
+
+#: index.html:1867 tablet7in.html:2101
+msgid "Center View on Jupiter"
+msgstr "Centrera vyn på Jupiter"
+
+#: index.html:1868 tablet7in.html:2102
+msgid "Speed Up Time (1h/sec)"
+msgstr "Öka tidshastigheten (1 h/s)"
+
+#: index.html:1869 tablet7in.html:2103
+msgid "Toggle Equatorial Grid"
+msgstr "Växla ekvatoriellt rutnät"
+
+#: index.html:1870 tablet7in.html:2104
+msgid "Capture Screenshot"
+msgstr "Ta en skärmbild"
+
+#: index.html:1871 tablet7in.html:2105
+msgid "Toggle Atmosphere"
+msgstr "Växla atmosfären"
+
+#: index.html:1872 tablet7in.html:2106
+msgid "Toggle Constellation Lines"
+msgstr "Växla stjärnbildslinjer"
+
+#: index.html:1873 tablet7in.html:2107
+msgid "Zoom to Andromeda Galaxy"
+msgstr "Zooma in på Andromedagalaxen"
+
+#: index.html:1878 tablet7in.html:2112
+msgid "Recent Codes"
+msgstr "Senaste koder"
+
+#: index.html:1880 tablet7in.html:2114
+msgid "No codes generated yet"
+msgstr "Inga koder har skapats ännu"
+
+#: index.html:1902 tablet7in.html:2136
+msgid "Select Type"
+msgstr "Välj typ"
+
+#: index.html:1904 tablet7in.html:2138
+msgid "Select type"
+msgstr "Välj typ"
+
+#: index.html:1906 tablet7in.html:2140
+msgid "Property"
+msgstr "Egenskap"
+
+#: index.html:1916 tablet7in.html:2150
+msgid "Select an Action"
+msgstr "Välj en åtgärd"
+
+#: index.html:1922 tablet7in.html:2156
+msgid "Select a Property"
+msgstr "Välj en egenskap"
+
+#: index.html:1933 tablet7in.html:2160
+msgid "Custom Label"
+msgstr "Egen etikett"
+
+#: index.html:1934
+msgid "Enter display name... Esc to clear"
+msgstr "Ange visningsnamn … Esc rensar"
+
+#: index.html:1939 tablet7in.html:2172
+msgid "Preview"
+msgstr "Förhandsgranska"
+
+#: index.html:1941 tablet7in.html:2174
+msgid "Select a category and item to see preview"
+msgstr "Välj en kategori och ett objekt för att visa en förhandsgranskning"
+
+#: index.html:1947 tablet7in.html:2180
+msgid "Generated"
+msgstr "Genererat"
+
+#: index.html:1953 tablet7in.html:2186
+msgid "Select an item to generate"
+msgstr "Välj ett objekt att skapa kod för"
+
+#: index.html:1962 tablet7in.html:2195
+msgid "Add to My Buttons"
+msgstr "Lägg till i Mina knappar"
+
+#: index.html:1963 tablet7in.html:2196
+msgid "Add All Actions"
+msgstr "Lägg till alla åtgärder"
+
+#: index.html:1964 tablet7in.html:2197
+msgid "Add All Properties"
+msgstr "Lägg till alla egenskaper"
+
+#: index.html:1970 tablet7in.html:2203
+msgid "Add Category Actions"
+msgstr "Lägg till kategorins åtgärder"
+
+#: index.html:1972 tablet7in.html:2205
+msgid "Add Category Properties"
+msgstr "Lägg till kategorins egenskaper"
+
+#: index.html:1977 tablet7in.html:2210
+msgid "My Custom Buttons"
+msgstr "Mina egna knappar"
+
+#: index.html:1982 tablet7in.html:2215
+msgid "No custom buttons yet. Add some from the generator above."
+msgstr "Du har inga egna knappar ännu. Lägg till några med generatorn ovan."
+
+#: index.html:1988 tablet7in.html:2221
+msgid "Clear All"
+msgstr "Rensa allt"
+
+#: index.html:2001 tablet7in.html:2234
+msgid "Services & Actions"
+msgstr "Tjänster och åtgärder"
+
+#: index.html:2002 tablet7in.html:2235
+msgid "Filter..."
+msgstr "Filtrera …"
+
+#: index.html:2005 tablet7in.html:2238
+msgid "Loading services..."
+msgstr "Läser in tjänster …"
+
+#: index.html:2015 tablet7in.html:2248
+msgid "Interactive Testing Environment for Stellarium Remote Control API"
+msgstr "Interaktiv testmiljö för Stellariums fjärrstyrnings-API"
+
+#: index.html:2019 tablet7in.html:2252
+msgid "What is the API Explorer?"
+msgstr "Vad är API-utforskaren?"
+
+#: index.html:2181
+msgid "Generate tour scripts for any object type loaded by Stellarium"
+msgstr "Skapa rundtursskript för alla objekttyper som lästs in i Stellarium"
+
+#: index.html:2191
+msgid "1. Select Object Type"
+msgstr "1. Välj objekttyp"
+
+#: index.html:2198
+msgid "Use translated names (i18n)"
+msgstr "Använd översatta namn (i18n)"
+
+#: index.html:2200
+msgid "uses current UI language"
+msgstr "använder aktuellt gränssnittsspråk"
+
+#: index.html:2206
+msgid "Loading object types from Stellarium..."
+msgstr "Läser in objekttyper från Stellarium …"
+
+#: index.html:2217
+msgid "2. Select Objects"
+msgstr "2. Välj objekt"
+
+#: index.html:2227
+msgid "pick specific objects"
+msgstr "välj specifika objekt"
+
+#: index.html:2245
+msgid "Select an object type above to load its objects"
+msgstr "Välj en objekttyp ovan för att läsa in objekten"
+
+#: index.html:2254
+msgid "3. Script Options"
+msgstr "3. Skriptalternativ"
+
+#: index.html:2285
+msgid ""
+"When checked, Stellarium automatically chooses the zoom level for each "
+"object based on its angular size. This uses StelMovementMgr.autoZoomIn() and"
+" autoZoomOut() instead of the fixed Zoom FOV and Overview FOV values above. "
+"Recommended for tours that mix very different object sizes (e.g. large "
+"nebulae and compact planetary nebulae)."
+msgstr ""
+"När alternativet är markerat väljer Stellarium automatiskt zoomnivå för "
+"varje objekt utifrån dess vinkelstorlek. Då används "
+"StelMovementMgr.autoZoomIn() och autoZoomOut() i stället för de fasta "
+"värdena för zoom- och översiktssynfält ovan. Det rekommenderas för rundturer"
+" med objekt av mycket olika storlek, till exempel stora nebulosor och "
+"kompakta planetariska nebulosor."
+
+#: index.html:2288
+msgid "Auto-zoom (use object angular size)"
+msgstr "Autozoom (använd objektets vinkelstorlek)"
+
+#: index.html:2291
+msgid ""
+"Uses StelMovementMgr.autoZoomIn() and autoZoomOut() instead of zoomTo()"
+msgstr ""
+"Använder StelMovementMgr.autoZoomIn() och autoZoomOut() i stället för "
+"zoomTo()"
+
+#: index.html:2292
+msgid "uses StelMovementMgr.autoZoomIn/autoZoomOut"
+msgstr "använder StelMovementMgr.autoZoomIn/autoZoomOut"
+
+#: index.html:2299
+msgid "Show object name labels on screen"
+msgstr "Visa objektnamn på skärmen"
+
+#: index.html:2304
+msgid "Show selection markers"
+msgstr "Visa markörer för valt objekt"
+
+#: index.html:2311
+msgid "save/restore full display state"
+msgstr "spara/återställ hela visningstillståndet"
+
+#: index.html:2318
+msgid "Lock current observer location and time"
+msgstr "Lås observatörens aktuella plats och tid"
+
+#: index.html:2320
+msgid "reproducible sky"
+msgstr "återskapbar himmel"
+
+#: index.html:2328
+msgid "Object Highlighting"
+msgstr "Objektmarkering"
+
+#: index.html:2334
+msgid "Draw marker on selected object"
+msgstr "Rita en markör på det valda objektet"
+
+#: index.html:2338
+msgid "Shape:"
+msgstr "Form:"
+
+#: index.html:2340
+msgid "Cross"
+msgstr "Kors"
+
+#: index.html:2341
+msgid "Circle"
+msgstr "Cirkel"
+
+#: index.html:2342
+msgid "Ellipse"
+msgstr "Ellips"
+
+#: index.html:2343
+msgid "Square"
+msgstr "Kvadrat"
+
+#: index.html:2344
+msgid "Dotted Circle"
+msgstr "Prickad cirkel"
+
+#: index.html:2345
+msgid "Circled Cross"
+msgstr "Inringat kors"
+
+#: index.html:2346
+msgid "Dashed Square"
+msgstr "Streckad kvadrat"
+
+#: index.html:2347
+msgid "Squared Dotted Circle"
+msgstr "Prickad cirkel i kvadrat"
+
+#: index.html:2348
+msgid "Crossed Circle"
+msgstr "Genomkorsad cirkel"
+
+#: index.html:2349
+msgid "Target"
+msgstr "Måltavla"
+
+#: index.html:2350
+msgid "Gear"
+msgstr "Kugghjul"
+
+#: index.html:2351
+msgid "Disk"
+msgstr "Skiva"
+
+#: index.html:2354
+msgid "Color"
+msgstr "Färg"
+
+#: index.html:2364
+msgid "Keep marker after leaving object"
+msgstr "Behåll markören när du lämnar objektet"
+
+#: index.html:2366
+msgid "markers persist across the tour"
+msgstr "markörerna finns kvar under hela rundturen"
+
+#: index.html:2373
+msgid "Show label next to selected object"
+msgstr "Visa en etikett bredvid det valda objektet"
+
+#: index.html:2377
+msgid "Color:"
+msgstr "Färg:"
+
+#: index.html:2383
+msgid "Position:"
+msgstr "Position:"
+
+#: index.html:2385
+msgid "North"
+msgstr "Norr"
+
+#: index.html:2386
+msgid "South"
+msgstr "Söder"
+
+#: index.html:2389
+msgid "NE"
+msgstr "NÖ"
+
+#: index.html:2390
+msgid "NW"
+msgstr "NV"
+
+#: index.html:2391
+msgid "SE"
+msgstr "SÖ"
+
+#: index.html:2392
+msgid "SW"
+msgstr "SV"
+
+#: index.html:2395
+msgid "Connect:"
+msgstr "Anslut:"
+
+#: index.html:2399
+msgid "Text only"
+msgstr "Endast text"
+
+#: index.html:2406
+msgid "Keep label after leaving object"
+msgstr "Behåll etiketten när du lämnar objektet"
+
+#: index.html:2408
+msgid "labels persist across the tour"
+msgstr "etiketterna visas under hela rundturen"
+
+#: index.html:2413
+msgid "Cleanup at end of tour:"
+msgstr "Rensa när rundturen avslutas:"
+
+#: index.html:2417
+msgid "Delete all markers at end"
+msgstr "Ta bort alla markörer när rundturen avslutas"
+
+#: index.html:2422
+msgid "Delete all labels at end"
+msgstr "Ta bort alla etiketter när rundturen avslutas"
+
+#: index.html:2434
+msgid "Deep Sky Options"
+msgstr "Alternativ för djuprymdsobjekt"
+
+#: index.html:2440
+msgid "Show DSO hints (markers)"
+msgstr "Visa ledtrådar för djuprymdsobjekt (markörer)"
+
+#: index.html:2445
+msgid "Hints amount:"
+msgstr "Antal markörer:"
+
+#: index.html:2451
+msgid "Labels amount:"
+msgstr "Antal etiketter:"
+
+#: index.html:2461
+msgid "Enable DSS background survey"
+msgstr "Aktivera bakgrundsbild från DSS"
+
+#: index.html:2463
+msgid "real photographic sky background via ToastMgr"
+msgstr "fotografisk bakgrundsbild av himlen via ToastMgr"
+
+#: index.html:2466
+msgid "DSS visibility time:"
+msgstr "Visningstid för DSS:"
+
+#: index.html:2476
+msgid "Show outlines for large DSOs"
+msgstr "Visa konturer kring stora djuprymdsobjekt"
+
+#: index.html:2482
+msgid "Proportional hints (size = real angular size)"
+msgstr ""
+"Proportionella markörer (storleken motsvarar den verkliga vinkelstorleken)"
+
+#: index.html:2490
+msgid ""
+"Filter which catalogs are visible. These options are mutually exclusive."
+msgstr "Välj vilka kataloger som ska visas. Alternativen kan inte kombineras."
+
+#: index.html:2491
+msgid "Catalog filters:"
+msgstr "Katalogfilter:"
+
+#: index.html:2495
+msgid ""
+"Show only Messier objects. Equivalent to NebulaMgr.setCatalogFilters(4). Use"
+" this if you want the tour to contain only M1..M110. For more details on "
+"setCatalogFilters, see the Quick Reference panel in the Script Editor tab."
+msgstr ""
+"Visa endast Messierobjekt. Motsvarar NebulaMgr.setCatalogFilters(4). Använd "
+"detta om rundturen bara ska innehålla M1–M110. Mer information om "
+"setCatalogFilters finns i panelen Snabböversikt på fliken Skripteditor."
+
+#: index.html:2498
+msgid "Show only Messier objects"
+msgstr "Visa endast Messierobjekt"
+
+#: index.html:2501
+msgid "NebulaMgr.setCatalogFilters(4)"
+msgstr "NebulaMgr.setCatalogFilters(4)"
+
+#: index.html:2506
+msgid ""
+"Show only the three standard catalogs: Messier, NGC, and IC. Equivalent to "
+"NebulaMgr.selectStandardCatalogs(). Recommended for traditional observing "
+"tours. See the Quick Reference panel in the Script Editor tab for other "
+"catalog combinations."
+msgstr ""
+"Visa endast de tre standardkatalogerna: Messier, NGC och IC. Motsvarar "
+"NebulaMgr.selectStandardCatalogs(). Rekommenderas för traditionella "
+"observationsrundturer. Se panelen Snabböversikt på fliken Skripteditor för "
+"andra katalogkombinationer."
+
+#: index.html:2509
+msgid "Standard catalogs only (M, NGC, IC)"
+msgstr "Endast standardkatalogerna (M, NGC, IC)"
+
+#: index.html:2512
+msgid "NebulaMgr.selectStandardCatalogs()"
+msgstr "NebulaMgr.selectStandardCatalogs()"
+
+#: index.html:2517
+msgid ""
+"Show all deep-sky catalogs loaded by Stellarium (Messier, NGC, IC, and any "
+"other enabled catalogs). Equivalent to NebulaMgr.selectAllCatalogs(). Use "
+"this if you want the complete set of objects. For detailed information about"
+" selectAllCatalogs, see the Quick Reference panel in the Script Editor tab."
+msgstr ""
+"Visa alla djuprymdskataloger som har lästs in i Stellarium (Messier, NGC, IC"
+" och alla andra aktiverade kataloger). Motsvarar "
+"NebulaMgr.selectAllCatalogs(). Använd detta om du vill ha hela urvalet av "
+"objekt. Mer information om selectAllCatalogs finns i panelen Snabböversikt "
+"på fliken Skripteditor."
+
+#: index.html:2520
+msgid "Show all catalogs"
+msgstr "Visa alla kataloger"
+
+#: index.html:2523
+msgid "NebulaMgr.selectAllCatalogs()"
+msgstr "NebulaMgr.selectAllCatalogs()"
+
+#: index.html:2536
+msgid "Generate Script"
+msgstr "Skapa skript"
+
+#: index.html:2542 index.html:4925
+msgid "Send to Script Editor"
+msgstr "Skicka till skriptredigeraren"
+
+#: index.html:2545
+msgid "How to use the Scripts Generator"
+msgstr "Så använder du skriptgeneratorn"
+
+#: index.html:2553
+msgid "Preview (read-only):"
+msgstr "Förhandsvisning (skrivskyddad):"
+
+#: index.html:2554
+msgid "Generated script will appear here."
+msgstr "Det skapade skriptet visas här."
+
+#: index.html:2566
+msgid "API Status"
+msgstr "API-status"
+
+#: index.html:2569
+msgid "Checking connection..."
+msgstr "Kontrollerar anslutningen …"
+
+#: index.html:2576
+msgid "Current Selection"
+msgstr "Aktuellt urval"
+
+#: index.html:2579
+msgid "Nothing selected yet"
+msgstr "Inget har valts ännu"
+
+#: index.html:2586
+msgid "Quick Help"
+msgstr "Snabbhjälp"
+
+#: index.html:2588
+msgid "How it works:"
+msgstr "Så fungerar det:"
+
+#: index.html:2590
+msgid "Select an object type from panel 1 (e.g. Nebulae, Messier Catalogue)."
+msgstr ""
+"Välj en objekttyp i panel 1 (till exempel nebulosor eller Messierkatalogen)."
+
+#: index.html:2591
+msgid "The objects of that type load automatically in panel 2."
+msgstr "Objekten av den typen läses automatiskt in i panel 2."
+
+#: index.html:2592
+msgid ""
+"Either include ALL objects, or enable Multi-Select to pick specific ones."
+msgstr "Ta med ALLA objekt eller aktivera Flerval för att välja vissa objekt."
+
+#: index.html:2593
+msgid "Adjust options in panel 3 (duration, FOV, labels...)."
+msgstr "Justera alternativen i panel 3 (varaktighet, synfält, etiketter …)."
+
+#: index.html:2594
+msgid "Click Generate Script — the result appears in the preview."
+msgstr "Klicka på Skapa skript – resultatet visas i förhandsvisningen."
+
+#: index.html:2595
+msgid "Use 'Send to Script Editor' to open it in the editor and run it."
+msgstr ""
+"Använd ”Skicka till skriptredigeraren” för att öppna skriptet där och köra "
+"det."
+
+#: index.html:2598
+msgid "Tip:"
+msgstr "Tips:"
+
+#: index.html:2599
+msgid ""
+"The i18n checkbox controls whether names appear in your UI language or in "
+"English. This affects both the generated script content and the preview."
+msgstr ""
+"Kryssrutan i18n styr om namnen visas på gränssnittsspråket eller på "
+"engelska. Det påverkar både det skapade skriptet och förhandsvisningen."
+
+#: index.html:2626 tablet7in.html:2449
 msgid "Planet map pointer"
 msgstr "Pekare för planetkarta"
 
-#: index.html:1222 tablet7in.html:1299
+#: index.html:2631
+msgid "Reset zoom"
+msgstr "Återställ zoom"
+
+#: index.html:2638 tablet7in.html:2453
 msgid "Type to search location"
 msgstr "Skriv för att söka plats"
 
-#: index.html:1258 tablet7in.html:1328
+#: index.html:2640
+msgid "Radius:"
+msgstr "Radie:"
+
+#: index.html:2690
+msgid "Place"
+msgstr "Placera"
+
+#: index.html:2766 tablet7in.html:131
+msgid "Scenery3d"
+msgstr "Scenery3d"
+
+#: index.html:2784 tablet7in.html:2482
 msgid "Interaction"
 msgstr "Interaktioner"
 
-#: index.html:1259 tablet7in.html:1329
+#: index.html:2785 tablet7in.html:2483
 msgid "Current scene:"
 msgstr "Aktuell scen:"
 
-#: index.html:1262 tablet7in.html:1332
+#: index.html:2789 tablet7in.html:2486
 msgid "View controls"
 msgstr "Visa kontroller"
 
-#: index.html:1268 tablet7in.html:1338
+#: index.html:2795 tablet7in.html:2492
 msgid "Movement controls"
 msgstr "Rörelsekontroller"
 
-#: index.html:1280 tablet7in.html:1350
+#: index.html:2870 index.html:2875 tablet7in.html:2504
 msgid "Torchlight"
 msgstr "Fackelsken"
 
-#: index.html:1287 tablet7in.html:1357
+#: index.html:2923
+msgid "Position on screen"
+msgstr "Position på skärmen"
+
+#: index.html:3083 tablet7in.html:2511
 msgid "Scene selection"
 msgstr "Val av scen"
 
-#: index.html:1291 tablet7in.html:1361
+#: index.html:3086 tablet7in.html:2515
 msgid "Load selected scene"
 msgstr "Läs in vald scen"
 
-#: index.html:1304 tablet7in.html:1373
+#: index.html:3254 index.html:3293 index.html:3335 index.html:3381
+#: index.html:3420 index.html:3459
+msgid "Enable this line"
+msgstr "Aktivera den här linjen"
+
+#: index.html:3265 index.html:3304
+msgid "Azimuth (degrees)"
+msgstr "Azimut (grader)"
+
+#: index.html:3271 index.html:3310 index.html:3356 index.html:3398
+#: index.html:3437 index.html:3476 index.html:4937
+msgid "Label"
+msgstr "Etikett"
+
+#: index.html:3348 index.html:3392
+msgid "Altitude (degrees)"
+msgstr "Höjd (grader)"
+
+#: index.html:3357
+msgid "Custom label"
+msgstr "Egen etikett"
+
+#: index.html:3431 index.html:3470
+msgid "Declination (J2000 degrees)"
+msgstr "Deklination (J2000, grader)"
+
+#: index.html:3609 index.html:3610 index.html:3611 index.html:3612
+#: index.html:3613 index.html:3614 tablet7in.html:658
+msgid "Current Planet:"
+msgstr "Aktuell planet:"
+
+#: index.html:3651 tablet7in.html:648
+msgid "Line width:"
+msgstr "Linjebredd:"
+
+#: index.html:4134
+msgid "normal"
+msgstr "normal"
+
+#: index.html:4190 tablet7in.html:2526
 msgid "Scan"
 msgstr "Scanna"
 
-#: index.html:1311 tablet7in.html:1380
+#: index.html:4197 tablet7in.html:2533
 msgid "Controller Settings"
 msgstr "Kontrollinställningar"
 
-#: index.html:1314 tablet7in.html:1383
+#: index.html:4200 tablet7in.html:2536
 msgid "Active Device:"
 msgstr "Aktiv enhet:"
 
-#: index.html:1322 tablet7in.html:1391
+#: index.html:4208 tablet7in.html:2544
 msgid "Device:"
 msgstr "Enhet:"
 
-#: index.html:1330 tablet7in.html:1399
+#: index.html:4216 tablet7in.html:2552
 msgid "Vendor:"
 msgstr "Märke:"
 
-#: index.html:1334 tablet7in.html:1403
+#: index.html:4220 tablet7in.html:2556
 msgid "Device ID:"
 msgstr "Enhets-ID:"
 
-#: index.html:1338 tablet7in.html:1407
+#: index.html:4224 tablet7in.html:2560
 msgid "Buttons/Axes:"
 msgstr "Knappar/axlar:"
 
-#: index.html:1344 tablet7in.html:1413
+#: index.html:4230 tablet7in.html:2566
 msgid "Joystick Preview"
 msgstr "Förhandsvisning styrspak"
 
-#: index.html:1350 tablet7in.html:1419
+#: index.html:4236 tablet7in.html:2572
 msgid "Left Stick"
 msgstr "Vänster styrspak"
 
-#: index.html:1351 tablet7in.html:1420
+#: index.html:4237 tablet7in.html:2573
 msgid "View movement"
 msgstr "Vyrörelse"
 
-#: index.html:1354 tablet7in.html:1423
+#: index.html:4240 tablet7in.html:2576
 msgid "Direction:"
 msgstr "Riktning:"
 
-#: index.html:1360 tablet7in.html:1429
+#: index.html:4246 tablet7in.html:2582
 msgid "Invert X"
 msgstr "Invertera x-axeln"
 
-#: index.html:1364 index.html:1383 tablet7in.html:1433 tablet7in.html:1452
+#: index.html:4250 index.html:4269 tablet7in.html:2586 tablet7in.html:2605
 msgid "Invert Y"
 msgstr "Invertera y-axeln"
 
-#: index.html:1373 tablet7in.html:1442
+#: index.html:4259 tablet7in.html:2595
 msgid "Right Stick"
 msgstr "Höger styrspak"
 
-#: index.html:1374 tablet7in.html:1443
+#: index.html:4260 tablet7in.html:2596
 msgid "Continuous zoom"
 msgstr "Kontinuerlig inzoomning"
 
-#: index.html:1377 tablet7in.html:1446
+#: index.html:4263 tablet7in.html:2599
 msgid "Current FOV:"
 msgstr "Nuvarande synfält:"
 
-#: index.html:1392 tablet7in.html:1461
+#: index.html:4278 tablet7in.html:2614
 msgid "Joystick Calibration"
 msgstr "Styrspakskalibrering"
 
-#: index.html:1400 tablet7in.html:1469
+#: index.html:4286 tablet7in.html:2622
 msgid ""
 "Move joysticks in circles to calibrate center position. Press any button to "
 "finish."
@@ -1239,47 +2738,47 @@ msgstr ""
 "Rör styrspaken i cirklar för att kalibrera centrumpositionen. Tryck på "
 "valfri knapp för att avsluta."
 
-#: index.html:1409 tablet7in.html:1478
+#: index.html:4295 tablet7in.html:2631
 msgid "Test Vibration"
 msgstr "Testa vibration"
 
-#: index.html:1410 tablet7in.html:1479
+#: index.html:4296 tablet7in.html:2632
 msgid "Manual test (uses full intensity)"
 msgstr "Manuellt test (använd full intensitet)"
 
-#: index.html:1415 tablet7in.html:1484
+#: index.html:4301 tablet7in.html:2637
 msgid "Vibration Feedback"
 msgstr "Vibrationsåterkoppling"
 
-#: index.html:1416 tablet7in.html:1485
+#: index.html:4302 tablet7in.html:2638
 msgid "works in Chrome/Edge"
 msgstr "fungerar i Chrome/Edge"
 
-#: index.html:1422 tablet7in.html:1491
+#: index.html:4308 tablet7in.html:2644
 msgid "Vibration Intensity:"
 msgstr "Vibrationsintensitet:"
 
-#: index.html:1431 tablet7in.html:1500
+#: index.html:4317 tablet7in.html:2653
 msgid "Sensitivity:"
 msgstr "Känslighet:"
 
-#: index.html:1440 tablet7in.html:1509
+#: index.html:4326 tablet7in.html:2662
 msgid "Deadzone:"
 msgstr "Dödzon:"
 
-#: index.html:1449 tablet7in.html:1518
+#: index.html:4335 tablet7in.html:2671
 msgid "Zoom Speed:"
 msgstr "Zoomhastighet:"
 
-#: index.html:1458 tablet7in.html:1527
+#: index.html:4344 tablet7in.html:2680
 msgid "Movement Speed:"
 msgstr "Rörelsehastighet:"
 
-#: index.html:1468 tablet7in.html:1537
+#: index.html:4354 tablet7in.html:2690
 msgid "Button Customization"
 msgstr "Knappinställningar"
 
-#: index.html:1475 tablet7in.html:1544
+#: index.html:4361 tablet7in.html:2697
 msgid ""
 "Each connected controller has its own independent profile. Select a device "
 "from 'Active Device' to customize."
@@ -1287,23 +2786,23 @@ msgstr ""
 "Varje inkopplad kontroll har sin egen oberoende profil. Välj en enhet från "
 "'Aktiv enhet' för att anpassa den."
 
-#: index.html:1479 tablet7in.html:1548
+#: index.html:4365 tablet7in.html:2701
 msgid "Reset Mappings"
 msgstr "Återställ mappning"
 
-#: index.html:1480 tablet7in.html:1549
+#: index.html:4366 tablet7in.html:2702
 msgid "Save Mappings"
 msgstr "Spara mappning"
 
-#: index.html:1481 tablet7in.html:1550
+#: index.html:4367 tablet7in.html:2703
 msgid "Export Profile"
 msgstr "Exportera profil"
 
-#: index.html:1482 tablet7in.html:1551
+#: index.html:4368 tablet7in.html:2704
 msgid "Import Profile"
 msgstr "Importera profil"
 
-#: index.html:1485 tablet7in.html:1554
+#: index.html:4371 tablet7in.html:2707
 msgid ""
 "Profiles are saved per device and can be exported/imported for backup or "
 "sharing"
@@ -1311,11 +2810,11 @@ msgstr ""
 "Profiler sparas per enhet och kan exporteras/importeras för backup eller "
 "delning"
 
-#: index.html:1492 tablet7in.html:1561
+#: index.html:4378 tablet7in.html:2714
 msgid "Live Input Monitor"
 msgstr "Övervakning för liveinput"
 
-#: index.html:1493 tablet7in.html:1562
+#: index.html:4379 tablet7in.html:2715
 msgid ""
 "Real-time raw values from the browser's Gamepad API. Buttons show press "
 "state, Axes show visual meter. Use this panel to verify button and axis "
@@ -1325,32 +2824,32 @@ msgstr ""
 " nedtryck, axlar visar visuell mätare. Använd denna panel för att verifiera "
 "knapp- och axelmappning."
 
-#: index.html:1499 tablet7in.html:1568
+#: index.html:4385 tablet7in.html:2721
 msgid "Buttons"
 msgstr "Knappar"
 
-#: index.html:1501 index.html:1508 index.html:1516 tablet7in.html:1570
-#: tablet7in.html:1577 tablet7in.html:1585
+#: index.html:4387 index.html:4394 index.html:4402 tablet7in.html:2723
+#: tablet7in.html:2730 tablet7in.html:2738
 msgid "Waiting for controller input..."
 msgstr "Väntar på kontrollinput..."
 
-#: index.html:1506 tablet7in.html:1575
+#: index.html:4392 tablet7in.html:2728
 msgid "Axes"
 msgstr "Axlar"
 
-#: index.html:1514 tablet7in.html:1583
+#: index.html:4400 tablet7in.html:2736
 msgid "Device Information"
 msgstr "Enhetsinformation"
 
-#: index.html:1519 tablet7in.html:1588
+#: index.html:4405 tablet7in.html:2741
 msgid "Understanding Raw Values"
 msgstr "Förstår råa värden"
 
-#: index.html:1520 tablet7in.html:1589
+#: index.html:4406 tablet7in.html:2742
 msgid "Buttons: Range 0.0 (not pressed) to 1.0 (green = fully pressed)."
 msgstr "Knappar: Omfång 0.0 (ej nedtryckt) till 1.0 (grön = fullt nedtryckt)."
 
-#: index.html:1521 tablet7in.html:1590
+#: index.html:4407 tablet7in.html:2743
 msgid ""
 "Axes: -1.0 to 1.0 with visual meter Center position is 0.0. Triggers (L2/R2)"
 " show gradual values."
@@ -1358,7 +2857,7 @@ msgstr ""
 "Axlar: -1.0 till 1.0 med visuell mätares centerposition på 0.0. "
 "Triggerknappar (L2/R2) visar gradvisa värden."
 
-#: index.html:1522 tablet7in.html:1591
+#: index.html:4408 tablet7in.html:2744
 msgid ""
 "Note: Different browsers may report the same physical button on different "
 "indices. Use this panel to identify the correct mapping for your setup."
@@ -1367,166 +2866,1513 @@ msgstr ""
 " Använd denna panel för att identifiera korrekt mappning för din "
 "uppsättning."
 
-#: index.html:1552 tablet7in.html:1620
+#: index.html:4437 tablet7in.html:2773
 msgid "No response from server"
 msgstr "Inget svar från servern"
 
-#: index.html:1553 tablet7in.html:1621
+#: index.html:4438 tablet7in.html:2774
 msgid "No response from server for %1 seconds. Is Stellarium still running?"
 msgstr "Inget svar från servern på %1 sekunder. Körs Stellarium fortfarande?"
 
-#: tablet7in.html:35
+#: index.html:4450
+msgid "Constellation Controls"
+msgstr "Kontroller för stjärnbilder"
+
+#: index.html:4453
+msgid ""
+"These controls filter, navigate, and select constellations. Settings are "
+"remembered while you work with the current culture."
+msgstr ""
+"Med de här kontrollerna kan du filtrera, navigera bland och välja "
+"stjärnbilder. Inställningarna sparas medan du arbetar med den aktuella "
+"himmelskulturen."
+
+#: index.html:4456
+msgid "1. Filter Constellations"
+msgstr "1. Filtrera stjärnbilder"
+
+#: index.html:4459
+msgid ""
+"Shows only constellations currently above your horizon. When enabled, you "
+"will immediately see:"
+msgstr ""
+"Visar endast stjärnbilder som just nu befinner sig ovanför horisonten. När "
+"funktionen är aktiverad visas genast:"
+
+#: index.html:4462
+msgid "A counter in the tab header showing 'visible / total' (e.g. 48 / 88)."
+msgstr ""
+"En räknare i flikens rubrik med ”synliga/totalt” (till exempel 48/88)."
+
+#: index.html:4463
+msgid ""
+"A snapshot below the controls showing the observer location, UTC time, and "
+"Julian Day at which the filter was applied."
+msgstr ""
+"En ögonblicksbild nedanför kontrollerna med observatörens plats, UTC-tid och"
+" julianskt datum när filtret användes."
+
+#: index.html:4464
+msgid ""
+"The counter and the snapshot are refreshed automatically on the selected "
+"interval, so they always match the sky you see now."
+msgstr ""
+"Räknaren och ögonblicksbilden uppdateras automatiskt med valt intervall, så "
+"att de alltid stämmer med himlen som visas."
+
+#: index.html:4467 index.html:4530 index.html:4572 index.html:4625
+msgid "Refresh visibility"
+msgstr "Uppdatera synlighet"
+
+#: index.html:4468
+msgid ""
+"Controls how often the snapshot and the filtered list are updated: 60s, "
+"180s, 7min, or Manual. In Manual mode, click the Refresh button to fetch a "
+"new snapshot. The refresh interval is shared across all four tabs — changing"
+" it here affects Asterisms, Lunar Mansions, and Stars too."
+msgstr ""
+"Anger hur ofta ögonblicksbilden och den filtrerade listan uppdateras: var "
+"60:e sekund, var 180:e sekund, var 7:e minut eller manuellt. I manuellt läge"
+" klickar du på Uppdatera för att hämta en ny ögonblicksbild. "
+"Uppdateringsintervallet används på alla fyra flikarna – en ändring här "
+"påverkar även Asterismer, Månhus och Stjärnor."
+
+#: index.html:4471 index.html:4534 index.html:4576 index.html:4629
+msgid "Show names as"
+msgstr "Visa namn som"
+
+#: index.html:4472
+msgid ""
+"Default uses the name from index.json. Translated uses the name in your "
+"Stellarium language. Changing this is instant after the first fetch."
+msgstr ""
+"Standard använder namnet från index.json. Översatt använder namnet på ditt "
+"Stellarium-språk. Ändringen börjar gälla direkt efter den första hämtningen."
+
+#: index.html:4475 index.html:4538 index.html:4580
+msgid "2. Navigate"
+msgstr "2. Navigera"
+
+#: index.html:4477 index.html:4540 index.html:4582 index.html:4675
+msgid "Navigation FOV"
+msgstr "Navigeringssynfält"
+
+#: index.html:4478
+msgid ""
+"Zoom level applied when you click a constellation. Smaller values = more "
+"zoomed in. Useful for detailed views of small constellations."
+msgstr ""
+"Zoomnivån när du klickar på en stjärnbild. Lägre värden ger större "
+"förstoring. Användbart för detaljerade vyer av små stjärnbilder."
+
+#: index.html:4482
+msgid ""
+"Controls whether the constellation is isolated when you click it. When "
+"unchecked (default), the selected constellation is isolated: its own lines, "
+"boundaries, and artwork are shown, while OTHER constellations are hidden. "
+"The behavior of successive selections depends on two settings in the Options"
+" panel below:"
+msgstr ""
+"Styr om en stjärnbild isoleras när du klickar på den. När alternativet inte "
+"är markerat (standard) isoleras den valda stjärnbilden: dess egna linjer, "
+"gränser och illustration visas medan ÖVRIGA stjärnbilder döljs. Vad som "
+"händer vid nästa val beror på två inställningar i alternativpanelen nedan:"
+
+#: index.html:4487
+msgid ""
+"Each newly selected constellation is added to the isolated set. Previously "
+"isolated ones remain visible. This lets you build a custom group of "
+"constellations on screen."
+msgstr ""
+"Varje nyvald stjärnbild läggs till bland de isolerade. Tidigare isolerade "
+"stjärnbilder förblir synliga. På så sätt kan du skapa en egen grupp av "
+"stjärnbilder på skärmen."
+
+#: index.html:4491
+msgid ""
+"Only the most recently selected constellation is isolated. Selecting another"
+" one automatically releases the previous, so isolation follows your current "
+"selection."
+msgstr ""
+"Endast den senast valda stjärnbilden isoleras. När du väljer en annan släpps"
+" den föregående automatiskt, så isoleringen följer ditt aktuella val."
+
+#: index.html:4495
+msgid ""
+"When 'Navigate without Isolation' is checked, clicking merely moves the view"
+" to the constellation without changing which constellations are isolated. "
+"Use this when you want to explore the sky while keeping a fixed set of "
+"constellations visible."
+msgstr ""
+"När ”Navigera utan isolering” är markerat flyttas vyn till stjärnbilden när "
+"du klickar, utan att ändra vilka stjärnbilder som är isolerade. Använd detta"
+" om du vill utforska himlen och samtidigt behålla en fast grupp synliga "
+"stjärnbilder."
+
+#: index.html:4498 index.html:4544 index.html:4586 index.html:4654
+msgid "3. Multi-Select Workflow"
+msgstr "3. Arbetsflöde för flerval"
+
+#: index.html:4500
+msgid ""
+"Multi-Select lets you build a custom list of constellations for a tour:"
+msgstr ""
+"Med Flerval kan du skapa en egen lista över stjärnbilder till en rundtur:"
+
+#: index.html:4503 index.html:4901
+msgid ""
+"(Optional) Enable 'Visible above horizon only' to narrow to tonight's sky."
+msgstr ""
+"(Valfritt) Aktivera ”Endast synliga ovanför horisonten” för att begränsa "
+"listan till kvällens himmel."
+
+#: index.html:4504 index.html:4902
+msgid ""
+"Enable Multi-Select. Navigation is temporarily disabled and buttons become "
+"toggleable."
+msgstr ""
+"Aktivera Flerval. Navigeringen inaktiveras tillfälligt och knapparna kan "
+"växlas på och av."
+
+#: index.html:4505
+msgid ""
+"Click constellations to add/remove them. The counter shows how many are "
+"selected."
+msgstr ""
+"Klicka på stjärnbilder för att lägga till eller ta bort dem. Räknaren visar "
+"hur många som är valda."
+
+#: index.html:4506
+msgid ""
+"Click 'Generate Static Array Constellation Tour Script'. Only the selected "
+"constellations will be included, in the order they currently appear on "
+"screen."
+msgstr ""
+"Klicka på ”Skapa rundtursskript för stjärnbilder med statisk lista”. Endast "
+"de valda stjärnbilderna tas med, i den ordning de visas på skärmen."
+
+#: index.html:4509
+msgid ""
+"Note: the Dynamic variant of the tour script (the other Generate button) "
+"ignores Multi-Select and always includes every constellation. It is "
+"automatically disabled while Multi-Select is active to avoid confusion."
+msgstr ""
+"Obs! Den dynamiska versionen av rundtursskriptet (den andra knappen Skapa) "
+"ignorerar Flerval och tar alltid med alla stjärnbilder. Den inaktiveras "
+"automatiskt medan Flerval är aktivt för att undvika förvirring."
+
+#: index.html:4512
+msgid ""
+"Example: Enable Multi-Select and click a handful of constellations. The "
+"generated script will contain exactly those, in the current sort order."
+msgstr ""
+"Exempel: Aktivera Flerval och klicka på några stjärnbilder. Det skapade "
+"skriptet innehåller precis dessa, i aktuell sorteringsordning."
+
+#: index.html:4518
+msgid "Asterism Controls"
+msgstr "Kontroller för asterismer"
+
+#: index.html:4521
+msgid ""
+"These controls filter and navigate asterisms — informal star patterns within"
+" constellations (e.g. the Big Dipper, the Teapot)."
+msgstr ""
+"Med de här kontrollerna kan du filtrera och navigera bland asterismer – "
+"informella stjärnmönster inom stjärnbilder, till exempel Karlavagnen och "
+"Tekannan."
+
+#: index.html:4524
+msgid "1. Filter Asterisms"
+msgstr "1. Filtrera asterismer"
+
+#: index.html:4527
+msgid ""
+"Shows only asterisms currently above your horizon. On first activation the "
+"list is fetched from Stellarium (may take a moment for large cultures). The "
+"counter and the location/time snapshot below the controls are refreshed "
+"automatically on the selected interval."
+msgstr ""
+"Visar endast asterismer som just nu befinner sig ovanför horisonten. Första "
+"gången hämtas listan från Stellarium, vilket kan ta en stund för stora "
+"himmelskulturer. Räknaren och ögonblicksbilden av plats och tid nedanför "
+"kontrollerna uppdateras automatiskt med valt intervall."
+
+#: index.html:4531 index.html:4573 index.html:4626
+msgid ""
+"60s / 180s / 7min / Manual. In Manual mode, click the Refresh button to "
+"fetch a new snapshot. The interval is shared across all four tabs."
+msgstr ""
+"60 s / 180 s / 7 min / manuellt. I manuellt läge klickar du på Uppdatera för"
+" att hämta en ny ögonblicksbild. Intervallet delas av alla fyra flikarna."
+
+#: index.html:4535 index.html:4577
+msgid ""
+"Default (from index.json) or Translated (from your Stellarium language)."
+msgstr ""
+"Standard (från index.json) eller Översatt (från ditt Stellarium-språk)."
+
+#: index.html:4541
+msgid ""
+"Zoom level applied when you click an asterism. Asterisms are usually smaller"
+" than constellations, so a smaller FOV may give a better view."
+msgstr ""
+"Zoomnivån när du klickar på en asterism. Asterismer är oftast mindre än "
+"stjärnbilder, så ett mindre synfält kan ge en bättre vy."
+
+#: index.html:4546
+msgid "Multi-Select builds a custom list of asterisms for a tour:"
+msgstr ""
+"Med Flerval kan du skapa en egen lista över asterismer till en rundtur:"
+
+#: index.html:4549 index.html:4591
+msgid "(Optional) Filter by visibility to see only what is up tonight."
+msgstr ""
+"(Valfritt) Filtrera efter synlighet för att bara visa det som är synligt i "
+"kväll."
+
+#: index.html:4550
+msgid "Enable Multi-Select. The counter shows how many you have picked."
+msgstr "Aktivera Flerval. Räknaren visar hur många du har valt."
+
+#: index.html:4551
+msgid ""
+"Click 'Generate Asterisms Tour Script'. Only the selected asterisms will be "
+"included, in the current display order."
+msgstr ""
+"Klicka på ”Skapa rundtursskript för asterismer”. Endast de valda "
+"asterismerna tas med, i aktuell visningsordning."
+
+#: index.html:4554
+msgid ""
+"Example: Select only the asterisms of one season (e.g. the Summer Triangle, "
+"the Teapot) for a themed tour."
+msgstr ""
+"Exempel: Välj asterismer från en enda årstid, till exempel Sommartriangeln "
+"och Tekannan, för en temarundtur."
+
+#: index.html:4560
+msgid "Lunar Mansion Controls"
+msgstr "Kontroller för månhus"
+
+#: index.html:4563
+msgid ""
+"These controls filter and navigate lunar mansions — divisions of the Moon's "
+"path across the sky, used in many cultures (Arabic, Chinese, Indian)."
+msgstr ""
+"Med de här kontrollerna kan du filtrera och navigera bland månhus – "
+"indelningar av månens bana över himlen som används i många kulturer, bland "
+"annat arabiska, kinesiska och indiska."
+
+#: index.html:4566
+msgid "1. Filter Mansions"
+msgstr "1. Filtrera månhus"
+
+#: index.html:4569
+msgid ""
+"Shows only mansions currently above your horizon. The counter and the "
+"location/time snapshot below the controls are refreshed automatically on the"
+" selected interval."
+msgstr ""
+"Visar endast månhus som just nu befinner sig ovanför horisonten. Räknaren "
+"och ögonblicksbilden av plats och tid nedanför kontrollerna uppdateras "
+"automatiskt med valt intervall."
+
+#: index.html:4583
+msgid ""
+"Zoom level applied when you click a mansion. Mansions are often large, so a "
+"wider FOV may show the full station."
+msgstr ""
+"Zoomnivån när du klickar på ett månhus. Månhus täcker ofta en stor yta, så "
+"ett större synfält kan visa hela månstationen."
+
+#: index.html:4588
+msgid "Multi-Select allows focusing on specific stations of the Moon:"
+msgstr "Med Flerval kan du fokusera på vissa månstationer:"
+
+#: index.html:4592
+msgid "Enable Multi-Select. Click mansions to select."
+msgstr "Aktivera Flerval. Klicka på månhus för att välja dem."
+
+#: index.html:4593
+msgid ""
+"Click 'Generate Lunar Mansions Tour Script'. Only the selected mansions will"
+" be included, in the current display order."
+msgstr ""
+"Klicka på ”Skapa rundtursskript för månhus”. Endast de valda månhusen tas "
+"med, i aktuell visningsordning."
+
+#: index.html:4596
+msgid ""
+"Example: Tour only the mansions of one season, or the mansions along the "
+"Moon's path for a specific month."
+msgstr ""
+"Exempel: Skapa en rundtur med månhusen för en viss årstid eller med månhusen"
+" längs månens bana under en viss månad."
+
+#: index.html:4602
+msgid "Star Controls"
+msgstr "Kontroller för stjärnor"
+
+#: index.html:4605
+msgid ""
+"These controls filter, sort, and group stars. Combined with Multi-Select, "
+"they let you build precise star lists for custom tours."
+msgstr ""
+"Med de här kontrollerna kan du filtrera, sortera och gruppera stjärnor. "
+"Tillsammans med Flerval kan du skapa noggrant avgränsade stjärnlistor för "
+"egna rundturer."
+
+#: index.html:4608
+msgid "1. Filter Stars"
+msgstr "1. Filtrera stjärnor"
+
+#: index.html:4611
+msgid ""
+"Shows only stars and celestial objects currently above your horizon. On "
+"first activation, data is fetched for every named object in the culture (may"
+" take a few seconds for large cultures such as Modern with ~660 entries). "
+"Once cached, subsequent toggles are instant."
+msgstr ""
+"Visar endast stjärnor och himlakroppar som just nu befinner sig ovanför "
+"horisonten. Första gången hämtas data för alla namngivna objekt i "
+"himmelskulturen. Det kan ta några sekunder för stora kulturer, till exempel "
+"den moderna med cirka 660 poster. När data har cachats går det snabbt att "
+"växla filtret igen."
+
+#: index.html:4614
+msgid "While the filter is active, a snapshot below the controls displays:"
+msgstr ""
+"När filtret är aktivt visas följande i en ögonblicksbild nedanför "
+"kontrollerna:"
+
+#: index.html:4617
+msgid "The observer location (name, latitude, longitude)."
+msgstr "Observatörens plats (namn, latitud och longitud)."
+
+#: index.html:4618
+msgid "The UTC time and the Julian Day of the current snapshot."
+msgstr "UTC-tid och julianskt datum för den aktuella ögonblicksbilden."
+
+#: index.html:4619
+msgid "The 'visible / total' counter (e.g. 408 / 660)."
+msgstr "Räknaren ”synliga/totalt” (till exempel 408/660)."
+
+#: index.html:4622
+msgid ""
+"These values are refreshed automatically on the selected interval, so the "
+"numbers and the snapshot always refer to the SAME moment."
+msgstr ""
+"Värdena uppdateras automatiskt med valt intervall, så att siffrorna och "
+"ögonblicksbilden alltid avser SAMMA tidpunkt."
+
+#: index.html:4632
+msgid "Primary name from index.json."
+msgstr "Primärnamn från index.json."
+
+#: index.html:4633
+msgid ""
+"Cultural name from the API when available. Example: 'Matariki' instead of "
+"'HIP 25728'."
+msgstr ""
+"Kulturellt namn från API:t, om det finns. Till exempel ”Matariki” i stället "
+"för ”HIP 25728”."
+
+#: index.html:4634
+msgid ""
+"Name translated into your Stellarium language. Example: 'الدبران' for "
+"Aldebaran in Arabic."
+msgstr ""
+"Namn översatt till ditt Stellarium-språk. Exempel: ”الدبران” för Aldebaran "
+"på arabiska."
+
+#: index.html:4637
+msgid "2. Sort and Group"
+msgstr "2. Sortera och gruppera"
+
+#: index.html:4639 index.html:4888
+msgid "Sort by"
+msgstr "Sortera efter"
+
+#: index.html:4642
+msgid "Alphabetical order."
+msgstr "Alfabetisk ordning."
+
+#: index.html:4643
+msgid ""
+"Groups stars by their parent IAU constellation. Useful for building tours of"
+" specific constellations."
+msgstr ""
+"Grupperar stjärnor efter den IAU-stjärnbild de tillhör. Användbart när du "
+"skapar rundturer om vissa stjärnbilder."
+
+#: index.html:4644
+msgid "Sorts by brightness. Ascending = brightest first."
+msgstr ""
+"Sorterar efter ljusstyrka. Stigande ordning innebär att de ljusstarkaste "
+"visas först."
+
+#: index.html:4645 tablet7in.html:995
+msgid "Object Type"
+msgstr "Objekttyp"
+
+#: index.html:4645
+msgid "Groups by type: double stars, variable stars, planets, etc."
+msgstr ""
+"Grupperar efter typ: dubbelstjärnor, variabla stjärnor, planeter och så "
+"vidare."
+
+#: index.html:4648 index.html:4892
+msgid "Order"
+msgstr "Ordning"
+
+#: index.html:4648
+msgid ""
+"Ascending or Descending. Click Apply to re-render the list with the new "
+"sort. The current sort order is what Multi-Select uses when generating a "
+"tour script, so the script matches exactly what you see."
+msgstr ""
+"Stigande eller fallande. Klicka på Verkställ för att sortera om listan. "
+"Flerval använder den aktuella sorteringsordningen när rundtursskriptet "
+"skapas, så att skriptet följer precis den ordning du ser."
+
+#: index.html:4651
+msgid "Star Type"
+msgstr "Stjärntyp"
+
+#: index.html:4651
+msgid ""
+"Filters by category: Regular stars, Double stars, or Variable stars (any "
+"variability type)."
+msgstr ""
+"Filtrerar efter kategori: vanliga stjärnor, dubbelstjärnor eller variabla "
+"stjärnor (alla typer av variabilitet)."
+
+#: index.html:4656
+msgid "Combine filters + sorting + Multi-Select for precise star tours:"
+msgstr ""
+"Kombinera filter, sortering och Flerval för att skapa noggrant avgränsade "
+"stjärnrundturer:"
+
+#: index.html:4659
+msgid "Filter: enable 'Visible above horizon only' to limit to tonight's sky."
+msgstr ""
+"Filtrera: aktivera ”Endast synliga ovanför horisonten” för att begränsa "
+"listan till kvällens himmel."
+
+#: index.html:4660
+msgid "Sort: choose a criterion (e.g. Magnitude ascending) and click Apply."
+msgstr ""
+"Sortera: välj ett kriterium (till exempel magnitud i stigande ordning) och "
+"klicka på Verkställ."
+
+#: index.html:4661
+msgid ""
+"Enable Multi-Select. Group headers (when sorting by Constellation or Type) "
+"show a 'Select All' button for the whole group."
+msgstr ""
+"Aktivera Flerval. Grupphuvuden (när du sorterar efter stjärnbild eller typ) "
+"visar knappen ”Markera alla” för hela gruppen."
+
+#: index.html:4662
+msgid "Click individual stars, or 'Select All' to pick an entire group."
+msgstr ""
+"Klicka på enskilda stjärnor eller på ”Markera alla” för att välja en hel "
+"grupp."
+
+#: index.html:4663
+msgid ""
+"Click 'Generate Stars Tour Script'. The script contains exactly the selected"
+" stars, in the CURRENT on-screen order."
+msgstr ""
+"Klicka på ”Skapa rundtursskript för stjärnor”. Skriptet innehåller exakt de "
+"valda stjärnorna i den aktuella ordningen på skärmen."
+
+#: index.html:4666
+msgid ""
+"Example 1: Sort by Constellation, find the 'Ori' group, click 'Select All' —"
+" the tour will cover all named stars in Orion."
+msgstr ""
+"Exempel 1: Sortera efter stjärnbild, hitta gruppen ”Ori” och klicka på "
+"”Markera alla”. Rundturen omfattar då alla namngivna stjärnor i Orion."
+
+#: index.html:4668
+msgid ""
+"Example 2: Sort by Magnitude ascending, select the first 20 — the tour will "
+"cover the brightest named objects."
+msgstr ""
+"Exempel 2: Sortera efter magnitud i stigande ordning och välj de 20 första. "
+"Rundturen omfattar då de ljusstarkaste namngivna objekten."
+
+#: index.html:4670
+msgid ""
+"Example 3: Filter by visibility + Sort by magnitude — the tour covers "
+"tonight's brightest named objects, in brightness order."
+msgstr ""
+"Exempel 3: Filtrera efter synlighet och sortera efter magnitud. Rundturen "
+"omfattar kvällens ljusstarkaste namngivna objekt, i ljusstyrkeordning."
+
+#: index.html:4673
+msgid "4. Navigate"
+msgstr "4. Navigera"
+
+#: index.html:4676
+msgid ""
+"Zoom level applied when you click a star. Smaller values are better for "
+"close-up views of individual stars."
+msgstr ""
+"Zoomnivån när du klickar på en stjärna. Lägre värden passar bättre för "
+"närbilder av enskilda stjärnor."
+
+#: index.html:4679
+msgid "5. Generated Script Metadata"
+msgstr "5. Metadata i det skapade skriptet"
+
+#: index.html:4681
+msgid ""
+"When the visibility filter is active, the generated tour script includes "
+"extra documentation to make it self-explanatory:"
+msgstr ""
+"När synlighetsfiltret är aktivt innehåller det skapade rundtursskriptet "
+"extra information så att det förklarar sig självt:"
+
+#: index.html:4684
+msgid ""
+"A 'VISIBILITY FILTER ACTIVE' section listing the number of objects included "
+"(e.g. 408 / 660)."
+msgstr ""
+"Ett avsnitt med rubriken ”SYNLIGHETSFILTER AKTIVT” som anger antalet objekt "
+"som ingår (till exempel 408/660)."
+
+#: index.html:4685
+msgid ""
+"The observer location (name, latitude, longitude, planet) at generation "
+"time."
+msgstr ""
+"Observatörens plats (namn, latitud, longitud och planet) när skriptet "
+"skapades."
+
+#: index.html:4686
+msgid "The UTC time and Julian Day of the snapshot."
+msgstr "Ögonblicksbildens UTC-tid och julianska datum."
+
+#: index.html:4687
+msgid ""
+"An optional 'LOCKED OBSERVER POSITION AND TIME' block that pins the script "
+"to that exact location and moment. This guarantees the same sky is "
+"reproduced when the script is run later or elsewhere. The block can be "
+"disabled by commenting out the two 'core.set…' calls."
+msgstr ""
+"Ett valfritt block med rubriken ”OBSERVATÖRENS PLATS OCH TID LÅSTA” som "
+"låser skriptet till den exakta platsen och tidpunkten. Då visas samma himmel"
+" när skriptet körs senare eller på en annan plats. Inaktivera blocket genom "
+"att kommentera bort de två anropen till core.set…."
+
+#: index.html:4688
+msgid ""
+"An optional 'SAVE / RESTORE ORIGINAL POSITION' pair of commented blocks "
+"that, if uncommented, return Stellarium to your original location and time "
+"after the tour."
+msgstr ""
+"Ett valfritt par kommenterade block, ”SPARA/ÅTERSTÄLL URSPRUNGSLIG PLATS”, "
+"som återställer Stellarium till din ursprungliga plats och tid efter "
+"rundturen om du tar bort kommentarerna."
+
+#: index.html:4691
+msgid ""
+"If you intend to share the script or run it on another computer, keep the "
+"locking block enabled. If you prefer the script to use whatever location and"
+" time are current at run time, comment the locking block out."
+msgstr ""
+"Låt låsningsblocket vara aktiverat om du tänker dela skriptet eller köra det"
+" på en annan dator. Kommentera bort blocket om skriptet i stället ska "
+"använda den plats och tid som gäller när det körs."
+
+#: index.html:4700
+msgid ""
+"Generate a Stellarium script that tours through constellations. Two variants"
+" are available."
+msgstr ""
+"Skapa ett Stellarium-skript som tar dig genom stjärnbilder. Det finns två "
+"varianter."
+
+#: index.html:4703
+msgid "Dynamic vs Static"
+msgstr "Dynamisk eller statisk"
+
+#: index.html:4706
+msgid "Dynamic"
+msgstr "Dynamisk"
+
+#: index.html:4707
+msgid ""
+"Uses ConstellationMgr.getConstellationsEnglishNames() at runtime. Works with"
+" any culture, is portable, and always reflects the current sky culture."
+msgstr ""
+"Använder ConstellationMgr.getConstellationsEnglishNames() när skriptet körs."
+" Fungerar med alla himmelskulturer, är portabelt och följer alltid den "
+"aktuella himmelskulturen."
+
+#: index.html:4709
+msgid ""
+"Note: This variant always includes ALL constellations of the current "
+"culture. It ignores Multi-Select."
+msgstr ""
+"Obs! Den här varianten tar alltid med ALLA stjärnbilder i den aktuella "
+"himmelskulturen. Den ignorerar Flerval."
+
+#: index.html:4712
+msgid "Static"
+msgstr "Statisk"
+
+#: index.html:4713
+msgid ""
+"Embeds the constellation names as an array. Self-contained, useful for "
+"sharing or for large cultures where dynamic lookup is slow."
+msgstr ""
+"Bäddar in stjärnbildsnamnen som en lista. Skriptet är fristående och passar "
+"för delning eller stora himmelskulturer där dynamisk sökning går långsamt."
+
+#: index.html:4715
+msgid ""
+"Note: This variant respects Multi-Select. If Multi-Select is active, only "
+"the selected constellations are included, in the current display order."
+msgstr ""
+"Obs! Den här varianten tar hänsyn till Flerval. När Flerval är aktivt tas "
+"bara de valda stjärnbilderna med, i aktuell visningsordning."
+
+#: index.html:4721
+msgid ""
+"When Multi-Select is active in the Constellations tab, the Dynamic button is"
+" disabled to avoid confusion — because the dynamic script would ignore your "
+"selection. Disable Multi-Select to use the dynamic variant, or keep it "
+"active and use the Static Array variant."
+msgstr ""
+"När Flerval är aktivt på fliken Stjärnbilder inaktiveras knappen Dynamisk "
+"för att undvika förvirring, eftersom det dynamiska skriptet skulle ignorera "
+"ditt urval. Inaktivera Flerval för att använda den dynamiska varianten, "
+"eller behåll det aktivt och välj Statisk lista."
+
+#: index.html:4724 index.html:4771 index.html:4800 index.html:4849
+msgid "Save State"
+msgstr "Spara tillstånd"
+
+#: index.html:4726
+msgid ""
+"'Use save_state.inc' changes HOW the script saves and restores your "
+"Stellarium display state (which constellations are shown, which grids are "
+"on, the view direction, etc.)."
+msgstr ""
+"”Använd save_state.inc” ändrar HUR skriptet sparar och återställer "
+"Stellariums visningstillstånd (vilka stjärnbilder som visas, vilka rutnät "
+"som är aktiva, vyernas riktning med mera)."
+
+#: index.html:4730
+msgid "Checked"
+msgstr "Markerad"
+
+#: index.html:4731
+msgid ""
+"The script includes the standard Stellarium file 'save_state.inc' and calls "
+"its saveState() / restoreState() helpers. This preserves a much larger set "
+"of display options, including grids, nebulae, landscapes, projection, night "
+"mode, and the observer location — all in one call. Use this if you plan to "
+"share the script or run it on a different machine, where you cannot predict "
+"the initial state."
+msgstr ""
+"Skriptet inkluderar standardfilen save_state.inc i Stellarium och använder "
+"funktionerna saveState() och restoreState(). De bevarar fler "
+"visningsinställningar, bland annat rutnät, nebulosor, landskap, projektion, "
+"nattläge och observatörens plats – allt i ett enda anrop. Använd detta om du"
+" ska dela skriptet eller köra det på en annan dator där du inte känner till "
+"utgångsläget."
+
+#: index.html:4734
+msgid "Unchecked"
+msgstr "Inte markerad"
+
+#: index.html:4735
+msgid ""
+"The script saves and restores only the options relevant to constellation "
+"lines, labels, boundaries, hulls, and artwork. It is self-contained (no "
+"external include file) and changes less of your Stellarium configuration. "
+"Use this if you are running the script on your own machine and prefer "
+"minimal side effects."
+msgstr ""
+"Skriptet sparar och återställer bara inställningar för stjärnbildslinjer, "
+"etiketter, gränser, ytor och illustrationer. Det är fristående (utan externa"
+" inkluderingsfiler) och ändrar mindre i din Stellarium-konfiguration. Använd"
+" detta om du kör skriptet på din egen dator och vill minimera bieffekterna."
+
+#: index.html:4739
+msgid ""
+"Note: 'save_state.inc' must be available in your Stellarium scripts folder. "
+"It ships with Stellarium, so this is normally not a problem."
+msgstr ""
+"Obs! save_state.inc måste finnas i Stellariums skriptmapp. Filen följer med "
+"Stellarium, så det är normalt inget problem."
+
+#: index.html:4742 index.html:4776 index.html:4805
+msgid "Additional Options"
+msgstr "Ytterligare alternativ"
+
+#: index.html:4744
+msgid ""
+"Duration, FOV, line thickness, colors, artwork intensity, and fade effects "
+"are all customizable below. Changes are reflected in the generated script."
+msgstr ""
+"Nedan kan du anpassa varaktighet, synfält, linjetjocklek, färger, "
+"illustrationsintensitet och toning. Ändringarna visas i det skapade "
+"skriptet."
+
+#: index.html:4747
+msgid "Visibility Filter Interaction"
+msgstr "Samspel med synlighetsfiltret"
+
+#: index.html:4749
+msgid ""
+"If the 'Visible above horizon only' filter is active when you generate the "
+"script, the script locks the observer location and time to the current "
+"snapshot, so the same sky is reproduced. See 'Controls Help' for details, "
+"and 'Stars Tour Generator Help' for the full metadata description."
+msgstr ""
+"Om filtret ”Endast synliga ovanför horisonten” är aktivt när du skapar "
+"skriptet låses observatörens plats och tid till den aktuella "
+"ögonblicksbilden, så att samma himmel visas igen. Mer information finns i "
+"”Hjälp för kontrollerna” och en fullständig beskrivning av metadata i ”Hjälp"
+" för rundtursskaparen för stjärnor”."
+
+#: index.html:4758
+msgid ""
+"Generate a Stellarium script that tours through asterisms selected from the "
+"current culture."
+msgstr ""
+"Skapa ett Stellarium-skript som tar dig genom asterismer i den aktuella "
+"himmelskulturen."
+
+#: index.html:4763
+msgid ""
+"Some asterisms include 'ray helpers' — auxiliary lines that radiate outward "
+"to indicate extent. The generated script can toggle these on or off."
+msgstr ""
+"Vissa asterismer har hjälplinjer som strålar utåt för att visa deras "
+"utsträckning. Det skapade skriptet kan visa eller dölja dem."
+
+#: index.html:4768
+msgid ""
+"If Multi-Select is active, only selected asterisms are included. Otherwise "
+"all asterisms of the culture are used."
+msgstr ""
+"Om Flerval är aktivt tas bara de valda asterismerna med. Annars används alla"
+" asterismer i himmelskulturen."
+
+#: index.html:4773 index.html:4802
+msgid ""
+"'Use save_state.inc' uses Stellarium's standard include file to save and "
+"restore a broader set of display options (grids, nebulae, landscape, "
+"projection, night mode, observer location). Unchecked limits the restore to "
+"asterism-related options only. See the Constellations Tour Generator Help "
+"for a full comparison."
+msgstr ""
+"”Använd save_state.inc” använder Stellariums standardfil för att spara och "
+"återställa fler visningsinställningar (rutnät, nebulosor, landskap, "
+"projektion, nattläge och observatörens plats). Om alternativet inte är "
+"markerat återställs bara inställningar som rör asterismer. En fullständig "
+"jämförelse finns i hjälpen för rundtursskaparen för stjärnbilder."
+
+#: index.html:4778
+msgid ""
+"Duration, zoom FOV, colors, line thickness, and fade effects can be "
+"customized below."
+msgstr ""
+"Nedan kan du anpassa varaktighet, zoomsynfält, färger, linjetjocklek och "
+"toning."
+
+#: index.html:4787
+msgid ""
+"Generate a Stellarium script that tours through lunar mansions (stations) of"
+" the current culture."
+msgstr ""
+"Skapa ett Stellarium-skript som tar dig genom månhusen (månstationerna) i "
+"den aktuella himmelskulturen."
+
+#: index.html:4792
+msgid ""
+"Lunar mansions are divisions of the Moon's path across the sky. Different "
+"cultures use different systems: Arabic (28 mansions), Chinese (28 Xiu), "
+"Indian (28 Nakshatras)."
+msgstr ""
+"Månhus delar in månens bana över himlen. Olika kulturer använder olika "
+"system: arabiska (28 månhus), kinesiska (28 Xiu) och indiska (28 "
+"nakshatras)."
+
+#: index.html:4797
+msgid ""
+"If Multi-Select is active, only selected mansions are included. Otherwise "
+"all mansions of the culture are used."
+msgstr ""
+"Om Flerval är aktivt tas bara de valda månhusen med. Annars används alla "
+"månhus i himmelskulturen."
+
+#: index.html:4807
+msgid ""
+"Duration, zoom FOV, lines color, screen labels, and fade effects can be "
+"customized below."
+msgstr ""
+"Nedan kan du anpassa varaktighet, zoomsynfält, linjefärg, skärmtexter och "
+"toning."
+
+#: index.html:4816
+msgid ""
+"Generate a Stellarium script that tours through selected stars and celestial"
+" objects from the current culture."
+msgstr ""
+"Skapa ett Stellarium-skript som tar dig genom utvalda stjärnor och "
+"himlakroppar i den aktuella himmelskulturen."
+
+#: index.html:4819
+msgid "Object Types"
+msgstr "Objekttyper"
+
+#: index.html:4821
+msgid ""
+"The generated script can include: stars (HIP), double stars, variable stars,"
+" planets, and deep-sky objects (M, NGC, etc.) — whatever the current culture"
+" defines."
+msgstr ""
+"Skriptet kan innehålla: stjärnor (HIP), dubbelstjärnor, variabla stjärnor, "
+"planeter och djuprymdsobjekt (M, NGC med flera), beroende på vad den "
+"aktuella himmelskulturen definierar."
+
+#: index.html:4824
+msgid "Visibility-Filtered Scripts"
+msgstr "Skript filtrerade efter synlighet"
+
+#: index.html:4826
+msgid ""
+"When the 'Visible above horizon only' filter is active, the generated script"
+" includes:"
+msgstr ""
+"När filtret ”Endast synliga ovanför horisonten” är aktivt innehåller "
+"skriptet:"
+
+#: index.html:4829
+msgid "A header section listing 'Objects included: N / M'."
+msgstr "Ett rubrikavsnitt med texten ”Objekt som ingår: N/M”."
+
+#: index.html:4830
+msgid "The observer location, UTC time, and Julian Day at generation time."
+msgstr ""
+"Observatörens plats, UTC-tid och julianska datum när skriptet skapades."
+
+#: index.html:4831
+msgid ""
+"A 'LOCKED OBSERVER POSITION AND TIME' block that pins the script to that "
+"snapshot."
+msgstr ""
+"Ett block med rubriken ”OBSERVATÖRENS PLATS OCH TID LÅSTA” som låser "
+"skriptet till den ögonblicksbilden."
+
+#: index.html:4832
+msgid ""
+"Optional commented blocks to save and restore your original location and "
+"time."
+msgstr ""
+"Valfria kommenterade block för att spara och återställa din ursprungliga "
+"plats och tid."
+
+#: index.html:4835
+msgid ""
+"This makes the script reproducible: running it later or on another computer "
+"produces the same sky. See 'Star Controls Help' section 5 for details."
+msgstr ""
+"Detta gör skriptet reproducerbart: när det körs senare eller på en annan "
+"dator visas samma himmel. Se avsnitt 5 i ”Hjälp för stjärnkontroller” för "
+"mer information."
+
+#: index.html:4838
+msgid "Multi-Select Integration"
+msgstr "Använd Flerval tillsammans med andra alternativ"
+
+#: index.html:4840
+msgid "Combine Multi-Select with filters and sorting for precise control:"
+msgstr ""
+"Kombinera Flerval med filter och sortering för att styra urvalet exakt:"
+
+#: index.html:4843
+msgid "Filter by visibility to limit to tonight's sky."
+msgstr ""
+"Filtrera efter synlighet för att begränsa urvalet till kvällens himmel."
+
+#: index.html:4844
+msgid "Sort by constellation, then use 'Select All' on groups."
+msgstr "Sortera efter stjärnbild och använd sedan ”Markera alla” för grupper."
+
+#: index.html:4845
+msgid "Or select stars individually after sorting by magnitude."
+msgstr "Eller välj enskilda stjärnor efter att ha sorterat efter magnitud."
+
+#: index.html:4847
+msgid "See 'Controls Help' for the complete workflow."
+msgstr "Se ”Hjälp för kontrollerna” för hela arbetsflödet."
+
+#: index.html:4851
+msgid ""
+"'Use save_state.inc' saves and restores all display settings. Unchecked "
+"manages state manually within the script."
+msgstr ""
+"”Använd save_state.inc” sparar och återställer alla visningsinställningar. "
+"Om alternativet inte är markerat hanterar skriptet tillståndet manuellt."
+
+#: index.html:4857
+msgid "Zodiac Controls"
+msgstr "Kontroller för zodiaken"
+
+#: index.html:4860
+msgid ""
+"The zodiac signs are the twelve constellations along the ecliptic — the "
+"Sun's apparent path across the sky."
+msgstr ""
+"Zodiakens tecken är de tolv stjärnbilderna längs ekliptikan – solens "
+"skenbara bana över himlen."
+
+#: index.html:4863
+msgid "Navigate"
+msgstr "Navigera"
+
+#: index.html:4865
+msgid ""
+"Click any zodiac sign to center the view on its constellation. The FOV is "
+"fixed at 40° for a balanced view of the sign."
+msgstr ""
+"Klicka på ett zodiaktecken för att centrera vyn på dess stjärnbild. "
+"Synfältet är fast på 40° för en balanserad vy av tecknet."
+
+#: index.html:4868
+msgid "Zodiac Data"
+msgstr "Zodiakdata"
+
+#: index.html:4870
+msgid ""
+"Zodiac signs are read directly from the culture's index.json file. Not all "
+"cultures define zodiac data — if this tab is empty, the current culture "
+"doesn't include it."
+msgstr ""
+"Zodiaktecknen läses direkt från himmelskulturens index.json-fil. Alla "
+"kulturer har inte zodiakdata. Om fliken är tom innehåller den aktuella "
+"himmelskulturen inga sådana data."
+
+#: index.html:4876
+msgid "Scripts Generator Controls"
+msgstr "Kontroller för skriptgeneratorn"
+
+#: index.html:4879
+msgid ""
+"These controls filter and organize objects loaded from Stellarium for the "
+"selected object type."
+msgstr ""
+"Med de här kontrollerna kan du filtrera och ordna objekten som Stellarium "
+"har läst in för den valda objekttypen."
+
+#: index.html:4882
+msgid "1. Filter Objects"
+msgstr "1. Filtrera objekt"
+
+#: index.html:4885
+msgid ""
+"Shows only objects currently above your horizon. When enabled, you will "
+"immediately see a counter in the tab header showing 'visible / total'."
+msgstr ""
+"Visar endast objekt som just nu befinner sig ovanför horisonten. När filtret"
+" aktiveras visas genast en räknare i flikens rubrik med ”synliga/totalt”."
+
+#: index.html:4889
+msgid ""
+"Allows sorting the objects by Name, Constellation, Brightness (Magnitude), "
+"or Object Type. Click 'Apply' to re-render the list with the new sort order."
+msgstr ""
+"Sorterar objekten efter namn, stjärnbild, ljusstyrka (magnitud) eller "
+"objekttyp. Klicka på ”Verkställ” för att visa listan i den nya ordningen."
+
+#: index.html:4893
+msgid "Ascending or Descending order."
+msgstr "Stigande eller fallande ordning."
+
+#: index.html:4896
+msgid "2. Multi-Select Workflow"
+msgstr "2. Arbetsflöde för flerval"
+
+#: index.html:4898
+msgid "Multi-Select lets you build a custom list of objects for a tour:"
+msgstr "Med Flerval kan du skapa en egen lista över objekt till en rundtur:"
+
+#: index.html:4903
+msgid ""
+"Click objects to add/remove them. The counter shows how many are selected. "
+"Use 'Select All' or 'Clear' for quick actions."
+msgstr ""
+"Klicka på objekt för att lägga till eller ta bort dem. Räknaren visar hur "
+"många som är valda. Använd ”Markera alla” eller ”Rensa” för snabbval."
+
+#: index.html:4904
+msgid ""
+"Click 'Generate Script'. Only the selected objects will be included, in the "
+"order they currently appear on screen."
+msgstr ""
+"Klicka på ”Skapa skript”. Endast de valda objekten tas med, i den ordning de"
+" visas på skärmen."
+
+#: index.html:4907
+msgid ""
+"Note: If Multi-Select is OFF, all visible objects (after filters) are "
+"included in the generated script."
+msgstr ""
+"Obs! Om Flerval är AV tas alla synliga objekt (efter filtrering) med i det "
+"skapade skriptet."
+
+#: index.html:4913
+msgid "Scripts Generator Tour Help"
+msgstr "Hjälp för rundtursgeneratorn"
+
+#: index.html:4916
+msgid ""
+"The Scripts Generator creates a Stellarium Script (.ssc) that automates a "
+"guided tour through the objects of the selected type. The generated script "
+"is inserted into the Script Editor tab, where you can review, modify, and "
+"execute it."
+msgstr ""
+"Rundtursgeneratorn skapar ett Stellarium-skript (.ssc) som automatiserar en "
+"guidad rundtur bland objekt av den valda typen. Skriptet infogas på fliken "
+"Skripteditor, där du kan granska, ändra och köra det."
+
+#: index.html:4919
+msgid "1. Where the Script Goes"
+msgstr "1. Var skriptet hamnar"
+
+#: index.html:4921
+msgid ""
+"After clicking 'Generate Script', the SSC code is shown in the Preview area "
+"below the buttons. From there you can:"
+msgstr ""
+"När du klickar på ”Skapa skript” visas SSC-koden i förhandsvisningen "
+"nedanför knapparna. Där kan du:"
+
+#: index.html:4924
+msgid "Copies the entire script to your clipboard."
+msgstr "Kopierar hela skriptet till urklipp."
+
+#: index.html:4925
+msgid ""
+"Opens the script in the Script Editor tab. You can then run it by pressing "
+"the Run button, or continue editing it manually."
+msgstr ""
+"Öppnar skriptet på fliken Skripteditor. Därefter kan du köra det med knappen"
+" Kör eller fortsätta redigera det manuellt."
+
+#: index.html:4928
+msgid ""
+"Note: the generated script uses Stellarium's standard scripting API (core.*,"
+" LabelMgr.*, MarkerMgr.*, StelMovementMgr.*, etc.). It can be saved, shared,"
+" or run on any Stellarium installation that supports the same API version."
+msgstr ""
+"Obs! Det skapade skriptet använder Stellariums standard-API för skript "
+"(core.*, LabelMgr.*, MarkerMgr.*, StelMovementMgr.* med flera). Det kan "
+"sparas, delas och köras i alla Stellarium-installationer som stöder samma "
+"API-version."
+
+#: index.html:4931
+msgid "2. Highlighting Objects (Marker and Label)"
+msgstr "2. Markera objekt (markör och etikett)"
+
+#: index.html:4933
+msgid ""
+"In the 'Object Highlighting' section of Script Options you can enable two "
+"optional aids that appear on every object during the tour:"
+msgstr ""
+"I avsnittet ”Objektmarkering” under Skriptalternativ kan du aktivera två "
+"valfria hjälpmedel som visas vid varje objekt under rundturen:"
+
+#: index.html:4936
+msgid ""
+"A shape drawn around the object. Choose from 12 shapes (circle, cross, "
+"target, gear, etc.), a color, and a size. The marker is drawn with "
+"MarkerMgr.markerObject()."
+msgstr ""
+"En figur som ritas runt objektet. Välj bland 12 former (cirkel, kors, "
+"måltavla, kugghjul med flera), en färg och en storlek. Markören ritas med "
+"MarkerMgr.markerObject()."
+
+#: index.html:4937
+msgid ""
+"A text label attached to the object. Choose color, size, position "
+"(N/S/E/W/...), and whether to draw a connecting line. The label is drawn "
+"with LabelMgr.labelObject()."
+msgstr ""
+"En textetikett som fästs vid objektet. Välj färg, storlek, placering "
+"(N/S/E/W/…) och om en förbindelselinje ska ritas. Etiketten ritas med "
+"LabelMgr.labelObject()."
+
+#: index.html:4940
+msgid ""
+"For each of them you can choose to keep it after the tour moves to the next "
+"object. If 'Keep ... after leaving object' is checked, the marker/label "
+"stays on screen for the rest of the tour. Otherwise it is removed as soon as"
+" the next object is visited. This is controlled by the per-object cleanup "
+"flags in the generated script."
+msgstr ""
+"För båda hjälpmedlen kan du välja om de ska vara kvar när rundturen går "
+"vidare till nästa objekt. Om ”Behåll … när du lämnar objektet” är markerat "
+"ligger markören eller etiketten kvar på skärmen under resten av rundturen. "
+"Annars tas den bort så snart nästa objekt visas. Detta styrs av "
+"rensningsflaggor för varje objekt i det skapade skriptet."
+
+#: index.html:4943
+msgid "3. Cleanup at End of Tour"
+msgstr "3. Rensning när rundturen avslutas"
+
+#: index.html:4945
+msgid ""
+"Two additional checkboxes control whether the script calls "
+"MarkerMgr.deleteAllMarkers() and LabelMgr.deleteAllLabels() at the very end "
+"of the tour. This is useful when you have chosen to keep the markers/labels "
+"during the tour but want to start the next presentation with a clean slate."
+msgstr ""
+"Två extra kryssrutor styr om skriptet anropar MarkerMgr.deleteAllMarkers() "
+"och LabelMgr.deleteAllLabels() när rundturen avslutas. Det är användbart om "
+"du har valt att behålla markörer eller etiketter under rundturen men vill "
+"börja nästa presentation med en tom skärm."
+
+#: index.html:4948
+msgid "4. Deep Sky Options (only for DSO types)"
+msgstr "4. Alternativ för djuprymdsobjekt (endast för DSO-typer)"
+
+#: index.html:4950
+msgid ""
+"If the selected object type belongs to the deep-sky family (e.g. Messier "
+"Catalogue, Nebulae, Supernovae), an additional 'Deep Sky Options' section "
+"becomes visible. It controls:"
+msgstr ""
+"Om den valda objekttypen tillhör djuprymden (till exempel Messierkatalogen, "
+"nebulosor eller supernovor) visas avsnittet ”Alternativ för "
+"djuprymdsobjekt”. Där kan du styra:"
+
+#: index.html:4953
+msgid ""
+"Whether to show DSO hints (MarkerMgr-like markers drawn by "
+"NebulaMgr.setFlagHints)."
+msgstr ""
+"Om markörer för djuprymdsobjekt ska visas (markörer av MarkerMgr-typ som "
+"ritas av NebulaMgr.setFlagHints)."
+
+#: index.html:4954
+msgid "The amount of hints and labels (0 to 10)."
+msgstr "Antalet markörer och etiketter (0–10)."
+
+#: index.html:4955
+msgid "Whether to show outlines for large DSOs (NebulaMgr.setFlagOutlines)."
+msgstr ""
+"Om konturer ska visas kring stora djuprymdsobjekt "
+"(NebulaMgr.setFlagOutlines)."
+
+#: index.html:4956
+msgid ""
+"Whether to enable the Digitized Sky Survey background "
+"(ToastMgr.setFlagShow). The DSS visibility time controls how long the script"
+" waits for the survey image to load before moving on."
+msgstr ""
+"Om bakgrunden från Digitized Sky Survey ska aktiveras "
+"(ToastMgr.setFlagShow). DSS-visningstiden anger hur länge skriptet väntar på"
+" att undersökningsbilden ska läsas in innan det går vidare."
+
+#: index.html:4957
+msgid ""
+"Catalog filters: 'Show only Messier objects' "
+"(NebulaMgr.setCatalogFilters(4)) or 'Standard catalogs (M, NGC, IC)' "
+"(NebulaMgr.selectStandardCatalogs())."
+msgstr ""
+"Katalogfilter: ”Visa endast Messierobjekt” (NebulaMgr.setCatalogFilters(4)) "
+"eller ”Standardkataloger (M, NGC, IC)” (NebulaMgr.selectStandardCatalogs())."
+
+#: index.html:4960
+msgid ""
+"Tip: the DSO options are ignored for non-DSO types (stars, constellations, "
+"planets, etc.). They do not appear in the generated script."
+msgstr ""
+"Tips: Alternativen för djuprymdsobjekt ignoreras för andra objekttyper "
+"(stjärnor, stjärnbilder, planeter med mera) och tas inte med i det skapade "
+"skriptet."
+
+#: index.html:4963
+msgid "5. Common Options"
+msgstr "5. Gemensamma alternativ"
+
+#: index.html:4965
+msgid "The general Script Options control:"
+msgstr "De allmänna skriptalternativen styr:"
+
+#: index.html:4968
+msgid "Duration per object, Zoom FOV, Overview FOV, Font size."
+msgstr ""
+"Varaktighet per objekt, zoomsynfält, översiktssynfält och teckenstorlek."
+
+#: index.html:4969
+msgid ""
+"Whether to show on-screen labels and selection markers "
+"(core.selectObjectByName)."
+msgstr ""
+"Om etiketter och markeringssymboler ska visas på skärmen "
+"(core.selectObjectByName)."
+
+#: index.html:4970
+msgid ""
+"Whether to lock the current observer location and time "
+"(core.setObserverLocation / core.setJDay)."
+msgstr ""
+"Om observatörens aktuella plats och tid ska låsas "
+"(core.setObserverLocation/core.setJDay)."
+
+#: index.html:4971
+msgid ""
+"Whether to save and restore the whole display state with save_state.inc."
+msgstr ""
+"Om hela visningstillståndet ska sparas och återställas med save_state.inc."
+
+#: index.html:4972
+msgid ""
+"Whether to show the landscape/horizon at the beginning of the tour "
+"(LandscapeMgr.setFlagLandscape)."
+msgstr ""
+"Om landskapet och horisonten ska visas när rundturen börjar "
+"(LandscapeMgr.setFlagLandscape)."
+
+#: index.html:4975
+msgid "6. Adaptive Behavior by Type Family"
+msgstr "6. Anpassning efter objekttyp"
+
+#: index.html:4977
+msgid "The script automatically adapts to the selected type:"
+msgstr "Skriptet anpassas automatiskt efter den valda typen:"
+
+#: index.html:4980
+msgid ""
+"core.clear('deepspace'), NebulaMgr.setFlagShow(true), hints and labels."
+msgstr ""
+"core.clear('deepspace'), NebulaMgr.setFlagShow(true), markörer och "
+"etiketter."
+
+#: index.html:4981
+msgid "core.clear('deepspace')."
+msgstr "core.clear('deepspace')."
+
+#: index.html:4982 index.html:4984
+msgid "core.clear('starchart')."
+msgstr "core.clear('starchart')."
+
+#: index.html:4983
+msgid "core.clear('natural'), LandscapeMgr.setFlagLandscape(true)."
+msgstr "core.clear('natural'), LandscapeMgr.setFlagLandscape(true)."
+
+#: index.html:4987
+msgid ""
+"This behavior mirrors the presets documented in StelMainScriptAPI.hpp and "
+"provides a natural starting point for each type of astronomical content."
+msgstr ""
+"Detta beteende motsvarar förinställningarna som dokumenteras i "
+"StelMainScriptAPI.hpp och ger en naturlig startpunkt för varje typ av "
+"astronomiskt innehåll."
+
+#: tablet7in.html:117
 msgid "Time Jump"
 msgstr "Tidshopp"
 
-#: tablet7in.html:40
+#: tablet7in.html:122
 msgid "Grids"
 msgstr "Rutnät"
 
-#: tablet7in.html:102
+#: tablet7in.html:184
 msgid "Up/Left"
 msgstr "Upp/vänster"
 
-#: tablet7in.html:102
+#: tablet7in.html:184
 msgid "Up"
 msgstr "Upp"
 
-#: tablet7in.html:102
+#: tablet7in.html:184
 msgid "Up/Right"
 msgstr "Upp/höger"
 
-#: tablet7in.html:102
+#: tablet7in.html:184
 msgid "Left"
 msgstr "Vänster"
 
-#: tablet7in.html:102
+#: tablet7in.html:184
 msgid "Focus on selected object"
 msgstr "Fokusera på valt objekt"
 
-#: tablet7in.html:102
+#: tablet7in.html:184
 msgid "Focus on selection"
 msgstr "Fokus på urval"
 
-#: tablet7in.html:102
+#: tablet7in.html:184
 msgid "Right"
 msgstr "Höger"
 
-#: tablet7in.html:102
+#: tablet7in.html:184
 msgid "Down/Left"
 msgstr "Nedåt/vänster"
 
-#: tablet7in.html:102
+#: tablet7in.html:184
 msgid "Down"
 msgstr "Ner"
 
-#: tablet7in.html:102
+#: tablet7in.html:184
 msgid "Down/Right"
 msgstr "Nedåt/höger"
 
-#: tablet7in.html:279
+#: tablet7in.html:361
 msgid "Sirius"
 msgstr "Sirius"
 
-#: tablet7in.html:280
+#: tablet7in.html:362
 msgid "Arcturus"
 msgstr "Arcturus"
 
-#: tablet7in.html:281
+#: tablet7in.html:363
 msgid "Capella"
 msgstr "Capella"
 
-#: tablet7in.html:282
+#: tablet7in.html:364
 msgid "Vega"
 msgstr "Vega"
 
-#: tablet7in.html:283
+#: tablet7in.html:365
 msgid "Deneb"
 msgstr "Deneb"
 
-#: tablet7in.html:284
+#: tablet7in.html:366
 msgid "Altair"
 msgstr "Altair"
 
-#: tablet7in.html:285
+#: tablet7in.html:367
 msgid "Andromeda Galaxy"
 msgstr "Andromedagalaxen"
 
-#: tablet7in.html:286
+#: tablet7in.html:368
 msgid "Hercules Cluster"
 msgstr "Herkuleshopen"
 
-#: tablet7in.html:287
+#: tablet7in.html:369
 msgid "Orion Nebula"
 msgstr "Orionnebulusan"
 
-#: tablet7in.html:288
+#: tablet7in.html:370
 msgid "Eta Carinae Nebula"
 msgstr "Eta Carinae-nebulosan"
 
-#: tablet7in.html:289
+#: tablet7in.html:371
 msgid "47 Tucanae Cluster"
 msgstr "47 Tucanae-hopen"
 
-#: tablet7in.html:290
+#: tablet7in.html:372
 msgid "Aries"
 msgstr "Väduren"
 
-#: tablet7in.html:291
+#: tablet7in.html:373
 msgid "Taurus"
 msgstr "Oxen"
 
-#: tablet7in.html:292
+#: tablet7in.html:374
 msgid "Gemini"
 msgstr "Tvillingarna"
 
-#: tablet7in.html:293
+#: tablet7in.html:375
 msgid "Cancer"
 msgstr "Kräftan"
 
-#: tablet7in.html:294
+#: tablet7in.html:376
 msgid "Leo"
 msgstr "Lejonet"
 
-#: tablet7in.html:295
+#: tablet7in.html:377
 msgid "Virgo"
 msgstr "Jungfrun"
 
-#: tablet7in.html:296
+#: tablet7in.html:378
 msgid "Libra"
 msgstr "Vågen"
 
-#: tablet7in.html:297
+#: tablet7in.html:379
 msgid "Scorpius"
 msgstr "Skorpionen"
 
-#: tablet7in.html:298
+#: tablet7in.html:380
 msgid "Sagittarius"
 msgstr "Skytten"
 
-#: tablet7in.html:299
+#: tablet7in.html:381
 msgid "Capricornus"
 msgstr "Stenbocken"
 
-#: tablet7in.html:300
+#: tablet7in.html:382
 msgid "Aquarius"
 msgstr "Vattumannen"
 
-#: tablet7in.html:301
+#: tablet7in.html:383
 msgid "Pisces"
 msgstr "Fiskarna"
 
-#: tablet7in.html:1279
+#: tablet7in.html:640
+msgid "Solstices"
+msgstr "Solstånd"
+
+#: tablet7in.html:641
+msgid "Crossquarters"
+msgstr "Korsningsdagar"
+
+#: tablet7in.html:642
+msgid "Major Standstill"
+msgstr "Högsta månstillestånd"
+
+#: tablet7in.html:643
+msgid "Minor Standstill"
+msgstr "Lägsta månstillestånd"
+
+#: tablet7in.html:895
+msgid "Show only constellations currently above horizon"
+msgstr "Visa endast stjärnbilder som just nu är ovanför horisonten"
+
+#: tablet7in.html:934
+msgid "Show only asterisms currently above horizon"
+msgstr "Visa endast asterismer som just nu är ovanför horisonten"
+
+#: tablet7in.html:966
+msgid "Show only lunar mansions currently above horizon"
+msgstr "Visa endast månhus som just nu är ovanför horisonten"
+
+#: tablet7in.html:992
+msgid "Name (Alphabetical)"
+msgstr "Namn (alfabetisk ordning)"
+
+#: tablet7in.html:994
+msgid "Brightness (Magnitude)"
+msgstr "Ljusstyrka (magnitud)"
+
+#: tablet7in.html:2433
 msgid "Favorites"
 msgstr "Favoriter"
 
-#: tablet7in.html:1281
+#: tablet7in.html:2435
 msgid "Show 1"
 msgstr "Visa 1"
 
-#: tablet7in.html:1282
+#: tablet7in.html:2436
 msgid "Remove Labels and Images"
 msgstr "Ta bort etiketter och bilder"
 
-#: tablet7in.html:1282
+#: tablet7in.html:2436
 msgid "Cleanup Screen"
 msgstr "Rensa skärm"
+
+#: tablet7in.html:2448
+msgid "Planet map"
+msgstr "Planetkarta"
