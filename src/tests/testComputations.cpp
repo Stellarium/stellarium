@@ -1005,3 +1005,38 @@ void TestComputations::testFindSameSkyPosition()
 	// Empty interval
 	QVERIFY(StelUtils::findSameSkyPosition([](double) { return Vec3d(1., 0., 0.); }, Vec3d(1., 0., 0.), 10., 5., tolerance).isEmpty());
 }
+
+void TestComputations::testFindSamplesAfterLocalMinima()
+{
+	// Sun-Moon distance, smallest at each new Moon. At the first one the Moon passes 0.12 deg from the Sun, as in the
+	// solar eclipse of 703-03-22 (issue #5228), and a sample falls half a day before it. Over a 13-month search,
+	// AstroCalc samples every 10 days.
+	const double synodicMonth = 29.530589; // days
+	const double firstNewMoon = 20.5;
+	const double minimumDistance = 0.12 * M_PI_180;
+	auto distanceAt = [&](double t) {
+		return std::acos(std::cos(2.*M_PI * (t - firstNewMoon) / synodicMonth) * std::cos(minimumDistance));
+	};
+	const double startJD = 0.;
+	const double stopJD = 13 * 30.4375;
+	const double step = 10.;
+
+	QList<double> newMoons;
+	for (double t = firstNewMoon; t <= stopJD; t += synodicMonth)
+		newMoons.append(t);
+
+	const QList<double> samples = StelUtils::findSamplesAfterLocalMinima(distanceAt, startJD, stopJD, step);
+	QCOMPARE(samples.size(), newMoons.size());
+	for (int i = 0; i < newMoons.size(); i++)
+	{
+		// Each new Moon lies within the two steps before its sample
+		const double lag = samples.at(i) - newMoons.at(i);
+		QVERIFY2(lag > 0. && lag < 2. * step,
+			 qPrintable(QString("new Moon at %1 d, sample at %2 d").arg(newMoons.at(i)).arg(samples.at(i))));
+	}
+
+	// No minimum in a monotonic function, in an empty interval, or without a step
+	QVERIFY(StelUtils::findSamplesAfterLocalMinima([](double t) { return t; }, startJD, stopJD, step).isEmpty());
+	QVERIFY(StelUtils::findSamplesAfterLocalMinima(distanceAt, 10., 5., step).isEmpty());
+	QVERIFY(StelUtils::findSamplesAfterLocalMinima(distanceAt, startJD, stopJD, 0.).isEmpty());
+}

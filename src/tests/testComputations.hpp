@@ -51,6 +51,7 @@ private slots:
 	void testIsWithin();
 	void testWrapText();
 	void testFindSameSkyPosition();
+	void testFindSamplesAfterLocalMinima();
 };
 
 #endif // _TESTCOMPUTATIONS_HPP

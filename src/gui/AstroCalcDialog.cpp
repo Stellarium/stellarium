@@ -7106,54 +7106,18 @@ QMap<double, double> AstroCalcDialog::findClosestApproach(PlanetP& object1, Stel
 	Q_ASSERT(objects.isEmpty());
 	objects.append(object1->getEnglishName());
 	objects.append(object2->getEnglishName());
-	double step0 = findInitialStep(startJD, stopJD, objects);
-	double step = step0;
-	double jd = startJD;
-	double prevDist = findDistance(jd, object1, object2, mode);
-	int prevSgn = 0;
-	jd += step;
-	while (jd <= stopJD)
+	const double step = findInitialStep(startJD, stopJD, objects);
+	auto distanceAt = [&](double jd) { return findDistance(jd, object1, object2, mode); };
+	const QList<double> samples = StelUtils::findSamplesAfterLocalMinima(distanceAt, startJD, stopJD, step);
+	for (const double jd : samples)
 	{
-		double dist = findDistance(jd, object1, object2, mode);
-		int sgn = StelUtils::sign(dist - prevDist);
-
-		double factor = qAbs((dist - prevDist) / dist);
-		if (factor > 10.)
-			step = step0 * factor / 10.;
-		else
-			step = step0;
-
-		if (sgn != prevSgn && prevSgn == -1)
+		// The distance stops decreasing at jd: search back from there for the minimum
+		if (findPrecise(&extremum, object1, object2, jd, step, 1, mode))
 		{
-			if (step > step0)
-			{
-				jd -= step;
-				step = step0;
-				sgn = prevSgn;
-				while (jd <= stopJD)
-				{
-					dist = findDistance(jd, object1, object2, mode);
-					sgn = StelUtils::sign(dist - prevDist);
-					if (sgn != prevSgn)
-						break;
-
-					prevDist = dist;
-					prevSgn = sgn;
-					jd += step;
-				}
-			}
-
-			if (findPrecise(&extremum, object1, object2, jd, step, sgn, mode))
-			{
-				double sep = extremum.second * 180. / M_PI;
-				if (sep < maxSeparation)
-					separations.insert(extremum.first, extremum.second);
-			}
+			double sep = extremum.second * 180. / M_PI;
+			if (sep < maxSeparation)
+				separations.insert(extremum.first, extremum.second);
 		}
-
-		prevDist = dist;
-		prevSgn = sgn;
-		jd += step;
 	}
 	return separations;
 }
