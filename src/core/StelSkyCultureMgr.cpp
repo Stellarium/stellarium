@@ -1729,7 +1729,6 @@ void StelSkyCultureMgr::analyzeScreenLabel() const
 		{ QChar::DirPDI  , "22 DirPDI" }
 	};
 	static const QMap <QChar::Decomposition, QString> charDecompositionMap = {
-
 		{ QChar::NoDecomposition, " 0 NoDecomposition" },
 		{ QChar::Canonical      , " 1 Canonical      " },
 		{ QChar::Circle         , " 8 Circle         " },
