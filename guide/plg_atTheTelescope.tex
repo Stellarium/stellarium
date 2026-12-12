@@ -1101,16 +1101,91 @@ One anonymous user sent a troubleshooting solution when connecting Stellarium to
 In the early days of Stellarium, telescope control required standalone server programs. 
 These were later integrated in the plugin. However, there are situations where external control servers are still useful, 
 e.g.\ when they are running on some tiny telescope computer while the user sits in the warm control room in front of the powerful PC running Stellarium. 
-For you DIYers out there, figure~\ref{fig:plugins:TelescopeControl:Other:Protocol} shows the original protocol.
+For you DIYers out there, below is the original protocol.
 
+The Stellarium Telescope Protocol works on top of TCP/IP.
+The client is the stellarium program (or any similar program),
+the server is called ``telescope server'' and controls the telescope.
+Depending on the implementation the server may handle one or many
+simultaneous clients. The reference server implementation accepts
+an unlimited number of simultaneous clients.
 
-\begin{figure}[bp]
-\begin{center}
-\VerbatimInput[fontsize=\scriptsize]{Images/Stellarium_telescope_protocol.txt}
-\end{center}
-\caption{The Stellarium Telescope Protocol, version 1.0}
-\label{fig:plugins:TelescopeControl:Other:Protocol}
-\end{figure}
+The protocol is message based: both server and client may
+spontaneousely send messages as often as they want.
+When the server loses control of the telescope it should
+actively close the connection to all clients.
+
+The first two bytes of any message describes the total
+length of that message in bytes (including the first 2 bytes).
+
+The next 2 bytes of any message describe the type of this message.
+
+The byte order for all kind of integers is always
+``least significiant byte first''.
+
+\newenvironment{protocolvalues}
+  {\begin{itemize}[label={},leftmargin=1em,nosep]}
+  {\end{itemize}}
+
+\paragraph{Server to client (\texttt{MessageCurrentPosition})}
+
+\noindent
+\begin{tabularx}{\linewidth}{@{}lllX@{}}
+\toprule
+\textbf{Field} & \textbf{Size} & \textbf{Type} & \textbf{Description} \\
+\midrule
+\texttt{LENGTH} & 2 bytes & Integer & Total message length in bytes. \\
+\texttt{TYPE} & 2 bytes & Integer & \texttt{0}. \\
+\texttt{TIME} & 8 bytes & Integer &
+  Server time in microseconds since 1 January 1970 at 00:00~UT. Currently unused. \\
+\texttt{RA} & 4 bytes & Unsigned integer &
+  Telescope right ascension (J2000).
+  \begin{protocolvalues}
+  \item \texttt{0x100000000 = 0x0} means 24~hours = 0~hours.
+  \item \texttt{0x80000000} means 12~hours.
+  \end{protocolvalues} \\
+\texttt{DEC} & 4 bytes & Signed integer &
+  Telescope declination (J2000).
+  \begin{protocolvalues}
+  \item \texttt{-0x40000000} means $-90$~degrees.
+  \item \texttt{0x0} means 0~degrees.
+  \item \texttt{0x40000000} means 90~degrees.
+  \end{protocolvalues} \\
+\texttt{STATUS} & 4 bytes & Signed integer &
+  Status of the telescope, currently unused.
+  \begin{protocolvalues}
+  \item \texttt{status=0} means ok.
+  \item \texttt{status<0} means some error.
+  \end{protocolvalues} \\
+\bottomrule
+\end{tabularx}
+
+\paragraph{Client to server (\texttt{MessageGoto})}
+
+\noindent
+\begin{tabularx}{\linewidth}{@{}lllX@{}}
+\toprule
+\textbf{Field} & \textbf{Size} & \textbf{Type} & \textbf{Description} \\
+\midrule
+\texttt{LENGTH} & 2 bytes & Integer & Total message length in bytes. \\
+\texttt{TYPE} & 2 bytes & Integer & \texttt{0}. \\
+\texttt{TIME} & 8 bytes & Integer &
+  Client time in microseconds since 1 January 1970 at 00:00~UT. Currently unused. \\
+\texttt{RA} & 4 bytes & Unsigned integer &
+  Target right ascension (J2000).
+  \begin{protocolvalues}
+  \item \texttt{0x100000000 = 0x0} means 24~hours = 0~hours.
+  \item \texttt{0x80000000} means 12~hours.
+  \end{protocolvalues} \\
+\texttt{DEC} & 4 bytes & Signed integer &
+  Target declination (J2000).
+  \begin{protocolvalues}
+  \item \texttt{-0x40000000} represents $-90$~degrees.
+  \item \texttt{0x0} represents 0~degrees.
+  \item \texttt{0x40000000} represents 90~degrees.
+  \end{protocolvalues} \\
+\bottomrule
+\end{tabularx}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
