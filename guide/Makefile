@@ -209,10 +209,12 @@ guide.dvi : guide.tex
 	+make ${PICSbbx}
 	latex $<
 
-${PDFdir}/guide.ind: ${PDFdir}/guide.idx ${PDFdir}/guide.aux
+# Depend directly on the log because parallel make can cache timestamps of the
+# auxiliary files before the pdfLaTeX recipe updates them.
+${PDFdir}/guide.ind: ${PDFdir}/guide.idx ${PDFdir}/guide.aux ${PDFdir}/guide.log
 	${PDFindex}
 
-${PDFdir}/guide.bbl: ${PDFdir}/guide.bcf guide.bib
+${PDFdir}/guide.bbl: ${PDFdir}/guide.bcf guide.bib ${PDFdir}/guide.log
 	${BIBER} --output-directory "${PDFdir}" guide
 
 ${PDFdir}/guide.idx ${PDFdir}/guide.toc ${PDFdir}/guide.bcf ${PDFdir}/guide.aux: ${PDFdir}/guide.log
