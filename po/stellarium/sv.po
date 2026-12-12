@@ -789,7 +789,7 @@ msgstr "ASP"
 #: src/core/modules/GridLinesMgr.cpp:1615
 #: plugins/Satellites/src/Satellites.cpp:3592
 msgid "C.U."
-msgstr "KSC"
+msgstr "Skuggans centrum"
 
 #. TRANSLATORS: Apex Point, where the observer planet is heading to
 #: src/core/modules/GridLinesMgr.cpp:1622
@@ -2641,7 +2641,7 @@ msgstr "fattig hop med färre än 50 stjärnor"
 #: src/core/modules/Nebula.cpp:1541
 msgctxt "Trumpler's Number of Members Class"
 msgid "moderately rich cluster with 50-100 stars"
-msgstr "måttligt rik hop med 50-100 stjärnor"
+msgstr "måttligt rik hop med 50–100 stjärnor"
 
 #: src/core/modules/Nebula.cpp:1542
 msgctxt "Trumpler's Number of Members Class"
@@ -5235,11 +5235,11 @@ msgid ""
 "<em>Polynomial approximations for the correction delta T E.T.-U.T. in the "
 "period 1800-1975</em> (%1) as fit through data published by Brouwer (1952)."
 msgstr ""
-"Denna polynomekvation av tolfte graden (påvisad föråldrad och ersatt av "
-"Schmadel & Zech (1988)) publicerades av L. D. Schmadel & G. Zech i artikeln "
+"Denna polynomekvation av tolfte graden (föråldrad och ersatt av Schmadel & "
+"Zech (1988)) publicerades av L. D. Schmadel och G. Zech i artikeln "
 "<em>Polynomial approximations for the correction delta T E.T.-U.T. in the "
-"period 1800-1975</em> (%1) efter att ha prövats och anpassats m.h.a. data "
-"från Brouwer (1952)."
+"period 1800-1975</em> (%1), baserad på en anpassning till Brouwers (1952) "
+"publicerade data."
 
 #: src/core/StelCore.cpp:2788
 msgid ""
@@ -5300,10 +5300,10 @@ msgid ""
 "Period 1800-1988</em> (%1) as data fit through values given by Stephenson & "
 "Morrison (1984)."
 msgstr ""
-"Denna polynomekvation av tolfte graden publicerades av L. D. Schmadel & G. "
-"Zech i artikeln <em>Empirical Transformations from U.T. to E.T. for the "
-"Period 1800-1988</em> (%1) eftr att ha prövats och anpassats m.h.a. "
-"datavärden från Stephenson & Morrison (1984)."
+"Denna polynomekvation av tolfte graden publicerades av L. D. Schmadel och G."
+" Zech i artikeln <em>Empirical Transformations from U.T. to E.T. for the "
+"Period 1800-1988</em> (%1), som bygger på en anpassning av värden från "
+"Stephenson och Morrison (1984)."
 
 #: src/core/StelCore.cpp:2806
 msgid ""
@@ -5342,8 +5342,8 @@ msgid ""
 "Touze & Francou (1997) for dates outside 1620..2000."
 msgstr ""
 "Från J. Meeus, <em>Astronomical Algorithms</em> (2nd ed., 1998), och flitigt"
-" använd. Tabell för 1620-2000 och innefattar en variant av Chapront, "
-"Chapront-Touze & Francou (1997) för datum utanför 1620-2000."
+" använd. Tabell för 1620–2000 och innefattar en variant av Chapront, "
+"Chapront-Touze & Francou (1997) för datum utanför 1620–2000."
 
 #: src/core/StelCore.cpp:2818
 #, qt-format
@@ -5420,7 +5420,7 @@ msgid ""
 "solar, lunar and planetary ephemeris program SOLEX."
 msgstr ""
 "Denna lösning av F. Espenak och J. Meeus, baserad på Morrison &amp; "
-"Stephenson (2004) och en polynomanpassning genom tabellvärden för 1600-2000,"
+"Stephenson (2004) och en polynomanpassning genom tabellvärden för 1600–2000,"
 " används för %1NASA Eclipse Web Site%2, i deras <em>Five Millennium Canon of"
 " Solar Eclipses: -1900 to +3000</em> (2006) och <em>Thousand Year Canon of "
 "Solar Eclipses 1501 to 2500</em> (2014). Denna formel används också i sol-, "
@@ -5434,8 +5434,8 @@ msgid ""
 "predictions by IERS Rapid Service/Prediction Center."
 msgstr ""
 "Denna lösning är modifierad av F. Espenak och J. Meeus, baserad på Morrison "
-"& Stephenson (2004) och en polynomanpassning av tabellvärden för 1600-2000. "
-"Värdena för 2015-2033 är interpolerade från observationer och prognoser från"
+"& Stephenson (2004) och en polynomanpassning av tabellvärden för 1600–2000. "
+"Värdena för 2015–2033 är interpolerade från observationer och prognoser från"
 " IERS Rapid Service/Prediction Center."
 
 #: src/core/StelCore.cpp:2839
@@ -5452,7 +5452,7 @@ msgid ""
 "(2004) and a polynomial fit through tabulated values for 1600-2000."
 msgstr ""
 "Denna lösning av F. Espenak och J. Meeus, baserad på Morrison & Stephenson "
-"(2004) och en polynomanpassning av tabellvärden för 1600-2000."
+"(2004) och en polynomanpassning av tabellvärden för 1600–2000."
 
 #: src/core/StelCore.cpp:2845
 #, qt-format
@@ -5499,12 +5499,12 @@ msgid ""
 "parabola."
 msgstr ""
 "Denna lösning av F. R. Stephenson, L. V. Morrison och C. Y. Hohenkerk (2016)"
-" publicerades i <em>Measurement of the Earth</em> 's <em>rotation: 720 BC to"
-" AD 2015</em> (%1) och uppdaterad i <em>Addendum 2020 till \"Measurement of "
-"the Earth's Rotation: 720 BC to AD 2015\"</em> (Morrison, L. V., Stephenson,"
-" F.R., Hohenkerk, C.Y. och Zawilski, M.; %2). Utanför det angivna "
-"intervallet (modellerat med en spline-anpassning) ger den värden från en "
-"ungefärlig parabel."
+" publicerades i <em>Measurement of the Earth’s rotation: 720 BC to AD "
+"2015</em> (%1) och uppdaterades genom tillägget <em>Addendum 2020 to "
+"'Measurement of the Earth's Rotation: 720 BC to AD 2015'</em> (Morrison, L. "
+"V., Stephenson, F. R., Hohenkerk, C. Y. och Zawilski, M.; %2). Utanför det "
+"angivna intervallet (som modellerats med en splineanpassning) ger den värden"
+" från en ungefärlig parabel."
 
 #: src/core/StelCore.cpp:2857
 #, qt-format
@@ -5725,8 +5725,9 @@ msgid ""
 "projection</i>, sometimes called the Sanson-Flamsteed or the Mercator equal-"
 "area projection."
 msgstr ""
-"Sinusformad projektion är en pseudocylindrisk areariktig kartprojektion, som"
-" ibland kallar Sansom-Flamsteed, eller areariktig Mercator-projektion."
+"Sinusprojektionen är en <i>pseudocylindrisk areabevarande "
+"kartprojektion</i>, ibland kallad Sanson–Flamsteedprojektionen eller den "
+"areabevarande Mercatorprojektionen."
 
 #: src/core/StelProjectorClasses.cpp:1068
 msgid "Miller cylindrical"
@@ -5738,9 +5739,9 @@ msgid ""
 "proposed by Osborn Maitland Miller (1897-1979) in 1942. The poles are no "
 "longer mapped to infinity."
 msgstr ""
-"Millers cylindriska projektion är en modifierad Mercator-projektion  som "
-"föreslogs år 1942 av Osborn Maitland Miller (1897-1979). Polerna är inte "
-"längre kartlagda mot oändligheten."
+"Millers cylindriska projektion är en modifierad Mercatorprojektion som "
+"föreslogs av Osborn Maitland Miller (1897–1979) år 1942. Polerna avbildas "
+"inte längre vid oändligheten."
 
 #: src/core/StelObject.cpp:367
 msgid "The object's visual magnitude is"
@@ -7937,14 +7938,12 @@ msgstr "{Stellarium Wiki} - allmän information."
 #. TRANSLATORS: The text between braces is the text of an HTML link.
 #: src/gui/HelpDialog.cpp:469
 msgid "{The landscapes} - user-contributed landscapes for Stellarium."
-msgstr "{Landskap} - landskap till Stellarium som användarna bidragit med."
+msgstr "{Landskap} – användarnas egna vyer för Stellarium."
 
 #. TRANSLATORS: The text between braces is the text of an HTML link.
 #: src/gui/HelpDialog.cpp:474
 msgid "{The scripts} - user-contributed and official scripts for Stellarium."
-msgstr ""
-"{Skript} - skript till Stellarium, både officiella och som användarna "
-"bidragit med."
+msgstr "{Skript} – både användarskapade och officiella."
 
 #. TRANSLATORS: The text between braces is the text of an HTML link.
 #: src/gui/HelpDialog.cpp:479
@@ -8197,7 +8196,7 @@ msgstr "Dölj den horisontella knappraden automatiskt"
 
 #: src/gui/StelGui.cpp:283
 msgid "Auto hide vertical button bar"
-msgstr "Dölj den  lodräta knappraden automatiskt"
+msgstr "Dölj den lodräta knappraden automatiskt"
 
 #: src/gui/StelGui.cpp:288
 msgid "Toggle visibility of GUI"
@@ -8497,7 +8496,7 @@ msgid ""
 " still republished in the <em>Explanatory Supplement to the Astronomical "
 "Ephemeris</em> (1961)."
 msgstr ""
-"Algoritmen är baserad på visuella observationer 1877-1891 av G. Müller och "
+"Algoritmen är baserad på visuella observationer 1877–1891 av G. Müller och "
 "återpublicerades fortfarande i <em>Explanatory Supplement to the "
 "Astronomical Ephemeris</em> (1961)."
 
@@ -8525,7 +8524,7 @@ msgid ""
 msgstr ""
 "Algoritmen publicerades av A. Mallama & J. L. Hilton: <em>Computing apparent"
 " planetary magnitudes for the Astronomical Almanac.</em> Astronomy&Computing"
-" 25 (2018) 10-24."
+" 25 (2018) 10–24."
 
 #: src/gui/ViewDialog.cpp:2367
 msgid "Visual magnitude based on phase angle and albedo."
@@ -8576,7 +8575,7 @@ msgstr "Välj ett ZIP arkiv som innehåller ett Stellarium-landskap"
 #. list in the standard file selection dialog.
 #: src/gui/AddRemoveLandscapesDialog.cpp:117
 msgid "ZIP archives"
-msgstr "zip-arkiv"
+msgstr "ZIP-arkiv"
 
 #: src/gui/AddRemoveLandscapesDialog.cpp:130
 #, qt-format
@@ -9828,7 +9827,7 @@ msgstr "30 julianska dygn"
 
 #: src/gui/AstroCalcDialog.cpp:5396
 msgid "60 Julian days"
-msgstr "60  julianska dygn"
+msgstr "60 julianska dygn"
 
 #: src/gui/AstroCalcDialog.cpp:5396
 msgid "100 Julian days"
@@ -12384,12 +12383,12 @@ msgid ""
 "emerges from Mars it is still eclipsed and dimmed in Mars' shadow, only to "
 "light up later."
 msgstr ""
-"Phobos är långt framför Mars och gör en solpassage, därefter gör den en "
-"retrograd rörelse tillbaka mot solen och gör en partiell solpassage till, "
-"detta kan bara ses från Deimos södra hemisfär. Sedan förmörkas solen helt av"
-" Mars och under tiden passerar  Phobos mellan Mars och Deimos i mörker. När "
-"Phobos framträder från Mars är den fortfarande förmörkad och kan ses svagt i"
-" Mars skugga, den lyser inte upp förrän senare."
+"Phobos passerar långt framför Mars och framför solen. Därefter rör den sig "
+"retrogradt tillbaka mot solen och gör en ny partiell solpassage. Detta kan "
+"bara ses från Deimos södra halvklot. Sedan förmörkar Mars solen helt, medan "
+"Phobos passerar i mörker mellan Mars och Deimos. När Phobos kommer fram "
+"bakom Mars är den fortfarande förmörkad och försvagad av Mars skugga; den "
+"blir synlig igen först senare."
 
 #: src/translations.h:591
 msgid ""
@@ -12451,7 +12450,7 @@ msgid ""
 "2000-3000"
 msgstr ""
 "Jordens och andra planeters största elongationer och oppositioner från Mars "
-"år 2000-3000"
+"år 2000–3000"
 
 #: src/translations.h:599
 msgid ""
@@ -12460,10 +12459,10 @@ msgid ""
 "Jupiter's radiation belt. Therefore, if humans ever colonize Jupiter's "
 "moons, Callisto will be the one."
 msgstr ""
-"Jordens största elongationer och passager från Callisto 2000-3000. Varför "
-"just Callisto? Jo, för av de fyra gallileiska månarna är Callisto den enda "
-"helt utanför Jupiters strålningsbälte. Om människan någonsin skulle "
-"kolonisera Jupiters månar skulle man välja Callisto."
+"Jordens största elongationer och passager från Callisto 2000–3000. Varför "
+"Callisto? Av Jupiters fyra galileiska månar är Callisto den enda som "
+"befinner sig utanför Jupiters strålningsbälte. Om människor någon gång "
+"koloniserar Jupiters månar är det därför Callisto de kommer att välja."
 
 #: src/translations.h:600
 msgid ""
@@ -12471,7 +12470,7 @@ msgid ""
 "Ceres 2000-2200"
 msgstr ""
 "Visa andra planetens största elongationer och oppositioner från Ceres år "
-"2000-2200"
+"2000–2200"
 
 #: src/translations.h:601
 msgid "A tour of Messier Objects"
@@ -13557,7 +13556,7 @@ msgstr "Importera data"
 
 #: src/translations.h:836
 msgid "&Undo"
-msgstr "&Ångra"
+msgstr "Å&ngra"
 
 #: src/translations.h:837
 msgid "&Redo"
@@ -13634,7 +13633,7 @@ msgstr "Dator"
 
 #: src/translations.h:853
 msgid "&Open"
-msgstr "&Öppna"
+msgstr "Ö&ppna"
 
 #: src/translations.h:854
 msgid "&Save"
@@ -15791,8 +15790,8 @@ msgid ""
 "Astronomical Almanac (default) has 2% enlargement, Danjon (1951) uses a "
 "slightly different model"
 msgstr ""
-"Astronomical Almanac (standard) har en förstoring på 2%, medan Danjon (1951)"
-" använder en annan modell"
+"Astronomical Almanac (standard) har en förstoring på 2 %, medan Danjon "
+"(1951) använder en något annorlunda modell."
 
 #: src/ui_viewDialog.h:4486
 msgid "Earth shadow enlargement after Danjon"
@@ -16485,7 +16484,7 @@ msgstr "Färg på galaktiska poler"
 
 #: src/ui_viewDialog.h:4964
 msgid "Altitudes and azimuth (counted from North towards East)."
-msgstr "Altitud och azimut (räknat från norr och österut)"
+msgstr "Altitud och azimut (azimuten mäts från norr mot öster)."
 
 #: src/ui_viewDialog.h:4976
 msgid "Show equator of de Vaucouleurs' Supergalactic coordinates (1976)."
@@ -17133,11 +17132,11 @@ msgstr "Tid för att dölja månstationslinjer"
 
 #: src/ui_viewDialog.h:5472
 msgid "Fading duration for screen labels of asterisms "
-msgstr "Tid för att dölja asterismetiketter"
+msgstr "Tid för att tona bort asterismetiketter "
 
 #: src/ui_viewDialog.h:5479
 msgid "Fading duration for artwork of constellations "
-msgstr "Tid för att dölja stjärnbildsgrafik"
+msgstr "Tid för att tona bort stjärnbildsgrafik "
 
 #: src/ui_viewDialog.h:5482
 msgid "Color of constellation names"
@@ -18073,12 +18072,12 @@ msgid ""
 "Spheric mirror distortion is used when projecting Stellarium onto a spheric "
 "mirror for low-cost planetarium systems."
 msgstr ""
-"Sfärisk spegel distorsion används när Stellarium projiceras på en sfärisk "
-"spegel i låg-budjet planetarie-system."
+"Förvrängning för sfärisk spegel används när Stellarium projiceras på en "
+"sådan spegel i planetariesystem med låg budget."
 
 #: src/ui_configurationDialog.h:2803
 msgid "Spheric mirror distortion"
-msgstr "Sfärisk spegel distorsion"
+msgstr "Förvrängning för sfärisk spegel"
 
 #: src/ui_configurationDialog.h:2805
 msgid ""
@@ -18363,7 +18362,7 @@ msgstr "Sökväg till &data:"
 
 #: src/ui_atmosphereDialog.h:363
 msgid "Eclipse simulation &quality:"
-msgstr "Förmörkelsekvalitet:"
+msgstr "Förmörkelsesimuleringens &kvalitet:"
 
 #: src/ui_atmosphereDialog.h:364
 msgid "Show debugging options"
@@ -18864,8 +18863,8 @@ msgstr ""
 msgid ""
 "Note: artificial satellites and unnamed stars are excluded from calculation"
 msgstr ""
-"Notera att artificiella satelliter och stjärnor utan namn exkluderas från "
-"beräkningen"
+"Obs! Artificiella satelliter och stjärnor utan namn ingår inte i "
+"beräkningen."
 
 #: src/ui_astroCalcDialog.h:2598
 msgid "Between objects:"
@@ -19991,7 +19990,7 @@ msgstr "ändra parametrar nedan med"
 
 #: src/ui_skylightDialog.h:1157
 msgid "Draw Sun after atmosphere (attempt better red ball effect)"
-msgstr "Rita ut solen efter atmosfären (försök till bättre \"röd boll-effekt\")."
+msgstr "Rita ut solen efter atmosfären (försök till bättre \"röd boll-effekt\")"
 
 #: src/ui_skylightDialog.h:1158
 msgid "Draw solar glare before Sun"
@@ -20146,7 +20145,8 @@ msgstr "Skärmgamma:"
 
 #: src/ui_tonemappingDialog.h:173
 msgid "Use an XYZ->sRGB color transform matrix, not XYZ->Adobe RGB (1998)."
-msgstr "Anväjnd XYZ->sRGB-matris, inte XYZ->Adobe RGB (1998)"
+msgstr ""
+"Använd en XYZ->sRGB-färgtransformationsmatris, inte XYZ->Adobe RGB (1998)."
 
 #: src/ui_tonemappingDialog.h:175
 msgid "Use sRGB"
@@ -20263,12 +20263,12 @@ msgid ""
 " at one end, pointing at a <em>photograph</em> of Saturn at the other end of"
 " the lab. We measured. We calculated. We wished we were in Hawaii."
 msgstr ""
-"Jag minns att jag mätte storleken på Cassinis delning när jag var student. "
-"Det var inte den höga akademiska glamour man kan förvänta sig ... Det var "
-"molnigt... Det var regnigt... Observatorielabbet hade några gamla teleskop "
-"som inrättats i ena änden, riktade mot ett <em> fotografi </ em> av Saturnus"
-" vid den andra änden av labbet. Vi mätte. Vi räknade. Vi önskade vi vore på "
-"Hawaii."
+"Jag blir nästan tårögd. Jag minns att jag mätte storleken på Cassinis "
+"delning när jag var student. Det var inte den akademiska glamour man kanske "
+"föreställer sig … Det var molnigt … Det regnade … I observatorielabbet stod "
+"några äldre teleskop i ena änden, riktade mot ett <em>fotografi</em> av "
+"Saturnus i labbets andra ände. Vi mätte. Vi räknade. Vi önskade att vi vore "
+"på Hawaii."
 
 #: plugins/AngleMeasure/src/ui_angleMeasureDialog.h:285
 #: plugins/AngleMeasure/src/ui_angleMeasureDialog.h:286
@@ -20433,7 +20433,7 @@ msgstr "&Rotera CCD"
 
 #: plugins/Oculars/src/Oculars.cpp:1271
 msgid "&Reset rotation"
-msgstr "&Återställ rotation"
+msgstr "Återställ &rotation"
 
 #: plugins/Oculars/src/Oculars.cpp:1436
 #: plugins/Oculars/src/gui/OcularDialog.cpp:118
@@ -20740,7 +20740,7 @@ msgstr "Lins: Ingen"
 
 #: plugins/Oculars/src/gui/OcularsGuiPanel.cpp:469
 msgid "Multiplicity: N/A"
-msgstr "Multiplicitet: i.u"
+msgstr "Multiplicitet: uppgift saknas"
 
 #: plugins/Oculars/src/gui/OcularsGuiPanel.cpp:473
 msgid "Focal length of eyepiece"
@@ -22681,7 +22681,7 @@ msgid ""
 "0.25."
 msgstr ""
 "Låg omloppsbana (LEO): geocentriska omloppsbanor med apogeumhöjder under "
-"4400 km, omloppsbanornas lutning inom intervallet 0-180 grader och "
+"4400 km, omloppsbanornas lutning inom intervallet 0–180 grader och "
 "excentricitet under 0,25."
 
 #: plugins/Satellites/src/gui/SatellitesDialog.cpp:800
@@ -22691,7 +22691,7 @@ msgid ""
 "0.25 and period at least 1100 minutes."
 msgstr ""
 "Medium Earth Orbit (MEO): geocentriska omloppsbanor med apogéhöjd på minst "
-"4400 km, omloppsbanornas lutning inom intervallet 0-180 grader, "
+"4400 km, omloppsbanornas lutning inom intervallet 0–180 grader, "
 "excentricitet under 0,25 och period på minst 1100 minuter."
 
 #: plugins/Satellites/src/gui/SatellitesDialog.cpp:801
@@ -22703,7 +22703,7 @@ msgid ""
 msgstr ""
 "Geosynkron omloppsbana (GSO) och geostationär omloppsbana (GEO) är "
 "omloppsbanor med en inklination under 25 grader, en excentricitet under 0,25"
-" och en period i intervallet 1100-2000 minuter (omloppsbanor runt jorden som"
+" och en period i intervallet 1100–2000 minuter (omloppsbanor runt jorden som"
 " motsvarar jordens sideriska rotationsperiod). "
 
 #: plugins/Satellites/src/gui/SatellitesDialog.cpp:802
@@ -22713,7 +22713,7 @@ msgid ""
 "at least 0.25 and period below 14000 minutes."
 msgstr ""
 "Högt elliptisk bana (HEO): geocentriska banor med perigeumhöjder under 70000"
-" km, banornas lutning inom intervallet 0-180 grader, excentricitet minst "
+" km, banornas lutning inom intervallet 0–180 grader, excentricitet minst "
 "0,25 och period under 14000 minuter."
 
 #: plugins/Satellites/src/gui/SatellitesDialog.cpp:803
@@ -22723,8 +22723,8 @@ msgid ""
 "eccentricity below 0.25 and period in range 1100-2000 minutes."
 msgstr ""
 "Hög geosynkron bana (HGSO): geocentriska banor över den geosynkrona banans "
-"höjd: banans lutning inom intervallet 25-180 grader, excentricitet under "
-"0,25 och period inom intervallet 1100-2000 minuter."
+"höjd: banans lutning inom intervallet 25–180 grader, excentricitet under "
+"0,25 och period inom intervallet 1100–2000 minuter."
 
 #: plugins/Satellites/src/gui/SatellitesDialog.cpp:805
 msgid ""
@@ -22771,8 +22771,8 @@ msgstr ""
 "Polar solsynkron omloppsbana (PSSO): En nästan polär omloppsbana som "
 "passerar ekvatorn vid samma lokala tid vid varje passage. Användbar för "
 "satelliter som tar bilder eftersom skuggorna blir desamma vid varje passage."
-" Typiska solsynkrona omloppsbanor runt jorden är på cirka 600-800 km höjd, "
-"med omloppstider på 96-100 minuter och inklinationer på cirka 98 grader."
+" Typiska solsynkrona omloppsbanor runt jorden är på cirka 600–800 km höjd, "
+"med omloppstider på 96–100 minuter och inklinationer på cirka 98 grader."
 
 #. TRANSLATORS: Title of a section in the About tab of the Satellites window
 #: plugins/Satellites/src/gui/SatellitesDialog.cpp:815
@@ -24067,7 +24067,7 @@ msgstr ""
 
 #: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:67
 msgid "N/A"
-msgstr "i.u"
+msgstr "Uppgift saknas"
 
 #: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:68
 msgid "Starting"
@@ -24285,9 +24285,7 @@ msgstr ""
 msgid ""
 "WARNING: Stellarium CANNOT prevent your telescope from being pointed at the "
 "Sun."
-msgstr ""
-"VARNING! Stellarium kan INTE hindra dig från att rikta teleskopet mot "
-"solen!."
+msgstr "VARNING! Stellarium kan INTE hindra att teleskopet riktas mot solen."
 
 #: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:323
 msgid ""
@@ -24566,8 +24564,8 @@ msgid ""
 "<b>Nothing, just simulate one (a moving reticle)</b> is a {virtual "
 "telescope} (no connection)"
 msgstr ""
-"<b>Ingenting, bara simulera en (en rörlig trådkägla</b> ) är ett {virtuellt "
-"teleskop} (ingen anslutning)"
+"<b>Inget teleskop, bara en simulering med ett rörligt riktmedel</b> är ett "
+"{virtuellt teleskop} (ingen anslutning)"
 
 #: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:396
 msgid ""
@@ -25337,7 +25335,7 @@ msgstr "Teleskop som styrs över nätverket med protokollet ASCOM Alpaca"
 
 #: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:650
 msgid "Nothing, just simulate one (a moving reticle)"
-msgstr "Inget, bara simulera ett (hårkors i rörelse)"
+msgstr "Inget teleskop, bara en simulering med ett rörligt riktmedel"
 
 #: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:653
 msgid "Connection delay:"
@@ -25551,7 +25549,7 @@ msgstr ""
 
 #: plugins/TextUserInterface/src/TextUserInterface.cpp:155
 msgid "Altitude:"
-msgstr "Höjd :"
+msgstr "Höjd:"
 
 #: plugins/TextUserInterface/src/TextUserInterface.cpp:163
 msgid "Solar System body"
@@ -26059,7 +26057,7 @@ msgstr "Insticksmodulen Historiska supernovor"
 
 #: plugins/Supernovae/src/gui/SupernovaeDialog.cpp:120
 msgid "This plugin allows you to see some bright historical supernovae: "
-msgstr "Detta insticksprogram visar ljusa historiska supernovor. "
+msgstr "Detta insticksprogram visar några ljusa historiska supernovor: "
 
 #: plugins/Supernovae/src/gui/SupernovaeDialog.cpp:122
 #: plugins/Novae/src/gui/NovaeDialog.cpp:124
@@ -26253,7 +26251,7 @@ msgid ""
 " from 1969-1972, Apollo 11 through Apollo 17."
 msgstr ""
 "Dessa 37 stjärnor användes av Apollos rymdprogram för att navigera till "
-"månen under åren 1969-1972, Apollo 11 till och med Apollo 17."
+"månen under åren 1969–1972, Apollo 11 till och med Apollo 17."
 
 #: plugins/NavStars/src/NavStars.cpp:417
 msgid ""
@@ -27034,7 +27032,7 @@ msgid ""
 "(%1astro-ph/0412641%2))."
 msgstr ""
 "Pulsardata utvinns från 'The ATNF Pulsar Catalogue' (Manchester, R. N., "
-"Hobbs, G. B., Teoh, A. & Hobbs, M., Astron. J., 129, 1993-2006 (2005) "
+"Hobbs, G. B., Teoh, A. & Hobbs, M., Astron. J., 129, 1993–2006 (2005) "
 "(%1astro-ph/0412641%2))."
 
 #: plugins/Pulsars/src/gui/PulsarsDialog.cpp:139
@@ -27899,7 +27897,7 @@ msgid ""
 "like. ESI depends on the planet's radius, density, escape velocity, and "
 "surface temperature."
 msgstr ""
-"Likhet med jorden på en skala 0-1, där 1 är mest jordlik. Jordlikhetsindex "
+"Likhet med jorden på en skala 0–1, där 1 är mest jordlik. Jordlikhetsindex "
 "beror på planetens radie, densitet, flykthastighet och yttemperatur."
 
 #: plugins/Exoplanets/src/gui/ExoplanetsDialog.cpp:340
@@ -28033,7 +28031,7 @@ msgid ""
 "who proposed the heliocentric model of the solar system in his book <em>De "
 "revolutionibus orbium coelestium</em>."
 msgstr ""
-"Nicolaus Copernicus eller Mikolaj Kopernik (1473-1543) var en polsk astronom"
+"Nicolaus Copernicus eller Mikolaj Kopernik (1473–1543) var en polsk astronom"
 " som föreslog den heliocentriska modellen av solsystemet i sin bok <em>De "
 "revolutionibus orbium coelestium</em>."
 
@@ -28045,7 +28043,7 @@ msgid ""
 "satellites of Jupiter, and the reported the first telescopic observations of"
 " the phases of Venus, among other discoveries."
 msgstr ""
-"Galileo Galilei (1564-1642) var en italiensk astronom och fysiker, som ofta "
+"Galileo Galilei (1564–1642) var en italiensk astronom och fysiker, som ofta "
 "kallas <em>observationsastronomins fader</em> och <em>den moderna fysikens "
 "fader</em>. Genom att använda teleskop upptäckte han Jupiters fyra största "
 "månar samt gjorde den första rapporterade observationen av Venus faser, "
@@ -28058,7 +28056,7 @@ msgid ""
 "observations were critical to Kepler's formulation of his three laws of "
 "planetary motion."
 msgstr ""
-"Tycho Brahe (1546-1601) var en dansk astronom och adelsman som nedtecknade "
+"Tycho Brahe (1546–1601) var en dansk astronom och adelsman som nedtecknade "
 "exakta astronomiska observationer av stjärnor och planeter. Dessa "
 "observationer var viktiga för Keplers formulering av sina tre lagar om "
 "planeternas rörelser."
@@ -28069,7 +28067,7 @@ msgid ""
 "maker who is often attributed with the invention of the refracting telescope"
 " in 1608."
 msgstr ""
-"Hans Lipperhey (1570-1619) var en tysk-holländsk linsslipare och "
+"Hans Lipperhey (1570–1619) var en tysk-holländsk linsslipare och "
 "glasögontillverkare som ofta tillskrivs uppfinningen av brytningsteleskopet "
 "1608."
 
@@ -28079,9 +28077,9 @@ msgid ""
 "attributed with invention of the microscope, and more controversially with "
 "the invention of the telescope."
 msgstr ""
-"Jacharias Janssen (1580-1630-talet) var en holländsk glasögonmakare som ofta"
-" tillskrivs uppfinningen av mikroskopet, och mer kontroversiellt "
-"uppfinningen av teleskopet."
+"Zacharias Janssen (1580-talet–1630-talet) var en nederländsk glasögonmakare "
+"som ofta tillskrivs uppfinningen av mikroskopet och, mer omstritt, "
+"teleskopet."
 
 #: plugins/Exoplanets/src/gui/ExoplanetsDialog.cpp:363
 msgid ""
@@ -28089,7 +28087,7 @@ msgid ""
 "ethnographer, and translator, who is attributed with the first drawing of "
 "the Moon through telescopic observations."
 msgstr ""
-"Thomas Harriot (ca 1560-1621) var en engelsk astronom, matematiker, etnograf"
+"Thomas Harriot (ca 1560–1621) var en engelsk astronom, matematiker, etnograf"
 " och översättare som tillskrivs den första avbildningen av månen gjord efter"
 " teleskopiska observationer."
 
@@ -28184,7 +28182,7 @@ msgid ""
 "Miguel de Cervantes Saavedra (1547-1616) was a famous Spanish writer and "
 "author of <em>El Ingenioso Hidalgo Don Quixote de la Mancha</em>."
 msgstr ""
-"Miguel de Cervantes Saavedra (1547-1616) var en berömd spansk författare och"
+"Miguel de Cervantes Saavedra (1547–1616) var en berömd spansk författare och"
 " författare till <em>El Ingenioso Hidalgo Don Quijote de la Mancha</em>."
 
 #: plugins/Exoplanets/src/gui/ExoplanetsDialog.cpp:377
@@ -28225,9 +28223,9 @@ msgid ""
 "Thestius. Leda was a Greek queen, mother of Pollux and of his twin Castor, "
 "and of Helen and Clytemnestra."
 msgstr ""
-"Thestias är patronym för Leda och hennes syster Althaea, döttrar till "
-"Thestius. Leda var en grekisk drottning, mor till Pollux och hans tvilling "
-"Castor samt till Helena och Klytaimnestra."
+"Thestias är ett patronymikon som visar att Leda och hennes syster Althaea är"
+" döttrar till Thestius. Leda var en grekisk drottning och mor till Pollux "
+"och hans tvilling Castor samt till Helena och Klytaimnestra."
 
 #: plugins/Exoplanets/src/gui/ExoplanetsDialog.cpp:382
 msgid ""
@@ -28442,7 +28440,7 @@ msgid ""
 "and Nizami and was well educated and talented and played numerous musical "
 "instruments."
 msgstr ""
-"Mahsati Ganjavi (1089-1159) är en av de klarast lysande stjärnorna i den "
+"Mahsati Ganjavi (1089–1159) är en av de klarast lysande stjärnorna i den "
 "azerbajdzjanska poesin. Hon sägs ha umgåtts med både Omar Khayyam och Nizami"
 " och var välutbildad och begåvad och spelade många musikinstrument."
 
@@ -28749,7 +28747,7 @@ msgid ""
 "Carlos and San Ambrosio Seminary. He opened the way to education for all, "
 "and began the experimental teaching of physics in Cuba."
 msgstr ""
-"Felix Varela (1788-1853) var den förste som undervisade i naturvetenskap på "
+"Felix Varela (1788–1853) var den förste som undervisade i naturvetenskap på "
 "Kuba vid San Carlos och San Ambrosio Seminary. Han banade väg för utbildning"
 " för alla och inledde den experimentella undervisningen i fysik på Kuba."
 
@@ -28759,7 +28757,7 @@ msgid ""
 " in the research of yellow fever, determining that it was transmitted "
 "through mosquitoes."
 msgstr ""
-"Carlos Juan Finlay (1833-1915) var en epidemiolog som är känd som en pionjär"
+"Carlos Juan Finlay (1833–1915) var en epidemiolog som är känd som en pionjär"
 " inom forskningen om gula febern och fastställde att den överfördes via "
 "myggor."
 
@@ -30437,12 +30435,12 @@ msgid ""
 "setting. (Explanations are provided in the 'About' tab of the plugin's "
 "configuration window.)"
 msgstr ""
-"Visa en analys av det valda objektets synlighet (tid för uppgång, nedgång "
-"och högsta höjd) för nuvarande datum, och dess synlighet över året. Ett "
-"objekt antas vara synligt om det är över horisonten någon del av natten. "
-"Inkluderar också största vinkelavstånd från solen och  akronykisk och "
-"kosmisk uppgång och nedgång. (Exoplaneter tillhandahålls i fliken 'Om' på "
-"insticksprogrammets konfigurationsfönster.)"
+"Visar en analys av när det valda objektet är observerbart (uppgång, nedgång "
+"och meridianpassage) på det aktuella datumet och under året. Ett objekt "
+"räknas som observerbart om det befinner sig över horisonten någon del av "
+"natten. Här visas också datumen för det största vinkelavståndet från solen "
+"samt akronykisk och kosmisk uppgång och nedgång. Förklaringar finns under "
+"fliken ”Om” i insticksprogrammets inställningar."
 
 #: plugins/Observability/src/Observability.cpp:162
 #, qt-format
@@ -30515,7 +30513,7 @@ msgstr "Heliakisk uppgång/nedgång: %1/%2. "
 
 #: plugins/Observability/src/Observability.cpp:177
 msgid "No Heliacal rise/set. "
-msgstr "Ingen heliakisk uppgång/nedgång "
+msgstr "Ingen heliakisk uppgång/nedgång. "
 
 #. TRANSLATORS: The space at the end is significant - another sentence may
 #. follow.
@@ -31550,16 +31548,15 @@ msgid ""
 "year.</dd><dt><strong>Inactive</strong></dt><dd>The radiant is inactive for "
 "the current sky date.</dt></dl></p>"
 msgstr ""
-"<p>Den har tre typer av "
-"markörer<dl><dt><strong>:</strong></dt><dd>ConfirmedRadiant är aktiv och "
-"dess data bekräftades.</dd><dd>Detta är alltså ett historiskt (har verkligen"
-" inträffat tidigare) eller förutsett "
-"meteorregn</dd><dt><strong>.GenericRadianten</strong></dt><dd>är aktiv, men "
-"dess data har inte bekräftats.</dd><dd>Det betyder att detta kan inträffa i "
-"verkligheten, men att vi inte har korrekta data om dess aktivitet för det "
-"aktuella året.</dd><dt><strong>Inactive</strong></dt><dd>Radianten "
-"är<dt><strong>inaktiv</strong></dt> för det aktuella "
-"himmelsdatumet.</dt></dl></p>"
+"<p>Det finns tre typer av "
+"markörer:</p><dl><dt><strong>Bekräftad</strong></dt><dd>Radianten är aktiv "
+"och uppgifterna har bekräftats. Det rör sig alltså om en historisk "
+"meteorskur (som faktiskt har inträffat) eller en förutsagd "
+"meteorskur.</dd><dt><strong>Obekräftad</strong></dt><dd>Radianten är aktiv, "
+"men uppgifterna har inte bekräftats. Meteorskurens aktivitet kan förekomma, "
+"men det saknas tillförlitliga uppgifter om årets "
+"aktivitet.</dd><dt><strong>Inaktiv</strong></dt><dd>Radianten är inaktiv för"
+" det aktuella himmelsdatumet.</dd></dl>"
 
 #: plugins/MeteorShowers/src/gui/MSConfigDialog.cpp:236
 msgid ""
@@ -31684,11 +31681,11 @@ msgid ""
 "Moonlight can also reduce the hourly rate, but it doesn't take into "
 "account.."
 msgstr ""
-"Antalet meteorer på en timme för aktuell plats, det är den faktiska "
-"förväntade hastigheten, beräknad genom att ta hänsyn till strålningshöjden "
-"(timhastigheten minskar ju närmare strålningen är horisonten) och "
-"gränsmagnitud på himlen. Den är nästan alltid lägre än <i>aktuell ZHR</i>. "
-"Månljus kan också minska timfrekvensen, men det tar inte hänsyn till..."
+"Det förväntade antalet meteorer per timme på den aktuella platsen beräknas "
+"utifrån radiantens höjd (frekvensen minskar ju närmare horisonten radianten "
+"ligger) och himlens gränsmagnitud. Det är nästan alltid lägre än <i>aktuell "
+"ZHR</i>. Månljuset kan också sänka frekvensen, men modellen tar inte hänsyn "
+"till det..."
 
 #: plugins/MeteorShowers/src/gui/MSConfigDialog.cpp:286
 msgid "Population index"
@@ -31989,8 +31986,8 @@ msgid ""
 "A 570 megapixel camera mounted on the Blanco telescope at the Cerro Tololo "
 "Inter-American Observatory."
 msgstr ""
-"En 570-megapixelkamera monterad på Blanco-teleskopet på Cerro Tololo Inter-"
-"American-observatoriet. Se mer på: "
+"En kamera med 570 megapixlar är monterad på Blanco-teleskopet vid Cerro "
+"Tololo Inter-American-observatoriet."
 
 #: plugins/MosaicCamera/src/translations.fab:10
 msgid "The Euclid Space Telescope"
@@ -31998,7 +31995,7 @@ msgstr "Euclidteleskopet"
 
 #: plugins/MosaicCamera/src/translations.fab:12
 msgid "The Euclid Space Telescope's focal plane."
-msgstr "Euclidteleskopets fokalplan"
+msgstr "Euclid-teleskopets fokalplan."
 
 #: plugins/MosaicCamera/src/translations.fab:15
 msgid "Hyper Suprime-Cam"
@@ -32009,8 +32006,8 @@ msgid ""
 "A 900 megapixel camera mounted on the Subaru telescope at the Mauna Kea "
 "Observatory."
 msgstr ""
-"En 900-megapixelkamera monterad på Subaru-teleskopet på Mauna Kea-"
-"observatoriet. Se mer på:"
+"En kamera med 900 megapixlar är monterad på Subaru-teleskopet vid Mauna Kea-"
+"observatoriet."
 
 #: plugins/MosaicCamera/src/translations.fab:20
 msgid "Hubble Space Telescope"
@@ -32022,7 +32019,7 @@ msgstr "Hubbleteleskopets fokalplan"
 
 #: plugins/MosaicCamera/src/translations.fab:27
 msgid "The James Webb Space Telescope's focal plane."
-msgstr "James Webb-teleskopets fokalplan"
+msgstr "James Webb-teleskopets fokalplan."
 
 #: plugins/MosaicCamera/src/translations.fab:30
 msgid ""
@@ -32034,7 +32031,8 @@ msgstr ""
 msgid ""
 "A 16 megapixel camera mounted on the Rubin Observatory Auxiliary telescope."
 msgstr ""
-"En 16-mexapixelkamera monterad på Rubin Observatory Auxilary-teleskopet"
+"En kamera med 16 megapixlar är monterad på Rubinobservatoriets "
+"hjälpteleskop."
 
 #: plugins/MosaicCamera/src/translations.fab:35
 msgid "LSST Camera"
@@ -33496,8 +33494,7 @@ msgstr "Introduktion:"
 
 #: plugins/SkyCultureMaker/src/ui_scmSkyCultureDialog.h:1037
 msgid " A summary that could ideally be shown on a small screen entirely."
-msgstr ""
-"En sammanfattning som i bästa fall i sin helhet kan visas på en liten skräm."
+msgstr " En sammanfattning som helst ryms helt på en liten skärm."
 
 #: plugins/SkyCultureMaker/src/ui_scmSkyCultureDialog.h:1039
 msgid "Description (What can the user see here?)"
@@ -40842,12 +40839,11 @@ msgid ""
 "<code>exiftool</code> as in the following commands (adjust the file names to"
 " your needs):"
 msgstr ""
-"En metod som tar en RAW-bild och ger ett resultat som följer ovanstående "
-"riktlinjer (utom de som gäller fotografering) är att använda "
-"<code>dcraw</code> (originalet från Dave Coffin) eller "
-"<code>dcraw_emu</code> (från <code>libRaw-paketet</code> ), plus "
-"<code>exiftool</code> som i följande kommandon (anpassa filnamnen efter dina"
-" behov):"
+"En metod för att behandla en RAW-bild enligt riktlinjerna ovan (utom "
+"riktlinjerna för fotografering) är att använda <code>dcraw</code> "
+"(originalversionen av Dave Coffin) eller <code>dcraw_emu</code> (från "
+"paketet <code>libRaw</code>), samt <code>exiftool</code> enligt följande "
+"kommandon. Anpassa filnamnen efter behov:"
 
 #: plugins/LensDistortionEstimator/src/gui/LensDistortionEstimatorDialog.cpp:1812
 msgid ""
@@ -41295,11 +41291,11 @@ msgstr "Import av egna texturer lyckades!"
 
 #: plugins/NebulaTextures/src/gui/NebulaTexturesDialog.cpp:753
 msgid "Image path is empty."
-msgstr "Bildsökväg tom"
+msgstr "Bildsökvägen är tom."
 
 #: plugins/NebulaTextures/src/gui/NebulaTexturesDialog.cpp:765
 msgid "Image file invalid or unreadable."
-msgstr "Bildfil ogiltig eller oläsbar"
+msgstr "Bildfilen är ogiltig eller kan inte läsas."
 
 #: plugins/NebulaTextures/src/gui/NebulaTexturesDialog.cpp:773
 msgid "Invalid image format."
