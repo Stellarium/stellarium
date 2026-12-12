@@ -1020,7 +1020,7 @@ if(NOT exiv2_FOUND AND NOT TARGET Exiv2::exiv2lib AND NOT TARGET exiv2lib)
 endif(NOT exiv2_FOUND AND NOT TARGET Exiv2::exiv2lib AND NOT TARGET exiv2lib)
 
 if(exiv2_FOUND OR TARGET Exiv2::exiv2lib OR TARGET exiv2lib)
-     message(STATUS "Found/Built Exiv2")
+     MESSAGE(STATUS "Found exiv2 ${exiv2_VERSION_MAJOR}.${exiv2_VERSION_MINOR}.${exiv2_VERSION_PATCH}")
      add_definitions("-DHAVE_EXIV2")
      add_definitions("-DEXIV2_SHARED_LIBS")
 
