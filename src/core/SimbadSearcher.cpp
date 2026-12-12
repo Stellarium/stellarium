@@ -25,12 +25,17 @@
 #include <QDebug>
 #include <QTimer>
 
-SimbadLookupReply::SimbadLookupReply(const QString& aurl, QNetworkAccessManager* anetMgr, int delayMs)
+SimbadLookupReply::SimbadLookupReply(const QString& aurl, QNetworkAccessManager* anetMgr, int delayMs, int timeoutMs)
 	: url(aurl)
 	, reply(Q_NULLPTR)
 	, netMgr(anetMgr)
+	, timeoutTimer(new QTimer(this))
 	, currentStatus(SimbadLookupQuerying)
 {
+	timeoutTimer->setSingleShot(true);
+	timeoutTimer->setInterval(timeoutMs);
+	connect(timeoutTimer, &QTimer::timeout, this, &SimbadLookupReply::queryTimedOut);
+
 	if(delayMs <= 0)
 		delayTimerCompleted();
 	else
@@ -55,6 +60,7 @@ SimbadLookupReply::~SimbadLookupReply()
 //This is provided for the correct deletion of the reply in the RemoteControl plugin
 void SimbadLookupReply::deleteNetworkReply()
 {
+	timeoutTimer->stop();
 	if(reply)
 	{
 		disconnect(reply, &QNetworkReply::finished, this, &SimbadLookupReply::httpQueryFinished);
@@ -68,21 +74,64 @@ void SimbadLookupReply::delayTimerCompleted()
 {
 	reply = netMgr->get(QNetworkRequest(url));
 	connect(reply, &QNetworkReply::finished, this, &SimbadLookupReply::httpQueryFinished);
+	if (timeoutTimer->interval() > 0)
+		timeoutTimer->start();
+}
+
+void SimbadLookupReply::queryTimedOut()
+{
+	if (!reply || currentStatus!=SimbadLookupQuerying)
+		return;
+	timedOut = true;
+	// This emits QNetworkReply::finished(), which ends the lookup in httpQueryFinished().
+	reply->abort();
+}
+
+void SimbadLookupReply::setError(const QString& message)
+{
+	currentStatus = SimbadLookupErrorOccured;
+	errorString = message;
+	emit statusChanged();
+}
+
+QString SimbadLookupReply::networkErrorString() const
+{
+	QString reason;
+	const QVariant httpStatus = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute);
+	if (timedOut)
+		reason = q_("No answer from the server");
+	else if (httpStatus.isValid())
+	{
+		// QNetworkReply::errorString() would contain the whole query URL here.
+		reason = QString("HTTP %1 %2").arg(httpStatus.toInt())
+		         .arg(reply->attribute(QNetworkRequest::HttpReasonPhraseAttribute).toString()).trimmed();
+	}
+	else if (reply->error()==QNetworkReply::NoError)
+		reason = q_("Empty answer from the server");
+	else
+		reason = reply->errorString();
+
+	return QString("%1 (%2): %3").arg(q_("Network error"), QUrl(url).host(), reason);
 }
 
 void SimbadLookupReply::httpQueryFinished()
 {
+	// The lookup ends once, even if the timeout and the answer come together.
+	if (currentStatus!=SimbadLookupQuerying)
+		return;
+	timeoutTimer->stop();
+
 	if (reply->error()!=QNetworkReply::NoError || reply->bytesAvailable()==0)
 	{
-		currentStatus = SimbadLookupErrorOccured;
-		errorString = QString("%1: %2").arg(q_("Network error"), reply->errorString());
-		emit statusChanged();
+		qWarning() << "[SIMBAD] Lookup failed:" << (timedOut ? QString("no answer from the server") : reply->errorString());
+		setError(networkErrorString());
 		return;
 	}
 
 	// No error, try to parse the Simbad result
 	QByteArray line;
 	bool found = false;
+	bool errorAnswer = false; // SIMBAD has no data for the query
 	//qDebug() << reply->readAll();
 	bool cooAnswer=false; // if we asked for an object at coordinates
 
@@ -96,6 +145,8 @@ void SimbadLookupReply::httpQueryFinished()
 		line = reply->readLine();
 		if (line.contains("query coo "))
 			cooAnswer=true;
+		if (line.startsWith("::error"))
+			errorAnswer=true;
 		if (line.startsWith("::data"))
 		{
 			found = true;
@@ -173,6 +224,17 @@ void SimbadLookupReply::httpQueryFinished()
 		}
 		emit statusChanged();
 	}
+	else if (errorAnswer)
+	{
+		// E.g. an unknown identifier, or no object around the coordinates: the lookup is over, without results.
+		currentStatus = cooAnswer ? SimbadCoordinateLookupFinished : SimbadLookupFinished;
+		emit statusChanged();
+	}
+	else
+	{
+		// E.g. an HTML page from a server which is not available
+		setError(QString("%1 (%2)").arg(q_("Unexpected answer from the server"), QUrl(url).host()));
+	}
 }
 
 // Get a I18n string describing the current status.
@@ -209,7 +271,7 @@ SimbadLookupReply* SimbadSearcher::lookup(const QString& serverUrl, const QStrin
 
 	url += "simbad/sim-script?script=";
 	url += ba.constData();
-	return new SimbadLookupReply(url, networkMgr, delayMs);
+	return new SimbadLookupReply(url, networkMgr, delayMs, timeoutMs);
 }
 
 // Lookup in Simbad for the passed object coordinates.
@@ -248,5 +310,5 @@ SimbadLookupReply* SimbadSearcher::lookupCoords(const QString& serverUrl, const 
 
 	url += "simbad/sim-script?script=";
 	url += ba.constData();
-	return new SimbadLookupReply(url, networkMgr, delayMs);
+	return new SimbadLookupReply(url, networkMgr, delayMs, timeoutMs);
 }

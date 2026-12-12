@@ -857,6 +857,16 @@ IF(ENABLE_TESTING)
      ADD_TEST(testStelTextureLoadQueue testStelTextureLoadQueue)
      SET_TARGET_PROPERTIES(testStelTextureLoadQueue PROPERTIES FOLDER "src/tests")
 
+     SET(tests_testSimbadSearcher_SRCS
+          tests/testSimbadSearcher.hpp
+          tests/testSimbadSearcher.cpp
+     )
+     ADD_EXECUTABLE(testSimbadSearcher ${tests_testSimbadSearcher_SRCS})
+     TARGET_LINK_LIBRARIES(testSimbadSearcher ${TESTS_LIBRARIES} Qt${QT_VERSION_MAJOR}::Network)
+     ADD_DEPENDENCIES(buildTests testSimbadSearcher)
+     ADD_TEST(testSimbadSearcher testSimbadSearcher)
+     SET_TARGET_PROPERTIES(testSimbadSearcher PROPERTIES FOLDER "src/tests")
+
      SET(tests_testStelSkyImageTile_SRCS
           tests/testStelSkyImageTile.hpp
           tests/testStelSkyImageTile.cpp
