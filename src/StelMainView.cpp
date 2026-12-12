@@ -2361,7 +2361,8 @@ void StelMainView::writeExif(StelCore *core, QFileInfo shotPath, const int imWid
 			{
 				const double focalLengthEquiv=24.0/(2*tan(fov*M_PI_180*0.5));
 				// Set the human-readable string descriptive name
-				exifData["Exif.Photo.LensModel"] = QString("%1-mm (35mm equivalent) Perspective Lens").arg(QString::number(focalLengthEquiv, 'f', 1)).toStdString();
+				exifData["Exif.Photo.LensModel"] = QString("%1-mm (35mm equivalent) Perspective Lens with FOV %2 degrees")
+						.arg(QString::number(focalLengthEquiv, 'f', 1), QString::number(fov, 'f', 1)).toStdString();
 				exifData["Exif.Photo.FocalLengthIn35mmFilm"] = QString::number(int(focalLengthEquiv)).toStdString();
 				//exifData["Exif.Image.FocalLength"]          =  focalLengthEquiv; // Maybe explicitly add this, or some f as diagonal relative to 35mm? (vFoV=24mm)
 
