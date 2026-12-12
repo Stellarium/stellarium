@@ -1246,7 +1246,9 @@ define([
         s += 'var constellations = [\n';
         for (var i = 0; i < constellationsToUse.length; i++) {
             var c = constellationsToUse[i];
-            var name = (c.searchName || c.name || c.id).replace(/"/g, '\\"');
+            var name = (c.searchName || c.name || c.id)
+                .replace(/\\/g, '\\\\')
+                .replace(/"/g, '\\"');
             var comment = '';
             if (c.englishName && c.englishName !== name) comment = ' // ' + c.englishName;
             else if (c.nativeName && c.nativeName !== name) comment = ' // ' + c.nativeName;
