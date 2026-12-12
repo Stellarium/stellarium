@@ -194,7 +194,7 @@ ${HTMLdir}/Images: | ${HTMLdir}
 # Issue: bbl depends on bcf which is created on every run. Likewise, ind depends in idx. We should detect when pdflatex does not emit a warning about changed page numbers.
 # Currently, we assume page numbers have settled by the 3rd run, and artificially change the file ages with touch to convince make to stop.
 
-# Rerun MakeIndex after the first draft pass to pick up updated page numbers.
+# Rerun MakeIndex after typesetting the contents and bibliography to pick up updated page numbers.
 guide.pdf: ${PDFdir}/guide.ind ${PDFdir}/guide.bbl
 	${PDFcompile} '\PassOptionsToPackage{draft}{graphicx}\input guide.tex'
 	${PDFindex}
@@ -220,7 +220,7 @@ ${PDFdir}/guide.bbl: ${PDFdir}/guide.bcf guide.bib ${PDFdir}/guide.log
 ${PDFdir}/guide.idx ${PDFdir}/guide.toc ${PDFdir}/guide.bcf ${PDFdir}/guide.aux: ${PDFdir}/guide.log
 
 ${PDFdir}/guide.log: $(wildcard *.tex) LegrandOrangeBook.cls | ${PDFdir}
-	${PDFcompile} guide.tex
+	${PDFcompile} '\PassOptionsToPackage{draft}{graphicx}\input guide.tex'
 
 SUG SUG.pdf: ${PDFdir}/guide_opt.pdf
 	$(call COPY,$<,SUG.pdf)
