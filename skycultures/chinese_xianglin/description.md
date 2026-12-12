@@ -851,17 +851,17 @@ Basket for Mulberry Leaves (Chinese: 扶筐, Pinyin: Fú Kuāng) consists of 7 s
 
 *Tomb* (Chinese: 坟墓, Pinyin: Fén Mù) consists of 4 stars south of the *Rooftop*.
 
-##### Humans Stars
+##### Human Stars
 
-*Humans Stars* (Chinese: 人星, Pinyin: Rén Xīng) consists of 5 stars southeast of the *Big Yard for Chariots*, north of the *Emptiness*.
+*Human Stars* (Chinese: 人星, Pinyin: Rén Xīng) consists of 5 stars southeast of the *Big Yard for Chariots*, north of the *Emptiness*.
 
 ##### Pestle (In Rooftop Mansion)
 
-*Pestle* (Chinese: 杵, Pinyin: Chǔ) consists of 3 stars east of the *Humans Stars*, beside the milky way.
+*Pestle* (Chinese: 杵, Pinyin: Chǔ) consists of 3 stars east of the *Human Stars*, beside the milky way.
 
 ##### Mortar
 
-*Mortar* (Chinese: 臼, Pinyin: Jiù) consists of 4 stars east of the *Humans Stars*, under the *Pestle* stars.
+*Mortar* (Chinese: 臼, Pinyin: Jiù) consists of 4 stars east of the *Human Stars*, under the *Pestle* stars.
 
 ##### Big Yard for Chariots
 
