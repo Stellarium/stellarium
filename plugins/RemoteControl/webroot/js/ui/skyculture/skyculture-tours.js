@@ -1945,7 +1945,9 @@ define([
 				
         for (var i = 0; i < mansionsToUse.length; i++) {
             var m = mansionsToUse[i];
-            var name = (m.searchName || m.name || m.id).replace(/"/g, '\\"');
+            var name = (m.searchName || m.name || m.id)
+                .replace(/\\/g, '\\\\')
+                .replace(/"/g, '\\"');
             var comment = '';
             if (m.englishName && m.englishName !== name) comment = ' // ' + m.englishName;
             else if (m.nativeName && m.nativeName !== name) comment = ' // ' + m.nativeName;
