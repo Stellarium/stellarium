@@ -3496,5 +3496,27 @@ QList<double> findSameSkyPosition(const std::function<Vec3d(double)>& directionA
 	return result;
 }
 
+QList<double> findSamplesAfterLocalMinima(const std::function<double(double)>& f, const double startJD, const double stopJD, const double step)
+{
+	QList<double> result;
+	if (step <= 0.)
+		return result;
+
+	// The step stays constant. A function like the distance of two objects is smallest at the very events
+	// searched for, and a longer step taken there can jump past the minimum (issue #5228).
+	double prevValue = f(startJD);
+	int prevSign = 0;
+	for (double jd = startJD + step; jd <= stopJD; jd += step)
+	{
+		const double value = f(jd);
+		const int valueSign = sign(value - prevValue);
+		if (prevSign == -1 && valueSign != -1)
+			result.append(jd);
+		prevValue = value;
+		prevSign = valueSign;
+	}
+	return result;
+}
+
 } // end of the StelUtils namespace
 
