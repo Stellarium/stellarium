@@ -1,5 +1,3 @@
-FIND_PACKAGE(exiv2)
-
 # NOTE: Old C macros was removed from NLopt library since version 2.9.1 - she cannot be compiled by MSVC2017 without patches anymore.
 CPMFindPackage(NAME NLopt
                URL https://github.com/stevengj/nlopt/archive/refs/tags/v2.9.0.tar.gz
@@ -44,14 +42,8 @@ ADD_LIBRARY(LensDistortionEstimator-static STATIC ${LensDistortionEstimator_SRCS
 TARGET_LINK_LIBRARIES(LensDistortionEstimator-static Qt${QT_VERSION_MAJOR}::Core Qt${QT_VERSION_MAJOR}::Widgets Qt${QT_VERSION_MAJOR}::OpenGL Qt${QT_VERSION_MAJOR}::Charts)
 SET_TARGET_PROPERTIES(LensDistortionEstimator-static PROPERTIES OUTPUT_NAME "LensDistortionEstimator")
 SET_TARGET_PROPERTIES(LensDistortionEstimator-static PROPERTIES COMPILE_FLAGS "-DQT_STATICPLUGIN")
-if(exiv2_FOUND)
-     MESSAGE(STATUS "Found exiv2 ${exiv2_VERSION_MAJOR}.${exiv2_VERSION_MINOR}.${exiv2_VERSION_PATCH}")
-     TARGET_COMPILE_OPTIONS(LensDistortionEstimator-static PRIVATE "-DHAVE_EXIV2")
-     IF(${exiv2_VERSION_MAJOR}.${exiv2_VERSION_MINOR}.${exiv2_VERSION_PATCH} VERSION_GREATER_EQUAL 0.28.1)
-	     TARGET_LINK_LIBRARIES(LensDistortionEstimator-static Exiv2::exiv2lib)
-     ELSE()
-	     TARGET_LINK_LIBRARIES(LensDistortionEstimator-static exiv2lib)
-     ENDIF()
+if(EXIV2_LIBRARIES)
+     target_link_libraries(LensDistortionEstimator-static ${EXIV2_LIBRARIES})
 endif()
 
 TARGET_COMPILE_OPTIONS(LensDistortionEstimator-static PRIVATE "-DHAVE_NLOPT")
