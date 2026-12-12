@@ -147,6 +147,11 @@ public:
 	//! @return the translated name of IAU constellation cst
 	static QString getIAUconstellationName(const QString &cst);
 
+	//! Return list of constellations the object is member of.
+	//! In case of IAU constellations, the list is guaranteed to be of length 1.
+	//! @param useHull Prefer to use constellation hull, not IAU borders
+	QList<Constellation*> isObjectIn(const StelObject *s, bool useHull) const;
+
 	// Properties setters and getters
 public slots:	
 	//! Set whether constellation art will be displayed
@@ -460,6 +465,7 @@ private slots:
 	//! in translations.h
 	void updateI18n();
 
+	Q_DECL_DEPRECATED_X("Please use SkycultureMgr.reloadSkyCulture() instead.")
 	void reloadSkyCulture(void);
 
 private:
@@ -516,19 +522,13 @@ private:
 	//! Get the first selected constellation.
 	QList<Constellation*> getSelected(void) const;
 
-	QList<Constellation*> selected; // More than one can be selected at a time
-
-public:
-	//! Return list of constellations the object is member of.
-	//! In case of IAU constellations, the list is guaranteed to be of length 1.
-	//! @param useHull Prefer to use constellation hull, not IAU borders
-	QList<Constellation*> isObjectIn(const StelObject *s, bool useHull) const;
-private:
 	Constellation* findFromAbbreviation(const QString& abbreviation) const;
+
 	QList<Constellation*> constellations; //!< Constellations in the current SkyCulture
+	QList<Constellation*> selected;       //!< More than one can be selected at a time
 	StarMgr* hipStarMgr;
 
-	bool isolateSelected; //!< true to pick individual constellations.
+	bool isolateSelected;       //!< true to pick individual constellations.
 	bool flagConstellationPick; //!< flag to set whether only one selected constellation must be displayed
 	std::vector<std::vector<Vec3d> *> allBoundarySegments;
 	static QMap<QString, QString>iauConstellationNames; //!< maps abbreviation to full (translated) name
