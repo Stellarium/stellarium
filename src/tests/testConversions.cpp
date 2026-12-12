@@ -535,17 +535,46 @@ void TestConversions::testDDToDMS()
 	}
 
 	// with a precision, the angle is rounded to that many decimals of a second before it is split
-	bool sign;
-	unsigned int d, m;
-	double s;
-	StelUtils::decDegToDms(1./60.+1./3600., sign, d, m, s, 0);
-	QVERIFY2(sign && d==0 && m==1 && s==1., qPrintable(QString("%1d%2m%3s").arg(d).arg(m).arg(s)));
-	StelUtils::decDegToDms(-(10.+59./60.+59.6/3600.), sign, d, m, s, 0);
-	QVERIFY2(!sign && d==11 && m==0 && s==0., qPrintable(QString("-%1d%2m%3s").arg(d).arg(m).arg(s)));
-	StelUtils::decDegToDms(10.+59./60.+59.96/3600., sign, d, m, s, 1);
-	QVERIFY2(sign && d==11 && m==0 && s==0., qPrintable(QString("%1d%2m%3s").arg(d).arg(m).arg(s)));
-	StelUtils::decDegToDms(10.+59./60.+59.94/3600., sign, d, m, s, 1);
-	QVERIFY2(sign && d==10 && m==59 && qAbs(s-59.9)<=ERROR_LIMIT, qPrintable(QString("%1d%2m%3s").arg(d).arg(m).arg(s)));
+	// whole seconds
+	data << 1./60.+1./3600.			<< 0 << true  << 0   << 1  << 1.;
+	data << 12.+34./60.+56.78/3600.		<< 0 << true  << 12  << 34 << 57.;
+	data << -(10.+59./60.+59.6/3600.)	<< 0 << false << 11  << 0  << 0.;
+	// one digit after the decimal point
+	data << 12.+34./60.+56.78/3600.		<< 1 << true  << 12  << 34 << 56.8;
+	data << 12.+34./60.+56.74/3600.		<< 1 << true  << 12  << 34 << 56.7;
+	data << -(12.+34./60.+56.78/3600.)	<< 1 << false << 12  << 34 << 56.8;
+	data << 10.+59./60.+59.96/3600.		<< 1 << true  << 11  << 0  << 0.;
+	data << 10.+59./60.+59.94/3600.		<< 1 << true  << 10  << 59 << 59.9;
+	data << -(10.+59./60.+59.96/3600.)	<< 1 << false << 11  << 0  << 0.;
+	data << 0.04/3600.			<< 1 << true  << 0   << 0  << 0.;
+	// two digits after the decimal point
+	data << 12.+34./60.+56.784/3600.	<< 2 << true  << 12  << 34 << 56.78;
+	data << 12.+34./60.+56.786/3600.	<< 2 << true  << 12  << 34 << 56.79;
+	data << -(12.+34./60.+56.786/3600.)	<< 2 << false << 12  << 34 << 56.79;
+	data << 10.+59./60.+59.996/3600.	<< 2 << true  << 11  << 0  << 0.;
+	data << 10.+59./60.+59.994/3600.	<< 2 << true  << 10  << 59 << 59.99;
+	data << -(10.+59./60.+59.996/3600.)	<< 2 << false << 11  << 0  << 0.;
+	data << 359.+59./60.+59.996/3600.	<< 2 << true  << 360 << 0  << 0.;
+	data << 0.004/3600.			<< 2 << true  << 0   << 0  << 0.;
+
+	while (data.count()>=6)
+	{
+		const double angle	= data.takeFirst().toDouble();
+		const int precision	= data.takeFirst().toInt();
+		const bool expSign	= data.takeFirst().toBool();
+		const unsigned int expD	= data.takeFirst().toUInt();
+		const unsigned int expM	= data.takeFirst().toUInt();
+		const double expS	= data.takeFirst().toDouble();
+		bool sign;
+		unsigned int d, m;
+		double s;
+		StelUtils::decDegToDms(angle, sign, d, m, s, precision);
+		QVERIFY2(sign==expSign && d==expD && m==expM && qAbs(s-expS)<=ERROR_LIMIT,
+			 qPrintable(QString("%1 degrees at precision %2 = %3%4d%5m%6s (expected %7%8d%9m%10s)")
+				    .arg(QString::number(angle, 'f', 8)).arg(precision)
+				    .arg(sign ? "+" : "-").arg(d).arg(m).arg(QString::number(s, 'f', 3))
+				    .arg(expSign ? "+" : "-").arg(expD).arg(expM).arg(QString::number(expS, 'f', 3))));
+	}
 }
 
 void TestConversions::testDDToDMSStr()
