@@ -837,6 +837,17 @@ ELSE(ENABLE_TESTING)
      MESSAGE(STATUS "Unit tests support: disabled")
 ENDIF(ENABLE_TESTING)
 
+########### uninstall files ###############
+# This block must come before exiv so that this does not conflict with its own uninstall target.
+CONFIGURE_FILE(
+     "${CMAKE_CURRENT_SOURCE_DIR}/cmake/cmake_uninstall.cmake.in"
+     "${CMAKE_CURRENT_BINARY_DIR}/cmake_uninstall.cmake"
+     IMMEDIATE @ONLY)
+
+ADD_CUSTOM_TARGET(uninstall
+     "${CMAKE_COMMAND}" -P "${CMAKE_CURRENT_BINARY_DIR}/cmake_uninstall.cmake")
+SET_TARGET_PROPERTIES(uninstall PROPERTIES FOLDER "src")
+
 ### Zlib package
 FIND_PACKAGE(ZLIB QUIET) #quiet warnings about not found, we have our own version anyway
 
@@ -852,12 +863,183 @@ ELSE()
 ENDIF()
 
 IF(NOT USE_SYSTEM_ZLIB)
-     #use our own zlib
      MESSAGE(STATUS "Using bundled zlib version at ${CMAKE_SOURCE_DIR}/src/external/zlib")
+     SET(zlib_SRCS
+          src/external/zlib/adler32.c
+          src/external/zlib/compress.c
+          src/external/zlib/crc32.c
+          src/external/zlib/crc32.h
+          src/external/zlib/deflate.c
+          src/external/zlib/deflate.h
+          src/external/zlib/gzclose.c
+          src/external/zlib/gzguts.h
+          src/external/zlib/gzlib.c
+          src/external/zlib/gzread.c
+          src/external/zlib/gzwrite.c
+          src/external/zlib/infback.c
+          src/external/zlib/inffast.c
+          src/external/zlib/inffast.h
+          src/external/zlib/inffixed.h
+          src/external/zlib/inflate.c
+          src/external/zlib/inflate.h
+          src/external/zlib/inftrees.c
+          src/external/zlib/inftrees.h
+          src/external/zlib/trees.c
+          src/external/zlib/trees.h
+          src/external/zlib/uncompr.c
+          src/external/zlib/zconf.h
+          src/external/zlib/zlib.h
+          src/external/zlib/zutil.c
+          src/external/zlib/zutil.h)
+
+     add_library(zlib_stel STATIC EXCLUDE_FROM_ALL ${zlib_SRCS})
+     target_include_directories(zlib_stel PUBLIC src/external/zlib)
+     set_target_properties(zlib_stel PROPERTIES
+          AUTOMOC 0
+          POSITION_INDEPENDENT_CODE ON
+          FOLDER "src/external")
      SET(ZLIB_LIBRARIES zlib_stel)
 ELSE()
      MESSAGE(STATUS "Using system-provided zlib at ${ZLIB_LIBRARIES}")
 ENDIF()
+
+
+# ==============================================================================
+# EXIV2 (for screenshots and plugins. Automatically inherits EXPAT::EXPAT)
+# ==============================================================================
+
+find_package(exiv2 NAMES exiv2 Exiv2 QUIET)
+
+if(NOT exiv2_FOUND AND NOT TARGET Exiv2::exiv2lib AND NOT TARGET exiv2lib)
+
+     # This requires even more add-ons: zlib and expat
+     # ------------------------------------------------------------------
+     # ZLIB Target Bridge for Exiv2 (Global Directory Property Fix)
+     # ------------------------------------------------------------------
+     set(ZLIB_INC_DIR "${CMAKE_SOURCE_DIR}/src/external/zlib")
+
+     if(TARGET zlib_stel)
+          # 1. Create a true namespaced IMPORTED target so export validation succeeds natively
+          if(NOT TARGET ZLIB::ZLIB)
+               add_library(ZLIB::ZLIB INTERFACE IMPORTED GLOBAL)
+               set_target_properties(ZLIB::ZLIB PROPERTIES
+                    INTERFACE_LINK_LIBRARIES "zlib_stel"
+                    INTERFACE_INCLUDE_DIRECTORIES "${ZLIB_INC_DIR}"
+               )
+          endif()
+
+          # CRITICAL FIX FOR INTERNAL OBJECT TARGETS (exiv2lib_int):
+          # Instead of relying on Exiv2 to pass the include paths to its sub-targets,
+          # we append Stellarium's bundled zlib path to the directory-level properties.
+          # Because CPM adds packages down-tree, all downstream subdirectories inherit this.
+          include_directories("${ZLIB_INC_DIR}")
+
+          # Create our custom mock FindZLIB module as a safe fallback match
+          set(MOCK_ZLIB_DIR "${CMAKE_BINARY_DIR}/cmake_zlib_bridge")
+          file(MAKE_DIRECTORY "${MOCK_ZLIB_DIR}")
+
+          file(WRITE "${MOCK_ZLIB_DIR}/FindZLIB.cmake" "
+             set(ZLIB_FOUND TRUE)
+             set(ZLIB_INCLUDE_DIRS \"${ZLIB_INC_DIR}\")
+             set(ZLIB_LIBRARIES ZLIB::ZLIB)
+         ")
+
+          # Force search lookup tracking to prefer our custom bridge folder
+          list(INSERT CMAKE_MODULE_PATH 0 "${MOCK_ZLIB_DIR}")
+
+          # Fully drop sticky old cache variables that can break generation mapping
+          unset(ZLIB_LIBRARY CACHE)
+          unset(ZLIB_LIBRARIES CACHE)
+          unset(ZLIB_INCLUDE_DIR CACHE)
+          unset(ZLIB_INCLUDE_DIRS CACHE)
+          unset(ZLIB_FOUND CACHE)
+     endif()
+
+     # ==============================================================================
+     # EXPAT (for EXIV2; handled natively through CPM)
+     # ==============================================================================
+     # Disable internal expat tests and binaries to optimize compilation speeds
+     set(EXPAT_BUILD_TOOLS OFF CACHE BOOL "Disable expat binaries" FORCE)
+     set(EXPAT_BUILD_EXAMPLES OFF CACHE BOOL "Disable expat examples" FORCE)
+     set(EXPAT_BUILD_TESTS OFF CACHE BOOL "Disable expat tests" FORCE)
+     set(EXPAT_SHARED_LIBS OFF CACHE BOOL "Build expat statically" FORCE)
+     set(EXPAT_MSVC_STATIC_CRT OFF CACHE BOOL "Use shared CRT (/MD) matching Stellarium" FORCE)
+
+     CPMFindPackage(
+          NAME EXPAT
+          GITHUB_REPOSITORY libexpat/libexpat
+          GIT_TAG R_2_6_2
+          SOURCE_SUBDIR expat     # CRITICAL: Routes CMake directly to the inner source folder!
+     )
+
+     # Bridge modern target for compatibility with Exiv2 internally
+     if(TARGET expat AND NOT TARGET EXPAT::EXPAT)
+          add_library(EXPAT::EXPAT INTERFACE IMPORTED GLOBAL)
+          target_link_libraries(EXPAT::EXPAT INTERFACE expat)
+     endif()
+
+     # We set the status flag so Exiv2 skips searching, but we completely
+     # AVOID setting EXPAT_LIBRARIES or EXPAT_LIBRARY cache strings!
+     # This forces CMake to use target propagation rather than raw text replacements.
+     set(EXPAT_FOUND TRUE CACHE BOOL "Force true for Exiv2" FORCE)
+     if(TARGET expat)
+          get_target_property(EXPAT_INC expat INTERFACE_INCLUDE_DIRECTORIES)
+          set(EXPAT_INCLUDE_DIRS "${EXPAT_INC}" CACHE PATH "Expat include directories" FORCE)
+          set(EXPAT_INCLUDE_DIR "${EXPAT_INC}" CACHE PATH "Expat include directory" FORCE)
+     endif()
+
+     # Inject -liconv directly into the global cache string variables *only* on Apple
+     # systems right before CPM runs. This guarantees that when libexiv2.dylib builds
+     # from source, it natively resolves the iconv dependencies without crashing
+     # or violating immutable ALIAS targets.
+     if(APPLE)
+          set(CMAKE_SHARED_LINKER_FLAGS "${CMAKE_SHARED_LINKER_FLAGS} -liconv" CACHE STRING "Forced Apple shared link symbols" FORCE)
+          set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -liconv" CACHE STRING "Forced Apple execution link symbols" FORCE)
+     endif()
+
+     CPMFindPackage(NAME exiv2
+          GITHUB_REPOSITORY Exiv2/exiv2
+          GIT_TAG v0.28.3
+          FIND_PACKAGE_ARGUMENTS "NAMES exiv2 Exiv2"
+          OPTIONS
+               "ZLIB_INCLUDE_DIR=${ZLIB_INC_DIR}"
+               "ZLIB_INCLUDE_DIRS=${ZLIB_INC_DIR}"
+               "EXIV2_ENABLE_INSTALL OFF"      # Stops subproject installation collision
+               "EXIV2_ENABLE_XMP ON"           # Enabled for Adobe/GPano tags
+               "EXIV2_ENABLE_EXTERNAL_XMP OFF" # Tells Exiv2 to use our compiled Expat
+               "EXIV2_USE_EXPAT ON"            # Use Expat instead of building text stub engines
+               "EXIV2_ENABLE_INIH OFF"
+               "EXIV2_ENABLE_BMFF OFF"
+               "EXIV2_ENABLE_BROTLI OFF"
+               "EXIV2_BUILD_SAMPLES OFF"
+               "EXIV2_BUILD_UNIT_TESTS OFF"
+               "EXIV2_BUILD_EXIV2_COMMAND OFF"
+               "EXIV2_ENABLE_VIDEO OFF"
+               "EXIV2_ENABLE_LENSDATA OFF"
+     )
+endif(NOT exiv2_FOUND AND NOT TARGET Exiv2::exiv2lib AND NOT TARGET exiv2lib)
+
+if(exiv2_FOUND OR TARGET Exiv2::exiv2lib OR TARGET exiv2lib)
+     message(STATUS "Found/Built Exiv2")
+     add_definitions("-DHAVE_EXIV2")
+     add_definitions("-DEXIV2_SHARED_LIBS")
+
+     if(TARGET Exiv2::exiv2lib)
+          set(EXIV2_LIBRARIES Exiv2::exiv2lib)
+     else()
+          set(EXIV2_LIBRARIES exiv2lib)
+     endif()
+     set(STELMAIN_DEPS ${STELMAIN_DEPS} ${EXIV2_LIBRARIES})
+else()
+     set(EXIV2_LIBRARIES "")
+     message(STATUS "Exiv2 library not found. No EXIF data in screenshots!")
+endif()
+
+# We must repeat this after the exiv mock stuff
+if(NOT USE_SYSTEM_ZLIB)
+     set(ZLIB_LIBRARIES zlib_stel)
+endif()
+
 
 IF(USE_BUNDLED_QTCOMPRESS)
      ADD_DEFINITIONS(-DUSE_BUNDLED_QTCOMPRESS)
@@ -1008,16 +1190,6 @@ IF(CMAKE_BUILD_TYPE STREQUAL "Release" OR CMAKE_BUILD_TYPE STREQUAL "RelWithDebI
 ENDIF()
 
 CONFIGURE_FILE(${CMAKE_SOURCE_DIR}/cmake/default_cfg.ini.cmake ${CMAKE_SOURCE_DIR}/data/default_cfg.ini @ONLY)
-
-########### uninstall files ###############
-CONFIGURE_FILE(
-     "${CMAKE_CURRENT_SOURCE_DIR}/cmake/cmake_uninstall.cmake.in"
-     "${CMAKE_CURRENT_BINARY_DIR}/cmake_uninstall.cmake"
-     IMMEDIATE @ONLY)
-
-ADD_CUSTOM_TARGET(uninstall
-     "${CMAKE_COMMAND}" -P "${CMAKE_CURRENT_BINARY_DIR}/cmake_uninstall.cmake")
-SET_TARGET_PROPERTIES(uninstall PROPERTIES FOLDER "src")
 
 ########### Packaging info for CPack ###########
 
