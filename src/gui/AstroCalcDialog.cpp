@@ -149,6 +149,7 @@ void AstroCalcDialog::retranslate()
 	if (dialog)
 	{
 		ui->retranslateUi(dialog);
+		ui->monthlyElevationHourSpinBox->setSuffix(QStringLiteral(" ") + qc_("h", "time"));
 		setCelestialPositionsHeaderNames();
 		setHECPositionsHeaderNames();
 		setEphemerisHeaderNames();
@@ -448,7 +449,10 @@ void AstroCalcDialog::createDialogContent()
 	monthlyElevationPositiveLimit=(conf->value("astrocalc/me_positive_limit", 0).toInt());
 	ui->monthlyElevationPositiveLimitSpinBox->setValue(monthlyElevationPositiveLimit);
 	ui->monthlyElevationTime->setValue(conf->value("astrocalc/me_time", 0).toInt());
-	syncMonthlyElevationTime();
+	ui->monthlyElevationHourSpinBox->setValue(ui->monthlyElevationTime->value());
+	ui->monthlyElevationHourSpinBox->setSuffix(QStringLiteral(" ") + qc_("h", "time"));
+	connect(ui->monthlyElevationTime, &QSlider::valueChanged, ui->monthlyElevationHourSpinBox, &QSpinBox::setValue);
+	connect(ui->monthlyElevationHourSpinBox, qOverload<int>(&QSpinBox::valueChanged), ui->monthlyElevationTime, &QSlider::setValue);
 	connect(ui->monthlyElevationTime,                 &QSlider::valueChanged,  this, &AstroCalcDialog::updateMonthlyElevationTime);
 	connect(ui->monthlyElevationPositiveCheckBox,     &QCheckBox::toggled,     this, &AstroCalcDialog::saveMonthlyElevationPositiveFlag);
 	connect(ui->monthlyElevationPositiveLimitSpinBox, qOverload<int>(&QSpinBox::valueChanged), this, &AstroCalcDialog::saveMonthlyElevationPositiveLimit);
@@ -6125,15 +6129,8 @@ void AstroCalcDialog::populateFunctionsList()
 	secondCB->blockSignals(false);
 }
 
-void AstroCalcDialog::syncMonthlyElevationTime()
-{
-	ui->monthlyElevationTimeInfo->setText(QString("%1 %2").arg(QString::number(ui->monthlyElevationTime->value()), qc_("h", "time")));
-}
-
 void AstroCalcDialog::updateMonthlyElevationTime()
 {
-	syncMonthlyElevationTime();
-
 	conf->setValue("astrocalc/me_time", ui->monthlyElevationTime->value());
 
 	drawMonthlyElevationGraph();

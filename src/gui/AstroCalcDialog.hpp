@@ -441,7 +441,6 @@ private slots:
 
 	void drawMonthlyElevationGraph();
 	void updateMonthlyElevationTime();
-	void syncMonthlyElevationTime();
 	void saveMonthlyElevationPositiveFlag(bool state);
 	void saveMonthlyElevationPositiveLimit(int limit);
 
