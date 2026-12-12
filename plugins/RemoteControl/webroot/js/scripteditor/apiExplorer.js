@@ -5219,32 +5219,50 @@ curl -X POST -d "position=[0.12,0.34,0.56]" http://localhost:8090/api/main/focus
 						currentRawResponse = 'Image: ' + imageUrl;
 						currentDisplayMode = 'formatted';
 						
-						var formattedContent = '<div class="image-response-container" style="text-align:center;padding:10px;">' +
-								'<div style="margin-bottom:10px;font-size:12px;color:#FD971F;">' + escapeHtml(requestedFilePath) + '</div>' +
-								'<img src="' + imageUrl + '" alt="' + escapeHtml(requestedFilePath) + '" style="max-width:100%;max-height:70vh;border:1px solid #ccc;border-radius:4px;" onerror="this.style.display=\'none\';this.parentElement.innerHTML=\'<div style=\\\'color:#888;padding:20px;\\\'><strong>Image not available</strong><br>Could not load: ' + escapeHtml(requestedFilePath) + '</div>\'">' +
-								'<div style="margin-top:10px;color:#888;font-size:11px;">' +
-								'URL: <a href="' + imageUrl + '" target="_blank" style="color:#66D9EF;">' + escapeHtml(imageUrl) + '</a>' +
-								'</div>' +
-								'</div>';
-						
-						currentFormattedHtml = formattedContent;
-						
-						$responseArea.html(
-								'<div class="response-toolbar">' +
-								'<div class="response-toolbar-left">' +
-								'<span class="response-type-badge">IMAGE</span>' +
-								'<span style="color:#8A8C8E;font-size:10px;">' + escapeHtml(requestedFilePath) + '</span>' +
-								'</div>' +
-								'<div class="response-toolbar-right">' +
-								'<button class="toggle-display-btn jquerybutton" id="toggle-display-btn">[Show Raw URL]</button>' +
-								'<button class="toggle-dir-btn jquerybutton" id="toggle-dir-btn" title="Toggle text direction for RTL languages">[Switch to RTL]</button>' +
-								'<button class="copy-btn jquerybutton" id="copy-response-btn">Copy URL</button>' +
-								'</div>' +
-								'</div>' +
-								'<div class="response-content-wrapper" style="direction:ltr;">' +
-								formattedContent +
-								'</div>'
+						var $formattedContent = $('<div class="image-response-container" style="text-align:center;padding:10px;"></div>');
+						$formattedContent.append(
+								$('<div style="margin-bottom:10px;font-size:12px;color:#FD971F;"></div>').text(requestedFilePath)
 						);
+						
+						var $img = $('<img style="max-width:100%;max-height:70vh;border:1px solid #ccc;border-radius:4px;">')
+								.attr('src', imageUrl)
+								.attr('alt', requestedFilePath)
+								.on('error', function() {
+										$(this).hide();
+										$formattedContent.append(
+												$('<div style="color:#888;padding:20px;"></div>')
+														.append($('<strong></strong>').text('Image not available'))
+														.append('<br>')
+														.append(document.createTextNode('Could not load: ' + requestedFilePath))
+										);
+								});
+						$formattedContent.append($img);
+						
+						var $urlLine = $('<div style="margin-top:10px;color:#888;font-size:11px;"></div>');
+						$urlLine.append(document.createTextNode('URL: '));
+						$urlLine.append(
+								$('<a target="_blank" style="color:#66D9EF;"></a>')
+										.attr('href', imageUrl)
+										.text(imageUrl)
+						);
+						$formattedContent.append($urlLine);
+						
+						var $toolbar = $('<div class="response-toolbar"></div>');
+						var $toolbarLeft = $('<div class="response-toolbar-left"></div>');
+						$toolbarLeft.append('<span class="response-type-badge">IMAGE</span>');
+						$toolbarLeft.append(
+								$('<span style="color:#8A8C8E;font-size:10px;"></span>').text(requestedFilePath)
+						);
+						var $toolbarRight = $('<div class="response-toolbar-right"></div>');
+						$toolbarRight.append('<button class="toggle-display-btn jquerybutton" id="toggle-display-btn">[Show Raw URL]</button>');
+						$toolbarRight.append('<button class="toggle-dir-btn jquerybutton" id="toggle-dir-btn" title="Toggle text direction for RTL languages">[Switch to RTL]</button>');
+						$toolbarRight.append('<button class="copy-btn jquerybutton" id="copy-response-btn">Copy URL</button>');
+						$toolbar.append($toolbarLeft).append($toolbarRight);
+						
+						var $wrapper = $('<div class="response-content-wrapper" style="direction:ltr;"></div>').append($formattedContent);
+						$responseArea.empty().append($toolbar).append($wrapper);
+						
+						currentFormattedHtml = $wrapper.prop('outerHTML');
 						
 						$('#toggle-display-btn').off('click').on('click', function() { toggleResponseDisplay(); });
 						$('#toggle-dir-btn').off('click').on('click', function() { toggleResponseDirection(); });
