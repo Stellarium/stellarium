@@ -162,8 +162,8 @@ define(["jquery", "api/remotecontrol", "api/actions", "api/properties"],
             var name = config.name;
             var label = config.label || name || '';
             var value = config.value;
-            var isChecked = config.isChecked || false;
-            var isCheckable = config.isCheckable || false;
+            var isChecked = (config.isChecked === true);
+            var isCheckable = (config.isCheckable === true);
             var attrs = config.attrs || {};
             var customIcon = config.icon || null;
             var showIcon = config.showIcon !== undefined ? config.showIcon : true;
