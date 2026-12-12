@@ -1738,7 +1738,7 @@ define([
         s += 'var asterisms = [\n';
         for (var i = 0; i < asterismsToUse.length; i++) {
             var a = asterismsToUse[i];
-            var name = (a.searchName || a.name || a.id).replace(/"/g, '\\"');
+            var name = JSON.stringify(String(a.searchName || a.name || a.id)).slice(1, -1);
             var comment = '';
             if (a.englishName && a.englishName !== name) comment = ' // ' + a.englishName;
             else if (a.nativeName && a.nativeName !== name) comment = ' // ' + a.nativeName;
