@@ -5,7 +5,6 @@
 # 
 # Translators:
 # Erik Larsson <erik1337.el@gmail.com>, 2022
-# Ruslan Kabatsaev, 2025
 # spcsmrf <spcsmrf@gmail.com>, 2026
 # Tomas Marklund, 2026
 # Alexander V. Wolf <alex.v.wolf@gmail.com>, 2026
@@ -106,7 +105,7 @@ msgstr "Hjälplinjer"
 #: src/core/modules/Constellation.cpp:596
 msgctxt "constellation origin"
 msgid "Legend"
-msgstr "Legend"
+msgstr "Teckenförklaring"
 
 #: src/core/modules/Constellation.hpp:72
 msgid "constellation"
@@ -4034,7 +4033,7 @@ msgstr ""
 #: src/core/modules/Planet.cpp:2244 src/core/StelObject.cpp:1636
 msgctxt "object narration"
 msgid "In this skyculture, it lies within the area of"
-msgstr "I den här himmelskulturen ligger den inom arean"
+msgstr "I den här himmelskulturen ligger den inom området för"
 
 #. TRANSLATORS: Its Zodiacal position is ... (with %1=zodiac system name)
 #. TRANSLATORS: Its lunar station position is ... (with %1=lunar system name)
@@ -17183,7 +17182,7 @@ msgstr "Detaljer och utseende"
 #: src/ui_viewDialog.h:5522
 #: plugins/SkyCultureMaker/src/ui_scmSkyCultureDialog.h:1120
 msgid "Current time"
-msgstr "Nuvarande tid"
+msgstr "Aktuell tid"
 
 #: src/ui_viewDialog.h:5523
 msgid "Selected culture end time:"
@@ -17215,7 +17214,7 @@ msgstr "Välj kultur..."
 
 #: src/ui_viewDialog.h:5531
 msgid "Exploration and Selection"
-msgstr "Utforskning och selektering"
+msgstr "Utforskning och urval"
 
 #: src/ui_viewDialog.h:5532
 msgid "Filter"
@@ -17645,7 +17644,7 @@ msgstr "Förkortning av IAU-stjärnbild (3 bokstäver)"
 
 #: src/ui_configurationDialog.h:2573
 msgid "Voice output of constellation"
-msgstr "Uppläsarröst för stjärnbilder"
+msgstr "Uppläsning av stjärnbildens namn"
 
 #: src/ui_configurationDialog.h:2582
 msgid "Show Solar and Lunar positions if observed from Earth"
@@ -32905,7 +32904,7 @@ msgstr "Kan inte öppna index.json: %1"
 #: plugins/SkyCultureMaker/src/ScmSCLoader.cpp:97
 #, qt-format
 msgid "Failed to parse index.json: %1"
-msgstr "Misslyckades med att läsa index.json: %1"
+msgstr "Det gick inte att tolka index.json: %1"
 
 #: plugins/SkyCultureMaker/src/ScmSCLoader.cpp:103
 msgid "index.json does not contain a JSON object."
@@ -32935,7 +32934,7 @@ msgid ""
 "\n"
 "%1"
 msgstr ""
-"Följande toppnivåsektioner av description.md kändes inte igen och har slagits samman med beskrivningen. Vänligen granska och flytta dess innehåll till lämplig sektion:\n"
+"Följande avsnitt på toppnivå i description.md kändes inte igen och har slagits samman med beskrivningen. Granska dem och flytta innehållet till lämpligt avsnitt:\n"
 "\n"
 "%1"
 
@@ -32978,16 +32977,16 @@ msgid ""
 "The sky culture description is not complete. The following fields are not "
 "filled correctly:\n"
 msgstr ""
-"Himmelskulturens beskrivning är inte färdigställd. Följande fält har inte "
-"fyllts i korrekt:\n"
+"Himmelskulturens beskrivning är inte fullständig. Följande fält är felaktigt"
+" eller ofullständigt ifyllda:\n"
 
 #: plugins/SkyCultureMaker/src/gui/ScmSkyCultureDialog.cpp:405
 msgid ""
 "The sky culture territory is not complete. Please digitize at least one "
 "polygon in geographical location tab."
 msgstr ""
-"Himmelskulturens territorium är inte färdigställt. Vänligen rita ut "
-"åtminstone en polygon i fliken \"geografisk plats\"."
+"Himmelskulturens område är inte fullständigt. Rita minst en polygon på "
+"fliken Geografisk plats."
 
 #: plugins/SkyCultureMaker/src/gui/ScmSkyCultureDialog.cpp:1164
 msgid "HIP or Gaia DR3 ID (e.g. HIP 1234 or Gaia DR3 1234567890)"
@@ -33023,12 +33022,12 @@ msgid ""
 "The star identifier must be a HIP number (e.g. 1234 or HIP 1234 A) or a Gaia"
 " DR3 ID (e.g. Gaia DR3 1234567890)."
 msgstr ""
-"Stjärnidentifieraren måste vara ett HIP-nummer (t.ex. 1234 eller HIP 1234 A)"
-" eller ett Gaia DR3-ID (t.ex. Gaia DR3 1234567890)."
+"Stjärnans identifierare måste vara ett HIP-nummer (t.ex. 1234 eller HIP 1234"
+" A) eller ett Gaia DR3-ID (t.ex. Gaia DR3 1234567890)."
 
 #: plugins/SkyCultureMaker/src/gui/ScmSkyCultureDialog.cpp:1354
 msgid "The \"English\" field is required."
-msgstr "Fältet \"engelska\" måste fyllas i."
+msgstr "Du måste fylla i fältet ”engelska”."
 
 #: plugins/SkyCultureMaker/src/gui/ScmSkyCultureDialog.cpp:1387
 #, qt-format
@@ -33037,7 +33036,7 @@ msgstr "Objektet \"%1\" kunde inte hittas i Stellariums databas."
 
 #: plugins/SkyCultureMaker/src/gui/ScmSkyCultureDialog.cpp:1388
 msgid "Do you still want to save this entry?"
-msgstr "Vill du fortfarande spara denna post?"
+msgstr "Vill du spara posten ändå?"
 
 #: plugins/SkyCultureMaker/src/gui/ScmSkyCultureDialog.cpp:1390
 msgid "Don't show this warning again"
@@ -33058,7 +33057,7 @@ msgstr "En post för detta objekt finns redan."
 
 #: plugins/SkyCultureMaker/src/gui/ScmSkyCultureDialog.cpp:1476
 msgid "No object is currently selected in Stellarium."
-msgstr "Inget objekt är för närvarande valt i Stellarium."
+msgstr "Inget objekt är valt i Stellarium just nu."
 
 #: plugins/SkyCultureMaker/src/gui/ScmSkyCultureDialog.hpp:136
 msgid ""
@@ -33072,13 +33071,13 @@ msgid ""
 "CTRL + Scroll: Fine grained zoom"
 msgstr ""
 "Kontroller:\n"
-"Vänster / höger musknapp: Välj ett nytt hörn på aktiv polygon\n"
-"Shift + vänster / höger musknapp: Navigera i kartan\n"
-"Dubbelklick på höger musknapp: Spara aktiv polygon\n"
-"Ctrl + Z / Delete: Ta bort föregående punkt på aktiv polygon\n"
-"Esc: Ta bort alla punkter på aktiv polygon\n"
-"Scrolla upp / ner: Zooma in / ut i kartan\n"
-"Ctrl + scrolla: Finzoomning"
+"Vänster/höger musknapp: Ange en ny toppunkt för den aktiva polygonen\n"
+"SKIFT + vänster musknapp/mittenknapp: Navigera på kartan\n"
+"Dubbelklicka med höger musknapp: Spara den aktiva polygonen\n"
+"CTRL + Z/DELETE: Ta bort den aktiva polygonens senaste punkt\n"
+"ESC: Ta bort alla punkter i den aktiva polygonen\n"
+"Rulla uppåt/nedåt: Zooma in/ut på kartan\n"
+"CTRL + rullning: Finjustera zoomningen"
 
 #: plugins/SkyCultureMaker/src/gui/ScmSkyCultureExportDialog.cpp:126
 msgid "No sky culture is set."
@@ -33097,8 +33096,8 @@ msgid ""
 "The sky culture directory is a symbolic link. Exporting to symbolic links is"
 " not supported. Resolve the link before exporting."
 msgstr ""
-"Himmelskulturens katalog är en symbolisk länk. Det går inte att exportera "
-"till symboliska länkar. Följ länken före exporten."
+"Himmelskulturens katalog är en symbolisk länk. Export till symboliska länkar"
+" stöds inte. Lös upp länken innan du exporterar."
 
 #: plugins/SkyCultureMaker/src/gui/ScmSkyCultureExportDialog.cpp:163
 msgid ""
@@ -33127,19 +33126,19 @@ msgstr "Misslyckades att öppna index.json för skrivning."
 
 #: plugins/SkyCultureMaker/src/gui/ScmSkyCultureExportDialog.cpp:241
 msgid "Failed to write index.json."
-msgstr "Det gick inte att skriva index.json."
+msgstr "Det gick inte att skriva till index.json."
 
 #: plugins/SkyCultureMaker/src/gui/ScmSkyCultureExportDialog.cpp:251
 msgid "Failed to create GeoJSON document for sky culture."
-msgstr "Misslyckades att skapa GeoJSON-dokument för himmelskultur."
+msgstr "Det gick inte att skapa ett GeoJSON-dokument för himmelskulturen."
 
 #: plugins/SkyCultureMaker/src/gui/ScmSkyCultureExportDialog.cpp:252
 msgid "Failed to open territory.geojson for writing."
-msgstr "Misslyckades att öppna territory.geojson för skrivning."
+msgstr "Det gick inte att öppna territory.geojson för skrivning."
 
 #: plugins/SkyCultureMaker/src/gui/ScmSkyCultureExportDialog.cpp:252
 msgid "Failed to write territory.geojson."
-msgstr "Det gick inte att skriva territory.geojson."
+msgstr "Det gick inte att skriva till territory.geojson."
 
 #: plugins/SkyCultureMaker/src/gui/ScmSkyCultureExportDialog.cpp:262
 msgid "Failed to export sky culture description."
@@ -33168,19 +33167,18 @@ msgid ""
 "Failed to replace the existing sky culture and could not restore it. The "
 "original sky culture is at %1, the new export is at %2."
 msgstr ""
-"Det gick inte att ersätta den befintliga himmelskulturen och den kunde inte "
-"återställas. Den ursprungliga himmelskulturen finns på %1 och den nya "
-"exporten på %2."
+"Det gick inte att ersätta eller återställa den befintliga himmelskulturen. "
+"Originalet finns på %1 och den nya exporten på %2."
 
 #: plugins/SkyCultureMaker/src/gui/ScmSkyCultureExportDialog.cpp:330
 #, qt-format
 msgid "Sky culture exported successfully to %1"
-msgstr "Himmelskulturen exporterades till %1"
+msgstr "Himmelskulturen har exporterats till %1"
 
 #: plugins/SkyCultureMaker/src/gui/ScmSkyCultureExportDialog.cpp:333
 #, qt-format
 msgid "The original sky culture was backed up to %1"
-msgstr "Den ursprungliga himmelskulturen säkerhetskopierades till %1"
+msgstr "Originalet säkerhetskopierades till %1"
 
 #: plugins/SkyCultureMaker/src/gui/ScmSkyCultureExportDialog.cpp:348
 msgid "Choose Export Directory"
@@ -33375,8 +33373,7 @@ msgstr "Engelskt namn:"
 #: plugins/SkyCultureMaker/src/ui_scmConstellationDialog.h:375
 msgid ""
 "Translation of the name’s meaning. This is translated to users’ language."
-msgstr ""
-"Översättning på namnets betydelse. Detta översätts till användarens språk."
+msgstr "Översättning av namnets betydelse. Den visas på användarens språk."
 
 #: plugins/SkyCultureMaker/src/ui_scmConstellationDialog.h:376
 msgid "ID:"
@@ -33387,8 +33384,7 @@ msgid ""
 "Identifier of the constellation. Do not include 'CON' or the sky culture "
 "name."
 msgstr ""
-"Stjärnbildens identifierare. Inkludera inte 'CON' eller himmelskulturens "
-"namn."
+"Stjärnbildens identifierare. Ta inte med ”CON” eller himmelskulturens namn."
 
 #: plugins/SkyCultureMaker/src/ui_scmConstellationDialog.h:378
 #: plugins/SkyCultureMaker/src/ui_scmSkyCultureDialog.h:1098
@@ -33405,7 +33401,7 @@ msgstr ""
 
 #: plugins/SkyCultureMaker/src/ui_scmConstellationDialog.h:380
 msgid "Native name:"
-msgstr "Inhemskt namn:"
+msgstr "Namn på originalspråket:"
 
 #: plugins/SkyCultureMaker/src/ui_scmConstellationDialog.h:381
 msgid "Name in the original language of the skyculture."
@@ -33420,8 +33416,8 @@ msgid ""
 "Latin-character based transliteration/pronunciation aid, e.g. Pinyin for "
 "Chinese."
 msgstr ""
-"Translitterering baserade på latinska alfabetet som används för att utläsa "
-"uttal, t.ex. pinyin för kinesiska."
+"Vägledning för uttal eller translitterering med latinska tecken, t.ex. "
+"pinyin för kinesiska."
 
 #: plugins/SkyCultureMaker/src/ui_scmConstellationDialog.h:384
 #: plugins/SkyCultureMaker/src/ui_scmSkyCultureDialog.h:1094
@@ -33434,9 +33430,9 @@ msgid ""
 "not translatable or adaptable to user language conventions, but may include "
 "extended diacritics."
 msgstr ""
-"Vetenskaplig translitterering baserad på latinska alfabetet som används där "
-"möjlighet finns. Detta är inte översättningsbart eller anpassningsbart för "
-"enskilt tycke, men kan inkludera utökade diakritiska tecken."
+"Vetenskaplig translitterering med latinska tecken där det är tillämpligt. "
+"Den ska inte översättas eller anpassas efter användarens språkkonventioner, "
+"men kan innehålla utökade diakritiska tecken."
 
 #: plugins/SkyCultureMaker/src/ui_scmConstellationDialog.h:386
 #: plugins/SkyCultureMaker/src/ui_scmSkyCultureDialog.h:1096
@@ -33448,8 +33444,8 @@ msgid ""
 "Pronunciation in the International Phonetic Alphabet. This is not "
 "translatable or adaptable to user language conventions."
 msgstr ""
-"Uttal i det internationella fonetiska alfabetet (IPA). Detta är inte "
-"översättningsbart eller anpassningsbart för enskilt tycke."
+"Uttal med det internationella fonetiska alfabetet (IPA). Det ska inte "
+"översättas eller anpassas efter användarens språkkonventioner."
 
 #: plugins/SkyCultureMaker/src/ui_scmConstellationDialog.h:389
 msgid ""
@@ -33659,15 +33655,15 @@ msgstr "Namnposter:"
 
 #: plugins/SkyCultureMaker/src/ui_scmSkyCultureDialog.h:1071
 msgid "English"
-msgstr "Engelska"
+msgstr "Engelskt"
 
 #: plugins/SkyCultureMaker/src/ui_scmSkyCultureDialog.h:1073
 msgid "Native"
-msgstr "Inbyggd"
+msgstr "Originalspråkligt"
 
 #: plugins/SkyCultureMaker/src/ui_scmSkyCultureDialog.h:1075
 msgid "Pronounce"
-msgstr "Uttal"
+msgstr "Uttala"
 
 #: plugins/SkyCultureMaker/src/ui_scmSkyCultureDialog.h:1076
 msgid "Entry Fields"
@@ -33700,7 +33696,7 @@ msgstr "Kopiera data från valt objekt"
 #: plugins/SkyCultureMaker/src/ui_scmSkyCultureDialog.h:1086
 msgid ""
 "Fill Type, Identifier and English name from the currently selected object"
-msgstr "Filtyp, identifierare och engelskt namn från nuvarande valt objekt"
+msgstr "Hämta typ, identifierare och engelskt namn från det valda objektet"
 
 #: plugins/SkyCultureMaker/src/ui_scmSkyCultureDialog.h:1088
 msgid "English:"
@@ -33712,7 +33708,7 @@ msgstr "Namn översatt till engelska"
 
 #: plugins/SkyCultureMaker/src/ui_scmSkyCultureDialog.h:1090
 msgid "Native:"
-msgstr "Ursprungligt:"
+msgstr "Originalspråk:"
 
 #: plugins/SkyCultureMaker/src/ui_scmSkyCultureDialog.h:1091
 msgid "Name in the original language"
@@ -33724,11 +33720,11 @@ msgstr "Uttal:"
 
 #: plugins/SkyCultureMaker/src/ui_scmSkyCultureDialog.h:1093
 msgid "Latin-character pronunciation guide (e.g. Pinyin)"
-msgstr "Uttal med latinska bokstäver (t.ex. pinyin)"
+msgstr "Uttalsguide med latinska tecken (t.ex. pinyin)"
 
 #: plugins/SkyCultureMaker/src/ui_scmSkyCultureDialog.h:1095
 msgid "Scientific transliteration (e.g. Wylie for Tibetan)"
-msgstr "Vetenskaplig translitterering (t.ex. Wylie eller tibetansk)"
+msgstr "Vetenskaplig translitterering (t.ex. Wylie för tibetanska)"
 
 #: plugins/SkyCultureMaker/src/ui_scmSkyCultureDialog.h:1099
 msgid "Explanatory addition to the name (e.g. mythological role)"
@@ -33736,11 +33732,11 @@ msgstr "Förklarande tillägg till namnet (t.ex. mytologisk roll)"
 
 #: plugins/SkyCultureMaker/src/ui_scmSkyCultureDialog.h:1101
 msgid "Comma-separated reference numbers (e.g. 1, 3, 5)"
-msgstr "Komma-separerade referensnummer (t.ex. 1, 3, 5)"
+msgstr "Kommaseparerade referensnummer (t.ex. 1, 3, 5)"
 
 #: plugins/SkyCultureMaker/src/ui_scmSkyCultureDialog.h:1102
 msgid "Visible (planets only):"
-msgstr "Synliga (endast planeter):"
+msgstr "Synlighet (endast planeter):"
 
 #: plugins/SkyCultureMaker/src/ui_scmSkyCultureDialog.h:1103
 msgid "Always visible"
@@ -33788,7 +33784,7 @@ msgstr "Sluttid"
 
 #: plugins/SkyCultureMaker/src/ui_scmSkyCultureDialog.h:1121
 msgid "Number of digitized polygons:"
-msgstr "Antal utritade polygoner:"
+msgstr "Antal digitaliserade polygoner:"
 
 #: plugins/SkyCultureMaker/src/ui_scmSkyCultureDialog.h:1122
 msgid "0"
@@ -33866,12 +33862,12 @@ msgstr "Exportera och avsluta"
 msgid ""
 "Hide the plugin to resume later or close it without saving the sky culture?"
 msgstr ""
-"Göm insticksprogrammet för att fortsätta senare, eller stäng ner det utan "
-"att spara himmelskulturen?"
+"Dölj insticksmodulen för att fortsätta senare, eller stäng den utan att "
+"spara himmelskulturen?"
 
 #: plugins/SkyCultureMaker/src/ui_scmHideOrAbortMakerDialog.h:129
 msgid "Hide editor"
-msgstr "Göm redigerare"
+msgstr "Dölj redigeraren"
 
 #: plugins/SkyCultureMaker/src/ui_scmHideOrAbortMakerDialog.h:130
 msgid "Close without saving"
@@ -33879,7 +33875,7 @@ msgstr "Stäng utan att spara"
 
 #: plugins/SkyCultureMaker/src/ui_scmHideOrAbortMakerDialog.h:131
 msgid "Don't close"
-msgstr "Stäng inte ner"
+msgstr "Stäng inte"
 
 #: plugins/ArchaeoLines/src/ArchaeoLines.cpp:58
 #: plugins/ArchaeoLines/src/ArchaeoLines.cpp:281
@@ -42190,7 +42186,7 @@ msgstr "en artificiell satellit"
 
 #: plugins/ObjectVisibility/src/gui/ObjectVisibilityDialog.cpp:1190
 msgid "a surface feature"
-msgstr "ett ytkännetecken"
+msgstr "en ytformation"
 
 #: plugins/ObjectVisibility/src/gui/ObjectVisibilityDialog.cpp:1192
 msgid "a meteor"
