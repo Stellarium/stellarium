@@ -17,7 +17,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: stellarium@googlegroups.com\n"
-"POT-Creation-Date: 2026-12-10 17:45+0700\n"
+"POT-Creation-Date: 2026-12-13 04:27+0700\n"
 "PO-Revision-Date: 2022-10-05 14:25+0000\n"
 "Last-Translator: Zdeněk Moravec <moravec@hapteplice.cz>, 2026\n"
 "Language-Team: Czech (https://app.transifex.com/stellarium/teams/80998/cs/)\n"
@@ -45,9 +45,9 @@ msgstr "uživatelský objekt"
 #: src/core/modules/StarWrapper.cpp:238 src/core/modules/StarWrapper.cpp:240
 #: src/core/modules/StarWrapper.cpp:582 src/core/modules/StarWrapper.cpp:584
 #: src/core/modules/StarWrapper.cpp:738 src/core/modules/StarWrapper.cpp:740
-#: src/gui/AstroCalcDialog.cpp:963 src/gui/AstroCalcDialog.cpp:2728
-#: src/gui/AstroCalcDialog.cpp:3342 src/gui/AstroCalcDialog.cpp:3376
-#: src/gui/AstroCalcDialog.cpp:3763 src/gui/AstroCalcDialog.cpp:8154
+#: src/gui/AstroCalcDialog.cpp:967 src/gui/AstroCalcDialog.cpp:2732
+#: src/gui/AstroCalcDialog.cpp:3346 src/gui/AstroCalcDialog.cpp:3380
+#: src/gui/AstroCalcDialog.cpp:3767 src/gui/AstroCalcDialog.cpp:8115
 #: src/gui/ObsListDialog.cpp:296 src/ui_configurationDialog.h:2545
 #: plugins/Satellites/src/Satellite.cpp:341
 #: plugins/TelescopeControl/src/TelescopeClient.cpp:156
@@ -674,9 +674,9 @@ msgstr "První vertikál"
 
 #. TRANSLATORS: altitude
 #. TRANSLATORS: Satellite altitude
-#: src/core/modules/GridLinesMgr.cpp:761 src/gui/SearchDialog.cpp:360
-#: src/gui/AstroCalcDialog.cpp:893 src/gui/AstroCalcDialog.cpp:1810
-#: src/gui/AstroCalcDialog.cpp:2479 src/gui/AstroCalcDialog.cpp:2753
+#: src/core/modules/GridLinesMgr.cpp:761 src/gui/SearchDialog.cpp:366
+#: src/gui/AstroCalcDialog.cpp:897 src/gui/AstroCalcDialog.cpp:1814
+#: src/gui/AstroCalcDialog.cpp:2483 src/gui/AstroCalcDialog.cpp:2757
 #: src/gui/AstroCalcChart.cpp:83 src/gui/AstroCalcChart.cpp:421
 #: src/ui_viewDialog.h:5165 plugins/Satellites/src/Satellite.cpp:365
 #: plugins/Satellites/src/gui/SatellitesDialog.cpp:1541
@@ -803,7 +803,7 @@ msgstr "Antapex"
 #. TRANSLATORS: Unit of measure for speed - kilometers per second
 #: src/core/modules/GridLinesMgr.cpp:1634 src/core/modules/Planet.cpp:815
 #: src/core/modules/Planet.cpp:1234 src/core/modules/StarWrapper.cpp:282
-#: src/gui/AstroCalcDialog.cpp:9040 plugins/Satellites/src/Satellite.cpp:363
+#: src/gui/AstroCalcDialog.cpp:9001 plugins/Satellites/src/Satellite.cpp:363
 #: plugins/Satellites/src/Satellite.cpp:407
 #: plugins/MeteorShowers/src/MeteorShower.cpp:579
 msgctxt "speed"
@@ -1407,8 +1407,8 @@ msgstr "Průměr"
 #: src/core/modules/Planet.cpp:787 src/core/modules/Planet.cpp:911
 #: src/core/modules/Planet.cpp:1567 src/core/modules/Comet.cpp:229
 #: src/core/modules/Comet.cpp:239 src/gui/StelGuiItems.cpp:1008
-#: src/gui/AstroCalcDialog.cpp:3558 src/gui/AstroCalcDialog.cpp:4136
-#: src/gui/AstroCalcDialog.cpp:8975 plugins/Satellites/src/Satellites.cpp:3592
+#: src/gui/AstroCalcDialog.cpp:3562 src/gui/AstroCalcDialog.cpp:4140
+#: src/gui/AstroCalcDialog.cpp:8936 plugins/Satellites/src/Satellites.cpp:3592
 #: plugins/Satellites/src/Satellite.cpp:359
 #: plugins/Satellites/src/Satellite.cpp:403
 #: plugins/Satellites/src/gui/SatellitesDialog.cpp:1196
@@ -1528,8 +1528,8 @@ msgstr "jeho planetografické souřadnice jsou"
 #: src/core/modules/Planet.cpp:2245 src/core/StelObject.cpp:1637
 #: src/core/StelSkyCultureSkyPartition.cpp:531 src/core/StelUtils.cpp:176
 #: src/core/StelUtils.cpp:366 src/core/StelUtils.cpp:463
-#: src/core/StelUtils.cpp:546 src/core/StelUtils.cpp:594
-#: src/core/StelUtils.cpp:1588
+#: src/core/StelUtils.cpp:559 src/core/StelUtils.cpp:607
+#: src/core/StelUtils.cpp:1601
 msgctxt "object narration"
 msgid "and"
 msgstr "a"
@@ -1541,8 +1541,8 @@ msgstr "Výška Slunce nad útvarem je"
 
 #: src/core/modules/NomenclatureItem.cpp:405
 #: src/core/StelSkyCultureSkyPartition.cpp:529 src/core/StelUtils.cpp:250
-#: src/core/StelUtils.cpp:452 src/core/StelUtils.cpp:543
-#: src/core/StelUtils.cpp:554 src/core/StelUtils.cpp:591
+#: src/core/StelUtils.cpp:452 src/core/StelUtils.cpp:556
+#: src/core/StelUtils.cpp:567 src/core/StelUtils.cpp:604
 msgctxt "object narration"
 msgid "degrees"
 msgstr "stupňů"
@@ -2443,18 +2443,18 @@ msgid "after extinction"
 msgstr "po extinkci"
 
 #: src/core/modules/Nebula.cpp:320 src/core/modules/Nebula.cpp:322
-#: src/gui/AstroCalcDialog.cpp:1178 src/gui/AstroCalcDialog.cpp:1180
+#: src/gui/AstroCalcDialog.cpp:1182 src/gui/AstroCalcDialog.cpp:1184
 msgctxt "magnitude"
 msgid "mag"
 msgstr "mag"
 
-#: src/core/modules/Nebula.cpp:320 src/gui/AstroCalcDialog.cpp:1178
-#: src/gui/AstroCalcDialog.cpp:1185
+#: src/core/modules/Nebula.cpp:320 src/gui/AstroCalcDialog.cpp:1182
+#: src/gui/AstroCalcDialog.cpp:1189
 msgid "arc-min"
 msgstr "obl.min."
 
-#: src/core/modules/Nebula.cpp:322 src/gui/AstroCalcDialog.cpp:1180
-#: src/gui/AstroCalcDialog.cpp:1260
+#: src/core/modules/Nebula.cpp:322 src/gui/AstroCalcDialog.cpp:1184
+#: src/gui/AstroCalcDialog.cpp:1264
 msgid "arc-sec"
 msgstr "obl.vt."
 
@@ -2485,7 +2485,7 @@ msgstr "ly"
 #. TRANSLATORS: distance
 #: src/core/modules/Nebula.cpp:389 src/core/modules/Nebula.cpp:435
 #: src/core/modules/Planet.cpp:799 src/core/modules/Planet.cpp:805
-#: src/core/modules/StarWrapper.hpp:330 src/gui/AstroCalcDialog.cpp:998
+#: src/core/modules/StarWrapper.hpp:330 src/gui/AstroCalcDialog.cpp:1002
 #: src/gui/AstroCalcChart.cpp:95 src/gui/AstroCalcChart.cpp:105
 #: src/gui/AstroCalcChart.cpp:431 src/gui/AstroCalcChart.cpp:457
 #: src/ui_configurationDialog.h:2565 plugins/Supernovae/src/Supernova.cpp:160
@@ -2532,7 +2532,7 @@ msgstr "milivteřin"
 msgid "Discoverer"
 msgstr "Objevitel"
 
-#: src/core/modules/Nebula.cpp:465 src/ui_searchDialogGui.h:849
+#: src/core/modules/Nebula.cpp:465 src/ui_searchDialogGui.h:858
 msgid "Morphological description"
 msgstr "Morfologický popis"
 
@@ -3090,8 +3090,8 @@ msgctxt "Nebula narration"
 msgid "a region of the sky"
 msgstr "oblast oblohy"
 
-#: src/core/modules/NebulaMgr.cpp:471 src/gui/AstroCalcDialog.cpp:1065
-#: src/gui/AstroCalcDialog.cpp:8001
+#: src/core/modules/NebulaMgr.cpp:471 src/gui/AstroCalcDialog.cpp:1069
+#: src/gui/AstroCalcDialog.cpp:7962
 msgid "Deep-sky objects"
 msgstr "Objekty vzdáleného vesmíru"
 
@@ -3109,8 +3109,8 @@ msgstr "Pozor!"
 msgid "DSO catalog version mismatch"
 msgstr "Neshoda verze katalogu objektů vzdáleného vesmíru"
 
-#: src/core/modules/NebulaMgr.cpp:1608 src/core/SimbadSearcher.cpp:188
-#: src/core/SimbadSearcher.cpp:190
+#: src/core/modules/NebulaMgr.cpp:1608 src/core/SimbadSearcher.cpp:250
+#: src/core/SimbadSearcher.cpp:252
 #: plugins/OnlineQueries/src/HipOnlineQuery.cpp:93
 msgid "Found"
 msgstr "Nalezeno"
@@ -3256,10 +3256,10 @@ msgid "towards"
 msgstr "směrem k"
 
 #. TRANSLATORS: Unit of measure for distance - astronomical unit
-#: src/core/modules/Planet.cpp:755 src/gui/AstroCalcDialog.cpp:944
-#: src/gui/AstroCalcDialog.cpp:1258 src/gui/AstroCalcDialog.cpp:1556
-#: src/gui/AstroCalcDialog.cpp:1832 src/gui/AstroCalcDialog.cpp:1997
-#: src/gui/AstroCalcDialog.cpp:9000 src/gui/AstroCalcChart.cpp:431
+#: src/core/modules/Planet.cpp:755 src/gui/AstroCalcDialog.cpp:948
+#: src/gui/AstroCalcDialog.cpp:1262 src/gui/AstroCalcDialog.cpp:1560
+#: src/gui/AstroCalcDialog.cpp:1836 src/gui/AstroCalcDialog.cpp:2001
+#: src/gui/AstroCalcDialog.cpp:8961 src/gui/AstroCalcChart.cpp:431
 #: src/gui/AstroCalcChart.cpp:435 src/gui/AstroCalcChart.cpp:450
 #: src/gui/AstroCalcChart.cpp:457 src/gui/AstroCalcChart.cpp:461
 #: plugins/Exoplanets/src/Exoplanet.cpp:364
@@ -3277,7 +3277,7 @@ msgstr "Světelný čas"
 #. TRANSLATORS: Unit of measure for distance - milliones kilometers
 #. TRANSLATORS: Unit of measure for distance - millions kilometers
 #: src/core/modules/Planet.cpp:773 src/core/modules/Planet.cpp:794
-#: src/core/modules/Comet.cpp:231 src/gui/AstroCalcDialog.cpp:8977
+#: src/core/modules/Comet.cpp:231 src/gui/AstroCalcDialog.cpp:8938
 msgctxt "distance"
 msgid "M km"
 msgstr "mil. km"
@@ -3359,7 +3359,7 @@ msgstr "Osvětleno"
 msgid "Elong. in Ecl.Long."
 msgstr "Elongace v ekl. délce"
 
-#: src/core/modules/Planet.cpp:1040 src/gui/AstroCalcDialog.cpp:9210
+#: src/core/modules/Planet.cpp:1040 src/gui/AstroCalcDialog.cpp:9171
 #: src/gui/AstroCalcChart.cpp:476
 msgid "Angular distance"
 msgstr "Úhlová vzdálenost"
@@ -3390,7 +3390,7 @@ msgstr "Úhlová vzdálenost od %1 je %2"
 
 #. TRANSLATORS: Unit of measure for period - days
 #: src/core/modules/Planet.cpp:1107 src/core/modules/StarWrapper.hpp:212
-#: src/core/StelUtils.cpp:174 src/gui/AstroCalcDialog.cpp:9011
+#: src/core/StelUtils.cpp:174 src/gui/AstroCalcDialog.cpp:8972
 #: src/gui/AstroCalcAlmanacWidget.cpp:237
 msgctxt "duration"
 msgid "days"
@@ -3523,8 +3523,8 @@ msgstr "Colongitudo"
 msgid "Center point"
 msgstr "Středový bod"
 
-#: src/core/modules/Planet.cpp:1493 src/gui/AstroCalcDialog.cpp:3767
-#: src/gui/AstroCalcDialog.cpp:4046 src/ui_astroCalcDialog.h:2724
+#: src/core/modules/Planet.cpp:1493 src/gui/AstroCalcDialog.cpp:3771
+#: src/gui/AstroCalcDialog.cpp:4050 src/ui_astroCalcDialog.h:2728
 msgid "Eclipse magnitude"
 msgstr "Velikost zatmění"
 
@@ -4188,8 +4188,8 @@ msgid "Orthographic"
 msgstr "Ortografická"
 
 #. TRANSLATORS: Type of objects (for "Lists" in the search tool)
-#: src/core/modules/SolarSystem.cpp:320 src/gui/AstroCalcDialog.cpp:5586
-#: src/gui/AstroCalcDialog.cpp:7972 src/translations.h:37
+#: src/core/modules/SolarSystem.cpp:320 src/gui/AstroCalcDialog.cpp:5590
+#: src/gui/AstroCalcDialog.cpp:7933 src/translations.h:37
 msgid "Planets"
 msgstr "Planety"
 
@@ -4650,7 +4650,7 @@ msgstr "Prosincový slunovrat v příštím roce"
 msgid "December solstice at previous year"
 msgstr "Prosincový slunovrat v předchozím roce"
 
-#: src/core/SolarEclipseComputer.cpp:2032 src/gui/AstroCalcDialog.cpp:4432
+#: src/core/SolarEclipseComputer.cpp:2032 src/gui/AstroCalcDialog.cpp:4436
 msgid "Solar Eclipse"
 msgstr "Zatmění Slunce"
 
@@ -4658,9 +4658,9 @@ msgstr "Zatmění Slunce"
 msgid "Created by Stellarium"
 msgstr "Vytvořeno Stellariem"
 
-#: src/core/SolarEclipseComputer.cpp:2044 src/gui/AstroCalcDialog.cpp:3211
-#: src/gui/AstroCalcDialog.cpp:3766 src/gui/AstroCalcDialog.cpp:4044
-#: src/gui/AstroCalcDialog.cpp:4240 src/ui_astroCalcDialog.h:2722
+#: src/core/SolarEclipseComputer.cpp:2044 src/gui/AstroCalcDialog.cpp:3215
+#: src/gui/AstroCalcDialog.cpp:3770 src/gui/AstroCalcDialog.cpp:4048
+#: src/gui/AstroCalcDialog.cpp:4244 src/ui_astroCalcDialog.h:2726
 msgid "Greatest eclipse"
 msgstr "Největší zatmění"
 
@@ -4825,10 +4825,10 @@ msgstr ""
 msgid "Loading plugin"
 msgstr "Načítání zásuvného modulu…"
 
-#: src/core/StelCore.cpp:310 src/gui/AstroCalcDialog.cpp:1804
-#: src/gui/AstroCalcDialog.cpp:2726 src/gui/AstroCalcDialog.cpp:2752
-#: src/gui/AstroCalcDialog.cpp:3340 src/gui/AstroCalcDialog.cpp:3371
-#: src/gui/AstroCalcDialog.cpp:6266 src/ui_dateTimeDialogGui.h:321
+#: src/core/StelCore.cpp:310 src/gui/AstroCalcDialog.cpp:1808
+#: src/gui/AstroCalcDialog.cpp:2730 src/gui/AstroCalcDialog.cpp:2756
+#: src/gui/AstroCalcDialog.cpp:3344 src/gui/AstroCalcDialog.cpp:3375
+#: src/gui/AstroCalcDialog.cpp:6263 src/ui_dateTimeDialogGui.h:321
 #: src/ui_dateTimeDialogGui.h:323
 #: plugins/TextUserInterface/src/TextUserInterface.cpp:175
 msgid "Date and Time"
@@ -5526,7 +5526,7 @@ msgstr ""
 "Toto je kvadratický vzorec pro výpočet %1T pomocí koeficientů zadaných "
 "uživatelem."
 
-#: src/core/StelCore.cpp:2863 src/core/SimbadSearcher.cpp:186
+#: src/core/StelCore.cpp:2863 src/core/SimbadSearcher.cpp:248
 #: src/gui/ObsListDialog.cpp:84 src/gui/ObsListDialog.cpp:988
 #: src/gui/ObsListDialog.cpp:1012 src/gui/ObsListDialog.cpp:1061
 #: src/gui/ObsListDialog.cpp:1077 src/gui/ObsListDialog.cpp:1118
@@ -5863,20 +5863,20 @@ msgid "Apparent Sidereal Time"
 msgstr "Zdánlivý hvězdný čas"
 
 #. TRANSLATORS: time of transit
-#: src/core/StelObject.cpp:867 src/gui/AstroCalcDialog.cpp:957
-#: src/gui/AstroCalcDialog.cpp:2476 src/gui/AstroCalcDialog.cpp:8138
+#: src/core/StelObject.cpp:867 src/gui/AstroCalcDialog.cpp:961
+#: src/gui/AstroCalcDialog.cpp:2480 src/gui/AstroCalcDialog.cpp:8099
 msgctxt "celestial event; passage across a meridian"
 msgid "Transit"
 msgstr "Kulminace"
 
-#: src/core/StelObject.cpp:868 src/gui/AstroCalcDialog.cpp:2475
-#: src/gui/AstroCalcDialog.cpp:8137
+#: src/core/StelObject.cpp:868 src/gui/AstroCalcDialog.cpp:2479
+#: src/gui/AstroCalcDialog.cpp:8098
 msgctxt "celestial event"
 msgid "Rise"
 msgstr "Východ"
 
-#: src/core/StelObject.cpp:869 src/gui/AstroCalcDialog.cpp:2477
-#: src/gui/AstroCalcDialog.cpp:8141
+#: src/core/StelObject.cpp:869 src/gui/AstroCalcDialog.cpp:2481
+#: src/gui/AstroCalcDialog.cpp:8102
 msgctxt "celestial event"
 msgid "Set"
 msgstr "Západ"
@@ -5949,7 +5949,7 @@ msgid "Parallactic Angle"
 msgstr "Paralaktický úhel"
 
 #: src/core/StelObject.cpp:1082 src/core/StelObject.cpp:1618
-#: src/gui/AstroCalcDialog.cpp:8236
+#: src/gui/AstroCalcDialog.cpp:8197
 msgid "IAU Constellation"
 msgstr "Zkratka souhvězdí IAU"
 
@@ -6212,8 +6212,8 @@ msgid "Lunar Station"
 msgstr "Lunární dům"
 
 #: src/core/StelSkyCultureSkyPartition.cpp:530 src/core/StelUtils.cpp:365
-#: src/core/StelUtils.cpp:544 src/core/StelUtils.cpp:592
-#: src/core/StelUtils.cpp:1587
+#: src/core/StelUtils.cpp:557 src/core/StelUtils.cpp:605
+#: src/core/StelUtils.cpp:1600
 msgctxt "object narration"
 msgid "minutes"
 msgstr "minut"
@@ -6608,21 +6608,33 @@ msgctxt "mount mode"
 msgid "Alt-azimuth mount"
 msgstr "Azimutální montáž"
 
-#: src/core/SimbadSearcher.cpp:78
+#: src/core/SimbadSearcher.cpp:102
+msgid "No answer from the server"
+msgstr "Žádná odpověď ze serveru"
+
+#: src/core/SimbadSearcher.cpp:110
+msgid "Empty answer from the server"
+msgstr "Prázdná odpověď ze serveru"
+
+#: src/core/SimbadSearcher.cpp:114
 #: plugins/OnlineQueries/src/HipOnlineQuery.cpp:67
 msgid "Network error"
 msgstr "Chyba sítě"
 
-#: src/core/SimbadSearcher.cpp:133 src/core/SimbadSearcher.cpp:145
+#: src/core/SimbadSearcher.cpp:184 src/core/SimbadSearcher.cpp:196
 msgid "Error parsing position"
 msgstr "Chyba při zpracování pozice"
 
-#: src/core/SimbadSearcher.cpp:184
+#: src/core/SimbadSearcher.cpp:236
+msgid "Unexpected answer from the server"
+msgstr "Neočekávaná odpověď ze serveru"
+
+#: src/core/SimbadSearcher.cpp:246
 #: plugins/OnlineQueries/src/HipOnlineQuery.cpp:89
 msgid "Querying"
 msgstr "Dotazování"
 
-#: src/core/SimbadSearcher.cpp:188 src/core/SimbadSearcher.cpp:190
+#: src/core/SimbadSearcher.cpp:250 src/core/SimbadSearcher.cpp:252
 #: plugins/OnlineQueries/src/HipOnlineQuery.cpp:93
 msgid "Not found"
 msgstr "Nenalezeno"
@@ -6976,278 +6988,278 @@ msgctxt "duration"
 msgid "seconds"
 msgstr "sekund"
 
-#: src/core/StelUtils.cpp:364 src/core/StelUtils.cpp:1586
+#: src/core/StelUtils.cpp:364 src/core/StelUtils.cpp:1599
 msgctxt "object narration"
 msgid "hours"
 msgstr "hodin"
 
-#: src/core/StelUtils.cpp:367 src/core/StelUtils.cpp:545
-#: src/core/StelUtils.cpp:593 src/core/StelUtils.cpp:1589
+#: src/core/StelUtils.cpp:367 src/core/StelUtils.cpp:558
+#: src/core/StelUtils.cpp:606 src/core/StelUtils.cpp:1602
 msgctxt "object narration"
 msgid "seconds"
 msgstr "sekund"
 
-#: src/core/StelUtils.cpp:459 src/core/StelUtils.cpp:512
-#: src/core/StelUtils.cpp:1697
+#: src/core/StelUtils.cpp:459 src/core/StelUtils.cpp:525
+#: src/core/StelUtils.cpp:1710
 msgid "minus"
 msgstr "mínus"
 
-#: src/core/StelUtils.cpp:463 src/core/StelUtils.cpp:516
+#: src/core/StelUtils.cpp:463 src/core/StelUtils.cpp:529
 msgctxt "object narration"
 msgid "arc minutes"
 msgstr "úhlových minut"
 
-#: src/core/StelUtils.cpp:466 src/core/StelUtils.cpp:519
+#: src/core/StelUtils.cpp:466 src/core/StelUtils.cpp:532
 msgctxt "object narration"
 msgid "arc seconds"
 msgstr "úhlových vteřin"
 
-#: src/core/StelUtils.cpp:512
+#: src/core/StelUtils.cpp:525
 msgid "plus"
 msgstr "plus"
 
-#: src/core/StelUtils.cpp:514
+#: src/core/StelUtils.cpp:527
 msgid "degrees"
 msgstr "stupňů"
 
-#: src/core/StelUtils.cpp:518 src/ui_astroCalcDialog.h:2497
-#: src/ui_astroCalcDialog.h:2599 plugins/Satellites/src/Satellite.cpp:494
+#: src/core/StelUtils.cpp:531 src/ui_astroCalcDialog.h:2499
+#: src/ui_astroCalcDialog.h:2601 plugins/Satellites/src/Satellite.cpp:494
 msgid "and"
 msgstr "a"
 
-#: src/core/StelUtils.cpp:552 src/core/StelUtils.cpp:554
+#: src/core/StelUtils.cpp:565 src/core/StelUtils.cpp:567
 msgctxt "object narration"
 msgid "North"
 msgstr "Severně"
 
-#: src/core/StelUtils.cpp:552 src/core/StelUtils.cpp:554
+#: src/core/StelUtils.cpp:565 src/core/StelUtils.cpp:567
 msgctxt "object narration"
 msgid "South"
 msgstr "Jižně"
 
-#: src/core/StelUtils.cpp:599 src/core/StelUtils.cpp:605
+#: src/core/StelUtils.cpp:612 src/core/StelUtils.cpp:618
 msgctxt "object narration"
 msgid "East"
 msgstr "Východně"
 
-#: src/core/StelUtils.cpp:600 src/core/StelUtils.cpp:606
+#: src/core/StelUtils.cpp:613 src/core/StelUtils.cpp:619
 msgctxt "object narration"
 msgid "West"
 msgstr "Západně"
 
-#: src/core/StelUtils.cpp:3344
+#: src/core/StelUtils.cpp:3357
 msgid "Alpha"
 msgstr "Alfa"
 
-#: src/core/StelUtils.cpp:3344 src/ui_searchDialogGui.h:774
+#: src/core/StelUtils.cpp:3357 src/ui_searchDialogGui.h:783
 msgid "alpha"
 msgstr "alfa"
 
-#: src/core/StelUtils.cpp:3345
+#: src/core/StelUtils.cpp:3358
 msgid "Beta"
 msgstr "Beta"
 
-#: src/core/StelUtils.cpp:3345 src/ui_searchDialogGui.h:777
+#: src/core/StelUtils.cpp:3358 src/ui_searchDialogGui.h:786
 msgid "beta"
 msgstr "beta"
 
-#: src/core/StelUtils.cpp:3346 src/gui/AstroCalcDialog.cpp:2729
-#: src/gui/AstroCalcDialog.cpp:3343
+#: src/core/StelUtils.cpp:3359 src/gui/AstroCalcDialog.cpp:2733
+#: src/gui/AstroCalcDialog.cpp:3347
 msgid "Gamma"
 msgstr "Gama"
 
-#: src/core/StelUtils.cpp:3346 src/ui_searchDialogGui.h:780
+#: src/core/StelUtils.cpp:3359 src/ui_searchDialogGui.h:789
 msgid "gamma"
 msgstr "gama"
 
-#: src/core/StelUtils.cpp:3347
+#: src/core/StelUtils.cpp:3360
 msgid "Delta"
 msgstr "Delta"
 
-#: src/core/StelUtils.cpp:3347 src/ui_searchDialogGui.h:783
+#: src/core/StelUtils.cpp:3360 src/ui_searchDialogGui.h:792
 msgid "delta"
 msgstr "delta"
 
-#: src/core/StelUtils.cpp:3348
+#: src/core/StelUtils.cpp:3361
 msgid "Epsilon"
 msgstr "Epsilon"
 
-#: src/core/StelUtils.cpp:3348 src/ui_searchDialogGui.h:786
+#: src/core/StelUtils.cpp:3361 src/ui_searchDialogGui.h:795
 msgid "epsilon"
 msgstr "epsilon"
 
-#: src/core/StelUtils.cpp:3350
+#: src/core/StelUtils.cpp:3363
 msgid "Zeta"
 msgstr "Zéta"
 
-#: src/core/StelUtils.cpp:3350 src/ui_searchDialogGui.h:789
+#: src/core/StelUtils.cpp:3363 src/ui_searchDialogGui.h:798
 msgid "zeta"
 msgstr "zéta"
 
-#: src/core/StelUtils.cpp:3351
+#: src/core/StelUtils.cpp:3364
 msgid "Eta"
 msgstr "Éta"
 
-#: src/core/StelUtils.cpp:3351 src/ui_searchDialogGui.h:792
+#: src/core/StelUtils.cpp:3364 src/ui_searchDialogGui.h:801
 msgid "eta"
 msgstr "éta"
 
-#: src/core/StelUtils.cpp:3352
+#: src/core/StelUtils.cpp:3365
 msgid "Theta"
 msgstr "Théta"
 
-#: src/core/StelUtils.cpp:3352 src/ui_searchDialogGui.h:795
+#: src/core/StelUtils.cpp:3365 src/ui_searchDialogGui.h:804
 msgid "theta"
 msgstr "théta"
 
-#: src/core/StelUtils.cpp:3353
+#: src/core/StelUtils.cpp:3366
 msgid "Iota"
 msgstr "Ióta"
 
-#: src/core/StelUtils.cpp:3353 src/ui_searchDialogGui.h:771
+#: src/core/StelUtils.cpp:3366 src/ui_searchDialogGui.h:780
 msgid "iota"
 msgstr "ióta"
 
-#: src/core/StelUtils.cpp:3354
+#: src/core/StelUtils.cpp:3367
 msgid "Kappa"
 msgstr "Kappa"
 
-#: src/core/StelUtils.cpp:3354 src/ui_searchDialogGui.h:798
+#: src/core/StelUtils.cpp:3367 src/ui_searchDialogGui.h:807
 msgid "kappa"
 msgstr "kappa"
 
-#: src/core/StelUtils.cpp:3356
+#: src/core/StelUtils.cpp:3369
 msgid "Lambda"
 msgstr "Lambda"
 
-#: src/core/StelUtils.cpp:3356 src/ui_searchDialogGui.h:801
+#: src/core/StelUtils.cpp:3369 src/ui_searchDialogGui.h:810
 msgid "lambda"
 msgstr "lambda"
 
-#: src/core/StelUtils.cpp:3357
+#: src/core/StelUtils.cpp:3370
 msgid "Mu"
 msgstr "Mí"
 
-#: src/core/StelUtils.cpp:3357 src/ui_searchDialogGui.h:804
+#: src/core/StelUtils.cpp:3370 src/ui_searchDialogGui.h:813
 msgid "mu"
 msgstr "mí"
 
-#: src/core/StelUtils.cpp:3358
+#: src/core/StelUtils.cpp:3371
 msgid "Nu"
 msgstr "Ný"
 
-#: src/core/StelUtils.cpp:3358 src/ui_searchDialogGui.h:807
+#: src/core/StelUtils.cpp:3371 src/ui_searchDialogGui.h:816
 msgid "nu"
 msgstr "ný"
 
-#: src/core/StelUtils.cpp:3359
+#: src/core/StelUtils.cpp:3372
 msgid "Xi"
 msgstr "Ksí"
 
-#: src/core/StelUtils.cpp:3359 src/ui_searchDialogGui.h:810
+#: src/core/StelUtils.cpp:3372 src/ui_searchDialogGui.h:819
 msgid "xi"
 msgstr "ksí"
 
-#: src/core/StelUtils.cpp:3360
+#: src/core/StelUtils.cpp:3373
 msgid "Omicron"
 msgstr "Omikron"
 
-#: src/core/StelUtils.cpp:3360 src/ui_searchDialogGui.h:813
+#: src/core/StelUtils.cpp:3373 src/ui_searchDialogGui.h:822
 msgid "omicron"
 msgstr "omikron"
 
-#: src/core/StelUtils.cpp:3362
+#: src/core/StelUtils.cpp:3375
 msgid "Pi"
 msgstr "Pí"
 
-#: src/core/StelUtils.cpp:3362 src/ui_searchDialogGui.h:816
+#: src/core/StelUtils.cpp:3375 src/ui_searchDialogGui.h:825
 msgid "pi"
 msgstr "pí"
 
-#: src/core/StelUtils.cpp:3363
+#: src/core/StelUtils.cpp:3376
 msgid "Rho"
 msgstr "Ró"
 
-#: src/core/StelUtils.cpp:3363 src/ui_searchDialogGui.h:819
+#: src/core/StelUtils.cpp:3376 src/ui_searchDialogGui.h:828
 msgid "rho"
 msgstr "ró"
 
-#: src/core/StelUtils.cpp:3364
+#: src/core/StelUtils.cpp:3377
 msgid "Sigma"
 msgstr "Sigma"
 
-#: src/core/StelUtils.cpp:3364 src/ui_searchDialogGui.h:822
+#: src/core/StelUtils.cpp:3377 src/ui_searchDialogGui.h:831
 msgid "sigma"
 msgstr "sigma"
 
-#: src/core/StelUtils.cpp:3365
+#: src/core/StelUtils.cpp:3378
 msgid "Tau"
 msgstr "Tau"
 
-#: src/core/StelUtils.cpp:3365 src/ui_searchDialogGui.h:825
+#: src/core/StelUtils.cpp:3378 src/ui_searchDialogGui.h:834
 msgid "tau"
 msgstr "tau"
 
-#: src/core/StelUtils.cpp:3366
+#: src/core/StelUtils.cpp:3379
 msgid "Upsilon"
 msgstr "Ypsilon"
 
-#: src/core/StelUtils.cpp:3366 src/ui_searchDialogGui.h:828
+#: src/core/StelUtils.cpp:3379 src/ui_searchDialogGui.h:837
 msgid "upsilon"
 msgstr "ypsilon"
 
-#: src/core/StelUtils.cpp:3368
+#: src/core/StelUtils.cpp:3381
 msgid "Phi"
 msgstr "Fí"
 
-#: src/core/StelUtils.cpp:3368 src/ui_searchDialogGui.h:831
+#: src/core/StelUtils.cpp:3381 src/ui_searchDialogGui.h:840
 msgid "phi"
 msgstr "fí"
 
-#: src/core/StelUtils.cpp:3369
+#: src/core/StelUtils.cpp:3382
 msgid "Chi"
 msgstr "Chí"
 
-#: src/core/StelUtils.cpp:3369 src/ui_searchDialogGui.h:834
+#: src/core/StelUtils.cpp:3382 src/ui_searchDialogGui.h:843
 msgid "chi"
 msgstr "chí"
 
-#: src/core/StelUtils.cpp:3370
+#: src/core/StelUtils.cpp:3383
 msgid "Psi"
 msgstr "Psí"
 
-#: src/core/StelUtils.cpp:3370 src/ui_searchDialogGui.h:837
+#: src/core/StelUtils.cpp:3383 src/ui_searchDialogGui.h:846
 msgid "psi"
 msgstr "psí"
 
-#: src/core/StelUtils.cpp:3371
+#: src/core/StelUtils.cpp:3384
 msgid "Omega"
 msgstr "Omega"
 
-#: src/core/StelUtils.cpp:3371 src/ui_searchDialogGui.h:840
+#: src/core/StelUtils.cpp:3384 src/ui_searchDialogGui.h:849
 msgid "omega"
 msgstr "omega"
 
 #: src/gui/AngleSpinBox.cpp:52 src/gui/AngleSpinBox.cpp:88
-#: src/gui/StelGuiItems.cpp:999 src/gui/AstroCalcDialog.cpp:3529
+#: src/gui/StelGuiItems.cpp:999 src/gui/AstroCalcDialog.cpp:3533
 msgctxt "longitude"
 msgid "E"
 msgstr "V"
 
 #: src/gui/AngleSpinBox.cpp:54 src/gui/AngleSpinBox.cpp:88
-#: src/gui/StelGuiItems.cpp:991 src/gui/AstroCalcDialog.cpp:3521
+#: src/gui/StelGuiItems.cpp:991 src/gui/AstroCalcDialog.cpp:3525
 msgctxt "latitude"
 msgid "N"
 msgstr "S"
 
 #: src/gui/AngleSpinBox.cpp:68 src/gui/AngleSpinBox.cpp:88
-#: src/gui/StelGuiItems.cpp:1002 src/gui/AstroCalcDialog.cpp:3525
+#: src/gui/StelGuiItems.cpp:1002 src/gui/AstroCalcDialog.cpp:3529
 msgctxt "longitude"
 msgid "W"
 msgstr "Z"
 
 #: src/gui/AngleSpinBox.cpp:70 src/gui/AngleSpinBox.cpp:88
-#: src/gui/StelGuiItems.cpp:994 src/gui/AstroCalcDialog.cpp:3517
+#: src/gui/StelGuiItems.cpp:994 src/gui/AstroCalcDialog.cpp:3521
 msgctxt "latitude"
 msgid "S"
 msgstr "J"
@@ -7816,7 +7828,7 @@ msgstr ""
 "Níže jsou vypsány pouze činnosti s přidělenými klávesami. Další činnosti "
 "jsou přístupné pomocí tlačítka \"%1\"."
 
-#: src/gui/HelpDialog.cpp:359 src/ui_astroCalcDialog.h:2501
+#: src/gui/HelpDialog.cpp:359 src/ui_astroCalcDialog.h:2503
 msgid "or"
 msgstr "nebo"
 
@@ -7884,16 +7896,16 @@ msgstr "Uložit skript do souboru"
 msgid "Run script"
 msgstr "Spustit skript"
 
-#: src/gui/HelpDialog.cpp:430 src/ui_astroCalcDialog.h:2416
+#: src/gui/HelpDialog.cpp:430 src/ui_astroCalcDialog.h:2418
 msgid "Astronomical calculations"
 msgstr "Astronomické výpočty"
 
-#: src/gui/HelpDialog.cpp:431 src/ui_astroCalcDialog.h:2471
-#: src/ui_astroCalcDialog.h:2476
+#: src/gui/HelpDialog.cpp:431 src/ui_astroCalcDialog.h:2473
+#: src/ui_astroCalcDialog.h:2478
 msgid "Update positions"
 msgstr "Aktualizovat polohy"
 
-#: src/gui/HelpDialog.cpp:434 src/ui_astroCalcDialog.h:2488
+#: src/gui/HelpDialog.cpp:434 src/ui_astroCalcDialog.h:2490
 msgid "Calculate ephemeris"
 msgstr "Spočítat efemeridu"
 
@@ -7901,7 +7913,7 @@ msgstr "Spočítat efemeridu"
 msgid "Calculate RTS"
 msgstr "Spočítat VKZ"
 
-#: src/gui/HelpDialog.cpp:439 src/ui_astroCalcDialog.h:2621
+#: src/gui/HelpDialog.cpp:439 src/ui_astroCalcDialog.h:2623
 msgid "Calculate phenomena"
 msgstr "Spočítat úkazy"
 
@@ -7913,7 +7925,7 @@ msgstr "Spočítat zatmění Slunce"
 msgid "Calculate lunar eclipses"
 msgstr "Spočítat zatmění Měsíce"
 
-#: src/gui/HelpDialog.cpp:445 src/ui_astroCalcDialog.h:2745
+#: src/gui/HelpDialog.cpp:445 src/ui_astroCalcDialog.h:2749
 msgid "Calculate transits"
 msgstr "Spočítat přechody"
 
@@ -8154,7 +8166,7 @@ msgstr "Okno nápovědy"
 msgid "Configuration window"
 msgstr "Nastavení"
 
-#: src/gui/StelGui.cpp:266 src/ui_searchDialogGui.h:764
+#: src/gui/StelGui.cpp:266 src/ui_searchDialogGui.h:773
 msgid "Search window"
 msgstr "Vyhledávání"
 
@@ -8747,129 +8759,129 @@ msgstr "S"
 msgid "Include File"
 msgstr "Zahrnout soubor"
 
-#: src/gui/SearchDialog.cpp:304
+#: src/gui/SearchDialog.cpp:310
 msgctxt "coordinate system"
 msgid "Equatorial (J2000.0)"
 msgstr "Rovníková (J2000.0)"
 
-#: src/gui/SearchDialog.cpp:305
+#: src/gui/SearchDialog.cpp:311
 msgctxt "coordinate system"
 msgid "Equatorial"
 msgstr "Rovníková"
 
-#: src/gui/SearchDialog.cpp:306
+#: src/gui/SearchDialog.cpp:312
 msgctxt "coordinate system"
 msgid "Horizontal"
 msgstr "Obzorníková"
 
-#: src/gui/SearchDialog.cpp:307
+#: src/gui/SearchDialog.cpp:313
 msgctxt "coordinate system"
 msgid "Galactic"
 msgstr "Galaktická"
 
-#: src/gui/SearchDialog.cpp:308
+#: src/gui/SearchDialog.cpp:314
 msgctxt "coordinate system"
 msgid "Supergalactic"
 msgstr "Supergalaktická"
 
-#: src/gui/SearchDialog.cpp:309
+#: src/gui/SearchDialog.cpp:315
 msgctxt "coordinate system"
 msgid "Ecliptic"
 msgstr "Ekliptikální"
 
-#: src/gui/SearchDialog.cpp:310
+#: src/gui/SearchDialog.cpp:316
 msgctxt "coordinate system"
 msgid "Ecliptic (J2000.0)"
 msgstr "Ekliptikální (J2000.0)"
 
-#: src/gui/SearchDialog.cpp:346 src/gui/AstroCalcChart.cpp:446
+#: src/gui/SearchDialog.cpp:352 src/gui/AstroCalcChart.cpp:446
 #: src/gui/AstroCalcChart.cpp:472 src/gui/ObsListDialog.cpp:297
 msgid "Right ascension"
 msgstr "Rektascenze"
 
-#: src/gui/SearchDialog.cpp:349
+#: src/gui/SearchDialog.cpp:355
 msgid "Polar distance"
 msgstr "Polární vzdálenost"
 
-#: src/gui/SearchDialog.cpp:349 src/gui/AstroCalcChart.cpp:94
+#: src/gui/SearchDialog.cpp:355 src/gui/AstroCalcChart.cpp:94
 #: src/gui/AstroCalcChart.cpp:104 src/gui/AstroCalcChart.cpp:429
 #: src/gui/AstroCalcChart.cpp:455 src/gui/ObsListDialog.cpp:298
 msgid "Declination"
 msgstr "Deklinace"
 
 #. TRANSLATORS: azimuth
-#: src/gui/SearchDialog.cpp:357 src/gui/AstroCalcDialog.cpp:891
-#: src/gui/AstroCalcDialog.cpp:1808 src/gui/AstroCalcDialog.cpp:2754
+#: src/gui/SearchDialog.cpp:363 src/gui/AstroCalcDialog.cpp:895
+#: src/gui/AstroCalcDialog.cpp:1812 src/gui/AstroCalcDialog.cpp:2758
 #: src/gui/AstroCalcChart.cpp:91 src/gui/AstroCalcChart.cpp:423
 #: plugins/Satellites/src/gui/SatellitesDialog.cpp:1542
 msgid "Azimuth"
 msgstr "Azimut"
 
 #. TRANSLATORS: ecliptic longitude
-#: src/gui/SearchDialog.cpp:371 src/gui/AstroCalcDialog.cpp:996
-#: src/gui/AstroCalcDialog.cpp:2756 src/gui/AstroCalcDialog.cpp:3373
+#: src/gui/SearchDialog.cpp:377 src/gui/AstroCalcDialog.cpp:1000
+#: src/gui/AstroCalcDialog.cpp:2760 src/gui/AstroCalcDialog.cpp:3377
 #: plugins/ArchaeoLines/src/ui_archaeoLinesDialog.h:711
 #: plugins/ArchaeoLines/src/ui_archaeoLinesDialog.h:757
 msgid "Longitude"
 msgstr "Délka"
 
 #. TRANSLATORS: ecliptic latitude
-#: src/gui/SearchDialog.cpp:374 src/gui/AstroCalcDialog.cpp:994
-#: src/gui/AstroCalcDialog.cpp:2755 src/gui/AstroCalcDialog.cpp:3372
+#: src/gui/SearchDialog.cpp:380 src/gui/AstroCalcDialog.cpp:998
+#: src/gui/AstroCalcDialog.cpp:2759 src/gui/AstroCalcDialog.cpp:3376
 #: plugins/ArchaeoLines/src/ui_archaeoLinesDialog.h:731
 #: plugins/ArchaeoLines/src/ui_archaeoLinesDialog.h:756
 msgid "Latitude"
 msgstr "Šířka"
 
-#: src/gui/SearchDialog.cpp:549
+#: src/gui/SearchDialog.cpp:555
 msgctxt "search tool"
 msgid "Default"
 msgstr "Výchozí"
 
-#: src/gui/SearchDialog.cpp:551
+#: src/gui/SearchDialog.cpp:557
 msgctxt "search tool"
 msgid "Range"
 msgstr "Rozsah"
 
-#: src/gui/SearchDialog.cpp:554
+#: src/gui/SearchDialog.cpp:560
 msgctxt "search tool"
 msgid "searches"
 msgstr "vyhledávání"
 
-#: src/gui/SearchDialog.cpp:684
+#: src/gui/SearchDialog.cpp:690
 msgid "Clear search history: delete all search objects data"
 msgstr ""
 "Vymazat historii vyhledávání: smaže všechny údaje o vyhledávaných objektech"
 
-#: src/gui/SearchDialog.cpp:684
+#: src/gui/SearchDialog.cpp:690
 msgid "Clear search history: no data to delete"
 msgstr "Vymazat historii vyhledávání: nejsou žádné údaje ke smazání"
 
-#: src/gui/SearchDialog.cpp:1315
+#: src/gui/SearchDialog.cpp:1330
 msgid "Simbad Lookup Error"
 msgstr "Chyba vyhledávání v Simbad"
 
-#: src/gui/SearchDialog.cpp:1322
+#: src/gui/SearchDialog.cpp:1337
 msgid "Simbad Lookup"
 msgstr "Vyhledávání v Simbad"
 
-#: src/gui/SearchDialog.cpp:1582
+#: src/gui/SearchDialog.cpp:1609
 msgid "Strasbourg Astronomical Data Center (France)"
 msgstr ""
 "Strasbourg Astronomical Data Center (Štrasburské centrum astronomických dat,"
 " Francie)"
 
-#: src/gui/SearchDialog.cpp:1583
+#: src/gui/SearchDialog.cpp:1610
 msgid "Harvard-Smithsonian Center for Astrophysics (USA)"
 msgstr "Harvard-Smithsonian Center for Astrophysics (USA)"
 
-#: src/gui/SearchDialog.cpp:1584
+#: src/gui/SearchDialog.cpp:1611
 msgid "The Institute for Data Intensive Astronomy (South Africa)"
 msgstr ""
 "The Institute for Data Intensive Astronomy (Institut pro astronomii náročnou"
 " na data, Jihoafrická republika)"
 
-#: src/gui/SearchDialog.cpp:1670
+#: src/gui/SearchDialog.cpp:1697
 msgid "Paste and Search"
 msgstr "Vložit a vyhledat"
 
@@ -8909,1227 +8921,11 @@ msgstr "rok"
 msgid "Secular acceleration of the Moon"
 msgstr "Sekulární zrychlení Měsíce"
 
-#: src/gui/AstroCalcDialog.cpp:637 src/gui/AstroCalcDialog.cpp:638
-#: src/gui/AstroCalcDialog.cpp:639 src/gui/AstroCalcDialog.cpp:640
-#: plugins/MeteorShowers/src/gui/MSSearchDialog.cpp:85
-msgid "Valid range years:"
-msgstr "Platný rozsah roků:"
-
-#: src/gui/AstroCalcDialog.cpp:641 src/gui/AstroCalcDialog.cpp:1989
-#: plugins/Satellites/src/gui/SatellitesDialog.cpp:1186
-#: plugins/Satellites/src/gui/SatellitesFilterDialog.cpp:136
-#: plugins/Planes/src/gui/PlanesDialog.cpp:64
-msgid "Valid range"
-msgstr "Platný rozsah"
-
-#: src/gui/AstroCalcDialog.cpp:642
-msgid ""
-"This is a tolerance for the angular distance for conjunctions and "
-"oppositions from 0 and 180 degrees respectively."
-msgstr ""
-"Toto je tolerance pro úhlové vzdálenosti pro konjunkce a opozice, tj. buď "
-"odchylka od 0 stupňů pro konjunkce, nebo odchylka od 180 stupňů pro opozice."
-
-#: src/gui/AstroCalcDialog.cpp:643
-msgid "Valid range magnitudes:"
-msgstr "Platný rozsah magnitud:"
-
-#: src/gui/AstroCalcDialog.cpp:671
-msgid "Images"
-msgstr "Obrázky"
-
-#: src/gui/AstroCalcDialog.cpp:673
-msgid "Save graph"
-msgstr "Uložit graf"
-
-#: src/gui/AstroCalcDialog.cpp:856
-msgid "Please select object to plot its graph 'Azimuth vs. Time'."
-msgstr "Vyberte prosím objekt pro nakreslení grafu \"Azimut během dne\"."
-
-#. TRANSLATORS: name of object
-#: src/gui/AstroCalcDialog.cpp:887 src/gui/AstroCalcDialog.cpp:991
-#: src/gui/AstroCalcDialog.cpp:1803 src/gui/AstroCalcDialog.cpp:2474
-#: src/gui/AstroCalcDialog.cpp:8126 src/ui_configurationDialog.h:2469
-#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:541
-#: plugins/TelescopeControl/src/gui/StoredPointsDialog.cpp:103
-#: plugins/Exoplanets/src/Exoplanet.cpp:360
-#: plugins/MeteorShowers/src/gui/MSSearchDialog.cpp:182
-msgid "Name"
-msgstr "Název"
-
-#. TRANSLATORS: right ascension
-#: src/gui/AstroCalcDialog.cpp:898 src/gui/AstroCalcDialog.cpp:1815
-msgid "RA (J2000)"
-msgstr "RA (J2000)"
-
-#. TRANSLATORS: polar distance
-#: src/gui/AstroCalcDialog.cpp:902 src/gui/AstroCalcDialog.cpp:1819
-msgid "PD (J2000)"
-msgstr "Pol.vzd. (J2000)"
-
-#. TRANSLATORS: declination
-#: src/gui/AstroCalcDialog.cpp:907 src/gui/AstroCalcDialog.cpp:1824
-msgid "Dec (J2000)"
-msgstr "DE (J2000)"
-
-#. TRANSLATORS: opacity
-#: src/gui/AstroCalcDialog.cpp:913 src/gui/AstroCalcDialog.cpp:8135
-msgid "Opac."
-msgstr "Opac."
-
-#. TRANSLATORS: magnitude
-#: src/gui/AstroCalcDialog.cpp:918 src/gui/AstroCalcDialog.cpp:1828
-#: src/gui/AstroCalcDialog.cpp:2481 src/gui/AstroCalcDialog.cpp:8130
-#: plugins/Exoplanets/src/gui/ExoplanetsDialog.cpp:186
-msgid "Mag."
-msgstr "Mag."
-
-#. TRANSLATORS: angular size, arc-seconds
-#. TRANSLATORS: angular size, arc-minutes
-#: src/gui/AstroCalcDialog.cpp:923 src/gui/AstroCalcDialog.cpp:928
-msgid "A.S."
-msgstr "úhl. vel."
-
-#. TRANSLATORS: separation, arc-seconds
-#. TRANSLATORS: separation
-#: src/gui/AstroCalcDialog.cpp:934 src/gui/AstroCalcDialog.cpp:8145
-msgid "Sep."
-msgstr "Úhl. vzd."
-
-#. TRANSLATORS: period, days
-#: src/gui/AstroCalcDialog.cpp:939
-msgid "Per."
-msgstr "Per."
-
-#: src/gui/AstroCalcDialog.cpp:939
-msgctxt "days"
-msgid "d"
-msgstr "d"
-
-#. TRANSLATORS: distance, AU
-#: src/gui/AstroCalcDialog.cpp:944 src/gui/AstroCalcDialog.cpp:1832
-msgid "Dist."
-msgstr "Vzdál."
-
-#. TRANSLATORS: proper motion, arc-second per year
-#: src/gui/AstroCalcDialog.cpp:949
-msgid "P.M."
-msgstr "vl. poh."
-
-#: src/gui/AstroCalcDialog.cpp:949
-msgctxt "arc-second per year"
-msgid "\"/yr"
-msgstr "\"/rok"
-
-#. TRANSLATORS: surface brightness
-#: src/gui/AstroCalcDialog.cpp:954
-msgid "S.B."
-msgstr "pl. jas"
-
-#. TRANSLATORS: elevation
-#: src/gui/AstroCalcDialog.cpp:959 src/gui/AstroCalcDialog.cpp:8140
-msgid "Elev."
-msgstr "Výška"
-
-#. TRANSLATORS: elongation
-#: src/gui/AstroCalcDialog.cpp:961 src/gui/AstroCalcDialog.cpp:1834
-msgid "Elong."
-msgstr "Elong."
-
-#: src/gui/AstroCalcDialog.cpp:992
-msgid "Symbol"
-msgstr "Symbol"
-
-#: src/gui/AstroCalcDialog.cpp:1066 src/ui_viewDialog.h:4370
-msgid "Solar system objects"
-msgstr "Objekty Sluneční soustavy"
-
-#: src/gui/AstroCalcDialog.cpp:1067
-msgid "Solar system objects: comets"
-msgstr "Objekty Sluneční soustavy: komety"
-
-#: src/gui/AstroCalcDialog.cpp:1068 src/gui/AstroCalcDialog.cpp:5598
-msgid "Solar system objects: minor bodies"
-msgstr "Objekty Sluneční soustavy: malá tělesa"
-
-#: src/gui/AstroCalcDialog.cpp:1069
-msgid "Solar system objects: planets"
-msgstr "Objekty Sluneční soustavy: planety"
-
-#: src/gui/AstroCalcDialog.cpp:1070
-msgid "Almanac: Sun, Moon and naked-eye planets"
-msgstr "Almanach: Slunce, Měsíc a planety viditelné pouhým okem"
-
-#: src/gui/AstroCalcDialog.cpp:1133
-msgid "Elevation of object at moment of upper culmination"
-msgstr "Výška objektu v okamžiku horní kulminace"
-
-#: src/gui/AstroCalcDialog.cpp:1136
-msgid "Angular distance from the Sun at the moment of computation of position"
-msgstr "Úhlová vzdálenost od Slunce v okamžiku výpočtu polohy"
-
-#: src/gui/AstroCalcDialog.cpp:1156 src/gui/AstroCalcDialog.cpp:1600
-#, qt-format
-msgid "Positions on %1"
-msgstr "Pozice na %1"
-
-#: src/gui/AstroCalcDialog.cpp:1185
-msgid "Average angular size"
-msgstr "Průměrná úhlová velikost"
-
-#: src/gui/AstroCalcDialog.cpp:1255 src/gui/AstroCalcDialog.cpp:1996
-msgid "Planetocentric distance"
-msgstr "Planetocentrická vzdálenost"
-
-#: src/gui/AstroCalcDialog.cpp:1257 src/gui/AstroCalcDialog.cpp:1996
-msgid "Topocentric distance"
-msgstr "Topocentrická vzdálenost"
-
-#: src/gui/AstroCalcDialog.cpp:1260
-msgid "Angular size (with rings, if any)"
-msgstr "Úhlová velikost (včetně případných prstenců)"
-
-#: src/gui/AstroCalcDialog.cpp:1494 src/gui/AstroCalcDialog.cpp:1750
-msgid "Save celestial positions of objects as..."
-msgstr "Uložit nebeské souřadnice objektu jako..."
-
-#: src/gui/AstroCalcDialog.cpp:1498
-msgid "Celestial positions of objects"
-msgstr "Nebeské souřadnice objektu"
-
-#: src/gui/AstroCalcDialog.cpp:1540
-msgid "Unnamed star"
-msgstr "Nepojmenovaná hvězda"
-
-#: src/gui/AstroCalcDialog.cpp:1559
-msgid "Distance from the Sun at the moment of computation of position"
-msgstr "Vzdálenost od Slunce v okamžiku výpočtu polohy"
-
-#: src/gui/AstroCalcDialog.cpp:1754 src/ui_astroCalcDialog.h:2473
-msgid "Heliocentric ecliptic positions of the major planets"
-msgstr "Heliocentrické ekliptikální polohy planet"
-
-#: src/gui/AstroCalcDialog.cpp:1754 src/ui_viewDialog.h:4499
-#: src/ui_astroCalcDialog.h:2482
-msgid "Major planets"
-msgstr "Planety"
-
-#. TRANSLATORS: phase
-#: src/gui/AstroCalcDialog.cpp:1830 src/gui/AstroCalcChart.cpp:100
-#: src/gui/AstroCalcChart.cpp:110 src/gui/AstroCalcChart.cpp:444
-#: src/gui/AstroCalcChart.cpp:470
-msgid "Phase"
-msgstr "Fáze"
-
-#: src/gui/AstroCalcDialog.cpp:1982
-msgid "Duration in minutes"
-msgstr "Doba trvání v minutách"
-
-#: src/gui/AstroCalcDialog.cpp:1983
-msgid "Duration in hours"
-msgstr "Doba trvání v hodinách"
-
-#: src/gui/AstroCalcDialog.cpp:1984
-msgid "Duration in days"
-msgstr "Doba trvání ve dnech"
-
-#: src/gui/AstroCalcDialog.cpp:1985
-msgid "Duration in weeks"
-msgstr "Doba trvání v týdnech"
-
-#: src/gui/AstroCalcDialog.cpp:1986 src/gui/AstroCalcDialog.cpp:1989
-#: src/ui_astroCalcDialog.h:2593 src/ui_astroCalcDialog.h:2613
-msgid "Duration in months"
-msgstr "Doba trvání v měsících"
-
-#: src/gui/AstroCalcDialog.cpp:1987 src/ui_astroCalcDialog.h:2749
-msgid "Duration in years"
-msgstr "Doba trvání v rocích"
-
-#: src/gui/AstroCalcDialog.cpp:2456
-msgid "Save calculated ephemeris as..."
-msgstr "Uložit spočítanou efemeridu jako..."
-
-#: src/gui/AstroCalcDialog.cpp:2460 src/ui_astroCalcDialog.h:2426
-msgid "Ephemeris"
-msgstr "Efemerida"
-
-#: src/gui/AstroCalcDialog.cpp:2482 src/gui/AstroCalcDialog.cpp:6275
-msgid "Solar Elongation"
-msgstr "Solární elongace"
-
-#: src/gui/AstroCalcDialog.cpp:2483 src/gui/AstroCalcDialog.cpp:6276
-#: src/gui/AstroCalcChart.cpp:113 src/ui_astroCalcDialog.h:2674
-msgid "Lunar Elongation"
-msgstr "Lunární elongace"
-
-#: src/gui/AstroCalcDialog.cpp:2625
-msgid "Altitude of celestial object at transit"
-msgstr "Výška nebeského tělesa v okamžiku kulminace"
-
-#: src/gui/AstroCalcDialog.cpp:2629
-msgid "Magnitude of celestial object at transit"
-msgstr "Magnituda nebeského tělesa v okamžiku kulminace"
-
-#: src/gui/AstroCalcDialog.cpp:2632
-msgid "Celestial object's angular distance from the Sun at transit"
-msgstr "Úhlová vzdálenost nebeského tělesa od Slunce v okamžiku kulminace"
-
-#: src/gui/AstroCalcDialog.cpp:2635
-msgid "Celestial object's angular distance from the Moon at transit"
-msgstr "Úhlová vzdálenost nebeského tělesa od Měsíce v okamžiku kulminace"
-
-#: src/gui/AstroCalcDialog.cpp:2716
-msgid "Save calculated data as..."
-msgstr "Uložit spočítaná data jako..."
-
-#: src/gui/AstroCalcDialog.cpp:2720 src/ui_configurationDialog.h:2580
-#: src/ui_astroCalcDialog.h:2430
-msgid "Risings, Transits, and Settings"
-msgstr "Východy, kulminace a západy"
-
-#: src/gui/AstroCalcDialog.cpp:2727 src/gui/AstroCalcDialog.cpp:3341
-#: plugins/TimeNavigator/src/ui_timeNavigatorDialog.h:1163
-msgid "Saros"
-msgstr "Saros"
-
-#. TRANSLATORS: The name of column in AstroCalc/Eclipses tool
-#: src/gui/AstroCalcDialog.cpp:2731
-msgctxt "column name"
-msgid "Penumbral eclipse magnitude"
-msgstr "Velikost polostínového zatmění"
-
-#. TRANSLATORS: The name of column in AstroCalc/Eclipses tool
-#: src/gui/AstroCalcDialog.cpp:2733
-msgctxt "column name"
-msgid "Umbral eclipse magnitude"
-msgstr "Velikost stínového zatmění"
-
-#. TRANSLATORS: Visibility conditions; the name of column in
-#. AstroCalc/Eclipses tool
-#: src/gui/AstroCalcDialog.cpp:2735
-msgctxt "column name"
-msgid "Vis. Cond."
-msgstr "Pozor. podm."
-
-#. TRANSLATORS: The name of column in AstroCalc/Eclipses tool
-#: src/gui/AstroCalcDialog.cpp:2751 src/gui/AstroCalcDialog.cpp:3370
-msgctxt "column name"
-msgid "Circumstances"
-msgstr "Okolnosti"
-
-#. TRANSLATORS: The name of column in AstroCalc/Eclipses tool
-#: src/gui/AstroCalcDialog.cpp:2758
-msgctxt "column name"
-msgid "Position Angle"
-msgstr "Poziční úhel"
-
-#. TRANSLATORS: The name of column in AstroCalc/Eclipses tool
-#: src/gui/AstroCalcDialog.cpp:2760
-msgctxt "column name"
-msgid "Axis Distance"
-msgstr "Vzdálenost osy"
-
-#: src/gui/AstroCalcDialog.cpp:2974 src/gui/AstroCalcDialog.cpp:3603
-#: src/gui/AstroCalcDialog.cpp:3625 src/gui/AstroCalcDialog.cpp:3980
-#: src/gui/AstroCalcDialog.cpp:4282 src/gui/AstroCalcDialog.cpp:4311
-msgctxt "eclipse type"
-msgid "Total"
-msgstr "Úplné"
-
-#: src/gui/AstroCalcDialog.cpp:2980 src/gui/AstroCalcDialog.cpp:3615
-#: src/gui/AstroCalcDialog.cpp:3994 src/gui/AstroCalcDialog.cpp:4271
-#: src/gui/AstroCalcDialog.cpp:4290
-msgctxt "eclipse type"
-msgid "Partial"
-msgstr "Částečné"
-
-#: src/gui/AstroCalcDialog.cpp:2986
-msgctxt "eclipse type"
-msgid "Penumbral"
-msgstr "Polostínové"
-
-#: src/gui/AstroCalcDialog.cpp:2999
-msgctxt "visibility conditions"
-msgid "Perfect"
-msgstr "Dokonalé"
-
-#: src/gui/AstroCalcDialog.cpp:3000
-msgid "Perfect visibility conditions for current location"
-msgstr "Dokonalé pozorovací podmínky pro aktuální polohu"
-
-#: src/gui/AstroCalcDialog.cpp:3004
-msgctxt "visibility conditions"
-msgid "Good"
-msgstr "Dobré"
-
-#: src/gui/AstroCalcDialog.cpp:3005
-msgid "Good visibility conditions for current location"
-msgstr "Dobré pozorovací podmínky pro aktuální polohu"
-
-#: src/gui/AstroCalcDialog.cpp:3009
-msgctxt "visibility conditions"
-msgid "Bad"
-msgstr "Špatné"
-
-#: src/gui/AstroCalcDialog.cpp:3010
-msgid "Bad visibility conditions for current location"
-msgstr "Špatné pozorovací podmínky pro aktuální polohu"
-
-#. TRANSLATORS: Not obs. = Not observable
-#: src/gui/AstroCalcDialog.cpp:3018
-msgctxt "visibility conditions"
-msgid "Not obs."
-msgstr "Nepozorov."
-
-#: src/gui/AstroCalcDialog.cpp:3019
-msgid "Not observable eclipse"
-msgstr "Nepozorovatelné zatmění"
-
-#: src/gui/AstroCalcDialog.cpp:3024
-msgctxt "visibility conditions"
-msgid "Invisible"
-msgstr "Neviditelné"
-
-#: src/gui/AstroCalcDialog.cpp:3025
-msgid "The greatest eclipse is invisible in current location"
-msgstr "Největší zatmění není viditelné pro aktuální polohu"
-
-#: src/gui/AstroCalcDialog.cpp:3063 src/gui/AstroCalcDialog.cpp:3714
-msgid ""
-"Saros series number of eclipse (each eclipse in a Saros is separated by an "
-"interval of 18 years 11.3 days)"
-msgstr ""
-"Číslo zatmění v sérii Saros (mezi zatměními v řadě Saros je interval 18 let "
-"a 11,3 dne)"
-
-#: src/gui/AstroCalcDialog.cpp:3067
-msgid ""
-"Penumbral magnitude is the fraction of the Moon's diameter immersed in the "
-"penumbra"
-msgstr ""
-"Velikost polostínového zatmění je rovna zlomku měsíčního průměru vnořeného "
-"do polostínu"
-
-#: src/gui/AstroCalcDialog.cpp:3070
-msgid ""
-"Umbral magnitude is the fraction of the Moon's diameter immersed in the "
-"umbra"
-msgstr ""
-"Velikost stínového zatmění je rovna zlomku měsíčního průměru vnořeného do "
-"stínu"
-
-#: src/gui/AstroCalcDialog.cpp:3185
-msgid "Moon enters penumbra"
-msgstr "Měsíc vstupuje do polostínu"
-
-#: src/gui/AstroCalcDialog.cpp:3193
-msgid "Moon enters umbra"
-msgstr "Měsíc vstupuje do stínu"
-
-#: src/gui/AstroCalcDialog.cpp:3201
-msgid "Total eclipse begins"
-msgstr "Úplné zatmění začíná"
-
-#: src/gui/AstroCalcDialog.cpp:3219
-msgid "Total eclipse ends"
-msgstr "Úplné zatmění končí"
-
-#: src/gui/AstroCalcDialog.cpp:3227
-msgid "Moon leaves umbra"
-msgstr "Měsíc opouští stín"
-
-#: src/gui/AstroCalcDialog.cpp:3235
-msgid "Moon leaves penumbra"
-msgstr "Měsíc opouští polostín"
-
-#: src/gui/AstroCalcDialog.cpp:3242 src/gui/AstroCalcDialog.cpp:4255
-msgid "Timing or eclipse phase"
-msgstr "Čas nebo fáze zatmění"
-
-#: src/gui/AstroCalcDialog.cpp:3263
-msgid "Geographic latitude where the Moon appears in the zenith"
-msgstr "Geografická šířka, na které se Měsíc jeví v zenitu"
-
-#: src/gui/AstroCalcDialog.cpp:3266
-msgid "Geographic longitude where the Moon appears in the zenith"
-msgstr "Geografická délka, na které se Měsíc jeví v zenitu"
-
-#: src/gui/AstroCalcDialog.cpp:3280
-msgid ""
-"Position angle of contact point with respect to center of the Moon measured "
-"counter-clockwise from celestial north"
-msgstr ""
-"Poziční úhel bodu kontaktu vzhledem ke středu Měsíce měřený proti směru "
-"hodinových ručiček od nebeského severu"
-
-#: src/gui/AstroCalcDialog.cpp:3283
-msgid ""
-"Geocentric angular distance of center of the Moon from the axis or center of"
-" the Earth's shadow"
-msgstr ""
-"Geocentrická úhlová vzdálenost středu Měsíce od osy nebo středu zemského "
-"stínu"
-
-#: src/gui/AstroCalcDialog.cpp:3321
-msgid "Save calculated lunar eclipses as..."
-msgstr "Uložit spočítaná měsíční zatmění jako..."
-
-#: src/gui/AstroCalcDialog.cpp:3325 src/ui_astroCalcDialog.h:2741
-msgid "Lunar Eclipses"
-msgstr "Zatmění Měsíce"
-
-#: src/gui/AstroCalcDialog.cpp:3325 src/gui/AstroCalcDialog.cpp:3334
-#: src/gui/AstroCalcDialog.cpp:4506 src/ui_astroCalcDialog.h:2727
-msgid ""
-"Note: Local circumstances for eclipses during thousands of years in the past"
-" and future are not reliable due to uncertainty in ΔT which is caused by "
-"fluctuations in Earth's rotation."
-msgstr ""
-"Poznámka: výpočty zatmění, která nastala před několika tisíci lety či "
-"nastanou za několik tisíc let, nejsou spolehlivé kvůli nejistotě v ΔT, která"
-" je způsobena nerovnoměrnou rotací Země."
-
-#: src/gui/AstroCalcDialog.cpp:3330
-msgid "Save lunar eclipse circumstances as..."
-msgstr "Uložit okolnosti měsíčního zatmění jako..."
-
-#: src/gui/AstroCalcDialog.cpp:3334
-msgid "Circumstances of Lunar Eclipse"
-msgstr "Okolnosti zatmění Měsíce"
-
-#. TRANSLATORS: The name of column in AstroCalc/Eclipses tool
-#: src/gui/AstroCalcDialog.cpp:3345
-msgctxt "column name"
-msgid "Eclipse Magnitude"
-msgstr "Velikost zatmění"
-
-#. TRANSLATORS: The name of column in AstroCalc/Eclipses tool
-#: src/gui/AstroCalcDialog.cpp:3347
-msgctxt "column name"
-msgid "Latitude"
-msgstr "Šířka"
-
-#. TRANSLATORS: The name of column in AstroCalc/Eclipses tool
-#: src/gui/AstroCalcDialog.cpp:3349
-msgctxt "column name"
-msgid "Longitude"
-msgstr "Délka"
-
-#. TRANSLATORS: The name of column in AstroCalc/Eclipses tool
-#: src/gui/AstroCalcDialog.cpp:3351
-msgctxt "column name"
-msgid "Altitude"
-msgstr "Výška"
-
-#. TRANSLATORS: The name of column in AstroCalc/Eclipses tool
-#: src/gui/AstroCalcDialog.cpp:3353 src/gui/AstroCalcDialog.cpp:3374
-msgctxt "column name"
-msgid "Path Width"
-msgstr "Šířka pásu"
-
-#. TRANSLATORS: The name of column in AstroCalc/Eclipses tool
-#: src/gui/AstroCalcDialog.cpp:3355 src/gui/AstroCalcDialog.cpp:3375
-msgctxt "column name"
-msgid "Central Duration"
-msgstr "Středová délka"
-
-#: src/gui/AstroCalcDialog.cpp:3502
-msgid "Location is changed! Go to back..."
-msgstr "Umístění se mění! Jděte zpět..."
-
-#: src/gui/AstroCalcDialog.cpp:3609 src/gui/AstroCalcDialog.cpp:3631
-#: src/gui/AstroCalcDialog.cpp:3645 src/gui/AstroCalcDialog.cpp:3987
-#: src/gui/AstroCalcDialog.cpp:4286 src/gui/AstroCalcDialog.cpp:4313
-msgctxt "eclipse type"
-msgid "Annular"
-msgstr "Prstencové"
-
-#: src/gui/AstroCalcDialog.cpp:3639
-msgctxt "eclipse type"
-msgid "Hybrid"
-msgstr "Hybridní"
-
-#: src/gui/AstroCalcDialog.cpp:3718
-msgid ""
-"Eclipse magnitude is the fraction of the Sun's diameter obscured by the Moon"
-msgstr "Velikost zatmění je rovna zlomku slunečního průměru zakrytého Měsícem"
-
-#: src/gui/AstroCalcDialog.cpp:3725
-msgid "Sun's altitude at greatest eclipse"
-msgstr "Výška Slunce při největším zatmění"
-
-#: src/gui/AstroCalcDialog.cpp:3728
-msgid "Width of the path of totality or annularity at greatest eclipse"
-msgstr "Šířka pásu totality nebo pásu annularity při největším zatmění"
-
-#: src/gui/AstroCalcDialog.cpp:3731
-msgid "Duration of total or annular phase at greatest eclipse"
-msgstr "Délka trvání úplného nebo prstencového zatmění při největším zatmění"
-
-#: src/gui/AstroCalcDialog.cpp:3762 src/gui/AstroCalcChart.cpp:381
-#: src/gui/ObsListDialog.cpp:301 src/ui_obsListDialog.h:412
-msgid "Date"
-msgstr "Datum"
-
-#: src/gui/AstroCalcDialog.cpp:3764 src/gui/AstroCalcDialog.cpp:4030
-#: src/gui/AstroCalcDialog.cpp:4230 src/ui_astroCalcDialog.h:2725
-msgid "Partial eclipse begins"
-msgstr "Částečné zatmění začíná"
-
-#: src/gui/AstroCalcDialog.cpp:3765 src/gui/AstroCalcDialog.cpp:4042
-#: src/gui/AstroCalcDialog.cpp:4235 src/ui_astroCalcDialog.h:2721
-msgid "Umbral total or annular eclipse begins"
-msgstr "Stínové úplné nebo prstencové zatmění začíná"
-
-#: src/gui/AstroCalcDialog.cpp:3768 src/gui/AstroCalcDialog.cpp:4057
-#: src/gui/AstroCalcDialog.cpp:4245 src/ui_astroCalcDialog.h:2726
-msgid "Umbral total or annular eclipse ends"
-msgstr "Stínové úplné nebo prstencové zatmění končí"
-
-#: src/gui/AstroCalcDialog.cpp:3769 src/gui/AstroCalcDialog.cpp:4066
-#: src/gui/AstroCalcDialog.cpp:4250 src/ui_astroCalcDialog.h:2723
-msgid "Partial eclipse ends"
-msgstr "Částečné zatmění končí"
-
-#. TRANSLATORS: The name of column in AstroCalc/Eclipses/Transits tool
-#: src/gui/AstroCalcDialog.cpp:3770 src/gui/AstroCalcDialog.cpp:4527
-msgctxt "column name"
-msgid "Duration"
-msgstr "Trvání"
-
-#: src/gui/AstroCalcDialog.cpp:4071
-msgid "Duration of total or annular eclipse"
-msgstr "Délka úplného nebo prstencového zatmění"
-
-#: src/gui/AstroCalcDialog.cpp:4260
-msgid "Geographic latitude of contact point"
-msgstr "Zeměpisná šířka bodu kontaktu"
-
-#: src/gui/AstroCalcDialog.cpp:4263
-msgid "Geographic longitude of contact point"
-msgstr "Zeměpisná délka bodu kontaktu"
-
-#: src/gui/AstroCalcDialog.cpp:4320
-msgid "Width of the path of totality or annularity"
-msgstr "Šířka pásu totality nebo pásu annularity"
-
-#: src/gui/AstroCalcDialog.cpp:4322
-msgid "Duration of total or annular phase"
-msgstr "Délka úplné nebo prstencové fáze zatmění"
-
-#: src/gui/AstroCalcDialog.cpp:4357 src/gui/AstroCalcDialog.cpp:4389
-msgid "Greatest eclipse’s point"
-msgstr "Bod největšího zatmění"
-
-#: src/gui/AstroCalcDialog.cpp:4357
-msgid "Eclipse’s contact point"
-msgstr "Kontaktní bod zatmění"
-
-#: src/gui/AstroCalcDialog.cpp:4367 src/gui/AstroCalcDialog.cpp:4502
-msgid "Save calculated solar eclipses as..."
-msgstr "Uložit spočítaná sluneční zatmění jako..."
-
-#: src/gui/AstroCalcDialog.cpp:4371 src/gui/AstroCalcDialog.cpp:4506
-msgid "Solar Eclipses"
-msgstr "Zatmění Slunce"
-
-#: src/gui/AstroCalcDialog.cpp:4371 src/gui/AstroCalcDialog.cpp:4380
-msgid ""
-"Note: Path of eclipses during thousands of years in the past and future are "
-"not reliable due to uncertainty in ΔT which is caused by fluctuations in "
-"Earth's rotation."
-msgstr ""
-"Poznámka: výpočty zatmění, která nastala před několika tisíci lety či "
-"nastanou za několik tisíc let, nejsou spolehlivé kvůli nejistotě v ΔT, která"
-" je způsobena nerovnoměrnou rotací Země."
-
-#: src/gui/AstroCalcDialog.cpp:4376
-msgid "Save solar eclipse circumstances as..."
-msgstr "Uložit okolnosti slunečního zatmění jako..."
-
-#: src/gui/AstroCalcDialog.cpp:4380
-msgid "Circumstances of Solar Eclipse"
-msgstr "Okolnosti zatmění Slunce"
-
-#: src/gui/AstroCalcDialog.cpp:4435
-msgid "Save map as..."
-msgstr "Uložit mapu jako..."
-
-#: src/gui/AstroCalcDialog.cpp:4437
-msgid "KML map (*.kml);;PNG equirectangular map (*.png)"
-msgstr "KML mapa (*.kml);;PNG pravoúhlá mapa (*.png)"
-
-#: src/gui/AstroCalcDialog.cpp:4446
-msgid "Failed to open output file"
-msgstr "Nepodařilo se otevřít výstupní soubor"
-
-#: src/gui/AstroCalcDialog.cpp:4447
-#, qt-format
-msgid "Failed to open output KML file: %1"
-msgstr "Nepodařilo se otevřít výstupní soubor KML: %1"
-
-#: src/gui/AstroCalcDialog.cpp:4463
-msgid "Failed to save image"
-msgstr "Obrázek se nepodařilo uložit"
-
-#: src/gui/AstroCalcDialog.cpp:4464
-msgid "Failed to save PNG map image"
-msgstr "Nepodařilo se uložit PNG obrázek mapy"
-
-#. TRANSLATORS: The name of column in AstroCalc/Eclipses/Transits tool
-#: src/gui/AstroCalcDialog.cpp:4513
-#: plugins/SkyCultureMaker/src/ui_scmSkyCultureDialog.h:1079
-msgid "Planet"
-msgstr "Planeta"
-
-#. TRANSLATORS: The name of column in AstroCalc/Eclipses/Transits tool
-#: src/gui/AstroCalcDialog.cpp:4515
-msgctxt "column name"
-msgid "Exterior Ingress"
-msgstr "Vnější vstup"
-
-#. TRANSLATORS: The name of column in AstroCalc/Eclipses/Transits tool
-#: src/gui/AstroCalcDialog.cpp:4517
-msgctxt "column name"
-msgid "Interior Ingress"
-msgstr "Vnitřní vstup"
-
-#. TRANSLATORS: The name of column in AstroCalc/Eclipses/Transits tool
-#: src/gui/AstroCalcDialog.cpp:4519
-msgctxt "column name"
-msgid "Mid-transit"
-msgstr "Střed přechodu"
-
-#. TRANSLATORS: The name of column in AstroCalc/Eclipses/Transits tool
-#: src/gui/AstroCalcDialog.cpp:4521
-msgctxt "column name"
-msgid "Angular Distance"
-msgstr "Úhlová vzdálenost"
-
-#. TRANSLATORS: The name of column in AstroCalc/Eclipses/Transits tool
-#: src/gui/AstroCalcDialog.cpp:4523
-msgctxt "column name"
-msgid "Interior Egress"
-msgstr "Vnitřní výstup"
-
-#. TRANSLATORS: The name of column in AstroCalc/Eclipses/Transits tool
-#: src/gui/AstroCalcDialog.cpp:4525
-msgctxt "column name"
-msgid "Exterior Egress"
-msgstr "Vnější výstup"
-
-#. TRANSLATORS: The name of column in AstroCalc/Eclipses/Transits tool
-#: src/gui/AstroCalcDialog.cpp:4529
-msgctxt "column name"
-msgid "Observable Duration"
-msgstr "Pozorovatelná délka"
-
-#: src/gui/AstroCalcDialog.cpp:4743
-#: plugins/ArchaeoLines/src/ArchaeoLines.cpp:1529
-#: plugins/TimeNavigator/src/gui/TimeNavigatorDialog.cpp:355
-msgid "Mercury"
-msgstr "Merkur"
-
-#: src/gui/AstroCalcDialog.cpp:4748
-#: plugins/ArchaeoLines/src/ArchaeoLines.cpp:1532
-#: plugins/TimeNavigator/src/gui/TimeNavigatorDialog.cpp:361
-msgid "Venus"
-msgstr "Venuše"
-
-#: src/gui/AstroCalcDialog.cpp:4967
-msgid ""
-"The time of first contact, the instant when the planet's disk is externally "
-"tangent to the Sun (transit begins)"
-msgstr ""
-"Čas prvního kontaktu, okamžik, kdy se disk planety dotkne zvnějšku okraje "
-"slunečního disku (přechod začíná)"
-
-#: src/gui/AstroCalcDialog.cpp:4982
-msgid ""
-"The time of second contact, the entire disk of the planet is internally "
-"tangent to the Sun"
-msgstr ""
-"Čas druhého kontaktu, kdy se disk planety zevnitř dotýká okraje slunečního "
-"disku"
-
-#: src/gui/AstroCalcDialog.cpp:5000
-msgid ""
-"The date and time of minimum angular distance of planet to Sun's center"
-msgstr "Datum a čas minimální úhlové vzdálenosti planety od středu Slunce"
-
-#: src/gui/AstroCalcDialog.cpp:5017
-msgid "Minimum angular distance of planet to Sun's center"
-msgstr "Nejmenší úhlová vzdálenost mezi planetou a středem slunečního disku"
-
-#: src/gui/AstroCalcDialog.cpp:5032
-msgid ""
-"The time of third contact, the planet reaches the opposite limb and is once "
-"again internally tangent to the Sun"
-msgstr ""
-"Čas třetího kontaktu, kdy se disk planety zevnitř dotkne opačného okraje "
-"slunečního disku"
-
-#: src/gui/AstroCalcDialog.cpp:5050
-msgid ""
-"The time of fourth contact, the planet's disk is externally tangent to the "
-"Sun (transit ends)"
-msgstr ""
-"Čas čtvrtého kontaktu, kdy se disk planety dotkne zvnějšku opačného okraje "
-"slunečního disku (přechod končí)"
-
-#: src/gui/AstroCalcDialog.cpp:5061
-msgid "Total duration of transit"
-msgstr "Celková doba trvání přechodu"
-
-#: src/gui/AstroCalcDialog.cpp:5112
-msgid "Observable duration of transit"
-msgstr "Pozorovatelná doba trvání přechodu"
-
-#: src/gui/AstroCalcDialog.cpp:5184
-msgid "Save calculated transits as..."
-msgstr "Uložit spočítané přechody jako..."
-
-#: src/gui/AstroCalcDialog.cpp:5188
-msgid "Transits across the Sun"
-msgstr "Přechody přes Slunce"
-
-#: src/gui/AstroCalcDialog.cpp:5188 src/ui_astroCalcDialog.h:2742
-msgid ""
-"Notes: Time in parentheses means the contact is invisible at current "
-"location. Transit times during thousands of years in the past and future are"
-" not reliable due to uncertainty in ΔT which is caused by fluctuations in "
-"Earth's rotation."
-msgstr ""
-"Poznámka: čas v závorkách znamená, že kontakt je neviditelný z aktuální "
-"polohy. Výpočty přechodů, které nastaly před několika tisíci lety či "
-"nastanou za několik tisíc let, nejsou spolehlivé kvůli nejistotě v ΔT, která"
-" je způsobena nerovnoměrnou rotací Země."
-
-#: src/gui/AstroCalcDialog.cpp:5390
-msgid "1 minute"
-msgstr "1 minuta"
-
-#: src/gui/AstroCalcDialog.cpp:5390
-msgid "10 minutes"
-msgstr "10 minut"
-
-#: src/gui/AstroCalcDialog.cpp:5390
-msgid "30 minutes"
-msgstr "30 minut"
-
-#: src/gui/AstroCalcDialog.cpp:5390
-msgid "1 hour"
-msgstr "1 hodina"
-
-#: src/gui/AstroCalcDialog.cpp:5390
-msgid "6 hours"
-msgstr "6 hodin"
-
-#: src/gui/AstroCalcDialog.cpp:5390
-msgid "12 hours"
-msgstr "12 hodin"
-
-#: src/gui/AstroCalcDialog.cpp:5391
-msgid "1 solar day"
-msgstr "1 sluneční den"
-
-#: src/gui/AstroCalcDialog.cpp:5391
-msgid "3 solar days"
-msgstr "3 sluneční dny"
-
-#: src/gui/AstroCalcDialog.cpp:5391
-msgid "5 solar days"
-msgstr "5 slunečních dnů"
-
-#: src/gui/AstroCalcDialog.cpp:5391
-msgid "10 solar days"
-msgstr "10 slunečních dnů"
-
-#: src/gui/AstroCalcDialog.cpp:5391
-msgid "15 solar days"
-msgstr "15 slunečních dnů"
-
-#: src/gui/AstroCalcDialog.cpp:5392
-msgid "30 solar days"
-msgstr "30 slunečních dnů"
-
-#: src/gui/AstroCalcDialog.cpp:5392
-msgid "60 solar days"
-msgstr "60 slunečních dnů"
-
-#: src/gui/AstroCalcDialog.cpp:5392
-msgid "100 solar days"
-msgstr "100 slunečních dnů"
-
-#: src/gui/AstroCalcDialog.cpp:5392
-msgid "500 solar days"
-msgstr "500 slunečních dnů"
-
-#: src/gui/AstroCalcDialog.cpp:5392
-msgid "1 sidereal day"
-msgstr "1 hvězdný den"
-
-#: src/gui/AstroCalcDialog.cpp:5393
-msgid "3 sidereal days"
-msgstr "3 hvězdné dny"
-
-#: src/gui/AstroCalcDialog.cpp:5393
-msgid "5 sidereal days"
-msgstr "5 hvězdných dní"
-
-#: src/gui/AstroCalcDialog.cpp:5393
-msgid "10 sidereal days"
-msgstr "10 hvězdných dní"
-
-#: src/gui/AstroCalcDialog.cpp:5393
-msgid "15 sidereal days"
-msgstr "15 hvězdných dní"
-
-#: src/gui/AstroCalcDialog.cpp:5394
-msgid "30 sidereal days"
-msgstr "30 hvězdných dní"
-
-#: src/gui/AstroCalcDialog.cpp:5394
-msgid "60 sidereal days"
-msgstr "60 hvězdných dní"
-
-#: src/gui/AstroCalcDialog.cpp:5394
-msgid "100 sidereal days"
-msgstr "100 hvězdných dní"
-
-#: src/gui/AstroCalcDialog.cpp:5394
-msgid "500 sidereal days"
-msgstr "500 hvězdných dní"
-
-#: src/gui/AstroCalcDialog.cpp:5395
-msgid "1 sidereal year"
-msgstr "1 siderický rok"
-
-#: src/gui/AstroCalcDialog.cpp:5395
-msgid "1 Julian day"
-msgstr "1 juliánský den"
-
-#: src/gui/AstroCalcDialog.cpp:5395
-msgid "5 Julian days"
-msgstr "5 juliánských dnů"
-
-#: src/gui/AstroCalcDialog.cpp:5395
-msgid "10 Julian days"
-msgstr "10 juliánských dnů"
-
-#: src/gui/AstroCalcDialog.cpp:5395
-msgid "15 Julian days"
-msgstr "15 juliánských dnů"
-
-#: src/gui/AstroCalcDialog.cpp:5396
-msgid "30 Julian days"
-msgstr "30 juliánských dnů"
-
-#: src/gui/AstroCalcDialog.cpp:5396
-msgid "60 Julian days"
-msgstr "60 juliánských dnů"
-
-#: src/gui/AstroCalcDialog.cpp:5396
-msgid "100 Julian days"
-msgstr "100 juliánských dnů"
-
-#: src/gui/AstroCalcDialog.cpp:5396
-msgid "1 Julian year"
-msgstr "1 juliánský rok"
-
-#: src/gui/AstroCalcDialog.cpp:5397
-msgid "1 Gaussian year"
-msgstr "1 Gaussův rok"
-
-#: src/gui/AstroCalcDialog.cpp:5397
-msgid "1 synodic month"
-msgstr "1 synodický měsíc"
-
-#: src/gui/AstroCalcDialog.cpp:5397
-msgid "1 draconic month"
-msgstr "1 drakonický měsíc"
-
-#: src/gui/AstroCalcDialog.cpp:5397
-msgid "1 mean tropical month"
-msgstr "1 střední tropický měsíc"
-
-#: src/gui/AstroCalcDialog.cpp:5398
-msgid "1 anomalistic month"
-msgstr "1 anomalistický měsíc"
-
-#: src/gui/AstroCalcDialog.cpp:5398
-msgid "1 anomalistic year"
-msgstr "1 anomalistický rok"
-
-#: src/gui/AstroCalcDialog.cpp:5398
-msgid "1 tritos"
-msgstr "1 tritos"
-
-#: src/gui/AstroCalcDialog.cpp:5398
-msgid "1 saros"
-msgstr "1 saros"
-
-#: src/gui/AstroCalcDialog.cpp:5398
-msgid "1 Metonic cycle"
-msgstr "1 Metonův cyklus"
-
-#: src/gui/AstroCalcDialog.cpp:5399
-msgid "1  inex"
-msgstr "1 inex"
-
-#: src/gui/AstroCalcDialog.cpp:5399
-msgid "custom interval"
-msgstr "uživatelský interval"
-
-#: src/gui/AstroCalcDialog.cpp:5399 src/ui_astroCalcCustomStepsDialog.h:251
-msgid "Sun at preset altitude"
-msgstr "Slunce na přednastavené výšce"
-
-#: src/gui/AstroCalcDialog.cpp:5399 src/ui_astroCalcCustomStepsDialog.h:254
-msgid "Opposition of planet"
-msgstr "Opozice planety"
-
-#: src/gui/AstroCalcDialog.cpp:5400 src/ui_astroCalcCustomStepsDialog.h:256
-msgid "Same azimuth and altitude"
-msgstr "Stejný azimut a výška"
-
-#: src/gui/AstroCalcDialog.cpp:5436
-msgctxt "time unit measurement"
-msgid "minutes"
-msgstr "minut"
-
-#: src/gui/AstroCalcDialog.cpp:5436
-msgctxt "time unit measurement"
-msgid "hours"
-msgstr "hodin"
-
-#: src/gui/AstroCalcDialog.cpp:5437
-msgctxt "time unit measurement"
-msgid "days"
-msgstr "dní"
-
-#: src/gui/AstroCalcDialog.cpp:5437
-msgctxt "time unit measurement"
-msgid "weeks"
-msgstr "týdnů"
-
-#: src/gui/AstroCalcDialog.cpp:5438
-msgctxt "time unit measurement"
-msgid "months"
-msgstr "měsíců"
-
-#: src/gui/AstroCalcDialog.cpp:5438
-msgctxt "time unit measurement"
-msgid "years"
-msgstr "roků"
-
-#: src/gui/AstroCalcDialog.cpp:5586
-msgid "Latest selected object"
-msgstr "Poslední vybraný objekt"
-
-#: src/gui/AstroCalcDialog.cpp:5586
-msgid "Solar system"
-msgstr "Sluneční soustava"
-
-#. TRANSLATORS: Type of objects (for "Lists" in the search tool)
-#: src/gui/AstroCalcDialog.cpp:5587 src/gui/AstroCalcDialog.cpp:7978
-#: src/translations.h:41
-#: plugins/SolarSystemEditor/src/ui_mpcImportWindow.h:480
-msgid "Asteroids"
-msgstr "Asteroidy"
-
-#. TRANSLATORS: Type of objects (for "Lists" in the search tool)
-#: src/gui/AstroCalcDialog.cpp:5587 src/gui/AstroCalcDialog.cpp:7980
-#: src/translations.h:45
-msgid "Plutinos"
-msgstr "Plutina"
-
-#. TRANSLATORS: Type of objects (for "Lists" in the search tool)
-#: src/gui/AstroCalcDialog.cpp:5587 src/gui/AstroCalcDialog.cpp:7979
-#: src/translations.h:39
-#: plugins/SolarSystemEditor/src/ui_mpcImportWindow.h:481
-msgid "Comets"
-msgstr "Komety"
-
-#. TRANSLATORS: Type of objects (for "Lists" in the search tool)
-#: src/gui/AstroCalcDialog.cpp:5587 src/gui/AstroCalcDialog.cpp:7981
-#: src/translations.h:47
-msgid "Dwarf planets"
-msgstr "Trpasličí planety"
-
-#. TRANSLATORS: Type of objects (for "Lists" in the search tool)
-#: src/gui/AstroCalcDialog.cpp:5588 src/gui/AstroCalcDialog.cpp:7982
-#: src/translations.h:49
-msgid "Cubewanos"
-msgstr "Cubewana"
-
-#. TRANSLATORS: Type of objects (for "Lists" in the search tool)
-#: src/gui/AstroCalcDialog.cpp:5588 src/gui/AstroCalcDialog.cpp:7983
-#: src/translations.h:51
-msgid "Scattered disc objects"
-msgstr "Objekty rozptýleného disku"
-
-#. TRANSLATORS: Type of objects (for "Lists" in the search tool)
-#: src/gui/AstroCalcDialog.cpp:5588 src/gui/AstroCalcDialog.cpp:7984
-#: src/translations.h:53
-msgid "Oort cloud objects"
-msgstr "Objekty Oortova mračna"
-
-#. TRANSLATORS: Type of objects (for "Lists" in the search tool)
-#: src/gui/AstroCalcDialog.cpp:5589 src/gui/AstroCalcDialog.cpp:7985
-#: src/translations.h:55
-msgid "Sednoids"
-msgstr "Sednoidy"
-
-#: src/gui/AstroCalcDialog.cpp:5589
-#, qt-format
-msgid "Bright stars (<%1 mag)"
-msgstr "Jasné hvězdy (<%1 mag)"
-
-#: src/gui/AstroCalcDialog.cpp:5590
-#, qt-format
-msgid "Bright double stars (<%1 mag)"
-msgstr "Jasné dvojhvězdy (<%1 mag)"
-
-#: src/gui/AstroCalcDialog.cpp:5591
-#, qt-format
-msgid "Bright variable stars (<%1 mag)"
-msgstr "Jasné proměnné hvězdy (<%1 mag)"
-
-#: src/gui/AstroCalcDialog.cpp:5592
-#, qt-format
-msgid "Bright star clusters (<%1 mag)"
-msgstr "Jasné hvězdokupy (<%1 mag)"
-
-#: src/gui/AstroCalcDialog.cpp:5592
-#, qt-format
-msgid "Planetary nebulae (<%1 mag)"
-msgstr "Planetární mlhoviny (<%1 mag)"
-
-#: src/gui/AstroCalcDialog.cpp:5593
-#, qt-format
-msgid "Bright nebulae (<%1 mag)"
-msgstr "Jasné mlhoviny (<%1 mag)"
-
-#. TRANSLATORS: Type of objects (for "Lists" in the search tool)
-#: src/gui/AstroCalcDialog.cpp:5593 src/gui/AstroCalcDialog.cpp:7975
-#: src/translations.h:292 src/ui_viewDialog.h:4723
-#: src/ui_dsoColorsDialog.h:603
-msgid "Dark nebulae"
-msgstr "Temné mlhoviny"
-
-#: src/gui/AstroCalcDialog.cpp:5594
-#, qt-format
-msgid "Bright galaxies (<%1 mag)"
-msgstr "Jasné galaxie (<%1 mag)"
-
-#. TRANSLATORS: Type of stars (for "Lists" in the search tool)
-#: src/gui/AstroCalcDialog.cpp:5594 src/gui/AstroCalcDialog.cpp:7990
-#: src/translations.h:342 src/ui_dsoColorsDialog.h:636
-msgid "Symbiotic stars"
-msgstr "Symbiotické hvězdy"
-
-#. TRANSLATORS: Type of stars (for "Lists" in the search tool)
-#: src/gui/AstroCalcDialog.cpp:5595 src/gui/AstroCalcDialog.cpp:7991
-#: src/translations.h:344 src/ui_dsoColorsDialog.h:615
-msgid "Emission-line stars"
-msgstr "Hvězdy s emisními čarami"
-
-#. TRANSLATORS: Type of objects (for "Lists" in the search tool)
-#: src/gui/AstroCalcDialog.cpp:5595 src/gui/AstroCalcDialog.cpp:7996
-#: src/translations.h:57
-msgid "Interstellar objects"
-msgstr "Mezihvězdné objekty"
-
-#: src/gui/AstroCalcDialog.cpp:5596
-msgid "Planets and Sun"
-msgstr "Planety a Slunce"
-
-#: src/gui/AstroCalcDialog.cpp:5596
-msgid "Sun, planets and moons of observer's planet"
-msgstr "Slunce, planety a měsíce planety pozorovatele"
-
-#: src/gui/AstroCalcDialog.cpp:5597
-#, qt-format
-msgid "Bright Solar system objects (<%1 mag)"
-msgstr "Jasné objekty Sluneční soustavy (<%1 mag)"
-
-#: src/gui/AstroCalcDialog.cpp:5598
-msgid "Moons of first body"
-msgstr "Měsíce prvního tělesa"
-
-#. TRANSLATORS: Type of stars (for "Lists" in the search tool)
-#: src/gui/AstroCalcDialog.cpp:5599 src/gui/AstroCalcDialog.cpp:8008
-#: src/translations.h:429
-msgid "Bright carbon stars"
-msgstr "Jasné uhlíkové hvězdy"
-
-#. TRANSLATORS: Type of stars (for "Lists" in the search tool)
-#: src/gui/AstroCalcDialog.cpp:5599 src/gui/AstroCalcDialog.cpp:8009
-#: src/translations.h:431
-msgid "Bright barium stars"
-msgstr "Jasné baryové hvězdy"
-
-#: src/gui/AstroCalcDialog.cpp:5600
-msgid "Sun, planets and moons of first body and observer's planet"
-msgstr "Slunce, planety a měsíce prvního tělesa a planety pozorovatele"
-
-#: src/gui/AstroCalcDialog.cpp:5831
-msgid "Please select object to plot its graph 'Altitude vs. Time'."
-msgstr "Vyberte prosím objekt pro nakreslení grafu \"Výška během dne\"."
-
-#: src/gui/AstroCalcDialog.cpp:6062 src/gui/AstroCalcDialog.cpp:6076
-msgid "Magnitude vs. Time"
-msgstr "Magnituda vs. čas"
-
-#: src/gui/AstroCalcDialog.cpp:6063 src/gui/AstroCalcDialog.cpp:6077
-msgid "Phase vs. Time"
-msgstr "Fáze vs. čas"
-
-#: src/gui/AstroCalcDialog.cpp:6064 src/gui/AstroCalcDialog.cpp:6078
-msgid "Distance vs. Time"
-msgstr "Vzdálenost vs. čas"
-
-#: src/gui/AstroCalcDialog.cpp:6065 src/gui/AstroCalcDialog.cpp:6079
-msgid "Elongation vs. Time"
-msgstr "Elongace vs. čas"
-
-#: src/gui/AstroCalcDialog.cpp:6066 src/gui/AstroCalcDialog.cpp:6080
-msgid "Angular size vs. Time"
-msgstr "Úhlová velikost vs. čas"
-
-#: src/gui/AstroCalcDialog.cpp:6067 src/gui/AstroCalcDialog.cpp:6081
-msgid "Phase angle vs. Time"
-msgstr "Fázový úhel vs. čas"
-
-#. TRANSLATORS: The phrase "Heliocentric distance" may be long in some
-#. languages and you can short it to use in the drop-down list.
-#: src/gui/AstroCalcDialog.cpp:6069 src/gui/AstroCalcDialog.cpp:6083
-msgid "Heliocentric distance vs. Time"
-msgstr "Heliocentrická vzdálenost vs. čas"
-
-#. TRANSLATORS: The phrase "Transit altitude" may be long in some languages
-#. and you can short it to use in the drop-down list.
-#: src/gui/AstroCalcDialog.cpp:6071 src/gui/AstroCalcDialog.cpp:6085
-msgid "Transit altitude vs. Time"
-msgstr "Výška při kulminaci vs. čas"
-
-#. TRANSLATORS: The phrase "Right ascension" may be long in some languages and
-#. you can short it to use in the drop-down list.
-#: src/gui/AstroCalcDialog.cpp:6073 src/gui/AstroCalcDialog.cpp:6087
-msgid "Right ascension vs. Time"
-msgstr "Rektascenze vs. čas"
-
-#: src/gui/AstroCalcDialog.cpp:6074 src/gui/AstroCalcDialog.cpp:6088
-msgid "Declination vs. Time"
-msgstr "Deklinace vs. čas"
-
 #. TRANSLATORS: hours.
 #. TRANSLATORS: duration in hours
 #. TRANSLATORS: hours.
-#: src/gui/AstroCalcDialog.cpp:6130 src/gui/AstroCalcChart.cpp:446
-#: src/gui/AstroCalcChart.cpp:472
+#: src/gui/AstroCalcDialog.cpp:152 src/gui/AstroCalcDialog.cpp:453
+#: src/gui/AstroCalcChart.cpp:446 src/gui/AstroCalcChart.cpp:472
 #: plugins/Satellites/src/gui/SatellitesDialog.cpp:900
 #: plugins/Satellites/src/gui/SatellitesDialog.cpp:1194
 #: plugins/Supernovae/src/gui/SupernovaeDialog.cpp:173
@@ -10141,7 +8937,1223 @@ msgctxt "time"
 msgid "h"
 msgstr "h"
 
-#: src/gui/AstroCalcDialog.cpp:6226
+#: src/gui/AstroCalcDialog.cpp:641 src/gui/AstroCalcDialog.cpp:642
+#: src/gui/AstroCalcDialog.cpp:643 src/gui/AstroCalcDialog.cpp:644
+#: plugins/MeteorShowers/src/gui/MSSearchDialog.cpp:85
+msgid "Valid range years:"
+msgstr "Platný rozsah roků:"
+
+#: src/gui/AstroCalcDialog.cpp:645 src/gui/AstroCalcDialog.cpp:1993
+#: plugins/Satellites/src/gui/SatellitesDialog.cpp:1186
+#: plugins/Satellites/src/gui/SatellitesFilterDialog.cpp:136
+#: plugins/Planes/src/gui/PlanesDialog.cpp:64
+msgid "Valid range"
+msgstr "Platný rozsah"
+
+#: src/gui/AstroCalcDialog.cpp:646
+msgid ""
+"This is a tolerance for the angular distance for conjunctions and "
+"oppositions from 0 and 180 degrees respectively."
+msgstr ""
+"Toto je tolerance pro úhlové vzdálenosti pro konjunkce a opozice, tj. buď "
+"odchylka od 0 stupňů pro konjunkce, nebo odchylka od 180 stupňů pro opozice."
+
+#: src/gui/AstroCalcDialog.cpp:647
+msgid "Valid range magnitudes:"
+msgstr "Platný rozsah magnitud:"
+
+#: src/gui/AstroCalcDialog.cpp:675
+msgid "Images"
+msgstr "Obrázky"
+
+#: src/gui/AstroCalcDialog.cpp:677
+msgid "Save graph"
+msgstr "Uložit graf"
+
+#: src/gui/AstroCalcDialog.cpp:860
+msgid "Please select object to plot its graph 'Azimuth vs. Time'."
+msgstr "Vyberte prosím objekt pro nakreslení grafu \"Azimut během dne\"."
+
+#. TRANSLATORS: name of object
+#: src/gui/AstroCalcDialog.cpp:891 src/gui/AstroCalcDialog.cpp:995
+#: src/gui/AstroCalcDialog.cpp:1807 src/gui/AstroCalcDialog.cpp:2478
+#: src/gui/AstroCalcDialog.cpp:8087 src/ui_configurationDialog.h:2469
+#: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:541
+#: plugins/TelescopeControl/src/gui/StoredPointsDialog.cpp:103
+#: plugins/Exoplanets/src/Exoplanet.cpp:360
+#: plugins/MeteorShowers/src/gui/MSSearchDialog.cpp:182
+msgid "Name"
+msgstr "Název"
+
+#. TRANSLATORS: right ascension
+#: src/gui/AstroCalcDialog.cpp:902 src/gui/AstroCalcDialog.cpp:1819
+msgid "RA (J2000)"
+msgstr "RA (J2000)"
+
+#. TRANSLATORS: polar distance
+#: src/gui/AstroCalcDialog.cpp:906 src/gui/AstroCalcDialog.cpp:1823
+msgid "PD (J2000)"
+msgstr "Pol.vzd. (J2000)"
+
+#. TRANSLATORS: declination
+#: src/gui/AstroCalcDialog.cpp:911 src/gui/AstroCalcDialog.cpp:1828
+msgid "Dec (J2000)"
+msgstr "DE (J2000)"
+
+#. TRANSLATORS: opacity
+#: src/gui/AstroCalcDialog.cpp:917 src/gui/AstroCalcDialog.cpp:8096
+msgid "Opac."
+msgstr "Opac."
+
+#. TRANSLATORS: magnitude
+#: src/gui/AstroCalcDialog.cpp:922 src/gui/AstroCalcDialog.cpp:1832
+#: src/gui/AstroCalcDialog.cpp:2485 src/gui/AstroCalcDialog.cpp:8091
+#: plugins/Exoplanets/src/gui/ExoplanetsDialog.cpp:186
+msgid "Mag."
+msgstr "Mag."
+
+#. TRANSLATORS: angular size, arc-seconds
+#. TRANSLATORS: angular size, arc-minutes
+#: src/gui/AstroCalcDialog.cpp:927 src/gui/AstroCalcDialog.cpp:932
+msgid "A.S."
+msgstr "úhl. vel."
+
+#. TRANSLATORS: separation, arc-seconds
+#. TRANSLATORS: separation
+#: src/gui/AstroCalcDialog.cpp:938 src/gui/AstroCalcDialog.cpp:8106
+msgid "Sep."
+msgstr "Úhl. vzd."
+
+#. TRANSLATORS: period, days
+#: src/gui/AstroCalcDialog.cpp:943
+msgid "Per."
+msgstr "Per."
+
+#: src/gui/AstroCalcDialog.cpp:943
+msgctxt "days"
+msgid "d"
+msgstr "d"
+
+#. TRANSLATORS: distance, AU
+#: src/gui/AstroCalcDialog.cpp:948 src/gui/AstroCalcDialog.cpp:1836
+msgid "Dist."
+msgstr "Vzdál."
+
+#. TRANSLATORS: proper motion, arc-second per year
+#: src/gui/AstroCalcDialog.cpp:953
+msgid "P.M."
+msgstr "vl. poh."
+
+#: src/gui/AstroCalcDialog.cpp:953
+msgctxt "arc-second per year"
+msgid "\"/yr"
+msgstr "\"/rok"
+
+#. TRANSLATORS: surface brightness
+#: src/gui/AstroCalcDialog.cpp:958
+msgid "S.B."
+msgstr "pl. jas"
+
+#. TRANSLATORS: elevation
+#: src/gui/AstroCalcDialog.cpp:963 src/gui/AstroCalcDialog.cpp:8101
+msgid "Elev."
+msgstr "Výška"
+
+#. TRANSLATORS: elongation
+#: src/gui/AstroCalcDialog.cpp:965 src/gui/AstroCalcDialog.cpp:1838
+msgid "Elong."
+msgstr "Elong."
+
+#: src/gui/AstroCalcDialog.cpp:996
+msgid "Symbol"
+msgstr "Symbol"
+
+#: src/gui/AstroCalcDialog.cpp:1070 src/ui_viewDialog.h:4370
+msgid "Solar system objects"
+msgstr "Objekty Sluneční soustavy"
+
+#: src/gui/AstroCalcDialog.cpp:1071
+msgid "Solar system objects: comets"
+msgstr "Objekty Sluneční soustavy: komety"
+
+#: src/gui/AstroCalcDialog.cpp:1072 src/gui/AstroCalcDialog.cpp:5602
+msgid "Solar system objects: minor bodies"
+msgstr "Objekty Sluneční soustavy: malá tělesa"
+
+#: src/gui/AstroCalcDialog.cpp:1073
+msgid "Solar system objects: planets"
+msgstr "Objekty Sluneční soustavy: planety"
+
+#: src/gui/AstroCalcDialog.cpp:1074
+msgid "Almanac: Sun, Moon and naked-eye planets"
+msgstr "Almanach: Slunce, Měsíc a planety viditelné pouhým okem"
+
+#: src/gui/AstroCalcDialog.cpp:1137
+msgid "Elevation of object at moment of upper culmination"
+msgstr "Výška objektu v okamžiku horní kulminace"
+
+#: src/gui/AstroCalcDialog.cpp:1140
+msgid "Angular distance from the Sun at the moment of computation of position"
+msgstr "Úhlová vzdálenost od Slunce v okamžiku výpočtu polohy"
+
+#: src/gui/AstroCalcDialog.cpp:1160 src/gui/AstroCalcDialog.cpp:1604
+#, qt-format
+msgid "Positions on %1"
+msgstr "Pozice na %1"
+
+#: src/gui/AstroCalcDialog.cpp:1189
+msgid "Average angular size"
+msgstr "Průměrná úhlová velikost"
+
+#: src/gui/AstroCalcDialog.cpp:1259 src/gui/AstroCalcDialog.cpp:2000
+msgid "Planetocentric distance"
+msgstr "Planetocentrická vzdálenost"
+
+#: src/gui/AstroCalcDialog.cpp:1261 src/gui/AstroCalcDialog.cpp:2000
+msgid "Topocentric distance"
+msgstr "Topocentrická vzdálenost"
+
+#: src/gui/AstroCalcDialog.cpp:1264
+msgid "Angular size (with rings, if any)"
+msgstr "Úhlová velikost (včetně případných prstenců)"
+
+#: src/gui/AstroCalcDialog.cpp:1498 src/gui/AstroCalcDialog.cpp:1754
+msgid "Save celestial positions of objects as..."
+msgstr "Uložit nebeské souřadnice objektu jako..."
+
+#: src/gui/AstroCalcDialog.cpp:1502
+msgid "Celestial positions of objects"
+msgstr "Nebeské souřadnice objektu"
+
+#: src/gui/AstroCalcDialog.cpp:1544
+msgid "Unnamed star"
+msgstr "Nepojmenovaná hvězda"
+
+#: src/gui/AstroCalcDialog.cpp:1563
+msgid "Distance from the Sun at the moment of computation of position"
+msgstr "Vzdálenost od Slunce v okamžiku výpočtu polohy"
+
+#: src/gui/AstroCalcDialog.cpp:1758 src/ui_astroCalcDialog.h:2475
+msgid "Heliocentric ecliptic positions of the major planets"
+msgstr "Heliocentrické ekliptikální polohy planet"
+
+#: src/gui/AstroCalcDialog.cpp:1758 src/ui_viewDialog.h:4499
+#: src/ui_astroCalcDialog.h:2484
+msgid "Major planets"
+msgstr "Planety"
+
+#. TRANSLATORS: phase
+#: src/gui/AstroCalcDialog.cpp:1834 src/gui/AstroCalcChart.cpp:100
+#: src/gui/AstroCalcChart.cpp:110 src/gui/AstroCalcChart.cpp:444
+#: src/gui/AstroCalcChart.cpp:470
+msgid "Phase"
+msgstr "Fáze"
+
+#: src/gui/AstroCalcDialog.cpp:1986
+msgid "Duration in minutes"
+msgstr "Doba trvání v minutách"
+
+#: src/gui/AstroCalcDialog.cpp:1987
+msgid "Duration in hours"
+msgstr "Doba trvání v hodinách"
+
+#: src/gui/AstroCalcDialog.cpp:1988
+msgid "Duration in days"
+msgstr "Doba trvání ve dnech"
+
+#: src/gui/AstroCalcDialog.cpp:1989
+msgid "Duration in weeks"
+msgstr "Doba trvání v týdnech"
+
+#: src/gui/AstroCalcDialog.cpp:1990 src/gui/AstroCalcDialog.cpp:1993
+#: src/ui_astroCalcDialog.h:2595 src/ui_astroCalcDialog.h:2615
+msgid "Duration in months"
+msgstr "Doba trvání v měsících"
+
+#: src/gui/AstroCalcDialog.cpp:1991 src/ui_astroCalcDialog.h:2753
+msgid "Duration in years"
+msgstr "Doba trvání v rocích"
+
+#: src/gui/AstroCalcDialog.cpp:2460
+msgid "Save calculated ephemeris as..."
+msgstr "Uložit spočítanou efemeridu jako..."
+
+#: src/gui/AstroCalcDialog.cpp:2464 src/ui_astroCalcDialog.h:2428
+msgid "Ephemeris"
+msgstr "Efemerida"
+
+#: src/gui/AstroCalcDialog.cpp:2486 src/gui/AstroCalcDialog.cpp:6272
+msgid "Solar Elongation"
+msgstr "Solární elongace"
+
+#: src/gui/AstroCalcDialog.cpp:2487 src/gui/AstroCalcDialog.cpp:6273
+#: src/gui/AstroCalcChart.cpp:113 src/ui_astroCalcDialog.h:2678
+msgid "Lunar Elongation"
+msgstr "Lunární elongace"
+
+#: src/gui/AstroCalcDialog.cpp:2629
+msgid "Altitude of celestial object at transit"
+msgstr "Výška nebeského tělesa v okamžiku kulminace"
+
+#: src/gui/AstroCalcDialog.cpp:2633
+msgid "Magnitude of celestial object at transit"
+msgstr "Magnituda nebeského tělesa v okamžiku kulminace"
+
+#: src/gui/AstroCalcDialog.cpp:2636
+msgid "Celestial object's angular distance from the Sun at transit"
+msgstr "Úhlová vzdálenost nebeského tělesa od Slunce v okamžiku kulminace"
+
+#: src/gui/AstroCalcDialog.cpp:2639
+msgid "Celestial object's angular distance from the Moon at transit"
+msgstr "Úhlová vzdálenost nebeského tělesa od Měsíce v okamžiku kulminace"
+
+#: src/gui/AstroCalcDialog.cpp:2720
+msgid "Save calculated data as..."
+msgstr "Uložit spočítaná data jako..."
+
+#: src/gui/AstroCalcDialog.cpp:2724 src/ui_configurationDialog.h:2580
+#: src/ui_astroCalcDialog.h:2432
+msgid "Risings, Transits, and Settings"
+msgstr "Východy, kulminace a západy"
+
+#: src/gui/AstroCalcDialog.cpp:2731 src/gui/AstroCalcDialog.cpp:3345
+#: plugins/TimeNavigator/src/ui_timeNavigatorDialog.h:1163
+msgid "Saros"
+msgstr "Saros"
+
+#. TRANSLATORS: The name of column in AstroCalc/Eclipses tool
+#: src/gui/AstroCalcDialog.cpp:2735
+msgctxt "column name"
+msgid "Penumbral eclipse magnitude"
+msgstr "Velikost polostínového zatmění"
+
+#. TRANSLATORS: The name of column in AstroCalc/Eclipses tool
+#: src/gui/AstroCalcDialog.cpp:2737
+msgctxt "column name"
+msgid "Umbral eclipse magnitude"
+msgstr "Velikost stínového zatmění"
+
+#. TRANSLATORS: Visibility conditions; the name of column in
+#. AstroCalc/Eclipses tool
+#: src/gui/AstroCalcDialog.cpp:2739
+msgctxt "column name"
+msgid "Vis. Cond."
+msgstr "Pozor. podm."
+
+#. TRANSLATORS: The name of column in AstroCalc/Eclipses tool
+#: src/gui/AstroCalcDialog.cpp:2755 src/gui/AstroCalcDialog.cpp:3374
+msgctxt "column name"
+msgid "Circumstances"
+msgstr "Okolnosti"
+
+#. TRANSLATORS: The name of column in AstroCalc/Eclipses tool
+#: src/gui/AstroCalcDialog.cpp:2762
+msgctxt "column name"
+msgid "Position Angle"
+msgstr "Poziční úhel"
+
+#. TRANSLATORS: The name of column in AstroCalc/Eclipses tool
+#: src/gui/AstroCalcDialog.cpp:2764
+msgctxt "column name"
+msgid "Axis Distance"
+msgstr "Vzdálenost osy"
+
+#: src/gui/AstroCalcDialog.cpp:2978 src/gui/AstroCalcDialog.cpp:3607
+#: src/gui/AstroCalcDialog.cpp:3629 src/gui/AstroCalcDialog.cpp:3984
+#: src/gui/AstroCalcDialog.cpp:4286 src/gui/AstroCalcDialog.cpp:4315
+msgctxt "eclipse type"
+msgid "Total"
+msgstr "Úplné"
+
+#: src/gui/AstroCalcDialog.cpp:2984 src/gui/AstroCalcDialog.cpp:3619
+#: src/gui/AstroCalcDialog.cpp:3998 src/gui/AstroCalcDialog.cpp:4275
+#: src/gui/AstroCalcDialog.cpp:4294
+msgctxt "eclipse type"
+msgid "Partial"
+msgstr "Částečné"
+
+#: src/gui/AstroCalcDialog.cpp:2990
+msgctxt "eclipse type"
+msgid "Penumbral"
+msgstr "Polostínové"
+
+#: src/gui/AstroCalcDialog.cpp:3003
+msgctxt "visibility conditions"
+msgid "Perfect"
+msgstr "Dokonalé"
+
+#: src/gui/AstroCalcDialog.cpp:3004
+msgid "Perfect visibility conditions for current location"
+msgstr "Dokonalé pozorovací podmínky pro aktuální polohu"
+
+#: src/gui/AstroCalcDialog.cpp:3008
+msgctxt "visibility conditions"
+msgid "Good"
+msgstr "Dobré"
+
+#: src/gui/AstroCalcDialog.cpp:3009
+msgid "Good visibility conditions for current location"
+msgstr "Dobré pozorovací podmínky pro aktuální polohu"
+
+#: src/gui/AstroCalcDialog.cpp:3013
+msgctxt "visibility conditions"
+msgid "Bad"
+msgstr "Špatné"
+
+#: src/gui/AstroCalcDialog.cpp:3014
+msgid "Bad visibility conditions for current location"
+msgstr "Špatné pozorovací podmínky pro aktuální polohu"
+
+#. TRANSLATORS: Not obs. = Not observable
+#: src/gui/AstroCalcDialog.cpp:3022
+msgctxt "visibility conditions"
+msgid "Not obs."
+msgstr "Nepozorov."
+
+#: src/gui/AstroCalcDialog.cpp:3023
+msgid "Not observable eclipse"
+msgstr "Nepozorovatelné zatmění"
+
+#: src/gui/AstroCalcDialog.cpp:3028
+msgctxt "visibility conditions"
+msgid "Invisible"
+msgstr "Neviditelné"
+
+#: src/gui/AstroCalcDialog.cpp:3029
+msgid "The greatest eclipse is invisible in current location"
+msgstr "Největší zatmění není viditelné pro aktuální polohu"
+
+#: src/gui/AstroCalcDialog.cpp:3067 src/gui/AstroCalcDialog.cpp:3718
+msgid ""
+"Saros series number of eclipse (each eclipse in a Saros is separated by an "
+"interval of 18 years 11.3 days)"
+msgstr ""
+"Číslo zatmění v sérii Saros (mezi zatměními v řadě Saros je interval 18 let "
+"a 11,3 dne)"
+
+#: src/gui/AstroCalcDialog.cpp:3071
+msgid ""
+"Penumbral magnitude is the fraction of the Moon's diameter immersed in the "
+"penumbra"
+msgstr ""
+"Velikost polostínového zatmění je rovna zlomku měsíčního průměru vnořeného "
+"do polostínu"
+
+#: src/gui/AstroCalcDialog.cpp:3074
+msgid ""
+"Umbral magnitude is the fraction of the Moon's diameter immersed in the "
+"umbra"
+msgstr ""
+"Velikost stínového zatmění je rovna zlomku měsíčního průměru vnořeného do "
+"stínu"
+
+#: src/gui/AstroCalcDialog.cpp:3189
+msgid "Moon enters penumbra"
+msgstr "Měsíc vstupuje do polostínu"
+
+#: src/gui/AstroCalcDialog.cpp:3197
+msgid "Moon enters umbra"
+msgstr "Měsíc vstupuje do stínu"
+
+#: src/gui/AstroCalcDialog.cpp:3205
+msgid "Total eclipse begins"
+msgstr "Úplné zatmění začíná"
+
+#: src/gui/AstroCalcDialog.cpp:3223
+msgid "Total eclipse ends"
+msgstr "Úplné zatmění končí"
+
+#: src/gui/AstroCalcDialog.cpp:3231
+msgid "Moon leaves umbra"
+msgstr "Měsíc opouští stín"
+
+#: src/gui/AstroCalcDialog.cpp:3239
+msgid "Moon leaves penumbra"
+msgstr "Měsíc opouští polostín"
+
+#: src/gui/AstroCalcDialog.cpp:3246 src/gui/AstroCalcDialog.cpp:4259
+msgid "Timing or eclipse phase"
+msgstr "Čas nebo fáze zatmění"
+
+#: src/gui/AstroCalcDialog.cpp:3267
+msgid "Geographic latitude where the Moon appears in the zenith"
+msgstr "Geografická šířka, na které se Měsíc jeví v zenitu"
+
+#: src/gui/AstroCalcDialog.cpp:3270
+msgid "Geographic longitude where the Moon appears in the zenith"
+msgstr "Geografická délka, na které se Měsíc jeví v zenitu"
+
+#: src/gui/AstroCalcDialog.cpp:3284
+msgid ""
+"Position angle of contact point with respect to center of the Moon measured "
+"counter-clockwise from celestial north"
+msgstr ""
+"Poziční úhel bodu kontaktu vzhledem ke středu Měsíce měřený proti směru "
+"hodinových ručiček od nebeského severu"
+
+#: src/gui/AstroCalcDialog.cpp:3287
+msgid ""
+"Geocentric angular distance of center of the Moon from the axis or center of"
+" the Earth's shadow"
+msgstr ""
+"Geocentrická úhlová vzdálenost středu Měsíce od osy nebo středu zemského "
+"stínu"
+
+#: src/gui/AstroCalcDialog.cpp:3325
+msgid "Save calculated lunar eclipses as..."
+msgstr "Uložit spočítaná měsíční zatmění jako..."
+
+#: src/gui/AstroCalcDialog.cpp:3329 src/ui_astroCalcDialog.h:2745
+msgid "Lunar Eclipses"
+msgstr "Zatmění Měsíce"
+
+#: src/gui/AstroCalcDialog.cpp:3329 src/gui/AstroCalcDialog.cpp:3338
+#: src/gui/AstroCalcDialog.cpp:4510 src/ui_astroCalcDialog.h:2731
+msgid ""
+"Note: Local circumstances for eclipses during thousands of years in the past"
+" and future are not reliable due to uncertainty in ΔT which is caused by "
+"fluctuations in Earth's rotation."
+msgstr ""
+"Poznámka: výpočty zatmění, která nastala před několika tisíci lety či "
+"nastanou za několik tisíc let, nejsou spolehlivé kvůli nejistotě v ΔT, která"
+" je způsobena nerovnoměrnou rotací Země."
+
+#: src/gui/AstroCalcDialog.cpp:3334
+msgid "Save lunar eclipse circumstances as..."
+msgstr "Uložit okolnosti měsíčního zatmění jako..."
+
+#: src/gui/AstroCalcDialog.cpp:3338
+msgid "Circumstances of Lunar Eclipse"
+msgstr "Okolnosti zatmění Měsíce"
+
+#. TRANSLATORS: The name of column in AstroCalc/Eclipses tool
+#: src/gui/AstroCalcDialog.cpp:3349
+msgctxt "column name"
+msgid "Eclipse Magnitude"
+msgstr "Velikost zatmění"
+
+#. TRANSLATORS: The name of column in AstroCalc/Eclipses tool
+#: src/gui/AstroCalcDialog.cpp:3351
+msgctxt "column name"
+msgid "Latitude"
+msgstr "Šířka"
+
+#. TRANSLATORS: The name of column in AstroCalc/Eclipses tool
+#: src/gui/AstroCalcDialog.cpp:3353
+msgctxt "column name"
+msgid "Longitude"
+msgstr "Délka"
+
+#. TRANSLATORS: The name of column in AstroCalc/Eclipses tool
+#: src/gui/AstroCalcDialog.cpp:3355
+msgctxt "column name"
+msgid "Altitude"
+msgstr "Výška"
+
+#. TRANSLATORS: The name of column in AstroCalc/Eclipses tool
+#: src/gui/AstroCalcDialog.cpp:3357 src/gui/AstroCalcDialog.cpp:3378
+msgctxt "column name"
+msgid "Path Width"
+msgstr "Šířka pásu"
+
+#. TRANSLATORS: The name of column in AstroCalc/Eclipses tool
+#: src/gui/AstroCalcDialog.cpp:3359 src/gui/AstroCalcDialog.cpp:3379
+msgctxt "column name"
+msgid "Central Duration"
+msgstr "Středová délka"
+
+#: src/gui/AstroCalcDialog.cpp:3506
+msgid "Location is changed! Go to back..."
+msgstr "Umístění se mění! Jděte zpět..."
+
+#: src/gui/AstroCalcDialog.cpp:3613 src/gui/AstroCalcDialog.cpp:3635
+#: src/gui/AstroCalcDialog.cpp:3649 src/gui/AstroCalcDialog.cpp:3991
+#: src/gui/AstroCalcDialog.cpp:4290 src/gui/AstroCalcDialog.cpp:4317
+msgctxt "eclipse type"
+msgid "Annular"
+msgstr "Prstencové"
+
+#: src/gui/AstroCalcDialog.cpp:3643
+msgctxt "eclipse type"
+msgid "Hybrid"
+msgstr "Hybridní"
+
+#: src/gui/AstroCalcDialog.cpp:3722
+msgid ""
+"Eclipse magnitude is the fraction of the Sun's diameter obscured by the Moon"
+msgstr "Velikost zatmění je rovna zlomku slunečního průměru zakrytého Měsícem"
+
+#: src/gui/AstroCalcDialog.cpp:3729
+msgid "Sun's altitude at greatest eclipse"
+msgstr "Výška Slunce při největším zatmění"
+
+#: src/gui/AstroCalcDialog.cpp:3732
+msgid "Width of the path of totality or annularity at greatest eclipse"
+msgstr "Šířka pásu totality nebo pásu annularity při největším zatmění"
+
+#: src/gui/AstroCalcDialog.cpp:3735
+msgid "Duration of total or annular phase at greatest eclipse"
+msgstr "Délka trvání úplného nebo prstencového zatmění při největším zatmění"
+
+#: src/gui/AstroCalcDialog.cpp:3766 src/gui/AstroCalcChart.cpp:381
+#: src/gui/ObsListDialog.cpp:301 src/ui_obsListDialog.h:412
+msgid "Date"
+msgstr "Datum"
+
+#: src/gui/AstroCalcDialog.cpp:3768 src/gui/AstroCalcDialog.cpp:4034
+#: src/gui/AstroCalcDialog.cpp:4234 src/ui_astroCalcDialog.h:2729
+msgid "Partial eclipse begins"
+msgstr "Částečné zatmění začíná"
+
+#: src/gui/AstroCalcDialog.cpp:3769 src/gui/AstroCalcDialog.cpp:4046
+#: src/gui/AstroCalcDialog.cpp:4239 src/ui_astroCalcDialog.h:2725
+msgid "Umbral total or annular eclipse begins"
+msgstr "Stínové úplné nebo prstencové zatmění začíná"
+
+#: src/gui/AstroCalcDialog.cpp:3772 src/gui/AstroCalcDialog.cpp:4061
+#: src/gui/AstroCalcDialog.cpp:4249 src/ui_astroCalcDialog.h:2730
+msgid "Umbral total or annular eclipse ends"
+msgstr "Stínové úplné nebo prstencové zatmění končí"
+
+#: src/gui/AstroCalcDialog.cpp:3773 src/gui/AstroCalcDialog.cpp:4070
+#: src/gui/AstroCalcDialog.cpp:4254 src/ui_astroCalcDialog.h:2727
+msgid "Partial eclipse ends"
+msgstr "Částečné zatmění končí"
+
+#. TRANSLATORS: The name of column in AstroCalc/Eclipses/Transits tool
+#: src/gui/AstroCalcDialog.cpp:3774 src/gui/AstroCalcDialog.cpp:4531
+msgctxt "column name"
+msgid "Duration"
+msgstr "Trvání"
+
+#: src/gui/AstroCalcDialog.cpp:4075
+msgid "Duration of total or annular eclipse"
+msgstr "Délka úplného nebo prstencového zatmění"
+
+#: src/gui/AstroCalcDialog.cpp:4264
+msgid "Geographic latitude of contact point"
+msgstr "Zeměpisná šířka bodu kontaktu"
+
+#: src/gui/AstroCalcDialog.cpp:4267
+msgid "Geographic longitude of contact point"
+msgstr "Zeměpisná délka bodu kontaktu"
+
+#: src/gui/AstroCalcDialog.cpp:4324
+msgid "Width of the path of totality or annularity"
+msgstr "Šířka pásu totality nebo pásu annularity"
+
+#: src/gui/AstroCalcDialog.cpp:4326
+msgid "Duration of total or annular phase"
+msgstr "Délka úplné nebo prstencové fáze zatmění"
+
+#: src/gui/AstroCalcDialog.cpp:4361 src/gui/AstroCalcDialog.cpp:4393
+msgid "Greatest eclipse’s point"
+msgstr "Bod největšího zatmění"
+
+#: src/gui/AstroCalcDialog.cpp:4361
+msgid "Eclipse’s contact point"
+msgstr "Kontaktní bod zatmění"
+
+#: src/gui/AstroCalcDialog.cpp:4371 src/gui/AstroCalcDialog.cpp:4506
+msgid "Save calculated solar eclipses as..."
+msgstr "Uložit spočítaná sluneční zatmění jako..."
+
+#: src/gui/AstroCalcDialog.cpp:4375 src/gui/AstroCalcDialog.cpp:4510
+msgid "Solar Eclipses"
+msgstr "Zatmění Slunce"
+
+#: src/gui/AstroCalcDialog.cpp:4375 src/gui/AstroCalcDialog.cpp:4384
+msgid ""
+"Note: Path of eclipses during thousands of years in the past and future are "
+"not reliable due to uncertainty in ΔT which is caused by fluctuations in "
+"Earth's rotation."
+msgstr ""
+"Poznámka: výpočty zatmění, která nastala před několika tisíci lety či "
+"nastanou za několik tisíc let, nejsou spolehlivé kvůli nejistotě v ΔT, která"
+" je způsobena nerovnoměrnou rotací Země."
+
+#: src/gui/AstroCalcDialog.cpp:4380
+msgid "Save solar eclipse circumstances as..."
+msgstr "Uložit okolnosti slunečního zatmění jako..."
+
+#: src/gui/AstroCalcDialog.cpp:4384
+msgid "Circumstances of Solar Eclipse"
+msgstr "Okolnosti zatmění Slunce"
+
+#: src/gui/AstroCalcDialog.cpp:4439
+msgid "Save map as..."
+msgstr "Uložit mapu jako..."
+
+#: src/gui/AstroCalcDialog.cpp:4441
+msgid "KML map (*.kml);;PNG equirectangular map (*.png)"
+msgstr "KML mapa (*.kml);;PNG pravoúhlá mapa (*.png)"
+
+#: src/gui/AstroCalcDialog.cpp:4450
+msgid "Failed to open output file"
+msgstr "Nepodařilo se otevřít výstupní soubor"
+
+#: src/gui/AstroCalcDialog.cpp:4451
+#, qt-format
+msgid "Failed to open output KML file: %1"
+msgstr "Nepodařilo se otevřít výstupní soubor KML: %1"
+
+#: src/gui/AstroCalcDialog.cpp:4467
+msgid "Failed to save image"
+msgstr "Obrázek se nepodařilo uložit"
+
+#: src/gui/AstroCalcDialog.cpp:4468
+msgid "Failed to save PNG map image"
+msgstr "Nepodařilo se uložit PNG obrázek mapy"
+
+#. TRANSLATORS: The name of column in AstroCalc/Eclipses/Transits tool
+#: src/gui/AstroCalcDialog.cpp:4517
+#: plugins/SkyCultureMaker/src/ui_scmSkyCultureDialog.h:1079
+msgid "Planet"
+msgstr "Planeta"
+
+#. TRANSLATORS: The name of column in AstroCalc/Eclipses/Transits tool
+#: src/gui/AstroCalcDialog.cpp:4519
+msgctxt "column name"
+msgid "Exterior Ingress"
+msgstr "Vnější vstup"
+
+#. TRANSLATORS: The name of column in AstroCalc/Eclipses/Transits tool
+#: src/gui/AstroCalcDialog.cpp:4521
+msgctxt "column name"
+msgid "Interior Ingress"
+msgstr "Vnitřní vstup"
+
+#. TRANSLATORS: The name of column in AstroCalc/Eclipses/Transits tool
+#: src/gui/AstroCalcDialog.cpp:4523
+msgctxt "column name"
+msgid "Mid-transit"
+msgstr "Střed přechodu"
+
+#. TRANSLATORS: The name of column in AstroCalc/Eclipses/Transits tool
+#: src/gui/AstroCalcDialog.cpp:4525
+msgctxt "column name"
+msgid "Angular Distance"
+msgstr "Úhlová vzdálenost"
+
+#. TRANSLATORS: The name of column in AstroCalc/Eclipses/Transits tool
+#: src/gui/AstroCalcDialog.cpp:4527
+msgctxt "column name"
+msgid "Interior Egress"
+msgstr "Vnitřní výstup"
+
+#. TRANSLATORS: The name of column in AstroCalc/Eclipses/Transits tool
+#: src/gui/AstroCalcDialog.cpp:4529
+msgctxt "column name"
+msgid "Exterior Egress"
+msgstr "Vnější výstup"
+
+#. TRANSLATORS: The name of column in AstroCalc/Eclipses/Transits tool
+#: src/gui/AstroCalcDialog.cpp:4533
+msgctxt "column name"
+msgid "Observable Duration"
+msgstr "Pozorovatelná délka"
+
+#: src/gui/AstroCalcDialog.cpp:4747
+#: plugins/ArchaeoLines/src/ArchaeoLines.cpp:1529
+#: plugins/TimeNavigator/src/gui/TimeNavigatorDialog.cpp:355
+msgid "Mercury"
+msgstr "Merkur"
+
+#: src/gui/AstroCalcDialog.cpp:4752
+#: plugins/ArchaeoLines/src/ArchaeoLines.cpp:1532
+#: plugins/TimeNavigator/src/gui/TimeNavigatorDialog.cpp:361
+msgid "Venus"
+msgstr "Venuše"
+
+#: src/gui/AstroCalcDialog.cpp:4971
+msgid ""
+"The time of first contact, the instant when the planet's disk is externally "
+"tangent to the Sun (transit begins)"
+msgstr ""
+"Čas prvního kontaktu, okamžik, kdy se disk planety dotkne zvnějšku okraje "
+"slunečního disku (přechod začíná)"
+
+#: src/gui/AstroCalcDialog.cpp:4986
+msgid ""
+"The time of second contact, the entire disk of the planet is internally "
+"tangent to the Sun"
+msgstr ""
+"Čas druhého kontaktu, kdy se disk planety zevnitř dotýká okraje slunečního "
+"disku"
+
+#: src/gui/AstroCalcDialog.cpp:5004
+msgid ""
+"The date and time of minimum angular distance of planet to Sun's center"
+msgstr "Datum a čas minimální úhlové vzdálenosti planety od středu Slunce"
+
+#: src/gui/AstroCalcDialog.cpp:5021
+msgid "Minimum angular distance of planet to Sun's center"
+msgstr "Nejmenší úhlová vzdálenost mezi planetou a středem slunečního disku"
+
+#: src/gui/AstroCalcDialog.cpp:5036
+msgid ""
+"The time of third contact, the planet reaches the opposite limb and is once "
+"again internally tangent to the Sun"
+msgstr ""
+"Čas třetího kontaktu, kdy se disk planety zevnitř dotkne opačného okraje "
+"slunečního disku"
+
+#: src/gui/AstroCalcDialog.cpp:5054
+msgid ""
+"The time of fourth contact, the planet's disk is externally tangent to the "
+"Sun (transit ends)"
+msgstr ""
+"Čas čtvrtého kontaktu, kdy se disk planety dotkne zvnějšku opačného okraje "
+"slunečního disku (přechod končí)"
+
+#: src/gui/AstroCalcDialog.cpp:5065
+msgid "Total duration of transit"
+msgstr "Celková doba trvání přechodu"
+
+#: src/gui/AstroCalcDialog.cpp:5116
+msgid "Observable duration of transit"
+msgstr "Pozorovatelná doba trvání přechodu"
+
+#: src/gui/AstroCalcDialog.cpp:5188
+msgid "Save calculated transits as..."
+msgstr "Uložit spočítané přechody jako..."
+
+#: src/gui/AstroCalcDialog.cpp:5192
+msgid "Transits across the Sun"
+msgstr "Přechody přes Slunce"
+
+#: src/gui/AstroCalcDialog.cpp:5192 src/ui_astroCalcDialog.h:2746
+msgid ""
+"Notes: Time in parentheses means the contact is invisible at current "
+"location. Transit times during thousands of years in the past and future are"
+" not reliable due to uncertainty in ΔT which is caused by fluctuations in "
+"Earth's rotation."
+msgstr ""
+"Poznámka: čas v závorkách znamená, že kontakt je neviditelný z aktuální "
+"polohy. Výpočty přechodů, které nastaly před několika tisíci lety či "
+"nastanou za několik tisíc let, nejsou spolehlivé kvůli nejistotě v ΔT, která"
+" je způsobena nerovnoměrnou rotací Země."
+
+#: src/gui/AstroCalcDialog.cpp:5394
+msgid "1 minute"
+msgstr "1 minuta"
+
+#: src/gui/AstroCalcDialog.cpp:5394
+msgid "10 minutes"
+msgstr "10 minut"
+
+#: src/gui/AstroCalcDialog.cpp:5394
+msgid "30 minutes"
+msgstr "30 minut"
+
+#: src/gui/AstroCalcDialog.cpp:5394
+msgid "1 hour"
+msgstr "1 hodina"
+
+#: src/gui/AstroCalcDialog.cpp:5394
+msgid "6 hours"
+msgstr "6 hodin"
+
+#: src/gui/AstroCalcDialog.cpp:5394
+msgid "12 hours"
+msgstr "12 hodin"
+
+#: src/gui/AstroCalcDialog.cpp:5395
+msgid "1 solar day"
+msgstr "1 sluneční den"
+
+#: src/gui/AstroCalcDialog.cpp:5395
+msgid "3 solar days"
+msgstr "3 sluneční dny"
+
+#: src/gui/AstroCalcDialog.cpp:5395
+msgid "5 solar days"
+msgstr "5 slunečních dnů"
+
+#: src/gui/AstroCalcDialog.cpp:5395
+msgid "10 solar days"
+msgstr "10 slunečních dnů"
+
+#: src/gui/AstroCalcDialog.cpp:5395
+msgid "15 solar days"
+msgstr "15 slunečních dnů"
+
+#: src/gui/AstroCalcDialog.cpp:5396
+msgid "30 solar days"
+msgstr "30 slunečních dnů"
+
+#: src/gui/AstroCalcDialog.cpp:5396
+msgid "60 solar days"
+msgstr "60 slunečních dnů"
+
+#: src/gui/AstroCalcDialog.cpp:5396
+msgid "100 solar days"
+msgstr "100 slunečních dnů"
+
+#: src/gui/AstroCalcDialog.cpp:5396
+msgid "500 solar days"
+msgstr "500 slunečních dnů"
+
+#: src/gui/AstroCalcDialog.cpp:5396
+msgid "1 sidereal day"
+msgstr "1 hvězdný den"
+
+#: src/gui/AstroCalcDialog.cpp:5397
+msgid "3 sidereal days"
+msgstr "3 hvězdné dny"
+
+#: src/gui/AstroCalcDialog.cpp:5397
+msgid "5 sidereal days"
+msgstr "5 hvězdných dní"
+
+#: src/gui/AstroCalcDialog.cpp:5397
+msgid "10 sidereal days"
+msgstr "10 hvězdných dní"
+
+#: src/gui/AstroCalcDialog.cpp:5397
+msgid "15 sidereal days"
+msgstr "15 hvězdných dní"
+
+#: src/gui/AstroCalcDialog.cpp:5398
+msgid "30 sidereal days"
+msgstr "30 hvězdných dní"
+
+#: src/gui/AstroCalcDialog.cpp:5398
+msgid "60 sidereal days"
+msgstr "60 hvězdných dní"
+
+#: src/gui/AstroCalcDialog.cpp:5398
+msgid "100 sidereal days"
+msgstr "100 hvězdných dní"
+
+#: src/gui/AstroCalcDialog.cpp:5398
+msgid "500 sidereal days"
+msgstr "500 hvězdných dní"
+
+#: src/gui/AstroCalcDialog.cpp:5399
+msgid "1 sidereal year"
+msgstr "1 siderický rok"
+
+#: src/gui/AstroCalcDialog.cpp:5399
+msgid "1 Julian day"
+msgstr "1 juliánský den"
+
+#: src/gui/AstroCalcDialog.cpp:5399
+msgid "5 Julian days"
+msgstr "5 juliánských dnů"
+
+#: src/gui/AstroCalcDialog.cpp:5399
+msgid "10 Julian days"
+msgstr "10 juliánských dnů"
+
+#: src/gui/AstroCalcDialog.cpp:5399
+msgid "15 Julian days"
+msgstr "15 juliánských dnů"
+
+#: src/gui/AstroCalcDialog.cpp:5400
+msgid "30 Julian days"
+msgstr "30 juliánských dnů"
+
+#: src/gui/AstroCalcDialog.cpp:5400
+msgid "60 Julian days"
+msgstr "60 juliánských dnů"
+
+#: src/gui/AstroCalcDialog.cpp:5400
+msgid "100 Julian days"
+msgstr "100 juliánských dnů"
+
+#: src/gui/AstroCalcDialog.cpp:5400
+msgid "1 Julian year"
+msgstr "1 juliánský rok"
+
+#: src/gui/AstroCalcDialog.cpp:5401
+msgid "1 Gaussian year"
+msgstr "1 Gaussův rok"
+
+#: src/gui/AstroCalcDialog.cpp:5401
+msgid "1 synodic month"
+msgstr "1 synodický měsíc"
+
+#: src/gui/AstroCalcDialog.cpp:5401
+msgid "1 draconic month"
+msgstr "1 drakonický měsíc"
+
+#: src/gui/AstroCalcDialog.cpp:5401
+msgid "1 mean tropical month"
+msgstr "1 střední tropický měsíc"
+
+#: src/gui/AstroCalcDialog.cpp:5402
+msgid "1 anomalistic month"
+msgstr "1 anomalistický měsíc"
+
+#: src/gui/AstroCalcDialog.cpp:5402
+msgid "1 anomalistic year"
+msgstr "1 anomalistický rok"
+
+#: src/gui/AstroCalcDialog.cpp:5402
+msgid "1 tritos"
+msgstr "1 tritos"
+
+#: src/gui/AstroCalcDialog.cpp:5402
+msgid "1 saros"
+msgstr "1 saros"
+
+#: src/gui/AstroCalcDialog.cpp:5402
+msgid "1 Metonic cycle"
+msgstr "1 Metonův cyklus"
+
+#: src/gui/AstroCalcDialog.cpp:5403
+msgid "1  inex"
+msgstr "1 inex"
+
+#: src/gui/AstroCalcDialog.cpp:5403
+msgid "custom interval"
+msgstr "uživatelský interval"
+
+#: src/gui/AstroCalcDialog.cpp:5403 src/ui_astroCalcCustomStepsDialog.h:251
+msgid "Sun at preset altitude"
+msgstr "Slunce na přednastavené výšce"
+
+#: src/gui/AstroCalcDialog.cpp:5403 src/ui_astroCalcCustomStepsDialog.h:254
+msgid "Opposition of planet"
+msgstr "Opozice planety"
+
+#: src/gui/AstroCalcDialog.cpp:5404 src/ui_astroCalcCustomStepsDialog.h:256
+msgid "Same azimuth and altitude"
+msgstr "Stejný azimut a výška"
+
+#: src/gui/AstroCalcDialog.cpp:5440
+msgctxt "time unit measurement"
+msgid "minutes"
+msgstr "minut"
+
+#: src/gui/AstroCalcDialog.cpp:5440
+msgctxt "time unit measurement"
+msgid "hours"
+msgstr "hodin"
+
+#: src/gui/AstroCalcDialog.cpp:5441
+msgctxt "time unit measurement"
+msgid "days"
+msgstr "dní"
+
+#: src/gui/AstroCalcDialog.cpp:5441
+msgctxt "time unit measurement"
+msgid "weeks"
+msgstr "týdnů"
+
+#: src/gui/AstroCalcDialog.cpp:5442
+msgctxt "time unit measurement"
+msgid "months"
+msgstr "měsíců"
+
+#: src/gui/AstroCalcDialog.cpp:5442
+msgctxt "time unit measurement"
+msgid "years"
+msgstr "roků"
+
+#: src/gui/AstroCalcDialog.cpp:5590
+msgid "Latest selected object"
+msgstr "Poslední vybraný objekt"
+
+#: src/gui/AstroCalcDialog.cpp:5590
+msgid "Solar system"
+msgstr "Sluneční soustava"
+
+#. TRANSLATORS: Type of objects (for "Lists" in the search tool)
+#: src/gui/AstroCalcDialog.cpp:5591 src/gui/AstroCalcDialog.cpp:7939
+#: src/translations.h:41
+#: plugins/SolarSystemEditor/src/ui_mpcImportWindow.h:480
+msgid "Asteroids"
+msgstr "Asteroidy"
+
+#. TRANSLATORS: Type of objects (for "Lists" in the search tool)
+#: src/gui/AstroCalcDialog.cpp:5591 src/gui/AstroCalcDialog.cpp:7941
+#: src/translations.h:45
+msgid "Plutinos"
+msgstr "Plutina"
+
+#. TRANSLATORS: Type of objects (for "Lists" in the search tool)
+#: src/gui/AstroCalcDialog.cpp:5591 src/gui/AstroCalcDialog.cpp:7940
+#: src/translations.h:39
+#: plugins/SolarSystemEditor/src/ui_mpcImportWindow.h:481
+msgid "Comets"
+msgstr "Komety"
+
+#. TRANSLATORS: Type of objects (for "Lists" in the search tool)
+#: src/gui/AstroCalcDialog.cpp:5591 src/gui/AstroCalcDialog.cpp:7942
+#: src/translations.h:47
+msgid "Dwarf planets"
+msgstr "Trpasličí planety"
+
+#. TRANSLATORS: Type of objects (for "Lists" in the search tool)
+#: src/gui/AstroCalcDialog.cpp:5592 src/gui/AstroCalcDialog.cpp:7943
+#: src/translations.h:49
+msgid "Cubewanos"
+msgstr "Cubewana"
+
+#. TRANSLATORS: Type of objects (for "Lists" in the search tool)
+#: src/gui/AstroCalcDialog.cpp:5592 src/gui/AstroCalcDialog.cpp:7944
+#: src/translations.h:51
+msgid "Scattered disc objects"
+msgstr "Objekty rozptýleného disku"
+
+#. TRANSLATORS: Type of objects (for "Lists" in the search tool)
+#: src/gui/AstroCalcDialog.cpp:5592 src/gui/AstroCalcDialog.cpp:7945
+#: src/translations.h:53
+msgid "Oort cloud objects"
+msgstr "Objekty Oortova mračna"
+
+#. TRANSLATORS: Type of objects (for "Lists" in the search tool)
+#: src/gui/AstroCalcDialog.cpp:5593 src/gui/AstroCalcDialog.cpp:7946
+#: src/translations.h:55
+msgid "Sednoids"
+msgstr "Sednoidy"
+
+#: src/gui/AstroCalcDialog.cpp:5593
+#, qt-format
+msgid "Bright stars (<%1 mag)"
+msgstr "Jasné hvězdy (<%1 mag)"
+
+#: src/gui/AstroCalcDialog.cpp:5594
+#, qt-format
+msgid "Bright double stars (<%1 mag)"
+msgstr "Jasné dvojhvězdy (<%1 mag)"
+
+#: src/gui/AstroCalcDialog.cpp:5595
+#, qt-format
+msgid "Bright variable stars (<%1 mag)"
+msgstr "Jasné proměnné hvězdy (<%1 mag)"
+
+#: src/gui/AstroCalcDialog.cpp:5596
+#, qt-format
+msgid "Bright star clusters (<%1 mag)"
+msgstr "Jasné hvězdokupy (<%1 mag)"
+
+#: src/gui/AstroCalcDialog.cpp:5596
+#, qt-format
+msgid "Planetary nebulae (<%1 mag)"
+msgstr "Planetární mlhoviny (<%1 mag)"
+
+#: src/gui/AstroCalcDialog.cpp:5597
+#, qt-format
+msgid "Bright nebulae (<%1 mag)"
+msgstr "Jasné mlhoviny (<%1 mag)"
+
+#. TRANSLATORS: Type of objects (for "Lists" in the search tool)
+#: src/gui/AstroCalcDialog.cpp:5597 src/gui/AstroCalcDialog.cpp:7936
+#: src/translations.h:292 src/ui_viewDialog.h:4723
+#: src/ui_dsoColorsDialog.h:603
+msgid "Dark nebulae"
+msgstr "Temné mlhoviny"
+
+#: src/gui/AstroCalcDialog.cpp:5598
+#, qt-format
+msgid "Bright galaxies (<%1 mag)"
+msgstr "Jasné galaxie (<%1 mag)"
+
+#. TRANSLATORS: Type of stars (for "Lists" in the search tool)
+#: src/gui/AstroCalcDialog.cpp:5598 src/gui/AstroCalcDialog.cpp:7951
+#: src/translations.h:342 src/ui_dsoColorsDialog.h:636
+msgid "Symbiotic stars"
+msgstr "Symbiotické hvězdy"
+
+#. TRANSLATORS: Type of stars (for "Lists" in the search tool)
+#: src/gui/AstroCalcDialog.cpp:5599 src/gui/AstroCalcDialog.cpp:7952
+#: src/translations.h:344 src/ui_dsoColorsDialog.h:615
+msgid "Emission-line stars"
+msgstr "Hvězdy s emisními čarami"
+
+#. TRANSLATORS: Type of objects (for "Lists" in the search tool)
+#: src/gui/AstroCalcDialog.cpp:5599 src/gui/AstroCalcDialog.cpp:7957
+#: src/translations.h:57
+msgid "Interstellar objects"
+msgstr "Mezihvězdné objekty"
+
+#: src/gui/AstroCalcDialog.cpp:5600
+msgid "Planets and Sun"
+msgstr "Planety a Slunce"
+
+#: src/gui/AstroCalcDialog.cpp:5600
+msgid "Sun, planets and moons of observer's planet"
+msgstr "Slunce, planety a měsíce planety pozorovatele"
+
+#: src/gui/AstroCalcDialog.cpp:5601
+#, qt-format
+msgid "Bright Solar system objects (<%1 mag)"
+msgstr "Jasné objekty Sluneční soustavy (<%1 mag)"
+
+#: src/gui/AstroCalcDialog.cpp:5602
+msgid "Moons of first body"
+msgstr "Měsíce prvního tělesa"
+
+#. TRANSLATORS: Type of stars (for "Lists" in the search tool)
+#: src/gui/AstroCalcDialog.cpp:5603 src/gui/AstroCalcDialog.cpp:7969
+#: src/translations.h:429
+msgid "Bright carbon stars"
+msgstr "Jasné uhlíkové hvězdy"
+
+#. TRANSLATORS: Type of stars (for "Lists" in the search tool)
+#: src/gui/AstroCalcDialog.cpp:5603 src/gui/AstroCalcDialog.cpp:7970
+#: src/translations.h:431
+msgid "Bright barium stars"
+msgstr "Jasné baryové hvězdy"
+
+#: src/gui/AstroCalcDialog.cpp:5604
+msgid "Sun, planets and moons of first body and observer's planet"
+msgstr "Slunce, planety a měsíce prvního tělesa a planety pozorovatele"
+
+#: src/gui/AstroCalcDialog.cpp:5835
+msgid "Please select object to plot its graph 'Altitude vs. Time'."
+msgstr "Vyberte prosím objekt pro nakreslení grafu \"Výška během dne\"."
+
+#: src/gui/AstroCalcDialog.cpp:6066 src/gui/AstroCalcDialog.cpp:6080
+msgid "Magnitude vs. Time"
+msgstr "Magnituda vs. čas"
+
+#: src/gui/AstroCalcDialog.cpp:6067 src/gui/AstroCalcDialog.cpp:6081
+msgid "Phase vs. Time"
+msgstr "Fáze vs. čas"
+
+#: src/gui/AstroCalcDialog.cpp:6068 src/gui/AstroCalcDialog.cpp:6082
+msgid "Distance vs. Time"
+msgstr "Vzdálenost vs. čas"
+
+#: src/gui/AstroCalcDialog.cpp:6069 src/gui/AstroCalcDialog.cpp:6083
+msgid "Elongation vs. Time"
+msgstr "Elongace vs. čas"
+
+#: src/gui/AstroCalcDialog.cpp:6070 src/gui/AstroCalcDialog.cpp:6084
+msgid "Angular size vs. Time"
+msgstr "Úhlová velikost vs. čas"
+
+#: src/gui/AstroCalcDialog.cpp:6071 src/gui/AstroCalcDialog.cpp:6085
+msgid "Phase angle vs. Time"
+msgstr "Fázový úhel vs. čas"
+
+#. TRANSLATORS: The phrase "Heliocentric distance" may be long in some
+#. languages and you can short it to use in the drop-down list.
+#: src/gui/AstroCalcDialog.cpp:6073 src/gui/AstroCalcDialog.cpp:6087
+msgid "Heliocentric distance vs. Time"
+msgstr "Heliocentrická vzdálenost vs. čas"
+
+#. TRANSLATORS: The phrase "Transit altitude" may be long in some languages
+#. and you can short it to use in the drop-down list.
+#: src/gui/AstroCalcDialog.cpp:6075 src/gui/AstroCalcDialog.cpp:6089
+msgid "Transit altitude vs. Time"
+msgstr "Výška při kulminaci vs. čas"
+
+#. TRANSLATORS: The phrase "Right ascension" may be long in some languages and
+#. you can short it to use in the drop-down list.
+#: src/gui/AstroCalcDialog.cpp:6077 src/gui/AstroCalcDialog.cpp:6091
+msgid "Right ascension vs. Time"
+msgstr "Rektascenze vs. čas"
+
+#: src/gui/AstroCalcDialog.cpp:6078 src/gui/AstroCalcDialog.cpp:6092
+msgid "Declination vs. Time"
+msgstr "Deklinace vs. čas"
+
+#: src/gui/AstroCalcDialog.cpp:6223
 msgid ""
 "Please select object to plot its 'Monthly Elevation' graph for the current "
 "year at selected time."
@@ -10149,81 +10161,81 @@ msgstr ""
 "Vyberte prosím objekt pro nakreslení grafu \"Výška během roku\" pro aktuální"
 " rok a vybraný čas."
 
-#: src/gui/AstroCalcDialog.cpp:6265
+#: src/gui/AstroCalcDialog.cpp:6262
 msgid "Phenomenon"
 msgstr "Úkaz"
 
-#: src/gui/AstroCalcDialog.cpp:6267
+#: src/gui/AstroCalcDialog.cpp:6264
 msgid "Object 1"
 msgstr "Objekt 1"
 
 #. TRANSLATORS: Magnitude of object 1
-#: src/gui/AstroCalcDialog.cpp:6269
+#: src/gui/AstroCalcDialog.cpp:6266
 msgid "Mag. 1"
 msgstr "Mag. 1"
 
-#: src/gui/AstroCalcDialog.cpp:6270
+#: src/gui/AstroCalcDialog.cpp:6267
 msgid "Object 2"
 msgstr "Objekt 2"
 
 #. TRANSLATORS: Magnitude of object 2
-#: src/gui/AstroCalcDialog.cpp:6272
+#: src/gui/AstroCalcDialog.cpp:6269
 msgid "Mag. 2"
 msgstr "Mag. 2"
 
-#: src/gui/AstroCalcDialog.cpp:6273
+#: src/gui/AstroCalcDialog.cpp:6270
 msgid "Separation"
 msgstr "Úhlová vzdálenost"
 
-#: src/gui/AstroCalcDialog.cpp:6274
+#: src/gui/AstroCalcDialog.cpp:6271
 msgid "Elevation"
 msgstr "Výška"
 
-#: src/gui/AstroCalcDialog.cpp:6634
+#: src/gui/AstroCalcDialog.cpp:6631
 msgid "Save calculated phenomena as..."
 msgstr "Uložit vypočítaný úkaz jako..."
 
-#: src/gui/AstroCalcDialog.cpp:6638 src/ui_astroCalcDialog.h:2433
+#: src/gui/AstroCalcDialog.cpp:6635 src/ui_astroCalcDialog.h:2435
 msgid "Phenomena"
 msgstr "Úkazy"
 
-#: src/gui/AstroCalcDialog.cpp:6655
+#: src/gui/AstroCalcDialog.cpp:6652
 msgid "Magnitude of first object"
 msgstr "Magnituda prvního objektu"
 
-#: src/gui/AstroCalcDialog.cpp:6658
+#: src/gui/AstroCalcDialog.cpp:6655
 msgid "Magnitude of second object"
 msgstr "Magnituda druhého objektu"
 
-#: src/gui/AstroCalcDialog.cpp:6664
+#: src/gui/AstroCalcDialog.cpp:6661
 msgid "Elevation of first object at moment of phenomena"
 msgstr "Výška prvního objektu v okamžiku úkazů"
 
-#: src/gui/AstroCalcDialog.cpp:6666 src/gui/AstroCalcDialog.cpp:6813
+#: src/gui/AstroCalcDialog.cpp:6663 src/gui/AstroCalcDialog.cpp:6810
 msgid "Angular distance from the Sun"
 msgstr "Úhlová vzdálenost od Slunce"
 
-#: src/gui/AstroCalcDialog.cpp:6669 src/gui/AstroCalcDialog.cpp:6814
+#: src/gui/AstroCalcDialog.cpp:6666 src/gui/AstroCalcDialog.cpp:6811
 msgid "Angular distance from the Moon"
 msgstr "Úhlová vzdálenost od Měsíce"
 
-#: src/gui/AstroCalcDialog.cpp:6687 src/gui/AstroCalcDialog.cpp:6866
-#: src/gui/AstroCalcDialog.cpp:6941
+#: src/gui/AstroCalcDialog.cpp:6684 src/gui/AstroCalcDialog.cpp:6863
+#: src/gui/AstroCalcDialog.cpp:6938
 msgid "Conjunction"
 msgstr "Konjunkce"
 
-#: src/gui/AstroCalcDialog.cpp:6696
+#: src/gui/AstroCalcDialog.cpp:6693
 msgid "Shadow transit"
 msgstr "Přechod stínu"
 
-#: src/gui/AstroCalcDialog.cpp:6699 src/gui/AstroCalcDialog.cpp:6706
-#: src/gui/AstroCalcDialog.cpp:6762 src/gui/AstroCalcDialog.cpp:6768
-#: src/gui/AstroCalcDialog.cpp:6953 src/gui/AstroCalcDialog.cpp:6969
-#: src/gui/AstroCalcDialog.cpp:6975
+#: src/gui/AstroCalcDialog.cpp:6696 src/gui/AstroCalcDialog.cpp:6703
+#: src/gui/AstroCalcDialog.cpp:6759 src/gui/AstroCalcDialog.cpp:6765
+#: src/gui/AstroCalcDialog.cpp:6950 src/gui/AstroCalcDialog.cpp:6966
+#: src/gui/AstroCalcDialog.cpp:6972
 msgid "Eclipse"
 msgstr "Zatmění"
 
-#: src/gui/AstroCalcDialog.cpp:6703 src/gui/AstroCalcDialog.cpp:6950
+#: src/gui/AstroCalcDialog.cpp:6700 src/gui/AstroCalcDialog.cpp:6947
 #: plugins/TimeNavigator/src/gui/TimeNavigatorDialog.cpp:368
 #: plugins/TimeNavigator/src/gui/TimeNavigatorDialog.cpp:372
 #: plugins/TimeNavigator/src/gui/TimeNavigatorDialog.cpp:376
@@ -10232,58 +10244,58 @@ msgstr "Zatmění"
 msgid "Opposition"
 msgstr "Opozice"
 
-#: src/gui/AstroCalcDialog.cpp:6715
+#: src/gui/AstroCalcDialog.cpp:6712
 #: plugins/TimeNavigator/src/gui/TimeNavigatorDialog.cpp:358
 #: plugins/TimeNavigator/src/gui/TimeNavigatorDialog.cpp:364
 msgid "Greatest eastern elongation"
 msgstr "Největší východní elongace"
 
-#: src/gui/AstroCalcDialog.cpp:6718
+#: src/gui/AstroCalcDialog.cpp:6715
 #: plugins/TimeNavigator/src/gui/TimeNavigatorDialog.cpp:359
 #: plugins/TimeNavigator/src/gui/TimeNavigatorDialog.cpp:365
 msgid "Greatest western elongation"
 msgstr "Největší západní elongace"
 
-#: src/gui/AstroCalcDialog.cpp:6725
+#: src/gui/AstroCalcDialog.cpp:6722
 msgid "Eastern quadrature"
 msgstr "Východní kvadratura"
 
-#: src/gui/AstroCalcDialog.cpp:6728
+#: src/gui/AstroCalcDialog.cpp:6725
 msgid "Western quadrature"
 msgstr "Západní kvadratura"
 
 #. TRANSLATORS: The planet are stand still in the equatorial coordinates
-#: src/gui/AstroCalcDialog.cpp:6735
+#: src/gui/AstroCalcDialog.cpp:6732
 msgid "Stationary (begin retrograde motion)"
 msgstr "Stacionární (začíná se pohybovat retrográdně)"
 
 #. TRANSLATORS: The planet are stand still in the equatorial coordinates
-#: src/gui/AstroCalcDialog.cpp:6740
+#: src/gui/AstroCalcDialog.cpp:6737
 msgid "Stationary (begin prograde motion)"
 msgstr "Stacionární (začíná se pohybovat prográdně)"
 
-#: src/gui/AstroCalcDialog.cpp:6746
+#: src/gui/AstroCalcDialog.cpp:6743
 #: plugins/TimeNavigator/src/gui/TimeNavigatorDialog.cpp:396
 msgid "Perihelion"
 msgstr "Perihélium"
 
-#: src/gui/AstroCalcDialog.cpp:6748
+#: src/gui/AstroCalcDialog.cpp:6745
 #: plugins/TimeNavigator/src/gui/TimeNavigatorDialog.cpp:397
 msgid "Aphelion"
 msgstr "Afélium"
 
-#: src/gui/AstroCalcDialog.cpp:6755 src/gui/AstroCalcDialog.cpp:6962
+#: src/gui/AstroCalcDialog.cpp:6752 src/gui/AstroCalcDialog.cpp:6959
 msgctxt "passage of a celestial body in front of another"
 msgid "Transit"
 msgstr "Přechod"
 
-#: src/gui/AstroCalcDialog.cpp:6758 src/gui/AstroCalcDialog.cpp:6871
-#: src/gui/AstroCalcDialog.cpp:6965
+#: src/gui/AstroCalcDialog.cpp:6755 src/gui/AstroCalcDialog.cpp:6868
+#: src/gui/AstroCalcDialog.cpp:6962
 msgid "Occultation"
 msgstr "Zákryt"
 
-#: src/gui/AstroCalcDialog.cpp:6778 src/gui/AstroCalcDialog.cpp:6780
-#: src/gui/AstroCalcDialog.cpp:6988 src/gui/AstroCalcDialog.cpp:6990
+#: src/gui/AstroCalcDialog.cpp:6775 src/gui/AstroCalcDialog.cpp:6777
+#: src/gui/AstroCalcDialog.cpp:6985 src/gui/AstroCalcDialog.cpp:6987
 #: plugins/TimeNavigator/src/gui/TimeNavigatorDialog.cpp:357
 #: plugins/TimeNavigator/src/gui/TimeNavigatorDialog.cpp:363
 #: plugins/TimeNavigator/src/gui/TimeNavigatorDialog.cpp:369
@@ -10294,268 +10306,268 @@ msgstr "Zákryt"
 msgid "Superior conjunction"
 msgstr "Horní konjunkce"
 
-#: src/gui/AstroCalcDialog.cpp:6778 src/gui/AstroCalcDialog.cpp:6780
-#: src/gui/AstroCalcDialog.cpp:6988 src/gui/AstroCalcDialog.cpp:6990
+#: src/gui/AstroCalcDialog.cpp:6775 src/gui/AstroCalcDialog.cpp:6777
+#: src/gui/AstroCalcDialog.cpp:6985 src/gui/AstroCalcDialog.cpp:6987
 #: plugins/TimeNavigator/src/gui/TimeNavigatorDialog.cpp:356
 #: plugins/TimeNavigator/src/gui/TimeNavigatorDialog.cpp:362
 msgid "Inferior conjunction"
 msgstr "Dolní konjunkce"
 
-#: src/gui/AstroCalcDialog.cpp:6817
+#: src/gui/AstroCalcDialog.cpp:6814
 msgid "Angular distance from the Sun for second object"
 msgstr "Úhlová vzdálenost od Slunce pro druhý objekt"
 
-#: src/gui/AstroCalcDialog.cpp:6818
+#: src/gui/AstroCalcDialog.cpp:6815
 msgid "Angular distance from the Moon for second object"
 msgstr "Úhlová vzdálenost od Měsíce pro druhý objekt"
 
-#: src/gui/AstroCalcDialog.cpp:7829 src/gui/AstroCalcDialog.cpp:7834
-#: src/ui_astroCalcDialog.h:2752
+#: src/gui/AstroCalcDialog.cpp:7790 src/gui/AstroCalcDialog.cpp:7795
+#: src/ui_astroCalcDialog.h:2756
 msgid "Table of solar eclipses"
 msgstr "Tabulka zatmění Slunce"
 
-#: src/gui/AstroCalcDialog.cpp:7830
+#: src/gui/AstroCalcDialog.cpp:7791
 msgid "Table of solar eclipses visible in current location"
 msgstr "Tabulka zatmění Slunce viditelných pro aktuální polohu"
 
-#: src/gui/AstroCalcDialog.cpp:7831
+#: src/gui/AstroCalcDialog.cpp:7792
 msgid "Table of lunar eclipses"
 msgstr "Tabulka zatmění Měsíce"
 
-#: src/gui/AstroCalcDialog.cpp:7832
+#: src/gui/AstroCalcDialog.cpp:7793
 msgid "Transits of Mercury and Venus across the Sun"
 msgstr "Přechody Merkura a Venuše přes Slunce"
 
-#: src/gui/AstroCalcDialog.cpp:7950
+#: src/gui/AstroCalcDialog.cpp:7911
 msgctxt "Celestial object is observed..."
 msgid "In the Evening"
 msgstr "Během večera"
 
-#: src/gui/AstroCalcDialog.cpp:7951
+#: src/gui/AstroCalcDialog.cpp:7912
 msgctxt "Celestial object is observed..."
 msgid "In the Morning"
 msgstr "Během rána"
 
-#: src/gui/AstroCalcDialog.cpp:7952
+#: src/gui/AstroCalcDialog.cpp:7913
 msgctxt "Celestial object is observed..."
 msgid "Around Midnight"
 msgstr "Okolo půlnoci"
 
-#: src/gui/AstroCalcDialog.cpp:7953
+#: src/gui/AstroCalcDialog.cpp:7914
 msgctxt "Celestial object is observed..."
 msgid "In Any Time of the Night"
 msgstr "Kdykoli v noci"
 
-#: src/gui/AstroCalcDialog.cpp:7973
+#: src/gui/AstroCalcDialog.cpp:7934
 msgid "Bright stars"
 msgstr "Jasné hvězdy"
 
-#: src/gui/AstroCalcDialog.cpp:7974 src/ui_viewDialog.h:4722
+#: src/gui/AstroCalcDialog.cpp:7935 src/ui_viewDialog.h:4722
 msgid "Bright nebulae"
 msgstr "Jasné mlhoviny"
 
-#: src/gui/AstroCalcDialog.cpp:7976 src/ui_viewDialog.h:4726
+#: src/gui/AstroCalcDialog.cpp:7937 src/ui_viewDialog.h:4726
 #: src/ui_dsoColorsDialog.h:543
 msgid "Galaxies"
 msgstr "Galaxie"
 
 #. TRANSLATORS: Type of objects (for "Lists" in the search tool)
-#: src/gui/AstroCalcDialog.cpp:7977 src/translations.h:284
+#: src/gui/AstroCalcDialog.cpp:7938 src/translations.h:284
 #: src/ui_viewDialog.h:4729 src/ui_dsoColorsDialog.h:547
 msgid "Open star clusters"
 msgstr "Otevřené hvězdokupy"
 
 #. TRANSLATORS: Type of objects (for "Lists" in the search tool)
-#: src/gui/AstroCalcDialog.cpp:7986 src/translations.h:290
+#: src/gui/AstroCalcDialog.cpp:7947 src/translations.h:290
 #: src/ui_viewDialog.h:4721 src/ui_dsoColorsDialog.h:536
 msgid "Planetary nebulae"
 msgstr "Planetární mlhoviny"
 
 #. TRANSLATORS: Type of stars (for "Lists" in the search tool)
-#: src/gui/AstroCalcDialog.cpp:7987 src/translations.h:419
+#: src/gui/AstroCalcDialog.cpp:7948 src/translations.h:419
 msgid "Bright double stars"
 msgstr "Jasné dvojhvězdy"
 
 #. TRANSLATORS: Type of stars (for "Lists" in the search tool)
-#: src/gui/AstroCalcDialog.cpp:7988 src/translations.h:421
+#: src/gui/AstroCalcDialog.cpp:7949 src/translations.h:421
 msgid "Bright variable stars"
 msgstr "Jasné proměnné hvězdy"
 
 #. TRANSLATORS: Type of stars (for "Lists" in the search tool)
-#: src/gui/AstroCalcDialog.cpp:7989 src/translations.h:423
+#: src/gui/AstroCalcDialog.cpp:7950 src/translations.h:423
 msgid "Bright stars with high proper motion"
 msgstr "Jasné hvězdy s velkým vlastním pohybem"
 
 #. TRANSLATORS: Type of objects (for "Lists" in the search tool)
-#: src/gui/AstroCalcDialog.cpp:7992 src/translations.h:320
+#: src/gui/AstroCalcDialog.cpp:7953 src/translations.h:320
 #: src/ui_dsoColorsDialog.h:584
 msgid "Supernova candidates"
 msgstr "Kandidáti na supernovu"
 
 #. TRANSLATORS: Type of objects (for "Lists" in the search tool)
-#: src/gui/AstroCalcDialog.cpp:7993 src/translations.h:322
+#: src/gui/AstroCalcDialog.cpp:7954 src/translations.h:322
 #: src/ui_dsoColorsDialog.h:622
 msgid "Supernova remnant candidates"
 msgstr "Kandidáti na zbytky supernovy"
 
 #. TRANSLATORS: Type of objects (for "Lists" in the search tool)
-#: src/gui/AstroCalcDialog.cpp:7994 src/translations.h:318
+#: src/gui/AstroCalcDialog.cpp:7955 src/translations.h:318
 #: src/ui_viewDialog.h:4728 src/ui_dsoColorsDialog.h:529
 msgid "Supernova remnants"
 msgstr "Zbytky supernov"
 
 #. TRANSLATORS: Type of stars (for "Lists" in the search tool)
-#: src/gui/AstroCalcDialog.cpp:7995 src/translations.h:346
+#: src/gui/AstroCalcDialog.cpp:7956 src/translations.h:346
 #: src/ui_viewDialog.h:4725 src/ui_dsoColorsDialog.h:635
 msgid "Clusters of galaxies"
 msgstr "Kupy galaxií"
 
 #. TRANSLATORS: Type of objects (for "Lists" in the search tool)
-#: src/gui/AstroCalcDialog.cpp:7997 src/translations.h:286
+#: src/gui/AstroCalcDialog.cpp:7958 src/translations.h:286
 #: src/ui_viewDialog.h:4731 src/ui_dsoColorsDialog.h:522
 msgid "Globular star clusters"
 msgstr "Kulové hvězdokupy"
 
 #. TRANSLATORS: Type of objects (for "Lists" in the search tool)
-#: src/gui/AstroCalcDialog.cpp:7998 src/translations.h:348
+#: src/gui/AstroCalcDialog.cpp:7959 src/translations.h:348
 #: src/ui_dsoColorsDialog.h:648
 msgid "Regions of the sky"
 msgstr "Oblasti oblohy"
 
 #. TRANSLATORS: Type of objects (for "Lists" in the search tool)
-#: src/gui/AstroCalcDialog.cpp:7999 src/translations.h:300
+#: src/gui/AstroCalcDialog.cpp:7960 src/translations.h:300
 #: src/ui_viewDialog.h:4720 src/ui_dsoColorsDialog.h:513
 msgid "Active galaxies"
 msgstr "Aktivní galaxie"
 
 #. TRANSLATORS: Type of objects (for "Lists" in the search tool)
-#: src/gui/AstroCalcDialog.cpp:8000 src/translations.h:304
+#: src/gui/AstroCalcDialog.cpp:7961 src/translations.h:304
 #: src/ui_viewDialog.h:4727 src/ui_dsoColorsDialog.h:594
 msgid "Interacting galaxies"
 msgstr "Interagující galaxie"
 
-#: src/gui/AstroCalcDialog.cpp:8002
+#: src/gui/AstroCalcDialog.cpp:7963
 msgid "Messier objects"
 msgstr "Messierovy objekty"
 
-#: src/gui/AstroCalcDialog.cpp:8003
+#: src/gui/AstroCalcDialog.cpp:7964
 msgid "NGC/IC objects"
 msgstr "NGC/IC objekty"
 
-#: src/gui/AstroCalcDialog.cpp:8004
+#: src/gui/AstroCalcDialog.cpp:7965
 msgid "Caldwell objects"
 msgstr "Caldwellovy objekty"
 
-#: src/gui/AstroCalcDialog.cpp:8005
+#: src/gui/AstroCalcDialog.cpp:7966
 msgid "Herschel 400 objects"
 msgstr "Herschel 400 objekty"
 
-#: src/gui/AstroCalcDialog.cpp:8006
+#: src/gui/AstroCalcDialog.cpp:7967
 msgid "Algol-type eclipsing systems"
 msgstr "Zákrytové dvojhvězdy typu Algol"
 
-#: src/gui/AstroCalcDialog.cpp:8007
+#: src/gui/AstroCalcDialog.cpp:7968
 msgid "The classical cepheids"
 msgstr "Klasické cefeidy"
 
-#: src/gui/AstroCalcDialog.cpp:8012
+#: src/gui/AstroCalcDialog.cpp:7973
 msgid "Bright nova stars"
 msgstr "Jasné novy"
 
-#: src/gui/AstroCalcDialog.cpp:8014
+#: src/gui/AstroCalcDialog.cpp:7975
 msgid "Bright supernova stars"
 msgstr "Jasné supernovy"
 
-#: src/gui/AstroCalcDialog.cpp:8017 plugins/Pulsars/src/Pulsars.cpp:74
+#: src/gui/AstroCalcDialog.cpp:7978 plugins/Pulsars/src/Pulsars.cpp:74
 #: plugins/Pulsars/src/Pulsars.cpp:176
 msgid "Pulsars"
 msgstr "Pulsary"
 
-#: src/gui/AstroCalcDialog.cpp:8020
+#: src/gui/AstroCalcDialog.cpp:7981
 msgid "Exoplanetary systems"
 msgstr "Exoplanetární soustavy"
 
 #. TRANSLATORS: angular size
-#: src/gui/AstroCalcDialog.cpp:8150
+#: src/gui/AstroCalcDialog.cpp:8111
 msgid "Ang. Size"
 msgstr "Úhl. vel."
 
 #. TRANSLATORS: IAU Constellation
-#: src/gui/AstroCalcDialog.cpp:8153
+#: src/gui/AstroCalcDialog.cpp:8114
 msgctxt "IAU Constellation"
 msgid "Const."
 msgstr "Souhv."
 
-#: src/gui/AstroCalcDialog.cpp:8270 src/ui_viewDialog.h:4760
-#: src/ui_astroCalcDialog.h:2686
+#: src/gui/AstroCalcDialog.cpp:8231 src/ui_viewDialog.h:4760
+#: src/ui_astroCalcDialog.h:2690
 msgid "Limit angular size:"
 msgstr "Mezní úhlová velikost:"
 
-#: src/gui/AstroCalcDialog.cpp:8271 src/ui_astroCalcDialog.h:2684
+#: src/gui/AstroCalcDialog.cpp:8232 src/ui_astroCalcDialog.h:2688
 msgid "Set limits for angular size for visible celestial objects"
 msgstr "Nastavit meze pro úhlovou velikost pro viditelné nebeské objekty"
 
-#: src/gui/AstroCalcDialog.cpp:8272 src/ui_astroCalcDialog.h:2678
+#: src/gui/AstroCalcDialog.cpp:8233 src/ui_astroCalcDialog.h:2682
 msgid "Minimal angular size for visible celestial objects"
 msgstr "Minimální úhlová velikost pro viditelné nebeské objekty"
 
-#: src/gui/AstroCalcDialog.cpp:8273 src/ui_astroCalcDialog.h:2681
+#: src/gui/AstroCalcDialog.cpp:8234 src/ui_astroCalcDialog.h:2685
 msgid "Maximum angular size for visible celestial objects"
 msgstr "Maximální úhlová velikost pro viditelné nebeské objekty"
 
-#: src/gui/AstroCalcDialog.cpp:8546
+#: src/gui/AstroCalcDialog.cpp:8507
 msgid "Limit angular separation:"
 msgstr "Mezní úhlová vzdálenost:"
 
-#: src/gui/AstroCalcDialog.cpp:8547
+#: src/gui/AstroCalcDialog.cpp:8508
 msgid "Set limits for angular separation for visible double stars"
 msgstr "Nastavit meze pro úhlovou vzdálenost pro viditelné dvojhvězdy"
 
-#: src/gui/AstroCalcDialog.cpp:8548
+#: src/gui/AstroCalcDialog.cpp:8509
 msgid "Minimal angular separation for visible double stars"
 msgstr "Minimální úhlová vzdálenost pro viditelné dvojhvězdy"
 
-#: src/gui/AstroCalcDialog.cpp:8549
+#: src/gui/AstroCalcDialog.cpp:8510
 msgid "Maximum angular separation for visible double stars"
 msgstr "Maximální úhlová vzdálenost pro viditelné dvojhvězdy"
 
-#: src/gui/AstroCalcDialog.cpp:8925
+#: src/gui/AstroCalcDialog.cpp:8886
 msgid "Save list of objects as..."
 msgstr "Uložit seznam objektů jako..."
 
-#: src/gui/AstroCalcDialog.cpp:8931 src/ui_astroCalcDialog.h:2439
+#: src/gui/AstroCalcDialog.cpp:8892 src/ui_astroCalcDialog.h:2441
 msgid "What's Up Tonight"
 msgstr "Co je nad obzorem dnes v noci"
 
 #. TRANSLATORS: Part of unit of measure for mean motion - degrees per day
-#: src/gui/AstroCalcDialog.cpp:9009
+#: src/gui/AstroCalcDialog.cpp:8970
 msgctxt "mean motion"
 msgid "day"
 msgstr "den"
 
-#: src/gui/AstroCalcDialog.cpp:9073
+#: src/gui/AstroCalcDialog.cpp:9034
 msgid "Linear and angular distances between selected objects"
 msgstr "Lineární a úhlová vzdálenost mezi vybranými objekty"
 
-#: src/gui/AstroCalcDialog.cpp:9143
+#: src/gui/AstroCalcDialog.cpp:9104
 msgid "Angular distance between the Moon and selected object"
 msgstr "Úhlová vzdálenost mezi Měsícem a vybraným tělesem"
 
-#: src/gui/AstroCalcDialog.cpp:9209
+#: src/gui/AstroCalcDialog.cpp:9170
 msgid "Angular distance between the Moon and celestial object"
 msgstr "Úhlová vzdálenost mezi Měsícem a nebeským tělesem"
 
-#: src/gui/AstroCalcDialog.cpp:9360
+#: src/gui/AstroCalcDialog.cpp:9321
 #: plugins/Satellites/src/gui/SatellitesDialog.cpp:1617
 msgid "CSV (Comma delimited)"
 msgstr "CSV (oddělené čárkami)"
 
-#: src/gui/AstroCalcDialog.cpp:9363
+#: src/gui/AstroCalcDialog.cpp:9324
 #: plugins/Satellites/src/gui/SatellitesDialog.cpp:1618
 msgid "Microsoft Excel Open XML Spreadsheet"
 msgstr "Sešit Microsoft Excel Open XML"
 
-#: src/gui/AstroCalcChart.cpp:84 src/ui_astroCalcDialog.h:2573
+#: src/gui/AstroCalcChart.cpp:84 src/ui_astroCalcDialog.h:2575
 msgid "Now"
 msgstr "Nyní"
 
@@ -10593,7 +10605,7 @@ msgstr "Astronomický soumrak"
 msgid "Moon"
 msgstr "Měsíc"
 
-#: src/gui/AstroCalcChart.cpp:92 src/ui_astroCalcDialog.h:2651
+#: src/gui/AstroCalcChart.cpp:92 src/ui_astroCalcDialog.h:2655
 msgid "Monthly Elevation"
 msgstr "Výška během roku"
 
@@ -13461,43 +13473,43 @@ msgstr "Oblast definovaná na obloze"
 
 #. TRANSLATORS: This is a filter checkbox meaning "include penumbral lunar
 #. eclipses", so the adjective should be in plural (if applicable)
-#: src/translations.h:796 src/ui_astroCalcDialog.h:2758
+#: src/translations.h:796 src/ui_astroCalcDialog.h:2762
 msgid "Penumbral"
 msgstr "Polostínová"
 
 #. TRANSLATORS: This is a filter checkbox meaning "include hybrid solar
 #. eclipses", so the adjective should be in plural (if applicable)
-#: src/translations.h:798 src/ui_astroCalcDialog.h:2762
+#: src/translations.h:798 src/ui_astroCalcDialog.h:2766
 msgid "Hybrid"
 msgstr "Hybridní"
 
 #. TRANSLATORS: This is a filter checkbox meaning "include annular solar
 #. eclipses", so the adjective should be in plural (if applicable)
-#: src/translations.h:800 src/ui_astroCalcDialog.h:2766
+#: src/translations.h:800 src/ui_astroCalcDialog.h:2770
 msgid "Annular"
 msgstr "Prstencová"
 
 #. TRANSLATORS: This is a filter checkbox meaning "include partial solar/lunar
 #. eclipses", so the adjective should be in plural (if applicable)
-#: src/translations.h:802 src/ui_astroCalcDialog.h:2770
+#: src/translations.h:802 src/ui_astroCalcDialog.h:2774
 msgid "Partial"
 msgstr "Částečná"
 
 #. TRANSLATORS: This is a filter checkbox meaning "include total solar/lunar
 #. eclipses", so the adjective should be in plural (if applicable)
-#: src/translations.h:804 src/ui_astroCalcDialog.h:2774
+#: src/translations.h:804 src/ui_astroCalcDialog.h:2778
 msgid "Total"
 msgstr "Úplná"
 
 #. TRANSLATORS: full phrase is 'show line'
-#: src/translations.h:806 src/ui_astroCalcDialog.h:2510
+#: src/translations.h:806 src/ui_astroCalcDialog.h:2512
 msgctxt "show line"
 msgid "line"
 msgstr "spojnice"
 
 #. TRANSLATORS: hours
 #. TRANSLATORS: Short for "hours".
-#: src/translations.h:808 src/ui_astroCalcDialog.h:2664
+#: src/translations.h:808 src/ui_astroCalcDialog.h:2668
 #: plugins/Observability/src/Observability.cpp:157
 msgid "h"
 msgstr "h"
@@ -13524,7 +13536,7 @@ msgid "Edit keyboard shortcuts..."
 msgstr "Upravit klávesové zkratky..."
 
 #. TRANSLATORS: See http://en.wikipedia.org/wiki/Bayer_designation
-#: src/translations.h:820 src/ui_searchDialogGui.h:842
+#: src/translations.h:820 src/ui_searchDialogGui.h:851
 msgid "Greek letters for Bayer designations"
 msgstr "Řecká písmena pro Bayerovo označení"
 
@@ -15372,142 +15384,142 @@ msgstr "Automatické zapnutí atmosféry při změně planety"
 msgid "Auto-enable atmosphere"
 msgstr "Automatické zapnutí atmosféry"
 
-#: src/ui_searchDialogGui.h:760
+#: src/ui_searchDialogGui.h:769
 msgid "Find Object"
 msgstr "Najít objekt"
 
-#: src/ui_searchDialogGui.h:766
+#: src/ui_searchDialogGui.h:775
 msgid "Use tab key for select of found items"
 msgstr "Užijte klávesu tab pro výběr nalezených předmětů"
 
-#: src/ui_searchDialogGui.h:843
+#: src/ui_searchDialogGui.h:852
 #: plugins/SkyCultureMaker/src/ui_scmSkyCultureDialog.h:1069
 #: plugins/LensDistortionEstimator/src/ui_lensDistortionEstimatorDialog.h:759
 msgid "Object"
 msgstr "Objekt"
 
-#: src/ui_searchDialogGui.h:844
+#: src/ui_searchDialogGui.h:853
 msgid "Query SIMBAD about selected object"
 msgstr "Dotaz na SIMBAD o vybraném objektu"
 
-#: src/ui_searchDialogGui.h:845
+#: src/ui_searchDialogGui.h:854
 msgid "All IDs"
 msgstr "Všechna označení"
 
-#: src/ui_searchDialogGui.h:846
+#: src/ui_searchDialogGui.h:855
 msgid "Types"
 msgstr "Typy"
 
-#: src/ui_searchDialogGui.h:847
+#: src/ui_searchDialogGui.h:856
 msgid "Spectral Class"
 msgstr "Spektrální třída"
 
-#: src/ui_searchDialogGui.h:851
+#: src/ui_searchDialogGui.h:860
 msgid "Morph. Descr."
 msgstr "Morf. popis"
 
-#: src/ui_searchDialogGui.h:852
+#: src/ui_searchDialogGui.h:861
 msgid "Dimensions"
 msgstr "Rozměry"
 
-#: src/ui_searchDialogGui.h:853
+#: src/ui_searchDialogGui.h:862
 msgid "Max. search radius"
 msgstr "Max. poloměr hledání"
 
-#: src/ui_searchDialogGui.h:854
+#: src/ui_searchDialogGui.h:863
 msgid " arcsec"
 msgstr " \""
 
-#: src/ui_searchDialogGui.h:855
+#: src/ui_searchDialogGui.h:864
 msgid "Max. results "
 msgstr "Max. počet výsledků "
 
-#: src/ui_searchDialogGui.h:857
+#: src/ui_searchDialogGui.h:866
 #: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:657
 msgid "Coordinate system:"
 msgstr "Souřadnicová soustava:"
 
-#: src/ui_searchDialogGui.h:861
+#: src/ui_searchDialogGui.h:870
 msgid "Go to position"
 msgstr "Přejít na polohu"
 
-#: src/ui_searchDialogGui.h:863
+#: src/ui_searchDialogGui.h:872
 msgid ""
 "Note: this tool doesn't apply the refraction correction for coordinates."
 msgstr "Poznámka: tento nástroj nepoužívá opravu souřadnic na refrakci."
 
-#: src/ui_searchDialogGui.h:864
+#: src/ui_searchDialogGui.h:873
 msgid "Position"
 msgstr "Poloha"
 
-#: src/ui_searchDialogGui.h:866
+#: src/ui_searchDialogGui.h:875
 msgid "Some objects may be found after activation respective plug-ins"
 msgstr ""
 "Některé objekty mohou být nalezeny po aktivaci odpovídajících zásuvných "
 "modulů"
 
-#: src/ui_searchDialogGui.h:868
+#: src/ui_searchDialogGui.h:877
 msgid "names in English"
 msgstr "názvy v angličtině"
 
-#: src/ui_searchDialogGui.h:869 src/ui_astroCalcDialog.h:2693
+#: src/ui_searchDialogGui.h:878 src/ui_astroCalcDialog.h:2697
 msgid "Search in list..."
 msgstr "Hledat v seznamu..."
 
-#: src/ui_searchDialogGui.h:870
+#: src/ui_searchDialogGui.h:879
 #: plugins/SolarSystemEditor/src/ui_mpcImportWindow.h:491
 msgid "Lists"
 msgstr "Seznamy"
 
-#: src/ui_searchDialogGui.h:871
+#: src/ui_searchDialogGui.h:880
 msgid "Search options"
 msgstr "Možnosti vyhledávání"
 
-#: src/ui_searchDialogGui.h:872
+#: src/ui_searchDialogGui.h:881
 msgid "Use autofill only from the beginning of words"
 msgstr "Použít automatické doplňování pouze od začátku slova"
 
-#: src/ui_searchDialogGui.h:873
+#: src/ui_searchDialogGui.h:882
 msgid "Use sorting by string length"
 msgstr "Použít řazení podle délky řetězce"
 
-#: src/ui_searchDialogGui.h:874
+#: src/ui_searchDialogGui.h:883
 msgid "Lock position when coordinates are used"
 msgstr "Zamknout polohu, když jsou použity souřadnice"
 
-#: src/ui_searchDialogGui.h:875
+#: src/ui_searchDialogGui.h:884
 msgid "Automatic closing dialog"
 msgstr "Automatické zavírání dialogového okna"
 
-#: src/ui_searchDialogGui.h:876
+#: src/ui_searchDialogGui.h:885
 msgid "Show FOV center marker when position is search"
 msgstr "Zobrazit značku středu ZP při hledání pozice"
 
-#: src/ui_searchDialogGui.h:878
+#: src/ui_searchDialogGui.h:887
 msgid "Use on-line astronomical database SIMBAD"
 msgstr "Použít on-line astronomickou databázi SIMBAD"
 
-#: src/ui_searchDialogGui.h:880
+#: src/ui_searchDialogGui.h:889
 msgid "Use SIMBAD"
 msgstr "Použít SIMBAD"
 
-#: src/ui_searchDialogGui.h:881
+#: src/ui_searchDialogGui.h:890
 msgid "Server:"
 msgstr "Server:"
 
-#: src/ui_searchDialogGui.h:882
+#: src/ui_searchDialogGui.h:891
 msgid "Recent Searches"
 msgstr "Předchozí vyhledávání"
 
-#: src/ui_searchDialogGui.h:886
+#: src/ui_searchDialogGui.h:895
 msgid "Max items to display:"
 msgstr "Max. počet položek k zobrazení:"
 
-#: src/ui_searchDialogGui.h:888
+#: src/ui_searchDialogGui.h:897
 msgid "Deletes all recent search object data"
 msgstr "Odstraní všechna poslední data o vyhledávaném objektu"
 
-#: src/ui_searchDialogGui.h:890 src/ui_viewDialog.h:5322
+#: src/ui_searchDialogGui.h:899 src/ui_viewDialog.h:5322
 #: src/ui_viewDialog.h:5367 src/ui_viewDialog.h:5521
 #: src/ui_configurationDialog.h:2888 src/ui_configurationDialog.h:2899
 #: plugins/AngleMeasure/src/ui_angleMeasureDialog.h:304
@@ -15883,7 +15895,7 @@ msgstr "Zapnout/vypnout kresbu hala okolo Měsíce"
 msgid "Moon's halo"
 msgstr "Měsíční halo"
 
-#: src/ui_viewDialog.h:4540 src/ui_astroCalcDialog.h:2506
+#: src/ui_viewDialog.h:4540 src/ui_astroCalcDialog.h:2508
 msgid "Show:"
 msgstr "Zobrazit:"
 
@@ -18562,129 +18574,129 @@ msgstr "Ř:0 S:0"
 msgid "Include dir:"
 msgstr "Zahrnout složku:"
 
-#: src/ui_astroCalcDialog.h:2421
+#: src/ui_astroCalcDialog.h:2423
 msgid "Positions"
 msgstr "Polohy"
 
-#: src/ui_astroCalcDialog.h:2423
+#: src/ui_astroCalcDialog.h:2425
 msgid "Celestial bodies above horizon"
 msgstr "Nebeská tělesa nad obzorem"
 
-#: src/ui_astroCalcDialog.h:2428
+#: src/ui_astroCalcDialog.h:2430
 msgctxt "rise, transit, set"
 msgid "RTS"
 msgstr "VKZ"
 
-#: src/ui_astroCalcDialog.h:2435 src/ui_astroCalcDialog.h:2670
-#: src/ui_astroCalcDialog.h:2709
+#: src/ui_astroCalcDialog.h:2437 src/ui_astroCalcDialog.h:2674
+#: src/ui_astroCalcDialog.h:2713
 msgid "Graphs"
 msgstr "Grafy"
 
-#: src/ui_astroCalcDialog.h:2437
+#: src/ui_astroCalcDialog.h:2439
 msgctxt "What's Up Tonight"
 msgid "WUT"
 msgstr "CoJeNad"
 
-#: src/ui_astroCalcDialog.h:2442
+#: src/ui_astroCalcDialog.h:2444
 msgctxt "Planetary Calculator"
 msgid "PC"
 msgstr "Planety"
 
-#: src/ui_astroCalcDialog.h:2444
+#: src/ui_astroCalcDialog.h:2446
 msgid "Planetary Calculator"
 msgstr "Kalkulátor planet"
 
-#: src/ui_astroCalcDialog.h:2447
+#: src/ui_astroCalcDialog.h:2449
 msgid "Eclipses"
 msgstr "Zatmění"
 
-#: src/ui_astroCalcDialog.h:2449
+#: src/ui_astroCalcDialog.h:2451
 msgid "Eclipses and transits"
 msgstr "Zatmění a přechody"
 
-#: src/ui_astroCalcDialog.h:2452
+#: src/ui_astroCalcDialog.h:2454
 msgid "Almanac"
 msgstr "Almanach"
 
-#: src/ui_astroCalcDialog.h:2459 src/ui_astroCalcDialog.h:2690
+#: src/ui_astroCalcDialog.h:2461 src/ui_astroCalcDialog.h:2694
 msgid "Show objects brighter than magnitude"
 msgstr "Zobrazit objekty jasnější než magnituda"
 
-#: src/ui_astroCalcDialog.h:2461 src/ui_astroCalcDialog.h:2692
+#: src/ui_astroCalcDialog.h:2463 src/ui_astroCalcDialog.h:2696
 msgid "Up to mag.:"
 msgstr "Až do mag.:"
 
-#: src/ui_astroCalcDialog.h:2463 src/ui_astroCalcDialog.h:2531
+#: src/ui_astroCalcDialog.h:2465 src/ui_astroCalcDialog.h:2533
 msgid "Use horizontal coordinates"
 msgstr "Použít obzorníkové souřadnice"
 
-#: src/ui_astroCalcDialog.h:2465 src/ui_astroCalcDialog.h:2533
+#: src/ui_astroCalcDialog.h:2467 src/ui_astroCalcDialog.h:2535
 msgctxt "horizontal coordinates"
 msgid "hor. coord."
 msgstr "obzor. souř."
 
-#: src/ui_astroCalcDialog.h:2467
+#: src/ui_astroCalcDialog.h:2469
 msgid "List of objects above horizon"
 msgstr "Seznam objektů nad obzorem"
 
-#: src/ui_astroCalcDialog.h:2470 src/ui_astroCalcDialog.h:2474
+#: src/ui_astroCalcDialog.h:2472 src/ui_astroCalcDialog.h:2476
 msgid "Export positions..."
 msgstr "Exportovat polohy..."
 
-#: src/ui_astroCalcDialog.h:2472
+#: src/ui_astroCalcDialog.h:2474
 msgid "Seen now"
 msgstr "Viděno nyní"
 
-#: src/ui_astroCalcDialog.h:2475 src/ui_astroCalcDialog.h:2635
-#: src/ui_astroCalcDialog.h:2637 src/ui_astroCalcDialog.h:2650
-#: src/ui_astroCalcDialog.h:2673 src/ui_astroCalcDialog.h:2708
+#: src/ui_astroCalcDialog.h:2477 src/ui_astroCalcDialog.h:2637
+#: src/ui_astroCalcDialog.h:2639 src/ui_astroCalcDialog.h:2654
+#: src/ui_astroCalcDialog.h:2677 src/ui_astroCalcDialog.h:2712
 msgid "Export graph..."
 msgstr "Exportovat graf..."
 
-#: src/ui_astroCalcDialog.h:2477
+#: src/ui_astroCalcDialog.h:2479
 msgid "Include selected minor planets"
 msgstr "Zahrnout vybrané planetky"
 
-#: src/ui_astroCalcDialog.h:2479
+#: src/ui_astroCalcDialog.h:2481
 msgid "Show comets brighter than magnitude"
 msgstr "Zobrazit komety jasnější než magnituda"
 
-#: src/ui_astroCalcDialog.h:2481
+#: src/ui_astroCalcDialog.h:2483
 msgid "Include bright comets up to mag.:"
 msgstr "Zahrnout jasné komety až do mag.:"
 
-#: src/ui_astroCalcDialog.h:2483
+#: src/ui_astroCalcDialog.h:2485
 msgid "Cleanup ephemerides"
 msgstr "Vyčistit efemeridy"
 
-#: src/ui_astroCalcDialog.h:2484
+#: src/ui_astroCalcDialog.h:2486
 msgid "Export ephemeris..."
 msgstr "Exportovat efemeridu..."
 
-#: src/ui_astroCalcDialog.h:2486 src/ui_astroCalcDialog.h:2619
+#: src/ui_astroCalcDialog.h:2488 src/ui_astroCalcDialog.h:2621
 #: plugins/Satellites/src/ui_satellitesDialog.h:1382
 msgid "Calculations require time, please be patient"
 msgstr "Výpočty vyžadují čas, buďte trpěliví, prosím"
 
-#: src/ui_astroCalcDialog.h:2489
+#: src/ui_astroCalcDialog.h:2491
 msgid "Celestial body:"
 msgstr "Nebeské těleso:"
 
-#: src/ui_astroCalcDialog.h:2491
+#: src/ui_astroCalcDialog.h:2493
 msgid "First celestial body"
 msgstr "První nebeské těleso"
 
-#: src/ui_astroCalcDialog.h:2495
+#: src/ui_astroCalcDialog.h:2497
 msgid ""
 "Finding the selected solar system object in the list of celestial bodies."
 msgstr ""
 "Nalezení vybraného objektu sluneční soustavy v seznamu nebeských těles."
 
-#: src/ui_astroCalcDialog.h:2499
+#: src/ui_astroCalcDialog.h:2501
 msgid "Second celestial body"
 msgstr "Druhé nebeské těleso"
 
-#: src/ui_astroCalcDialog.h:2503
+#: src/ui_astroCalcDialog.h:2505
 msgid ""
 "Compute ephemeris for all planets visible to the unaided eye (works on Earth"
 " only)"
@@ -18692,31 +18704,31 @@ msgstr ""
 "Spočítá efemeridy pro všechny planety viditelné neozbrojeným okem (funkční "
 "pouze na Zemi)"
 
-#: src/ui_astroCalcDialog.h:2505
+#: src/ui_astroCalcDialog.h:2507
 msgid "all naked-eye planets"
 msgstr "všechny viditelné planety"
 
-#: src/ui_astroCalcDialog.h:2508
+#: src/ui_astroCalcDialog.h:2510
 msgid "Show connecting line between the ephemeris markers"
 msgstr "Zobrazit spojnice mezi efemeridovými značkami"
 
-#: src/ui_astroCalcDialog.h:2512
+#: src/ui_astroCalcDialog.h:2514
 msgid "Show markers of positions of the current celestial body on the sky"
 msgstr "Zobrazit značky polohy aktuálního nebeského tělesa na obloze"
 
-#: src/ui_astroCalcDialog.h:2514
+#: src/ui_astroCalcDialog.h:2516
 msgid "markers"
 msgstr "značky"
 
-#: src/ui_astroCalcDialog.h:2516
+#: src/ui_astroCalcDialog.h:2518
 msgid "Show dates of positions of current celestial body near markers"
 msgstr "Zobrazit datumy u poloh aktuálního nebeského tělesa poblíž značek"
 
-#: src/ui_astroCalcDialog.h:2518
+#: src/ui_astroCalcDialog.h:2520
 msgid "dates"
 msgstr "datumy"
 
-#: src/ui_astroCalcDialog.h:2520
+#: src/ui_astroCalcDialog.h:2522
 msgid ""
 "Show magnitudes of current celestial body (may be affected by atmosphere "
 "setting!)"
@@ -18724,67 +18736,67 @@ msgstr ""
 "Zobrazit magnitudy aktuálního nebeského tělesa (může být ovlivněno "
 "nastavením atmosféry!)"
 
-#: src/ui_astroCalcDialog.h:2522
+#: src/ui_astroCalcDialog.h:2524
 msgid "magnitudes"
 msgstr "magnitudy"
 
-#: src/ui_astroCalcDialog.h:2524 src/ui_astroCalcExtraEphemerisDialog.h:253
+#: src/ui_astroCalcDialog.h:2526 src/ui_astroCalcExtraEphemerisDialog.h:253
 msgid "Extra options for ephemeris visualization"
 msgstr "Další nastavení pro vizualizace efemerid"
 
-#: src/ui_astroCalcDialog.h:2527
+#: src/ui_astroCalcDialog.h:2529
 msgid "Allow results outside recommended time range of orbital elements"
 msgstr "Povolit výsledky mimo doporučený časový rozsah elementů dráhy"
 
-#: src/ui_astroCalcDialog.h:2529
+#: src/ui_astroCalcDialog.h:2531
 msgctxt "Ignore date test"
 msgid "boundless"
 msgstr "neomezený"
 
-#: src/ui_astroCalcDialog.h:2535
+#: src/ui_astroCalcDialog.h:2537
 msgid "Color of ephemeris marker for first celestial body"
 msgstr "Barva efemeridové značky pro první nebeské těleso"
 
-#: src/ui_astroCalcDialog.h:2538
+#: src/ui_astroCalcDialog.h:2540
 msgid "Color of ephemeris marker for second celestial body"
 msgstr "Barva efemeridové značky pro druhé nebeské těleso"
 
-#: src/ui_astroCalcDialog.h:2541
+#: src/ui_astroCalcDialog.h:2543
 msgid "Color of selected ephemeris marker"
 msgstr "Barva vybrané efemeridové značky"
 
-#: src/ui_astroCalcDialog.h:2544
+#: src/ui_astroCalcDialog.h:2546
 msgid "Color of Mercury's ephemeris marker"
 msgstr "Barva efemeridové značky Merkuru"
 
-#: src/ui_astroCalcDialog.h:2547
+#: src/ui_astroCalcDialog.h:2549
 msgid "Color of Venus' ephemeris marker"
 msgstr "Barva efemeridové značky Venuše"
 
-#: src/ui_astroCalcDialog.h:2551
+#: src/ui_astroCalcDialog.h:2553
 msgid "Color of Mars' ephemeris marker"
 msgstr "Barva efemeridové značky Marsu"
 
-#: src/ui_astroCalcDialog.h:2554
+#: src/ui_astroCalcDialog.h:2556
 msgid "Color of Jupiter's ephemeris marker"
 msgstr "Barva efemeridové značky Jupiteru"
 
-#: src/ui_astroCalcDialog.h:2557
+#: src/ui_astroCalcDialog.h:2559
 msgid "Color of Saturn's ephemeris marker"
 msgstr "Barva efemeridové značky Saturnu"
 
-#: src/ui_astroCalcDialog.h:2559 src/ui_astroCalcDialog.h:2587
-#: src/ui_astroCalcDialog.h:2607
+#: src/ui_astroCalcDialog.h:2561 src/ui_astroCalcDialog.h:2589
+#: src/ui_astroCalcDialog.h:2609
 msgid "From:"
 msgstr "Od:"
 
-#: src/ui_astroCalcDialog.h:2561 src/ui_astroCalcDialog.h:2589
-#: src/ui_astroCalcDialog.h:2609 src/ui_astroCalcExtraEphemerisDialog.h:267
+#: src/ui_astroCalcDialog.h:2563 src/ui_astroCalcDialog.h:2591
+#: src/ui_astroCalcDialog.h:2611 src/ui_astroCalcExtraEphemerisDialog.h:267
 #: plugins/Calendars/src/ui_calendarsDialog.h:1046
 msgid "Month"
 msgstr "Měsíc"
 
-#: src/ui_astroCalcDialog.h:2564 src/ui_astroCalcExtraEphemerisDialog.h:268
+#: src/ui_astroCalcDialog.h:2566 src/ui_astroCalcExtraEphemerisDialog.h:268
 #: plugins/Calendars/src/AstroHinduLunarCalendar.cpp:84
 #: plugins/Calendars/src/NewHinduLunarCalendar.cpp:104
 #: plugins/Calendars/src/OldHinduLuniSolarCalendar.cpp:98
@@ -18792,28 +18804,28 @@ msgstr "Měsíc"
 msgid "Day"
 msgstr "Den"
 
-#: src/ui_astroCalcDialog.h:2567
+#: src/ui_astroCalcDialog.h:2569
 msgid "Hours"
 msgstr "Hodin"
 
-#: src/ui_astroCalcDialog.h:2570
+#: src/ui_astroCalcDialog.h:2572
 msgid "Minutes"
 msgstr "Minut"
 
-#: src/ui_astroCalcDialog.h:2576 src/ui_astroCalcDialog.h:2591
-#: src/ui_astroCalcDialog.h:2611 src/ui_astroCalcDialog.h:2747
+#: src/ui_astroCalcDialog.h:2578 src/ui_astroCalcDialog.h:2593
+#: src/ui_astroCalcDialog.h:2613 src/ui_astroCalcDialog.h:2751
 msgid "to the next"
 msgstr "na další(ch)"
 
-#: src/ui_astroCalcDialog.h:2577 src/ui_astroCalcCustomStepsDialog.h:249
+#: src/ui_astroCalcDialog.h:2579 src/ui_astroCalcCustomStepsDialog.h:249
 msgid "Time step:"
 msgstr "Časový krok:"
 
-#: src/ui_astroCalcDialog.h:2579 src/ui_astroCalcCustomStepsDialog.h:248
+#: src/ui_astroCalcDialog.h:2581 src/ui_astroCalcCustomStepsDialog.h:248
 msgid "Custom time step for ephemeris visualization"
 msgstr "Uživatelský časový krok pro vizualizaci efemeridy"
 
-#: src/ui_astroCalcDialog.h:2581
+#: src/ui_astroCalcDialog.h:2583
 msgid ""
 "Note: Positions depend on your settings for topocentric correction, "
 "aberration, etc. Magnitudes are affected by current atmosphere settings. For"
@@ -18824,86 +18836,86 @@ msgstr ""
 "data podobná těm z ročenky či almanachu vypněte atmosféru a topocentrické "
 "opravy!"
 
-#: src/ui_astroCalcDialog.h:2582
+#: src/ui_astroCalcDialog.h:2584
 msgid "Cleanup data"
 msgstr "Vyčistit data"
 
-#: src/ui_astroCalcDialog.h:2583
+#: src/ui_astroCalcDialog.h:2585
 msgid "Export data..."
 msgstr "Exportovat data..."
 
-#: src/ui_astroCalcDialog.h:2584
+#: src/ui_astroCalcDialog.h:2586
 #: plugins/ObjectVisibility/src/ui_objectVisibilityDialog.h:948
 msgid "Calculate"
 msgstr "Spočítat"
 
-#: src/ui_astroCalcDialog.h:2585
+#: src/ui_astroCalcDialog.h:2587
 msgid "Celestial object:"
 msgstr "Nebeský objekt:"
 
-#: src/ui_astroCalcDialog.h:2595 src/ui_astroCalcDialog.h:2615
+#: src/ui_astroCalcDialog.h:2597 src/ui_astroCalcDialog.h:2617
 msgctxt "duration, short form"
 msgid "mths"
 msgstr "měs."
 
-#: src/ui_astroCalcDialog.h:2596
+#: src/ui_astroCalcDialog.h:2598
 msgid ""
 "Table of approximate risings, transits, and settings for selected celestial "
 "object"
 msgstr ""
 "Tabulka přibližných východů, kulminací a západů pro vybrané nebeské těleso"
 
-#: src/ui_astroCalcDialog.h:2597
+#: src/ui_astroCalcDialog.h:2599
 msgid ""
 "Note: artificial satellites and unnamed stars are excluded from calculation"
 msgstr ""
 "Poznámka: umělé družice a bezejmenné hvězdy nejsou zahrnuty do výpočtu"
 
-#: src/ui_astroCalcDialog.h:2598
+#: src/ui_astroCalcDialog.h:2600
 msgid "Between objects:"
 msgstr "Mezi objekty:"
 
-#: src/ui_astroCalcDialog.h:2601
+#: src/ui_astroCalcDialog.h:2603
 msgid "Re-select previously selected object"
 msgstr "Znovu vybrat dříve vybraný objekt"
 
-#: src/ui_astroCalcDialog.h:2606
+#: src/ui_astroCalcDialog.h:2608
 msgid "Maximum allowed separation:"
 msgstr "Maximální možná vzdálenost:"
 
-#: src/ui_astroCalcDialog.h:2616
+#: src/ui_astroCalcDialog.h:2618
 msgid "Cleanup of phenomena"
 msgstr "Vyčistit úkazy"
 
-#: src/ui_astroCalcDialog.h:2617
+#: src/ui_astroCalcDialog.h:2619
 msgid "Export phenomena..."
 msgstr "Exportovat úkazy..."
 
-#: src/ui_astroCalcDialog.h:2622
+#: src/ui_astroCalcDialog.h:2624
 msgid "Calculate also:"
 msgstr "Spočítat také:"
 
-#: src/ui_astroCalcDialog.h:2623
+#: src/ui_astroCalcDialog.h:2625
 msgid "oppositions"
 msgstr "opozice"
 
-#: src/ui_astroCalcDialog.h:2624
+#: src/ui_astroCalcDialog.h:2626
 msgid "perihelion and aphelion"
 msgstr "perihélium a afélium"
 
-#: src/ui_astroCalcDialog.h:2625
+#: src/ui_astroCalcDialog.h:2627
 msgid "elongations and quadratures"
 msgstr "elongace a kvadratury"
 
-#: src/ui_astroCalcDialog.h:2626
+#: src/ui_astroCalcDialog.h:2628
 msgid "Also the graph for the Sun"
 msgstr "Též graf pro Slunce"
 
-#: src/ui_astroCalcDialog.h:2627
+#: src/ui_astroCalcDialog.h:2629
 msgid "Also the graph for the Moon"
 msgstr "Též graf pro Měsíc"
 
-#: src/ui_astroCalcDialog.h:2629 src/ui_astroCalcDialog.h:2640
+#: src/ui_astroCalcDialog.h:2631 src/ui_astroCalcDialog.h:2642
 msgid ""
 "Draw only the part of the graph where altitude is greater than the value "
 "given in the right box."
@@ -18911,58 +18923,58 @@ msgstr ""
 "Nakreslí pouze část grafu, pro kterou je výška větší než hodnota zadaná v "
 "pravém políčku."
 
-#: src/ui_astroCalcDialog.h:2631 src/ui_astroCalcDialog.h:2642
-#: src/ui_astroCalcDialog.h:2676
+#: src/ui_astroCalcDialog.h:2633 src/ui_astroCalcDialog.h:2644
+#: src/ui_astroCalcDialog.h:2680
 msgid "Above altitude:"
 msgstr "Mezní výška:"
 
-#: src/ui_astroCalcDialog.h:2633 src/ui_astroCalcDialog.h:2644
+#: src/ui_astroCalcDialog.h:2635 src/ui_astroCalcDialog.h:2646
 msgid "Altitude limit in degrees"
 msgstr "Mezní výška ve stupních"
 
-#: src/ui_astroCalcDialog.h:2636
+#: src/ui_astroCalcDialog.h:2638
 msgid "Altitude vs. Time"
 msgstr "Výška během dne"
 
-#: src/ui_astroCalcDialog.h:2638
+#: src/ui_astroCalcDialog.h:2640
 msgid "Azimuth vs. Time"
 msgstr "Azimut během dne"
 
-#: src/ui_astroCalcDialog.h:2647
+#: src/ui_astroCalcDialog.h:2649 src/ui_astroCalcDialog.h:2652
 msgid "Local Time in hours"
 msgstr "Místní čas v hodinách"
 
-#: src/ui_astroCalcDialog.h:2653 src/ui_astroCalcDialog.h:2657
+#: src/ui_astroCalcDialog.h:2657 src/ui_astroCalcDialog.h:2661
 msgid "How many months to display"
 msgstr "Kolik zobrazit měsíců"
 
-#: src/ui_astroCalcDialog.h:2655
+#: src/ui_astroCalcDialog.h:2659
 msgid "Duration:"
 msgstr "Trvání:"
 
-#: src/ui_astroCalcDialog.h:2659
+#: src/ui_astroCalcDialog.h:2663
 msgctxt "duration"
 msgid "months"
 msgstr "měsíců"
 
-#: src/ui_astroCalcDialog.h:2660
+#: src/ui_astroCalcDialog.h:2664
 msgid "Step:"
 msgstr "Krok:"
 
-#: src/ui_astroCalcDialog.h:2662
+#: src/ui_astroCalcDialog.h:2666
 msgid "Step width for computation. Caution! Short steps cause slow graphs."
 msgstr ""
 "Délka kroku pro výpočet. Pozor! Krátké kroky způsobí pomalé kreslení grafů."
 
-#: src/ui_astroCalcDialog.h:2665
+#: src/ui_astroCalcDialog.h:2669
 msgid "Second graph:"
 msgstr "Druhý graf:"
 
-#: src/ui_astroCalcDialog.h:2666
+#: src/ui_astroCalcDialog.h:2670
 msgid "First graph:"
 msgstr "První graf:"
 
-#: src/ui_astroCalcDialog.h:2667
+#: src/ui_astroCalcDialog.h:2671
 msgid ""
 "Notes: This tool works on Earth only! Short steps and long duration may "
 "cause a long delay!"
@@ -18970,114 +18982,114 @@ msgstr ""
 "Poznámky: Tento nástroj funguje pouze na Zemi! Krátké časové kroky a dlouhá "
 "doba trvání mohou způsobit, že výpočet potrvá dlouho!"
 
-#: src/ui_astroCalcDialog.h:2668
+#: src/ui_astroCalcDialog.h:2672
 msgid "Draw graphs"
 msgstr "Kreslit grafy"
 
-#: src/ui_astroCalcDialog.h:2669
+#: src/ui_astroCalcDialog.h:2673
 msgid "Export graphs..."
 msgstr "Exportovat grafy..."
 
-#: src/ui_astroCalcDialog.h:2671
+#: src/ui_astroCalcDialog.h:2675
 msgid "Angular distance limit:"
 msgstr "Mezní úhlová vzdálenost:"
 
-#: src/ui_astroCalcDialog.h:2672
+#: src/ui_astroCalcDialog.h:2676
 msgid "Important note: this tool works on Earth only!"
 msgstr "Důležitá poznámka: tento nástroj funguje pouze na Zemi!"
 
-#: src/ui_astroCalcDialog.h:2675
+#: src/ui_astroCalcDialog.h:2679
 msgid "Select a category:"
 msgstr "Vybrat kategorii:"
 
-#: src/ui_astroCalcDialog.h:2687
+#: src/ui_astroCalcDialog.h:2691
 msgid "Matching objects:"
 msgstr "Odpovídající objekty:"
 
-#: src/ui_astroCalcDialog.h:2688
+#: src/ui_astroCalcDialog.h:2692
 msgid "Show objects which are up:"
 msgstr "Zobrazit objekty nad obzorem:"
 
-#: src/ui_astroCalcDialog.h:2694
+#: src/ui_astroCalcDialog.h:2698
 msgid "Export list of objects..."
 msgstr "Exportovat seznam objektů..."
 
-#: src/ui_astroCalcDialog.h:2695
+#: src/ui_astroCalcDialog.h:2699
 msgid "First celestial body:"
 msgstr "První nebeské těleso:"
 
-#: src/ui_astroCalcDialog.h:2696
+#: src/ui_astroCalcDialog.h:2700
 msgid "Second celestial body:"
 msgstr "Druhé nebeské těleso:"
 
-#: src/ui_astroCalcDialog.h:2697
+#: src/ui_astroCalcDialog.h:2701
 msgid "Synodic period:"
 msgstr "Synodická perioda:"
 
-#: src/ui_astroCalcDialog.h:2699
+#: src/ui_astroCalcDialog.h:2703
 msgid "Orbital velocity of first celestial body:"
 msgstr "Orbitální rychlost prvního nebeského tělesa:"
 
-#: src/ui_astroCalcDialog.h:2700
+#: src/ui_astroCalcDialog.h:2704
 msgid "Angular distance:"
 msgstr "Úhlová vzdálenost:"
 
-#: src/ui_astroCalcDialog.h:2701
+#: src/ui_astroCalcDialog.h:2705
 msgid "Mean motion of second celestial body:"
 msgstr "Střední denní pohyb druhého nebeského tělesa:"
 
-#: src/ui_astroCalcDialog.h:2702
+#: src/ui_astroCalcDialog.h:2706
 msgid "Mean motion of first celestial body:"
 msgstr "Střední denní pohyb prvního nebeského tělesa:"
 
-#: src/ui_astroCalcDialog.h:2703
+#: src/ui_astroCalcDialog.h:2707
 msgid "Orbital velocity of second celestial body:"
 msgstr "Orbitální rychlost druhého nebeského tělesa:"
 
-#: src/ui_astroCalcDialog.h:2704
+#: src/ui_astroCalcDialog.h:2708
 msgid "Orbital periods ratio:"
 msgstr "Poměr oběžných dob:"
 
-#: src/ui_astroCalcDialog.h:2705
+#: src/ui_astroCalcDialog.h:2709
 msgid "Equatorial diameters ratio:"
 msgstr "Poměr rovníkových průměrů:"
 
-#: src/ui_astroCalcDialog.h:2706
+#: src/ui_astroCalcDialog.h:2710
 msgid "Linear distance:"
 msgstr "Lineární vzdálenost:"
 
-#: src/ui_astroCalcDialog.h:2707
+#: src/ui_astroCalcDialog.h:2711
 msgid "Data"
 msgstr "Data"
 
-#: src/ui_astroCalcDialog.h:2710 src/ui_astroCalcDialog.h:2728
-#: src/ui_astroCalcDialog.h:2737
+#: src/ui_astroCalcDialog.h:2714 src/ui_astroCalcDialog.h:2732
+#: src/ui_astroCalcDialog.h:2741
 msgid "Cleanup eclipses"
 msgstr "Vyčistit zatmění"
 
-#: src/ui_astroCalcDialog.h:2711 src/ui_astroCalcDialog.h:2729
-#: src/ui_astroCalcDialog.h:2738
+#: src/ui_astroCalcDialog.h:2715 src/ui_astroCalcDialog.h:2733
+#: src/ui_astroCalcDialog.h:2742
 msgid "Export eclipses..."
 msgstr "Exportovat zatmění..."
 
-#: src/ui_astroCalcDialog.h:2712 src/ui_astroCalcDialog.h:2739
+#: src/ui_astroCalcDialog.h:2716 src/ui_astroCalcDialog.h:2743
 msgid "Export circumstances..."
 msgstr "Exportovat okolnosti..."
 
-#: src/ui_astroCalcDialog.h:2714 src/ui_astroCalcDialog.h:2731
+#: src/ui_astroCalcDialog.h:2718 src/ui_astroCalcDialog.h:2735
 msgid "Export a visibility map of the selected eclipse"
 msgstr "Exportovat mapu viditelnosti vybraného zatmění"
 
-#: src/ui_astroCalcDialog.h:2716 src/ui_astroCalcDialog.h:2733
+#: src/ui_astroCalcDialog.h:2720 src/ui_astroCalcDialog.h:2737
 msgid "Export map..."
 msgstr "Exportovat mapu..."
 
-#: src/ui_astroCalcDialog.h:2717 src/ui_astroCalcDialog.h:2734
-#: src/ui_astroCalcDialog.h:2740
+#: src/ui_astroCalcDialog.h:2721 src/ui_astroCalcDialog.h:2738
+#: src/ui_astroCalcDialog.h:2744
 msgid "Calculate eclipses"
 msgstr "Spočítat zatmění"
 
-#: src/ui_astroCalcDialog.h:2718
+#: src/ui_astroCalcDialog.h:2722
 msgid ""
 "Notes: The quantity gamma is the minimum distance from the axis of lunar "
 "shadow cone to the center of Earth, in units of Earth’s equatorial radius. "
@@ -19095,19 +19107,19 @@ msgstr ""
 "tisíc let, nejsou spolehlivé kvůli nejistotě v ΔT, která je způsobena "
 "nerovnoměrnou rotací Země."
 
-#: src/ui_astroCalcDialog.h:2719
+#: src/ui_astroCalcDialog.h:2723
 msgid "All Solar Eclipses"
 msgstr "Všechna zatmění Slunce"
 
-#: src/ui_astroCalcDialog.h:2720
+#: src/ui_astroCalcDialog.h:2724
 msgid "Columns:"
 msgstr "Sloupce:"
 
-#: src/ui_astroCalcDialog.h:2735
+#: src/ui_astroCalcDialog.h:2739
 msgid "Local Solar Eclipses"
 msgstr "Místní zatmění Slunce"
 
-#: src/ui_astroCalcDialog.h:2736
+#: src/ui_astroCalcDialog.h:2740
 msgid ""
 "Notes: The quantity gamma is the minimum distance from the center of the "
 "Moon to the axis of Earth’s umbral shadow cone, in units of Earth’s "
@@ -19125,44 +19137,44 @@ msgstr ""
 "spolehlivé kvůli nejistotě v ΔT, která je způsobena nerovnoměrnou rotací "
 "Země."
 
-#: src/ui_astroCalcDialog.h:2743
+#: src/ui_astroCalcDialog.h:2747
 msgid "Cleanup transits"
 msgstr "Vyčistit přechody"
 
-#: src/ui_astroCalcDialog.h:2744
+#: src/ui_astroCalcDialog.h:2748
 msgid "Export transits..."
 msgstr "Exportovat přechody..."
 
-#: src/ui_astroCalcDialog.h:2746
+#: src/ui_astroCalcDialog.h:2750
 msgid "Planetary Transits"
 msgstr "Přechody planet"
 
-#: src/ui_astroCalcDialog.h:2751
+#: src/ui_astroCalcDialog.h:2755
 msgctxt "duration, short form"
 msgid "yrs"
 msgstr "r."
 
-#: src/ui_astroCalcDialog.h:2753
+#: src/ui_astroCalcDialog.h:2757
 msgid "From year"
 msgstr "Od roku"
 
-#: src/ui_astroCalcDialog.h:2756
+#: src/ui_astroCalcDialog.h:2760
 msgid "Include penumbral eclipses"
 msgstr "Zahrnout polostínová zatmění"
 
-#: src/ui_astroCalcDialog.h:2760
+#: src/ui_astroCalcDialog.h:2764
 msgid "Include hybrid eclipses"
 msgstr "Zahrnout hybridní zatmění"
 
-#: src/ui_astroCalcDialog.h:2764
+#: src/ui_astroCalcDialog.h:2768
 msgid "Include annular eclipses"
 msgstr "Zahrnout prstencová zatmění"
 
-#: src/ui_astroCalcDialog.h:2768
+#: src/ui_astroCalcDialog.h:2772
 msgid "Include partial eclipses"
 msgstr "Zahrnout částečná zatmění"
 
-#: src/ui_astroCalcDialog.h:2772
+#: src/ui_astroCalcDialog.h:2776
 msgid "Include total eclipses"
 msgstr "Zahrnout úplná zatmění"
 
@@ -24061,6 +24073,8 @@ msgstr "J2000.0 (výchozí)"
 msgid ""
 "Could not save the telescope \"%1\": check the host, port and device number."
 msgstr ""
+"Dalekohled „%1“ se nepodařilo uložit: zkontrolujte hostitele, port a číslo "
+"zařízení."
 
 #: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:67
 msgid "N/A"
@@ -25140,7 +25154,7 @@ msgstr "místní, ASCOM"
 #. TRANSLATORS: Telescope connection type
 #: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:595
 msgid "remote, ASCOM Alpaca"
-msgstr ""
+msgstr "vzdálené, ASCOM Alpaca"
 
 #: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:1015
 msgid "Start"
@@ -25327,7 +25341,7 @@ msgstr "RTS2 dalekohled"
 
 #: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:648
 msgid "Telescope controlled over the network with the ASCOM Alpaca protocol"
-msgstr ""
+msgstr "Dalekohled ovládaný po síti pomocí protokolu ASCOM Alpaca"
 
 #: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:650
 msgid "Nothing, just simulate one (a moving reticle)"
@@ -25342,10 +25356,12 @@ msgid ""
 "Use the coordinate system the device reports (Alpaca EquatorialSystem). Most"
 " mounts report this correctly."
 msgstr ""
+"Použijte souřadnicový systém, který hlásí zařízení (Alpaca "
+"EquatorialSystem). Většina montáží jej hlásí správně."
 
 #: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:661
 msgid "Auto (from device)"
-msgstr ""
+msgstr "Auto (ze zařízení)"
 
 #: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:663
 msgid "Equinox of the date (JNow)"
