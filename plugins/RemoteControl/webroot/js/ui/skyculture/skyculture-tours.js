@@ -103,6 +103,24 @@ define([
     }
 
     /**
+     * Serialize a string for generated script literals.
+     * Escape Unicode line separators too, since JSON.stringify leaves them literal.
+     *
+     * @param {string} value - String to serialize
+     * @returns {string} Quoted string literal without embedded line terminators
+     */
+    function singleLineStringLiteral(value) {
+        return JSON.stringify(String(value)).replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
+    }
+
+    // Stellarium reads header comments as plain text. Escape only controls and line separators.
+    function singleLineCommentText(value) {
+        return String(value).replace(/[\u0000-\u001f\u2028\u2029]/g, function(ch) {
+            return singleLineStringLiteral(ch).slice(1, -1);
+        });
+    }
+
+    /**
      * Get a UI value as a number.
      * 
      * @param {string} selector - jQuery selector
@@ -599,8 +617,8 @@ define([
         var lat = Number(loc.latitude).toFixed(8);
         var lon = Number(loc.longitude).toFixed(8);
         var alt = Number(loc.altitude).toFixed(1);
-        var locName = (loc.name || 'Unknown').replace(/"/g, '\\"');
-        var planet = (loc.planet || 'Earth').replace(/"/g, '\\"');
+        var locName = loc.name || 'Unknown';
+        var planet = loc.planet || 'Earth';
         var jday = Number(t.jday).toFixed(10);
         var utc = t.utc || '';
         var isNow = t.isTimeNow === true;
@@ -620,20 +638,20 @@ define([
         s += '// ============================================================\n';
         s += '\n';
         s += '// ---- Observer location ----\n';
-        s += '// Snapshot: ' + locName + ' (' + planet + ')\n';
+        s += '// Snapshot: ' + singleLineCommentText(locName) + ' (' + singleLineCommentText(planet) + ')\n';
         s += '// Latitude:  ' + lat + '°  Longitude: ' + lon + '°  Altitude: ' + alt + ' m\n';
         s += 'core.setObserverLocation(\n';
         s += '    ' + lon + ',   // longitude (°E)\n';
         s += '    ' + lat + ',   // latitude (°N)\n';
         s += '    ' + alt + ',         // altitude (m)\n';
         s += '    0,                 // duration (0 = instant)\n';
-        s += '    "' + locName + '",\n';
-        s += '    "' + planet + '"\n';
+        s += '    ' + singleLineStringLiteral(locName) + ',\n';
+        s += '    ' + singleLineStringLiteral(planet) + '\n';
         s += ');\n';
         s += 'core.wait(0.5);\n';
         s += '\n';
         s += '// ---- Time ----\n';
-        s += '// Snapshot: ' + utc + '\n';
+        s += '// Snapshot: ' + singleLineCommentText(utc) + '\n';
         s += '// Julian Day: ' + jday + '\n';
         if (isNow) {
             s += '// (Stellarium was in real-time mode at generation)\n';
@@ -691,17 +709,17 @@ define([
 
         if (status && status.location) {
             var loc = status.location;
-            lines.push('// Observer location: ' + (loc.name || 'Unknown') +
-                       ' (' + (loc.planet || 'Earth') + ')');
+            lines.push('// Observer location: ' + singleLineCommentText(loc.name || 'Unknown') +
+                       ' (' + singleLineCommentText(loc.planet || 'Earth') + ')');
             lines.push('// Latitude:  ' + Number(loc.latitude).toFixed(4) + '°');
             lines.push('// Longitude: ' + Number(loc.longitude).toFixed(4) + '°');
-            lines.push('// Altitude:  ' + loc.altitude + ' m');
+            lines.push('// Altitude:  ' + singleLineCommentText(loc.altitude) + ' m');
         }
 
         if (status && status.time) {
             var t = status.time;
             lines.push('//');
-            lines.push('// Snapshot time (UTC): ' + t.utc);
+            lines.push('// Snapshot time (UTC): ' + singleLineCommentText(t.utc));
             lines.push('// Julian Day: ' + Number(t.jday).toFixed(6));
             if (t.isTimeNow) {
                 lines.push('// (Stellarium was in real-time mode at generation)');
@@ -715,6 +733,18 @@ define([
             s += lines[i] + '\n';
         }
         return s;
+    }
+
+    // Compare the original names before formatting the literal and its optional comment.
+    function buildPatternArrayEntry(pattern, isLast) {
+        var name = String(pattern.searchName || pattern.name || pattern.id);
+        var comment = '';
+        if (pattern.englishName && pattern.englishName !== name)
+            comment = ' // ' + singleLineCommentText(pattern.englishName);
+        else if (pattern.nativeName && pattern.nativeName !== name)
+            comment = ' // ' + singleLineCommentText(pattern.nativeName);
+
+        return '    ' + singleLineStringLiteral(name) + (isLast ? '' : ',') + comment + '\n';
     }
 
     /**
@@ -741,16 +771,16 @@ define([
         var s = '';
         s += '//\n';
         s += '// ============================================================\n';
-        s += '// Name: ' + opts.cultureName + ' ' + opts.tourType + '\n';
+        s += '// Name: ' + singleLineCommentText(opts.cultureName) + ' ' + singleLineCommentText(opts.tourType) + '\n';
         s += '// ============================================================\n';
         s += '// Version: 1.0\n';
         s += '// Author: Stellarium Remote Control\n';
         s += '// License: Public Domain\n';
-        s += '// Culture: ' + opts.cultureId + '\n';
+        s += '// Culture: ' + singleLineCommentText(opts.cultureId) + '\n';
 
         if (opts.extraHeaderLines && opts.extraHeaderLines.length) {
             for (var i = 0; i < opts.extraHeaderLines.length; i++) {
-                s += opts.extraHeaderLines[i] + '\n';
+                s += singleLineCommentText(opts.extraHeaderLines[i]) + '\n';
             }
         }
 
@@ -801,7 +831,7 @@ define([
         s += '// CULTURE VERIFICATION\n';
         s += '// ============================================================\n';
         s += 'var currentCulture = core.getSkyCulture();\n';
-        s += 'var requiredCulture = "' + cultureId + '";\n';
+        s += 'var requiredCulture = ' + singleLineStringLiteral(cultureId) + ';\n';
         s += 'core.debug(tr("Current culture: ") + currentCulture);\n';
         s += 'core.debug(tr("Required culture: ") + requiredCulture);\n\n';
         s += 'if (currentCulture !== requiredCulture) {\n';
@@ -847,11 +877,11 @@ define([
         s += '// WELCOME MESSAGE\n';
         s += '// ============================================================\n';
         s += 'var msg1 = tr("Welcome to the ");\n';
-        s += 'var msg2 = "' + cultureName + '" + tr(" tour!");\n';
+        s += 'var msg2 = ' + singleLineStringLiteral(cultureName) + ' + tr(" tour!");\n';
         if (msg3Raw) {
             s += 'var msg3 = ' + msg3Raw + ';\n';
         } else {
-            s += 'var msg3 = tr("' + msg3Content + '");\n';
+            s += 'var msg3 = tr(' + singleLineStringLiteral(msg3Content) + ');\n';
         }
         s += 'var msg4 = tr("Press Ctrl+T to show toolbar at any time.");\n\n';
         s += 'var labelY1 = 100;\n';
@@ -895,7 +925,7 @@ define([
 				s += '    var constName = ' + opts.arrayName + '[i];\n';
 				s += '    var currentNum = i + 1;\n';
 				s += '    \n';
-				s += '    core.debug(tr("Visiting ' + opts.itemLabel + '") + " " + currentNum + "/" + ' + opts.arrayName + '.length + ": " + constName);\n';
+				s += '    core.debug(tr(' + singleLineStringLiteral('Visiting ' + opts.itemLabel) + ') + " " + currentNum + "/" + ' + opts.arrayName + '.length + ": " + constName);\n';
 				s += '    \n';
 				s += '    ' + opts.selectFunction + '(constName);\n';
 				s += '    \n';
@@ -935,7 +965,7 @@ define([
 
         if (opts.useSaveState) {
             s += '// Restore state using save_state.inc\n';
-            s += 'restoreState("' + opts.stateName + '");\n\n';
+            s += 'restoreState(' + singleLineStringLiteral(opts.stateName) + ');\n\n';
         } else if (opts.restoreLines && opts.restoreLines.length) {
             for (var i = 0; i < opts.restoreLines.length; i++) {
                 s += opts.restoreLines[i] + '\n';
@@ -1242,16 +1272,10 @@ define([
         s += '// CONSTELLATION LIST (Static Array)\n';
         s += '// ============================================================\n';
         s += '// This array contains ' + total + ' constellation names\n';
-        s += '// extracted from the ' + cultureInfo.name + ' sky culture data.\n';
+        s += '// extracted from the ' + singleLineCommentText(cultureInfo.name) + ' sky culture data.\n';
         s += 'var constellations = [\n';
         for (var i = 0; i < constellationsToUse.length; i++) {
-            var c = constellationsToUse[i];
-            var name = (c.searchName || c.name || c.id).replace(/"/g, '\\"');
-            var comment = '';
-            if (c.englishName && c.englishName !== name) comment = ' // ' + c.englishName;
-            else if (c.nativeName && c.nativeName !== name) comment = ' // ' + c.nativeName;
-
-            s += '    "' + name + '"' + (i < constellationsToUse.length - 1 ? ',' : '') + comment + '\n';
+            s += buildPatternArrayEntry(constellationsToUse[i], i === constellationsToUse.length - 1);
         }
         s += '];\n\n';
 
@@ -1734,16 +1758,10 @@ define([
         s += '// ASTERISM LIST (Static Array)\n';
         s += '// ============================================================\n';
         s += '// This array contains ' + total + ' asterism names\n';
-        s += '// extracted from the ' + cultureInfo.name + ' sky culture data.\n';
+        s += '// extracted from the ' + singleLineCommentText(cultureInfo.name) + ' sky culture data.\n';
         s += 'var asterisms = [\n';
         for (var i = 0; i < asterismsToUse.length; i++) {
-            var a = asterismsToUse[i];
-            var name = (a.searchName || a.name || a.id).replace(/"/g, '\\"');
-            var comment = '';
-            if (a.englishName && a.englishName !== name) comment = ' // ' + a.englishName;
-            else if (a.nativeName && a.nativeName !== name) comment = ' // ' + a.nativeName;
-
-            s += '    "' + name + '"' + (i < asterismsToUse.length - 1 ? ',' : '') + comment + '\n';
+            s += buildPatternArrayEntry(asterismsToUse[i], i === asterismsToUse.length - 1);
         }
         s += '];\n\n';
 
@@ -1933,7 +1951,7 @@ define([
         s += '// LUNAR MANSIONS LIST (Static Array)\n';
         s += '// ============================================================\n';
         s += '// This array contains ' + total + ' lunar mansion names\n';
-        s += '// extracted from the ' + cultureInfo.name + ' sky culture data.\n';
+        s += '// extracted from the ' + singleLineCommentText(cultureInfo.name) + ' sky culture data.\n';
         s += 'var lunarMansions = [\n';
 				
 				// Diagnostic debugger for the stars array map
@@ -1944,13 +1962,7 @@ define([
 				})));				
 				
         for (var i = 0; i < mansionsToUse.length; i++) {
-            var m = mansionsToUse[i];
-            var name = (m.searchName || m.name || m.id).replace(/"/g, '\\"');
-            var comment = '';
-            if (m.englishName && m.englishName !== name) comment = ' // ' + m.englishName;
-            else if (m.nativeName && m.nativeName !== name) comment = ' // ' + m.nativeName;
-
-            s += '    "' + name + '"' + (i < mansionsToUse.length - 1 ? ',' : '') + comment + '\n';
+            s += buildPatternArrayEntry(mansionsToUse[i], i === mansionsToUse.length - 1);
         }
         s += '];\n\n';
 
@@ -2215,7 +2227,7 @@ define([
 
         for (var i = 0; i < starsToUse.length; i++) {
             var star = starsToUse[i];
-            var objectId = star.id.replace(/"/g, '\\"');
+            var objectId = String(star.id);
             var commentText = '';
             if (star.englishName && star.englishName !== objectId && star.englishName !== star.name) {
                 commentText = star.englishName;
@@ -2228,8 +2240,8 @@ define([
             else if (star.isSolarSystem) commentText = 'Solar system object';
             if (commentText && commentText.length > 60) commentText = commentText.substring(0, 57) + '...';
 
-            s += '    "' + objectId + '"' + (i < starsToUse.length - 1 ? ',' : '') +
-                 (commentText ? ' // ' + commentText : '') + '\n';
+            s += '    ' + singleLineStringLiteral(objectId) + (i < starsToUse.length - 1 ? ',' : '') +
+                 (commentText ? ' // ' + singleLineCommentText(commentText) : '') + '\n';
         }
         s += '];\n\n';
 
@@ -2338,7 +2350,7 @@ define([
      *   - buildContent:   function($toolbar) that fills the toolbar
      */
 		function createToolbar(opts) {
-				if ($('#' + opts.containerId).length > 0) return;
+				if (document.getElementById(opts.containerId)) return;
 
 				var $tab = $(opts.tabSelector);
 				if (!$tab.length) {
@@ -2353,21 +2365,15 @@ define([
 						return;
 				}
 
-				var $toolbarContainer = $('<div id="' + opts.containerId +
-						'" class="tour-controls-container"></div>');
-
-				var $sectionTitle = $(
-						'<div class="tour-section-title">' +
-								'<h2>' + opts.sectionTitle + '</h2>' +
-								'<button type="button" ' +
-										'class="pattern-btn jquerybutton tour-help-btn" ' +
-										'data-help-target="' + opts.helpTargetId + '" ' +
-										'title="' + opts.tr('How to use this section') + '">' +
-										'<span class="ui-icon ui-icon-help"></span> ' +
-										opts.helpLabel +
-								'</button>' +
-						'</div>'
-				);
+				var $toolbarContainer = $('<div class="tour-controls-container"></div>').attr('id', opts.containerId);
+				var $sectionTitle = $('<div class="tour-section-title"></div>');
+				$sectionTitle.append($('<h2></h2>').text(opts.sectionTitle));
+				var $helpButton = $('<button type="button" class="pattern-btn jquerybutton tour-help-btn"></button>')
+						.attr('data-help-target', opts.helpTargetId)
+						.attr('title', opts.tr('How to use this section'))
+						.append('<span class="ui-icon ui-icon-help"></span> ')
+						.append(document.createTextNode(opts.helpLabel));
+				$sectionTitle.append($helpButton);
 
 				var $toolbar = $('<div class="tour-toolbar-grid"></div>');
 
@@ -2637,7 +2643,7 @@ define([
         var options      = opts.options || {};
         var status       = opts.status  || null;
         var typeKey      = opts.typeKey      || 'unknown';
-        var typeName     = opts.typeName     || typeKey;
+        var typeName     = String(opts.typeName || typeKey).trim();
 
         // Read options with sane defaults
         var duration      = (typeof options.duration    === 'number') ? options.duration    : 4;
@@ -2679,9 +2685,8 @@ define([
         var clearPreset = pickClearPreset(typeFamily);
         var isDso = (typeFamily === 'dso');
 
-        // Sanitize type name for header comments (strip newlines)
+        // Sanitize the key used in saveState and restoreState.
         var safeTypeKey = String(typeKey).replace(/[^A-Za-z0-9_]/g, '_');
-        var safeTypeName = String(typeName).replace(/[\r\n]+/g, ' ').trim();
 
         // -----------------------------------------------------------------
         // 2. Build script
@@ -2691,12 +2696,12 @@ define([
         // ─── 2.1 Header ────────────────────────────────────────
         s += '//\n';
         s += '// ============================================================\n';
-        s += '// Name: ' + safeTypeName + ' Tour\n';
+        s += '// Name: ' + singleLineCommentText(typeName) + ' Tour\n';
         s += '// ============================================================\n';
         s += '// Version: 1.0\n';
         s += '// Author: Stellarium Remote Control (Scripts Generator)\n';
         s += '// License: Public Domain\n';
-        s += '// Type Key: ' + typeKey + '\n';
+        s += '// Type Key: ' + singleLineCommentText(typeKey) + '\n';
         s += '// Type Family: ' + typeFamily + '\n';
         s += '// Objects in this script: ' + objects.length + '\n';
         s += '// Duration per object: ' + duration + ' seconds\n';
@@ -2707,14 +2712,14 @@ define([
         s += '// Clear preset: ' + clearPreset + '\n';
         s += '// Show labels: ' + (showLabels  ? 'YES' : 'NO') + '\n';
         if (useMarker) {
-            s += '// Highlight marker: ' + markerType + ' color=' + markerColor +
+            s += '// Highlight marker: ' + singleLineCommentText(markerType) + ' color=' + singleLineCommentText(markerColor) +
                  ' size=' + markerSize +
                  ' keepPerObject=' + (keepMarkerPerObject ? 'YES' : 'NO') + '\n';
         }
         if (useObjLabel) {
-            s += '// Object label: color=' + labelColor +
-                 ' size=' + labelSize + ' pos=' + labelPos +
-                 ' connect=' + labelConnect +
+            s += '// Object label: color=' + singleLineCommentText(labelColor) +
+                 ' size=' + labelSize + ' pos=' + singleLineCommentText(labelPos) +
+                 ' connect=' + singleLineCommentText(labelConnect) +
                  ' keepPerObject=' + (keepLabelPerObject ? 'YES' : 'NO') + '\n';
         }
         if (cleanupMarkersAtEnd) s += '// Cleanup markers at end: YES\n';
@@ -2725,8 +2730,8 @@ define([
         s += '// Show landscape: ' + (showLandscape ? 'YES' : 'NO') + '\n';
         if (isDso) {
             s += '// Deep sky: hints=' + (deepSky.showHints ? 'ON' : 'OFF') +
-                 ', hintsAmount=' + (deepSky.hintsAmount || 8) +
-                 ', labelsAmount=' + (deepSky.labelsAmount || 7) + '\n';
+                 ', hintsAmount=' + singleLineCommentText(deepSky.hintsAmount || 8) +
+                 ', labelsAmount=' + singleLineCommentText(deepSky.labelsAmount || 7) + '\n';
             s += '// Catalog filter: ' +
                  (deepSky.catalogMessier ? 'Messier only' :
                   deepSky.catalogStandard ? 'Standard (M, NGC, IC)' :
@@ -2767,15 +2772,16 @@ define([
             var lat     = (typeof loc.latitude  === 'number') ? loc.latitude  : 0;
             var lon     = (typeof loc.longitude === 'number') ? loc.longitude : 0;
             var alt     = (typeof loc.altitude  === 'number') ? loc.altitude  : 0;
-            var locName = String(loc.name   || 'Unknown').replace(/"/g, '\\"');
-            var planet  = String(loc.planet || 'Earth').replace(/"/g, '\\"');
+            var locName = loc.name   || 'Unknown';
+            var planet  = loc.planet || 'Earth';
             var jday    = (typeof t.jday    === 'number') ? t.jday : 0;
 
-            s += '// Snapshot: ' + locName + ' (' + planet + ')\n';
+            s += '// Snapshot: ' + singleLineCommentText(locName) + ' (' + singleLineCommentText(planet) + ')\n';
             s += '// Coordinates: ' + lat.toFixed(6) + '°, ' + lon.toFixed(6) + '°, ' + alt.toFixed(1) + ' m\n';
-            if (t.utc) s += '// UTC time: ' + String(t.utc) + '\n';
+            if (t.utc) s += '// UTC time: ' + singleLineCommentText(t.utc) + '\n';
             s += 'core.setObserverLocation(' + lon.toFixed(8) + ', ' + lat.toFixed(8) + ', ' +
-                 alt.toFixed(1) + ', 0, "' + locName + '", "' + planet + '");\n';
+                 alt.toFixed(1) + ', 0, ' + singleLineStringLiteral(locName) + ', ' +
+                 singleLineStringLiteral(planet) + ');\n';
             s += 'core.wait(0.5);\n';
             s += 'core.setJDay(' + jday.toFixed(10) + ');\n';
             s += 'core.wait(0.5);\n\n';
@@ -2816,7 +2822,7 @@ define([
         s += '// ============================================================\n';
         s += '// WELCOME MESSAGE\n';
         s += '// ============================================================\n';
-        s += 'var msg1 = tr("Welcome to the ") + tr("' + safeTypeName + '") + tr(" tour!");\n';
+        s += 'var msg1 = tr("Welcome to the ") + tr(' + singleLineStringLiteral(typeName) + ') + tr(" tour!");\n';
         s += 'var msg2 = tr("Objects in this tour: ") + ' + objects.length + ';\n';
         s += 'var msg3 = tr("Press Ctrl+T to show toolbar at any time.");\n\n';
         s += 'var __sg_lbl1 = LabelMgr.labelScreen(msg1, 100, 100, false, 16, "#ffaa66");\n';
@@ -2833,17 +2839,11 @@ define([
         s += '// OBJECT LIST (Static Array)\n';
         s += '// ------------------------------------------------------------\n';
         s += '// This array contains ' + objects.length + ' object names\n';
-        s += '// of type "' + safeTypeName + '" (key: ' + typeKey + ').\n';
+        s += '// of type "' + singleLineCommentText(typeName) + '" (key: ' + singleLineCommentText(typeKey) + ').\n';
         s += '// ============================================================\n';
         s += 'var objects = [\n';
         for (var i = 0; i < objects.length; i++) {
-            var rawName = String(objects[i]);
-            // Escape backslashes and double quotes for SSC string literal
-            var escName = rawName
-                .replace(/\\/g, '\\\\')
-                .replace(/"/g, '\\"')
-                .replace(/[\r\n]+/g, ' ');
-            s += '"' + escName + '"' + (i < objects.length - 1 ? ',' : '');
+            s += singleLineStringLiteral(objects[i]) + (i < objects.length - 1 ? ',' : '');
         }
         s += '];\n\n';
 
@@ -2861,8 +2861,8 @@ define([
         // Object highlighting configuration
         if (useMarker) {
             s += 'var USE_MARKER           = true;\n';
-            s += 'var MARKER_TYPE          = "' + markerType + '";\n';
-            s += 'var MARKER_COLOR         = "' + markerColor + '";\n';
+            s += 'var MARKER_TYPE          = ' + singleLineStringLiteral(markerType) + ';\n';
+            s += 'var MARKER_COLOR         = ' + singleLineStringLiteral(markerColor) + ';\n';
             s += 'var MARKER_SIZE          = ' + markerSize + ';\n';
             s += 'var KEEP_MARKER_PER_OBJ  = ' + (keepMarkerPerObject ? 'true' : 'false') + ';\n';
         } else {
@@ -2871,10 +2871,10 @@ define([
 
         if (useObjLabel) {
             s += 'var USE_OBJ_LABEL        = true;\n';
-            s += 'var LABEL_COLOR          = "' + labelColor + '";\n';
+            s += 'var LABEL_COLOR          = ' + singleLineStringLiteral(labelColor) + ';\n';
             s += 'var LABEL_SIZE           = ' + labelSize + ';\n';
-            s += 'var LABEL_POS            = "' + labelPos + '";\n';
-            s += 'var LABEL_CONNECT        = "' + labelConnect + '";\n';
+            s += 'var LABEL_POS            = ' + singleLineStringLiteral(labelPos) + ';\n';
+            s += 'var LABEL_CONNECT        = ' + singleLineStringLiteral(labelConnect) + ';\n';
             s += 'var KEEP_LABEL_PER_OBJ   = ' + (keepLabelPerObject ? 'true' : 'false') + ';\n';
         } else {
             s += 'var USE_OBJ_LABEL        = false;\n';
