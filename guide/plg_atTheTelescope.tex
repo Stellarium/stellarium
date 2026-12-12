@@ -609,7 +609,7 @@ Telescope controlled by:
 \item[RTS2 Telescope] is another INDIRECT case\newFeature{0.16.0}
 \item[INDI] is another INDIRECT case\newFeature{0.17.0}
 \item[ASCOM] is another INDIRECT case\newFeature{0.19.3}
-\item[ASCOM Alpaca] is another INDIRECT case\newFeature{26.3}
+\item[ASCOM Alpaca] is another INDIRECT case\newFeature{26.4}
 \item[Nothing, just simulate one (a moving reticle)] is a \emph{virtual telescope} (no connection)
 \end{description}
 
@@ -627,7 +627,7 @@ Telescope controlled by:
   coordinates that use the equinox of the date (EOD, also known as
   JNow), making necessary this setting. With ASCOM telescopes it's also
   possible to use this setting to override the default device preference. 
-  \newFeature{26.3}For ASCOM Alpaca telescopes there is a third choice,
+  \newFeature{26.4}For ASCOM Alpaca telescopes there is a third choice,
   \emph{Auto (from device)}, which is the default: Stellarium then uses the
   coordinate system the device reports (see~\ref{sec:plugins:TelescopeControl:Alpaca}).
 \item[Start/connect at startup] Check this option if you want
@@ -714,7 +714,7 @@ communicate with the ASCOM mount. For more information, please see
 \ref{sec:plugins:TelescopeControl:ASCOM}.
 
 \paragraph{ASCOM Alpaca settings} (see also \ref{sec:plugins:TelescopeControl:Alpaca})
-\newFeature{26.3}Enter the \emph{Host}, \emph{Port} and \emph{Device number} of an Alpaca
+\newFeature{26.4}Enter the \emph{Host}, \emph{Port} and \emph{Device number} of an Alpaca
 telescope, or press \button{Discover} to search the local network and pick one from the list.
 
 \paragraph{User Interface Settings: Field of view indicators}
@@ -844,7 +844,7 @@ Please see section~\ref{sec:plugins:TelescopeControl:ASCOM} for further informat
 configuration possibilities.
 
 \subsubsection{ASCOM Alpaca telescopes}
-\newFeature{26.3}Mounts with an ASCOM Alpaca interface can be used on any operating system,
+\newFeature{26.4}Mounts with an ASCOM Alpaca interface can be used on any operating system,
 directly over the network. See section~\ref{sec:plugins:TelescopeControl:Alpaca} for details.
 
 \subsubsection{Virtual telescope}
@@ -988,7 +988,7 @@ the Configure Telescope dialog.
 \subsection{ASCOM Alpaca}
 \label{sec:plugins:TelescopeControl:Alpaca}
 
-\indexterm{ASCOM Alpaca} \newFeature{26.3}is the network version of ASCOM: devices are
+\indexterm{ASCOM Alpaca} \newFeature{26.4}is the network version of ASCOM: devices are
 controlled over HTTP on the local network, so Alpaca telescopes can be used from Stellarium
 on Windows, Linux and macOS, and the ASCOM Platform does not have to be installed.
 Some mounts and mount controllers provide an Alpaca interface themselves; others are
