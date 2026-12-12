@@ -5444,7 +5444,7 @@ msgstr "Används som standard."
 
 #: src/core/StelCore.cpp:2842
 msgid "PATCHED VERSION WITHOUT ADDITIONAL LUNAR ACCELERATION."
-msgstr "PATCHAD VERSION UTAN TILLAGD MÅNACCELERATION."
+msgstr "KORRIGERAD VERSION UTAN YTTERLIGARE MÅNACCELERATION."
 
 #: src/core/StelCore.cpp:2842
 msgid ""
@@ -7264,8 +7264,8 @@ msgid ""
 "or a telescope."
 msgstr ""
 "Stellarium är ett kostnadsfritt planetarium med öppen källkod för datorn. "
-"Det visar en realistisk himmel i 3D, som den du ser med blotta ögat, med "
-"kikare eller genom ett teleskop."
+"Det visar en realistisk 3D-himmel, som du ser den med blotta ögat, i kikare "
+"eller genom ett teleskop."
 
 #: src/gui/ConfigurationDialog.cpp:465
 msgid "Data can now be delivered with speech output."
@@ -8097,7 +8097,7 @@ msgstr ""
 
 #: src/gui/HelpDialog.cpp:596
 msgid "This research has made use of the Stellarium planetarium"
-msgstr "Den här forskningen har använt Stellariums planetarium"
+msgstr "Denna forskning har använt planetarieprogrammet Stellarium."
 
 #. TRANSLATORS: The text between braces is the text of an HTML link.
 #: src/gui/HelpDialog.cpp:599
@@ -21018,7 +21018,7 @@ msgstr "Fältstopp:"
 
 #: plugins/Oculars/src/gui/OcularDialog.cpp:624
 msgid "Oculars Plug-in"
-msgstr "Okular plug-in"
+msgstr "Insticksprogrammet Oculars"
 
 #: plugins/Oculars/src/gui/OcularDialog.cpp:632
 msgid "Barlow lens feature"
@@ -21123,7 +21123,8 @@ msgstr "Snabbtangenter"
 msgid ""
 "The plug-in's key bindings can be edited in the Keyboard shortcuts editor "
 "(F7)."
-msgstr "Knappen för plug-in:et kan redigeras i Kortkommandon (F7)."
+msgstr ""
+"Du kan redigera insticksprogrammets kortkommandon under Kortkommandon (F7)."
 
 #: plugins/Oculars/src/gui/OcularDialog.cpp:656
 #: plugins/Pulsars/src/Pulsar.cpp:311
@@ -23219,7 +23220,7 @@ msgstr "[delvis operativa satelliter]"
 #. operational satellite put into reserve status
 #: plugins/Satellites/src/gui/SatellitesDialog.cpp:1167
 msgid "[backup / standby satellites]"
-msgstr "[backup- / standby-satelliter]"
+msgstr "[reserv- och beredskapssatelliter]"
 
 #. TRANSLATORS: Satellite group [SATCAT Operational Status]: New satellite
 #. awaiting full activation
@@ -24339,8 +24340,8 @@ msgid ""
 "Here are two general ways to control a device with this plug-in, depending "
 "on the situation:"
 msgstr ""
-"Det finns två allmänna sätt att styra en enhet med denna plug-in, beroende "
-"på situationen:"
+"Det finns två allmänna sätt att styra en enhet med det här "
+"insticksprogrammet, beroende på situationen:"
 
 #: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:333
 msgid "DIRECT CONNECTION"
@@ -24401,17 +24402,17 @@ msgid ""
 "Windows, a USB connection may require a 'virtual serial port' software, if "
 "it is not supplied with the cable or the telescope."
 msgstr ""
-"På Linux och Mac OS X hanteras båda fallen på samma sätt av plug-in-"
-"programmet. På Windows kan en USB-anslutning kräva en programvara för "
-"\"virtuell serieport\", om den inte medföljer kabeln eller teleskopet."
+"På Linux och Mac OS X hanteras båda fallen på samma sätt av "
+"insticksprogrammet. I Windows kan en USB-anslutning kräva programvara för en"
+" ”virtuell serieport” om den inte medföljer kabeln eller teleskopet."
 
 #: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:350
 msgid ""
 "Such a software creates a virtual ('fake') COM port that corresponds to the "
 "real USB port so it can be used by the plug-in."
 msgstr ""
-"En sådan programvara skapar en virtuell (\"falsk\") COM-port som motsvarar "
-"den verkliga USB-porten så att den kan användas av plug-in-programmet."
+"Programvaran skapar en virtuell (”falsk”) COM-port som motsvarar den fysiska"
+" USB-porten, så att insticksprogrammet kan använda den."
 
 #: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:351
 msgid ""
@@ -24763,8 +24764,8 @@ msgid ""
 "around the telescope marker. This is a relic from the times before the "
 "<strong>Oculars</strong> plug-in existed."
 msgstr ""
-"En serie cirklar som representerar olika synfält kan läggas till runt "
-"teleskopmarkören. Detta är en kvarleva från tiden innan plug-in-programmet "
+"Du kan lägga till cirklar som visar olika synfält runt teleskopmarkören. "
+"Funktionen är en kvarleva från tiden innan insticksprogrammet "
 "<strong>Oculars</strong> fanns."
 
 #: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:446
@@ -27152,7 +27153,7 @@ msgstr "Det är också möjligt att skicka kommandon via kommandoraden, t.ex."
 #: plugins/RemoteControl/src/gui/RemoteControlDialog.cpp:154
 msgid "This allows triggering automatic show setups for museums etc."
 msgstr ""
-"Detta gör det möjligt att trigga automatiska utställningar för museer etc."
+"Det gör det möjligt att starta automatiska visningar på museer och liknande."
 
 #: plugins/RemoteControl/src/gui/RemoteControlDialog.cpp:155
 msgid "This plugin was developed during ESA SoCiS 2015."
@@ -27349,7 +27350,7 @@ msgstr "Ansluten till %1: %2"
 
 #: plugins/RemoteSync/src/gui/RemoteSyncDialog.cpp:207
 msgid "Remote Sync Plug-in"
-msgstr "Plug-in för fjärrsynkronisering"
+msgstr "Insticksprogram för fjärrsynkronisering"
 
 #: plugins/RemoteSync/src/gui/RemoteSyncDialog.cpp:215
 msgid ""
@@ -27393,7 +27394,7 @@ msgstr "Server ej aktiv."
 
 #: plugins/RemoteSync/src/ui_remoteSyncDialog.h:422
 msgid "Remote Sync Plug-in Configuration"
-msgstr "Konfiguration av plug-in för fjärrsynkronisering"
+msgstr "Inställningar för insticksprogrammet Fjärrsynkronisering"
 
 #: plugins/RemoteSync/src/ui_remoteSyncDialog.h:423
 #: plugins/MeteorShowers/src/ui_MSConfigDialog.h:430
@@ -31923,7 +31924,7 @@ msgstr "Läs mer på"
 
 #: plugins/MosaicCamera/src/gui/MosaicCameraDialog.cpp:231
 msgid "Mosaic Camera Plug-in"
-msgstr "Kameramosaik-plugin"
+msgstr "Kameramosaikens insticksprogram"
 
 #: plugins/MosaicCamera/src/gui/MosaicCameraDialog.cpp:235
 msgid ""
@@ -31931,9 +31932,9 @@ msgid ""
 "position of an overlay is defined by its J2000 RA/Dec coordinates, and a "
 "camera rotation angle."
 msgstr ""
-"Kameramosaik-pluginet lägger gränserna för kamerasensorer på himlen. "
-"Positionen för en lagring definieras av dess RA/Dek-koordinater i J2000, och"
-" en rotationsvinkel."
+"Kameramosaikens insticksprogram visar kamerasensorernas gränser på himlen. "
+"Ett överläggs position anges med dess rektascensions- och "
+"deklinationskoordinater för J2000 samt kamerans rotationsvinkel."
 
 #: plugins/MosaicCamera/src/ui_mosaicCameraDialog.h:244
 msgid "Mosaic Camera Configuration"
@@ -32476,8 +32477,8 @@ msgid ""
 "Provides more accurate lighting by calculating it per-pixel instead of per-"
 "vertex."
 msgstr ""
-"Ger mer exakt belysning, genom att beräkna för varje pixel i stället för "
-"varje vertex."
+"Ger mer exakt belysning genom att beräkna den per pixel i stället för per "
+"hörnpunkt."
 
 #: plugins/Scenery3d/src/gui/Scenery3dDialog.cpp:267
 msgid "Required for bump mapping and shadows!"
@@ -40684,7 +40685,7 @@ msgstr "Internt fel: dålig distorsionsmodell vald"
 
 #: plugins/LensDistortionEstimator/src/gui/LensDistortionEstimatorDialog.cpp:1748
 msgid "Lens Distortion Estimator Plug-in"
-msgstr "Plug-in för beräkning av linsdistorsion"
+msgstr "Insticksprogram för beräkning av linsdistorsion"
 
 #: plugins/LensDistortionEstimator/src/gui/LensDistortionEstimatorDialog.cpp:1757
 msgid ""
@@ -41134,8 +41135,9 @@ msgid ""
 "This plugin can plate-solve and position astronomical images, adding them as"
 " custom deep-sky object textures for rendering."
 msgstr ""
-"Detta plugin kan beräkna och positionera astronomiska bilder och lägga till "
-"egenanpassade djuprymdstexturer för rendering."
+"Det här insticksprogrammet bestämmer astronomiska bilders himmelskoordinater"
+" genom astrometrisk bildlösning och använder bilderna som egna texturer för "
+"djuprymdsobjekt."
 
 #: plugins/NebulaTextures/src/NebulaTextures.cpp:92
 msgid "Toggle Custom Nebula Textures"
@@ -41189,7 +41191,7 @@ msgstr "World Coordinate System-datanedladdning klar. Bearbetar..."
 
 #: plugins/NebulaTextures/src/gui/NebulaTexturesDialog.cpp:301
 msgid "Nebula Textures Plugin"
-msgstr "Nebulosatexturplugin"
+msgstr "Insticksprogrammet Nebulosatexturer"
 
 #: plugins/NebulaTextures/src/gui/NebulaTexturesDialog.cpp:307
 msgid ""
@@ -41202,18 +41204,19 @@ msgid ""
 "not flipped horizontally or vertically), solve its coordinates, and enjoy a "
 "personalized celestial view!"
 msgstr ""
-"Nebulosatexturpluginet förhöjer din upplevelse med Stellarium genom att låta"
-" dig anpassa och rendera texturer för djuprymdsobjekt (Deep Sky Object, "
-"DSO). Vare sig du är astrofotograf eller målar eller ritar astronomiska "
-"motiv, låter detta plugin dig integrera dessa bilder i Stellarium. Det "
-"stödjer också online-beräkningar genom Astrometry.net för exakt placering av"
-" bilder. Ladda bara upp din bild (var noga att den inte är spegelvänd eller "
-"uppochnervänd), beräkna dess koordinater, och njut av en helt egenanpassad "
-"himmelsvy!"
+"Insticksprogrammet Nebulosatexturer låter dig anpassa och återge texturer "
+"för djuprymdsobjekt (DSO) i Stellarium. Du kan använda egna "
+"astrofotografier, skisser eller målningar och visa dem som texturer i "
+"programmet. Insticksprogrammet stöder också astrometrisk bildlösning via "
+"Astrometry.net för exakt positionsbestämning. Ladda upp en bild (se till att"
+" den inte är spegelvänd eller upp och ned), beräkna dess koordinater och "
+"visa den på din egen himmel!"
 
 #: plugins/NebulaTextures/src/gui/NebulaTexturesDialog.cpp:312
 msgid "See User Guide for details. Plugin data is located in:"
-msgstr "Se användarguide för ytterligare detaljer. Plugindata finns lagrat i:"
+msgstr ""
+"Se användarhandboken för mer information. Insticksprogrammets data finns "
+"här:"
 
 #: plugins/NebulaTextures/src/gui/NebulaTexturesDialog.cpp:368
 msgid "Open Image"
@@ -41316,7 +41319,7 @@ msgstr "Textur borttagen."
 #: plugins/NebulaTextures/src/ui_nebulaTexturesDialog.h:479
 #: plugins/NebulaTextures/src/ui_nebulaTexturesDialog.h:480
 msgid "Nebula Textures Plug-in Configuration"
-msgstr "Konfigurera Nebulosatexturplugin"
+msgstr "Inställningar för insticksprogrammet Nebulosatexturer"
 
 #: plugins/NebulaTextures/src/ui_nebulaTexturesDialog.h:481
 msgid "Online plate-solving"
