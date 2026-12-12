@@ -657,6 +657,20 @@ IF(HAIKU)
      TARGET_INCLUDE_DIRECTORIES(stelMain PRIVATE "/boot/system/develop/headers/private/shared")
 ENDIF()
 
+if(WIN32 AND EXIV2_LIBRARIES)
+     GET_TARGET_PROPERTY(_exiv2_type ${EXIV2_LIBRARIES} TYPE)
+     IF(_exiv2_type STREQUAL "SHARED_LIBRARY")
+          add_custom_command(TARGET stellarium POST_BUILD
+               COMMAND ${CMAKE_COMMAND} -E copy_if_different
+               $<TARGET_FILE:${EXIV2_LIBRARIES}>
+               $<TARGET_FILE_DIR:stellarium>
+               COMMENT "Copying Exiv2 runtime library..."
+               VERBATIM)
+          INSTALL(FILES "$<TARGET_FILE:${EXIV2_LIBRARIES}>" DESTINATION bin)
+     ENDIF()
+endif()
+
+
 SET_TARGET_PROPERTIES(stellarium PROPERTIES ENABLE_EXPORTS TRUE)
 
 ADD_DEPENDENCIES(stellarium AllStaticPlugins)

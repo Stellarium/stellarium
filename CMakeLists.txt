@@ -918,7 +918,7 @@ if(NOT exiv2_FOUND AND NOT TARGET Exiv2::exiv2lib AND NOT TARGET exiv2lib)
      # ------------------------------------------------------------------
      set(ZLIB_INC_DIR "${CMAKE_SOURCE_DIR}/src/external/zlib")
 
-     if(TARGET zlib_stel)
+     if(NOT USE_SYSTEM_ZLIB AND TARGET zlib_stel)
           # 1. Create a true namespaced IMPORTED target so export validation succeeds natively
           if(NOT TARGET ZLIB::ZLIB)
                add_library(ZLIB::ZLIB INTERFACE IMPORTED GLOBAL)
@@ -932,7 +932,7 @@ if(NOT exiv2_FOUND AND NOT TARGET Exiv2::exiv2lib AND NOT TARGET exiv2lib)
           # Instead of relying on Exiv2 to pass the include paths to its sub-targets,
           # we append Stellarium's bundled zlib path to the directory-level properties.
           # Because CPM adds packages down-tree, all downstream subdirectories inherit this.
-          include_directories("${ZLIB_INC_DIR}")
+          #include_directories("${ZLIB_INC_DIR}")
 
           # Create our custom mock FindZLIB module as a safe fallback match
           set(MOCK_ZLIB_DIR "${CMAKE_BINARY_DIR}/cmake_zlib_bridge")
@@ -940,6 +940,7 @@ if(NOT exiv2_FOUND AND NOT TARGET Exiv2::exiv2lib AND NOT TARGET exiv2lib)
 
           file(WRITE "${MOCK_ZLIB_DIR}/FindZLIB.cmake" "
              set(ZLIB_FOUND TRUE)
+             set(ZLIB_INCLUDE_DIR \"${ZLIB_INC_DIR}\")
              set(ZLIB_INCLUDE_DIRS \"${ZLIB_INC_DIR}\")
              set(ZLIB_LIBRARIES ZLIB::ZLIB)
          ")
@@ -1018,10 +1019,25 @@ if(NOT exiv2_FOUND AND NOT TARGET Exiv2::exiv2lib AND NOT TARGET exiv2lib)
                "EXIV2_ENABLE_VIDEO OFF"
                "EXIV2_ENABLE_LENSDATA OFF"
      )
+     set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
+     if(NOT USE_SYSTEM_ZLIB AND TARGET zlib_stel)
+          foreach(_exiv2_tgt exiv2lib_int exiv2lib)
+               if(TARGET ${_exiv2_tgt})
+                    target_include_directories(${_exiv2_tgt} PRIVATE "${ZLIB_INC_DIR}")
+               endif()
+          endforeach()
+     endif()
 endif(NOT exiv2_FOUND AND NOT TARGET Exiv2::exiv2lib AND NOT TARGET exiv2lib)
 
 if(exiv2_FOUND OR TARGET Exiv2::exiv2lib OR TARGET exiv2lib)
-     MESSAGE(STATUS "Found exiv2 ${exiv2_VERSION_MAJOR}.${exiv2_VERSION_MINOR}.${exiv2_VERSION_PATCH}")
+     if(exiv2_ADDED)
+          message(STATUS "Built exiv2 ${CPM_PACKAGE_exiv2_VERSION} via CPM")
+     elseif(DEFINED exiv2_VERSION)
+          message(STATUS "Found exiv2 ${exiv2_VERSION}")
+     else()
+          message(STATUS "Found exiv2 ${exiv2_VERSION_MAJOR}.${exiv2_VERSION_MINOR}.${exiv2_VERSION_PATCH}")
+     endif()
+
      add_definitions("-DHAVE_EXIV2")
      add_definitions("-DEXIV2_SHARED_LIBS")
 
