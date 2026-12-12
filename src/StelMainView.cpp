@@ -20,6 +20,7 @@
 #define MOUSE_TRACKING
 
 #include "StelMainView.hpp"
+#include "StelFrameTimer.hpp"
 #include "StelApp.hpp"
 #include "StelCore.hpp"
 #include "StelFileMgr.hpp"
@@ -608,8 +609,7 @@ StelMainView::StelMainView(QSettings* settings)
 
 	StelApp::initStatic();
 
-	fpsTimer = new QTimer(this);
-	fpsTimer->setTimerType(Qt::PreciseTimer);
+	fpsTimer = new StelFrameTimer(this);
 	fpsTimer->setInterval(qRound(1000.f/minfps));
 
 	cursorTimeoutTimer = new QTimer(this);
@@ -652,14 +652,13 @@ StelMainView::StelMainView(QSettings* settings)
 	QSurfaceFormat glFormat = getDesiredGLFormat(configuration);
 	glWidget = new StelGLWidget(glFormat, this);
 	setViewport(glWidget);
-	// QWidget::update() already coalesces requests. A surface can disappear
-	// before paint(), so never require a completed draw to allow another update.
-	connect(fpsTimer, &QTimer::timeout, glWidget, qOverload<>(&StelGLWidget::update));
+	connect(fpsTimer, &StelFrameTimer::frameRequested, glWidget, qOverload<>(&StelGLWidget::update));
 
 	stelScene = new StelGraphicsScene(this);
 	setScene(stelScene);
 	scene()->setItemIndexMethod(QGraphicsScene::NoIndex);
 	rootItem = new StelRootItem(this);
+	connect(fpsTimer, &StelFrameTimer::resumed, rootItem, &StelRootItem::resetFrameTime);
 
 #ifdef Q_OS_ANDROID
 	connect(qApp, &QGuiApplication::applicationStateChanged, this, &StelMainView::syncFrameTimer);
@@ -1576,22 +1575,12 @@ void StelMainView::syncFrameTimer()
 	if (!StelApp::isInitialized())
 		return;
 
-	// On Android the activity may resume before its new Surface is exposed.
-	bool canRender = windowHandle() && windowHandle()->isExposed();
+	bool exposed = windowHandle() && windowHandle()->isExposed();
 #ifdef Q_OS_ANDROID
-	const auto state = QGuiApplication::applicationState();
-	canRender = canRender && state != Qt::ApplicationHidden && state != Qt::ApplicationSuspended;
+	fpsTimer->sync(exposed, QGuiApplication::applicationState());
+#else
+	fpsTimer->sync(exposed);
 #endif
-	if (!canRender)
-	{
-		fpsTimer->stop();
-	}
-	else if (!fpsTimer->isActive())
-	{
-		rootItem->resetFrameTime();
-		fpsTimer->start();
-		glWidget->update();
-	}
 }
 
 void StelMainView::drawEnded()
