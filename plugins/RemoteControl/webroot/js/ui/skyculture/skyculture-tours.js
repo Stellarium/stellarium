@@ -2215,7 +2215,7 @@ define([
 
         for (var i = 0; i < starsToUse.length; i++) {
             var star = starsToUse[i];
-            var objectId = star.id.replace(/"/g, '\\"');
+            var objectId = String(star.id).replace(/\\/g, '\\\\').replace(/"/g, '\\"');
             var commentText = '';
             if (star.englishName && star.englishName !== objectId && star.englishName !== star.name) {
                 commentText = star.englishName;
