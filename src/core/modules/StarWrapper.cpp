@@ -251,16 +251,12 @@ QString StarWrapper1::getInfoString(const StelCore *core, const InfoStringGroup&
 	s->getBinaryOrbit(core->getJDE(), v, RA, DEC, Plx, pmra, pmdec, RadialVel, binary_sep, binary_pa);
 	binary_pa *= M_180_PIf;
 
-	float magOffset = 0.f;
-	if (Plx && s->getPlx())
-	{
-		magOffset = 5.f * log10(s->getPlx()/Plx);
-	} 
-	oss << getMagnitudeInfoString(core, flags, 2, magOffset);
+	// getVMagnitude() already includes the magnitude change from the star's changing distance
+	oss << getMagnitudeInfoString(core, flags, 2);
 
 	// should use Plx from getPlx because Plx can change with time, but not absolute magnitude
 	if ((flags&AbsoluteMagnitude) && s->getPlx())
-		oss << QString("%1: %2").arg(q_("Absolute Magnitude")).arg(getVMagnitude(core)+5.*(1.+std::log10(0.001*s->getPlx())), 0, 'f', 2) << "<br />";
+		oss << QString("%1: %2").arg(q_("Absolute Magnitude")).arg(s->getMag()/1000.f+5.*(1.+std::log10(0.001*s->getPlx())), 0, 'f', 2) << "<br />";
 	if (flags&AbsoluteMagnitude)
 		oss << getExtraInfoStrings(AbsoluteMagnitude).join("");
 
@@ -438,16 +434,12 @@ QString StarWrapper1::getNarration(const StelCore *core, const InfoStringGroup& 
 	s->getBinaryOrbit(core->getJDE(), v, RA, DEC, Plx, pmra, pmdec, RadialVel, binary_sep, binary_pa);
 	binary_pa *= M_180_PIf;
 
-	float magOffset = 0.f;
-	if (Plx && s->getPlx())
-	{
-		magOffset = 5.f * log10(s->getPlx()/Plx);
-	}
+	// getVMagnitude() already includes the magnitude change from the star's changing distance
 	if (flags&Magnitude)
-		oss << getMagnitudeNarration(core, InfoStringGroupFlags::Magnitude, 2, magOffset);
+		oss << getMagnitudeNarration(core, InfoStringGroupFlags::Magnitude, 2);
 
 	if (flags&AbsoluteMagnitude && (s->getPlx())) // should use Plx from getPlx because Plx can change with time, but not absolute magnitude
-		oss << QString(" %1  %2. ").arg(qc_("with absolute Magnitude of", "object narration"), StelUtils::narrateDecimal(getVMagnitude(core)+5.*(1.+std::log10(0.001*s->getPlx())), 2));
+		oss << QString(" %1  %2. ").arg(qc_("with absolute Magnitude of", "object narration"), StelUtils::narrateDecimal(s->getMag()/1000.f+5.*(1.+std::log10(0.001*s->getPlx())), 2));
 	else
 		oss << ". ";
 
@@ -594,7 +586,7 @@ QString StarWrapper2::getInfoString(const StelCore *core, const InfoStringGroup&
 
 	if ((flags&AbsoluteMagnitude) && s->getPlx())
 		// should use Plx from getPlx because Plx can change with time, but not absolute magnitude
-		oss << QString("%1: %2").arg(q_("Absolute Magnitude")).arg(getVMagnitude(core)+5.*(1.+std::log10(0.001*s->getPlx())), 0, 'f', 2) << "<br />";
+		oss << QString("%1: %2").arg(q_("Absolute Magnitude")).arg(s->getMag()/1000.f+5.*(1.+std::log10(0.001*s->getPlx())), 0, 'f', 2) << "<br />";
 
 	if (flags&Extra)
 	{
@@ -683,7 +675,7 @@ QString StarWrapper2::getNarration(const StelCore *core, const InfoStringGroup& 
 
 	if ((flags&AbsoluteMagnitude) && s->getPlx())
 		// should use Plx from getPlx because Plx can change with time, but not absolute magnitude
-		oss << QString(q_("The star has an absolute Magnitude of %1")).arg(getVMagnitude(core)+5.*(1.+std::log10(0.001*s->getPlx())), 0, 'f', 2) << ". ";
+		oss << QString(q_("The star has an absolute Magnitude of %1")).arg(s->getMag()/1000.f+5.*(1.+std::log10(0.001*s->getPlx())), 0, 'f', 2) << ". ";
 
 	if (flags&Extra)
 	{
