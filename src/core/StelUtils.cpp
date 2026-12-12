@@ -467,13 +467,25 @@ QString radToDmsPNarration(const double angle, const int precision, const bool u
 	return str;
 }
 
-void decDegToDms(double angle, bool &sign, unsigned int &d, unsigned int &m, double &s)
+void decDegToDms(double angle, bool &sign, unsigned int &d, unsigned int &m, double &s, int precision)
 {
 	sign = true;
 	if (angle<0.)
 	{
 		sign = false;
 		angle *= -1;
+	}
+
+	if (precision >= 0)
+	{
+		// Round once at the requested precision and then split, so the seconds are neither
+		// cut off just below a whole value nor left at 60.
+		const qint64 scale = static_cast<qint64>(std::pow(10., precision));
+		const qint64 units = std::llround(angle * 3600. * static_cast<double>(scale));
+		d = static_cast<unsigned int>(units / (3600 * scale));
+		m = static_cast<unsigned int>((units / (60 * scale)) % 60);
+		s = static_cast<double>(units % (60 * scale)) / static_cast<double>(scale);
+		return;
 	}
 
 	d = static_cast<unsigned int>(angle);
@@ -498,7 +510,8 @@ QString decDegToDmsStr(const double angle)
 	bool sign;
 	double s;
 	unsigned int d, m;
-	decDegToDms(angle, sign, d, m, s);
+	// Whole seconds are shown, so round to them before splitting the angle
+	decDegToDms(angle, sign, d, m, s, 0);
 	return QString("%1%2%3%4\'%5\"").arg(sign?'+':'-').arg(d).arg(QChar(0x00B0)).arg(m,2,10,QLatin1Char('0')).arg(static_cast<unsigned int>(s),2,10,QLatin1Char('0'));
 }
 
@@ -508,7 +521,7 @@ QString decDegToDmsNarration(const double angle, bool sayPlus)
 	bool sign;
 	double s;
 	unsigned int d, m;
-	decDegToDms(angle, sign, d, m, s);
+	decDegToDms(angle, sign, d, m, s, 0);
 	QString res(sign ? (sayPlus ? q_("plus") : "") : q_("minus"));
 	if (d>0)
 		res.append(QString(" %1 %2,").arg(QString::number(d), q_("degrees")));
@@ -526,7 +539,7 @@ QString decDegToLatitudeStr(const double latitude, bool dms)
 	bool sign;
 	double s;
 	unsigned int d, m;
-	decDegToDms(latitude, sign, d, m, s);
+	decDegToDms(latitude, sign, d, m, s, 0);
 	// Important note: we use untranslatable designations for North and South directions,
 	//                 because on some languages (e.g. Russian) the name of direction is
 	//                 followed the value of latitude.
@@ -547,7 +560,7 @@ QString decDegToLatitudeNarration(const double latitude, bool dms)
 	bool sign;
 	double s;
 	unsigned int d, m;
-	decDegToDms(latitude, sign, d, m, s);
+	decDegToDms(latitude, sign, d, m, s, 0);
 	if (dms)
 		return QString("%1: %2 %3, %4 %5, %6 %7 %8").arg((sign ? qc_("North", "object narration") : qc_("South", "object narration")), QString::number(d), degreesStr, QString::number(m), minutesStr, andStr, narrateDecimal(round(s), 0), secondsStr);
 	else
@@ -574,7 +587,7 @@ QString decDegToLongitudeStr(const double longitude, bool eastPositive, bool sem
 	}
 	if (semiSphere)
 		longMod = longitude > 180. ? longitude-360. : longitude;
-	decDegToDms(longMod, sign, d, m, s);
+	decDegToDms(longMod, sign, d, m, s, 0);
 	// Important note: we use untranslatable designations for East and West directions,
 	//                 because on some languages (e.g. Russian) the name of direction is
 	//                 followed the value of longitude.
@@ -611,7 +624,7 @@ QString decDegToLongitudeNarration(const double longitude, bool eastPositive, bo
 	bool sign;
 	double s;
 	unsigned int d, m;
-	decDegToDms(longMod, sign, d, m, s);
+	decDegToDms(longMod, sign, d, m, s, 0);
 	if (dms)
 		return QString("%1: %2 %3, %4 %5, %6 %7 %8").arg((sign ? positive : negative), QString::number(d), degreesStr, QString::number(m), minutesStr, andStr, QString::number(round(s)), secondsStr);
 	else

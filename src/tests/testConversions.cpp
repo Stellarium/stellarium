@@ -533,6 +533,48 @@ void TestConversions::testDDToDMS()
 		}
 		QVERIFY2(qAbs(angle1-angle2)<=ERROR_LIMIT, qPrintable(QString("%1degrees=%2%3d%4m%5s").arg(angle).arg(s).arg(dego).arg(mino).arg(seco)));
 	}
+
+	// with a precision, the angle is rounded to that many decimals of a second before it is split
+	// whole seconds
+	data << 1./60.+1./3600.			<< 0 << true  << 0   << 1  << 1.;
+	data << 12.+34./60.+56.78/3600.		<< 0 << true  << 12  << 34 << 57.;
+	data << -(10.+59./60.+59.6/3600.)	<< 0 << false << 11  << 0  << 0.;
+	// one digit after the decimal point
+	data << 12.+34./60.+56.78/3600.		<< 1 << true  << 12  << 34 << 56.8;
+	data << 12.+34./60.+56.74/3600.		<< 1 << true  << 12  << 34 << 56.7;
+	data << -(12.+34./60.+56.78/3600.)	<< 1 << false << 12  << 34 << 56.8;
+	data << 10.+59./60.+59.96/3600.		<< 1 << true  << 11  << 0  << 0.;
+	data << 10.+59./60.+59.94/3600.		<< 1 << true  << 10  << 59 << 59.9;
+	data << -(10.+59./60.+59.96/3600.)	<< 1 << false << 11  << 0  << 0.;
+	data << 0.04/3600.			<< 1 << true  << 0   << 0  << 0.;
+	// two digits after the decimal point
+	data << 12.+34./60.+56.784/3600.	<< 2 << true  << 12  << 34 << 56.78;
+	data << 12.+34./60.+56.786/3600.	<< 2 << true  << 12  << 34 << 56.79;
+	data << -(12.+34./60.+56.786/3600.)	<< 2 << false << 12  << 34 << 56.79;
+	data << 10.+59./60.+59.996/3600.	<< 2 << true  << 11  << 0  << 0.;
+	data << 10.+59./60.+59.994/3600.	<< 2 << true  << 10  << 59 << 59.99;
+	data << -(10.+59./60.+59.996/3600.)	<< 2 << false << 11  << 0  << 0.;
+	data << 359.+59./60.+59.996/3600.	<< 2 << true  << 360 << 0  << 0.;
+	data << 0.004/3600.			<< 2 << true  << 0   << 0  << 0.;
+
+	while (data.count()>=6)
+	{
+		const double angle	= data.takeFirst().toDouble();
+		const int precision	= data.takeFirst().toInt();
+		const bool expSign	= data.takeFirst().toBool();
+		const unsigned int expD	= data.takeFirst().toUInt();
+		const unsigned int expM	= data.takeFirst().toUInt();
+		const double expS	= data.takeFirst().toDouble();
+		bool sign;
+		unsigned int d, m;
+		double s;
+		StelUtils::decDegToDms(angle, sign, d, m, s, precision);
+		QVERIFY2(sign==expSign && d==expD && m==expM && qAbs(s-expS)<=ERROR_LIMIT,
+			 qPrintable(QString("%1 degrees at precision %2 = %3%4d%5m%6s (expected %7%8d%9m%10s)")
+				    .arg(QString::number(angle, 'f', 8)).arg(precision)
+				    .arg(sign ? "+" : "-").arg(d).arg(m).arg(QString::number(s, 'f', 3))
+				    .arg(expSign ? "+" : "-").arg(expD).arg(expM).arg(QString::number(expS, 'f', 3))));
+	}
 }
 
 void TestConversions::testDDToDMSStr()
@@ -545,6 +587,14 @@ void TestConversions::testDDToDMSStr()
 	data << -90.1	<< "-90°06'00\"";
 	data << 360.6	<< "+360°36'00\"";
 	data << -0.01	<< "-0°00'36\"";
+	// an angle is rounded to the nearest whole second, not cut off below it
+	data << 1./60.+1./3600.			<< "+0°01'01\"";
+	data << -(1./60.+1./3600.)		<< "-0°01'01\"";
+	data << 48.+12./60.+31./3600.		<< "+48°12'31\"";
+	data << 2.3522				<< "+2°21'08\"";
+	data << 10.+59./60.+59.4/3600.		<< "+10°59'59\"";
+	data << 10.+59./60.+59.6/3600.		<< "+11°00'00\"";
+	data << -(10.+59./60.+59.6/3600.)	<< "-11°00'00\"";
 
 	while (data.count()>=2)
 	{
@@ -567,6 +617,8 @@ void TestConversions::testDDToLatitudeStr()
 	data << -90.1	<< true  << "S90°06'00\"";
 	data << 360.6	<< true  << "N360°36'00\"";
 	data << -0.01	<< true  << "S0°00'36\"";
+	data << 48.+12./60.+31./3600.		<< true  << "N48°12'31\"";
+	data << -(10.+59./60.+59.6/3600.)	<< true  << "S11°00'00\"";
 	// case 2
 	data << 0.	<< false << "N0.0000°";
 	data << 10.	<< false << "N10.0000°";
@@ -597,6 +649,8 @@ void TestConversions::testDDToLongitudeStr()
 	data << 270.6	<< true  << true  << true  << "W89°24'00\"";
 	data << 360.6	<< true  << true  << true  << "E0°36'00\"";
 	data << -0.01	<< true  << true  << true  << "W0°00'36\"";
+	data << 48.+12./60.+31./3600.		<< true  << true  << true  << "E48°12'31\"";
+	data << -(10.+59./60.+59.6/3600.)	<< true  << true  << true  << "W11°00'00\"";
 	// case 2
 	data << 0.	<< true  << true  << false << "E0.0000°";
 	data << 10.	<< true  << true  << false << "E10.0000°";
