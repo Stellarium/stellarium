@@ -2890,7 +2890,7 @@ define([
 		function renderActionControl(btn) {
 				var id = btn.id;
 				var label = btn.label;
-				var isCheckable = btn.isCheckable || false;
+				var isCheckable = (btn.isCheckable === true);
 				
 				// Read boolean stelaction state from server
 				var isChecked = false;
