@@ -27,6 +27,7 @@
 #include "MilkyWay.hpp"
 #include "StelTranslator.hpp"
 #include "StelProgressController.hpp"
+#include "StelLoadingBarDebouncer.hpp"
 
 #include <QNetworkAccessManager>
 #include <stdexcept>
@@ -136,7 +137,10 @@ QString StelSkyLayerMgr::insertSkyLayer(StelSkyLayerP tile, const QString& keyHi
 	}
 	allSkyLayers.insert(key,bEl);
 	connect(bEl->layer.data(), &StelSkyLayer::loadingStateChanged, this, &StelSkyLayerMgr::loadingStateChanged);
-	connect(bEl->layer.data(), &StelSkyLayer::percentLoadedChanged, this, &StelSkyLayerMgr::percentLoadedChanged);
+	// The debouncer is deleted with bEl, which disconnects these
+	connect(bEl->loadingBar, &StelLoadingBarDebouncer::showBar, bEl->loadingBar, [bEl](int percent){bEl->showProgressBar(percent);});
+	connect(bEl->loadingBar, &StelLoadingBarDebouncer::barValueChanged, bEl->loadingBar, [bEl](int percent){bEl->progressBar->setValue(percent);});
+	connect(bEl->loadingBar, &StelLoadingBarDebouncer::hideBar, bEl->loadingBar, [bEl](){bEl->hideProgressBar();});
 	return key;
 }
 
@@ -172,7 +176,6 @@ void StelSkyLayerMgr::removeSkyLayer(const QString& key)
 	{
 		SkyLayerElem* bEl = allSkyLayers[key];
 		disconnect(bEl->layer.data(), &StelSkyLayer::loadingStateChanged, this, &StelSkyLayerMgr::loadingStateChanged);
-		disconnect(bEl->layer.data(), &StelSkyLayer::percentLoadedChanged, this, &StelSkyLayerMgr::percentLoadedChanged);
 		delete bEl;
 		allSkyLayers.remove(key);
 	}
@@ -210,49 +213,12 @@ void StelSkyLayerMgr::draw(StelCore* core)
 
 void noDelete(StelSkyLayer*) {}
 
-// Called when loading of data started or stopped for one collection
+// Called when loading of data started or stopped for one collection.
+// The progress bar itself is shown and hidden by the layer's StelLoadingBarDebouncer.
 void StelSkyLayerMgr::loadingStateChanged(bool b)
 {
-	StelSkyLayer* tile = qobject_cast<StelSkyLayer*>(QObject::sender());
-	Q_ASSERT(tile!=Q_NULLPTR);
-	SkyLayerElem* elem = skyLayerElemForLayer(tile);
-	Q_ASSERT(elem!=Q_NULLPTR);
-	if (b)
-	{
-		Q_ASSERT(elem->progressBar==Q_NULLPTR);
-		elem->progressBar = StelApp::getInstance().addProgressBar();
-		QString serverStr = elem->layer->getShortServerCredits();
-		QString shortName = qc_(elem->layer->getShortName(), "dataset short name");
-		if (serverStr.isEmpty())
-		{
-			// TRANSLATORS: The full phrase is "Loading '%SHORT_NAME%'" in progress bar
-			elem->progressBar->setFormat(q_("Loading '%1'").arg(shortName));
-		}
-		else
-		{
-			// TRANSLATORS: The full phrase is "Loading '%SHORT_NAME%' from %URL%" in progress bar
-			elem->progressBar->setFormat(q_("Loading '%1' from %2").arg(shortName, serverStr));
-		}
-		elem->progressBar->setRange(0,100);
-	}
-	else
-	{
-		Q_ASSERT(elem->progressBar!=Q_NULLPTR);
-		StelApp::getInstance().removeProgressBar(elem->progressBar);
-		elem->progressBar = Q_NULLPTR;
+	if (!b)
 		emit collectionLoaded();
-	}
-}
-
-// Called when the percentage of loading tiles/tiles to be displayed changed for one collection
-void StelSkyLayerMgr::percentLoadedChanged(int percentage)
-{
-	StelSkyLayer* tile = qobject_cast<StelSkyLayer*>(QObject::sender());
-	Q_ASSERT(tile!=Q_NULLPTR);
-	SkyLayerElem* elem = skyLayerElemForLayer(tile);
-	Q_ASSERT(elem!=Q_NULLPTR);
-	Q_ASSERT(elem->progressBar!=Q_NULLPTR);
-	elem->progressBar->setValue(percentage);
 }
 
 StelSkyLayerMgr::SkyLayerElem* StelSkyLayerMgr::skyLayerElemForLayer(const StelSkyLayer* t)
@@ -272,10 +238,40 @@ QString StelSkyLayerMgr::keyForLayer(const StelSkyLayer* t)
 	return allSkyLayers.key(skyLayerElemForLayer(t));
 }
 
-StelSkyLayerMgr::SkyLayerElem::SkyLayerElem(StelSkyLayerP t, bool ashow) : layer(t), progressBar(Q_NULLPTR), show(ashow)
-{}
+StelSkyLayerMgr::SkyLayerElem::SkyLayerElem(StelSkyLayerP t, bool ashow)
+	: layer(t), progressBar(Q_NULLPTR), loadingBar(new StelLoadingBarDebouncer), show(ashow)
+{
+	loadingBar->track(layer.data());
+}
 
 StelSkyLayerMgr::SkyLayerElem::~SkyLayerElem()
+{
+	delete loadingBar;
+	loadingBar = Q_NULLPTR;
+	hideProgressBar();
+}
+
+void StelSkyLayerMgr::SkyLayerElem::showProgressBar(int percent)
+{
+	Q_ASSERT(progressBar==Q_NULLPTR);
+	progressBar = StelApp::getInstance().addProgressBar();
+	QString serverStr = layer->getShortServerCredits();
+	QString shortName = qc_(layer->getShortName(), "dataset short name");
+	if (serverStr.isEmpty())
+	{
+		// TRANSLATORS: The full phrase is "Loading '%SHORT_NAME%'" in progress bar
+		progressBar->setFormat(q_("Loading '%1'").arg(shortName));
+	}
+	else
+	{
+		// TRANSLATORS: The full phrase is "Loading '%SHORT_NAME%' from %URL%" in progress bar
+		progressBar->setFormat(q_("Loading '%1' from %2").arg(shortName, serverStr));
+	}
+	progressBar->setRange(0,100);
+	progressBar->setValue(qMax(percent, 0));
+}
+
+void StelSkyLayerMgr::SkyLayerElem::hideProgressBar()
 {
 	if (progressBar)
 		StelApp::getInstance().removeProgressBar(progressBar);

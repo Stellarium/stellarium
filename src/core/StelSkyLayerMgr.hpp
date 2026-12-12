@@ -79,8 +79,14 @@ public:
 	public:
 		SkyLayerElem(StelSkyLayerP t, bool show=true);
 		~SkyLayerElem();
+		//! Add the loading progress bar of this layer.
+		void showProgressBar(int percent);
+		//! Remove the loading progress bar of this layer, if shown.
+		void hideProgressBar();
 		StelSkyLayerP layer;
 		class StelProgressController* progressBar;
+		//! Decides when the loading progress bar is shown.
+		class StelLoadingBarDebouncer* loadingBar;
 		bool show;
 	};
 
@@ -164,13 +170,10 @@ signals:
 	void collectionLoaded();
 
 private slots:
-	//! Called when loading of data started or stopped for one collection
+	//! Called when loading of data started or stopped for one collection.
+	//! Emits collectionLoaded() when it stopped.
 	//! @param b true if data loading started, false if finished
 	void loadingStateChanged(bool b);
-
-	//! Called when the percentage of loading tiles/tiles to be displayed changed for one collection
-	//! @param percentage the percentage of loaded data
-	void percentLoadedChanged(int percentage);
 
 	//! Load the textures from the default nebula collection
 	//! @param decimateBy allow texture size decimation (division) by this factor (for very weak hardware)
