@@ -20,6 +20,7 @@
 #define MOUSE_TRACKING
 
 #include "StelMainView.hpp"
+#include "StelFrameTimer.hpp"
 #include "StelApp.hpp"
 #include "StelCore.hpp"
 #include "StelFileMgr.hpp"
@@ -396,6 +397,7 @@ public:
 	//! Get the sky background color. Everything else than black creates a work of art!
 	Vec3f getSkyBackgroundColor() const { return skyBackgroundColor; }
 
+	void resetFrameTime() { previousPaintTime = StelApp::getTotalRunTime(); }
 
 protected:
 	void paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget) override
@@ -575,7 +577,6 @@ StelMainView::StelMainView(QSettings* settings)
 	  guiItem(Q_NULLPTR),
 	  gui(Q_NULLPTR),
 	  stelApp(Q_NULLPTR),
-	  updateQueued(false),
 	  flagInvertScreenShotColors(false),
 	  flagScreenshotDateFileName(false),
 	  flagOverwriteScreenshots(false),
@@ -608,10 +609,8 @@ StelMainView::StelMainView(QSettings* settings)
 
 	StelApp::initStatic();
 
-	fpsTimer = new QTimer(this);
-	fpsTimer->setTimerType(Qt::PreciseTimer);
+	fpsTimer = new StelFrameTimer(this);
 	fpsTimer->setInterval(qRound(1000.f/minfps));
-	connect(fpsTimer, &QTimer::timeout, this, &StelMainView::fpsTimerUpdate);
 
 	cursorTimeoutTimer = new QTimer(this);
 	cursorTimeoutTimer->setSingleShot(true);
@@ -653,13 +652,16 @@ StelMainView::StelMainView(QSettings* settings)
 	QSurfaceFormat glFormat = getDesiredGLFormat(configuration);
 	glWidget = new StelGLWidget(glFormat, this);
 	setViewport(glWidget);
+	connect(fpsTimer, &StelFrameTimer::frameRequested, glWidget, qOverload<>(&StelGLWidget::update));
 
 	stelScene = new StelGraphicsScene(this);
 	setScene(stelScene);
 	scene()->setItemIndexMethod(QGraphicsScene::NoIndex);
 	rootItem = new StelRootItem(this);
+	connect(fpsTimer, &StelFrameTimer::resumed, rootItem, &StelRootItem::resetFrameTime);
 
 #ifdef Q_OS_ANDROID
+	connect(qApp, &QGuiApplication::applicationStateChanged, this, &StelMainView::syncFrameTimer);
 	auto* back = new QShortcut(QKeySequence(Qt::Key_Back), this);
 	back->setAutoRepeat(false);
 	connect(back, &QShortcut::activated, this, &StelMainView::handleAndroidBack);
@@ -777,6 +779,9 @@ bool StelMainView::event(QEvent* event)
 
 bool StelMainView::eventFilter(QObject *obj, QEvent *event)
 {
+	if (event->type() == QEvent::Expose && obj == windowHandle())
+		syncFrameTimer();
+
 	if(event->type() == QEvent::FileOpen)
 	{
 		QFileOpenEvent *openEvent = static_cast<QFileOpenEvent *>(event);
@@ -1126,6 +1131,7 @@ void StelMainView::init()
 	}
 	if (qApp->property("onetime_inhibit_screensaver").toBool())
 		connect (this, &StelMainView::fullScreenChanged, this, &StelMainView::disableScreensaver);
+	syncFrameTimer();
 }
 
 void StelMainView::updateNightModeProperty(bool b)
@@ -1522,6 +1528,7 @@ void StelMainView::dumpOpenGLdiagnostics() const
 
 void StelMainView::deinit()
 {
+	fpsTimer->stop();
 	glContextMakeCurrent();
 	deinitGL();
 	delete stelApp;
@@ -1563,10 +1570,21 @@ void StelMainView::setFullScreen(bool b)
 	emit fullScreenChanged(b);
 }
 
+void StelMainView::syncFrameTimer()
+{
+	if (!StelApp::isInitialized())
+		return;
+
+	bool exposed = windowHandle() && windowHandle()->isExposed();
+#ifdef Q_OS_ANDROID
+	fpsTimer->sync(exposed, QGuiApplication::applicationState());
+#else
+	fpsTimer->sync(exposed);
+#endif
+}
+
 void StelMainView::drawEnded()
 {
-	updateQueued = false;
-
 	const int requiredFpsInterval = qRound(1000.f / getDesiredFps());
 #ifndef Q_OS_MACOS
 	if(fpsTimer->interval() != requiredFpsInterval)
@@ -1578,9 +1596,6 @@ void StelMainView::drawEnded()
 	// https://github.com/Stellarium/stellarium/issues/2778#issuecomment-1722766935 and below for details.
 	fpsTimer->setInterval(qMax(minTimeBetweenFrames, requiredFpsInterval));
 #endif
-
-	if(!fpsTimer->isActive())
-		fpsTimer->start();
 
 	emit frameFinished();
 }
@@ -1618,15 +1633,6 @@ void StelMainView::hideCursor()
 
 	// "hide" the current cursor by pushing a Blank cursor
 	QGuiApplication::setOverrideCursor(Qt::BlankCursor);
-}
-
-void StelMainView::fpsTimerUpdate()
-{
-	if(!updateQueued)
-	{
-		updateQueued = true;
-		QTimer::singleShot(0, glWidget, qOverload<>(&StelGLWidget::update));
-	}
 }
 
 #ifdef OPENGL_DEBUG_LOGGING
