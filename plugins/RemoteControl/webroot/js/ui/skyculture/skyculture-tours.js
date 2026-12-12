@@ -599,8 +599,8 @@ define([
         var lat = Number(loc.latitude).toFixed(8);
         var lon = Number(loc.longitude).toFixed(8);
         var alt = Number(loc.altitude).toFixed(1);
-        var locName = (loc.name || 'Unknown').replace(/"/g, '\\"');
-        var planet = (loc.planet || 'Earth').replace(/"/g, '\\"');
+        var locName = (loc.name || 'Unknown').replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+        var planet = (loc.planet || 'Earth').replace(/\\/g, '\\\\').replace(/"/g, '\\"');
         var jday = Number(t.jday).toFixed(10);
         var utc = t.utc || '';
         var isNow = t.isTimeNow === true;
