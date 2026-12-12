@@ -1,6 +1,6 @@
 //
 // Name: Messier Marathon
-// Version: 1.3
+// Version: 1.4
 // License: Public Domain
 // Authors: ultrapre@github.com, Alexander Wolf, Nicolas Martignoni, Georg Zotti
 // Description: Messier Marathon on March 20, 2020. The data for the script are taken from GaoXing's observation log (now defunct): http://www.xjltp.com/2_huodong/2_030301.htm. Missing descriptions added by Nicolas Martignoni.
@@ -17,6 +17,8 @@
 //     * Keep location (just switch to Guereins grass)
 //     * Re-sort list after latitude tweaks
 //     * Fix restore config
+// 2026-12-13   Alexander Wolf (alex-w)
+//     * English text fixes (see #5262)
 
 // Made on Stellarium 0.19.1, tested on Stellarium version 26.2
 
@@ -94,10 +96,10 @@ var objects = [
 [ "M60", "2020-03-20T23:44:00",  tr("It’s an easier one")], 
 [ "M87", "2020-03-20T23:49:00",  tr("As bright as M85, easy to verify")], 
 [ "M89", "2020-03-20T23:49:00",  tr("Dark, hard to look")], 
-[ "M90", "2020-03-20T23:49:00",  tr("Easy to detect than M89, easy to locate")], 
+[ "M90", "2020-03-20T23:49:00",  tr("Easier to detect than M89; easy to locate")], 
 [ "M58", "2020-03-20T23:49:00",  tr("Easy to locate, detect once")], 
 [ "M84", "2020-03-20T23:52:00",  tr("There is an NGC4438 near M84 and M86, don't make a mistake")], 
-[ "M86", "2020-03-20T23:52:00",  tr("M84 are together, closer to NGC4438")], 
+[ "M86", "2020-03-20T23:52:00",  tr("M86 is close to M84 and is the nearer of the two to NGC 4438")], 
 [ "M88", "2020-03-20T23:54:00",  tr("Just above M90, almost like M90")], 
 [ "M91", "2020-03-20T23:54:00",  tr("Look hard")], 
 [ "M98", "2020-03-21T00:00:00",  tr("This bunch of things in the Virgo Cluster is not easy")], 
