@@ -262,7 +262,10 @@ namespace StelUtils
 	//! @param d degree component
 	//! @param m minute component
 	//! @param s second component
-	void decDegToDms(double angle, bool& sign, unsigned int& d, unsigned int& m, double& s);
+	//! @param precision when 0 or more, the angle is rounded to this many decimals of a second
+	//! before it is split, so the seconds match what is shown with that precision.
+	//! When negative (the default), seconds above 59.9 are carried into the minutes.
+	void decDegToDms(double angle, bool& sign, unsigned int& d, unsigned int& m, double& s, int precision = -1);
 
 	//! Convert an angle in decimal degrees to a dms formatted string.
 	//! @param angle input angle in decimal degrees

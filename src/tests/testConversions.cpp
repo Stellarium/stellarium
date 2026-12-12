@@ -533,6 +533,19 @@ void TestConversions::testDDToDMS()
 		}
 		QVERIFY2(qAbs(angle1-angle2)<=ERROR_LIMIT, qPrintable(QString("%1degrees=%2%3d%4m%5s").arg(angle).arg(s).arg(dego).arg(mino).arg(seco)));
 	}
+
+	// with a precision, the angle is rounded to that many decimals of a second before it is split
+	bool sign;
+	unsigned int d, m;
+	double s;
+	StelUtils::decDegToDms(1./60.+1./3600., sign, d, m, s, 0);
+	QVERIFY2(sign && d==0 && m==1 && s==1., qPrintable(QString("%1d%2m%3s").arg(d).arg(m).arg(s)));
+	StelUtils::decDegToDms(-(10.+59./60.+59.6/3600.), sign, d, m, s, 0);
+	QVERIFY2(!sign && d==11 && m==0 && s==0., qPrintable(QString("-%1d%2m%3s").arg(d).arg(m).arg(s)));
+	StelUtils::decDegToDms(10.+59./60.+59.96/3600., sign, d, m, s, 1);
+	QVERIFY2(sign && d==11 && m==0 && s==0., qPrintable(QString("%1d%2m%3s").arg(d).arg(m).arg(s)));
+	StelUtils::decDegToDms(10.+59./60.+59.94/3600., sign, d, m, s, 1);
+	QVERIFY2(sign && d==10 && m==59 && qAbs(s-59.9)<=ERROR_LIMIT, qPrintable(QString("%1d%2m%3s").arg(d).arg(m).arg(s)));
 }
 
 void TestConversions::testDDToDMSStr()
@@ -545,6 +558,14 @@ void TestConversions::testDDToDMSStr()
 	data << -90.1	<< "-90°06'00\"";
 	data << 360.6	<< "+360°36'00\"";
 	data << -0.01	<< "-0°00'36\"";
+	// an angle is rounded to the nearest whole second, not cut off below it
+	data << 1./60.+1./3600.			<< "+0°01'01\"";
+	data << -(1./60.+1./3600.)		<< "-0°01'01\"";
+	data << 48.+12./60.+31./3600.		<< "+48°12'31\"";
+	data << 2.3522				<< "+2°21'08\"";
+	data << 10.+59./60.+59.4/3600.		<< "+10°59'59\"";
+	data << 10.+59./60.+59.6/3600.		<< "+11°00'00\"";
+	data << -(10.+59./60.+59.6/3600.)	<< "-11°00'00\"";
 
 	while (data.count()>=2)
 	{
@@ -567,6 +588,8 @@ void TestConversions::testDDToLatitudeStr()
 	data << -90.1	<< true  << "S90°06'00\"";
 	data << 360.6	<< true  << "N360°36'00\"";
 	data << -0.01	<< true  << "S0°00'36\"";
+	data << 48.+12./60.+31./3600.		<< true  << "N48°12'31\"";
+	data << -(10.+59./60.+59.6/3600.)	<< true  << "S11°00'00\"";
 	// case 2
 	data << 0.	<< false << "N0.0000°";
 	data << 10.	<< false << "N10.0000°";
@@ -597,6 +620,8 @@ void TestConversions::testDDToLongitudeStr()
 	data << 270.6	<< true  << true  << true  << "W89°24'00\"";
 	data << 360.6	<< true  << true  << true  << "E0°36'00\"";
 	data << -0.01	<< true  << true  << true  << "W0°00'36\"";
+	data << 48.+12./60.+31./3600.		<< true  << true  << true  << "E48°12'31\"";
+	data << -(10.+59./60.+59.6/3600.)	<< true  << true  << true  << "W11°00'00\"";
 	// case 2
 	data << 0.	<< true  << true  << false << "E0.0000°";
 	data << 10.	<< true  << true  << false << "E10.0000°";
