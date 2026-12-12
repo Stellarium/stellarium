@@ -810,7 +810,7 @@ QString StelSkyCultureMgr::convertMarkdownLevel2Section(const QString& markdown,
 			textTr += markdownToHTML(trans.qtranslate(entry.second.trimmed()));
 
 			if (cons)
-				reinterpret_cast<Constellation *>(cons.data())->setNarration(trans.qtranslate(entry.second.trimmed()));
+				static_cast<Constellation *>(cons.data())->setNarration(trans.qtranslate(entry.second.trimmed()));
 			else
 				qDebug() << "convertMarkdownLevel2Section: cons not found: " << consName;
 		}
@@ -835,7 +835,7 @@ QString StelSkyCultureMgr::convertMarkdownLevel2Section(const QString& markdown,
 			textTr += markdownToHTML(trans.qtranslate(entry.second.trimmed()));
 
 			if (ast)
-				reinterpret_cast<Asterism *>(ast.data())->setNarration(trans.qtranslate(entry.second.trimmed()));
+				static_cast<Asterism *>(ast.data())->setNarration(trans.qtranslate(entry.second.trimmed()));
 			//else
 			//	qDebug() << "convertMarkdownLevel2Section: ast not found: " << astName;
 		}
