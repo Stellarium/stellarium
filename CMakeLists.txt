@@ -1004,6 +1004,7 @@ if(NOT exiv2_FOUND AND NOT TARGET Exiv2::exiv2lib AND NOT TARGET exiv2lib)
           OPTIONS
                "ZLIB_INCLUDE_DIR=${ZLIB_INC_DIR}"
                "ZLIB_INCLUDE_DIRS=${ZLIB_INC_DIR}"
+               "BUILD_SHARED_LIBS ON"
                "EXIV2_ENABLE_INSTALL OFF"      # Stops subproject installation collision
                "EXIV2_ENABLE_XMP ON"           # Enabled for Adobe/GPano tags
                "EXIV2_ENABLE_EXTERNAL_XMP OFF" # Tells Exiv2 to use our compiled Expat
@@ -1029,7 +1030,6 @@ if(exiv2_FOUND OR TARGET Exiv2::exiv2lib OR TARGET exiv2lib)
      else()
           set(EXIV2_LIBRARIES exiv2lib)
      endif()
-     set(STELMAIN_DEPS ${STELMAIN_DEPS} ${EXIV2_LIBRARIES})
 else()
      set(EXIV2_LIBRARIES "")
      message(STATUS "Exiv2 library not found. No EXIF data in screenshots!")
