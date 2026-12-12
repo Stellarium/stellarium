@@ -2647,6 +2647,23 @@ void Satellites::checkForUpdate(void)
 	}
 }
 
+void Satellites::disableHttp2ForCelestrak(QNetworkRequest& request)
+{
+	const QString host = request.url().host();
+	if (host != QLatin1String("celestrak.org") && host != QLatin1String("www.celestrak.org") &&
+	    host != QLatin1String("celestrak.com") && host != QLatin1String("www.celestrak.com"))
+		return;
+
+	qDebug() << "[Satellites] Disabling the use of HTTP/2 for Celestrak";
+	// Use Qt's HTTP/1.1 queue to limit concurrent CelesTrak downloads
+	// and prevent "the stream is no longer needed" errors.
+#if QT_VERSION < QT_VERSION_CHECK(5, 15, 0)
+	request.setAttribute(QNetworkRequest::HTTP2AllowedAttribute, false);
+#else
+	request.setAttribute(QNetworkRequest::Http2AllowedAttribute, false);
+#endif
+}
+
 void Satellites::updateFromOnlineSources()
 {
 	// never update TLE's for any date before Oct 4, 1957, 19:28:34GMT ;-)
@@ -2693,10 +2710,10 @@ void Satellites::updateFromOnlineSources()
 	// TRANSLATORS: The full phrase is 'Loading TLE %VALUE%/%MAX%' in progress bar
 	progressBar->setFormat(QString("%1 %v/%m").arg(q_("Loading TLE")));
 
-	QNetworkRequest request;
-	request.setRawHeader("User-Agent", StelUtils::getUserAgentString().toUtf8());
+	QNetworkRequest baseRequest;
+	baseRequest.setRawHeader("User-Agent", StelUtils::getUserAgentString().toUtf8());
 	#if (QT_VERSION<QT_VERSION_CHECK(6,0,0))
-	request.setAttribute(QNetworkRequest::RedirectPolicyAttribute, true);
+	baseRequest.setAttribute(QNetworkRequest::RedirectPolicyAttribute, true);
 	#endif
 
 	for (auto url : std::as_const(updateUrls))
@@ -2718,7 +2735,9 @@ void Satellites::updateFromOnlineSources()
 		if (source.url.isValid())
 		{
 			updateSources.append(source);
+			QNetworkRequest request(baseRequest);
 			request.setUrl(source.url);
+			disableHttp2ForCelestrak(request);
 			downloadMgr->get(request);
 		}
 	}

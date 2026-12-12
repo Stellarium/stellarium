@@ -35,6 +35,7 @@ class StelButton;
 class Planet;
 class QNetworkAccessManager;
 class QNetworkReply;
+class QNetworkRequest;
 class QSettings;
 class QTimer;
 
@@ -365,7 +366,10 @@ public:
 	
 	//! Saves the current list of update URLs to the configuration file.
 	void saveTleSources(const QStringList& urls);
-	
+
+	//! Disables the use of HTTP/2 for an orbital-elements request if the host is Celestrak.
+	static void disableHttp2ForCelestrak(QNetworkRequest& request);
+
 	//! Reads update file(s) in celestrak's .txt format, and updates
 	//! the TLE elements for existing satellites from them.
 	//! Indirectly emits signals updateStateChanged() and tleUpdateComplete(),

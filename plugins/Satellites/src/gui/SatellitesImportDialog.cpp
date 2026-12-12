@@ -152,8 +152,9 @@ void SatellitesImportDialog::getData()
 		{
 			QString urlData = sourceUrls.at(i);
 			QUrl url(urlData.remove("1,", Qt::CaseInsensitive));
-			QNetworkReply* reply = downloadMgr->get(QNetworkRequest(url));
-			activeDownloads.append(reply);
+			QNetworkRequest request(url);
+			Satellites::disableHttp2ForCelestrak(request);
+			activeDownloads.append(downloadMgr->get(request));
 		}
 	}
 	else
