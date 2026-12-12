@@ -9936,7 +9936,7 @@ msgstr "Oppositie van de planeet"
 
 #: src/gui/AstroCalcDialog.cpp:5400 src/ui_astroCalcCustomStepsDialog.h:256
 msgid "Same azimuth and altitude"
-msgstr ""
+msgstr "Hetzelfde azimut en dezelfde hoogte"
 
 #: src/gui/AstroCalcDialog.cpp:5436
 msgctxt "time unit measurement"
@@ -19343,14 +19343,16 @@ msgid ""
 "Find the moments when the selected object is at the same azimuth and "
 "altitude as at the current date and time"
 msgstr ""
+"Zoek de momenten waarop het geselecteerde object zich op dezelfde azimut en "
+"hoogte bevindt als op de huidige datum en tijd"
 
 #: src/ui_astroCalcCustomStepsDialog.h:260
 msgid "Tolerance:"
-msgstr ""
+msgstr "Tolerantie:"
 
 #: src/ui_astroCalcCustomStepsDialog.h:262
 msgid "Largest accepted angular distance from the current position"
-msgstr ""
+msgstr "Grootste toegestane hoekafstand ten opzichte van de huidige positie"
 
 #: src/ui_astroCalcAlmanacWidget.h:962
 msgid "Morning nautical twilight"
@@ -24125,7 +24127,7 @@ msgstr "Gebruik instellingen van Stellarium"
 #: plugins/TelescopeControl/src/gui/TelescopeConfigurationDialog.cpp:129
 #: plugins/TelescopeControl/src/gui/TelescopeConfigurationDialog.cpp:548
 msgid "J2000"
-msgstr ""
+msgstr "J2000"
 
 #: plugins/TelescopeControl/src/gui/TelescopeConfigurationDialog.cpp:201
 msgid ""
@@ -24162,6 +24164,8 @@ msgstr "J2000 (standaard)"
 msgid ""
 "Could not save the telescope \"%1\": check the host, port and device number."
 msgstr ""
+"De telescoop \"%1\" kon niet worden opgeslagen: controleer de host, poort en"
+" het apparaatnummer."
 
 #: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:67
 msgid "N/A"
@@ -25261,7 +25265,7 @@ msgstr "lokaal, ASCOM"
 #. TRANSLATORS: Telescope connection type
 #: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:595
 msgid "remote, ASCOM Alpaca"
-msgstr ""
+msgstr "afstandsbediening, ASCOM Alpaca"
 
 #: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:1015
 msgid "Start"
@@ -25450,6 +25454,8 @@ msgstr "RTS2 telescoop"
 #: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:648
 msgid "Telescope controlled over the network with the ASCOM Alpaca protocol"
 msgstr ""
+"Telescoop die via het netwerk wordt aangestuurd met het ASCOM Alpaca-"
+"protocol"
 
 #: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:650
 msgid "Nothing, just simulate one (a moving reticle)"
@@ -25464,10 +25470,12 @@ msgid ""
 "Use the coordinate system the device reports (Alpaca EquatorialSystem). Most"
 " mounts report this correctly."
 msgstr ""
+"Gebruik het coördinatensysteem dat het apparaat doorgeeft (Alpaca "
+"EquatorialSystem). De meeste monturen geven dit correct door."
 
 #: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:661
 msgid "Auto (from device)"
-msgstr ""
+msgstr "Automatisch (vanaf het apparaat)"
 
 #: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:663
 msgid "Equinox of the date (JNow)"
