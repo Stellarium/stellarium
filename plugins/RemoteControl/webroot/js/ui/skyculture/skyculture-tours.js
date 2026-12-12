@@ -2767,15 +2767,15 @@ define([
             var lat     = (typeof loc.latitude  === 'number') ? loc.latitude  : 0;
             var lon     = (typeof loc.longitude === 'number') ? loc.longitude : 0;
             var alt     = (typeof loc.altitude  === 'number') ? loc.altitude  : 0;
-            var locName = String(loc.name   || 'Unknown').replace(/"/g, '\\"');
-            var planet  = String(loc.planet || 'Earth').replace(/"/g, '\\"');
+            var locName = String(loc.name   || 'Unknown');
+            var planet  = String(loc.planet || 'Earth');
             var jday    = (typeof t.jday    === 'number') ? t.jday : 0;
 
             s += '// Snapshot: ' + locName + ' (' + planet + ')\n';
             s += '// Coordinates: ' + lat.toFixed(6) + '°, ' + lon.toFixed(6) + '°, ' + alt.toFixed(1) + ' m\n';
             if (t.utc) s += '// UTC time: ' + String(t.utc) + '\n';
             s += 'core.setObserverLocation(' + lon.toFixed(8) + ', ' + lat.toFixed(8) + ', ' +
-                 alt.toFixed(1) + ', 0, "' + locName + '", "' + planet + '");\n';
+                 alt.toFixed(1) + ', 0, ' + JSON.stringify(locName) + ', ' + JSON.stringify(planet) + ');\n';
             s += 'core.wait(0.5);\n';
             s += 'core.setJDay(' + jday.toFixed(10) + ');\n';
             s += 'core.wait(0.5);\n\n';
