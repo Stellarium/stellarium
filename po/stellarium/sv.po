@@ -12617,10 +12617,10 @@ msgid ""
 "http://www.xjltp.com/2_huodong/2_030301.htm. Missing descriptions added by "
 "Nicolas Martignoni."
 msgstr ""
-"Messiermaraton den 20 mars 2020. Datat i skriptet kommer från GaoXings "
-"observationslogg (nu otillgänglig): "
-"http://www.xjltp.com/2_huodong/2_030301.htm. Saknade beskrivningar har lagts"
-" till av Nicolas Martignoni."
+"Messiermaraton den 20 mars 2020. Uppgifterna i skriptet bygger på GaoXings "
+"observationslogg (numera otillgänglig): "
+"http://www.xjltp.com/2_huodong/2_030301.htm. Nicolas Martignoni har lagt "
+"till saknade beskrivningar."
 
 #: src/translations.h:619
 msgid ""
@@ -15972,20 +15972,21 @@ msgstr "Månen"
 
 #: src/ui_viewDialog.h:4574 src/ui_viewDialog.h:4578
 msgid "FOV at and below which the Moon is drawn at 1× (natural) size."
-msgstr "Synfält där månen ritas ut i 1× (naturlig) storlek."
+msgstr "Synfält där eller under vilket månen visas i naturlig storlek (1×)."
 
 #: src/ui_viewDialog.h:4576
 msgid "1× below"
-msgstr "1× under"
+msgstr "1× vid mindre synfält"
 
 #: src/ui_viewDialog.h:4581 src/ui_viewDialog.h:4585
 msgid ""
 "FOV at and above which the Moon is drawn at the configured scale factor."
-msgstr "Synfält där månen ritas ut i anpassad skalfaktor."
+msgstr ""
+"Synfält där eller över vilket månen visas med den inställda skalfaktorn."
 
 #: src/ui_viewDialog.h:4583
 msgid "Nx above"
-msgstr "Nx över"
+msgstr "N× vid större synfält"
 
 #: src/ui_viewDialog.h:4588
 msgid ""
@@ -15993,9 +15994,9 @@ msgid ""
 "minimum FOV and the configured scale factor at the maximum FOV. Outside "
 "those bounds the scale is held constant."
 msgstr ""
-"När detta är aktiverat anpassas månens storlek mellan 1× (naturlig storlek) "
-"vid minsta synfält och inställd skalfaktor vid största synfält. Utanför "
-"detta intervall behålls månstorleken konstant."
+"När detta är aktiverat ändras månens storlek gradvis från 1× (naturlig "
+"storlek) vid minsta synfält till den inställda skalfaktorn vid största "
+"synfält. Utanför intervallet är storleken konstant."
 
 #: src/ui_viewDialog.h:4590
 msgid "Dynamic (FOV-based) Moon size"
@@ -16842,7 +16843,7 @@ msgstr "Färg på precessionscirklar"
 
 #: src/ui_viewDialog.h:5288
 msgid "Grid line spacing density"
-msgstr "Rutnätsmellanrum"
+msgstr "Rutnätslinjernas täthet"
 
 #: src/ui_viewDialog.h:5290
 msgid "Grid density:"
@@ -16869,7 +16870,7 @@ msgstr "Välj rutnätslinjernas täthet"
 
 #: src/ui_viewDialog.h:5299
 msgid "The thickness of celestial lines"
-msgstr "Tjocklek på himmelslinjer"
+msgstr "Tjocklek på himmelslinjerna"
 
 #: src/ui_viewDialog.h:5301
 msgid "Line thickness:"
@@ -16881,7 +16882,7 @@ msgstr "Linjetjocklek för cirkeldelningar"
 
 #: src/ui_viewDialog.h:5308
 msgid "Partitions thickness:"
-msgstr "Partitionstjocklek:"
+msgstr "Tjocklek på cirkelindelningar:"
 
 #: src/ui_viewDialog.h:5313
 msgid "Size of celestial points in pixels"
@@ -16897,7 +16898,7 @@ msgstr "Lägg till/ta bort landskap..."
 
 #: src/ui_viewDialog.h:5320 src/ui_viewDialog.h:5369
 msgid "Read text"
-msgstr "Läs text"
+msgstr "Läs upp text"
 
 #: src/ui_viewDialog.h:5321 src/ui_viewDialog.h:5370
 #: src/ui_configurationDialog.h:2880
@@ -17202,11 +17203,11 @@ msgstr "Högsta årtal"
 
 #: src/ui_viewDialog.h:5527
 msgid "Apply time interval limits to list"
-msgstr "Applicera tidsintervallgränser till lista"
+msgstr "Tillämpa tidsgränser på listan"
 
 #: src/ui_viewDialog.h:5528
 msgid "Rotate the map according to the current location"
-msgstr "Rotera kartan enligt nuvarande position"
+msgstr "Rotera kartan efter den aktuella platsen"
 
 #: src/ui_viewDialog.h:5530
 msgid "Enter Culture..."
@@ -17487,7 +17488,7 @@ msgstr "Den riktning du ser när Stellarium startar"
 
 #: src/ui_configurationDialog.h:2446
 msgid "Selected object information for display"
-msgstr "Valt objekts information på skärmen"
+msgstr "Objektinformation som ska visas"
 
 #: src/ui_configurationDialog.h:2448
 msgid "Display all information available"
@@ -17536,7 +17537,7 @@ msgstr "Användaranpassad"
 
 #: src/ui_configurationDialog.h:2467
 msgid "Displayed fields/narrated items"
-msgstr "Visade fält/upplästa objekt"
+msgstr "Fält som visas/objekt som läses upp"
 
 #: src/ui_configurationDialog.h:2471
 msgid "Catalog number(s)"
@@ -17653,7 +17654,7 @@ msgstr "Visa solens och månens positioner när observation sker från jorden"
 #: src/ui_configurationDialog.h:2586
 msgid "Voice output of Solar and Lunar positions if observed from Earth"
 msgstr ""
-"Uppläsarröst för sol- och månpositioner om observation sker från jorden"
+"Uppläsning av solens och månens positioner vid observation från jorden"
 
 #: src/ui_configurationDialog.h:2588
 msgid "Solar and Lunar position"
@@ -17733,12 +17734,13 @@ msgstr ""
 
 #: src/ui_configurationDialog.h:2625
 msgid "Polar distance, not declination"
-msgstr "Polärt avstånd, inte deklination"
+msgstr "Polavstånd, inte deklination"
 
 #: src/ui_configurationDialog.h:2627
 msgid "Hour angles usually run 0...24h. This counts -12h...12h."
 msgstr ""
-"Timvinklar går vanligen från 0...24h. Det här räknar dem från -12h...12h."
+"Timvinklar anges vanligtvis från 0 till 24 h. Med det här alternativet visas"
+" de från −12 till +12 h."
 
 #: src/ui_configurationDialog.h:2629
 msgid "Allow negative hour angles "
@@ -17754,7 +17756,7 @@ msgstr "Azimut från söder"
 
 #: src/ui_configurationDialog.h:2635
 msgid "Using decimal degrees in various places, except the coordinates"
-msgstr "Använd decimalgrader på övriga ställen förutom koordinater"
+msgstr "Använd decimalgrader på övriga ställen, utom för koordinaterna"
 
 #: src/ui_configurationDialog.h:2637
 msgid "Use decimal degrees (other)"
@@ -18225,7 +18227,7 @@ msgstr "Uppläsning"
 
 #: src/ui_configurationDialog.h:2871
 msgid "Test text:"
-msgstr "Exempeltext:"
+msgstr "Testtext:"
 
 #: src/ui_configurationDialog.h:2872
 msgid "Speech Engine:"
@@ -18233,7 +18235,7 @@ msgstr "Talmotor:"
 
 #: src/ui_configurationDialog.h:2874
 msgid "Emit speech synthesis of text from text box"
-msgstr "Generera talsyntes från texten i textrutan"
+msgstr "Läs upp textrutans innehåll"
 
 #: src/ui_configurationDialog.h:2876
 msgid "Say"
@@ -18241,7 +18243,7 @@ msgstr "Säg"
 
 #: src/ui_configurationDialog.h:2878
 msgid "Stop a running speech"
-msgstr "Avbryt en pågående uppläsning"
+msgstr "Stoppa pågående uppläsning"
 
 #: src/ui_configurationDialog.h:2881
 msgid "Voice:"
@@ -18249,15 +18251,15 @@ msgstr "Röst:"
 
 #: src/ui_configurationDialog.h:2883
 msgid "Voice in program language."
-msgstr "Röst i programspråk."
+msgstr "Röst på programmets språk."
 
 #: src/ui_configurationDialog.h:2885
 msgid "Pitch:"
-msgstr "Ton:"
+msgstr "Tonhöjd:"
 
 #: src/ui_configurationDialog.h:2886
 msgid "Rate:"
-msgstr "Hastighet:"
+msgstr "Talhastighet:"
 
 #: src/ui_configurationDialog.h:2887
 msgid "Volume:"
@@ -18539,7 +18541,7 @@ msgstr "Tillåt skript att lagra utdata i godtyckliga kataloger"
 
 #: src/ui_scriptConsole.h:396
 msgid "Show screen message in WaitForKey() calls"
-msgstr "Visa skärmmeddelanden i WaitForKey()-anrop"
+msgstr "Visa skärmmeddelanden när WaitForKey anropas"
 
 #: src/ui_scriptConsole.h:397
 #: plugins/Satellites/src/ui_satellitesDialog.h:1269
@@ -18683,7 +18685,7 @@ msgstr "Första himlakroppen"
 #: src/ui_astroCalcDialog.h:2495
 msgid ""
 "Finding the selected solar system object in the list of celestial bodies."
-msgstr "Hitta valt solsystemsobjekt i listan över himlakroppar."
+msgstr "Söker efter det valda solsystemsobjektet bland himlakropparna."
 
 #: src/ui_astroCalcDialog.h:2499
 msgid "Second celestial body"
@@ -19185,11 +19187,11 @@ msgstr "Rita endast ut markörer med etiketter"
 
 #: src/ui_astroCalcExtraEphemerisDialog.h:256
 msgid "Show only labels for 1st of each month"
-msgstr "Visa endast etiketter för den 1:a i varje månad"
+msgstr "Visa etiketter endast för den första dagen i varje månad"
 
 #: src/ui_astroCalcExtraEphemerisDialog.h:257
 msgid "Anti-clutter labels, min. distance"
-msgstr "Antiplotter-etiketter, minsta avstånd"
+msgstr "Minsta avstånd för att undvika överlappande etiketter"
 
 #: src/ui_astroCalcExtraEphemerisDialog.h:259
 msgid "Use small markers, when line is enabled"
@@ -19219,7 +19221,7 @@ msgstr "År"
 
 #: src/ui_astroCalcExtraEphemerisDialog.h:269
 msgid "Hour"
-msgstr "Timme"
+msgstr "Tim"
 
 #: src/ui_astroCalcExtraEphemerisDialog.h:270
 #: plugins/TelescopeControl/src/INDI/ui_INDIControlWidget.h:176
@@ -19232,7 +19234,7 @@ msgstr "Sek"
 
 #: src/ui_astroCalcExtraEphemerisDialog.h:272
 msgid "Smart format"
-msgstr "Smart format"
+msgstr "Smart datumformat"
 
 #: src/ui_astroCalcCustomStepsDialog.h:247
 msgid "Custom interval"
@@ -19249,7 +19251,7 @@ msgstr "Solhöjd:"
 
 #: src/ui_astroCalcCustomStepsDialog.h:253
 msgid "Twilight:"
-msgstr "Tidpunkt:"
+msgstr "Skymning:"
 
 #: src/ui_astroCalcCustomStepsDialog.h:258
 msgid ""
@@ -21226,7 +21228,7 @@ msgstr "Linjefärg"
 
 #: plugins/Oculars/src/ui_ocularDialog.h:1467
 msgid "Color for text which is shown only when GUI is switched off"
-msgstr "Färg på text som visas endast när gränssnittet är avslaget"
+msgstr "Färg på text som visas när gränssnittet är dolt"
 
 #: plugins/Oculars/src/ui_ocularDialog.h:1470
 msgid "Text Color"
@@ -21234,11 +21236,11 @@ msgstr "Textfärg"
 
 #: plugins/Oculars/src/ui_ocularDialog.h:1472
 msgid "Color for reticle and crosshair"
-msgstr "Färg på hårkors"
+msgstr "Färg på riktmedel och hårkors"
 
 #: plugins/Oculars/src/ui_ocularDialog.h:1475
 msgid "Reticle Color"
-msgstr "Färg på hårkors"
+msgstr "Riktmedlets färg"
 
 #: plugins/Oculars/src/ui_ocularDialog.h:1476
 msgid "Show oculars button on toolbar"
@@ -21385,7 +21387,7 @@ msgstr "Aktivera autozoom vid byte av CCD"
 
 #: plugins/Oculars/src/ui_ocularDialog.h:1537
 msgid "Show angular limits of the off-axis guide"
-msgstr "Visa vinkelbegränsning på off-axis-guiden"
+msgstr "Visa vinkelgränser för guidning utanför den optiska axeln"
 
 #: plugins/Oculars/src/ui_ocularDialog.h:1538
 msgid "Use size of focuser:"
@@ -21397,7 +21399,7 @@ msgstr "Använd grader och minuter för synfält för CCD"
 
 #: plugins/Oculars/src/ui_ocularDialog.h:1540
 msgid "Show center of CCD"
-msgstr "Visa center på CCD"
+msgstr "Visa sensorns mittpunkt (CCD)"
 
 #: plugins/Oculars/src/ui_ocularDialog.h:1541
 msgid "Telrad view"
@@ -21764,12 +21766,13 @@ msgstr "Läser in TLE"
 
 #: plugins/Satellites/src/Satellites.cpp:2840
 msgid "This source of satellite orbital elements has replied:"
-msgstr "Den här källan för satellitbanor svarade:"
+msgstr "Källan med satelliternas banelement svarade:"
 
 #: plugins/Satellites/src/Satellites.cpp:2843
 msgid "You may have to fix a bad URL (e.g. 'reset to defaults')."
 msgstr ""
-"Du kan behöva rätta en felaktig URL (t.ex. ”återställ till standardvärden”)."
+"Du kan behöva rätta en felaktig URL (till exempel ”återställ till "
+"standardvärden”)."
 
 #: plugins/Satellites/src/Satellites.cpp:2846
 msgid ""
@@ -21978,7 +21981,7 @@ msgstr "intelsat"
 #. https://celestrak.org/NORAD/elements/gp.php?GROUP=eutelsat&FORMAT=csv
 #: plugins/Satellites/src/Satellites.cpp:4011
 msgid "eutelsat"
-msgstr "eutelsat"
+msgstr "Eutelsat"
 
 #. TRANSLATORS: Satellite group: Satellites belonging to the SES satellites
 #. TRANSLATORS: CelesTrak source [SES]:
@@ -24117,7 +24120,7 @@ msgstr "INDI Telescope-klient"
 
 #: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:286
 msgid "LX200 telescope control over TCP/IP"
-msgstr "LX200 teleskopkontroll genom TCP/IP"
+msgstr "Teleskopstyrning med LX200 via TCP/IP"
 
 #: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:289
 msgid ""
@@ -24550,9 +24553,9 @@ msgid ""
 "LX200-compatible and NexStar-compatible mounts can be connected either "
 "through a serial port or over a TCP/IP network (see {Device settings})."
 msgstr ""
-"<b>Stellarium, direkt (seriell port eller nätverk)</b> avser DIREKT-fallet. "
-"LX200-kompatibla och NexStar-kompatibla monteringar kan anslutas via en "
-"seriell port eller över ett TCP/IP-nätverk (se {Device settings})."
+"<b>Stellarium, direkt (serieport eller nätverk)</b> innebär en "
+"direktanslutning. Monteringar som stöder LX200 eller NexStar kan anslutas "
+"via en serieport eller ett TCP/IP-nätverk (se {Enhetsinställningar})."
 
 #: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:388
 msgid "<b>External software or a remote computer</b> is the INDIRECT case"
@@ -24627,13 +24630,13 @@ msgid ""
 "Wi-Fi/Ethernet adapter or a software bridge that exposes the Meade LX200 or "
 "Celestron NexStar protocol on a network port."
 msgstr ""
-"<b>Anslutning</b> anger hur Stellarium når teleskopet. Välj <b>Seriell "
-"port</b> för en enhet som är ansluten med en seriell kabel eller USB-kabel. "
-"För LX200-kompatibla och NexStar-kompatibla monteringar kan du i stället "
-"välja <b>Nätverk (TCP)</b> för att kommunicera med teleskopet via TCP/IP, "
-"exempelvis med en Wi-Fi-/Ethernet-adapter eller en programvarubrygga som "
-"tillgängliggör Meade LX200- eller Celestron NexStar-protokollet på en "
-"nätverksport."
+"<b>Anslutning</b> anger hur Stellarium når teleskopet. Välj <b>Serieport</b>"
+" för en enhet som ansluts via serieport eller USB-kabel. För monteringar som"
+" stöder LX200 eller NexStar kan du i stället välja <b>Nätverk (TCP)</b> för "
+"att kommunicera med teleskopet via TCP/IP, till exempel med en adapter för "
+"trådlöst nätverk eller Ethernet, eller med en programvarubrygga som "
+"tillgängliggör protokollet LX200 från Meade eller NexStar från Celestron på "
+"en nätverksport."
 
 #: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:412
 msgid "<b>Serial port</b> sets the serial port used by the telescope."
@@ -24700,11 +24703,11 @@ msgid ""
 " the TCP port it is listening on. The <b>Network (TCP)</b> option is "
 "available for LX200-compatible and NexStar-compatible device models."
 msgstr ""
-"När <b>Nätverk (TCP)</b> väljs ersätts fältet <b>Seriell port</b> av fälten "
-"<b>Värd</b> och <b>Port</b>: ange värdnamnet eller IP-adressen för "
-"teleskopet, eller för datorn som kör nätverksbryggan, samt den TCP-port som "
-"den lyssnar på. Alternativet <b>Nätverk (TCP)</b> är tillgängligt för "
-"LX200-kompatibla och NexStar-kompatibla enhetsmodeller."
+"När <b>Nätverk (TCP)</b> är valt ersätts fältet <b>Serieport</b> av fälten "
+"<b>Värd</b> och <b>Port</b>: ange teleskopets värdnamn eller IP-adress, "
+"eller värdnamnet eller IP-adressen till datorn som kör nätverksbryggan, samt"
+" TCP-porten som enheten lyssnar på. Alternativet <b>Nätverk (TCP)</b> finns "
+"för enhetsmodeller som stöder LX200 eller NexStar."
 
 #. TRANSLATORS: The text between braces is the text of an HTML link.
 #: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:430
@@ -24946,8 +24949,8 @@ msgid ""
 "Devices using the Meade LX200 or Celestron NexStar interface can be "
 "connected either through a serial/USB port or over a TCP/IP network."
 msgstr ""
-"Enheter som använder gränssnittet Meade LX200 eller Celestron NexStar kan "
-"anslutas via en seriell/USB-port eller över ett TCP/IP-nätverk."
+"Enheter med gränssnitt från Meade LX200 eller Celestron NexStar kan anslutas"
+" via serieport, USB eller nätverk med TCP/IP."
 
 #: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:492
 msgid "The device list contains the following:"
@@ -25382,8 +25385,7 @@ msgid ""
 "Communicate with the telescope using the LX200 or NexStar protocol over a "
 "TCP/IP network connection"
 msgstr ""
-"Kommunicera med teleskopet med LX200- eller NexStar-protokollet över en "
-"TCP/IP-nätverksanslutning"
+"Kommunicera med teleskopet via TCP/IP och protokollet LX200 eller NexStar"
 
 #: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:674
 msgid "Network (TCP)"
@@ -25395,7 +25397,7 @@ msgstr "Seriell port:"
 
 #: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:678
 msgid "Host name or IP address of the telescope"
-msgstr "Värdnamn eller IP-adress på teleskop"
+msgstr "Värdnamn eller IP-adress till teleskopet"
 
 #: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:680
 msgid "Port:"
@@ -25403,7 +25405,7 @@ msgstr "Port:"
 
 #: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:682
 msgid "TCP port the telescope is listening on"
-msgstr "TCP-port som teleskopet lyssnar mot"
+msgstr "TCP-port som teleskopet lyssnar på"
 
 #: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:684
 msgid "Device model:"
@@ -25508,8 +25510,7 @@ msgstr "Logga meddelanden från externa teleskopservrar till filer"
 #: plugins/TelescopeControl/src/gui/ui_telescopeDialog.h:417
 msgid "Internal telescope driver messages use Stellarium's standard logging."
 msgstr ""
-"Meddelanden från den interna teleskopdrivrutinen använder Stellariums "
-"standardloggning."
+"Den interna teleskopdrivrutinen använder standardloggningen i Stellarium."
 
 #: plugins/TelescopeControl/src/gui/ui_telescopeDialog.h:419
 msgid "Use telescope server executables (override built-in drivers)"
@@ -25985,9 +25986,9 @@ msgid ""
 "bodies. If something goes wrong and Stellarium crashes and/or doesn't start,"
 " you can manually delete that file from:"
 msgstr ""
-"Detta insticksprogram redigerar en anpassad konfigurationsfil för "
-"solsystemet för de mindre kropparna. Om något går fel och Stellarium "
-"kraschar och/eller inte startar kan du radera den filen manuellt från:"
+"Det här insticksprogrammet redigerar en anpassad konfigurationsfil för "
+"småkroppar i solsystemet. Om något går fel och Stellarium kraschar eller "
+"inte startar kan du radera filen manuellt här:"
 
 #: plugins/SolarSystemEditor/src/ui_solarSystemManagerWindow.h:227
 msgid ""
@@ -26212,9 +26213,8 @@ msgid ""
 "The 47 navigational stars that are listed in the Thornton S. Lecky's "
 "<em>Wrinkles in practical navigation</em> published in 1884."
 msgstr ""
-"De 47 navigationsstjärnorna som finns listade i Thornton S. Leckys "
-"<em>Wrinkles in practical navigation</em>, (Knep i praktisk navigation), "
-"utgiven år 1884."
+"De 47 navigationsstjärnor som Thornton S. Lecky listar i boken <em>Wrinkles "
+"in Practical Navigation</em>, utgiven 1884."
 
 #: plugins/NavStars/src/NavStars.cpp:411
 msgid ""
@@ -26950,11 +26950,11 @@ msgstr "Årlig parallax"
 
 #: plugins/Pulsars/src/Pulsar.cpp:265
 msgid "Distance based on electron density model"
-msgstr "Avstånd baserat på elektrontäthetsmodell"
+msgstr "Avstånd baserat på en modell för elektrontäthet"
 
 #: plugins/Pulsars/src/Pulsar.cpp:276
 msgid "Distance based on an association with another object"
-msgstr "Avstånd baserat på samhörighet med annat objekt"
+msgstr "Avstånd baserat på koppling till ett annat objekt"
 
 #: plugins/Pulsars/src/Pulsar.cpp:288
 #, no-c-format
@@ -32170,11 +32170,11 @@ msgstr "Anpassad position"
 
 #: plugins/PointerCoordinates/src/gui/PointerCoordinatesWindow.cpp:207
 msgid "Right ascension/Polar distance (J2000.0)"
-msgstr "Rektascension/Polärt avstånd (J2000.0)"
+msgstr "Rektascension/polavstånd (J2000.0)"
 
 #: plugins/PointerCoordinates/src/gui/PointerCoordinatesWindow.cpp:208
 msgid "Right ascension/Polar distance"
-msgstr "Rektascension/Polärt avstånd"
+msgstr "Rektascension/polavstånd"
 
 #: plugins/PointerCoordinates/src/gui/PointerCoordinatesWindow.cpp:212
 msgid "Right ascension/Declination (J2000.0)"
@@ -39896,7 +39896,7 @@ msgstr "Tonalpohualli"
 
 #: plugins/Calendars/src/ui_calendarsDialog.h:1096
 msgid "JD of Maya date 0.0.0.0.0"
-msgstr "JD vid mayadatum 0.0.0.0.0"
+msgstr "JD för datumet 0.0.0.0.0 i mayakalendern"
 
 #: plugins/Calendars/src/ui_calendarsDialog.h:1098
 msgid "Correlation"
