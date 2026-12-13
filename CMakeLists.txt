@@ -998,6 +998,12 @@ if(NOT exiv2_FOUND AND NOT TARGET Exiv2::exiv2lib AND NOT TARGET exiv2lib)
           set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -liconv" CACHE STRING "Forced Apple execution link symbols" FORCE)
      endif()
 
+     # Avoid appveyor failure
+     if(CMAKE_CROSSCOMPILING AND MSVC)
+          set(CXX_FILESYSTEM_NO_LINK_NEEDED TRUE CACHE BOOL "" FORCE)
+          set(CXX_FILESYSTEM_NO_LINK_NEEDED__TRYRUN_OUTPUT "" CACHE STRING "" FORCE)
+     endif()
+
      CPMFindPackage(NAME exiv2
           GITHUB_REPOSITORY Exiv2/exiv2
           GIT_TAG v0.28.3
