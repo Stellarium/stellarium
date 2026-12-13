@@ -21,7 +21,7 @@ max_jobs: 5
 environment:
   DL_CACHE: C:\dl-cache
   CPM_SOURCE_CACHE: C:\cpm-cache
-  AQT_CACHE: C:\aqt-cache
+  #AQT_CACHE: C:\aqt-cache
   gettextSrcURL: https://github.com/Stellarium/stellarium-data/releases/download/qt-5.6/gettext-0.23.1.tar.xz
   gettextSrcBaseName: gettext-0.23.1
   gettextURL: https://github.com/vslavik/gettext-tools-windows/releases/download/v0.23.1/gettext-tools-windows-0.23.1.zip
@@ -95,8 +95,8 @@ before_build:
   # Install Qt 6.12.1 LTS + decoupled Qt WebEngine 6.140.0 extension via aqtinstall master. Also select only subset from base packages (no qtdoc, opengl32sw (a usable will be installed later)). Also, avoid install when already cached.  
   - if [%QT_VERSION_MAJOR%]==[6] if not exist %QT_BASEDIR%\bin\qmake.exe set PATH=C:\Python312-x64\Scripts;%PATH%
   - if [%QT_VERSION_MAJOR%]==[6] if not exist %QT_BASEDIR%\bin\qmake.exe C:\Python312-x64\python.exe -m pip install --disable-pip-version-check --no-warn-script-location --upgrade "git+https://github.com/miurahr/aqtinstall.git"
-  - if [%QT_ARCH%]==[win64_msvc2022_arm64_cross_compiled] if not exist %QT_HOSTDIR%\bin\qmlimportscanner.exe aqt install-qt windows desktop %QT6_VERSION% win64_msvc2022_64 -O C:\Qt --keep --temp-dir %AQT_CACHE% --archives qtbase qtdeclarative qttools
-  - if [%QT_VERSION_MAJOR%]==[6] if not exist %QT_BASEDIR%\bin\qmake.exe aqt install-qt windows desktop %QT6_VERSION% %QT_ARCH% -O C:\Qt --keep --temp-dir %AQT_CACHE% --archives qtbase qtdeclarative qtsvg qttools qttranslations -m qtcharts qtpositioning qtserialport qtmultimedia qtimageformats qtwebchannel qtspeech qtwebengine@6.140.0
+  - if [%QT_ARCH%]==[win64_msvc2022_arm64_cross_compiled] if not exist %QT_HOSTDIR%\bin\qmlimportscanner.exe aqt install-qt windows desktop %QT6_VERSION% win64_msvc2022_64 -O C:\Qt --archives qtbase qtdeclarative qttools
+  - if [%QT_VERSION_MAJOR%]==[6] if not exist %QT_BASEDIR%\bin\qmake.exe aqt install-qt windows desktop %QT6_VERSION% %QT_ARCH% -O C:\Qt --archives qtbase qtdeclarative qtsvg qttools qttranslations -m qtcharts qtpositioning qtserialport qtmultimedia qtimageformats qtwebchannel qtspeech qtwebengine@6.140.0
 
 
   - ps: $env:BITS=64
@@ -177,6 +177,17 @@ before_build:
   - mkdir build && cd build
   - if [%PUBLISH_BINARY%]==[true] cmake -DCMAKE_PREFIX_PATH=c:\%exiv2baseName%;c:\%gettextBaseName%;c:\%tidyBaseName% -DENABLE_MEDIA=On -DCMAKE_INSTALL_PREFIX=c:\stellarium-package -G "%CMAKE_GENERATOR%" %CMAKE_ARGS% ..
   - if [%PUBLISH_BINARY%]==[false] cmake -DCMAKE_PREFIX_PATH=c:\%exiv2baseName%;c:\%gettextBaseName%;c:\%tidyBaseName% -DENABLE_MEDIA=On -DENABLE_TESTING=On -DENABLE_NLS=Off -DCMAKE_INSTALL_PREFIX=c:\stellarium-package -G "%CMAKE_GENERATOR%" %CMAKE_ARGS% ..
+
+  # Check size of cpm cache to test whether it will fit in 1GB allowed cache size.
+  - ps: |
+      Get-ChildItem C:\cpm-cache -Directory | ForEach-Object {
+        $bytes = (Get-ChildItem $_.FullName -Recurse -Force -ErrorAction SilentlyContinue | Measure-Object -Property Length -Sum).Sum
+        [PSCustomObject]@{
+          SizeMB = [math]::Round($bytes / 1MB, 2)
+          Folder = $_.Name
+        }
+      } | Sort-Object SizeMB -Descending | Format-Table -AutoSize
+
 
 #build:
 #  project: c:\stellarium\build\Stellarium.sln
@@ -259,7 +270,7 @@ cache:
 # Use a dedicated commit with appended [cache] trigger to 'warm up' (pre-load) the cache so that subsequent commits find it and save time. 
   - C:\Users\appveyor\AppData\Local\pip\cache
   - C:\dl-cache
-  - C:\aqt-cache
+  #- C:\aqt-cache
   - C:\cpm-cache -> CMakeLists.txt, src/external/CMakeLists.txt
 
 # deployment
