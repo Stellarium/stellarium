@@ -716,7 +716,7 @@ Just like a digital camera, we record location data in the usual GPS tags.
 The system time when the screenshot was taken is stored in \texttt{Exif.DateTimeDigitized}, 
 while simulation time is stored in \texttt{Exif.DateTimeOriginal}. The original specification of this only describes positive 4-digit years. 
 Some popular programs also seem to accept negative and 6-digit years, so we bend the standard somewhat for remote times. 
-As side effect, for not too old files the file date is set to the recorded simulation time. (As allowed by your file system.) 
+As side effect, for not too old files the file date in an image-aware file browser like Windows Explorer may display the recorded simulation time. (If allowed by your file system.) 
 
 Additional data can be found in XMP tags. A dedicated standard for astronomical images is 
 AVM (Astronomy Visualization Metadata)\footnote{\url{http://www.virtualastronomy.org/avm_metadata.php}}. 
@@ -737,6 +737,11 @@ Likewise, \option{Mercator} maps to \texttt{GPano}'s \texttt{cylindrical} defini
 In a similar way, screenshots with \option{Fish-eye} projection contain Pix4d's \texttt{Camera} tags. 
 The other projections only contain information about projection type and field of view. 
 
+To display all metadata tags, you can use \program{exiv2} or \program{exiftool}:
+\begin{commands}
+exiv2 -pa screenshot.png
+exiftool -G1 -a -s screenshot.png
+\end{commands}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{GUI Customizations}
