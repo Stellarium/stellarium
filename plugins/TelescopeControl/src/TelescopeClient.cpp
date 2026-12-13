@@ -111,6 +111,7 @@ TelescopeClient* TelescopeClient::create(const QString& url, int slot)
 	else if (type == "TelescopeServerFs2")
 	{
 		newTelescope = new TelescopeClientDirectFs2(name, params, eq, slot);
+	}
 	else if (type == "Alpaca")
 	{
 		newTelescope = new TelescopeClientAlpaca(name, params, eq, slot);
