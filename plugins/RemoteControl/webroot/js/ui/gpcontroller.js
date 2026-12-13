@@ -1859,7 +1859,20 @@ define(["jquery", "settings", "api/remotecontrol", "api/viewcontrol", "api/actio
         }
 
         function showNotification(message) {
-            var $notification = $('<div class="notification-message" style="position:fixed;top:20px;right:20px;padding:10px 15px;background:linear-gradient(#6B6E70, #3A3C3E);color:#fff;border-radius:5px;z-index:9999;box-shadow:0 2px 10px rgba(0,0,0,0.3);">' + message + '</div>');
+            var $notification = $("<div></div>")
+                .addClass("notification-message")
+                .css({
+                    position: "fixed",
+                    top: "20px",
+                    right: "20px",
+                    padding: "10px 15px",
+                    background: "linear-gradient(#6B6E70, #3A3C3E)",
+                    color: "#fff",
+                    borderRadius: "5px",
+                    zIndex: 9999,
+                    boxShadow: "0 2px 10px rgba(0,0,0,0.3)"
+                })
+                .text(message);
             $("body").append($notification);
             setTimeout(function() {
                 $notification.fadeOut(function() {
