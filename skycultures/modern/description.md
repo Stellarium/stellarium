@@ -591,7 +591,7 @@ This is the V-shaped face of Taurus, the bull, formed by the brightest members o
 
 ##### Lesser Triangle
 
-An obsolete constellation that was created by the Polish astronomer Johannes Hevelius from three dim stars found immediately below the constellation of Triagulum [#31].
+An obsolete constellation that was created by the Polish astronomer Johannes Hevelius from three dim stars found immediately below the constellation of Triangulum [#31].
 
 ##### Charles' Oak
 
@@ -639,7 +639,7 @@ Formed in analogy to the Lesser Bear as accompanying the Greater Bear. Similarly
 
 ##### Seven Stars Row
 
-Seven moderately bright stars form an important orientation line in the sky: Mirfak (&alpha; Per) - Almach (&gamma; And) - Mirach (&beta; And) - &delta And - Alpheratz (&alpha; And) - Scheat (&beta; Peg) - Matar (&eta; Peg).
+Seven moderately bright stars form an important orientation line in the sky: Mirfak (&alpha; Per) - Almach (&gamma; And) - Mirach (&beta; And) - &delta; And - Alpheratz (&alpha; And) - Scheat (&beta; Peg) - Matar (&eta; Peg).
 
 ##### The Pointers
 
@@ -707,7 +707,7 @@ Michael Scotus described Terebellum, the Auger, in the eastern part of Sagittari
 
 ##### Egyptian Cross
 
-This asterism extends the Winter Triangle (Procyon - Sirius - Betelgeuse) with two southern extensions to Naos (&zeta; Pup) and Phacd (&alpha; Col).
+This asterism extends the Winter Triangle (Procyon - Sirius - Betelgeuse) with two southern extensions to Naos (&zeta; Pup) and Phact (&alpha; Col).
 
 ##### False Cross
 
@@ -787,7 +787,7 @@ Binoculars and some imagination shows Polaris as diamond mounted on a ring of fa
 
 ##### Christmas Goose
 
-Binoculars show this asterism next to Mirfak. It was introduced my Gary Seronik [#26].
+Binoculars show this asterism next to Mirfak. It was introduced by Gary Seronik [#26].
 
 ##### The Arrow
 
