@@ -20,6 +20,7 @@
 
 #include "Dialog.hpp"
 #include "StelApp.hpp"
+#include "StelVersion.hpp"
 #include "StelModuleMgr.hpp"
 #include "StelStyle.hpp"
 #include "StelMainView.hpp"
@@ -195,8 +196,9 @@ void TelescopeDialog::createDialogContent()
 		int rts2Refresh;
 		QString ascomDeviceId;
 		bool ascomUseDeviceEqCoordType;
+		int alpacaDeviceNumber;
 
-		if(!telescopeManager->getTelescopeAtSlot(slotNumber, connectionType, name, equinox, host, portTCP, delay, connectAtStartup, circles, serverName, portSerial, rts2Url, rts2Username, rts2Password, rts2Refresh, ascomDeviceId, ascomUseDeviceEqCoordType))
+		if(!telescopeManager->getTelescopeAtSlot(slotNumber, connectionType, name, equinox, host, portTCP, delay, connectAtStartup, circles, serverName, portSerial, rts2Url, rts2Username, rts2Password, rts2Refresh, ascomDeviceId, ascomUseDeviceEqCoordType, alpacaDeviceNumber))
 			continue;
 		
 		//Determine the server type
@@ -271,7 +273,7 @@ void TelescopeDialog::setAboutText()
 	//TODO: Expand
 	QString aboutPage = "<html><head></head><body>";
 	aboutPage += "<h2>" + q_("Telescope Control plug-in") + "</h2><table class='layout' width=\"90%\">";
-	aboutPage += "<tr width=\"30%\"><td><strong>" + q_("Version") + ":</strong></td><td>" + TELESCOPE_CONTROL_PLUGIN_VERSION + "</td></tr>";
+	aboutPage += "<tr width=\"30%\"><td><strong>" + q_("Version") + ":</strong></td><td>" + PACKAGE_VERSION + "</td></tr>";
 	aboutPage += "<tr><td><strong>" + q_("License") + ":</strong></td><td>" + TELESCOPE_CONTROL_PLUGIN_LICENSE + "</td></tr>";
 	aboutPage += "<tr><td rowspan=5><strong>" + q_("Authors") + "</strong></td><td>Johannes Gajdosik</td></td>";
 	aboutPage += "<tr><td>Bogdan Marinov &lt;bogdan.marinov84@gmail.com&gt; (" + q_("Plug-in and GUI programming") + ")</td></tr>";
@@ -590,7 +592,9 @@ QString TelescopeDialog::getTypeLabel(TelescopeControl::ConnectionType type)
 		// TRANSLATORS: Telescope connection type
 		{TelescopeControl::ConnectionINDI, N_("remote, INDI/INDIGO")},
 		// TRANSLATORS: Telescope connection type
-		{TelescopeControl::ConnectionASCOM, N_("local, ASCOM")}};
+		{TelescopeControl::ConnectionASCOM, N_("local, ASCOM")},
+		// TRANSLATORS: Telescope connection type
+		{TelescopeControl::ConnectionAlpaca, N_("remote, ASCOM Alpaca")}};
 	return map.value(type, "");
 }
 

@@ -1,9 +1,6 @@
 # This is the cmake config file for the Text User Interface plugin
-# Further: Use program version number. (Static plugin, why bother?)
-SET(TEXT_USER_INTERFACE_VERSION "${VERSION}")
-
-ADD_DEFINITIONS(-DTUI_PLUGIN_VERSION="${TEXT_USER_INTERFACE_VERSION}")
 ADD_DEFINITIONS(-DTUI_PLUGIN_LICENSE="GNU GPLv2 or later")
+# This plugin uses PACKAGE_VERSION from StelVersion.hpp, so no define for plugin version.
 
 ADD_SUBDIRECTORY( src )
 

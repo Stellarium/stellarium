@@ -27,10 +27,13 @@ class TestSatellites : public QObject
 {
 Q_OBJECT
 private slots:
+    void testCsvEpochAcrossNewYear();
     void testCelestrackFormattedLine2();
     void testSpaceTrackFormattedLine2();
     void testNoSatDuplication();
     void testSatZero();
+    void testParseDataFileResult_data();
+    void testParseDataFileResult();
 };
 
 #endif // TESTSATELLITES_HPP

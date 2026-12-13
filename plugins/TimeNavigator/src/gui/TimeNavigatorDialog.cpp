@@ -31,6 +31,7 @@
 #include "StelPropertyMgr.hpp"
 #include "StelTranslator.hpp"
 #include "StelUtils.hpp"
+#include "StelVersion.hpp"
 #include "SpecificTimeMgr.hpp"
 #include "StelLocation.hpp"
 #include "StelMovementMgr.hpp"
@@ -265,7 +266,7 @@ void TimeNavigatorDialog::setAboutHtml()
 	QString html = "<html><head></head><body>";
 	html += "<h2>" + q_("Time Navigator Plug-in") + "</h2>";
 	html += "<table class='layout' width=\"90%\">";
-	html += "<tr width=\"30%\"><td><strong>" + q_("Version") + ":</strong></td><td>" + TIMENAVIGATOR_PLUGIN_VERSION + "</td></tr>";
+	html += "<tr width=\"30%\"><td><strong>" + q_("Version") + ":</strong></td><td>" + PACKAGE_VERSION + "</td></tr>";
 	html += "<tr><td><strong>" + q_("License") + ":</strong></td><td>" + TIMENAVIGATOR_PLUGIN_LICENSE + "</td></tr>";
 	html += "<tr><td><strong>" + q_("Authors") + ":</strong></td><td>Atque</td></tr>";
 	html += "</table>";

@@ -372,21 +372,6 @@ define(["jquery", "api/remotecontrol", "api/properties", "ui/stellarium-utils"],
         }
     }
 
-    /**
-     * Get current Stellarium language.
-     * @returns {string} Language code
-     */
-    function getCurrentLanguage() {
-        if (propApi) {
-            var lang = propApi.getStelProp("StelLocaleMgr.appLanguage");
-            if (lang) {
-                currentLanguage = lang;
-                return lang;
-            }
-        }
-        return currentLanguage;
-    }
-
     // =====================================================================
     // ROW TOGGLE LOGIC
     // =====================================================================
@@ -394,13 +379,46 @@ define(["jquery", "api/remotecontrol", "api/properties", "ui/stellarium-utils"],
 		/**
 		 * Handle row toggle selection with proper bidirectional sync.
 		 * 
+		 * This function is called when the user clicks a row in any of the
+		 * statistics tables (constellations, asterisms, zodiac, lunar, stars).
+		 * It toggles the row's selection state and, on selection, navigates
+		 * Stellarium to the corresponding object/position.
+		 * 
+		 * ZODIAC SIGNS:
+		 * Zodiac signs are mathematical divisions of the ecliptic, not the
+		 * same-named constellations. For this reason, the `eclipticLongitude`
+		 * parameter is REQUIRED when `patternType === 'zodiac'`: it is passed
+		 * to `goToZodiacSign` so navigation uses a J2000 position vector
+		 * instead of a name-based lookup (`target`). Without it,
+		 * `goToZodiacSign` falls back to `target` and incorrectly centers the
+		 * same-named constellation (e.g., "Taurus" resolves to the
+		 * constellation Taurus instead of ecliptic longitude 45°).
+		 * 
+		 * The value is computed in `renderZodiacTable` from the sign's
+		 * ORIGINAL index in `zodiac.names` (before alphabetical sorting) and
+		 * `partitions[0]`, using the formula:
+		 * 
+		 *     eclipticLongitude = ((originalIndex + 0.5) * (360 / signCount)) % 360
+		 * 
+		 * This matches the computation in skyculture-data.js::extractZodiac,
+		 * so the table view and the button view navigate to the same J2000
+		 * position for a given sign.
+		 * 
+		 * For non-zodiac types, `eclipticLongitude` is ignored and may be
+		 * omitted (undefined).
+		 * 
 		 * @param {jQuery} $row - The row element
 		 * @param {string} patternType - Type of pattern (constellation, asterism, zodiac, lunar, star)
 		 * @param {string} patternName - Display name (native name)
-		 * @param {string} patternId - Pattern ID (composite ID for lunar like "lunar_16")
+		 * @param {string} patternId - Pattern ID (composite ID for lunar like "lunar_16",
+		 *                             or "zodiac_<culture>_<originalIndex>" for zodiac)
 		 * @param {string} searchName - Search name (English name for API lookup)
+		 * @param {number} [eclipticLongitude] - Ecliptic longitude of the zodiac sign's
+		 *                                       midpoint in degrees (0–360). Required
+		 *                                       when `patternType === 'zodiac'`; ignored
+		 *                                       for other types.
 		 */
-		function handleRowToggle($row, patternType, patternName, patternId, searchName) {
+		function handleRowToggle($row, patternType, patternName, patternId, searchName, eclipticLongitude) {
 				var isCurrentlySelected = $row.hasClass('selected-row');
 				
 				if (isCurrentlySelected) {
@@ -434,7 +452,7 @@ define(["jquery", "api/remotecontrol", "api/properties", "ui/stellarium-utils"],
 								stelUtils.goToAsterism(searchName || patternName, patternId);
 						} 
 						else if (patternType === 'zodiac') {
-								stelUtils.goToZodiacSign(searchName || patternName, patternId);
+								stelUtils.goToZodiacSign(searchName || patternName, patternId, eclipticLongitude);
 						} 
 						else if (patternType === 'lunar') {
 								// CRITICAL: For lunar mansions, pass BOTH searchName AND patternId
@@ -994,65 +1012,81 @@ define(["jquery", "api/remotecontrol", "api/properties", "ui/stellarium-utils"],
 								}
 						}
             
-            // ============================================================
-            // STARS TABLE MATCHING
-            // ============================================================
-            else if (data.type === "star") {
-                if ($starsBody && $starsBody.length) {
-                    $starsBody.find('.clickable-row').each(function() {
-                        var $row = $(this);
-                        var rowId = $row.data('pattern-id');
-                        var rowName = $row.data('pattern-name');
-                        
-                        var rowIdStr = rowId ? String(rowId) : '';
-                        var rowNameStr = rowName ? String(rowName) : '';
-                        
-                        var rowMatched = false;
-                        
-                        // Match by ID (HIP number)
-                        for (var s = 0; s < searchIds.length; s++) {
-                            var searchId = String(searchIds[s]);
-                            if (!searchId) continue;
-                            if (rowIdStr === searchId) {
-                                rowMatched = true;
-                                break;
-                            }
-                        }
-                        
-                        // Match by name
-                        if (!rowMatched) {
-                            for (var n = 0; n < searchNames.length; n++) {
-                                var searchTerm = String(searchNames[n]);
-                                if (!searchTerm) continue;
-                                if (rowNameStr === searchTerm) {
-                                    rowMatched = true;
-                                    break;
-                                }
-                            }
-                        }
-                        
-                        // Case-insensitive fallback
-                        if (!rowMatched) {
-                            for (var n = 0; n < searchNames.length; n++) {
-                                var searchTerm = String(searchNames[n]).toLowerCase();
-                                if (!searchTerm) continue;
-                                if (rowNameStr.toLowerCase() === searchTerm) {
-                                    rowMatched = true;
-                                    break;
-                                }
-                            }
-                        }
-                        
-                        if (rowMatched) {
-                            $row.addClass('selected-row');
-                            selectedRow = $row;
-                            matched = true;
-                            console.log("[SkyCultureStats] ✓ Star row selected:", rowNameStr);
-                            return false;
-                        }
-                    });
-                }
-            }
+						// ============================================================
+						// STARS TABLE MATCHING - Enhanced for bidirectional sync
+						// ============================================================
+						else if (data.type === "star") {
+								if ($starsBody && $starsBody.length) {
+										$starsBody.find('.clickable-row').each(function() {
+												var $row = $(this);
+												var rowId = $row.data('pattern-id');
+												var rowName = $row.data('pattern-name');
+												
+												var rowIdStr = rowId ? String(rowId) : '';
+												var rowNameStr = rowName ? String(rowName) : '';
+												
+												var rowMatched = false;
+												
+												// Match by exact ID
+												for (var s = 0; s < searchIds.length; s++) {
+														var searchId = String(searchIds[s]);
+														if (!searchId) continue;
+														if (rowIdStr === searchId) {
+																rowMatched = true;
+																console.log("[SkyCultureStats] ✓ Star matched by exact ID:", rowIdStr);
+																break;
+														}
+												}
+												
+												// Match by partial ID
+												if (!rowMatched) {
+														for (var s = 0; s < searchIds.length; s++) {
+																var searchId = String(searchIds[s]);
+																if (!searchId || searchId.length < 2) continue;
+																if (rowIdStr.indexOf(searchId) !== -1) {
+																		rowMatched = true;
+																		console.log("[SkyCultureStats] ✓ Star matched by partial ID:", rowIdStr);
+																		break;
+																}
+														}
+												}
+												
+												// Match by name
+												if (!rowMatched) {
+														for (var n = 0; n < searchNames.length; n++) {
+																var searchTerm = String(searchNames[n]);
+																if (!searchTerm) continue;
+																if (rowNameStr === searchTerm) {
+																		rowMatched = true;
+																		console.log("[SkyCultureStats] ✓ Star matched by name:", rowNameStr);
+																		break;
+																}
+														}
+												}
+												
+												// Case-insensitive fallback
+												if (!rowMatched) {
+														for (var n = 0; n < searchNames.length; n++) {
+																var searchTerm = String(searchNames[n]).toLowerCase();
+																if (!searchTerm) continue;
+																if (rowNameStr.toLowerCase() === searchTerm) {
+																		rowMatched = true;
+																		console.log("[SkyCultureStats] ✓ Star matched by case-insensitive name:", rowNameStr);
+																		break;
+																}
+														}
+												}
+												
+												if (rowMatched) {
+														$row.addClass('selected-row');
+														selectedRow = $row;
+														matched = true;
+														console.log("[SkyCultureStats] ✓ Star row selected:", rowNameStr);
+														return false;
+												}
+										});
+								}
+						}
             
             // ============================================================
             // FALLBACK: If no match found, try partial matching in all tables
@@ -1354,55 +1388,109 @@ define(["jquery", "api/remotecontrol", "api/properties", "ui/stellarium-utils"],
 		 * with the button interface (skyculture.js):
 		 * - data-zodiac-id: Composite ID like "zodiac_modern_0" matching enhanced skyculture.js format
 		 * - data-zodiac-simple-id: Simple ID like "aries" for backward compatibility
+		 * - data-ecliptic-longitude: Ecliptic longitude (0–360°) of the sign's
+		 *   midpoint, computed from `partitions[0]` and the sign's ORIGINAL
+		 *   index (before alphabetical sorting). This is REQUIRED for correct
+		 *   navigation: zodiac signs are mathematical divisions of the ecliptic,
+		 *   not the same-named constellations. Without this value,
+		 *   goToZodiacSign falls back to name-based lookup (`target`), which
+		 *   incorrectly centers the same-named constellation (e.g., "Taurus"
+		 *   resolves to the constellation Taurus instead of ecliptic longitude
+		 *   45°).
 		 * 
 		 * The visible content remains unchanged - only the original data from
 		 * index.json is displayed. Hidden attributes are for internal sync only.
 		 * 
-		 * @param {Object} zodiac - Zodiac data object
+		 * SORTING NOTE:
+		 * The table is sorted alphabetically by English name for display, but
+		 * the `data-ecliptic-longitude` attribute is computed from the sign's
+		 * ORIGINAL index in `zodiac.names`, not its sorted position. This
+		 * ensures that, for example, Taurus always maps to 45° regardless of
+		 * which row it appears in after sorting. The composite ID
+		 * (`zodiac_<culture>_<index>`) also uses the original index for the
+		 * same reason.
+		 * 
+		 * LONGITUDE COMPUTATION:
+		 * Each sign spans 360 / signCount degrees of ecliptic longitude, where
+		 * `signCount` is taken from `partitions[0]` (typically 12). The midpoint
+		 * of sign i is at:
+		 * 
+		 *     eclipticLongitude = ((i + 0.5) * (360 / signCount)) % 360
+		 * 
+		 * This formula matches the one used in skyculture-data.js::extractZodiac,
+		 * so the table view and the button view always navigate to the same
+		 * J2000 position for a given sign.
+		 * 
+		 * @param {Object} zodiac - Zodiac data object from index.json. Expected
+		 *                          shape: { partitions: [12, ...], names: [...] }.
+		 *                          If `partitions` is missing or malformed, falls
+		 *                          back to `names.length` as the sign count.
 		 */
 		function renderZodiacTable(zodiac) {
 				if (!$zodiacBody) return;
-				
+
 				var names = (zodiac && zodiac.names) ? zodiac.names.slice() : [];
-				
-				// Sort alphabetically by English name for display
+
+				// ---------------------------------------------------------------
+				// Compute the number of signs from partitions[0] (same logic as
+				// skyculture-data.js::extractZodiac). This is needed because the
+				// zodiac table must pass `eclipticLongitude` to goToZodiacSign,
+				// so navigation uses J2000 position instead of name lookup.
+				// ---------------------------------------------------------------
+				var partitions = (zodiac && Array.isArray(zodiac.partitions)) ? zodiac.partitions : null;
+				var signCount  = (partitions && partitions.length > 0 &&
+													typeof partitions[0] === 'number' && partitions[0] > 0)
+						? partitions[0]
+						: names.length;
+				var span = 360 / signCount;
+
+				// Sort alphabetically by English name for display, but KEEP the
+				// original index so the ecliptic longitude stays correct.
+				// We attach the original index to each entry before sorting.
+				names = names.map(function(sign, originalIndex) {
+						return { sign: sign, originalIndex: originalIndex };
+				});
 				names.sort(function(a, b) {
-						var nameA = a.english || a.native || '';
-						var nameB = b.english || b.native || '';
+						var nameA = a.sign.english || a.sign.native || '';
+						var nameB = b.sign.english || b.sign.native || '';
 						return nameA.localeCompare(nameB);
 				});
-				
+
 				updateCounter($zodiacCount, names.length);
-				
+
 				if (names.length === 0) {
-						$zodiacBody.html('<tr><td colspan="6" class="no-data">' + 
-								_tr("No zodiac data available") + 'NonNull79');
+						$zodiacBody.html('<tr><td colspan="6" class="no-data">' +
+								_tr("No zodiac data available") + '</td></tr>');
 						return;
 				}
-				
+
 				var html = '';
 				var cultureId = currentCultureId || 'unknown';
-				
+
 				for (var i = 0; i < names.length; i++) {
-						var sign = names[i];
-						var nativeName = sign.native || '-';
+						var entry        = names[i];
+						var sign         = entry.sign;
+						var originalIdx  = entry.originalIndex;
+
+						var nativeName  = sign.native || '-';
 						var englishName = sign.english || '-';
-						var pronounce = sign.pronounce || '-';
-						var symbol = sign.symbol || '-';
+						var pronounce   = sign.pronounce || '-';
+						var symbol      = sign.symbol || '-';
 						var translation = englishName !== '-' ? _tr(englishName) : '-';
-						
-						// Create composite ID matching enhanced skyculture.js format
-						// Format: "zodiac_cultureId_index" (e.g., "zodiac_modern_0")
-						var zodiacCompositeId = "zodiac_" + cultureId + "_" + i;
-						
-						// Create simple ID for backward compatibility
+
+						// Composite ID uses the ORIGINAL index (not the sorted position)
+						var zodiacCompositeId = "zodiac_" + cultureId + "_" + originalIdx;
 						var simpleId = englishName.toLowerCase().replace(/\s+/g, '_');
-						
+
+						// Ecliptic longitude of the sign's midpoint (0–360)
+						var eclipticLongitude = ((originalIdx + 0.5) * span) % 360;
+
 						html += '<tr class="clickable-row" data-pattern-type="zodiac" ' +
 										'data-pattern-name="' + escapeHtml(nativeName) + '" ' +
 										'data-search-name="' + escapeHtml(englishName || nativeName) + '" ' +
 										'data-zodiac-id="' + escapeHtml(zodiacCompositeId) + '" ' +
 										'data-zodiac-simple-id="' + escapeHtml(simpleId) + '" ' +
+										'data-ecliptic-longitude="' + eclipticLongitude + '" ' +   // <-- new
 										'>' +
 										'<td class="row-number">' + (i + 1) + '</td>' +
 										'<td>' + escapeHtml(symbol) + '</td>' +
@@ -1412,17 +1500,18 @@ define(["jquery", "api/remotecontrol", "api/properties", "ui/stellarium-utils"],
 										'<td class="pronounce">' + escapeHtml(pronounce) + '</td>' +
 										'</tr>';
 				}
-				
+
 				$zodiacBody.html(html);
-				
-				// Attach click handlers - use composite ID for navigation
+
+				// Attach click handlers — pass eclipticLongitude through
 				$zodiacBody.off('click', '.clickable-row').on('click', '.clickable-row', function() {
 						var $row = $(this);
-						var zodiacId = $row.data('zodiac-id');      // Composite ID for primary matching
-						var patternName = $row.data('pattern-name');
-						var searchName = $row.data('search-name');
-						
-						handleRowToggle($row, 'zodiac', patternName, zodiacId, searchName);
+						var zodiacId          = $row.data('zodiac-id');
+						var patternName       = $row.data('pattern-name');
+						var searchName        = $row.data('search-name');
+						var eclipticLongitude = $row.data('ecliptic-longitude');   // <-- new
+
+						handleRowToggle($row, 'zodiac', patternName, zodiacId, searchName, eclipticLongitude);
 				});
 		}
 		
@@ -1940,7 +2029,6 @@ define(["jquery", "api/remotecontrol", "api/properties", "ui/stellarium-utils"],
             return;
         }
         
-        getCurrentLanguage();
         setupSearchHandlers();
         setupExportHandlers();
         setupSyncListener();
@@ -1977,6 +2065,5 @@ define(["jquery", "api/remotecontrol", "api/properties", "ui/stellarium-utils"],
         getAvailableCultures: function() { return availableCultures.slice(); },
         exportToCSV: exportToCSV,
         exportToJSON: exportToJSON,
-        getCurrentLanguage: getCurrentLanguage
     };
 });

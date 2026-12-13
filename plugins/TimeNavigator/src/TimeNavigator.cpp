@@ -18,6 +18,7 @@
  */
 
 #include "StelApp.hpp"
+#include "StelVersion.hpp"
 #include "StelCore.hpp"
 #include "StelGui.hpp"
 #include "StelGuiItems.hpp"
@@ -46,7 +47,7 @@ StelPluginInfo TimeNavigatorStelPluginInterface::getPluginInfo() const
 	info.description = N_("This plugin provides a convenient panel for stepping the simulation time "
 	                       "forward or backward by common astronomical periods, and for jumping to "
 	                       "specific events such as risings, transits, settings, and twilight times.");
-	info.version = TIMENAVIGATOR_PLUGIN_VERSION;
+	info.version = PACKAGE_VERSION;
 	info.license = TIMENAVIGATOR_PLUGIN_LICENSE;
 	return info;
 }

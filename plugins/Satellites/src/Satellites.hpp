@@ -35,6 +35,7 @@ class StelButton;
 class Planet;
 class QNetworkAccessManager;
 class QNetworkReply;
+class QNetworkRequest;
 class QSettings;
 class QTimer;
 
@@ -365,7 +366,10 @@ public:
 	
 	//! Saves the current list of update URLs to the configuration file.
 	void saveTleSources(const QStringList& urls);
-	
+
+	//! Disables the use of HTTP/2 for an orbital-elements request if the host is Celestrak.
+	static void disableHttp2ForCelestrak(QNetworkRequest& request);
+
 	//! Reads update file(s) in celestrak's .txt format, and updates
 	//! the TLE elements for existing satellites from them.
 	//! Indirectly emits signals updateStateChanged() and tleUpdateComplete(),
@@ -392,7 +396,8 @@ public:
 	
 	//! Depending on file contents, calls either #parseTleFile or #parseCsvFile,
 	//! forwarding the arguments to the callee.
-	static void parseDataFile(QFile& openFile, TleDataHash& tleList, bool addFlagValue = false, const QString& tleURL = "");
+	//! @return Whether the file yielded at least one element set, including duplicates already in tleList.
+	static bool parseDataFile(QFile& openFile, TleDataHash& tleList, bool addFlagValue = false, const QString& tleURL = "");
 
 	//! Get a satellite (NORAD) identifier from second line from TLE
 	//! @param[in] line The second line from the TLE
@@ -488,9 +493,9 @@ signals:
 	//! @param updated the number of updated satellites;
 	//! @param total the total number of satellites in the catalog;
 	//! @param added the number of newly added satellites;
-	//! @param missing the number of satellites that were not found in the
-	//! update source(s) (and were removed, if autoRemoveEnabled is set).
-	void tleUpdateComplete(int updated, int total, int added, int missing);
+	//! @param missing the number of satellites absent from the update source(s);
+	//! @param removed the number of satellites removed from the catalog.
+	void tleUpdateComplete(int updated, int total, int added, int missing, int removed);
 
 	void satGroupVisibleChanged();
 
@@ -788,7 +793,7 @@ private slots:
 private:
 	//! The actual implementation of #remove, but without resetting
 	//! #satelliteListModel.
-	void removeWithoutModelReset(const QStringList& idList);
+	int removeWithoutModelReset(const QStringList& idList);
 	//! Drawing the circles of Earth's umbra and penumbra
 	void drawCircles(StelCore* core, StelPainter& painter);
 	//! Add to the current collection the satellite described by the data.
@@ -812,13 +817,14 @@ private:
 	//! @param[in,out] tleList a hash with satellite IDs as keys.
 	//! @param[in] addFlagValue value to be set to TleData::addThis for all.
 	//! @param[in] tleURL a URL of TLE's source (e.g. Celestrak URL)
+	//! @return Whether the file yielded at least one element set.
 	//! @todo If this can accept a QIODevice, it will be able to read directly
 	//! QNetworkReply-s... --BM
-	static void parseTleFile(QFile& openFile, TleDataHash& tleList, bool addFlagValue, const QString& tleURL);
+	static bool parseTleFile(QFile& openFile, TleDataHash& tleList, bool addFlagValue, const QString& tleURL);
 
 	//! Same as #parseTleFile, but for the CelesTrak's CSV format
-	static void parseCsvFile(QFile& openFile, const QStringList& headerEntries, TleDataHash& tleList,
-                                 bool addFlagValue, const QString &tleURL);
+	static bool parseCsvFile(QFile& openFile, const QStringList& headerEntries, TleDataHash& tleList,
+	                         bool addFlagValue, const QString &tleURL);
 	
 	//! Delete Satellites section in main config.ini, then create with default values.
 	void restoreDefaultSettings();
@@ -869,6 +875,14 @@ private:
 	static void translations();
 
 	void createSuperGroupsList();
+
+	//! In 2026, Celestrak has introduced a strict regiment of HTTP errors.
+	//! If saveDownloadedUpdate() hits an error, the reply is forwarded here.
+	//! Updating from Celestrak should wait for 2 hours.
+	//! Too frequent updating leads to user being blocked from Celestrak.
+	//! Currently we only show a warning panel.
+	//! Users can still ignore it and hit the consequences - but have been warned.
+	void handleErrorReply(QNetworkReply* reply);
 
 	//! Path to the satellite catalog file.
 	QString catalogPath;
@@ -936,6 +950,12 @@ private:
 	bool autoDisplayEnabled;
 	QPair<QDateTime, double> lastUpdate; // Combines previous QDateTime (slow!) with efficient JD (to be checked each frame in isValidRangeDates()) of the same time.
 	int updateFrequencyHours;
+
+	//! This should usually be true. A download HTTP error should be forwarded to the user. But not 50 at an update event.
+	//! Show only the first, and suppress the rest in one update.
+	bool showDownloadErrorWarningBox;
+	//! This should be usually false. If an online element update failed, this is set to true to prevent auto-deleting satellites.
+	bool weHadAnErrorDuringLastUpdate;
 	//@}
 
 	//! @name Umbra/penumbra module

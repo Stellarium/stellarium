@@ -66,6 +66,7 @@ class StelSkyImageTile : public MultiLevelJsonBase
 	Q_OBJECT
 
 	friend class StelSkyLayerMgr;
+	friend class TestStelSkyImageTile;
 
 public:
 	//! Default constructor
@@ -158,6 +159,16 @@ private:
 	//! Return the list of tiles which should be drawn.
 	//! @param result a map containing resolution, pointer to the tiles
 	void getTilesToDraw(QMultiMap<double, StelSkyImageTile*>& result, StelCore* core, const SphericalRegionP& viewPortPoly, float limitLuminance, bool recheckIntersect=true);
+
+	//! Of the @p tiles selected by getTilesToDraw(), return in drawing order those that the painter may draw:
+	//! the tiles without polygons, and those with a polygon for which StelPainter::mayDrawSphericalRegion() is true.
+	//! @param viewportCap the bounding cap of the painter's projector, which is in the frame of the layer
+	//! (see getFrameType()), like the tile polygons.
+	static QList<StelSkyImageTile*> tilesInView(const QMultiMap<double, StelSkyImageTile*>& tiles, const SphericalCap& viewportCap);
+
+	//! Return tilesInView(@p tiles, @p viewportCap), and update the loading progress with these tiles only:
+	//! the textures of the other tiles are not requested, so they must not hold the loading bar open.
+	QList<StelSkyImageTile*> selectTilesToDrawAndUpdateProgress(const QMultiMap<double, StelSkyImageTile*>& tiles, const SphericalCap& viewportCap);
 
 	//! Draw the image on the screen.
 	//! @return true if the tile was actually displayed

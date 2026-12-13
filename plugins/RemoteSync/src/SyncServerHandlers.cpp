@@ -20,6 +20,7 @@
 #include "SyncServerHandlers.hpp"
 #include "SyncMessages.hpp"
 #include "SyncServer.hpp"
+#include "StelVersion.hpp"
 
 using namespace SyncProtocol;
 

@@ -1,7 +1,5 @@
 # CMakeLists.txt for the TimeNavigator plugin
-SET(TIMENAVIGATOR_VERSION "${VERSION}")
-
-ADD_DEFINITIONS(-DTIMENAVIGATOR_PLUGIN_VERSION="${TIMENAVIGATOR_VERSION}")
 ADD_DEFINITIONS(-DTIMENAVIGATOR_PLUGIN_LICENSE="GNU GPLv2 or later")
+# This plugin uses PACKAGE_VERSION from StelVersion.hpp, so no define for plugin version.
 
 ADD_SUBDIRECTORY(src)

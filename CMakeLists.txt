@@ -7,6 +7,9 @@ CMAKE_POLICY(VERSION 3.16)
 IF(POLICY CMP0175)
      CMAKE_POLICY(SET CMP0175 OLD)
 ENDIF()
+IF(POLICY CMP0218)
+     CMAKE_POLICY(SET CMP0218 OLD)
+ENDIF()
 
 SET(ENABLE_EXPORT_COMPILE_COMMANDS 0 CACHE BOOL "Export CMake compile commands for code analysis")
 IF(ENABLE_EXPORT_COMPILE_COMMANDS)
@@ -56,12 +59,6 @@ ELSE()
      MATH(EXPR STELLARIUM_PATCH_DIGIT "${CDNUMBER} + 0" OUTPUT_FORMAT DECIMAL)
      SET(STELLARIUM_PATCH ${STELLARIUM_PATCH_DIGIT})
 ENDIF()
-# Use integer versions instead of strings for easier handling if required
-ADD_DEFINITIONS(
-     -DSTELLARIUM_MAJOR=${STELLARIUM_MAJOR}
-     -DSTELLARIUM_MINOR=${STELLARIUM_MINOR}
-     -DSTELLARIUM_PATCH=${STELLARIUM_PATCH}
-)
 SET(VERSION "${STELLARIUM_MAJOR}.${STELLARIUM_MINOR}.${STELLARIUM_PATCH}")
 SET(STELLARIUM_SERIES "${STELLARIUM_MAJOR}.0")
 SET(STELLARIUM_PUBLIC_VERSION "${STELLARIUM_MAJOR}.${STELLARIUM_MINOR}")
@@ -86,10 +83,8 @@ SET(STELLARIUM_DEV_URL "https://github.com/Stellarium/stellarium")
 ADD_DEFINITIONS(-DSTELLARIUM_DEV_URL="${STELLARIUM_DEV_URL}")
 
 SET(PACKAGE_VERSION "${VERSION}")
-ADD_DEFINITIONS(-DPACKAGE_VERSION="${PACKAGE_VERSION}")
 ADD_DEFINITIONS(-DCOPYRIGHT_YEARS="${COPYRIGHT_YEARS}")
 ADD_DEFINITIONS(-DSTELLARIUM_SOURCE_DIR="${PROJECT_SOURCE_DIR}")
-ADD_DEFINITIONS(-DSTELLARIUM_PUBLIC_VERSION="${STELLARIUM_PUBLIC_VERSION}")
 ADD_DEFINITIONS(-DSTELLARIUM_SERIES="${STELLARIUM_SERIES}")
 
 # Qt 5.15+ is preferred as it provides version-less CMake functions (QT_WRAP_UI etc.)
@@ -204,6 +199,7 @@ IF(${CMAKE_BUILD_TYPE} MATCHES "Fuzzer")
      ENDIF()
 ENDIF()
 
+SET(STELLARIUM_HAS_REVISION 0)
 IF(STELLARIUM_RELEASE_BUILD)
      SET(ISS_PACKAGE_VERSION "${STELLARIUM_PUBLIC_VERSION}")
      SET(STELLARIUM_BUIDING_VERSION "${STELLARIUM_PUBLIC_VERSION}")
@@ -218,23 +214,30 @@ ELSE()
           EXECUTE_PROCESS(COMMAND ${GIT_EXECUTABLE} log -1 --pretty=format:%h WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR} TIMEOUT 30 OUTPUT_VARIABLE GIT_REVISION OUTPUT_STRIP_TRAILING_WHITESPACE ERROR_VARIABLE GIT_ERROR)
           # get the name of latest annotated tag
           EXECUTE_PROCESS(COMMAND ${GIT_EXECUTABLE} describe --tags --abbrev=0 WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR} TIMEOUT 30 OUTPUT_VARIABLE GIT_TAGS OUTPUT_STRIP_TRAILING_WHITESPACE ERROR_VARIABLE GIT_ERROR)
-          IF(GIT_REVISION)
-               # Let's use short hash in all cases
-               STRING(SUBSTRING ${GIT_REVISION} 0 7 REVISION)
-               ADD_DEFINITIONS(-DGIT_REVISION="${REVISION}")
-               ADD_DEFINITIONS(-DGIT_BRANCH="${GIT_BRANCH}")
-          ENDIF()
+     ENDIF()
+
+     IF(NOT GIT_REVISION AND DEFINED ENV{APPVEYOR_REPO_COMMIT})
+          SET(GIT_REVISION "$ENV{APPVEYOR_REPO_COMMIT}")
+     ENDIF()
+     IF(NOT GIT_BRANCH AND DEFINED ENV{APPVEYOR_REPO_BRANCH})
+          SET(GIT_BRANCH "$ENV{APPVEYOR_REPO_BRANCH}")
+     ENDIF()
+
+     IF(GIT_REVISION)
+          STRING(SUBSTRING ${GIT_REVISION} 0 7 REVISION)
+          SET(STELLARIUM_HAS_REVISION 1)
      ELSE()
           STRING(TIMESTAMP TODAY "%j%H%M")
           SET(REVISION "${TODAY}")
-          ADD_DEFINITIONS(-DGIT_REVISION="${TODAY}")
-          ADD_DEFINITIONS(-DGIT_BRANCH="tarball")
+          SET(GIT_BRANCH "tarball")
+          SET(STELLARIUM_HAS_REVISION 1)
      ENDIF()
      SET(ISS_PACKAGE_VERSION "${STELLARIUM_PUBLIC_VERSION}-${REVISION}")
      SET(STELLARIUM_BUIDING_VERSION "${STELLARIUM_PUBLIC_VERSION}+")
 ENDIF()
 MESSAGE(STATUS "Building ${PROJECT_NAME} ${STELLARIUM_BUIDING_VERSION} (v${PACKAGE_VERSION}; Mode: ${CMAKE_BUILD_TYPE})")
-ADD_DEFINITIONS(-DSTELLARIUM_BUIDING_VERSION="${STELLARIUM_BUIDING_VERSION}")
+
+CONFIGURE_FILE(src/core/StelVersion.cpp.in src/StelVersion.cpp @ONLY ESCAPE_QUOTES)
 
 # Write version and series of Stellarium to Stellarium User Guide
 CONFIGURE_FILE(${PROJECT_SOURCE_DIR}/cmake/version.tex.cmake ${PROJECT_SOURCE_DIR}/guide/version.tex @ONLY NEWLINE_STYLE LF)
@@ -435,15 +438,22 @@ SET(ENABLE_SPEECH 1 CACHE BOOL "Define whether speech output should be activated
 # Activate QtWebEngine support
 SET(ENABLE_QTWEBENGINE 1 CACHE BOOL "Define whether QtWebEngine module should be supported if it installed.")
 
-# Activate GPS support. Solution depends on operating system:
-# - Windows: Only directly-attached serial NMEA emitter.
-# - Other systems: libgps if possible and NMEA emitter as fallback.
-SET(ENABLE_GPS 1 CACHE BOOL "Define whether GPS queries should be supported.")
-
 IF(ANDROID)
+     # On Android devices a GPS receiver is normally built in, and the OS provides access to it, which we can use via
+     # QGeoPositionInfoSource. And the external USB receivers are not only useless in this case, but also require a
+     # USB OTG cable or other converters to attach, which makes this use case even rarer.
+     SET(ENABLE_GPS 0 CACHE BOOL "Define whether queries to external GPS receivers should be supported.")
+
+     # ShowMySky requires desktop OpenGL 3.3, while Android only supports GLES
      SET(ENABLE_SHOWMYSKY 0)
+
      SET(ANDROID_SSL_PATH "" CACHE STRING "Path to KDAB/android_openssl clone, or NONE to disable SSL support. Empty means download using CPM.")
 ELSE()
+     # Activate GPS support. Solution depends on operating system:
+     # - Windows: Only directly-attached serial NMEA emitter.
+     # - Other systems: libgps if possible and NMEA emitter as fallback.
+     SET(ENABLE_GPS 1 CACHE BOOL "Define whether GPS queries should be supported.")
+
      # Activate support for ShowMySky atmosphere
      SET(ENABLE_SHOWMYSKY 1 CACHE BOOL "Define whether to support ShowMySky atmosphere model if installed")
 ENDIF()
@@ -1122,8 +1132,9 @@ IF(NOT FROM_CHARS_WORKS)
           MESSAGE(STATUS "Using system-provided FastFloat ${FastFloat_VERSION}")
      ELSE()
           CPMAddPackage(NAME FastFloat
-               GIT_REPOSITORY https://github.com/fastfloat/fast_float
                VERSION 8.2.0
+               URL https://github.com/fastfloat/fast_float/archive/refs/tags/v8.2.0.tar.gz
+               URL_HASH SHA256=1c63903701c7aadbd47386752ab4efc3d324c9a2fbe230f461ff3806fa264d84
                EXCLUDE_FROM_ALL yes)
      ENDIF()
      GET_TARGET_PROPERTY(FastFloat_INCLUDE_DIRECTORIES

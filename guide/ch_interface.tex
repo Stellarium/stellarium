@@ -302,6 +302,18 @@ you can choose your optimal setup. The selection of buttons is stored immediatel
 \item[Use buttons background] Applies a gray background under the buttons on the bottom bar.
 \end{description}
 
+\paragraph{Equatorial grid variants.}
+The equatorial-grid button on the main toolbar, also toggled with \key{E}, draws
+equatorial coordinates for the current simulation time. The optional ICRS grid
+uses the J2000.0 standard epoch instead, so precession distinguishes it from the
+current-time grid. The fixed equatorial coordinate grid is a different overlay:
+it shows hour angles and does not rotate with the sky. These grids are independent
+and can be enabled at the same time; when comparing coordinate labels, check which
+of the current-time, J2000.0, or hour-angle grids is active. See
+section~\ref{sec:Concepts:Equatorial} and
+section~\ref{sec:Concepts:FixedEquatorial} for the coordinate definitions and
+section~\ref{sec:gui:view:markings} for the Markings dialog.
+
 \subsubsection{Download more star catalogs}
 Stellarium comes with enough stars for casual stargazing with the
 unaided eye or binoculars. If you have a telescope and want to see
@@ -498,7 +510,7 @@ print size in \mm\ is shown in the tooltip of the dpi spinner.
 for builds/platforms with Qt version less than 6.4.} You can select some speech engine, 
 then (hopefully) a list of voices for your user language becomes available from which you can choose. 
 You can influence pitch and speed (Rate) and balance volume against your system volume. 
-Then test the content of the text box with the \button{$\filledmedtriangleright$ Say}, or cut this off via \button{$\filledmedsquare$ Stop}.
+Then test the content of the text box with the \button{\speechplayicon{}Say}, or cut this off via \button{\speechstopicon{}Stop}.
 
 Speech output is available for data of the currently selected object. 
 In the Information tab (see \ref{sec:gui:configuration:info}), the right checkbox colums let you select 
@@ -509,7 +521,7 @@ The default hotkey for speech output is \key{Shift+R}. Pressing it another time 
 
 Also the long texts in the Landscape (see \ref{sec:gui:view:landscape}) and 
 Skyculture (\ref{sec:gui:view:skyculture}) tabs of the View Settings dialog can be narrated 
-with the \button{$\filledmedtriangleright$ Read text}/\button{$\filledmedsquare$ Stop} buttons 
+with the \button{\speechplayicon{}Read text}/\button{\speechstopicon{}Stop} buttons
 near the respective text boxes.
 
 \subsection{The Scripts Tab}
@@ -1406,6 +1418,15 @@ Fig.~\ref{fig:gui:AstroCalc:Ephemeris:PlanetOpposition}.
 
 It is only applicable for the outer planets, i.e. Mars through Neptune. The computation is quite intense, so showing 
 e.g. Neptune oppositions throughout its 165 year orbit might take a while if you're on a weak system.
+
+The time step \newFeature{26.4} \emph{Same azimuth and altitude} lists the moments when the object is at the same azimuth
+and altitude as at the current date and time. This helps to check in advance whether an event, e.g.\ a solar eclipse,
+can be seen from a particular spot: on any of these dates you can go there and see whether the object is hidden by
+buildings or terrain. Set the current date and time to the event, then choose the date range to search, e.g.\ the year
+before the event. The tolerance, i.e.\ the largest accepted distance from the current position, is set in the
+\guibutton[0.6]{0.1}{uibtTime.png}~\emph{Custom interval} window. For the Sun, the matches come in two groups per year
+of a few consecutive days each, one on each side of the solstice; those on the other side happen at a different time of day.
+Draw the ephemeris in horizontal coordinates to see the azimuth and altitude of each match.
 
 \subsection{The ``Risings, Transits, and Settings'' (RTS) Tab}
 \label{sec:gui:AstroCalc:RTS}

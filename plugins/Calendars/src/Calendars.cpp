@@ -23,6 +23,7 @@
 #include <QFont>
 #include "StelGuiItems.hpp"
 #include "StelApp.hpp"
+#include "StelVersion.hpp"
 #include "StelCore.hpp"
 #include "StelGui.hpp"
 #include "SkyGui.hpp"
@@ -92,7 +93,7 @@ StelPluginInfo CalendarsStelPluginInterface::getPluginInfo() const
 	info.authors = "Georg Zotti";
 	info.contact = STELLARIUM_DEV_URL;
 	info.description = N_("Calendars of the world");
-	info.version = CALENDARS_PLUGIN_VERSION;
+	info.version = PACKAGE_VERSION;
 	info.license = CALENDARS_PLUGIN_LICENSE;
 	return info;
 }

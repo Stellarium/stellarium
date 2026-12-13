@@ -44,6 +44,7 @@
 #include <QTextStream>
 #include <QMessageBox>
 
+#include "Alpaca/TelescopeClientAlpaca.hpp"
 #ifdef ENABLE_INDI
 	#include "INDI/TelescopeClientINDI.hpp"
 #endif
@@ -110,6 +111,9 @@ TelescopeClient* TelescopeClient::create(const QString& url, int slot)
 	else if (type == "TelescopeServerFs2")
 	{
 		newTelescope = new TelescopeClientDirectFs2(name, params, eq, slot);
+	else if (type == "Alpaca")
+	{
+		newTelescope = new TelescopeClientAlpaca(name, params, eq, slot);
 	}
 	#ifdef ENABLE_INDI
 	else if (type == "INDI")

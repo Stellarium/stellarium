@@ -787,6 +787,115 @@ void TestComputations::testInterpolation()
 		 qPrintable(QString("Interpol5 returned %1, not %2").arg(QString::number(i5, 'g', 7).arg(QString::number(res5, 'g', 7)))));
 }
 
+//! Width of a rendered line in half-em columns, HTML markup is ignored.
+static int visibleColumns(const QString& line)
+{
+	int columns = 0;
+	bool inMarkup = false;
+	for (const QChar c : line)
+	{
+		if (inMarkup)
+		{
+			if (c == QLatin1Char('>'))
+				inMarkup = false;
+			continue;
+		}
+		if (c == QLatin1Char('<'))
+		{
+			inMarkup = true;
+			continue;
+		}
+		const ushort u = static_cast<ushort>(c.unicode());
+		columns += (u >= 0x2E80 && u <= 0xA4CF) ? 2 : 1;
+	}
+	return columns;
+}
+
+//! First character of @p line which is not part of an HTML tag.
+static QChar firstVisibleChar(const QString& line)
+{
+	bool inMarkup = false;
+	for (const QChar c : line)
+	{
+		if (inMarkup)
+		{
+			if (c == QLatin1Char('>'))
+				inMarkup = false;
+			continue;
+		}
+		if (c == QLatin1Char('<'))
+		{
+			inMarkup = true;
+			continue;
+		}
+		return c;
+	}
+	return QChar();
+}
+
+void TestComputations::testWrapText()
+{
+	const int limit = 52;
+
+	// Text of space-separated scripts must keep the historical line breaking.
+	QCOMPARE(StelUtils::wrapText(QStringLiteral("one two three four five six seven eight nine ten eleven twelve"), limit),
+	         QStringLiteral(" one two three four five six seven eight nine ten<br />eleven twelve"));
+	QCOMPARE(StelUtils::wrapText(QStringLiteral("The constellation is best visible in the evening sky during winter months"), limit),
+	         QStringLiteral(" The constellation is best visible in the evening<br />sky during winter months"));
+
+	// A token longer than the limit has always been emitted on a line of its own without being
+	// broken inside, even though it overflows. This is the historical behaviour of the function
+	// and it must stay that way for scripts which are written with spaces.
+	QCOMPARE(StelUtils::wrapText(QStringLiteral("abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuv"), limit),
+	         QStringLiteral("<br />abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuv"));
+
+	// Text which fits is not touched at all.
+	QCOMPARE(StelUtils::wrapText(QStringLiteral(u"北斗七星"), limit), QStringLiteral(u"北斗七星"));
+
+	// CJK text contains no spaces, so it must be broken between characters.
+	const QString zh = QStringLiteral(u"猎户座腰带处的三颗恒星。该名称与“al-Jawza北角”、“al-Jawza南角”等星名皆源自沙特阿拉伯西部地区，被红海渔民广泛使用。");
+	QCOMPARE(StelUtils::wrapText(zh, limit),
+	         QStringLiteral(u"猎户座腰带处的三颗恒星。该名称与“al-Jawza北角”、“al-<br />Jawza南角”等星名皆源自沙特阿拉伯西部地区，被红海渔民<br />广泛使用。"));
+
+	// HTML markup must survive line breaking.
+	const QString html = QStringLiteral(u"<p>猎户座是最容易辨认的星座之一，<em>腰带三星</em>几乎排成一条直线，冬季夜空中非常醒目。</p>");
+	const QString wrapped = StelUtils::wrapText(html, limit);
+	QVERIFY2(wrapped.contains(QStringLiteral(u"<em>腰带三星</em>")), qPrintable(wrapped));
+	QVERIFY2(wrapped.startsWith(QStringLiteral("<p>")), qPrintable(wrapped));
+	QVERIFY2(wrapped.endsWith(QStringLiteral("</p>")), qPrintable(wrapped));
+
+	// Dashes and ellipses are written twice: the two marks must stay together and must not be
+	// moved to the beginning of a line. 25 ideographs take 50 columns, the narrow letter pushes
+	// the second mark of the pair across the line width.
+	QString filler;
+	for (int i = 0; i < 25; i++)
+		filler.append(QStringLiteral(u"星"));
+	for (const QString& pair : QStringList{QStringLiteral(u"——"), QStringLiteral(u"……")})
+	{
+		const QString pairWrapped = StelUtils::wrapText(filler + QStringLiteral("b") + pair + filler, limit);
+		QVERIFY2(pairWrapped.contains(QStringLiteral("b") + pair), qPrintable(pairWrapped));
+		QVERIFY2(!pairWrapped.contains(QStringLiteral("<br />") + pair), qPrintable(pairWrapped));
+	}
+
+	// Characters outside the BMP (emoji, rare ideographs) are stored as a surrogate pair and must
+	// not be torn apart by a line break either.
+	{
+		const QString astral = QString(QChar(0xD83D)) + QChar(0xDE00); // U+1F600, two code units
+		const QString astralWrapped = StelUtils::wrapText(filler + QStringLiteral("b") + astral + filler, limit);
+		QVERIFY2(astralWrapped.contains(QStringLiteral("b") + astral), qPrintable(astralWrapped));
+	}
+
+	// No line may be much wider than the limit and no line may start with punctuation.
+	const QStringList lines = wrapped.split(QStringLiteral("<br />"));
+	QVERIFY2(lines.size() > 1, qPrintable(wrapped));
+	for (const QString& line : lines)
+	{
+		QVERIFY2(visibleColumns(line) <= limit + 2,
+		         qPrintable(QStringLiteral("%1 columns in %2").arg(visibleColumns(line)).arg(line)));
+		QVERIFY2(!QStringLiteral(u"。，、；：？！）").contains(firstVisibleChar(line)), qPrintable(line));
+	}
+}
+
 void TestComputations::testIsWithin()
 {
 	int a = 1, b = 5, c = 8;
@@ -804,4 +913,130 @@ void TestComputations::testIsWithin()
 		.arg(QString::number(k,'f',3), QString::number(i,'f',3), QString::number(j,'f',3))));
 	QVERIFY2( StelUtils::isWithin(j, j, k), qPrintable(QString("%1 in [%2, %3]")
 		.arg(QString::number(j,'f',3), QString::number(j,'f',3), QString::number(k,'f',3))));
+}
+
+namespace
+{
+//! Check StelUtils::findSameSkyPosition() on a synthetic sky: the object's hour angle grows linearly
+//! (one turn every periodDays, backwards if periodDays < 0) and its declination follows decAt().
+//! The object then returns to the target's hour angle exactly at tRef + k*|periodDays|, and its distance from
+//! the target there is |dec - decRef|, which gives the expected result independently of the search.
+//! The matches found are returned in @p found.
+void checkSameSkyPosition(double periodDays, const std::function<double(double)>& decAt,
+			  double tRef, double startJD, double endJD, double tolerance, QList<double>& found)
+{
+	int calls = 0;
+	auto directionAt = [&](double t) {
+		++calls;
+		const double hourAngle = 2.*M_PI * t / periodDays;
+		Vec3d v;
+		StelUtils::spheToRect(-hourAngle, decAt(t), v); // longitude in this frame is minus the hour angle
+		return v;
+	};
+	found = StelUtils::findSameSkyPosition(directionAt, directionAt(tRef), startJD, endJD, tolerance);
+
+	const double period = std::fabs(periodDays);
+	// A match must be within ~9 s of the exact crossing: much looser than the search's own convergence
+	// (1e-6 day), much tighter than the time between crossings.
+	const double matchTimeTolerance = 1e-4; // days
+	// Margin for rounding when comparing a separation with the tolerance (~0.2 arcsec)
+	const double angleMargin = 1e-6; // radians
+	auto isFound = [&found, matchTimeTolerance](double t) {
+		for (const double jd : found)
+			if (std::fabs(jd - t) < matchTimeTolerance)
+				return true;
+		return false;
+	};
+	int expectedCount = 0;
+	for (double t = tRef + std::ceil((startJD - tRef) / period) * period; t <= endJD; t += period)
+	{
+		const double separation = std::fabs(decAt(t) - decAt(tRef));
+		if (separation <= tolerance - angleMargin)
+		{
+			expectedCount++;
+			QVERIFY2(isFound(t), qPrintable(QString("missing match at t=%1 (separation %2 deg)").arg(t, 0, 'f', 5).arg(separation * M_180_PI)));
+		}
+	}
+	for (const double jd : found)
+	{
+		const double k = std::round((jd - tRef) / period);
+		QVERIFY2(std::fabs(jd - (tRef + k * period)) < matchTimeTolerance, qPrintable(QString("t=%1 is not at the target's hour angle").arg(jd, 0, 'f', 5)));
+		QVERIFY2(std::fabs(decAt(jd) - decAt(tRef)) <= tolerance + angleMargin, qPrintable(QString("t=%1 is outside the tolerance").arg(jd, 0, 'f', 5)));
+	}
+	QVERIFY2(found.size() >= expectedCount, qPrintable(QString("%1 matches found, %2 expected").arg(found.size()).arg(expectedCount)));
+	// Efficiency: one period after a crossing is already close to the next one, so each diurnal cycle takes
+	// 1-2 evaluations (1.0-1.1 in these cases). The bound of 6 leaves a margin and still fails for a search
+	// that samples the interval in small steps (hundreds of evaluations per cycle).
+	const double cycles = (endJD - startJD) / period + 2.;
+	QVERIFY2(calls <= 6 * cycles, qPrintable(QString("%1 evaluations for %2 cycles").arg(calls).arg(cycles, 0, 'f', 1)));
+}
+}
+
+void TestComputations::testFindSameSkyPosition()
+{
+	const double tolerance = 0.5 * M_PI_180;
+	QList<double> found;
+
+	// Sun-like: one turn per day, declination over a year. Searching the year before the reference moment
+	// finds matches near it and near its mirror date on the other side of the solstice.
+	// Declination: obliquity 23.44 deg, March equinox on day 80, tropical year 365.2422 days.
+	// tRef is ~12 August of the second year, as in the eclipse example of issue #4952.
+	auto sunDec = [](double t) { return 23.44 * M_PI_180 * std::sin(2.*M_PI * (t - 80.) / 365.2422); };
+	const double tRef = 589.81;
+	checkSameSkyPosition(1., sunDec, tRef, tRef - 365.25, tRef + 1., tolerance, found);
+	const QList<double> sunMatches = found;
+	QVERIFY(std::any_of(sunMatches.cbegin(), sunMatches.cend(), [&](double t) { return std::fabs(t - tRef) < 1e-4; })); // the reference moment itself
+	QVERIFY(std::any_of(sunMatches.cbegin(), sunMatches.cend(), [&](double t) { return tRef - t > 30.; })); // the mirror date
+	// Start time where the measured rate straddles the +-180 degree wrap (half a turn from the target's hour angle)
+	checkSameSkyPosition(1., sunDec, tRef, tRef - 29.5025, tRef + 1., tolerance, found);
+
+	// Moon-like: returns to the same hour angle every ~1.035 days (synodic month 29.530589 days);
+	// declination up to 28.5 deg, period of a draconic month (27.2122 days)
+	const double lunarDay = 1. / (1. - 1. / 29.530589);
+	auto moonDec = [](double t) { return 28.5 * M_PI_180 * std::sin(2.*M_PI * t / 27.2122); };
+	checkSameSkyPosition(lunarDay, moonDec, 1000.37, 900., 1100., 1. * M_PI_180, found);
+
+	// Planet with retrograde rotation (hour angle decreasing), e.g. an observer on Venus
+	auto slowDec = [](double t) { return 0.3 * std::sin(2.*M_PI * t / 1000.); };
+	checkSameSkyPosition(-116.75, slowDec, 3000., 0., 6000., 2. * M_PI_180, found);
+	// Short cycle (e.g. a planet seen from Mercury): no crossing may be skipped
+	checkSameSkyPosition(58.65, slowDec, 3000., 0., 2000., 2. * M_PI_180, found);
+
+	// Empty interval
+	QVERIFY(StelUtils::findSameSkyPosition([](double) { return Vec3d(1., 0., 0.); }, Vec3d(1., 0., 0.), 10., 5., tolerance).isEmpty());
+}
+
+void TestComputations::testFindSamplesAfterLocalMinima()
+{
+	// Sun-Moon distance, smallest at each new Moon. At the first one the Moon passes 0.12 deg from the Sun, as in the
+	// solar eclipse of 703-03-22 (issue #5228), and a sample falls half a day before it. Over a 13-month search,
+	// AstroCalc samples every 10 days.
+	const double synodicMonth = 29.530589; // days
+	const double firstNewMoon = 20.5;
+	const double minimumDistance = 0.12 * M_PI_180;
+	auto distanceAt = [&](double t) {
+		return std::acos(std::cos(2.*M_PI * (t - firstNewMoon) / synodicMonth) * std::cos(minimumDistance));
+	};
+	const double startJD = 0.;
+	const double stopJD = 13 * 30.4375;
+	const double step = 10.;
+
+	QList<double> newMoons;
+	for (double t = firstNewMoon; t <= stopJD; t += synodicMonth)
+		newMoons.append(t);
+
+	const QList<double> samples = StelUtils::findSamplesAfterLocalMinima(distanceAt, startJD, stopJD, step);
+	QCOMPARE(samples.size(), newMoons.size());
+	for (int i = 0; i < newMoons.size(); i++)
+	{
+		// Each new Moon lies within the two steps before its sample
+		const double lag = samples.at(i) - newMoons.at(i);
+		QVERIFY2(lag > 0. && lag < 2. * step,
+			 qPrintable(QString("new Moon at %1 d, sample at %2 d").arg(newMoons.at(i)).arg(samples.at(i))));
+	}
+
+	// No minimum in a monotonic function, in an empty interval, or without a step
+	QVERIFY(StelUtils::findSamplesAfterLocalMinima([](double t) { return t; }, startJD, stopJD, step).isEmpty());
+	QVERIFY(StelUtils::findSamplesAfterLocalMinima(distanceAt, 10., 5., step).isEmpty());
+	QVERIFY(StelUtils::findSamplesAfterLocalMinima(distanceAt, startJD, stopJD, 0.).isEmpty());
 }

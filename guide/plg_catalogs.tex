@@ -25,7 +25,7 @@ times. For example, set date and time to 30 August 1975, look at the constellati
 \emph{Nova Cygni 1975}\footnote{\url{https://en.wikipedia.org/wiki/V1500_Cygni}} (Fig.~\ref{fig:NovaCygni1975}).
 
 
-\subsection{Section \big[Novae\big] in config.ini file}
+\subsection{Section \configsectionname{Novae} in config.ini file}
 %\label{sec:plugins:BrightNovae:configuration}
 
 You can edit \file{config.ini} file by yourself for changes of the
@@ -92,6 +92,7 @@ magnitudes from the maximum value, where $N$ is 2, 3, 6 and 9. If a
 nova has no values for decay of magnitude then this plugin will use
 generalized values for it.
 
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \newpage
 
 \section{Historical Supernovae Plugin}
@@ -204,7 +205,7 @@ While Type~I supernovae show a peak and slow but steady decay, Type~II supernova
 
 In both images for light curves the maximum brightness is marked as day 0.
 
-\subsection{Section \big[Supernovae\big] in config.ini file}
+\subsection{Section \configsectionname{Supernovae} in config.ini file}
 %\label{sec:plugins:HistoricalSupernovae:configuration}
 
 You can edit \file{config.ini} file by yourself for changes of the
@@ -252,6 +253,7 @@ To add a new nova, open a new line after line 5 and paste the following, note co
 },
 \end{configfile}
 
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \newpage
 
 \section{Exoplanets Plugin}
@@ -592,7 +594,7 @@ In December 2015\footnote{%
 All names with asterix mark (*) are modified based on the original proposals, to be consistent with the IAU rules.
 
 %\newpage
-\subsection{Section \big[Exoplanets\big] in config.ini file}
+\subsection{Section \configsectionname{Exoplanets} in config.ini file}
 %\label{sec:plugins:Exoplanets:configuration}
 
 You can edit \file{config.ini} file to change the
@@ -716,7 +718,7 @@ To add a new exoplanet system, open a new line after line 5 and paste the follow
 },
 \end{configfile}
 
-
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \newpage
 
 \section{Pulsars Plugin}
@@ -739,7 +741,7 @@ find a pulsar (\key{F3}) by its designation (e.g., \emph{PSR
 
 
 
-\subsection{Section \big[Pulsars\big] in config.ini file}
+\subsection{Section \configsectionname{Pulsars} in config.ini file}
 %\label{sec:plugins:Pulsars:configuration}
 
 \begin{tabularx}{\textwidth}{l|l|X}\toprule
@@ -808,6 +810,8 @@ To add a new pulsar, open a new line after line 5 and paste the following, note 
 },
 \end{configfile}
 
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 \newpage
 \section{Quasars Plugin}
 \label{sec:plugins:Quasars}
@@ -830,7 +834,7 @@ If enabled (see section~\ref{sec:Plugins:EnablingPlugins}), use the
 quasars. The GUI allows a few configuration options.  You can also
 find a quasar (\key{F3}) by its designation (e.g., \emph{3C 273}).
 
-\subsection{Section \big[Quasars\big] in config.ini file}
+\subsection{Section \configsectionname{Quasars} in config.ini file}
 %\label{sec:plugins:Quasars:configuration}
 
 \begin{tabularx}{\textwidth}{l|l|X}\toprule
@@ -895,6 +899,7 @@ they are important!):
 \end{configfile}
 
 
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \newpage
 
@@ -971,7 +976,7 @@ than usual.
 The \indexterm{solar longitude} (equinox J2000) gives the position of the Earth on its orbit.
 It is a more appropriate information on a meteor shower than the date.
 
-\subsection{Section \big[MeteorShowers\big] in config.ini file}
+\subsection{Section \configsectionname{MeteorShowers} in config.ini file}
 %\label{sec:plugins:MeteorShowers:configuration}
 
 You can edit \file{config.ini} file by yourself for changes of the
@@ -1105,6 +1110,7 @@ You can get more info about meteor showers here:
 This plugin was initially created as project of ESA Summer of Code in Space 2013\footnote{\url{http://sophia.estec.esa.int/socis2013/?q=about}}.
 
 
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \newpage
 
 \section{Navigational Stars Plugin}
@@ -1162,7 +1168,7 @@ you can see times of sunrise and sunset, twilights, moonrise and moonset.
   no longer any discernible atmospheric scattering of sunlight, so the time after astronomical twilight is basically night.
 \end{description}
 
-\subsection{Section \big[NavigationalStars\big] in config.ini file}
+\subsection{Section \configsectionname{NavigationalStars} in config.ini file}
 %\label{sec:plugins:NavigationalStars:configuration}
 
 You can edit \file{config.ini} file by yourself for changes of the
@@ -1183,7 +1189,7 @@ current\_ns\_set            & string & Current set of navigational stars. Possib
 \bottomrule
 \end{tabularx}
 
-
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \newpage
 \section{Satellites Plugin}
 \label{sec:plugins:Satellites}
@@ -1199,7 +1205,10 @@ file URLs.
 To calculate satellite positions, the plugin uses an implementation of
 the SGP4/SDP4 algorithms (J.L. Canales' \program{gsat} library), using
 as its input data in NORAD's two-line element set
-(\indexterm[TLE, two-line element]{TLE}\footnote{TLE: \url{https://en.wikipedia.org/wiki/Two-line_element_set}})
+(\indexterm[TLE, two-line element]{TLE}\footnote{TLE: \url{https://en.wikipedia.org/wiki/Two-line_element_set}. 
+Actually, in 2026 the traditional TLE file format had to be declared obsolete because the string space for the COSPAR ID was exhausted. 
+While a new XML-based format has been introduced, for the time being smaller CSV files (comma-separated values) are used. 
+See also important note in \ref{sec:plugins:Satellites:Sources}})
 format. Lists with TLEs for hundreds of satellites are available
 online and are regularly updated. The plugin downloads the lists
 prepared by \url{https://celestrak.org} to keep itself up-to-date, but the users can
@@ -1452,6 +1461,7 @@ Anthony Mallama's formula\footnote{\url{http://www.satobs.org/seesat/Aug-2020/00
 for other satellites.
 
 \subsection{Sources for TLE data}
+\label{sec:plugins:Satellites:Sources}
 
 TLE sets have to be accessed online. Occasionally the source path changes, and configurations set up with previous versions may no longer be available. 
 Use the bottom right button in the Sources tab (Figure~\ref{fig:plugins:Satellites:Configuration:Sources}) to restore the installation defaults. 
@@ -1469,6 +1479,18 @@ Use the bottom right button in the Sources tab (Figure~\ref{fig:plugins:Satellit
 \item[Space Track]\footnote{\url{https://www.space-track.org/}} the definitive source, requires sign-up, operated by
   United States Department of Defense
 \end{description}
+
+\noindent
+\colorbox{light-gray}{\fbox{\parbox[t]{0.975\linewidth}{
+\begin{center}IMPORTANT!\end{center}
+
+In 2026, Celestrak operators had to implement some restrictions to lower their download traffic\footnotemark. Elements are updated every 2 hours,
+and accessing their sites for updating in smaller intervals can lead to access restrictions. If you see a warning panel on screen, 
+do not just click it away and press ``Update now'' again. Wait two hours to remain on the safe side. \\
+}}}
+\footnotetext{See \url{https://celestrak.org/NORAD/documentation/gp-data-formats.php}}
+
+
 
 %\subsection{Iridium Flares prediction?}
 %\label{sec:plugins:Satellites:IridiumFlares}

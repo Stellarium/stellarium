@@ -1021,19 +1021,20 @@ void StelMainScriptAPI::waitForKeypress(const QString message)
 	StelScriptMgr* scriptMgr = &StelApp::getInstance().getScriptMgr();
 	LabelMgr* labelMgr = GETSTELMODULE(LabelMgr);
 	int labelId;
+	const bool mustShowContinueMessage = scriptMgr->getFlagShowContinueMessage();
 
 	QCoreApplication::processEvents();
 	QEventLoop* loop = scriptMgr->getWaitEventLoop();
 	KeypressFilter filter(loop);
 	qApp->installEventFilter(&filter);
-	if (scriptMgr->getFlagShowContinueMessage())
+	if (mustShowContinueMessage)
 		labelId = labelMgr->labelScreen(message, 30, 30, true, 20, "#ffffff", false, 0);
 
 	if( loop->exec() != 0 )
 	{
 		emit requestExit();
 	}
-	if (scriptMgr->getFlagShowContinueMessage())
+	if (mustShowContinueMessage)
 		labelMgr->deleteLabel(labelId);
 	qApp->removeEventFilter(&filter);
 }
@@ -1597,15 +1598,34 @@ void StelMainScriptAPI::goHome()
 	emit requestSetHomePosition();
 }
 
+double StelMainScriptAPI::getLightPollutionLuminance()
+{
+	return StelApp::getInstance().getCore()->getSkyDrawer()->getLightPollutionLuminance();
+}
+
+void StelMainScriptAPI::setLightPollutionLuminance(double luminance)
+{
+	StelApp::getInstance().getCore()->getSkyDrawer()->setLightPollutionLuminance(luminance);
+}
+
+int StelMainScriptAPI::luminanceToBortleScaleIndex(float luminance)
+{
+	return StelCore::luminanceToBortleScaleIndex(luminance);
+}
+
+float StelMainScriptAPI::bortleScaleIndexToLuminance(int index)
+{
+	return StelCore::bortleScaleIndexToLuminance(index);
+}
+
 int StelMainScriptAPI::getBortleScaleIndex()
 {
-	return StelApp::getInstance().getCore()->getSkyDrawer()->getBortleScaleIndex();
+	return luminanceToBortleScaleIndex(getLightPollutionLuminance());
 }
 
 void StelMainScriptAPI::setBortleScaleIndex(int index)
 {
-	const auto lum = StelCore::bortleScaleIndexToLuminance(index);
-	StelApp::getInstance().getCore()->getSkyDrawer()->setLightPollutionLuminance(lum);
+	setLightPollutionLuminance(bortleScaleIndexToLuminance(index));
 }
 
 double StelMainScriptAPI::refraction(double altitude, bool apparent)

@@ -18,6 +18,7 @@
  */
 
 #include "SyncMessages.hpp"
+#include "StelVersion.hpp"
 
 using namespace SyncProtocol;
 

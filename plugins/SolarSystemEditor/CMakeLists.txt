@@ -1,9 +1,6 @@
 # This is the cmake config file for the Solar System Editor plugin
-# Further: Use program version number
-SET(SOLARSYSTEMEDITOR_VERSION "${VERSION}")
-
-ADD_DEFINITIONS(-DSOLARSYSTEMEDITOR_PLUGIN_VERSION="${SOLARSYSTEMEDITOR_VERSION}")
 ADD_DEFINITIONS(-DSOLARSYSTEMEDITOR_PLUGIN_LICENSE="GNU GPLv2 or later")
+# This plugin uses PACKAGE_VERSION from StelVersion.hpp, so no define for plugin version.
 
 ADD_SUBDIRECTORY( src )
 

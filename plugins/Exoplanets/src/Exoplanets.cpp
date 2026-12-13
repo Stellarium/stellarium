@@ -30,6 +30,7 @@
 #include "StelJsonParser.hpp"
 #include "StelFileMgr.hpp"
 #include "StelUtils.hpp"
+#include "StelVersion.hpp"
 #include "StelTranslator.hpp"
 #include "StarMgr.hpp"
 #include "LabelMgr.hpp"
@@ -78,7 +79,7 @@ StelPluginInfo ExoplanetsStelPluginInterface::getPluginInfo() const
 	info.authors = "Alexander Wolf";
 	info.contact = STELLARIUM_DEV_URL;
 	info.description = N_("This plugin plots the position of stars with exoplanets. Exoplanets data is derived from the 'Extrasolar Planets Encyclopaedia' at exoplanet.eu");
-	info.version = EXOPLANETS_PLUGIN_VERSION;
+	info.version = PACKAGE_VERSION;
 	info.license = EXOPLANETS_PLUGIN_LICENSE;
 	return info;
 }

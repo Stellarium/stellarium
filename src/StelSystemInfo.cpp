@@ -33,6 +33,46 @@
 #include <comdef.h>
 #include <string>
 #pragma comment(lib, "wbemuuid.lib")
+#include <dxgi.h>
+#pragma comment(lib, "dxgi.lib")
+#include <QString>
+
+uint64_t getRegistryGpuVramMB(const QString& targetGpuName)
+{
+    const wchar_t* classPath = L"SYSTEM\\CurrentControlSet\\Control\\Class\\{4d36e968-e325-11ce-bfc1-08002be10318}";
+    HKEY hClassKey = nullptr;
+    if (RegOpenKeyExW(HKEY_LOCAL_MACHINE, classPath, 0, KEY_READ, &hClassKey) != ERROR_SUCCESS)
+        return 0;
+
+    uint64_t vramBytes = 0;
+    wchar_t subKeyName[16];
+    for (DWORD i = 0; ; ++i)
+    {
+        DWORD nameLen = _countof(subKeyName);
+        if (RegEnumKeyExW(hClassKey, i, subKeyName, &nameLen, nullptr, nullptr, nullptr, nullptr) != ERROR_SUCCESS)
+            break;
+
+        // Adapter subkeys are 4-digit numbers like "0000", "0001"
+        if (!iswdigit(subKeyName[0]))
+            continue;
+
+        wchar_t driverDesc[256] = {};
+        DWORD descSize = sizeof(driverDesc);
+        if (RegGetValueW(hClassKey, subKeyName, L"DriverDesc", RRF_RT_REG_SZ, nullptr, driverDesc, &descSize) == ERROR_SUCCESS)
+        {
+            if (targetGpuName.compare(QString::fromWCharArray(driverDesc), Qt::CaseInsensitive) == 0)
+            {
+                DWORD qwSize = sizeof(vramBytes);
+                // Note: Older drivers occasionally store this as REG_BINARY (8 bytes) instead of REG_QWORD
+                RegGetValueW(hClassKey, subKeyName, L"HardwareInformation.qwMemorySize",
+                             RRF_RT_REG_QWORD | RRF_RT_REG_BINARY, nullptr, &vramBytes, &qwSize);
+                break;
+            }
+        }
+    }
+    RegCloseKey(hClassKey);
+    return vramBytes / (1024ULL * 1024ULL);
+}
 #endif
 
 #ifdef Q_OS_LINUX
@@ -101,95 +141,160 @@ void printSystemInfo()
 #ifdef Q_OS_WIN
 	// Use WMI
 	// Idea and some code is catching from HWInfo project (MIT license)
-	IWbemLocator* locator = nullptr;
-	IWbemServices* service = nullptr;
-	IEnumWbemClassObject* enumerator = nullptr;
+	// COM handling rewritten with help of Gemini
 
-	auto res = CoInitializeSecurity(nullptr, -1, nullptr, nullptr, RPC_C_AUTHN_LEVEL_DEFAULT, RPC_C_IMP_LEVEL_IMPERSONATE, nullptr, EOAC_NONE, nullptr);
-	res &= CoInitializeEx(nullptr, COINIT_MULTITHREADED);
-	res &= CoCreateInstance(CLSID_WbemLocator, nullptr, CLSCTX_INPROC_SERVER, IID_IWbemLocator, (LPVOID*)&locator);
-	if (locator)
+	HRESULT hrInit = CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
+	if (FAILED(hrInit))
+		return;
+
+	// Only succeeds once per process; safe to call here since no other component calls it
+	CoInitializeSecurity(nullptr, -1, nullptr, nullptr,
+			     RPC_C_AUTHN_LEVEL_DEFAULT, RPC_C_IMP_LEVEL_IMPERSONATE,
+			     nullptr, EOAC_NONE, nullptr);
+
+	// Inner scope guarantees all COM objects and _bstr_t wrappers release BEFORE CoUninitialize()
 	{
-		res &= locator->ConnectServer(_bstr_t(L"ROOT\\CIMV2"), nullptr, nullptr, nullptr, 0, nullptr, nullptr, &service);
-		if (service)
+		// 1. CPU & RAM via WMI
+		IWbemLocator* locator = nullptr;
+		HRESULT hr = CoCreateInstance(CLSID_WbemLocator, nullptr, CLSCTX_INPROC_SERVER,
+					      IID_IWbemLocator, reinterpret_cast<void**>(&locator));
+		if (SUCCEEDED(hr) && locator)
 		{
-			res &= CoSetProxyBlanket(service, RPC_C_AUTHN_WINNT, RPC_C_AUTHZ_NONE, nullptr, RPC_C_AUTHN_LEVEL_CALL, RPC_C_IMP_LEVEL_IMPERSONATE, nullptr, EOAC_NONE);
-
-			VARIANT vt_prop;
-			HRESULT hr;
-			ULONG u_return = 0;
-			IWbemClassObject* obj = nullptr;
-
-			// CPU info
-			const std::wstring cpu_query(L"SELECT Name, NumberOfLogicalProcessors, MaxClockSpeed FROM Win32_Processor");
-			service->ExecQuery(bstr_t(L"WQL"), bstr_t(std::wstring(cpu_query.begin(), cpu_query.end()).c_str()), WBEM_FLAG_FORWARD_ONLY | WBEM_FLAG_RETURN_IMMEDIATELY, nullptr, &enumerator);
-			while (enumerator)
+			IWbemServices* service = nullptr;
+			hr = locator->ConnectServer(_bstr_t(L"ROOT\\CIMV2"), nullptr, nullptr, nullptr,
+						    0, nullptr, nullptr, &service);
+			if (SUCCEEDED(hr) && service)
 			{
-				enumerator->Next(WBEM_INFINITE, 1, &obj, &u_return);
-				if (!u_return)
-					break;
+				CoSetProxyBlanket(service, RPC_C_AUTHN_WINNT, RPC_C_AUTHZ_NONE, nullptr,
+						  RPC_C_AUTHN_LEVEL_CALL, RPC_C_IMP_LEVEL_IMPERSONATE, nullptr, EOAC_NONE);
 
-				hr = obj->Get(L"Name", 0, &vt_prop, nullptr, nullptr);
-				log(QString("CPU name: %1").arg(vt_prop.bstrVal));
+				// CPU info
+				IEnumWbemClassObject* enumerator = nullptr;
+				hr = service->ExecQuery(_bstr_t(L"WQL"),
+							_bstr_t(L"SELECT Name, NumberOfLogicalProcessors, MaxClockSpeed FROM Win32_Processor"),
+							WBEM_FLAG_FORWARD_ONLY | WBEM_FLAG_RETURN_IMMEDIATELY,
+							nullptr, &enumerator);
+				if (SUCCEEDED(hr) && enumerator)
+				{
+					IWbemClassObject* obj = nullptr;
+					ULONG u_return = 0;
+					while (SUCCEEDED(enumerator->Next(WBEM_INFINITE, 1, &obj, &u_return)) && u_return > 0)
+					{
+						VARIANT vt_prop;
+						VariantInit(&vt_prop);
 
-				hr = obj->Get(L"MaxClockSpeed", 0, &vt_prop, nullptr, nullptr);
-				log(QString("CPU maximum speed: %1 MHz").arg(vt_prop.uintVal));
+						if (SUCCEEDED(obj->Get(L"Name", 0, &vt_prop, nullptr, nullptr)) && vt_prop.vt == VT_BSTR && vt_prop.bstrVal)
+							log(QString("CPU name: %1").arg(QString::fromWCharArray(vt_prop.bstrVal).trimmed()));
+						VariantClear(&vt_prop);
 
-				hr = obj->Get(L"NumberOfLogicalProcessors", 0, &vt_prop, nullptr, nullptr);
-				log(QString("CPU logical cores: %1").arg(vt_prop.intVal));
+						if (SUCCEEDED(obj->Get(L"MaxClockSpeed", 0, &vt_prop, nullptr, nullptr)) && vt_prop.vt == VT_I4)
+							log(QString("CPU maximum speed: %1 MHz").arg(vt_prop.uintVal));
+						VariantClear(&vt_prop);
 
-				VariantClear(&vt_prop);
-				obj->Release();
+						if (SUCCEEDED(obj->Get(L"NumberOfLogicalProcessors", 0, &vt_prop, nullptr, nullptr)) && vt_prop.vt == VT_I4)
+							log(QString("CPU logical cores: %1").arg(vt_prop.intVal));
+						VariantClear(&vt_prop);
+
+						obj->Release();
+					}
+					enumerator->Release();
+					enumerator = nullptr;
+				}
+
+				// RAM info (WMI returns 64-bit uint64 Capacity as VT_BSTR)
+				hr = service->ExecQuery(_bstr_t(L"WQL"),
+							_bstr_t(L"SELECT Capacity FROM Win32_PhysicalMemory"),
+							WBEM_FLAG_FORWARD_ONLY | WBEM_FLAG_RETURN_IMMEDIATELY,
+							nullptr, &enumerator);
+				if (SUCCEEDED(hr) && enumerator)
+				{
+					uint64_t totalRAM = 0;
+					IWbemClassObject* obj = nullptr;
+					ULONG u_return = 0;
+					while (SUCCEEDED(enumerator->Next(WBEM_INFINITE, 1, &obj, &u_return)) && u_return > 0)
+					{
+						VARIANT vt_prop;
+						VariantInit(&vt_prop);
+
+						if (SUCCEEDED(obj->Get(L"Capacity", 0, &vt_prop, nullptr, nullptr)) && vt_prop.vt == VT_BSTR && vt_prop.bstrVal)
+							totalRAM += std::stoull(vt_prop.bstrVal);
+						VariantClear(&vt_prop);
+
+						obj->Release();
+					}
+					enumerator->Release();
+					enumerator = nullptr;
+					if (totalRAM > 0)
+						log(QString("Total physical memory: %1 MB").arg(totalRAM / (1024ULL * 1024ULL)));
+				}
+
+				service->Release();
 			}
+			locator->Release();
+		}
 
-			// RAM info
-			int64_t totalRAM = 0;
-			const std::wstring ram_query(L"SELECT Capacity FROM Win32_PhysicalMemory");
-			service->ExecQuery(bstr_t(L"WQL"), bstr_t(std::wstring(ram_query.begin(), ram_query.end()).c_str()), WBEM_FLAG_FORWARD_ONLY | WBEM_FLAG_RETURN_IMMEDIATELY, nullptr, &enumerator);
-			while (enumerator)
+		// 2. GPU, VRAM, Driver Version & Attached Displays via DXGI
+		IDXGIFactory1* dxgiFactory = nullptr;
+		if (SUCCEEDED(CreateDXGIFactory1(__uuidof(IDXGIFactory1), reinterpret_cast<void**>(&dxgiFactory))) && dxgiFactory)
+		{
+			IDXGIAdapter1* adapter = nullptr;
+			for (UINT i = 0; dxgiFactory->EnumAdapters1(i, &adapter) != DXGI_ERROR_NOT_FOUND; ++i)
 			{
-				enumerator->Next(WBEM_INFINITE, 1, &obj, &u_return);
-				if (!u_return)
-					break;
+				DXGI_ADAPTER_DESC1 desc;
+				if (SUCCEEDED(adapter->GetDesc1(&desc)) && !(desc.Flags & DXGI_ADAPTER_FLAG_SOFTWARE))
+				{
+					log(QString("GPU name: %1").arg(QString::fromWCharArray(desc.Description).trimmed()));
+					log(QString("GPU dedicated RAM: %1 MB").arg(desc.DedicatedVideoMemory / (1024ULL * 1024ULL)));
+					log(QString("GPU shared RAM: %1 MB").arg(desc.SharedSystemMemory / (1024ULL * 1024ULL)));
 
-				hr = obj->Get(L"Capacity", 0, &vt_prop, nullptr, nullptr);
-				totalRAM += std::stoll(vt_prop.bstrVal);
+					LARGE_INTEGER driverVer;
+					if (SUCCEEDED(adapter->CheckInterfaceSupport(__uuidof(IDXGIDevice), &driverVer)))
+					{
+						WORD w1 = HIWORD(driverVer.HighPart);
+						WORD w2 = LOWORD(driverVer.HighPart);
+						WORD w3 = HIWORD(driverVer.LowPart);
+						WORD w4 = LOWORD(driverVer.LowPart);
 
-				VariantClear(&vt_prop);
-				obj->Release();
+						QString rawVer = QString("%1.%2.%3.%4").arg(w1).arg(w2).arg(w3).arg(w4);
+						QString vendorHint;
+
+						if (desc.VendorId == 0x10DE) // NVIDIA: combine last 5 digits across w3 and w4
+						{
+							uint32_t nvVer = (static_cast<uint32_t>(w3) * 10000U + w4) % 100000U;
+							vendorHint = QString(" (NVIDIA %1.%2)").arg(nvVer / 100).arg(nvVer % 100, 2, 10, QChar('0'));
+						}
+						else if (desc.VendorId == 0x8086) // Intel: w3.w4 is the driver release
+						{
+							vendorHint = QString(" (Intel %1.%2)").arg(w3).arg(w4);
+						}
+
+						log(QString("GPU driver version: %1%2").arg(rawVer, vendorHint));
+					}
+
+					// Active monitors connected to this GPU
+					IDXGIOutput* output = nullptr;
+					for (UINT j = 0; adapter->EnumOutputs(j, &output) != DXGI_ERROR_NOT_FOUND; ++j)
+					{
+						DXGI_OUTPUT_DESC outDesc;
+						if (SUCCEEDED(output->GetDesc(&outDesc)) && outDesc.AttachedToDesktop)
+						{
+							int width = outDesc.DesktopCoordinates.right - outDesc.DesktopCoordinates.left;
+							int height = outDesc.DesktopCoordinates.bottom - outDesc.DesktopCoordinates.top;
+							if (width > 0 && height > 0)
+								log(QString("Current resolution: %1x%2").arg(width).arg(height));
+						}
+						output->Release();
+					}
+				}
+				adapter->Release();
 			}
-			log(QString("Total physical memory: %1 MB").arg(totalRAM/(1024<<10)));
-
-			// GPU info (Enabled only)
-			const std::wstring gpu_query(L"SELECT Name, AdapterRAM, CurrentHorizontalResolution, CurrentVerticalResolution FROM Win32_VideoController WHERE Status='OK'");
-			service->ExecQuery(bstr_t(L"WQL"), bstr_t(std::wstring(gpu_query.begin(), gpu_query.end()).c_str()), WBEM_FLAG_FORWARD_ONLY | WBEM_FLAG_RETURN_IMMEDIATELY, nullptr, &enumerator);
-			while (enumerator)
-			{
-				enumerator->Next(WBEM_INFINITE, 1, &obj, &u_return);
-				if (!u_return)
-					break;
-
-				hr = obj->Get(L"Name", 0, &vt_prop, nullptr, nullptr);
-				log(QString("GPU name: %1").arg(vt_prop.bstrVal));
-
-				hr = obj->Get(L"AdapterRAM", 0, &vt_prop, nullptr, nullptr);
-				log(QString("GPU RAM: %1 MB").arg(vt_prop.ullVal/(1024<<10)));
-
-				hr = obj->Get(L"CurrentHorizontalResolution", 0, &vt_prop, nullptr, nullptr);
-				int currHRes = vt_prop.intVal;
-				hr = obj->Get(L"CurrentVerticalResolution", 0, &vt_prop, nullptr, nullptr);
-				int currVRes = vt_prop.intVal;
-				log(QString("Current resolution: %1x%2").arg(currHRes).arg(currVRes));
-
-				VariantClear(&vt_prop);
-				obj->Release();
-			}
+			dxgiFactory->Release();
 		}
 	}
 
-	if (locator) locator->Release();
-	if (service) service->Release();
-	CoUninitialize();
+	if (SUCCEEDED(hrInit))
+		CoUninitialize();
+
 #endif
 
 #ifdef Q_OS_MACOS
@@ -249,7 +354,7 @@ void printSystemInfo()
 	{
 		cpuOK = true;
 		bool readCpuModel = true;
-		#if defined(__powerpc__) || defined(__powerpc64__)
+		#if defined(__powerpc__) || defined(__powerpc64__) || defined(__e2k__)
 		bool readClock = true;
 		#endif
 		while(!infoFile.peek(1).isEmpty())
@@ -282,6 +387,14 @@ void printSystemInfo()
 			{
 				vendor = line.split(":").last().trimmed();
 				readVendorId = true;
+			}
+			#endif
+			#if defined(__e2k__)
+			if (line.startsWith("cpu MHz", Qt::CaseInsensitive) && readClock)
+			{
+				double frequency = line.split(":").last().trimmed().toDouble();
+				freq = QString("%1 MHz").arg(QString::number(qRound(frequency)));
+				readClock = false;
 			}
 			#endif
 			#if defined(__aarch64__) || defined(__arm__)

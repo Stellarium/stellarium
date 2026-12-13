@@ -11,7 +11,7 @@ After the  Spanish conquest many of the pre-hispanic Codexes where destroyed, th
 <p><img src="illustrations/edificios.png" width="321" height="156" /><br />
 <em>Astronomical building</em></p>
 
-Sadly, the Aztec astronomical knowledge in the remaining codexes is really small. The next image is one of the few that names some constellations and astronomical phenomena identified by the Aztec, it belong to the _Primeros Memoriales_ (first memorials), which is a colonial manuscript of the 16th century written by Fray Bernardino de Sahagun.
+Sadly, the Aztec astronomical knowledge in the remaining codexes is really small. The next image is one of the few that names some constellations and astronomical phenomena identified by the Aztec. It belong to the _Primeros Memoriales_ (first memorials), which is a colonial manuscript of the 16th century written by Fray Bernardino de Sahagun.
 
 <p align="center"><img src="illustrations/Primeros_Memoriales.png" width="399" height="351" /></p>
 

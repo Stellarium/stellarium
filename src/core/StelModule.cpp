@@ -20,6 +20,7 @@
 #include "StelModule.hpp"
 #include "StelApp.hpp"
 #include "StelActionMgr.hpp"
+#include "StelVersion.hpp"
 
 StelModule::StelModule()
 {
