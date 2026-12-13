@@ -21,6 +21,7 @@ max_jobs: 5
 environment:
   DL_CACHE: C:\dl-cache
   CPM_SOURCE_CACHE: C:\cpm-cache
+  AQT_CACHE: C:\aqt-cache
   QT6_VERSION: 6.12.1
   matrix:
   - BUILD_NAME: Win64 Qt6.12
@@ -40,8 +41,8 @@ environment:
     QT_BASEDIR: C:\Qt\5.12\msvc2017_64
     CMAKE_GENERATOR: Visual Studio 15 2017
     CMAKE_ARGS: -A x64 -DENABLE_XLSX=Off
-    cmakeURL: https://github.com/Kitware/CMake/releases/download/v3.18.6/cmake-3.18.6-win64-x64.zip
-    cmakeBaseName: cmake-3.18.6-win64-x64
+    cmakeURL: https://github.com/Kitware/CMake/releases/download/v3.30.5/cmake-3.30.5-windows-x86_64.zip
+    cmakeBaseName: cmake-3.30.5-windows-x86_64
     exiv2url: https://github.com/10110111/exiv2/releases/download/ver0.28.0-final/exiv2-0.28.0-2017msvc64.zip
     exiv2baseName: exiv2-0.28.0-2017msvc64
     # The Qt5.15 CI has issues around memory use in translation tools. 
@@ -82,8 +83,8 @@ before_build:
   # Install Qt 6.12.1 LTS + decoupled Qt WebEngine 6.140.0 extension via aqtinstall master. Also select only subset from base packages (no qtdoc, opengl32sw (a usable will be installed later)). Also, avoid install when already cached.  
   - if [%QT_VERSION_MAJOR%]==[6] if not exist %QT_BASEDIR%\bin\qmake.exe set PATH=C:\Python312-x64\Scripts;%PATH%
   - if [%QT_VERSION_MAJOR%]==[6] if not exist %QT_BASEDIR%\bin\qmake.exe C:\Python312-x64\python.exe -m pip install --disable-pip-version-check --no-warn-script-location --upgrade "git+https://github.com/miurahr/aqtinstall.git"
-  - if [%QT_ARCH%]==[win64_msvc2022_arm64_cross_compiled] if not exist %QT_HOSTDIR%\bin\qmlimportscanner.exe aqt install-qt windows desktop %QT6_VERSION% win64_msvc2022_64 -O C:\Qt --archives qtbase qtdeclarative qttools
-  - if [%QT_VERSION_MAJOR%]==[6] if not exist %QT_BASEDIR%\bin\qmake.exe aqt install-qt windows desktop %QT6_VERSION% %QT_ARCH% -O C:\Qt --archives qtbase qtdeclarative qtsvg qttools qttranslations -m qtcharts qtpositioning qtserialport qtmultimedia qtimageformats qtwebchannel qtspeech qtwebengine@6.140.0
+  - if [%QT_ARCH%]==[win64_msvc2022_arm64_cross_compiled] if not exist %QT_HOSTDIR%\bin\qmlimportscanner.exe aqt install-qt windows desktop %QT6_VERSION% win64_msvc2022_64 -O C:\Qt --keep --archives-dest %AQT_CACHE% --archives qtbase qtdeclarative qttools
+  - if [%QT_VERSION_MAJOR%]==[6] if not exist %QT_BASEDIR%\bin\qmake.exe aqt install-qt windows desktop %QT6_VERSION% %QT_ARCH% -O C:\Qt --keep --archives-dest %AQT_CACHE% --archives qtbase qtdeclarative qtsvg qttools qttranslations -m qtcharts qtpositioning qtserialport qtmultimedia qtimageformats qtwebchannel qtspeech qtwebengine@6.140.0
 
 
   - ps: $env:BITS=64
@@ -102,6 +103,9 @@ before_build:
   - ps: if($env:PUBLISH_BINARY -eq "true" -and $env:APPVEYOR_REPO_COMMIT_MESSAGE.contains('[signing]')) { $env:SIGNING = 'true' }
   - ps: if($env:SIGNING -eq "true") { $env:USE_EXTRA_EXE = 'false' }
 
+  # The [publish] trigger builds 2 installers, and current patch installer packs another huge qwebengine. Packing qwebengine two times takes too long. Prefer Publish1. 
+  - ps: if($env:APPVEYOR_REPO_COMMIT_MESSAGE -match '\[publish1\]') { $env:PUBLISH_BINARY = 'true'; $env:USE_EXTRA_EXE = 'false' }
+  - ps: if($env:APPVEYOR_REPO_COMMIT_MESSAGE -match '\[notest\]') { $env:SKIP_TESTS = 'true' }
   # This is a "quick cache warmup" that just downloads qt6.12 and cpm stuff to save several minutes. Use it after appveyor fails to build in 90 minutes.
   - ps: | 
       if($env:APPVEYOR_REPO_COMMIT_MESSAGE -match '\[cache\]') { 
@@ -149,14 +153,14 @@ before_build:
 #  parallel: true
 #  verbosity: minimal
 
-
 build_script:
   # .qm generation (lconvert) runs out of memory when it shares the machine with the parallel compile, so run it first, serially
   - if [%PUBLISH_BINARY%]==[true] cmake --build c:\stellarium\build --config %configuration% --target translations -- /m:1 /verbosity:minimal
   - if not [%CACHE_ONLY%]==[true] msbuild "c:\stellarium\build\Stellarium.sln" /m /verbosity:minimal /logger:"C:\Program Files\AppVeyor\BuildAgent\Appveyor.MSBuildLogger.dll"
 
 test_script:
-  - ps: if($env:CACHE_ONLY -ne "true" -and $env:PUBLISH_BINARY -eq "false" -and $env:BUILD_NAME.contains("Win")) { ctest --output-on-failure }
+  - ps: if($env:CACHE_ONLY -ne "true" -and $env:SKIP_TESTS -ne "true" -and $env:PUBLISH_BINARY -eq "false" -and $env:BUILD_NAME.contains("Win")) { ctest --output-on-failure }
+
 
 after_test:
   - if [%CACHE_ONLY%]==[true] exit 0
@@ -177,7 +181,7 @@ after_test:
   - ps: |
       if($env:USE_MESA -eq "true") {
         $mesaDll = "$env:DL_CACHE\opengl32sw-$env:PKGARCH.dll"
-        if(!(Test-Path $mesaDll)) { appveyor DownloadFile "https://github.com/Stellarium/stellarium-data/releases/download/mesa-win-20.1.8/opengl32sw-%PKGARCH%.dll" -FileName $mesaDll }
+        if(!(Test-Path $mesaDll)) { appveyor DownloadFile "https://github.com/Stellarium/stellarium-data/releases/download/mesa-win-20.1.8/opengl32sw-$env:PKGARCH.dll" -FileName $mesaDll }
         copy $mesaDll c:\stellarium-package\qtstuff\opengl32sw.dll
       }
   - ps: |
@@ -208,6 +212,7 @@ cache:
   #- C:\cpm-cache -> CMakeLists.txt, src/external/CMakeLists.txt
   # Until things have settled, do not void the cache here!
   - C:\cpm-cache
+  - C:\aqt-cache
 
 # deployment
 deploy:
