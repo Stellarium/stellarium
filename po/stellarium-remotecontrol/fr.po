@@ -16,7 +16,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: stellarium-remotecontrol\n"
 "Report-Msgid-Bugs-To: stellarium@googlegroups.com\n"
-"POT-Creation-Date: 2026-12-10 22:15+0700\n"
+"POT-Creation-Date: 2026-12-11 21:46+0700\n"
 "PO-Revision-Date: 2022-10-05 14:25+0000\n"
 "Last-Translator: Nicolas Martignoni, 2026\n"
 "Language-Team: French (https://app.transifex.com/stellarium/teams/80998/fr/)\n"
@@ -972,34 +972,34 @@ msgstr "Générateur de visites d'astérismes"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2370
 msgid "RAY HELPERS"
-msgstr ""
+msgstr "LIGNES GUIDES"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2377
 msgid "Ray Thick:"
-msgstr ""
+msgstr "Épaisseur des lignes guides :"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2394
 msgid "Ray Helpers Color"
-msgstr ""
+msgstr "Couleur des lignes guides :"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2477
 #: index.html:4784
 msgid "Lunar Mansions Tour Generator"
-msgstr ""
+msgstr "Générateur de visites des loges lunaires"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2540
 msgid "SCREEN LABELS"
-msgstr ""
+msgstr "TEXTE À L'ÉCRAN"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2544
 msgid "Show on Screen"
-msgstr ""
+msgstr "Afficher à l'écran"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2547
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2845
 #: index.html:2276
 msgid "Font Size:"
-msgstr ""
+msgstr "Corps de police :"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2554
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2580
@@ -1009,7 +1009,7 @@ msgstr "px"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2566
 msgid "LUNAR SYSTEM LINES"
-msgstr ""
+msgstr "LIGNES DU SYSTÈME LUNAIRE"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2570
 msgid "Show Lines"
@@ -1025,6 +1025,9 @@ msgid ""
 "Lunar mansions (also called lunar stations or lunar houses) are divisions of"
 " the Moon's path across the sky. Different cultures have different systems:"
 msgstr ""
+"Les loges lunaires (appelées aussi stations lunaires) sont des divisions du "
+"parcours de la Lune à travers le ciel. Diverses cultures célestes ont des "
+"systèmes différents :"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2609
 msgid "Arabic: 28 mansions (Manazil al-Qamar)"
@@ -1043,11 +1046,13 @@ msgid ""
 "Lines color can be customized above. Screen labels use a fixed color "
 "(#ffaa66) for readability."
 msgstr ""
+"Les couleurs des lignes peuvent être personnalisées ci-dessus. Les textes à "
+"l'écran utilisent une couleur fixée (#ffaa66) pour une bonne visibilité."
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2692
 #: index.html:4813
 msgid "Stars Tour Generator"
-msgstr ""
+msgstr "Générateur de visites d'étoiles"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2767
 msgid "STAR APPEARANCE"
@@ -1055,11 +1060,11 @@ msgstr ""
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2772
 msgid "Absolute Scale:"
-msgstr ""
+msgstr "Échelle absolue :"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2781
 msgid "Relative Scale:"
-msgstr ""
+msgstr "Échelle relative :"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2792
 msgid "Twinkle"
@@ -1067,7 +1072,7 @@ msgstr "Scintillement"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2795
 msgid "Amount:"
-msgstr ""
+msgstr "Nombre :"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2806
 msgid "Spiky Stars"
@@ -1901,7 +1906,7 @@ msgid "Kill to Line End"
 msgstr "Effacer fin de la ligne"
 
 #: index.html:1637 tablet7in.html:1898
-msgid "Copy Curret Line"
+msgid "Copy Current Line"
 msgstr "Copier ligne actuelle"
 
 #: index.html:1638 tablet7in.html:1899
@@ -1994,111 +1999,111 @@ msgstr "Paramètres"
 
 #: index.html:1815 tablet7in.html:2049
 msgid "What do you want to do?"
-msgstr ""
+msgstr "Que voulez-vous faire ?"
 
 #: index.html:1821 tablet7in.html:2055
 msgid "Select action"
-msgstr ""
+msgstr "Sélectionner une action"
 
 #: index.html:1828 tablet7in.html:2062
 msgid "Enter parameters"
-msgstr ""
+msgstr "Saisir les paramètres"
 
 #: index.html:1831 tablet7in.html:2065
 msgid "Generate Code"
-msgstr ""
+msgstr "Générer le code"
 
 #: index.html:1836 tablet7in.html:2070
 msgid "Generated Code"
-msgstr ""
+msgstr "Code généré"
 
 #: index.html:1850 tablet7in.html:2084
 msgid "Send to Stellarium"
-msgstr ""
+msgstr "Envoyer à Stellarium"
 
 #: index.html:1851 tablet7in.html:2085
 msgid "Insert in Editor"
-msgstr ""
+msgstr "Insérer dans l'éditeur"
 
 #: index.html:1863 tablet7in.html:2097
 msgid "Quick Examples"
-msgstr ""
+msgstr "Exemples rapides"
 
 #: index.html:1865 tablet7in.html:2099
 msgid "View the Moon"
-msgstr ""
+msgstr "Afficher la Lune"
 
 #: index.html:1866 tablet7in.html:2100
 msgid "Observe from Cairo, Egypt"
-msgstr ""
+msgstr "Observer depuis Le Caire, Égypte"
 
 #: index.html:1867 tablet7in.html:2101
 msgid "Center View on Jupiter"
-msgstr ""
+msgstr "Centrer la vue sur Jupiter"
 
 #: index.html:1868 tablet7in.html:2102
 msgid "Speed Up Time (1h/sec)"
-msgstr ""
+msgstr "Accélérer le temps (1h/sec)"
 
 #: index.html:1869 tablet7in.html:2103
 msgid "Toggle Equatorial Grid"
-msgstr ""
+msgstr "Afficher/cacher grille équatoriale"
 
 #: index.html:1870 tablet7in.html:2104
 msgid "Capture Screenshot"
-msgstr ""
+msgstr "Enregistrer une capture d'écran"
 
 #: index.html:1871 tablet7in.html:2105
 msgid "Toggle Atmosphere"
-msgstr ""
+msgstr "Afficher/cacher l'atmosphère"
 
 #: index.html:1872 tablet7in.html:2106
 msgid "Toggle Constellation Lines"
-msgstr ""
+msgstr "Afficher/cacher les lignes des constellations"
 
 #: index.html:1873 tablet7in.html:2107
 msgid "Zoom to Andromeda Galaxy"
-msgstr ""
+msgstr "Zoomer sur la Galaxie d'Andromède"
 
 #: index.html:1878 tablet7in.html:2112
 msgid "Recent Codes"
-msgstr ""
+msgstr "Code source récent"
 
 #: index.html:1880 tablet7in.html:2114
 msgid "No codes generated yet"
-msgstr ""
+msgstr "Pas encore de code source généré"
 
 #: index.html:1902 tablet7in.html:2136
 msgid "Select Type"
-msgstr ""
+msgstr "Sélectionner le type"
 
 #: index.html:1904 tablet7in.html:2138
 msgid "Select type"
-msgstr ""
+msgstr "Sélectionner le type"
 
 #: index.html:1906 tablet7in.html:2140
 msgid "Property"
-msgstr ""
+msgstr "Propriété"
 
 #: index.html:1916 tablet7in.html:2150
 msgid "Select an Action"
-msgstr ""
+msgstr "Sélectionner une action"
 
 #: index.html:1922 tablet7in.html:2156
 msgid "Select a Property"
-msgstr ""
+msgstr "Sélectionner une propriété"
 
 #: index.html:1933 tablet7in.html:2160
 msgid "Custom Label"
-msgstr ""
+msgstr "Texte personnalisé"
 
 #: index.html:1934
 msgid "Enter display name... Esc to clear"
-msgstr ""
+msgstr "Saisir un nom d'affichage… Esc pour effacer"
 
 #: index.html:1939 tablet7in.html:2172
 msgid "Preview"
-msgstr ""
+msgstr "Prévisualisation"
 
 #: index.html:1941 tablet7in.html:2174
 msgid "Select a category and item to see preview"
@@ -2106,55 +2111,56 @@ msgstr ""
 
 #: index.html:1947 tablet7in.html:2180
 msgid "Generated"
-msgstr ""
+msgstr "Généré"
 
 #: index.html:1953 tablet7in.html:2186
 msgid "Select an item to generate"
-msgstr ""
+msgstr "Sélectionner un élément à générer"
 
 #: index.html:1962 tablet7in.html:2195
 msgid "Add to My Buttons"
-msgstr ""
+msgstr "Ajouter à Mes boutons"
 
 #: index.html:1963 tablet7in.html:2196
 msgid "Add All Actions"
-msgstr ""
+msgstr "Ajouter toutes les actions"
 
 #: index.html:1964 tablet7in.html:2197
 msgid "Add All Properties"
-msgstr ""
+msgstr "Ajouter toutes les propriétés"
 
 #: index.html:1970 tablet7in.html:2203
 msgid "Add Category Actions"
-msgstr ""
+msgstr "Ajouter les actions de catégorie"
 
 #: index.html:1972 tablet7in.html:2205
 msgid "Add Category Properties"
-msgstr ""
+msgstr "Ajouter les propriétés de catégorie"
 
 #: index.html:1977 tablet7in.html:2210
 msgid "My Custom Buttons"
-msgstr ""
+msgstr "Mes boutons personnalisés"
 
 #: index.html:1982 tablet7in.html:2215
 msgid "No custom buttons yet. Add some from the generator above."
 msgstr ""
+"Aucun bouton personnalisé. Ajoutez-en à partir du générateur ci-dessus."
 
 #: index.html:1988 tablet7in.html:2221
 msgid "Clear All"
-msgstr ""
+msgstr "Tout effacer"
 
 #: index.html:2001 tablet7in.html:2234
 msgid "Services & Actions"
-msgstr ""
+msgstr "Services & actions"
 
 #: index.html:2002 tablet7in.html:2235
 msgid "Filter..."
-msgstr ""
+msgstr "Filtrer…"
 
 #: index.html:2005 tablet7in.html:2238
 msgid "Loading services..."
-msgstr ""
+msgstr "Chargement des services…"
 
 #: index.html:2015 tablet7in.html:2248
 msgid "Interactive Testing Environment for Stellarium Remote Control API"
@@ -2162,7 +2168,7 @@ msgstr ""
 
 #: index.html:2019 tablet7in.html:2252
 msgid "What is the API Explorer?"
-msgstr ""
+msgstr "Qu'est-ce que l'explorateur d'API ?"
 
 #: index.html:2181
 msgid "Generate tour scripts for any object type loaded by Stellarium"
