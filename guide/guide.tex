@@ -99,7 +99,14 @@
 
 \begin{document}
 \frontmatter
-\VerbatimFootnotes % Allow \verb|whatever| in footnotes 
+\ifhtlatex
+  % Keep TeX4ht's footnote links when FancyVerb enables verbatim footnote text.
+  \let\guideHtmlFootnote\footnote
+  \VerbatimFootnotes
+  \let\footnote\guideHtmlFootnote
+\else
+  \VerbatimFootnotes
+\fi
 
 %----------------------------------------------------------------------------------------
 %	TITLE PAGE
