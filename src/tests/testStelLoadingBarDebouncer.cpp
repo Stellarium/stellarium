@@ -22,6 +22,11 @@
 #include "StelLoadingBarDebouncer.hpp"
 #include "MultiLevelJsonBase.hpp"
 
+#include <QEventLoop>
+#include <QPointer>
+#include <QThread>
+#include <QTimer>
+
 QTEST_GUILESS_MAIN(TestStelLoadingBarDebouncer)
 
 namespace
@@ -33,9 +38,26 @@ public:
 	void draw(StelCore*, StelPainter&, float) override {}
 	//! Report the tiles in view and how many of them are not ready yet, as StelSkyImageTile::draw() does.
 	void setTiles(int tilesInView, int notReady) {updatePercent(tilesInView, notReady);}
+	//! Parse a JSON file in a thread, as when it was downloaded.
+	void parse(const QByteArray& json) {startJsonLoad(json);}
+	//! The number of keys of the map the layer was loaded from, or -1.
+	int loadedKeys = -1;
 protected:
-	void loadFromQVariantMap(const QVariantMap&) override {}
+	void loadFromQVariantMap(const QVariantMap& map) override {loadedKeys = static_cast<int>(map.size());}
 };
+
+//! A JSON file large enough to take a while to parse
+QByteArray largeJson()
+{
+	const int n = 1000000;
+	QByteArray json;
+	json.reserve(2*n + 16);
+	json += "{\"a\": [";
+	for (int i = 0; i < n; ++i)
+		json += "0,";
+	json += "0]}";
+	return json;
+}
 
 //! A layer and its debouncer, driven by a clock the test controls.
 //! No event loop runs, so the debouncer's own timer never fires: the test polls instead.
@@ -160,10 +182,10 @@ void TestStelLoadingBarDebouncer::barForStalledLoadsPastHalfway()
 	f.at(500);
 	f.at(1000);
 	QCOMPARE(f.shown.count(), 0);
-	// Then it stalls: the estimate grows with the time spent at 60%, and passes 2 s at 1.6 s: 40*1600/30 ms = 2133 ms
-	f.at(1500);
+	// Then it stalls at 60%: after 1 s without progress, its remaining time is unknown
+	f.at(1399);
 	QCOMPARE(f.shown.count(), 0);
-	f.at(1600);
+	f.at(1400);
 	QCOMPARE(f.shown.count(), 1);
 	QCOMPARE(f.shown.at(0).at(0).toInt(), 60);
 	f.progress(10000, 100);
@@ -346,6 +368,7 @@ void TestStelLoadingBarDebouncer::noBarWhileInactive()
 	QCOMPARE(f.shown.count(), 0);
 	f.at(5500);
 	QCOMPARE(f.shown.count(), 1);
+	QCOMPARE(f.shown.at(0).at(0).toInt(), 10);
 	// Hidden while the bar is shown: the bar goes away, and comes back only after a new delay
 	f.debouncer.setActive(false);
 	QCOMPARE(f.hidden.count(), 1);
@@ -361,4 +384,145 @@ void TestStelLoadingBarDebouncer::noBarWhileInactive()
 	f.at(8000);
 	QCOMPARE(f.shown.count(), 1);
 	QCOMPARE(f.hidden.count(), 1);
+}
+
+void TestStelLoadingBarDebouncer::barForLoadStalledNearTheEnd()
+{
+	Fixture f;
+	// 0% to 99% in 300 ms: the average speed says that the last 1% takes 3 ms
+	f.tiles(0, 100, 100);
+	f.progress(300, 99);
+	f.at(500);
+	QVERIFY(f.debouncer.estimateRemainingMs() >= 0);
+	QVERIFY(f.debouncer.estimateRemainingMs() < 10);
+	f.at(1299);
+	QCOMPARE(f.shown.count(), 0);
+	// But nothing more comes: 1 s after the last progress, the load counts as stalled
+	f.at(1300);
+	QCOMPARE(f.debouncer.estimateRemainingMs(), -1);
+	QCOMPARE(f.shown.count(), 1);
+	QCOMPARE(f.shown.at(0).at(0).toInt(), 99);
+	f.progress(60000, 100);
+	QCOMPARE(f.hidden.count(), 1);
+}
+
+void TestStelLoadingBarDebouncer::noStallWhileProgressing()
+{
+	Fixture f;
+	// Slower near the end, but still progressing, and about to finish: no bar
+	f.progress(0, 0);
+	f.progress(400, 50);
+	f.at(1000);
+	f.progress(1300, 60);
+	f.at(2200);
+	QVERIFY(f.debouncer.estimateRemainingMs() > 0);
+	QVERIFY(f.debouncer.estimateRemainingMs() <= StelLoadingBarDebouncer::MinRemainingMs);
+	f.progress(2250, 80);
+	f.progress(2500, 100);
+	QCOMPARE(f.shown.count(), 0);
+	// More tiles came into view: the remaining time is estimated from the lower percentage,
+	// (100-80)*400/(80-10) ms = 114 ms, so a load that quickly recovers shows no bar
+	f.progress(10000, 90);
+	f.progress(10100, 10);
+	f.progress(10450, 80);
+	f.at(10500);
+	QCOMPARE(f.debouncer.estimateRemainingMs(), 114);
+	f.progress(10600, 100);
+	QCOMPARE(f.shown.count(), 0);
+	// A drop that is not followed by progress: the remaining time is unknown
+	f.progress(20000, 60);
+	f.progress(20100, 30);
+	f.at(20499);
+	QCOMPARE(f.shown.count(), 0);
+	f.at(20500);
+	QCOMPARE(f.shown.count(), 1);
+	QCOMPARE(f.shown.at(0).at(0).toInt(), 30);
+}
+
+void TestStelLoadingBarDebouncer::percentKeptWhenDrawnAgain()
+{
+	Fixture f;
+	// A load stalls at 80% while the layer is hidden
+	f.progress(0, 20);
+	f.progress(300, 80);
+	f.debouncer.setActive(false);
+	f.at(5000);
+	f.debouncer.setActive(true);
+	QCOMPARE(f.debouncer.getPercent(), 80);
+	// Drawn again, the layer reports the same 80%, which it doesn't repeat
+	QSignalSpy percents(&f.layer, &StelSkyLayer::percentLoadedChanged);
+	f.progress(5000, 80);
+	QCOMPARE(percents.count(), 0);
+	// The delay starts over, and the bar shows the last reported percentage
+	f.at(5499);
+	QCOMPARE(f.shown.count(), 0);
+	f.at(5500);
+	QCOMPARE(f.shown.count(), 1);
+	QCOMPARE(f.shown.at(0).at(0).toInt(), 80);
+	// Hidden and drawn again with the bar shown: it comes back at 80% too
+	f.debouncer.setActive(false);
+	f.debouncer.setActive(true);
+	f.at(6000);
+	QCOMPARE(f.shown.count(), 2);
+	QCOMPARE(f.shown.at(1).at(0).toInt(), 80);
+	// The speed before the layer was hidden is forgotten: from 80% at 6000 ms to 90% at 6300 ms,
+	// (100-90)*300/10 ms = 300 ms remain
+	f.debouncer.setActive(false);
+	f.at(6000);
+	f.debouncer.setActive(true);
+	f.progress(6300, 90);
+	QCOMPARE(f.debouncer.estimateRemainingMs(), 300);
+}
+
+void TestStelLoadingBarDebouncer::jsonParsedInThread()
+{
+	FakeLayer layer;
+	layer.parse("{\"a\": 1, \"b\": [2, 3]}");
+	QTRY_COMPARE_WITH_TIMEOUT(layer.loadedKeys, 2, 10000);
+	QVERIFY(!layer.hasErrorOccured());
+	QVERIFY(layer.findChild<QThread*>() == nullptr);
+
+	FakeLayer bad;
+	bad.parse("{\"a\": ");
+	QTRY_VERIFY_WITH_TIMEOUT(bad.findChild<QThread*>() == nullptr, 10000);
+	QVERIFY(bad.hasErrorOccured());
+	QCOMPARE(bad.loadedKeys, -1);
+}
+
+void TestStelLoadingBarDebouncer::layerDeletedWhileParsingJson()
+{
+	// Deleted during the parsing, as when the layers are reloaded (Ctrl+I) or removed while the program runs:
+	// this must neither abort (a QThread destroyed while it runs), nor block until the parsing ends,
+	// nor leak the thread
+	const QByteArray json = largeJson();
+	QEventLoop loop;
+	QPointer<QThread> thread;
+	bool runningAfterDelete = false;
+	QTimer::singleShot(0, &loop, [&]{
+		auto* layer = new FakeLayer;
+		layer->parse(json);
+		thread = layer->findChild<QThread*>();
+		QVERIFY(thread);
+		QObject::connect(thread, &QObject::destroyed, &loop, &QEventLoop::quit);
+		delete layer;
+		runningAfterDelete = thread && thread->isRunning();
+		if (!thread)
+			loop.quit();
+	});
+	QTimer::singleShot(60000, &loop, &QEventLoop::quit);
+	loop.exec();
+	QVERIFY(runningAfterDelete);
+	QVERIFY(thread.isNull());
+}
+
+void TestStelLoadingBarDebouncer::layerDeletedWithoutEventLoop()
+{
+	// Deleted during the parsing with no event loop running, as at exit: nothing would delete the thread later,
+	// so the deletion waits for it
+	auto* layer = new FakeLayer;
+	layer->parse(largeJson());
+	const QPointer<QThread> thread = layer->findChild<QThread*>();
+	QVERIFY(thread);
+	delete layer;
+	QVERIFY(thread.isNull());
 }

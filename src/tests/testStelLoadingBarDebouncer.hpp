@@ -40,6 +40,12 @@ private slots:
 	void etaCountsRemainingPercent();
 	void barShownByTimerWhenStalled();
 	void noBarWhileInactive();
+	void barForLoadStalledNearTheEnd();
+	void noStallWhileProgressing();
+	void percentKeptWhenDrawnAgain();
+	void jsonParsedInThread();
+	void layerDeletedWhileParsingJson();
+	void layerDeletedWithoutEventLoop();
 };
 
 #endif // TESTSTELLOADINGBARDEBOUNCER_HPP

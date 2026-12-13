@@ -31,6 +31,7 @@
 #include <QDir>
 #include <QBuffer>
 #include <QThread>
+#include <QCoreApplication>
 #include <QNetworkAccessManager>
 #include <QNetworkRequest>
 #include <QNetworkReply>
@@ -65,10 +66,13 @@ class JsonLoadThread : public QThread
 {
 	public:
 		JsonLoadThread(MultiLevelJsonBase* atile, QByteArray content, bool aqZcompressed=false, bool agzCompressed=false) : QThread(static_cast<QObject*>(atile)),
-			tile(atile), data(content), qZcompressed(aqZcompressed), gzCompressed(agzCompressed){}
+			data(content), qZcompressed(aqZcompressed), gzCompressed(agzCompressed){}
 		void run() override;
+		//! The parsed map, once finished. The thread keeps its result itself, so that it may outlive its tile.
+		QVariantMap result;
+		//! Set to true if the parsing failed, once finished.
+		bool errorOccured = false;
 	private:
-		MultiLevelJsonBase* tile;
 		QByteArray data;
 		const bool qZcompressed;
 		const bool gzCompressed;
@@ -80,12 +84,12 @@ void JsonLoadThread::run()
 	{
 		QBuffer buf(&data);
 		buf.open(QIODevice::ReadOnly);
-		tile->temporaryResultMap = MultiLevelJsonBase::loadFromJSON(buf, qZcompressed, gzCompressed);
+		result = MultiLevelJsonBase::loadFromJSON(buf, qZcompressed, gzCompressed);
 	}
 	catch (std::runtime_error& e)
 	{
 		qWarning() << "Can't parse loaded JSON description: " << e.what();
-		tile->errorOccured = true;
+		errorOccured = true;
 	}
 }
 
@@ -217,16 +221,31 @@ MultiLevelJsonBase::~MultiLevelJsonBase()
 		//httpReply->deleteLater();
 		httpReply = Q_NULLPTR;
 	}
-	if (loadThread && loadThread->isRunning())
+	if (loadThread)
 	{
-		//qDebug() << "--> Abort thread " << contructorUrl;
+		// The JSON file may still be parsed. The parser can't be interrupted, and a QThread must not be
+		// destroyed while it runs.
 		disconnect(loadThread, &JsonLoadThread::finished, this, &MultiLevelJsonBase::jsonLoadFinished);
-		// The thread is currently running, it needs to be properly stopped
-		if (loadThread->wait(1)==false)
+		if (loadThread->isFinished() || QThread::currentThread()->loopLevel()==0 || QCoreApplication::closingDown())
 		{
-			loadThread->terminate();
-			//loadThread->wait(2000);
+			// Done or about to be, or no event loop would delete it later (e.g. at exit): wait for it
+			loadThread->wait();
+			delete loadThread;
 		}
+		else
+		{
+			// Don't block the GUI: it can't stay a child of this tile, so let it finish, then delete itself.
+			// It doesn't access this tile.
+			loadThread->setParent(Q_NULLPTR);
+			connect(loadThread, &JsonLoadThread::finished, loadThread, &QObject::deleteLater);
+			// It may have finished before the connection was made
+			if (loadThread->isFinished())
+			{
+				loadThread->wait();
+				delete loadThread;
+			}
+		}
+		loadThread = Q_NULLPTR;
 	}
 	for (auto* tile : std::as_const(subTiles))
 	{
@@ -318,6 +337,11 @@ void MultiLevelJsonBase::downloadFinished()
 	httpReply->deleteLater();
 	httpReply=Q_NULLPTR;
 
+	startJsonLoad(content, qZcompressed, gzCompressed);
+}
+
+void MultiLevelJsonBase::startJsonLoad(const QByteArray& content, bool qZcompressed, bool gzCompressed)
+{
 	Q_ASSERT(loadThread==Q_NULLPTR);
 	loadThread = new JsonLoadThread(this, content, qZcompressed, gzCompressed);
 	connect(loadThread, &JsonLoadThread::finished, this, &MultiLevelJsonBase::jsonLoadFinished);
@@ -328,6 +352,9 @@ void MultiLevelJsonBase::downloadFinished()
 void MultiLevelJsonBase::jsonLoadFinished()
 {
 	loadThread->wait();
+	const QVariantMap map = loadThread->result;
+	if (loadThread->errorOccured)
+		errorOccured = true;
 	delete loadThread;
 	loadThread = Q_NULLPTR;
 	downloading = false;
@@ -335,7 +362,7 @@ void MultiLevelJsonBase::jsonLoadFinished()
 		return;
 	try
 	{
-		loadFromQVariantMap(temporaryResultMap);
+		loadFromQVariantMap(map);
 	}
 	catch (std::runtime_error& e)
 	{
@@ -396,7 +423,7 @@ void MultiLevelJsonBase::updatePercent(int tot, int toBeLoaded)
 		lastPercent=-1;
 		emit loadingStateChanged(true);
 	}
-	// The percentage of the tiles in view which are already loaded: 0 when a load starts
+	// The percentage of the tiles in view which are already loaded
 	const int p = qBound(0, static_cast<int>(100.f*(tot-toBeLoaded)/tot), 100);
 	if (p==lastPercent)
 		return;

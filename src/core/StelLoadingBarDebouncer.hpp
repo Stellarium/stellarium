@@ -35,9 +35,10 @@ class StelSkyLayer;
 //! - the load has lasted at least ShowDelayMs;
 //! - the estimated remaining time is above MinRemainingMs, or cannot be estimated.
 //! The remaining time is extrapolated linearly from the progress made since the first
-//! percentage of the current load was reported. If the progress has not increased (stalled, or
-//! dropped because more tiles came into view), there is no sign that the load is about to end,
-//! so the estimate counts as unknown and does not prevent the bar.
+//! percentage of the current load was reported, or since the percentage last dropped because
+//! more tiles came into view. If the progress has not increased since then, or has not increased
+//! for StallMs, there is no sign that the load is about to end, so the estimate counts as unknown
+//! and does not prevent the bar.
 //! Once shown, the bar stays until the load ends. A load that ends before the bar was shown never
 //! shows it.
 //! A layer that is not drawn reports nothing, so its load can neither progress nor end: while
@@ -54,6 +55,8 @@ public:
 	static constexpr qint64 ShowDelayMs = 500;
 	//! The bar may appear only if the estimated remaining time is above this.
 	static constexpr qint64 MinRemainingMs = 2000;
+	//! A load whose progress has not increased for this long counts as stalled: its remaining time is unknown.
+	static constexpr qint64 StallMs = 1000;
 	//! How often the conditions are re-checked while a load runs and the bar is hidden.
 	static constexpr int PollIntervalMs = 100;
 
@@ -79,7 +82,8 @@ public slots:
 	//! Show the bar if the conditions are now met. Called by an internal timer.
 	void poll();
 	//! Set whether the layer is drawn, and so reports its progress. When it becomes inactive,
-	//! the bar is hidden. When it becomes active again during a load, the load is timed anew.
+	//! the bar is hidden. When it becomes active again during a load, the load is timed anew,
+	//! from the last reported percentage.
 	void setActive(bool b);
 
 signals:
@@ -104,8 +108,11 @@ private:
 	bool active = true;
 	qint64 loadStartMs = 0;
 	int percent = -1;
+	//! The percentage from which the remaining time is extrapolated, and when it was reported.
 	int firstPercent = -1;
 	qint64 firstPercentMs = 0;
+	//! When the percentage last increased, or the current load was first or again timed.
+	qint64 lastIncreaseMs = 0;
 };
 
 #endif // STELLOADINGBARDEBOUNCER_HPP

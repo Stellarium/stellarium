@@ -79,6 +79,7 @@ public:
 	public:
 		SkyLayerElem(StelSkyLayerP t, bool show=true);
 		~SkyLayerElem();
+		Q_DISABLE_COPY(SkyLayerElem)
 		//! Add the loading progress bar of this layer.
 		void showProgressBar(int percent);
 		//! Remove the loading progress bar of this layer, if shown.

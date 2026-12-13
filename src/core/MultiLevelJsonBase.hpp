@@ -120,6 +120,10 @@ protected:
 	//! Load the element information from a JSON file
 	static QVariantMap loadFromJSON(QIODevice& input, bool qZcompressed=false, bool gzCompressed=false);
 
+	//! Parse downloaded JSON content in a thread, then load the element from it in jsonLoadFinished().
+	//! If the element is deleted first during an event loop, the thread finishes alone and deletes itself.
+	void startJsonLoad(const QByteArray& content, bool qZcompressed=false, bool gzCompressed=false);
+
 private:
 	//! Return the base URL prefixed to relative URL
 	QString getBaseUrl() const {return baseUrl;}
@@ -134,9 +138,6 @@ private:
 
 	// Time at which deletion was first scheduled
 	double timeWhenDeletionScheduled;
-
-	// The temporary map filled in a thread
-	QVariantMap temporaryResultMap;
 
 	bool loadingState;
 	int lastPercent;

@@ -67,10 +67,12 @@ void StelLoadingBarDebouncer::setActive(bool b)
 	active = b;
 	if (active && loading)
 	{
-		// The progress reported before the layer was hidden says nothing about the rest of the load
-		percent = -1;
-		firstPercent = -1;
+		// Keep the last reported percentage: the layer reports it again only once it changes.
+		// But the load is timed anew: its speed before the layer was hidden says nothing about the rest of it.
 		loadStartMs = now();
+		firstPercent = percent;
+		firstPercentMs = loadStartMs;
+		lastIncreaseMs = loadStartMs;
 		pollTimer->start();
 	}
 	else if (!active)
@@ -91,12 +93,21 @@ void StelLoadingBarDebouncer::setPercent(int p)
 {
 	if (!loading)
 		return;
-	percent = p;
 	if (firstPercent < 0)
 	{
 		firstPercent = p;
 		firstPercentMs = now();
+		lastIncreaseMs = firstPercentMs;
 	}
+	else if (p > percent)
+		lastIncreaseMs = now();
+	else if (p < percent)
+	{
+		// More tiles came into view: estimate the rest of the load from this lower percentage
+		firstPercent = p;
+		firstPercentMs = now();
+	}
+	percent = p;
 	if (barShown)
 		emit barValueChanged(p);
 	else
@@ -107,8 +118,13 @@ qint64 StelLoadingBarDebouncer::estimateRemainingMs() const
 {
 	if (!loading || percent < 0 || firstPercent < 0)
 		return -1;
+	const qint64 t = now();
+	// A load whose progress stopped increasing may never end: the average speed since its first percentage,
+	// which may have been fast, says nothing about when it resumes
+	if (t - lastIncreaseMs >= StallMs)
+		return -1;
 	const int progress = percent - firstPercent;
-	const qint64 duration = now() - firstPercentMs;
+	const qint64 duration = t - firstPercentMs;
 	if (progress <= 0 || duration <= 0)
 		return -1;
 	return (100 - percent) * duration / progress;
