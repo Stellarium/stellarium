@@ -478,6 +478,7 @@ void Constellation::drawArt(StelPainter& sPainter) const
 	sPainter.setCullFace(false);
 }
 
+// DEAD CODE?
 const Constellation* Constellation::isStarIn(const StelObject* s) const
 {
 	if (constellation.empty())
