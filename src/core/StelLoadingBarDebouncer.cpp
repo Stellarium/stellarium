@@ -120,9 +120,6 @@ bool StelLoadingBarDebouncer::shouldShow() const
 		return false;
 	if (now() - loadStartMs < ShowDelayMs)
 		return false;
-	// A load that is already past half way will likely end soon: showing it now would only blink.
-	if (percent >= MaxPercentToShow)
-		return false;
 	const qint64 remaining = estimateRemainingMs();
 	return remaining < 0 || remaining > MinRemainingMs;
 }

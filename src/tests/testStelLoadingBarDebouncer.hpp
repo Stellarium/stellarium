@@ -31,7 +31,7 @@ private slots:
 	void noBarForShortLoads();
 	void barForSlowLoads();
 	void barForStalledLoads();
-	void noLateBarPastHalfway();
+	void barForStalledLoadsPastHalfway();
 	void noBarWhenAboutToFinish();
 	void barHidesAtCompletion();
 	void percentReportedForEachLoad();

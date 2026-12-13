@@ -33,7 +33,6 @@ class StelSkyLayer;
 //! (it blinks, e.g. while panning over on-demand tiles), so the bar is shown only when all of
 //! these hold at the same time:
 //! - the load has lasted at least ShowDelayMs;
-//! - the progress is below MaxPercentToShow;
 //! - the estimated remaining time is above MinRemainingMs, or cannot be estimated.
 //! The remaining time is extrapolated linearly from the progress made since the first
 //! percentage of the current load was reported. If the progress has not increased (stalled, or
@@ -53,8 +52,6 @@ public:
 
 	//! Minimum duration of a load before its bar may appear.
 	static constexpr qint64 ShowDelayMs = 500;
-	//! The bar may appear only while the progress is below this percentage.
-	static constexpr int MaxPercentToShow = 50;
 	//! The bar may appear only if the estimated remaining time is above this.
 	static constexpr qint64 MinRemainingMs = 2000;
 	//! How often the conditions are re-checked while a load runs and the bar is hidden.

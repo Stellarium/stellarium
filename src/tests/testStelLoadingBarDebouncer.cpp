@@ -83,7 +83,7 @@ struct Fixture
 void TestStelLoadingBarDebouncer::noBarForShortLoads()
 {
 	Fixture f;
-	// A load that ends before 0.5 s, even if slow and below 50% for most of it
+	// A load that ends before 0.5 s, even if slow
 	f.progress(0, 10);
 	QVERIFY(f.debouncer.isLoading());
 	f.progress(200, 20);
@@ -116,12 +116,12 @@ void TestStelLoadingBarDebouncer::barForSlowLoads()
 	f.at(400);
 	f.at(499);
 	QCOMPARE(f.shown.count(), 0);
-	// Below 50%, and the remaining time is about (100-8)*500/(8-5) ms = 15 s
+	// The remaining time is about (100-8)*500/(8-5) ms = 15 s
 	f.at(500);
 	QCOMPARE(f.shown.count(), 1);
 	QCOMPARE(f.shown.at(0).at(0).toInt(), 8);
 	QVERIFY(f.debouncer.isBarShown());
-	// A shown bar follows the progress, even past 50%, and is not shown twice
+	// A shown bar follows the progress and is not shown twice
 	f.progress(800, 20);
 	f.progress(2000, 70);
 	f.at(2100);
@@ -151,33 +151,46 @@ void TestStelLoadingBarDebouncer::barForStalledLoads()
 	QCOMPARE(g.shown.count(), 1);
 }
 
-void TestStelLoadingBarDebouncer::noLateBarPastHalfway()
+void TestStelLoadingBarDebouncer::barForStalledLoadsPastHalfway()
 {
 	Fixture f;
-	// Already past 50% when the delay expires: no bar for the rest of this load, even if it stalls
+	// Past 50% but fast: about (100-60)*500/(60-30) ms = 670 ms remain when the delay expires, no bar yet
 	f.progress(0, 30);
 	f.progress(400, 60);
 	f.at(500);
 	f.at(1000);
-	f.at(10000);
-	f.progress(10500, 100);
-	// A load that starts past 50% and stalls
-	f.progress(20000, 55);
-	f.at(20500);
-	f.at(30000);
-	// Exactly 50% is not below 50%
-	f.progress(30000, 100);
-	f.progress(40000, 50);
-	f.at(40500);
-	f.at(50000);
 	QCOMPARE(f.shown.count(), 0);
-	QCOMPARE(f.hidden.count(), 0);
+	// Then it stalls: the estimate grows with the time spent at 60%, and passes 2 s at 1.6 s: 40*1600/30 ms = 2133 ms
+	f.at(1500);
+	QCOMPARE(f.shown.count(), 0);
+	f.at(1600);
+	QCOMPARE(f.shown.count(), 1);
+	QCOMPARE(f.shown.at(0).at(0).toInt(), 60);
+	f.progress(10000, 100);
+	QCOMPARE(f.hidden.count(), 1);
+	// A load that starts past 50% and stalls: the remaining time is unknown, so the bar appears
+	f.progress(20000, 55);
+	f.at(20499);
+	QCOMPARE(f.shown.count(), 1);
+	f.at(20500);
+	QCOMPARE(f.shown.count(), 2);
+	QCOMPARE(f.shown.at(1).at(0).toInt(), 55);
+	f.progress(30000, 100);
+	QCOMPARE(f.hidden.count(), 2);
+	// Past 50% and about to finish: (100-90)*500/(90-50) ms = 125 ms remain when the delay expires, no bar
+	f.progress(40000, 50);
+	f.progress(40400, 90);
+	f.at(40500);
+	f.progress(40600, 100);
+	f.at(50000);
+	QCOMPARE(f.shown.count(), 2);
+	QCOMPARE(f.hidden.count(), 2);
 }
 
 void TestStelLoadingBarDebouncer::noBarWhenAboutToFinish()
 {
 	Fixture f;
-	// Below 50%, but the remaining time is about (100-45)*500/(45-2) ms = 640 ms, less than 2 s
+	// The remaining time is about (100-45)*500/(45-2) ms = 640 ms, less than 2 s
 	f.progress(0, 2);
 	f.progress(500, 45);
 	QVERIFY(f.debouncer.estimateRemainingMs() > 0);
