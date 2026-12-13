@@ -39,6 +39,7 @@ private slots:
 	void barForLoadsStartingAtZero();
 	void etaCountsRemainingPercent();
 	void barShownByTimerWhenStalled();
+	void noBarWhileInactive();
 };
 
 #endif // TESTSTELLOADINGBARDEBOUNCER_HPP

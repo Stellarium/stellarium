@@ -87,8 +87,13 @@ void StelSkyLayerMgr::init()
 
 void StelSkyLayerMgr::loadCollection(int decimateBy)
 {
-	if (!allSkyLayers.isEmpty())
-		allSkyLayers.clear();
+	// Delete the old layers, with their loading bars: they are no longer drawn, so they would never end their loads
+	for (auto* e : std::as_const(allSkyLayers))
+	{
+		disconnect(e->layer.data(), &StelSkyLayer::loadingStateChanged, this, &StelSkyLayerMgr::loadingStateChanged);
+		delete e;
+	}
+	allSkyLayers.clear();
 
 	QString path = StelFileMgr::findFile("nebulae/default/textures.json");
 	if (path.isEmpty())
@@ -141,6 +146,7 @@ QString StelSkyLayerMgr::insertSkyLayer(StelSkyLayerP tile, const QString& keyHi
 	connect(bEl->loadingBar, &StelLoadingBarDebouncer::showBar, bEl->loadingBar, [bEl](int percent){bEl->showProgressBar(percent);});
 	connect(bEl->loadingBar, &StelLoadingBarDebouncer::barValueChanged, bEl->loadingBar, [bEl](int percent){bEl->progressBar->setValue(percent);});
 	connect(bEl->loadingBar, &StelLoadingBarDebouncer::hideBar, bEl->loadingBar, [bEl](){bEl->hideProgressBar();});
+	bEl->loadingBar->setActive(flagShow && bEl->show);
 	return key;
 }
 
@@ -350,12 +356,28 @@ bool StelSkyLayerMgr::loadSkyImage(const QString& id, const QString& filename,
 	}
 }
 
+void StelSkyLayerMgr::setFlagShow(bool b)
+{
+	if (flagShow != b)
+	{
+		flagShow = b;
+		// A layer that is not drawn reports no progress: hide its loading bar until it is drawn again
+		for (auto* e : std::as_const(allSkyLayers))
+			e->loadingBar->setActive(flagShow && e->show);
+		StelApp::immediateSave("astro/flag_nebula_display_no_texture", !b);
+		emit flagShowChanged(b);
+	}
+}
+
 void StelSkyLayerMgr::showLayer(const QString& id, bool b)
 {
 	if (allSkyLayers.contains(id))
 	{
 		if (allSkyLayers[id]!=Q_NULLPTR)
+		{
 			allSkyLayers[id]->show = b;
+			allSkyLayers[id]->loadingBar->setActive(flagShow && b);
+		}
 	}
 }
 

@@ -314,3 +314,38 @@ void TestStelLoadingBarDebouncer::barShownByTimerWhenStalled()
 	layer.setTiles(10, 0);
 	QCOMPARE(hidden.count(), 1);
 }
+
+void TestStelLoadingBarDebouncer::noBarWhileInactive()
+{
+	Fixture f;
+	// The layer is hidden during the debounce window: it reports nothing more, and no bar may appear
+	f.progress(0, 10);
+	f.at(300);
+	f.debouncer.setActive(false);
+	f.at(500);
+	f.at(5000);
+	QCOMPARE(f.shown.count(), 0);
+	QVERIFY(f.debouncer.isLoading());
+	// Drawn again: the load is timed anew from now
+	f.debouncer.setActive(true);
+	f.progress(5000, 10);
+	f.at(5499);
+	QCOMPARE(f.shown.count(), 0);
+	f.at(5500);
+	QCOMPARE(f.shown.count(), 1);
+	// Hidden while the bar is shown: the bar goes away, and comes back only after a new delay
+	f.debouncer.setActive(false);
+	QCOMPARE(f.hidden.count(), 1);
+	QVERIFY(!f.debouncer.isBarShown());
+	f.at(6000);
+	f.debouncer.setActive(true);
+	f.at(6400);
+	QCOMPARE(f.shown.count(), 1);
+	// The load ends while hidden: nothing more to show or hide
+	f.debouncer.setActive(false);
+	f.progress(7000, 100);
+	f.debouncer.setActive(true);
+	f.at(8000);
+	QCOMPARE(f.shown.count(), 1);
+	QCOMPARE(f.hidden.count(), 1);
+}

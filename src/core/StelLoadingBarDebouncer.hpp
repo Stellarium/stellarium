@@ -41,6 +41,8 @@ class StelSkyLayer;
 //! so the estimate counts as unknown and does not prevent the bar.
 //! Once shown, the bar stays until the load ends. A load that ends before the bar was shown never
 //! shows it.
+//! A layer that is not drawn reports nothing, so its load can neither progress nor end: while
+//! inactive (see setActive()), the bar is hidden and never shown.
 class StelLoadingBarDebouncer : public QObject
 {
 	Q_OBJECT
@@ -66,6 +68,7 @@ public:
 
 	bool isLoading() const {return loading;}
 	bool isBarShown() const {return barShown;}
+	bool isActive() const {return active;}
 	//! The last reported percentage of the current load, or -1 if none was reported.
 	int getPercent() const {return percent;}
 	//! The estimated remaining time of the current load in ms, or -1 if it cannot be estimated.
@@ -78,6 +81,9 @@ public slots:
 	void setPercent(int p);
 	//! Show the bar if the conditions are now met. Called by an internal timer.
 	void poll();
+	//! Set whether the layer is drawn, and so reports its progress. When it becomes inactive,
+	//! the bar is hidden. When it becomes active again during a load, the load is timed anew.
+	void setActive(bool b);
 
 signals:
 	//! Emitted when the bar should appear, with the current progress (-1 if unknown).
@@ -90,12 +96,15 @@ signals:
 private:
 	qint64 now() const;
 	bool shouldShow() const;
+	//! Stop polling and hide the bar if shown.
+	void stop();
 
 	Clock clock;
 	QElapsedTimer elapsed;
 	QTimer* pollTimer;
 	bool loading = false;
 	bool barShown = false;
+	bool active = true;
 	qint64 loadStartMs = 0;
 	int percent = -1;
 	int firstPercent = -1;

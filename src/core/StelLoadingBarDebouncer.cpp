@@ -51,19 +51,39 @@ void StelLoadingBarDebouncer::setLoading(bool b)
 	loading = b;
 	percent = -1;
 	firstPercent = -1;
-	if (loading)
+	if (loading && active)
 	{
 		loadStartMs = now();
 		pollTimer->start();
 	}
 	else
+		stop();
+}
+
+void StelLoadingBarDebouncer::setActive(bool b)
+{
+	if (b == active)
+		return;
+	active = b;
+	if (active && loading)
 	{
-		pollTimer->stop();
-		if (barShown)
-		{
-			barShown = false;
-			emit hideBar();
-		}
+		// The progress reported before the layer was hidden says nothing about the rest of the load
+		percent = -1;
+		firstPercent = -1;
+		loadStartMs = now();
+		pollTimer->start();
+	}
+	else if (!active)
+		stop();
+}
+
+void StelLoadingBarDebouncer::stop()
+{
+	pollTimer->stop();
+	if (barShown)
+	{
+		barShown = false;
+		emit hideBar();
 	}
 }
 
@@ -96,7 +116,7 @@ qint64 StelLoadingBarDebouncer::estimateRemainingMs() const
 
 bool StelLoadingBarDebouncer::shouldShow() const
 {
-	if (!loading || barShown)
+	if (!loading || !active || barShown)
 		return false;
 	if (now() - loadStartMs < ShowDelayMs)
 		return false;
