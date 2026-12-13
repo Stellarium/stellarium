@@ -41,8 +41,8 @@ environment:
     QT_BASEDIR: C:\Qt\5.12\msvc2017_64
     CMAKE_GENERATOR: Visual Studio 15 2017
     CMAKE_ARGS: -A x64 -DENABLE_XLSX=Off
-    cmakeURL: https://github.com/Kitware/CMake/releases/download/v3.30.5/cmake-3.30.5-windows-x86_64.zip
-    cmakeBaseName: cmake-3.30.5-windows-x86_64
+    cmakeURL: https://github.com/Kitware/CMake/releases/download/v3.26.4/cmake-3.26.4-windows-x86_64.zip
+    cmakeBaseName: cmake-3.26.4-windows-x86_64
     exiv2url: https://github.com/10110111/exiv2/releases/download/ver0.28.0-final/exiv2-0.28.0-2017msvc64.zip
     exiv2baseName: exiv2-0.28.0-2017msvc64
     # The Qt5.15 CI has issues around memory use in translation tools. 
@@ -83,8 +83,8 @@ before_build:
   # Install Qt 6.12.1 LTS + decoupled Qt WebEngine 6.140.0 extension via aqtinstall master. Also select only subset from base packages (no qtdoc, opengl32sw (a usable will be installed later)). Also, avoid install when already cached.  
   - if [%QT_VERSION_MAJOR%]==[6] if not exist %QT_BASEDIR%\bin\qmake.exe set PATH=C:\Python312-x64\Scripts;%PATH%
   - if [%QT_VERSION_MAJOR%]==[6] if not exist %QT_BASEDIR%\bin\qmake.exe C:\Python312-x64\python.exe -m pip install --disable-pip-version-check --no-warn-script-location --upgrade "git+https://github.com/miurahr/aqtinstall.git"
-  - if [%QT_ARCH%]==[win64_msvc2022_arm64_cross_compiled] if not exist %QT_HOSTDIR%\bin\qmlimportscanner.exe aqt install-qt windows desktop %QT6_VERSION% win64_msvc2022_64 -O C:\Qt --keep --archives-dest %AQT_CACHE% --archives qtbase qtdeclarative qttools
-  - if [%QT_VERSION_MAJOR%]==[6] if not exist %QT_BASEDIR%\bin\qmake.exe aqt install-qt windows desktop %QT6_VERSION% %QT_ARCH% -O C:\Qt --keep --archives-dest %AQT_CACHE% --archives qtbase qtdeclarative qtsvg qttools qttranslations -m qtcharts qtpositioning qtserialport qtmultimedia qtimageformats qtwebchannel qtspeech qtwebengine@6.140.0
+  - if [%QT_ARCH%]==[win64_msvc2022_arm64_cross_compiled] if not exist %QT_HOSTDIR%\bin\qmlimportscanner.exe aqt install-qt windows desktop %QT6_VERSION% win64_msvc2022_64 -O C:\Qt --keep --temp-dir %AQT_CACHE% --archives qtbase qtdeclarative qttools
+  - if [%QT_VERSION_MAJOR%]==[6] if not exist %QT_BASEDIR%\bin\qmake.exe aqt install-qt windows desktop %QT6_VERSION% %QT_ARCH% -O C:\Qt --keep --temp-dir %AQT_CACHE% --archives qtbase qtdeclarative qtsvg qttools qttranslations -m qtcharts qtpositioning qtserialport qtmultimedia qtimageformats qtwebchannel qtspeech qtwebengine@6.140.0
 
 
   - ps: $env:BITS=64
