@@ -980,8 +980,11 @@ if(NOT exiv2_FOUND AND NOT TARGET Exiv2::exiv2lib AND NOT TARGET exiv2lib)
 
      CPMFindPackage(
           NAME EXPAT
-          GITHUB_REPOSITORY libexpat/libexpat
-          GIT_TAG R_2_6_2
+          #GITHUB_REPOSITORY libexpat/libexpat
+          #GIT_TAG R_2_6_2
+          #GIT_SHALLOW TRUE
+          URL https://github.com/libexpat/libexpat/archive/refs/tags/R_2_6_2.tar.gz
+          URL_HASH SHA256=fbd032683370d761ba68dba2566d3280a154f5290634172d60a79b24d366d9dc
           SOURCE_SUBDIR expat     # CRITICAL: Routes CMake directly to the inner source folder!
      )
 
@@ -1017,8 +1020,11 @@ if(NOT exiv2_FOUND AND NOT TARGET Exiv2::exiv2lib AND NOT TARGET exiv2lib)
      endif()
 
      CPMFindPackage(NAME exiv2
-          GITHUB_REPOSITORY Exiv2/exiv2
-          GIT_TAG v0.28.3
+          #GITHUB_REPOSITORY Exiv2/exiv2
+          #GIT_TAG v0.28.3
+          #GIT_SHALLOW TRUE
+          URL https://github.com/Exiv2/exiv2/archive/refs/tags/v0.28.3.tar.gz
+          URL_HASH SHA256=1315e17d454bf4da3cc0edb857b1d2c143670f3485b537d0f946d9ed31d87b70
           FIND_PACKAGE_ARGUMENTS "NAMES exiv2 Exiv2"
           OPTIONS
                "ZLIB_INCLUDE_DIR=${ZLIB_INC_DIR}"
