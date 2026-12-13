@@ -1432,7 +1432,8 @@ define([
 				extraHeader.push('// Boundaries Color: RGB(' + bndColorR + ', ' + bndColorG + ', ' + bndColorB + ')');
 				extraHeader.push('// Hulls Color: RGB(' + hullColorR + ', ' + hullColorG + ', ' + hullColorB + ')');
 				extraHeader.push('// Use save_state.inc: ' + (useSaveState ? 'YES' : 'NO'));
-				
+
+				var filterState = State.raw.filters.constellation;
 				// If the visibility filter is acttive add Note here
 				if (filterState && filterState.visible) {
 						extraHeader.push('// NOTE: The visibility filter is active in the UI, but this');

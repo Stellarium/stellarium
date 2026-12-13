@@ -2110,7 +2110,7 @@ define([
 								// =========================================================
 								// BIND: Generate Dynamic button
 								// =========================================================
-								$toolbar.find('#btn-generate-const-dynamic')
+								/*$toolbar.find('#btn-generate-const-dynamic')
 										.off('click.constDyn')
 										.on('click.constDyn', function(e) {
 												e.preventDefault();
@@ -2128,7 +2128,24 @@ define([
 														console.error('[SkyCulture:Tours] Dynamic error:', err);
 														Tours.notify(tr("Error generating dynamic script"));
 												}
-										});								
+										});*/
+										$toolbar.find('#btn-generate-const-dynamic')
+												.off('click.constDyn')
+												.on('click.constDyn', function(e) {
+														e.preventDefault();
+														e.stopPropagation();
+												console.log('[SkyCulture:Tours] Generate constellations script (DYNAMIC)');
+														Tours.generateConstellationsTourDynamicAsync()
+																.then(function(script) {
+																		if (script) {
+																				Tours.outputScript(script, 'constellation');
+																		}
+																})
+																.catch(function(err) {
+																		console.error('[SkyCulture:Tours] Error:', err);
+																		Tours.notify(tr("Error generating tour script"));
+																});
+												});
 								// =========================================================
 								// BIND: Generate Static button
 								// =========================================================

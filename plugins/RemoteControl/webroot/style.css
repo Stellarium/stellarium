@@ -1366,7 +1366,8 @@ button.button32:active {
 /**
  * Script control buttons - base styles for icon buttons.
  */
-.script-controls .script-control-btn {
+.script-controls .script-control-btn,
+.toolbar-group .script-control-btn {
     width: 32px;
     height: 32px;
     padding: 0;
@@ -1381,16 +1382,19 @@ button.button32:active {
     flex-shrink: 0;
 }
 
-.script-controls .script-control-btn:hover {
+.script-controls .script-control-btn:hover,
+.toolbar-group .script-control-btn:hover  {
     background-image: url("images/icons-active.png");
     transform: translateY(-1px);
 }
 
-.script-controls .script-control-btn:active {
+.script-controls .script-control-btn:active,
+.toolbar-group .script-control-btn:active  {
     transform: translateY(1px);
 }
 
-.script-controls .script-control-btn:disabled {
+.script-controls .script-control-btn:disabled,
+.toolbar-group .script-control-btn:disabled  {
     opacity: 0.5;
     cursor: not-allowed;
     transform: none;
@@ -1406,7 +1410,8 @@ button.button32:active {
     background-position: -703px 0; /* btScriptStop */
 }
 
-.script-controls #bt_script_resetview {
+.script-controls #bt_script_resetview,
+.toolbar-group #btn_script_resetview {
     background-position: -922px 0; /* btGotoHome - repurposed for Reset View */
 }
 
@@ -2071,4 +2076,3 @@ button.button32:active {
 	min-width: 0;             /* allow shrinking inside flex */
 	box-sizing: border-box;
 }
-
