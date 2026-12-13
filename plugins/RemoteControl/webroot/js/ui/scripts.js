@@ -369,7 +369,7 @@ define(["jquery", "api/scripts", "api/remotecontrol", "api/viewcontrol", "api/pr
         $scriptlist = $("#scriptlist");
         $bt_runscript = $("#bt_runscript");
         $bt_stopscript = $("#bt_stopscript");
-        $bt_resetview = $("#bt_script_resetview");
+        $bt_resetview = $("#bt_script_resetview, #btn_script_resetview");
         $activescript = $("#activescript");
         $scriptinfo = $("#scriptinfo");
 
