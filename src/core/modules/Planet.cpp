@@ -353,6 +353,8 @@ void Planet::init()
 	RotationElements::updatePlanetCorrections(J2000, RotationElements::Saturn);
 	RotationElements::updatePlanetCorrections(J2000, RotationElements::Uranus);
 	RotationElements::updatePlanetCorrections(J2000, RotationElements::Neptune);
+
+	initShader();
 }
 
 Planet::~Planet()
@@ -5235,8 +5237,6 @@ void Planet::drawSphere(const StelPainterLight& light, StelPainter* painter, flo
 	//check if shaders are loaded
 	if(!shader)
 	{
-		Planet::initShader();
-
 		if(shaderError)
 		{
 			qCritical()<<"Can't use planet drawing, shaders invalid!";
@@ -5455,7 +5455,7 @@ void Planet::drawSphere(const StelPainterLight& light, StelPainter* painter, flo
 // Draw the Hips survey.
 void Planet::drawSurvey(const StelPainterLight& light, StelCore* core, StelPainter* painter)
 {
-	if (!Planet::initShader()) return;
+	if (shaderError) return;
 	static SolarSystem* ssm = GETSTELMODULE(SolarSystem);
 
 	painter->setDepthMask(true);
