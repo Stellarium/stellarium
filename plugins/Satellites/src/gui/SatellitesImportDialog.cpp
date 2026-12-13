@@ -79,7 +79,7 @@ void SatellitesImportDialog::retranslate()
 void SatellitesImportDialog::setVisible(bool visible)
 {
 	StelDialog::setVisible(visible);
-	if (!isGettingData)
+	if (visible && !isGettingData)
 		getData();
 }
 
