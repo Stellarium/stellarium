@@ -74,6 +74,7 @@ ifeq ($(OS),Windows_NT) # variable OS not set under Win10/Ubuntu!
 			endif
 		PDFTK=pdftk.exe
 		MAKE4HT=make4ht.exe
+		EXTRACTBB := $(if $(shell where /q extractbb && echo yes),extractbb,ebb)
 	endif
 else 
 	# OS not Windows on most Non-Windows environments, but may still be Ubuntu bash on Windows! 
@@ -106,7 +107,11 @@ else
 	SHELL=/bin/bash
 endif
 
-# htlatex needs bounding box files.
+# htlatex needs .xbb files. Some TeX installations provide only the older ebb name.
+ifndef EXTRACTBB
+EXTRACTBB := $(shell command -v extractbb || command -v ebb || command -v extractbb.exe || command -v ebb.exe || echo extractbb)
+endif
+
 PICSpdf=$(wildcard Images/*.pdf)
 PICSpdfpng=${PICSpdf:.pdf=.png}
 PICSpng=$(wildcard Images/*.png) ${PICSpdfpng}
@@ -241,10 +246,10 @@ Images/%.png : Images/%.pdf
 	XDG_CONFIG_HOME="$(CURDIR)/imagemagick-config" convert "$<" "$@"
 
 %.xbb: %.png
-	ebb -x $<
+	"${EXTRACTBB}" -x "$<"
 
 %.xbb: %.jpg
-	ebb -x $<
+	"${EXTRACTBB}" -x "$<"
 
 ## pdfsizeopt unfortunately hardly makes the SUG smaller :-(	
 ## But it is recommended to run Multivalent after that!
@@ -366,3 +371,4 @@ endif
 	@echo RM=${RM}
 	@echo MV=${MV}
 	@echo MAKE4HT=$(MAKE4HT)
+	@echo EXTRACTBB=${EXTRACTBB}
