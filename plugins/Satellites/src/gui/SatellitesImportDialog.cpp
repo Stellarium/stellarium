@@ -79,7 +79,7 @@ void SatellitesImportDialog::retranslate()
 void SatellitesImportDialog::setVisible(bool visible)
 {
 	StelDialog::setVisible(visible);
-	if (!isGettingData)
+	if (visible && !isGettingData)
 		getData();
 }
 
@@ -152,8 +152,9 @@ void SatellitesImportDialog::getData()
 		{
 			QString urlData = sourceUrls.at(i);
 			QUrl url(urlData.remove("1,", Qt::CaseInsensitive));
-			QNetworkReply* reply = downloadMgr->get(QNetworkRequest(url));
-			activeDownloads.append(reply);
+			QNetworkRequest request(url);
+			Satellites::disableHttp2ForCelestrak(request);
+			activeDownloads.append(downloadMgr->get(request));
 		}
 	}
 	else

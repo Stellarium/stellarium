@@ -33,6 +33,7 @@
 #include "ViewService.hpp"
 
 #include "StelApp.hpp"
+#include "StelVersion.hpp"
 #include "StelTranslator.hpp"
 #include "StelModuleMgr.hpp"
 
@@ -138,8 +139,8 @@ void RequestHandler::update(double deltaTime)
 
 void RequestHandler::service(HttpRequest &request, HttpResponse &response)
 {
-#define SERVER_HEADER "Stellarium RemoteControl " REMOTECONTROL_PLUGIN_VERSION
-	response.setHeader("Server",SERVER_HEADER);
+	static const QByteArray serverHeader = QByteArrayLiteral("Stellarium RemoteControl ") + PACKAGE_VERSION;
+	response.setHeader("Server", serverHeader);
 
 	if(QString::compare(request.getMethod(),"OPTIONS",Qt::CaseInsensitive)==0) {
 		handleCorsPreflightRequest(request,response);

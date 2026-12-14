@@ -92,6 +92,11 @@
 
 \newcommand{\DocumentEdition}{1}
 
+% Load Hyperref before TeX4ht configures its reference hooks.
+\ifhtlatex
+  \usepackage{hyperref}
+\fi
+
 \begin{document}
 \frontmatter
 \VerbatimFootnotes % Allow \verb|whatever| in footnotes 
@@ -354,7 +359,11 @@ implying a violation of copyright law.}}\\
 %----------------------------------------------------------------------------------------
 \chapter*{Bibliography}
 \markboth{\textsf{\textbf{BIBLIOGRAPHY}}}{\textsf{\textbf{BIBLIOGRAPHY}}}
+\ifhtlatex
+% TeX4ht already adds the Bibliography ToC entry from \chapter*
+\else
 \addcontentsline{toc}{chapter}{\textcolor{ocre}{Bibliography}}
+\fi
 \printbibliography[heading=bibempty]
 
 %----------------------------------------------------------------------------------------

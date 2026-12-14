@@ -15,7 +15,7 @@ There have been six different Comca'ac groups (Comca'ac means "people"):
  - the Tepocaj, the fishermen, who inhabited the region between Puerto Libertad and Puerto Peñasco; and,
  - the Tosni hox hanoquipilc, who fed themselves on sea birds (ducks and pelicans), inhabited Island San Lorenzo.
 
- <img src="illustrations/abuela.png" width="250" align="left" />Nowadays, the Seri people live at Punta Chueca and Desemboque, located in the coast of the northwestern state of Sonora, Mexico. According with the fishing cycles, Comca'ac occupy several fishing camps at the litoral distributed along a 100 km territory. The whole area assigned to them reaches the 210 thousand hectares which corresponds to a region in the continent and the Tiburón Island in the California gulf.
+ <img src="illustrations/abuela.png" width="250" align="left" />Nowadays, the Seri people live at Punta Chueca and Desemboque, located in the coast of the northwestern state of Sonora, Mexico. According to the fishing cycles, Comca'ac occupy several fishing camps at the litoral distributed along a 100 km territory. The whole area assigned to them reaches the 210 thousand hectares which corresponds to a region in the continent and the Tiburón Island in the California gulf.
 
 The Seri language (coiiqui'itom) forms part of the seriyumana family which means that, on one hand, its most recent relation can be given by the yumano coming from the north of the Californian peninsula, and, on the other hand, this language totally contrasts with the languages of its neighbouring nations who talk uto-aztec ones like pima, p&#225;pago, yaqui and mayo; all of them fila with a much more recent origin.
 

@@ -40,6 +40,7 @@
 #include "StelProgressController.hpp"
 #include "StelUtils.hpp"
 #include "StelActionMgr.hpp"
+#include "StelMainView.hpp"
 
 #if USE_BUNDLED_QTCOMPRESS
 #include "external/qtcompress/qzipreader.h"
@@ -49,13 +50,13 @@
 
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
+#include <QMessageBox>
 #include <QKeyEvent>
 #include <QDebug>
 #include <QFileInfo>
 #include <QFile>
 #include <QFont>
 #include <QTimer>
-#include <QTimeZone>
 #include <QVariantMap>
 #include <QVariant>
 #include <QDir>
@@ -161,15 +162,13 @@ QString formatTleEpoch(const QString& epochFromCSV)
 	const auto microsecond = epochFromCSV.mid(20, 6).toUInt(&usOK);
 	if (!yOK|| !mthOK|| !dOK|| !hOK|| !minOK|| !sOK|| !usOK) return {};
 
-	const auto ms = microsecond / 1000;
-	const auto microsecTail = microsecond - ms * 1000;
-	const auto epoch = QDateTime(QDate(year, month, day), QTime(hour, minute, second, ms), QTimeZone(0));
-	if (!epoch.isValid()) return {};
-	static const auto epoch0 = QDateTime(QDate(year, 1, 1), QTime(0,0,0), QTimeZone(0));
-	// The +1 shifts refence to "Jan 0" instead of Jan 1
-	const auto diffInDays = 1 + (epoch0.msecsTo(epoch) + microsecTail * 1e-3) / 86400e3;
-	const auto epochYear = epoch.date().year();
-	const auto res = QString("%1%2").arg(epochYear % 100, 2, 10, QLatin1Char('0'))
+	const QDate date(year, month, day);
+	const QTime time(hour, minute, second, microsecond / 1000);
+	if (!date.isValid() || !time.isValid()) return {};
+
+	const auto usecSinceMidnight = qint64(time.msecsSinceStartOfDay()) * 1000 + microsecond % 1000;
+	const auto diffInDays = date.dayOfYear() + usecSinceMidnight / 86400e6;
+	const auto res = QString("%1%2").arg(year % 100, 2, 10, QLatin1Char('0'))
 	                                .arg(diffInDays, 12, 'f', 8, QLatin1Char('0'));
 	return res;
 }
@@ -387,7 +386,9 @@ Satellites::Satellites()
 	, autoAddEnabled(false)
 	, autoRemoveEnabled(false)
 	, autoDisplayEnabled(true)
-	, updateFrequencyHours(0)
+	, updateFrequencyHours(2)
+	, showDownloadErrorWarningBox(true)
+	, weHadAnErrorDuringLastUpdate(false)
 	, flagUmbraVisible(false)
 	, flagUmbraAtFixedAltitude(false)
 	, umbraColor(1.0f, 0.0f, 0.0f)
@@ -942,28 +943,42 @@ void Satellites::restoreDefaults(void)
 
 void Satellites::restoreDefaultTleSources()
 {
+	/*
+	 * This list should contain all groups from https://celestrak.org/NORAD/elements/.
+	 * According to Celestrak's own docs, the 'active' group contains everything from starlink, so we should avoid fetching them twice.
+	 * Currently we cannot really deactivate satellites per file, the true/flag only controls whether new satellites in each file should be added.
+	 * Users could decide to delete 'active' and only keep e.g. the 100 brightest, a.k.a. 'visual'
+	 * which also include rocket boosters or bright defunct satellites not listed elsewhere.
+	 * An entirely different solution would be interfacing https://celestrak.org/satcat/
+	 */
 	// Format: group name, auto-add flag
 	const QMap<QString, bool> celestrak = {
-	        // Special-Interest Satellites
-	        { "last-30-days", false }, { "stations", true }, { "visual", true  }, { "active", false }, { "analyst", false },
-	        // Weather & Earth Resources Satellites
-	        { "weather", false }, { "resource", false }, { "sarsat", false }, { "dmc", false }, { "tdrss", false },
-	        { "argos", false }, { "planet", false }, { "spire", false },
-	        // Communications Satellites
-	        { "geo", false }, { "intelsat", false }, { "eutelsat", false }, { "starlink", true  },  { "qianfan", false }, 
-	        { "kuiper", false }, { "orbcomm", false }, { "amateur", true  }, { "x-comm", false }, { "ses", false }, 
-	        { "telesat", false }, { "oneweb", true  }, { "hulianwang", false }, { "iridium-NEXT", false }, { "globalstar", false }, 
-	        { "satnogs", false }, { "other-comm", false },
-	        // Navigation Satellites
-	        { "gnss", true  }, { "gps-ops", true  }, { "galileo", true  }, { "glo-ops", true  }, { "beidou", true  }, { "sbas", false },
-	        // Scientific Satellites
-	        { "science", true  }, { "geodetic", false },{ "engineering", false }, { "education", false },
-	        // Miscellaneous Satellites
-	        { "military", false }, { "radar", false }, { "cubesat", false }
+		// Special-Interest Satellites
+		{ "last-30-days", true }, // new
+		{ "stations", true },  // ISS, Tiangong, ...
+		{ "visual", true }, // 100 brightest
+		{ "active", true }, // all operational, but no dead rocket boosters or defunct satellites
+		{ "analyst", false }, // problematic
+		// Weather & Earth Resources Satellites
+		{ "weather", false }, { "resource", false }, { "sarsat", false }, { "dmc", false }, { "tdrss", false },
+		{ "argos", false }, { "planet", false }, { "spire", false },
+		// Communications Satellites
+		{ "geo", false }, { "intelsat", false }, { "eutelsat", false },
+		// { "starlink", true  },  // Taken out because already included in 'active'.
+		{ "qianfan", false },
+		{ "kuiper", false }, { "orbcomm", false }, { "amateur", true  }, { "x-comm", false }, { "ses", false },
+		{ "telesat", false }, { "oneweb", true  }, { "hulianwang", false }, { "iridium-NEXT", false }, { "globalstar", false },
+		{ "satnogs", false }, { "other-comm", false },
+		// Navigation Satellites
+		{ "gnss", true  }, { "gps-ops", true  }, { "galileo", true  }, { "glo-ops", true  }, { "beidou", true  }, { "sbas", false },
+		// Scientific Satellites
+		{ "science", true  }, { "geodetic", false },{ "engineering", false }, { "education", false },
+		// Miscellaneous Satellites
+		{ "military", false }, { "radar", false }, { "cubesat", false }
 	};
+	QStringList urls;
 	// Details: https://celestrak.org/NORAD/documentation/gp-data-formats.php
 	QString celestrackBaseURL = "https://celestrak.org/NORAD/elements/gp.php?GROUP=%1&FORMAT=CSV";
-	QStringList urls;
 	// TLE sources from Celestrak
 	for (auto group = celestrak.begin(); group != celestrak.end(); ++group)
 	{
@@ -975,7 +990,7 @@ void Satellites::restoreDefaultTleSources()
 	}
 	// Other sources and supplemental data from Celestrack
 	urls << "https://www.amsat.org/amsat/ftp/keps/current/nasabare.txt"
-	      << "https://mmccants.org/tles/classfd.zip";
+	     << "https://mmccants.org/tles/classfd.zip";
 
 	saveTleSources(urls);
 }
@@ -1102,6 +1117,13 @@ void Satellites::loadSettings()
 				urlWasUpdated = true;
 			}
 
+			// replace obsolete TLE entry from older installations
+			if (url.contains("celestrak.org", Qt::CaseInsensitive) && url.contains("&FORMAT=TLE", Qt::CaseInsensitive))
+			{
+				url.replace("&FORMAT=TLE", "&FORMAT=CSV", Qt::CaseInsensitive);
+				urlWasUpdated = true;
+			}
+
 			urls << url;
 		}
 	}
@@ -1142,6 +1164,13 @@ void Satellites::loadSettings()
 					urlWasUpdated = true;
 				}
 
+				// replace obsolete TLE entry from older installations
+				if (url.contains("celestrak.org", Qt::CaseInsensitive) && url.contains("&FORMAT=TLE", Qt::CaseInsensitive))
+				{
+					url.replace("&FORMAT=TLE", "&FORMAT=CSV", Qt::CaseInsensitive);
+					urlWasUpdated = true;
+				}
+
 				if (conf->value("add_new").toBool())
 					url.prepend("1,");
 				updateUrls.append(url);
@@ -1160,7 +1189,7 @@ void Satellites::loadSettings()
 	// NOTE: Providing default values AND using restoreDefaultSettings() to create the section seems redundant. --BM 
 	
 	// updater related settings...
-	updateFrequencyHours = conf->value("update_frequency_hours", 72).toInt();
+	updateFrequencyHours = qMax(2, conf->value("update_frequency_hours", 72).toInt());
 	// last update default is the first Towel Day.  <3 DA
 	setLastUpdate(QDateTime::fromString(conf->value("last_update", "2001-05-25T12:00:00").toString(), Qt::ISODate));
 	setFlagHintsVisible(conf->value("show_satellite_hints", true).toBool());
@@ -2116,7 +2145,7 @@ void Satellites::remove(const QStringList& idList)
 		satelliteListModel->endSatellitesChange();
 }
 
-void Satellites::removeWithoutModelReset(const QStringList& idList)
+int Satellites::removeWithoutModelReset(const QStringList& idList)
 {
 	StelObjectMgr* objMgr = GETSTELMODULE(StelObjectMgr);
 	int numRemoved = 0;
@@ -2141,6 +2170,7 @@ void Satellites::removeWithoutModelReset(const QStringList& idList)
 		 << idList.count() << "satellites proposed for removal, "
 		 << numRemoved << " removed, "
 		 << satellites.count() << " remain.";
+	return numRemoved;
 }
 
 int Satellites::getSecondsToUpdate(void)
@@ -2598,6 +2628,8 @@ void Satellites::setTleEpochAgeDays(int age)
 
 void Satellites::setUpdateFrequencyHours(int hours)
 {
+	hours = qMax(2, hours); // Since 2026, Celestrak requires 2-hour minimum!
+
 	if (updateFrequencyHours != hours)
 	{
 		updateFrequencyHours = hours;
@@ -2613,6 +2645,23 @@ void Satellites::checkForUpdate(void)
 	{
 		updateFromOnlineSources();
 	}
+}
+
+void Satellites::disableHttp2ForCelestrak(QNetworkRequest& request)
+{
+	const QString host = request.url().host();
+	if (host != QLatin1String("celestrak.org") && host != QLatin1String("www.celestrak.org") &&
+	    host != QLatin1String("celestrak.com") && host != QLatin1String("www.celestrak.com"))
+		return;
+
+	qDebug() << "[Satellites] Disabling the use of HTTP/2 for Celestrak";
+	// Use Qt's HTTP/1.1 queue to limit concurrent CelesTrak downloads
+	// and prevent "the stream is no longer needed" errors.
+#if QT_VERSION < QT_VERSION_CHECK(5, 15, 0)
+	request.setAttribute(QNetworkRequest::HTTP2AllowedAttribute, false);
+#else
+	request.setAttribute(QNetworkRequest::Http2AllowedAttribute, false);
+#endif
 }
 
 void Satellites::updateFromOnlineSources()
@@ -2644,7 +2693,7 @@ void Satellites::updateFromOnlineSources()
 		// TODO: Do something saner, such as disabling internet updates,
 		// or stopping the timer. --BM
 		emit updateStateChanged(OtherError);
-		emit tleUpdateComplete(0, satellites.count(), 0, 0);
+		emit tleUpdateComplete(0, satellites.count(), 0, 0, 0);
 		return;
 	}
 
@@ -2661,10 +2710,10 @@ void Satellites::updateFromOnlineSources()
 	// TRANSLATORS: The full phrase is 'Loading TLE %VALUE%/%MAX%' in progress bar
 	progressBar->setFormat(QString("%1 %v/%m").arg(q_("Loading TLE")));
 
-	QNetworkRequest request;
-	request.setRawHeader("User-Agent", StelUtils::getUserAgentString().toUtf8());
+	QNetworkRequest baseRequest;
+	baseRequest.setRawHeader("User-Agent", StelUtils::getUserAgentString().toUtf8());
 	#if (QT_VERSION<QT_VERSION_CHECK(6,0,0))
-	request.setAttribute(QNetworkRequest::RedirectPolicyAttribute, true);
+	baseRequest.setAttribute(QNetworkRequest::RedirectPolicyAttribute, true);
 	#endif
 
 	for (auto url : std::as_const(updateUrls))
@@ -2686,7 +2735,9 @@ void Satellites::updateFromOnlineSources()
 		if (source.url.isValid())
 		{
 			updateSources.append(source);
+			QNetworkRequest request(baseRequest);
 			request.setUrl(source.url);
+			disableHttp2ForCelestrak(request);
 			downloadMgr->get(request);
 		}
 	}
@@ -2708,13 +2759,13 @@ void Satellites::saveDownloadedUpdate(QNetworkReply* reply)
 		if (tmpFile->open(QIODevice::WriteOnly | QIODevice::Text))
 		{
 			QByteArray fd = reply->readAll();
-			// qWarning() << "[Satellites] Processing an URL:" << reply->url().toString();
+			//qInfo() << "[Satellites] Processing an URL:" << reply->url().toString();
 			if (reply->url().toString().contains(".zip", Qt::CaseInsensitive))
 				fd = unzipData(fd);
 			tmpFile->write(fd);
 			tmpFile->close();
 			
-			// The reply URL can be different form the requested one...
+			// The reply URL can be different from the requested one...
 			QUrl url = reply->request().url();
 			for (int i = 0; i < updateSources.count(); i++)
 			{
@@ -2726,7 +2777,12 @@ void Satellites::saveDownloadedUpdate(QNetworkReply* reply)
 				}
 			}
 			if (tmpFile) // Something strange just happened...
+			{
+				// Sorry Bogdan. If something strange/unexpected happened, you cannot just silently delete. Fix whatever was strange. For now, show at least a warning.
+				qWarning() << "[Satellites] Cannot insert newly fetched file to updateSources. Ignoring this file:" << tmpFile->fileName();
+				Q_ASSERT(0); // Can we even ever get here? Stop here to allow inspection of that file.
 				delete tmpFile; // ...so we have to clean.
+			}
 		}
 		else
 		{
@@ -2738,6 +2794,8 @@ void Satellites::saveDownloadedUpdate(QNetworkReply* reply)
 	else
 	{
 		qWarning().nospace() << "[Satellites] FAILED to download " << reply->url().toString(QUrl::RemoveUserInfo) << ". Error " << reply->error() << ": " << reply->errorString();
+		weHadAnErrorDuringLastUpdate=true;
+		handleErrorReply(reply);
 		emit updateStateChanged(DownloadError);
 	}
 
@@ -2758,23 +2816,63 @@ void Satellites::saveDownloadedUpdate(QNetworkReply* reply)
 
 	// All files have been downloaded, finish the update
 	TleDataHash newData;
-	for (int i = 0; i < updateSources.count(); i++)
+	for (const auto& source : std::as_const(updateSources))
 	{
-		if (!updateSources[i].file)
-			continue;
-		if (updateSources[i].file->open(QFile::ReadOnly|QFile::Text))
+		QFile* file = source.file;
+		if (!file)
 		{
-			parseDataFile(*updateSources[i].file, newData, updateSources[i].addNew, updateSources[i].url.toString(QUrl::None));
-			updateSources[i].file->close();
-			delete updateSources[i].file;
-			updateSources[i].file = nullptr;
+			weHadAnErrorDuringLastUpdate = true;
+			continue;
 		}
+		if (!file->open(QFile::ReadOnly | QFile::Text) ||
+		    !parseDataFile(*file, newData, source.addNew, source.url.toString(QUrl::None)))
+		{
+			weHadAnErrorDuringLastUpdate = true;
+			qWarning() << "[Satellites] No usable orbital elements from" << source.url.toString(QUrl::RemoveUserInfo);
+		}
+		delete file;
 	}
 	updateSources.clear();
 	if (!newData.isEmpty())
 		updateSatellites(newData);
 	else
 		emit updateStateChanged(OtherError);
+	// and re-arm the Celestrak warning panel
+	showDownloadErrorWarningBox=true;
+}
+
+// This is called from saveDownloadedUpdate() when a reply contains an error.
+// 2026: Celestrak is very picky and bans users who update too often. We must show their errors.
+// See https://celestrak.org/NORAD/documentation/gp-data-formats.php#update
+// When this is called, a qWarning including network error has already been written to logfile.
+void Satellites::handleErrorReply(QNetworkReply* reply)
+{
+	// Some sites, esp. Celestrak, have documented HTTP return codes to signal problems.
+	// 301/Moved Permanently
+	// 401/Access Denied
+	// 403/Service Unavailable
+	// 404/Not Found
+	// 500/Internal server error
+	const int httpCode = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
+	const QString urlStr = reply->url().toDisplayString();
+	const bool isCelestrak = urlStr.startsWith("https://celestrak.org/NORAD/elements/gp.php", Qt::CaseInsensitive);
+	QString message = QString(q_("This source of satellite orbital elements has replied:") +
+			" " + reply->url().toString(QUrl::RemoveUserInfo) + ". " + q_("Error") +
+			" " + QString(qt_getEnumName(reply->error())) + ": " + reply->errorString() +
+			" " + q_("You may have to fix a bad URL (e.g. 'reset to defaults')."));
+	if (QList<int>({301, 401, 403, 404, 500}).contains(httpCode) && isCelestrak)
+	{
+		message.append(" " + q_("This warning is from Celestrak: you MUST wait 2 hours before retrying, else you may be banned from Celestrak!") +
+			                 " " + q_("See logfile for more details."));
+
+		qWarning() << "[Satellites] download problem. Please see https://celestrak.org/NORAD/documentation/gp-data-formats.php";
+	}
+	if (showDownloadErrorWarningBox)
+	{
+		// deactivate this panel for this update cycle.
+		showDownloadErrorWarningBox=false;
+		QMessageBox::warning(&StelMainView::getInstance(), q_("Please read carefully!"), message, QMessageBox::Ok);
+	}
 }
 
 void Satellites::updateObserverLocation(const StelLocation &loc)
@@ -2828,7 +2926,8 @@ void Satellites::updateFromFiles(const QStringList &paths, bool deleteFiles)
 			if (deleteFiles)
 				tleFile.remove();
 		}
-	}	
+	}
+	weHadAnErrorDuringLastUpdate=false; // reset, assuming a case when an online update has failed, and user calls update from local files instead.
 	updateSatellites(newTleSets);
 }
 
@@ -2855,7 +2954,8 @@ void Satellites::updateSatellites(TleDataHash& newTleSets)
 	int updatedCount = 0;
 	int totalCount = 0;
 	int addedCount = 0;
-	int missingCount = 0; // Also the number of removed sats, if any.
+	int missingCount = 0;
+	const bool canAutoRemove = autoRemoveEnabled && !weHadAnErrorDuringLastUpdate;
 	QStringList toBeRemoved;
 	for (const auto& sat : std::as_const(satellites))
 	{
@@ -2871,9 +2971,15 @@ void Satellites::updateSatellites(TleDataHash& newTleSets)
 		}
 		
 		QString id = sat->id;
-		TleData newTle = newTleSets.take(id);
-		if (!newTle.name.isEmpty())
+		const auto tle = newTleSets.constFind(id);
+		const bool missing = tle == newTleSets.cend();
+		if (!missing)
 		{
+			TleData newTle = tle.value();
+			newTleSets.erase(tle);
+			if (newTle.name.isEmpty())
+				newTle.name = sat->name;
+
 			if (sat->tleElements.first != newTle.first ||
 			    sat->tleElements.second != newTle.second ||
 			    sat->name != newTle.name)
@@ -2910,20 +3016,18 @@ void Satellites::updateSatellites(TleDataHash& newTleSets)
 		}
 		else
 		{
-			if (autoRemoveEnabled)
-				toBeRemoved.append(sat->id);
-			else
+			missingCount++;
+			if (!canAutoRemove)
 				qWarning() << "[Satellites]" << sat->id << sat->name
 				           << "is missing in the update lists.";
-			missingCount++;
 		}
-		// All satellites, who has invalid orbit should be removed.
-		if (!sat->orbitValid)
+
+		if (canAutoRemove && (missing || !sat->orbitValid))
 		{
-			toBeRemoved.append(sat->id);
-			qWarning() << "[Satellites]" << sat->id << sat->name
-				   << "has invalid orbit and will be removed.";
-			missingCount++;
+			toBeRemoved.append(id);
+			if (!sat->orbitValid)
+				qInfo() << "[Satellites]" << sat->id << sat->name
+				        << "has invalid orbit and will be removed.";
 		}
 	}
 	
@@ -2941,14 +3045,14 @@ void Satellites::updateSatellites(TleDataHash& newTleSets)
 	if (addedCount)
 		std::sort(satellites.begin(), satellites.end());
 	
-	if (autoRemoveEnabled && !toBeRemoved.isEmpty())
+	int removedCount = 0;
+	if (!toBeRemoved.isEmpty())
 	{
 		qWarning() << "[Satellites] purging objects that were not updated...";
-		removeWithoutModelReset(toBeRemoved);
+		removedCount = removeWithoutModelReset(toBeRemoved);
 	}
 	
-	if (updatedCount > 0 ||
-	        (autoRemoveEnabled && missingCount > 0))
+	if (updatedCount > 0 || addedCount > 0 || removedCount > 0)
 	{
 		saveDataMap(createDataMap());
 		updateState = CompleteUpdates;
@@ -2962,45 +3066,48 @@ void Satellites::updateSatellites(TleDataHash& newTleSets)
 	qDebug() << "[Satellites] update finished."
 	         << updatedCount << "/" << totalCount << "updated,"
 	         << addedCount << "added,"
-	         << missingCount << "missing or removed."
+	         << missingCount << "missing,"
+	         << removedCount << "removed."
 	         << sourceCount << "source entries parsed.";
 
 	emit updateStateChanged(updateState);
-	emit tleUpdateComplete(updatedCount, totalCount, addedCount, missingCount);
+	emit tleUpdateComplete(updatedCount, totalCount, addedCount, missingCount, removedCount);
+	weHadAnErrorDuringLastUpdate=false; // reset for next update cycle
 }
 
 
-void Satellites::parseDataFile(QFile& openFile, TleDataHash& tleList, bool addFlagValue, const QString &tleURL)
+bool Satellites::parseDataFile(QFile& openFile, TleDataHash& tleList, bool addFlagValue, const QString &tleURL)
 {
 	const QString line = openFile.readLine();
 	if (line.contains("invalid query", Qt::CaseInsensitive) || line.contains("error", Qt::CaseInsensitive))
-		qWarning() << "[Satellites] Skipping parsing file" << openFile.fileName() << "due error:" << line;
-	else
 	{
-		const auto firstLineEntries = line.trimmed().split(QLatin1Char(','));
-		if (firstLineEntries.contains(L1S("ARG_OF_PERICENTER")) &&
-		    firstLineEntries.contains(L1S("MEAN_MOTION_DDOT")))
-		{
-			// Two rather long names from the CSV header are present,
-			// we must be handling a CSV file rather than TLE.
-			parseCsvFile(openFile, firstLineEntries, tleList, addFlagValue, tleURL);
-		}
-		else
-		{
-			openFile.seek(0);
-			parseTleFile(openFile, tleList, addFlagValue, tleURL);
-		}	
-	}	
+		qWarning() << "[Satellites] Skipping parsing file" << openFile.fileName() << "due to error:" << line;
+		return false;
+	}
+
+	const auto firstLineEntries = line.trimmed().split(QLatin1Char(','));
+	if (firstLineEntries.contains(L1S("ARG_OF_PERICENTER")) &&
+	    firstLineEntries.contains(L1S("MEAN_MOTION_DDOT")))
+	{
+		// Two rather long names from the CSV header are present,
+		// we must be handling a CSV file rather than TLE.
+		return parseCsvFile(openFile, firstLineEntries, tleList, addFlagValue, tleURL);
+	}
+	// If rewinding fails, the remaining lines may still contain
+	// complete TLE sets, so don't check its return value.
+	openFile.seek(0);
+	return parseTleFile(openFile, tleList, addFlagValue, tleURL);
 }
 
-void Satellites::parseTleFile(QFile& openFile, TleDataHash& tleList, bool addFlagValue, const QString &tleURL)
+bool Satellites::parseTleFile(QFile& openFile, TleDataHash& tleList, bool addFlagValue, const QString &tleURL)
 {
 	if (!openFile.isOpen() || !openFile.isReadable())
-		return;
+		return false;
 	
 	// Code mostly re-used from updateFromFiles()
 	int lineNumber = 0;
 	TleData lastData;
+	bool parsedElements = false;
 
 	// Celestrak's "status code" list
 	const QMap<QString, Satellite::OptStatus> satOpStatusMap = {
@@ -3070,6 +3177,7 @@ void Satellites::parseTleFile(QFile& openFile, TleDataHash& tleList, bool addFla
 				// so if everything is OK, save the elements.
 				if (!lastData.name.isEmpty() && !lastData.first.isEmpty())
 				{
+					parsedElements = true;
 					// Some satellites can be listed in multiple files,
 					// and only some of those files may be marked for adding,
 					// so try to preserve the flag - if it's set,
@@ -3086,13 +3194,14 @@ void Satellites::parseTleFile(QFile& openFile, TleDataHash& tleList, bool addFla
 					<< QDir::toNativeSeparators(openFile.fileName()) << ": " << line;
 		}
 	}
+	return parsedElements;
 }
 
-void Satellites::parseCsvFile(QFile& openFile, const QStringList& headerEntries, TleDataHash& tleList,
+bool Satellites::parseCsvFile(QFile& openFile, const QStringList& headerEntries, TleDataHash& tleList,
                               bool addFlagValue, const QString &tleURL)
 {
 	if (!openFile.isOpen() || !openFile.isReadable())
-		return;
+		return false;
 
 	int OBJECT_NAME = -1;
 	int OBJECT_ID = -1;
@@ -3147,9 +3256,10 @@ void Satellites::parseCsvFile(QFile& openFile, const QStringList& headerEntries,
 	    MEAN_MOTION_DOT < 0 || MEAN_MOTION_DDOT < 0)
 	{
 		warn("Bad satellite CSV header", "not all required fields are present", {});
-		return;
+		return false;
 	}
 
+	bool parsedElements = false;
 	while (!openFile.atEnd())
 	{
 		const auto lineEntries = QString(openFile.readLine()).trimmed().split(QLatin1Char(','));
@@ -3209,6 +3319,7 @@ void Satellites::parseCsvFile(QFile& openFile, const QStringList& headerEntries,
 		data.second = generateTleLine2(entry, warnAboutLine);
 		if (data.second.isEmpty()) continue;
 
+		parsedElements = true;
 		// Some satellites can be listed in multiple files,
 		// and only some of those files may be marked for adding,
 		// so try to preserve the flag - if it's set,
@@ -3218,6 +3329,7 @@ void Satellites::parseCsvFile(QFile& openFile, const QStringList& headerEntries,
 		if (data.addThis || !tleList.contains(data.id))
 			tleList.insert(data.id, data); // Overwrite if necessary
 	}
+	return parsedElements;
 }
 
 QString Satellites::decodeSatIDFromAlpha5(QString& satId)

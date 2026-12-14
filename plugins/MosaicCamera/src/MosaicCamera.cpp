@@ -30,6 +30,7 @@
 #include "MosaicCamera.hpp"
 #include "MosaicCameraDialog.hpp"
 #include "StelUtils.hpp"
+#include "StelVersion.hpp"
 #include "StelPainter.hpp"
 #include "CustomObject.hpp"
 
@@ -58,7 +59,7 @@ StelPluginInfo MosaicCameraStelPluginInterface::getPluginInfo() const
 	info.authors = "Josh Meyers";
 	info.contact = "jmeyers314@gmail.com";
 	info.description = N_("Mosaic Camera Overlay");
-	info.version = MOSAICCAMERA_PLUGIN_VERSION;
+	info.version = PACKAGE_VERSION;
 	info.license = MOSAICCAMERA_PLUGIN_LICENSE;
 	return info;
 }

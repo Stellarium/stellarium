@@ -190,7 +190,7 @@ def update_descriptions_pot(sclist, pot):
             entry = polib.POEntry(comment = sc_name + " sky culture name", msgid = sc_name, msgstr = "")
             pot.append(entry)
 
-            standard_l2_titles = ['Introduction', 'Description', 'Constellations', 'Extras', 'References', 'Authors', 'License']
+            standard_l2_titles = ['Introduction', 'Description', 'Constellations', 'Asterisms', 'Extras', 'References', 'Authors', 'License']
             for n in range(1,len(sectionsL2),2):
                 sec_title = sectionsL2[n].strip()
                 sec_body = re.sub(r'^\n+', "", sectionsL2[n+1].rstrip())

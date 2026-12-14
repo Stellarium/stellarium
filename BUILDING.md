@@ -139,6 +139,18 @@ sudo dnf install cmake gcc graphviz doxygen gettext git \
                  qt5-qtcharts-devel qt5-qtwebengine-devel exiv2-devel
 ```
 
+#### openSUSE
+
+Note: These packages are for the Qt 6 build, which is the default.
+
+```
+sudo zypper install cmake gcc gcc-c++ make graphviz doxygen gettext git \
+                 qt6-base-devel qt6-charts-devel qt6-gui-private-devel qt6-linguist-devel \
+                 qt6-multimedia-devel qt6-multimediawidgets-devel qt6-positioning-devel \
+                 qt6-serialport-devel qt6-svg-devel qt6-tools-devel \
+                 qt6-webenginewidgets-devel libexiv2-devel
+```
+
 #### Linux with outdated Qt
 
 Stellarium tracks the recent Qt releases fairly closely and as such many Linux distribution repositories do 
@@ -739,6 +751,8 @@ Then you can double-click this link, or even place it in your task bar.
 
 ## Code testing
 
+### Test suite
+
 There are several test programs in the repository. To build them, define `-DENABLE_TESTING=ON` (or 
 `-DENABLE_TESTING=1`), or configure cmake in QtCreator's Projects tab.
 
@@ -757,6 +771,12 @@ or
 ```
 $ ctest --output-on-failure
 ```
+
+### Manual testing
+
+Some functionality, especially that which requires additional hardware, is better tested manually.
+See [TESTING.md](TESTING.md) for some techniques to avoid the need to have the necessary hardware
+while still exercising Stellarium's support for it.
 
 ## Packaging
 

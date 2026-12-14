@@ -71,12 +71,14 @@ core.wait(...);
    - StelVideoMgr
    - StelMovementMgr
    - StelSkyDrawer
+   - StelObjectMgr
    - StelSkyLayerMgr
    - StelSkyCultureMgr
    - SpecialMarkersMgr
    - MilkyWay
    - ZodiacalLight
    - HipsMgr
+   - ToastMgr
    - NomenclatureMgr
    .
   For example, to access LandscapeMgr::setFlagAtmosphere(), use the scripting

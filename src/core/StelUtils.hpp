@@ -22,6 +22,7 @@
 
 #include <set>
 #include <cmath>
+#include <functional>
 #include "VecMath.hpp"
 
 #include <QVariantMap>
@@ -119,6 +120,9 @@ namespace StelUtils
 	//! Return the version of stellarium, i.e. "23.1.0"
 	QString getApplicationVersion();
 
+	//! Return whether the version of stellarium contains a revision id
+	bool isApplicationVersionDetailed();
+
 	//! Return the public version of stellarium, i.e. "23.1"
 	QString getApplicationPublicVersion();
 
@@ -192,7 +196,10 @@ namespace StelUtils
 	//! @param d degree component
 	//! @param m minute component
 	//! @param s second component
-	void radToDms(double rad, bool& sign, unsigned int& d, unsigned int& m, double& s);
+	//! @param precision when 0 or more, the angle is rounded to this many decimals of a second
+	//! before it is split, so the seconds never round up to 60 when shown with that precision.
+	//! When negative (the default), seconds above 59.9 are carried into the minutes.
+	void radToDms(double rad, bool& sign, unsigned int& d, unsigned int& m, double& s, int precision = -1);
 
 	//! Convert an angle in radian to decimal degree.
 	//! @param rad input angle in radian
@@ -262,7 +269,10 @@ namespace StelUtils
 	//! @param d degree component
 	//! @param m minute component
 	//! @param s second component
-	void decDegToDms(double angle, bool& sign, unsigned int& d, unsigned int& m, double& s);
+	//! @param precision when 0 or more, the angle is rounded to this many decimals of a second
+	//! before it is split, so the seconds match what is shown with that precision.
+	//! When negative (the default), seconds above 59.9 are carried into the minutes.
+	void decDegToDms(double angle, bool& sign, unsigned int& d, unsigned int& m, double& s, int precision = -1);
 
 	//! Convert an angle in decimal degrees to a dms formatted string.
 	//! @param angle input angle in decimal degrees
@@ -706,7 +716,13 @@ namespace StelUtils
 	//! Convert days (float) to a time string ready for speech output
 	QString daysFloatToDHMSnarration(float days);
 
-	//! The method to splitting the text by substrings by some limit of string length
+	//! Insert explicit line breaks into a text which is displayed in the info panel.
+	//! Breaking is done at spaces. Tokens of scripts written without spaces (CJK) which are
+	//! longer than @p limit are additionally split between characters, while HTML markup is
+	//! never split.
+	//! @param s the text, may contain simple HTML markup like @c &lt;em&gt; or @c &lt;br/&gt;
+	//! @param limit approximate line length in columns of half an em, i.e. CJK characters
+	//!        count as two columns
 	QString wrapText(const QString& s, const int limit = 52);
 
 	//! Get Delta-T estimation for a given date.
@@ -1232,6 +1248,35 @@ namespace StelUtils
 
 	//! @brief Compute percentage of the Sun visible taking into account eclipsing by the (assumed spherical) Moon
 	double sunVisibilityDueToMoon(double sunAngularRadius, double moonAngularRadius, double angleBetweenSunAndMoon);
+
+	//! @brief Find the moments when an object returns to a given direction in the observer's sky.
+	//!
+	//! The search works in the observer's hour angle/declination frame. This frame is a fixed rotation of the
+	//! horizontal frame, so the same direction there means the same azimuth and altitude.
+	//! The hour angle changes steadily with time, so in each diurnal cycle there is exactly one moment
+	//! when the object's hour angle equals that of the target. This moment is solved for, and kept
+	//! if the object is then within @p tolerance of the target direction.
+	//! @param directionAt function returning the object's direction at a JD as a unit vector in the hour angle/declination
+	//!        frame (see StelObject::getSiderealPosApparent())
+	//! @param target the target direction, as a unit vector in the same frame
+	//! @param startJD start of the search interval (JD)
+	//! @param endJD end of the search interval (JD)
+	//! @param tolerance largest accepted angular distance from the target direction (radians)
+	//! @return the matching JDs, in increasing order
+	//! @note The length of the object's diurnal cycle is measured at @p startJD, so this works for any
+	//!       observer's planet, including those with retrograde rotation.
+	QList<double> findSameSkyPosition(const std::function<Vec3d(double)>& directionAt, const Vec3d& target,
+					  double startJD, double endJD, double tolerance);
+
+	//! Scan a function for its local minima, as the first stage of locating them precisely.
+	//! The function is sampled at a constant @p step, and each sample at which it stops decreasing is returned:
+	//! the local minimum then lies within the two steps before that sample.
+	//! @param f the function to scan, e.g. the angular distance between two objects at a JD
+	//! @param startJD start of the scan (JD)
+	//! @param stopJD end of the scan (JD)
+	//! @param step time between samples (days). Minima less than about two steps apart can be missed.
+	//! @return the JDs of the samples that follow each local minimum, in increasing order
+	QList<double> findSamplesAfterLocalMinima(const std::function<double(double)>& f, double startJD, double stopJD, double step);
 }
 
 #endif // STELUTILS_HPP

@@ -310,6 +310,8 @@ private:
 
 	static Vec3f getHintColor(Nebula::NebulaType nType);
 	float getVisibilityLevelByMagnitude() const;
+	//! Outlines are drawn when this value is within the hints magnitude limit.
+	float getOutlineVisibilityLevelByMagnitude() const;
 	float getHintSize(StelPainter& sPainter) const;
 
 	//! Get the printable description of morphological nebula type.

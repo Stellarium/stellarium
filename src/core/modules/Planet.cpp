@@ -41,6 +41,7 @@
 #include "StelModuleMgr.hpp"
 #include "StelMovementMgr.hpp"
 #include "StelPainter.hpp"
+#include "StelVertexArray.hpp"
 #include "StelTranslator.hpp"
 #include "StelLocaleMgr.hpp"
 #include "StelUtils.hpp"
@@ -366,6 +367,8 @@ void Planet::init()
 	RotationElements::updatePlanetCorrections(J2000, RotationElements::Saturn);
 	RotationElements::updatePlanetCorrections(J2000, RotationElements::Uranus);
 	RotationElements::updatePlanetCorrections(J2000, RotationElements::Neptune);
+
+	initShader();
 }
 
 Planet::~Planet()
@@ -5306,8 +5309,6 @@ void Planet::drawSphere(const StelPainterLight& light, StelPainter* painter, flo
 	//check if shaders are loaded
 	if(!shader)
 	{
-		Planet::initShader();
-
 		if(shaderError)
 		{
 			qCritical()<<"Can't use planet drawing, shaders invalid!";
@@ -5453,14 +5454,27 @@ void Planet::drawSphere(const StelPainterLight& light, StelPainter* painter, flo
 		GL(ringPlanetShaderProgram->setUniformValue(ringPlanetShaderVars.shadowCount, 1));
 		GL(ringPlanetShaderProgram->setUniformValue(ringPlanetShaderVars.shadowData, shadowCandidatesData));
 		
+		// Seen from the planet itself, the rings surround the observer. A triangle
+		// crossing the projection seam would draw a band across the entire view.
+		StelVertexArray ringMesh;
+		if (drawOnlyRing)
+			ringMesh.vertex.reserve(ringModel.vertexArr.size()/3);
+
 		projectedVertexArr.resize(ringModel.vertexArr.size());
 		for (int i=0;i<ringModel.vertexArr.size()/3;++i)
 		{
 			Vec3f p = *(reinterpret_cast<const Vec3f*>(ringModel.vertexArr.constData()+i*3));
 			p *= sphereScaleF;
+			if (drawOnlyRing)
+				ringMesh.vertex << p.toVec3d();
 			painter->getProjector()->project(p, *(reinterpret_cast<Vec3f*>(projectedVertexArr.data()+i*3)));
 		}
-		
+		if (drawOnlyRing)
+		{
+			ringMesh.indices = ringModel.indiceArr;
+			ringModel.indiceArr = ringMesh.removeDiscontinuousTriangles(painter->getProjector().data()).indices;
+		}
+
 		if(!ringsVAO)
 		{
 			ringsVAO.reset(new QOpenGLVertexArrayObject);
@@ -5526,7 +5540,7 @@ void Planet::drawSphere(const StelPainterLight& light, StelPainter* painter, flo
 // Draw the Hips survey.
 void Planet::drawSurvey(const StelPainterLight& light, StelCore* core, StelPainter* painter)
 {
-	if (!Planet::initShader()) return;
+	if (shaderError) return;
 	static SolarSystem* ssm = GETSTELMODULE(SolarSystem);
 
 	painter->setDepthMask(true);

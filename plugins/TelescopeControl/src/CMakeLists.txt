@@ -14,6 +14,7 @@ ENDIF()
 if(WIN32)
     add_subdirectory(ASCOM)
 endif(WIN32)
+add_subdirectory(Alpaca)
 
 SET(TelescopeControl_RES ../resources/TelescopeControl.qrc)
 IF (${QT_VERSION_MAJOR} EQUAL "5")
@@ -46,6 +47,7 @@ TARGET_LINK_LIBRARIES(TelescopeControl-static
     TelescopeControl_Lx200
     TelescopeControl_NexStar
     TelescopeControl_Rts2
+    TelescopeControl_Alpaca
     TelescopeControl_common
     Qt${QT_VERSION_MAJOR}::Core
     Qt${QT_VERSION_MAJOR}::Widgets

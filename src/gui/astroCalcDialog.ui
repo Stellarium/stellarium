@@ -1730,12 +1730,18 @@
                  </widget>
                 </item>
                 <item>
-                 <widget class="QLabel" name="monthlyElevationTimeInfo">
-                  <property name="text">
-                   <string/>
+                 <widget class="QSpinBox" name="monthlyElevationHourSpinBox">
+                  <property name="toolTip">
+                   <string>Local Time in hours</string>
                   </property>
-                  <property name="alignment">
-                   <set>Qt::AlignCenter</set>
+                  <property name="keyboardTracking">
+                   <bool>false</bool>
+                  </property>
+                  <property name="wrapping">
+                   <bool>true</bool>
+                  </property>
+                  <property name="maximum">
+                   <number>23</number>
                   </property>
                  </widget>
                 </item>

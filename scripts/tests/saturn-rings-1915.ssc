@@ -1,0 +1,19 @@
+// Regression for #1915. From Saturn, the rings should form a curved arc
+// without a separate straight band crossing the sky in Hammer-Aitoff.
+core.setTimeRate(0);
+core.setObserverLocation(-0.1255556, 51.5083333, 0, 0, "Ring test", "Saturn");
+core.setDate("2021-09-23T20:33:08", "utc");
+LandscapeMgr.setFlagAtmosphere(false);
+LandscapeMgr.setFlagLandscape(false);
+LandscapeMgr.setFlagFog(false);
+core.wait(0.5);
+
+function showRings(projection) {
+    core.setProjectionMode(projection);
+    core.moveToAltAzi("0d", "285d", 0);
+    StelMovementMgr.zoomTo(98.9, 0);
+}
+
+showRings("ProjectionPerspective");
+core.wait(3);
+showRings("ProjectionHammer");

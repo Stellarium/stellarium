@@ -1778,7 +1778,7 @@ void StelPainter::drawSphericalTriangles(const StelVertexArray& va, bool texture
 // Draw the given SphericalPolygon.
 void StelPainter::drawSphericalRegion(SphericalRegion* poly, SphericalPolygonDrawMode drawMode, const SphericalCap* clippingCap, const bool doSubDivise, const double maxSqDistortion, const Vec3d &observerVelocity)
 {
-	if (!prj->getBoundingCap().intersects(poly->getBoundingCap()))
+	if (!mayDrawSphericalRegion(prj->getBoundingCap(), *poly))
 		return;
 
 	bool oldCullFace = glState.cullFace;

@@ -787,7 +787,7 @@ python3 compare_ssystem_major_JPL.py ./ssystem_major.ini --years 1\
 \end{commands}
 
 If no object name is given, all objects defined in \texttt{ssystem\_major.ini} are
-evaluated. The \texttt{--max-error} option can be used to flag objects whose maximum
+evaluated. The \texttt{-{}-max-error} option can be used to flag objects whose maximum
 error exceeds a chosen threshold, making it easy to identify moons that require updated
 elements.
 
@@ -893,45 +893,45 @@ be controlled with command-line options.  The most useful ones are
 listed below.
  
 \begin{description}
-\item[\texttt{--count} \textit{N}] Fetch the first \textit{N}
+\item[\texttt{-{}-count} \textit{N}] Fetch the first \textit{N}
   consecutively numbered asteroids, starting from~1 (or from
-  \texttt{--start-at}).  Default: \texttt{500}.
+  \texttt{-{}-start-at}).  Default: \texttt{500}.
  
-\item[\texttt{--numbers} \textit{N,N,...}] Fetch a specific,
+\item[\texttt{-{}-numbers} \textit{N,N,...}] Fetch a specific,
   comma-separated list of asteroid numbers instead of a sequential
   range.  Useful for targeting a particular set of objects, such as the
   343 asteroids used in the JPL DE431 planetary ephemeris.  Overrides
-  \texttt{--count} and \texttt{--start-at}.  Example:
-  \texttt{--numbers 1,2,3,4,433}.
+  \texttt{-{}-count} and \texttt{-{}-start-at}.  Example:
+  \texttt{-{}-numbers 1,2,3,4,433}.
  
-\item[\texttt{--span} \textit{YEARS}] Total width of the time window in
-  years, centred on \texttt{--center}.  Default: \texttt{200}.
+\item[\texttt{-{}-span} \textit{YEARS}] Total width of the time window in
+  years, centred on \texttt{-{}-center}.  Default: \texttt{200}.
  
-\item[\texttt{--center} \textit{YEAR}] Midpoint year of the time
+\item[\texttt{-{}-center} \textit{YEAR}] Midpoint year of the time
   window.  Fractional years are accepted.  Shifting the centre toward
   the past improves coverage of historical events; shifting it toward
   the future is better for long-range planning.  Default: \texttt{2026}.
  
-\item[\texttt{--epochs} \textit{N}] Number of orbital snapshots per
+\item[\texttt{-{}-epochs} \textit{N}] Number of orbital snapshots per
   asteroid spread evenly across the time window.  More snapshots give
   smoother and more accurate positions when the simulation date is far
   from the nearest snapshot, at the cost of a larger file and a longer
-  download.  Together with \texttt{--span} this determines the interval
+  download.  Together with \texttt{-{}-span} this determines the interval
   between snapshots: $\mathit{interval} = \mathit{span} /
   (\mathit{epochs} - 1)$.  Default: \texttt{400}
   (${\approx}$6-month intervals over 200 years).
  
-\item[\texttt{--out} \textit{FILE}] Output filename.  Default:
+\item[\texttt{-{}-out} \textit{FILE}] Output filename.  Default:
   \texttt{asteroid\_elements.json}.
  
-\item[\texttt{--delay} \textit{SECS}] Pause between consecutive
+\item[\texttt{-{}-delay} \textit{SECS}] Pause between consecutive
   Horizons requests, in seconds.  Increase this value if the server
   returns rate-limit errors.  Default: \texttt{0.6}.
 \end{description}
  
 \noindent JPL Horizons caps the number of requested dates per query at
 80.  The script splits larger epoch lists into batches of~80
-automatically, so any value of \texttt{--epochs} is supported.
+automatically, so any value of \texttt{-{}-epochs} is supported.
  
 \paragraph{Examples}
  
