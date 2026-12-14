@@ -30,6 +30,7 @@ class TestGeomMath : public QObject
 private slots:
 	void initTestCase();
 	void testAABBox();
+	void testLineMiter();
 
 private:
 	QVariantList data;

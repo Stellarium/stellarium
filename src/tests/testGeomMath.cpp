@@ -84,3 +84,22 @@ void TestGeomMath::testAABBox()
 		QVERIFY(aabox.negativeVertex(max)==min);
 	}
 }
+
+void TestGeomMath::testLineMiter()
+{
+	const Vec2f up(0.f, 1.f);
+	Vec2f miter;
+	QVERIFY(computeLineMiter(up, up, miter));
+	QVERIFY(miter == up);
+	QVERIFY(computeLineMiter(up, Vec2f(-1.f, 0.f), miter));
+	QVERIFY(miter == Vec2f(-1.f, 1.f));
+
+	// Reversing along an edge-on orbit must not produce an unbounded join.
+	QVERIFY(!computeLineMiter(up, -up, miter));
+	QVERIFY(!computeLineMiter(up, normalize(Vec2f(0.001f, -1.f)), miter));
+
+	// Either side of the four-half-width miter limit.
+	QVERIFY(computeLineMiter(up, Vec2f(0.6f, -0.8f), miter));
+	QVERIFY(miter.norm() <= 4.f);
+	QVERIFY(!computeLineMiter(up, Vec2f(0.28f, -0.96f), miter));
+}
