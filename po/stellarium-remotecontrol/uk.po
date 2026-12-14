@@ -3592,6 +3592,9 @@ msgid ""
 "Stellarium display state (which constellations are shown, which grids are "
 "on, the view direction, etc.)."
 msgstr ""
+"«Використовувати save_state.inc» змінює те, ЯК сценарій зберігає та "
+"відновлює ваш стан показу Stellarium (які сузір’я показано, які сітки "
+"увімкнено, напрямок перегляду тощо)."
 
 #: index.html:4730
 msgid "Checked"
@@ -3606,6 +3609,12 @@ msgid ""
 "share the script or run it on a different machine, where you cannot predict "
 "the initial state."
 msgstr ""
+"Сценарій містить стандартний файл Stellarium 'save_state.inc' і викликає "
+"його помічники saveState() / restoreState(). Це зберігає набагато більший "
+"набір параметрів показу, включаючи сітки, туманності, ландшафти, проекцію, "
+"нічний режим і розташування спостерігача — все в одному виклику. "
+"Скористайтеся цим, якщо ви плануєте поділитися сценарієм або запустити його "
+"на іншій машині, де ви не можете передбачити початковий стан."
 
 #: index.html:4734
 msgid "Unchecked"
@@ -3619,12 +3628,19 @@ msgid ""
 "Use this if you are running the script on your own machine and prefer "
 "minimal side effects."
 msgstr ""
+"Сценарій зберігає та відновлює лише параметри, пов’язані з лініями сузір’їв,"
+" мітками, межами, областями та графікою. Він самодостатній (без зовнішнього "
+"файла включення) і менше змінює налаштування Stellarium. Скористайтеся цим, "
+"якщо ви запускаєте сценарій на власному комп’ютері та віддаєте перевагу "
+"мінімальним побічним ефектам."
 
 #: index.html:4739
 msgid ""
 "Note: 'save_state.inc' must be available in your Stellarium scripts folder. "
 "It ships with Stellarium, so this is normally not a problem."
 msgstr ""
+"Зауваження: «save_state.inc» має бути доступним у вашій теці зі сценаріями "
+"Stellarium. Він постачається зі Stellarium, тому зазвичай це не проблема."
 
 #: index.html:4742 index.html:4776 index.html:4805
 msgid "Additional Options"
@@ -3635,10 +3651,13 @@ msgid ""
 "Duration, FOV, line thickness, colors, artwork intensity, and fade effects "
 "are all customizable below. Changes are reflected in the generated script."
 msgstr ""
+"Нижче можна налаштувати тривалість, поле зору, товщину лінії, кольори, "
+"інтенсивність графіки та ефекти згасання. Зміни буде показано у створеному "
+"сценарії. "
 
 #: index.html:4747
 msgid "Visibility Filter Interaction"
-msgstr ""
+msgstr "Взаємодія із фільтром видимості"
 
 #: index.html:4749
 msgid ""
@@ -3647,24 +3666,37 @@ msgid ""
 "snapshot, so the same sky is reproduced. See 'Controls Help' for details, "
 "and 'Stars Tour Generator Help' for the full metadata description."
 msgstr ""
+"Якщо під час створення сценарію активним є фільтр «Лише видимі над "
+"горизонтом», сценарій фіксує місце перебування спостерігача та час на "
+"поточному знімку, тому відтворюється те саме небо. Перегляньте «Довідку щодо"
+" елементів керування», щоб отримати докладніші відомості, і «Довідку щодо "
+"створення туру зірками», щоб ознайомитися із повним описом метаданих."
 
 #: index.html:4758
 msgid ""
 "Generate a Stellarium script that tours through asterisms selected from the "
 "current culture."
 msgstr ""
+"Створити сценарій Stellarium з туром астеризмами, які позначено у поточній "
+"картині зоряного неба."
 
 #: index.html:4763
 msgid ""
 "Some asterisms include 'ray helpers' — auxiliary lines that radiate outward "
 "to indicate extent. The generated script can toggle these on or off."
 msgstr ""
+"До деяких астеризмів включено напрямні — допоміжні лінії, які радіально "
+"розходяться назовні, щоб вказати протяжність. Створений сценарій може "
+"вмикати або вимикати їх."
 
 #: index.html:4768
 msgid ""
 "If Multi-Select is active, only selected asterisms are included. Otherwise "
 "all asterisms of the culture are used."
 msgstr ""
+"Якщо активний режим мультипозначення, буде включено лише позначені "
+"астеризми. Якщо режим неактивний, буде використано усі астеризми картини "
+"зоряного неба."
 
 #: index.html:4773 index.html:4802
 msgid ""
@@ -3674,18 +3706,28 @@ msgid ""
 "asterism-related options only. See the Constellations Tour Generator Help "
 "for a full comparison."
 msgstr ""
+"«Використовувати save_state.inc» використовує стандартний файл включення "
+"Stellarium для збереження та відновлення ширшого набору параметрів показу "
+"(сітки, туманності, ландшафт, проєкція, нічний режим, розташування "
+"спостерігача). Якщо не позначено, відновлення обмежується лише параметрами, "
+"пов’язаними із астеризмами. Перегляньте довідку щодо засобу створення турів "
+"сузір'ями, щоб ознайомитися із повним порівнянням."
 
 #: index.html:4778
 msgid ""
 "Duration, zoom FOV, colors, line thickness, and fade effects can be "
 "customized below."
 msgstr ""
+"Нижче можна налаштувати тривалість, кут огляду масштабування, кольори, "
+"товщину ліній та ефекти згасання."
 
 #: index.html:4787
 msgid ""
 "Generate a Stellarium script that tours through lunar mansions (stations) of"
 " the current culture."
 msgstr ""
+"Створити сценарій Stellarium з туром місячними станціями (стоянками) у "
+"поточній картині зоряного неба."
 
 #: index.html:4792
 msgid ""
@@ -3693,24 +3735,33 @@ msgid ""
 "cultures use different systems: Arabic (28 mansions), Chinese (28 Xiu), "
 "Indian (28 Nakshatras)."
 msgstr ""
+"Місячні станції — це ділянки шляху Місяця по небу. Різні культури "
+"використовують різні системи: арабська (28 станцій), китайська (28 сю), "
+"індійська (28 накшатр)."
 
 #: index.html:4797
 msgid ""
 "If Multi-Select is active, only selected mansions are included. Otherwise "
 "all mansions of the culture are used."
 msgstr ""
+"Якщо активний режим мультипозначення, буде включено лише позначені станції. "
+"Якщо режим неактивний, буде використано усі станції картини зоряного неба."
 
 #: index.html:4807
 msgid ""
 "Duration, zoom FOV, lines color, screen labels, and fade effects can be "
 "customized below."
 msgstr ""
+"Тривалість, поле зору при масштабуванні, колір ліній, написи на екрані та "
+"ефекти поступової появи чи зникнення можна налаштувати нижче."
 
 #: index.html:4816
 msgid ""
 "Generate a Stellarium script that tours through selected stars and celestial"
 " objects from the current culture."
 msgstr ""
+"Створити сценарій Stellarium з туром зірками і небесними об'єктами, які "
+"позначено у поточній картині зоряного неба."
 
 #: index.html:4819
 msgid "Object Types"
@@ -3722,82 +3773,108 @@ msgid ""
 " planets, and deep-sky objects (M, NGC, etc.) — whatever the current culture"
 " defines."
 msgstr ""
+"Створений сценарій може містити: зірки (HIP), подвійні зірки, змінні зірки, "
+"планети та віддалені об'єкти (M, NGC тощо) — усе те, що визначає поточна "
+"картина неба."
 
 #: index.html:4824
 msgid "Visibility-Filtered Scripts"
-msgstr ""
+msgstr "Сценарії із фільтруванням за видимістю"
 
 #: index.html:4826
 msgid ""
 "When the 'Visible above horizon only' filter is active, the generated script"
 " includes:"
 msgstr ""
+"Якщо активним є фільтр «Лише видимі над горизонтом», до створеного сценарію "
+"буде включено:"
 
 #: index.html:4829
 msgid "A header section listing 'Objects included: N / M'."
-msgstr ""
+msgstr "Розділ заголовка зі списком «Включені об'єкти: N / M»."
 
 #: index.html:4830
 msgid "The observer location, UTC time, and Julian Day at generation time."
 msgstr ""
+"Місце перебування спостерігача, всесвітній час і юліанський день на час "
+"створення."
 
 #: index.html:4831
 msgid ""
 "A 'LOCKED OBSERVER POSITION AND TIME' block that pins the script to that "
 "snapshot."
 msgstr ""
+"Блок «ФІКСОВАНА ПОЗИЦІЯ СПОСТЕРІГАЧА І ЧАС», який прив’язує сценарії до "
+"цього знімка."
 
 #: index.html:4832
 msgid ""
 "Optional commented blocks to save and restore your original location and "
 "time."
 msgstr ""
+"Додаткові закоментовані блоки для збереження та відновлення вашого "
+"початкового місця перебування і часу."
 
 #: index.html:4835
 msgid ""
 "This makes the script reproducible: running it later or on another computer "
 "produces the same sky. See 'Star Controls Help' section 5 for details."
 msgstr ""
+"Завдяки цьому сценарій стає відтворюваним: його запуск згодом або на іншому "
+"комп’ютері дає той самий вигляд неба. Докладнішу інформацію див. у розділі 5"
+" довідки з елементів керування зірками."
 
 #: index.html:4838
 msgid "Multi-Select Integration"
-msgstr ""
+msgstr "Інтеграція мультипозначення"
 
 #: index.html:4840
 msgid "Combine Multi-Select with filters and sorting for precise control:"
 msgstr ""
+"Поєднуйте мультипозначення з фільтрами і упорядкуванням для точнішого "
+"керування:"
 
 #: index.html:4843
 msgid "Filter by visibility to limit to tonight's sky."
 msgstr ""
+"Фільтруйте за видимістю для обмеження переліку вмістом вечірнього неба."
 
 #: index.html:4844
 msgid "Sort by constellation, then use 'Select All' on groups."
 msgstr ""
+"Упорядкуйте за сузір'ями, потім скористайтеся пунктом «Позначити все» для "
+"груп."
 
 #: index.html:4845
 msgid "Or select stars individually after sorting by magnitude."
-msgstr ""
+msgstr "Або виберіть зірки окремо після упорядковування за величиною."
 
 #: index.html:4847
 msgid "See 'Controls Help' for the complete workflow."
 msgstr ""
+"Див. «Довідку з елементів керування», щоб ознайомитися із повною структурою "
+"робочого процесу."
 
 #: index.html:4851
 msgid ""
 "'Use save_state.inc' saves and restores all display settings. Unchecked "
 "manages state manually within the script."
 msgstr ""
+"Використання «save_state.inc» забезпечує збереження та відновлення всіх "
+"параметрів показу. Якщо цей пункт не позначено, керування станом "
+"здійснюється вручну у межах сценарію."
 
 #: index.html:4857
 msgid "Zodiac Controls"
-msgstr ""
+msgstr "Елементи керування зодіаком"
 
 #: index.html:4860
 msgid ""
 "The zodiac signs are the twelve constellations along the ecliptic — the "
 "Sun's apparent path across the sky."
 msgstr ""
+"Знаки зодіаку — це дванадцять сузір'їв, розташованих уздовж екліптики — "
+"видимого шляху Сонця на небі."
 
 #: index.html:4863
 msgid "Navigate"
@@ -3808,10 +3885,12 @@ msgid ""
 "Click any zodiac sign to center the view on its constellation. The FOV is "
 "fixed at 40° for a balanced view of the sign."
 msgstr ""
+"Натисніть будь-який знак зодіаку, щоб відцентрувати огляд на відповідному "
+"сузір’ї. Поле зору зафіксовано на рівні 40° для збалансованого показу знака."
 
 #: index.html:4868
 msgid "Zodiac Data"
-msgstr ""
+msgstr "Дані зодіаку"
 
 #: index.html:4870
 msgid ""
@@ -3819,66 +3898,86 @@ msgid ""
 "cultures define zodiac data — if this tab is empty, the current culture "
 "doesn't include it."
 msgstr ""
+"Знаки зодіаку зчитуються безпосередньо з файла `index.json` відповідної "
+"картини неба. Не всі картини містять дані про знаки зодіаку — якщо ця "
+"вкладка порожня, отже, у поточній картині такі дані відсутні."
 
 #: index.html:4876
 msgid "Scripts Generator Controls"
-msgstr ""
+msgstr "Елементи керування створенням сценаріїв"
 
 #: index.html:4879
 msgid ""
 "These controls filter and organize objects loaded from Stellarium for the "
 "selected object type."
 msgstr ""
+"Ці елементи керування фільтрують і впорядковують об’єкти, завантажені зі "
+"Stellarium, для вибраного типу об’єктів."
 
 #: index.html:4882
 msgid "1. Filter Objects"
-msgstr ""
+msgstr "1. Фільтрування об'єктів"
 
 #: index.html:4885
 msgid ""
 "Shows only objects currently above your horizon. When enabled, you will "
 "immediately see a counter in the tab header showing 'visible / total'."
 msgstr ""
+"Буде показано лише об’єкти, які перебувають над вашим горизонтом. Якщо цей "
+"пункт не позначено, у заголовку вкладки одразу з’явиться лічильник, який "
+"показує співвідношення «видимі / всього»."
 
 #: index.html:4889
 msgid ""
 "Allows sorting the objects by Name, Constellation, Brightness (Magnitude), "
 "or Object Type. Click 'Apply' to re-render the list with the new sort order."
 msgstr ""
+"Надає змогу упорядковувати об'єкти за назвою, сузір'ям, яскравістю (зоряною "
+"величиною) або типом об'єкта. Натисніть «Застосувати», щоб оновити список "
+"відповідно до нового порядку сортування."
 
 #: index.html:4893
 msgid "Ascending or Descending order."
-msgstr ""
+msgstr "Упорядкування за зростанням і спаданням."
 
 #: index.html:4896
 msgid "2. Multi-Select Workflow"
-msgstr ""
+msgstr "2. Робота з множинним позначенням"
 
 #: index.html:4898
 msgid "Multi-Select lets you build a custom list of objects for a tour:"
 msgstr ""
+"Мультипозначення надає вам змогу побудувати нетиповий список об'єктів для "
+"туру:"
 
 #: index.html:4903
 msgid ""
 "Click objects to add/remove them. The counter shows how many are selected. "
 "Use 'Select All' or 'Clear' for quick actions."
 msgstr ""
+"Клацайте на об'єктах, щоб додати або вилучити їх. Лічильник показує, скільки"
+" об'єктів позначено. Скористайтеся пунктами «Позначити все» або «Зняти "
+"позначення», щоб пришвидшити отримання бажаних результатів."
 
 #: index.html:4904
 msgid ""
 "Click 'Generate Script'. Only the selected objects will be included, in the "
 "order they currently appear on screen."
 msgstr ""
+"Натисніть кнопку «Створити сценарій». До сценарію увійдуть лише позначені "
+"об'єкти — у тому порядку, в якому їх буде показано на екрані."
 
 #: index.html:4907
 msgid ""
 "Note: If Multi-Select is OFF, all visible objects (after filters) are "
 "included in the generated script."
 msgstr ""
+"Зауваження: якщо ВИМКНЕНО мультипозначення, усі видимі об’єкти (після "
+"фільтрів) включено до створеного сценарію. "
 
 #: index.html:4913
 msgid "Scripts Generator Tour Help"
-msgstr ""
+msgstr "Довідка із сценаріїв засобу створення турів"
 
 #: index.html:4916
 msgid ""
@@ -3887,26 +3986,35 @@ msgid ""
 "is inserted into the Script Editor tab, where you can review, modify, and "
 "execute it."
 msgstr ""
+"Засіб створення сценаріїв створює сценарій для Stellarium (.ssc), який "
+"автоматизує оглядовий тур об’єктами вибраного типу. Створений сценарій буде "
+"розміщено на вкладці «Редактор сценаріїв», де його можна переглянути, "
+"змінити та виконати. "
 
 #: index.html:4919
 msgid "1. Where the Script Goes"
-msgstr ""
+msgstr "1. Де зберігатиметься сценарій"
 
 #: index.html:4921
 msgid ""
 "After clicking 'Generate Script', the SSC code is shown in the Preview area "
 "below the buttons. From there you can:"
 msgstr ""
+"Після натискання кнопки «Створити сценарій» код SSC буде показано в області "
+"попереднього перегляду під кнопками. Звідти ви можете:"
 
 #: index.html:4924
 msgid "Copies the entire script to your clipboard."
-msgstr ""
+msgstr "Скопіювати увесь сценарій до буфера обміну даними."
 
 #: index.html:4925
 msgid ""
 "Opens the script in the Script Editor tab. You can then run it by pressing "
 "the Run button, or continue editing it manually."
 msgstr ""
+"Відкриває сценарій на вкладці «Редактор сценаріїв». Після цього ви можете "
+"запустити його, натиснувши кнопку «Запустити», або продовжити редагувати "
+"його вручну."
 
 #: index.html:4928
 msgid ""
@@ -3914,16 +4022,24 @@ msgid ""
 " LabelMgr.*, MarkerMgr.*, StelMovementMgr.*, etc.). It can be saved, shared,"
 " or run on any Stellarium installation that supports the same API version."
 msgstr ""
+"Зауваження: створений сценарій використовує стандартний програмний інтерфейс"
+" сценаріїв Stellarium (core.*, LabelMgr.*, MarkerMgr.*, StelMovementMgr.* "
+"тощо). Його можна зберегти, надати спільний доступ або запустити у будь-"
+"якому встановленому Stellarium, де передбачено підтримку тієї самої версії "
+"програмного інтерфейсу."
 
 #: index.html:4931
 msgid "2. Highlighting Objects (Marker and Label)"
-msgstr ""
+msgstr "2. Підсвічування об'єктів (позначка і мітка)"
 
 #: index.html:4933
 msgid ""
 "In the 'Object Highlighting' section of Script Options you can enable two "
 "optional aids that appear on every object during the tour:"
 msgstr ""
+"У розділі «Підсвічування об'єктів» у параметрах сценарію можна увімкнути два"
+" додаткові допоміжні елементи, які буде показано на кожному об'єкті під час "
+"туру:"
 
 #: index.html:4936
 msgid ""
@@ -3931,6 +4047,9 @@ msgid ""
 "target, gear, etc.), a color, and a size. The marker is drawn with "
 "MarkerMgr.markerObject()."
 msgstr ""
+"Фігура, яка міститиме об'єкт. Виберіть одну з 12 фігур (коло, хрест, мішень,"
+" шестерня тощо), а також колір і розмір. Позначка створюється за допомогою "
+"MarkerMgr.markerObject()."
 
 #: index.html:4937
 msgid ""
@@ -3938,6 +4057,9 @@ msgid ""
 "(N/S/E/W/...), and whether to draw a connecting line. The label is drawn "
 "with LabelMgr.labelObject()."
 msgstr ""
+"Текстова мітка, прикріплена до об’єкта. Виберіть колір, розмір, розташування"
+" (пн/пд/сх/зх/...) і чи потрібно малювати сполучну лінію. Мітку буде "
+"намальовано за допомогою LabelMgr.labelObject()."
 
 #: index.html:4940
 msgid ""
@@ -3947,10 +4069,16 @@ msgid ""
 " the next object is visited. This is controlled by the per-object cleanup "
 "flags in the generated script."
 msgstr ""
+"Для кожного з елементів ви можете наказати програмі зберегти його після "
+"переходу туру до наступного об’єкта. Якщо позначено «Зберігати ... після "
+"виходу з об’єкта», позначка/мітка залишатиметься на екрані до кінця туру. В "
+"іншому випадку елемент буде вилучено, як тільки відбудеться перехід до "
+"наступного об'єкта. Цим керують пункти очищення для кожного об’єкта у "
+"створеному сценарії."
 
 #: index.html:4943
 msgid "3. Cleanup at End of Tour"
-msgstr ""
+msgstr "3. Очищення наприкінці туру"
 
 #: index.html:4945
 msgid ""
@@ -3959,10 +4087,15 @@ msgid ""
 "of the tour. This is useful when you have chosen to keep the markers/labels "
 "during the tour but want to start the next presentation with a clean slate."
 msgstr ""
+"Два додаткові пункти визначають, чи викликатиме скрипт методи "
+"`MarkerMgr.deleteAllMarkers()` та `LabelMgr.deleteAllLabels()` на самому "
+"завершенні туру. Це корисно у тих випадках, коли ви вирішили залишити "
+"позначки або мітки під час туру, але хочете розпочати наступну презентацію "
+"«з чистого аркуша»."
 
 #: index.html:4948
 msgid "4. Deep Sky Options (only for DSO types)"
-msgstr ""
+msgstr "4. Параметри віддалених об'єктів (лише для типів віддалених об'єктів)"
 
 #: index.html:4950
 msgid ""
@@ -3970,20 +4103,29 @@ msgid ""
 "Catalogue, Nebulae, Supernovae), an additional 'Deep Sky Options' section "
 "becomes visible. It controls:"
 msgstr ""
+"Якщо вибраний тип об'єктів належить до категорії об'єктів далекого космосу "
+"(наприклад, об'єкти з каталогу Мессьє, туманності, наднові зірки), стає "
+"видимим додатковий розділ — «Параметри віддалених об'єктів». Він надає змогу"
+" керувати такими параметрами:"
 
 #: index.html:4953
 msgid ""
 "Whether to show DSO hints (MarkerMgr-like markers drawn by "
 "NebulaMgr.setFlagHints)."
 msgstr ""
+"Визначає, чи слід показувати підказки для віддалених об'єктів — позначки, "
+"подібні до тих, що створюються через MarkerMgr, які буде намальовано за "
+"допомогою NebulaMgr.setFlagHints."
 
 #: index.html:4954
 msgid "The amount of hints and labels (0 to 10)."
-msgstr ""
+msgstr "Кількість підказок і міток (від 0 до10)."
 
 #: index.html:4955
 msgid "Whether to show outlines for large DSOs (NebulaMgr.setFlagOutlines)."
 msgstr ""
+"Визначає, чи слід показувати контури для великих віддалених об'єктів "
+"(NebulaMgr.setFlagOutlines)."
 
 #: index.html:4956
 msgid ""
@@ -3991,6 +4133,10 @@ msgid ""
 "(ToastMgr.setFlagShow). The DSS visibility time controls how long the script"
 " waits for the survey image to load before moving on."
 msgstr ""
+"Визначає, чи слід вмикати фонове зображення з цифрового огляду неба "
+"(ToastMgr.setFlagShow). Параметр часу видимості DSS визначає, як довго "
+"сценарій чекатиме на завантаження зображення огляду, перш ніж продовжити "
+"виконання."
 
 #: index.html:4957
 msgid ""
@@ -3998,12 +4144,18 @@ msgid ""
 "(NebulaMgr.setCatalogFilters(4)) or 'Standard catalogs (M, NGC, IC)' "
 "(NebulaMgr.selectStandardCatalogs())."
 msgstr ""
+"Фільтри каталогів: «Показувати лише об'єкти Мессьє» "
+"(NebulaMgr.setCatalogFilters(4)) або «Стандартні каталоги (M, NGC, IC)» "
+"(NebulaMgr.selectStandardCatalogs())."
 
 #: index.html:4960
 msgid ""
 "Tip: the DSO options are ignored for non-DSO types (stars, constellations, "
 "planets, etc.). They do not appear in the generated script."
 msgstr ""
+"Підказка: параметри для віддалених об'єктів (DSO) буде проігноровано для "
+"об'єктів інших типів (зірок, сузір'їв, планет тощо). Їх не буде показано у "
+"створеному сценарії."
 
 #: index.html:4963
 msgid "5. Common Options"
@@ -4011,42 +4163,52 @@ msgstr "5. Загальні параметри"
 
 #: index.html:4965
 msgid "The general Script Options control:"
-msgstr ""
+msgstr "Загальні елементи керування параметрами сценаріїв:"
 
 #: index.html:4968
 msgid "Duration per object, Zoom FOV, Overview FOV, Font size."
 msgstr ""
+"Тривалість для об'єкта, поле зору при масштабуванні, поле зору в оглядовому "
+"режимі, розмір шрифту."
 
 #: index.html:4969
 msgid ""
 "Whether to show on-screen labels and selection markers "
 "(core.selectObjectByName)."
 msgstr ""
+"Визначає, чи слід показувати на екрані підписи та позначки вибору "
+"(core.selectObjectByName)."
 
 #: index.html:4970
 msgid ""
 "Whether to lock the current observer location and time "
 "(core.setObserverLocation / core.setJDay)."
 msgstr ""
+"Визначає, чи слід фіксувати поточне місце перебування спостерігача і час "
+"(core.setObserverLocation / core.setJDay)."
 
 #: index.html:4971
 msgid ""
 "Whether to save and restore the whole display state with save_state.inc."
 msgstr ""
+"Визначає, чи слід зберігати та відновлювати весь стан показу за допомогою "
+"save_state.inc."
 
 #: index.html:4972
 msgid ""
 "Whether to show the landscape/horizon at the beginning of the tour "
 "(LandscapeMgr.setFlagLandscape)."
 msgstr ""
+"Визначає, чи слід показувати ландшафт/горизонт на початку туру "
+"(LandscapeMgr.setFlagLandscape)."
 
 #: index.html:4975
 msgid "6. Adaptive Behavior by Type Family"
-msgstr ""
+msgstr "6. Адаптивна поведінка за сімейством типів"
 
 #: index.html:4977
 msgid "The script automatically adapts to the selected type:"
-msgstr ""
+msgstr "Сценарій автоматично адаптується до вибраного типу:"
 
 #: index.html:4980
 msgid ""
@@ -4071,6 +4233,8 @@ msgid ""
 "This behavior mirrors the presets documented in StelMainScriptAPI.hpp and "
 "provides a natural starting point for each type of astronomical content."
 msgstr ""
+"Така поведінка відповідає налаштуванням, описаним у StelMainScriptAPI.hpp, і"
+" слугує природною відправною точкою для кожного типу астрономічних даних."
 
 #: tablet7in.html:117
 msgid "Time Jump"
@@ -4230,15 +4394,15 @@ msgstr "Мінорна зупинка"
 
 #: tablet7in.html:895
 msgid "Show only constellations currently above horizon"
-msgstr ""
+msgstr "Показувати лише сузір'я, які перебувають над горизонтом"
 
 #: tablet7in.html:934
 msgid "Show only asterisms currently above horizon"
-msgstr ""
+msgstr "Показувати лише астеризми, які перебувають над горизонтом"
 
 #: tablet7in.html:966
 msgid "Show only lunar mansions currently above horizon"
-msgstr ""
+msgstr "Показувати лише місячі станції, які перебувають над горизонтом"
 
 #: tablet7in.html:992
 msgid "Name (Alphabetical)"
