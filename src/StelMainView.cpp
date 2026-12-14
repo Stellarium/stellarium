@@ -599,8 +599,10 @@ StelMainView::StelMainView(QSettings* settings)
 	  screenShotFormat("png"),
 	  screenShotFileMask("yyyyMMdd-hhmmssz"),
 	  screenShotDir(""),
+#ifdef HAVE_EXIV2
 	  flagScreenShotWriteExif(true),
 	  flagScreenShotWriteHostID(false),
+#endif
 	  flagCursorTimeout(false),
 	  lastEventTimeSec(0.0),
 	  minfps(1.f),
