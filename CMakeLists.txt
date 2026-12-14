@@ -988,6 +988,11 @@ if(NOT exiv2_FOUND AND NOT TARGET Exiv2::exiv2lib AND NOT TARGET exiv2lib)
           SOURCE_SUBDIR expat     # CRITICAL: Routes CMake directly to the inner source folder!
      )
 
+     # Bundled Expat is linked statically into the shared Exiv2 library.
+     if(EXPAT_ADDED AND TARGET expat)
+          set_target_properties(expat PROPERTIES POSITION_INDEPENDENT_CODE ON)
+     endif()
+
      # Bridge modern target for compatibility with Exiv2 internally
      if(TARGET expat AND NOT TARGET EXPAT::EXPAT)
           add_library(EXPAT::EXPAT INTERFACE IMPORTED GLOBAL)
