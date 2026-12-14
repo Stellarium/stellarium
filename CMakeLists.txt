@@ -919,7 +919,9 @@ ENDIF()
 # ==============================================================================
 # EXIV2 (for screenshots and plugins. Automatically inherits EXPAT::EXPAT)
 # ==============================================================================
+SET(ENABLE_EXIV2 1 CACHE BOOL "Define whether to include Exiv2 (image metadata) for screenshots and plugins")
 
+IF(ENABLE_EXIV2)
 find_package(exiv2 NAMES exiv2 Exiv2 QUIET)
 
 if(NOT exiv2_FOUND AND NOT TARGET Exiv2::exiv2lib AND NOT TARGET exiv2lib)
@@ -1076,16 +1078,16 @@ if(exiv2_FOUND OR TARGET Exiv2::exiv2lib OR TARGET exiv2lib)
      else()
           set(EXIV2_LIBRARIES exiv2lib)
      endif()
-else()
-     set(EXIV2_LIBRARIES "")
-     message(STATUS "Exiv2 library not found. No EXIF data in screenshots!")
+#else() # activate these 3 lines for a graceful switch-off when not retrievable despite activation
+#     set(EXIV2_LIBRARIES "")
+#     message(STATUS "Exiv2 library not found. No EXIF data in screenshots!")
 endif()
 
 # We must repeat this after the exiv mock stuff
 if(NOT USE_SYSTEM_ZLIB)
      set(ZLIB_LIBRARIES zlib_stel)
 endif()
-
+ENDIF(ENABLE_EXIV2)
 
 IF(USE_BUNDLED_QTCOMPRESS)
      ADD_DEFINITIONS(-DUSE_BUNDLED_QTCOMPRESS)
