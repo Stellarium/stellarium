@@ -1018,8 +1018,9 @@ if(NOT exiv2_FOUND AND NOT TARGET Exiv2::exiv2lib AND NOT TARGET exiv2lib)
           set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -liconv" CACHE STRING "Forced Apple execution link symbols" FORCE)
      endif()
 
-     # Avoid appveyor failure
-     if(CMAKE_CROSSCOMPILING AND MSVC)
+     # Avoid appveyor failure when cross-compiling for Windows on ARM64
+     if((CMAKE_CROSSCOMPILING OR STELLARIUM_BUILD_ARM64) AND MSVC)
+          set(CXX_FILESYSTEM_HAVE_FS TRUE CACHE BOOL "" FORCE)
           set(CXX_FILESYSTEM_NO_LINK_NEEDED TRUE CACHE BOOL "" FORCE)
           set(CXX_FILESYSTEM_NO_LINK_NEEDED__TRYRUN_OUTPUT "" CACHE STRING "" FORCE)
      endif()
