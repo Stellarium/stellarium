@@ -46,7 +46,7 @@ msgstr "Fout bij het uitvoeren van de zoekopdracht"
 
 #: plugins/RemoteControl/webroot/js/api/location.js:157
 msgid "Could not retrieve location list"
-msgstr "De lijst met locaties kon niet worden opgehaald"
+msgstr "Kan de locatielijst niet ophalen"
 
 #: plugins/RemoteControl/webroot/js/api/location.js:196
 msgid "Could not retrieve region list"
@@ -2602,7 +2602,7 @@ msgstr "Planeetkaart aanwijzer"
 
 #: index.html:2631
 msgid "Reset zoom"
-msgstr ""
+msgstr "Zoom herstellen"
 
 #: index.html:2638 tablet7in.html:2453
 msgid "Type to search location"
@@ -2926,26 +2926,34 @@ msgid ""
 "Shows only constellations currently above your horizon. When enabled, you "
 "will immediately see:"
 msgstr ""
+"Toont alleen sterrenbeelden die zich momenteel boven je horizon bevinden. "
+"Wanneer ingeschakeld, zie je direct:"
 
 #: index.html:4462
 msgid "A counter in the tab header showing 'visible / total' (e.g. 48 / 88)."
 msgstr ""
+"Een teller op het tabblad die 'zichtbaar / totaal' toont (bijv. 48 / 88)."
 
 #: index.html:4463
 msgid ""
 "A snapshot below the controls showing the observer location, UTC time, and "
 "Julian Day at which the filter was applied."
 msgstr ""
+"Een momentopname onder de bedieningselementen met de locatie van de "
+"waarnemer, de UTC-tijd en de Juliaanse dag waarop het filter is toegepast."
 
 #: index.html:4464
 msgid ""
 "The counter and the snapshot are refreshed automatically on the selected "
 "interval, so they always match the sky you see now."
 msgstr ""
+"De teller en het overzicht worden automatisch ververst op het ingestelde "
+"interval, zodat ze altijd kloppen met de sterrenhemel die je op dat moment "
+"ziet."
 
 #: index.html:4467 index.html:4530 index.html:4572 index.html:4625
 msgid "Refresh visibility"
-msgstr ""
+msgstr "Zichtbaarheid vernieuwen"
 
 #: index.html:4468
 msgid ""
@@ -2954,30 +2962,41 @@ msgid ""
 "new snapshot. The refresh interval is shared across all four tabs — changing"
 " it here affects Asterisms, Lunar Mansions, and Stars too."
 msgstr ""
+"Bepaalt hoe vaak de momentopname en de gefilterde lijst worden bijgewerkt: "
+"60s, 180s, 7min of Handmatig. Klik in de handmatige modus op de knop "
+"Vernieuwen om een nieuwe momentopname op te halen. Het vernieuwingsinterval "
+"wordt gedeeld over alle vier de tabbladen — als je het hier wijzigt, heeft "
+"dit ook invloed op Asterismen, Maanhuizen en Sterren."
 
 #: index.html:4471 index.html:4534 index.html:4576 index.html:4629
 msgid "Show names as"
-msgstr ""
+msgstr "Namen tonen als"
 
 #: index.html:4472
 msgid ""
 "Default uses the name from index.json. Translated uses the name in your "
 "Stellarium language. Changing this is instant after the first fetch."
 msgstr ""
+"Standaard gebruikt de naam uit index.json. Vertaald gebruikt de naam in je "
+"Stellarium-taal. Na de eerste keer ophalen wordt deze wijziging direct "
+"toegepast."
 
 #: index.html:4475 index.html:4538 index.html:4580
 msgid "2. Navigate"
-msgstr ""
+msgstr "2. Navigeren"
 
 #: index.html:4477 index.html:4540 index.html:4582 index.html:4675
 msgid "Navigation FOV"
-msgstr ""
+msgstr "Navigatie-gezichtsveld"
 
 #: index.html:4478
 msgid ""
 "Zoom level applied when you click a constellation. Smaller values = more "
 "zoomed in. Useful for detailed views of small constellations."
 msgstr ""
+"Zoomniveau dat wordt toegepast wanneer je op een sterrenbeeld klikt. "
+"Kleinere waarden = verder ingezoomd. Handig om kleine sterrenbeelden in "
+"detail te bekijken."
 
 #: index.html:4482
 msgid ""
@@ -2987,6 +3006,11 @@ msgid ""
 "The behavior of successive selections depends on two settings in the Options"
 " panel below:"
 msgstr ""
+"Bepaalt of het sterrenbeeld wordt geïsoleerd wanneer je erop klikt. Wanneer "
+"dit niet is aangevinkt (standaard), wordt het geselecteerde sterrenbeeld "
+"geïsoleerd: de eigen lijnen, grenzen en illustraties worden getoond, terwijl"
+" ANDERE sterrenbeelden worden verborgen. Wat er gebeurt bij volgende "
+"selecties, hangt af van twee instellingen in het paneel Opties hieronder:"
 
 #: index.html:4487
 msgid ""
@@ -2994,6 +3018,9 @@ msgid ""
 "isolated ones remain visible. This lets you build a custom group of "
 "constellations on screen."
 msgstr ""
+"Elk nieuw geselecteerd sterrenbeeld wordt toegevoegd aan de geïsoleerde "
+"groep. Eerder geïsoleerde sterrenbeelden blijven zichtbaar. Zo kun je zelf "
+"een groep sterrenbeelden op het scherm samenstellen."
 
 #: index.html:4491
 msgid ""
@@ -3001,6 +3028,9 @@ msgid ""
 " one automatically releases the previous, so isolation follows your current "
 "selection."
 msgstr ""
+"Alleen het laatst geselecteerde sterrenbeeld wordt geïsoleerd. Als je een "
+"ander sterrenbeeld selecteert, wordt het vorige automatisch weer "
+"vrijgegeven, zodat de isolatie je huidige selectie volgt."
 
 #: index.html:4495
 msgid ""
@@ -3009,32 +3039,46 @@ msgid ""
 "Use this when you want to explore the sky while keeping a fixed set of "
 "constellations visible."
 msgstr ""
+"Wanneer 'Navigeren zonder isolatie' is aangevinkt, verplaatst het klikken "
+"alleen het beeld naar het sterrenbeeld, zonder te wijzigen welke "
+"sterrenbeelden geïsoleerd zijn. Gebruik dit als je de hemel wilt verkennen "
+"terwijl je een vaste groep sterrenbeelden zichtbaar houdt."
 
 #: index.html:4498 index.html:4544 index.html:4586 index.html:4654
 msgid "3. Multi-Select Workflow"
-msgstr ""
+msgstr "3. Werkwijze voor meervoudige selectie"
 
 #: index.html:4500
 msgid ""
 "Multi-Select lets you build a custom list of constellations for a tour:"
 msgstr ""
+"Met Meervoudige selectie kun je een eigen lijst met sterrenbeelden samenstellen voor een rondleiding: \n"
+" \n"
+"\n"
+" "
 
 #: index.html:4503 index.html:4901
 msgid ""
 "(Optional) Enable 'Visible above horizon only' to narrow to tonight's sky."
 msgstr ""
+"(Optioneel) Zet 'Alleen zichtbaar boven de horizon' aan om alleen de hemel "
+"van vanavond te zien."
 
 #: index.html:4504 index.html:4902
 msgid ""
 "Enable Multi-Select. Navigation is temporarily disabled and buttons become "
 "toggleable."
 msgstr ""
+"Schakel Meervoudige selectie in. Navigatie wordt tijdelijk uitgeschakeld en "
+"de knoppen kun je nu aan- en uitzetten."
 
 #: index.html:4505
 msgid ""
 "Click constellations to add/remove them. The counter shows how many are "
 "selected."
 msgstr ""
+"Klik op sterrenbeelden om ze toe te voegen of te verwijderen. De teller laat"
+" zien hoeveel er geselecteerd zijn."
 
 #: index.html:4506
 msgid ""
@@ -3042,6 +3086,9 @@ msgid ""
 "constellations will be included, in the order they currently appear on "
 "screen."
 msgstr ""
+"Klik op 'Genereer statisch script voor sterrenbeelden-rondleiding'. Alleen "
+"de geselecteerde sterrenbeelden worden opgenomen, in de volgorde waarin ze "
+"nu op het scherm staan."
 
 #: index.html:4509
 msgid ""
@@ -3049,26 +3096,35 @@ msgid ""
 "ignores Multi-Select and always includes every constellation. It is "
 "automatically disabled while Multi-Select is active to avoid confusion."
 msgstr ""
+"Opmerking: de dynamische variant van het rondleidingsscript (de andere knop "
+"'Genereer') negeert Meervoudige selectie en neemt altijd alle sterrenbeelden"
+" op. Deze wordt automatisch uitgeschakeld zolang Meervoudige selectie actief"
+" is, om verwarring te voorkomen."
 
 #: index.html:4512
 msgid ""
 "Example: Enable Multi-Select and click a handful of constellations. The "
 "generated script will contain exactly those, in the current sort order."
 msgstr ""
+"Voorbeeld: Schakel Meervoudige selectie in en klik een handvol "
+"sterrenbeelden aan. Het gegenereerde script bevat precies die "
+"sterrenbeelden, in de huidige sorteervolgorde."
 
 #: index.html:4518
 msgid "Asterism Controls"
-msgstr ""
+msgstr "Bediening voor Asterismen"
 
 #: index.html:4521
 msgid ""
 "These controls filter and navigate asterisms — informal star patterns within"
 " constellations (e.g. the Big Dipper, the Teapot)."
 msgstr ""
+"Met deze instellingen filter en navigeer je door asterismen — informele "
+"sterpatronen binnen sterrenbeelden (bijv. de Steelpan, de Theepot)."
 
 #: index.html:4524
 msgid "1. Filter Asterisms"
-msgstr ""
+msgstr "1. Asterismen filteren"
 
 #: index.html:4527
 msgid ""
@@ -3077,61 +3133,85 @@ msgid ""
 "counter and the location/time snapshot below the controls are refreshed "
 "automatically on the selected interval."
 msgstr ""
+"Toont alleen asterismen die zich momenteel boven je horizon bevinden. "
+"Wanneer je dit voor het eerst inschakelt, wordt de lijst opgehaald uit "
+"Stellarium (dit kan bij grote sterculturen even duren). De teller en de "
+"locatie-/tijdmomentopname onder de bedieningselementen worden automatisch "
+"vernieuwd volgens het gekozen interval."
 
 #: index.html:4531 index.html:4573 index.html:4626
 msgid ""
 "60s / 180s / 7min / Manual. In Manual mode, click the Refresh button to "
 "fetch a new snapshot. The interval is shared across all four tabs."
 msgstr ""
+"60s / 180s / 7min / Handmatig. Klik in de Handmatige modus op de knop "
+"Vernieuwen om een nieuwe momentopname op te halen. Het interval wordt "
+"gedeeld over alle vier de tabbladen."
 
 #: index.html:4535 index.html:4577
 msgid ""
 "Default (from index.json) or Translated (from your Stellarium language)."
-msgstr ""
+msgstr "Standaard (uit index.json) of Vertaald (uit je Stellarium-taal)."
 
 #: index.html:4541
 msgid ""
 "Zoom level applied when you click an asterism. Asterisms are usually smaller"
 " than constellations, so a smaller FOV may give a better view."
 msgstr ""
+"Zoomniveau dat wordt toegepast wanneer je op een asterisme klikt. Asterismen"
+" zijn meestal kleiner dan sterrenbeelden, dus een kleiner gezichtsveld geeft"
+" vaak een beter beeld."
 
 #: index.html:4546
 msgid "Multi-Select builds a custom list of asterisms for a tour:"
 msgstr ""
+"Met Meervoudige selectie stel je een eigen lijst met asterismen samen voor "
+"een rondleiding:"
 
 #: index.html:4549 index.html:4591
 msgid "(Optional) Filter by visibility to see only what is up tonight."
 msgstr ""
+"(Optioneel) Filter op zichtbaarheid om alleen te zien wat er vanavond aan de"
+" hemel staat."
 
 #: index.html:4550
 msgid "Enable Multi-Select. The counter shows how many you have picked."
 msgstr ""
+"Zet Meervoudige selectie aan. De teller toont hoeveel je er hebt "
+"geselecteerd."
 
 #: index.html:4551
 msgid ""
 "Click 'Generate Asterisms Tour Script'. Only the selected asterisms will be "
 "included, in the current display order."
 msgstr ""
+"Klik op 'Genereer rondleidingsscript voor asterismen'. Alleen de "
+"geselecteerde asterismen worden opgenomen, in de huidige weergavevolgorde."
 
 #: index.html:4554
 msgid ""
 "Example: Select only the asterisms of one season (e.g. the Summer Triangle, "
 "the Teapot) for a themed tour."
 msgstr ""
+"Voorbeeld: Selecteer alleen de asterismen van één seizoen (bijv. de "
+"Zomerdriehoek, de Theepot) voor een themarondleiding."
 
 #: index.html:4560
 msgid "Lunar Mansion Controls"
-msgstr ""
+msgstr "Bediening voor Maanhuizen"
 
 #: index.html:4563
 msgid ""
 "These controls filter and navigate lunar mansions — divisions of the Moon's "
 "path across the sky, used in many cultures (Arabic, Chinese, Indian)."
 msgstr ""
+"Met deze instellingen filter en navigeer je door maanhuizen — "
+"onderverdelingen van de baan van de maan langs de hemel, zoals die in veel "
+"culturen worden gebruikt (Arabisch, Chinees, Indiaas)."
 
 #: index.html:4566
 msgid "1. Filter Mansions"
-msgstr ""
+msgstr "1. Maanhuizen filteren"
 
 #: index.html:4569
 msgid ""
@@ -3139,46 +3219,62 @@ msgid ""
 "location/time snapshot below the controls are refreshed automatically on the"
 " selected interval."
 msgstr ""
+"Toont alleen maanhuizen die zich momenteel boven je horizon bevinden. De "
+"teller en de locatie-/tijdmomentopname onder de bedieningselementen worden "
+"automatisch vernieuwd volgens het gekozen interval."
 
 #: index.html:4583
 msgid ""
 "Zoom level applied when you click a mansion. Mansions are often large, so a "
 "wider FOV may show the full station."
 msgstr ""
+"Zoomniveau dat wordt toegepast wanneer je op een maanhuis klikt. Maanhuizen "
+"zijn vaak groot, dus een breder gezichtsveld laat mogelijk het volledige "
+"station zien."
 
 #: index.html:4588
 msgid "Multi-Select allows focusing on specific stations of the Moon:"
 msgstr ""
+"Met Meervoudige selectie kun je je richten op specifieke stations van de "
+"Maan:"
 
 #: index.html:4592
 msgid "Enable Multi-Select. Click mansions to select."
 msgstr ""
+"Schakel Meervoudige selectie in. Klik op maanhuizen om ze te selecteren."
 
 #: index.html:4593
 msgid ""
 "Click 'Generate Lunar Mansions Tour Script'. Only the selected mansions will"
 " be included, in the current display order."
 msgstr ""
+"Klik op 'Genereer rondleidingsscript voor maanhuizen'. Alleen de "
+"geselecteerde maanhuizen worden opgenomen, in de huidige weergavevolgorde."
 
 #: index.html:4596
 msgid ""
 "Example: Tour only the mansions of one season, or the mansions along the "
 "Moon's path for a specific month."
 msgstr ""
+"Voorbeeld: Maak een rondleiding langs alleen de maanhuizen van één seizoen, "
+"of langs de maanhuizen op de baan van de maan voor een specifieke maand."
 
 #: index.html:4602
 msgid "Star Controls"
-msgstr ""
+msgstr "Bediening voor Sterren"
 
 #: index.html:4605
 msgid ""
 "These controls filter, sort, and group stars. Combined with Multi-Select, "
 "they let you build precise star lists for custom tours."
 msgstr ""
+"Met deze instellingen filter, sorteer en groepeer je sterren. In combinatie "
+"met Meervoudige selectie kun je hiermee nauwkeurige sterrenlijsten "
+"samenstellen voor rondleidingen op maat."
 
 #: index.html:4608
 msgid "1. Filter Stars"
-msgstr ""
+msgstr "1. Sterren filteren"
 
 #: index.html:4611
 msgid ""
@@ -3187,78 +3283,95 @@ msgid ""
 " take a few seconds for large cultures such as Modern with ~660 entries). "
 "Once cached, subsequent toggles are instant."
 msgstr ""
+"Toont alleen sterren en hemellichamen die zich momenteel boven je horizon "
+"bevinden. Wanneer je dit voor het eerst inschakelt, worden de gegevens "
+"opgehaald voor elk benoemd object in de stercultuur (dit kan enkele seconden"
+" duren bij grote culturen zoals Modern met ~660 vermeldingen). Zodra dit in "
+"de cache is opgeslagen, werkt het aan- en uitzetten daarna direct."
 
 #: index.html:4614
 msgid "While the filter is active, a snapshot below the controls displays:"
 msgstr ""
+"Zolang het filter actief is, wordt een momentopname onder de "
+"bedieningselementen getoond:"
 
 #: index.html:4617
 msgid "The observer location (name, latitude, longitude)."
-msgstr ""
+msgstr "De locatie van de waarnemer (naam, breedtegraad, lengtegraad)."
 
 #: index.html:4618
 msgid "The UTC time and the Julian Day of the current snapshot."
-msgstr ""
+msgstr "De UTC-tijd en de Juliaanse dag van de huidige momentopname."
 
 #: index.html:4619
 msgid "The 'visible / total' counter (e.g. 408 / 660)."
-msgstr ""
+msgstr "De teller 'zichtbaar / totaal' (bijv. 408 / 660)."
 
 #: index.html:4622
 msgid ""
 "These values are refreshed automatically on the selected interval, so the "
 "numbers and the snapshot always refer to the SAME moment."
 msgstr ""
+"Deze waarden worden automatisch vernieuwd volgens het gekozen interval, "
+"zodat de aantallen en de momentopname altijd naar HETZELFDE moment "
+"verwijzen."
 
 #: index.html:4632
 msgid "Primary name from index.json."
-msgstr ""
+msgstr "Hoofdnaam uit index.json."
 
 #: index.html:4633
 msgid ""
 "Cultural name from the API when available. Example: 'Matariki' instead of "
 "'HIP 25728'."
 msgstr ""
+"Culturele naam uit de API indien beschikbaar. Voorbeeld: 'Matariki' in "
+"plaats van 'HIP 25728'."
 
 #: index.html:4634
 msgid ""
 "Name translated into your Stellarium language. Example: 'الدبران' for "
 "Aldebaran in Arabic."
 msgstr ""
+"Naam vertaald naar je Stellarium-taal. Voorbeeld: 'الدبران' voor Aldebaran "
+"in het Arabisch."
 
 #: index.html:4637
 msgid "2. Sort and Group"
-msgstr ""
+msgstr "2. Sorteren en Groeperen "
 
 #: index.html:4639 index.html:4888
 msgid "Sort by"
-msgstr ""
+msgstr "Sorteren op"
 
 #: index.html:4642
 msgid "Alphabetical order."
-msgstr ""
+msgstr "Alfabetische volgorde."
 
 #: index.html:4643
 msgid ""
 "Groups stars by their parent IAU constellation. Useful for building tours of"
 " specific constellations."
 msgstr ""
+"Groepeert sterren op hun bijbehorende IAU-sterrenbeeld. Handig om "
+"rondleidingen voor specifieke sterrenbeelden samen te stellen."
 
 #: index.html:4644
 msgid "Sorts by brightness. Ascending = brightest first."
-msgstr ""
+msgstr "Sorteert op helderheid. Oplopend = helderste eerst."
 
 #: index.html:4645 tablet7in.html:995
 msgid "Object Type"
-msgstr ""
+msgstr "Objecttype"
 
 #: index.html:4645
 msgid "Groups by type: double stars, variable stars, planets, etc."
 msgstr ""
+"Groepeert op type: dubbelsterren, veranderlijke sterren, planeten, enz."
 
 #: index.html:4648 index.html:4892
 msgid "Order"
-msgstr ""
+msgstr "Volgorde"
 
 #: index.html:4648
 msgid ""
@@ -3266,98 +3379,132 @@ msgid ""
 "sort. The current sort order is what Multi-Select uses when generating a "
 "tour script, so the script matches exactly what you see."
 msgstr ""
+"Oplopend of Aflopend. Klik op Toepassen om de lijst opnieuw op te bouwen met"
+" de nieuwe sortering. Meervoudige selectie gebruikt de huidige "
+"sorteervolgorde bij het genereren van een rondleidingsscript, zodat het "
+"script precies overeenkomt met wat je ziet."
 
 #: index.html:4651
 msgid "Star Type"
-msgstr ""
+msgstr "Stertype"
 
 #: index.html:4651
 msgid ""
 "Filters by category: Regular stars, Double stars, or Variable stars (any "
 "variability type)."
 msgstr ""
+"Filtert op categorie: Gewone sterren, Dubbelsterren of Veranderlijke sterren"
+" (elk type veranderlijkheid)."
 
 #: index.html:4656
 msgid "Combine filters + sorting + Multi-Select for precise star tours:"
 msgstr ""
+"Combineer filters + sortering + Meervoudige selectie voor nauwkeurige "
+"sterrenrondleidingen:"
 
 #: index.html:4659
 msgid "Filter: enable 'Visible above horizon only' to limit to tonight's sky."
 msgstr ""
+"Filter: schakel 'Alleen zichtbaar boven de horizon' in om je te beperken tot"
+" de sterrenhemel van vanavond."
 
 #: index.html:4660
 msgid "Sort: choose a criterion (e.g. Magnitude ascending) and click Apply."
 msgstr ""
+"Sorteren: kies een criterium (bijv. Magnitude oplopend) en klik op "
+"Toepassen."
 
 #: index.html:4661
 msgid ""
 "Enable Multi-Select. Group headers (when sorting by Constellation or Type) "
 "show a 'Select All' button for the whole group."
 msgstr ""
+"Zet Meervoudige selectie aan. Bij groepskoppen (als je sorteert op "
+"Sterrenbeeld of Type) verschijnt een knop 'Alles selecteren' voor de hele "
+"groep."
 
 #: index.html:4662
 msgid "Click individual stars, or 'Select All' to pick an entire group."
 msgstr ""
+"Klik op afzonderlijke sterren, of op 'Alles selecteren' om een volledige "
+"groep te selecteren."
 
 #: index.html:4663
 msgid ""
 "Click 'Generate Stars Tour Script'. The script contains exactly the selected"
 " stars, in the CURRENT on-screen order."
 msgstr ""
+"Klik op 'Genereer rondleidingsscript voor sterren'. Het script bevat precies"
+" de geselecteerde sterren, in de HUIDIGE volgorde op het scherm."
 
 #: index.html:4666
 msgid ""
 "Example 1: Sort by Constellation, find the 'Ori' group, click 'Select All' —"
 " the tour will cover all named stars in Orion."
 msgstr ""
+"Voorbeeld 1: Sorteer op Sterrenbeeld, zoek de groep 'Ori' en klik op 'Alles "
+"selecteren' — de rondleiding behandelt dan alle benoemde sterren in Orion."
 
 #: index.html:4668
 msgid ""
 "Example 2: Sort by Magnitude ascending, select the first 20 — the tour will "
 "cover the brightest named objects."
 msgstr ""
+"Voorbeeld 2: Sorteer op Magnitude oplopend en selecteer de eerste 20 — de "
+"rondleiding behandelt dan de helderste benoemde objecten."
 
 #: index.html:4670
 msgid ""
 "Example 3: Filter by visibility + Sort by magnitude — the tour covers "
 "tonight's brightest named objects, in brightness order."
 msgstr ""
+"Voorbeeld 3: Filter op zichtbaarheid + Sorteer op magnitude — de rondleiding"
+" gaat dan langs de helderste benoemde objecten van vanavond, op volgorde van"
+" helderheid."
 
 #: index.html:4673
 msgid "4. Navigate"
-msgstr ""
+msgstr "4. Navigeren"
 
 #: index.html:4676
 msgid ""
 "Zoom level applied when you click a star. Smaller values are better for "
 "close-up views of individual stars."
 msgstr ""
+"Zoomniveau dat wordt toegepast wanneer je op een ster klikt. Kleinere "
+"waarden zijn beter om afzonderlijke sterren van dichtbij te bekijken."
 
 #: index.html:4679
 msgid "5. Generated Script Metadata"
-msgstr ""
+msgstr "5. Metadata van het gegenereerde script"
 
 #: index.html:4681
 msgid ""
 "When the visibility filter is active, the generated tour script includes "
 "extra documentation to make it self-explanatory:"
 msgstr ""
+"Wanneer het zichtbaarheidsfilter actief is, bevat het gegenereerde "
+"rondleidingsscript extra uitleg zodat het voor zich spreekt:"
 
 #: index.html:4684
 msgid ""
 "A 'VISIBILITY FILTER ACTIVE' section listing the number of objects included "
 "(e.g. 408 / 660)."
 msgstr ""
+"Een sectie 'ZICHTBAARHEIDSFILTER ACTIEF' met daarin het aantal opgenomen "
+"objecten (bijv. 408 / 660)."
 
 #: index.html:4685
 msgid ""
 "The observer location (name, latitude, longitude, planet) at generation "
 "time."
 msgstr ""
+"De locatie van de waarnemer (naam, breedtegraad, lengtegraad, planeet) op "
+"het moment van genereren."
 
 #: index.html:4686
 msgid "The UTC time and Julian Day of the snapshot."
-msgstr ""
+msgstr "De UTC-tijd en Juliaanse dag van de momentopname."
 
 #: index.html:4687
 msgid ""
@@ -3366,6 +3513,11 @@ msgid ""
 "reproduced when the script is run later or elsewhere. The block can be "
 "disabled by commenting out the two 'core.set…' calls."
 msgstr ""
+"Een optioneel blok 'VERGRENDELDE WAARNEMERSPOSITIE EN -TIJD' dat het script "
+"vastzet op die exacte locatie en dat exacte moment. Dit garandeert dat "
+"dezelfde sterrenhemel wordt weergegeven wanneer het script later of ergens "
+"anders wordt uitgevoerd. Je kunt dit blok uitschakelen door de twee "
+"'core.set…'-aanroepen uit te commentariëren."
 
 #: index.html:4688
 msgid ""
@@ -3373,6 +3525,9 @@ msgid ""
 "that, if uncommented, return Stellarium to your original location and time "
 "after the tour."
 msgstr ""
+"Een optioneel paar uitgeschakelde codeblokken 'OORSPRONKELIJKE POSITIE "
+"OPSLAAN / HERSTELLEN' waarmee Stellarium na de rondleiding weer terugkeert "
+"naar je oorspronkelijke locatie en tijd, als je deze blokken inschakelt."
 
 #: index.html:4691
 msgid ""
@@ -3380,48 +3535,65 @@ msgid ""
 "locking block enabled. If you prefer the script to use whatever location and"
 " time are current at run time, comment the locking block out."
 msgstr ""
+"Als je het script wilt delen of op een andere computer wilt uitvoeren, laat "
+"je het vergrendelingsblok ingeschakeld. Als je liever hebt dat het script de"
+" locatie en tijd gebruikt die op het moment van uitvoeren actief zijn, "
+"commentarieer je het vergrendelingsblok uit."
 
 #: index.html:4700
 msgid ""
 "Generate a Stellarium script that tours through constellations. Two variants"
 " are available."
 msgstr ""
+"Genereer een Stellarium-script voor een rondleiding langs sterrenbeelden. Er"
+" zijn twee varianten beschikbaar."
 
 #: index.html:4703
 msgid "Dynamic vs Static"
-msgstr ""
+msgstr "Dynamisch versus statisch"
 
 #: index.html:4706
 msgid "Dynamic"
-msgstr ""
+msgstr "Dynamisch"
 
 #: index.html:4707
 msgid ""
 "Uses ConstellationMgr.getConstellationsEnglishNames() at runtime. Works with"
 " any culture, is portable, and always reflects the current sky culture."
 msgstr ""
+"Gebruikt ConstellationMgr.getConstellationsEnglishNames() tijdens "
+"uitvoering. Werkt met elke stercultuur, is overdraagbaar en geeft altijd de "
+"huidige stercultuur weer."
 
 #: index.html:4709
 msgid ""
 "Note: This variant always includes ALL constellations of the current "
 "culture. It ignores Multi-Select."
 msgstr ""
+"Opmerking: Deze variant neemt altijd ALLE sterrenbeelden van de huidige "
+"stercultuur op. Meervoudige selectie wordt genegeerd."
 
 #: index.html:4712
 msgid "Static"
-msgstr ""
+msgstr "Statisch"
 
 #: index.html:4713
 msgid ""
 "Embeds the constellation names as an array. Self-contained, useful for "
 "sharing or for large cultures where dynamic lookup is slow."
 msgstr ""
+"Sluit de namen van de sterrenbeelden in als een array. Op zichzelf staand, "
+"handig om te delen of voor grote hemelculturen waarbij dynamisch opzoeken "
+"traag is."
 
 #: index.html:4715
 msgid ""
 "Note: This variant respects Multi-Select. If Multi-Select is active, only "
 "the selected constellations are included, in the current display order."
 msgstr ""
+"Opmerking: Deze variant houdt rekening met Meervoudige selectie. Als "
+"Meervoudige selectie actief is, worden alleen de geselecteerde "
+"sterrenbeelden opgenomen, in de huidige weergavevolgorde."
 
 #: index.html:4721
 msgid ""
@@ -3430,10 +3602,15 @@ msgid ""
 "selection. Disable Multi-Select to use the dynamic variant, or keep it "
 "active and use the Static Array variant."
 msgstr ""
+"Wanneer Meervoudige selectie actief is op het tabblad Sterrenbeelden, is de "
+"knop Dynamisch uitgeschakeld om verwarring te voorkomen — omdat het "
+"dynamische script je selectie zou negeren. Schakel Meervoudige selectie uit "
+"om de dynamische variant te gebruiken, of houd het actief en gebruik de "
+"variant Statische array."
 
 #: index.html:4724 index.html:4771 index.html:4800 index.html:4849
 msgid "Save State"
-msgstr ""
+msgstr "Toestand opslaan"
 
 #: index.html:4726
 msgid ""
@@ -3441,10 +3618,13 @@ msgid ""
 "Stellarium display state (which constellations are shown, which grids are "
 "on, the view direction, etc.)."
 msgstr ""
+"'save_state.inc gebruiken' verandert HOE het script je weergavestatus van "
+"Stellarium opslaat en herstelt (welke sterrenbeelden worden getoond, welke "
+"rasters aanstaan, de kijkrichting, enz.)."
 
 #: index.html:4730
 msgid "Checked"
-msgstr ""
+msgstr "Aangevinkt"
 
 #: index.html:4731
 msgid ""
@@ -3455,10 +3635,17 @@ msgid ""
 "share the script or run it on a different machine, where you cannot predict "
 "the initial state."
 msgstr ""
+"Het script voegt het standaard Stellarium-bestand 'save_state.inc' toe en "
+"roept de hulpfuncties saveState() / restoreState() aan. Hiermee wordt een "
+"veel grotere reeks weergaveopties bewaard, waaronder rasters, nevels, "
+"landschappen, projectie, nachtmodus en de waarnemerslocatie — allemaal in "
+"één aanroep. Gebruik dit als je van plan bent het script te delen of op een "
+"andere computer uit te voeren, waarbij je de beginstatus niet kunt "
+"voorspellen."
 
 #: index.html:4734
 msgid "Unchecked"
-msgstr ""
+msgstr "Niet aangevinkt"
 
 #: index.html:4735
 msgid ""
@@ -3468,26 +3655,38 @@ msgid ""
 "Use this if you are running the script on your own machine and prefer "
 "minimal side effects."
 msgstr ""
+"Het script slaat alleen de opties op die relevant zijn voor "
+"sterrenbeeldlijnen, labels, grenzen, omhullingen en illustraties, en "
+"herstelt deze. Het staat op zichzelf (geen extern include-bestand) en "
+"wijzigt minder van je Stellarium-configuratie. Gebruik dit als je het script"
+" op je eigen computer uitvoert en de voorkeur geeft aan minimale "
+"neveneffecten."
 
 #: index.html:4739
 msgid ""
 "Note: 'save_state.inc' must be available in your Stellarium scripts folder. "
 "It ships with Stellarium, so this is normally not a problem."
 msgstr ""
+"Opmerking: 'save_state.inc' moet beschikbaar zijn in je map met Stellarium-"
+"scripts. Dit bestand wordt standaard met Stellarium meegeleverd, dus dit is "
+"normaal gesproken geen probleem."
 
 #: index.html:4742 index.html:4776 index.html:4805
 msgid "Additional Options"
-msgstr ""
+msgstr "Aanvullende opties"
 
 #: index.html:4744
 msgid ""
 "Duration, FOV, line thickness, colors, artwork intensity, and fade effects "
 "are all customizable below. Changes are reflected in the generated script."
 msgstr ""
+"Duur, gezichtsveld, lijndikte, kleuren, intensiteit van illustraties en "
+"vervagingseffecten zijn hieronder allemaal aanpasbaar. Wijzigingen worden "
+"direct verwerkt in het gegenereerde script."
 
 #: index.html:4747
 msgid "Visibility Filter Interaction"
-msgstr ""
+msgstr "Interactie met Zichtbaarheidsfilter"
 
 #: index.html:4749
 msgid ""
@@ -3496,24 +3695,36 @@ msgid ""
 "snapshot, so the same sky is reproduced. See 'Controls Help' for details, "
 "and 'Stars Tour Generator Help' for the full metadata description."
 msgstr ""
+"Als het filter 'Alleen zichtbaar boven de horizon' actief is wanneer je het "
+"script genereert, vergrendelt het script de waarnemerslocatie en tijd op de "
+"huidige momentopname, zodat dezelfde hemel wordt gereproduceerd. Zie 'Hulp "
+"bij bediening' voor details en 'Hulp bij Sterrentour-generator' voor de "
+"volledige beschrijving van de metagegevens."
 
 #: index.html:4758
 msgid ""
 "Generate a Stellarium script that tours through asterisms selected from the "
 "current culture."
 msgstr ""
+"Genereer een Stellarium-script dat een rondleiding geeft langs asterismen "
+"die zijn geselecteerd uit de huidige hemelcultuur."
 
 #: index.html:4763
 msgid ""
 "Some asterisms include 'ray helpers' — auxiliary lines that radiate outward "
 "to indicate extent. The generated script can toggle these on or off."
 msgstr ""
+"Sommige asterismen bevatten 'straalhulplijnen' — hulplijnen die naar buiten "
+"uitstralen om de omvang aan te geven. Het gegenereerde script kan deze in- "
+"of uitschakelen."
 
 #: index.html:4768
 msgid ""
 "If Multi-Select is active, only selected asterisms are included. Otherwise "
 "all asterisms of the culture are used."
 msgstr ""
+"Als Meervoudige selectie actief is, worden alleen geselecteerde asterismen "
+"opgenomen. Anders worden alle asterismen van de hemelcultuur gebruikt."
 
 #: index.html:4773 index.html:4802
 msgid ""
@@ -3523,18 +3734,28 @@ msgid ""
 "asterism-related options only. See the Constellations Tour Generator Help "
 "for a full comparison."
 msgstr ""
+"'save_state.inc gebruiken' gebruikt het standaard include-bestand van "
+"Stellarium om een bredere reeks weergaveopties op te slaan en te herstellen "
+"(rasters, nevels, landschap, projectie, nachtmodus, waarnemerslocatie). Niet"
+" aangevinkt beperkt het herstel tot alleen opties die verband houden met "
+"asterismen. Zie de Hulp bij Sterrenbeeldentour-generator voor een volledige "
+"vergelijking."
 
 #: index.html:4778
 msgid ""
 "Duration, zoom FOV, colors, line thickness, and fade effects can be "
 "customized below."
 msgstr ""
+"Duur, zoom-gezichtsveld, kleuren, lijndikte en vervagingseffecten kunnen "
+"hieronder worden aangepast."
 
 #: index.html:4787
 msgid ""
 "Generate a Stellarium script that tours through lunar mansions (stations) of"
 " the current culture."
 msgstr ""
+"Genereer een Stellarium-script dat een rondleiding geeft langs maanhuizen "
+"(stations) van de huidige hemelcultuur."
 
 #: index.html:4792
 msgid ""
@@ -3542,28 +3763,37 @@ msgid ""
 "cultures use different systems: Arabic (28 mansions), Chinese (28 Xiu), "
 "Indian (28 Nakshatras)."
 msgstr ""
+"Maanhuizen zijn onderverdelingen van de baan van de maan aan de hemel. "
+"Verschillende hemelculturen gebruiken verschillende systemen: Arabisch (28 "
+"maanhuizen), Chinees (28 Xiu), Indiaas (28 Nakshatra's)."
 
 #: index.html:4797
 msgid ""
 "If Multi-Select is active, only selected mansions are included. Otherwise "
 "all mansions of the culture are used."
 msgstr ""
+"Als Meervoudige selectie actief is, worden alleen geselecteerde maanhuizen "
+"opgenomen. Anders worden alle maanhuizen van de hemelcultuur gebruikt."
 
 #: index.html:4807
 msgid ""
 "Duration, zoom FOV, lines color, screen labels, and fade effects can be "
 "customized below."
 msgstr ""
+"Duur, zoom-gezichtsveld, lijnkleur, scherminfo-labels en vervagingseffecten "
+"kunnen hieronder worden aangepast."
 
 #: index.html:4816
 msgid ""
 "Generate a Stellarium script that tours through selected stars and celestial"
 " objects from the current culture."
 msgstr ""
+"Genereer een Stellarium-script dat een rondleiding geeft langs geselecteerde"
+" sterren en hemellichamen uit de huidige hemelcultuur."
 
 #: index.html:4819
 msgid "Object Types"
-msgstr ""
+msgstr "Objecttypen"
 
 #: index.html:4821
 msgid ""
@@ -3571,96 +3801,120 @@ msgid ""
 " planets, and deep-sky objects (M, NGC, etc.) — whatever the current culture"
 " defines."
 msgstr ""
+"Het gegenereerde script kan het volgende bevatten: sterren (HIP), "
+"dubbelsterren, veranderlijke sterren, planeten en deep-sky-objecten (M, NGC,"
+" enz.) — wat de huidige hemelcultuur ook definieert."
 
 #: index.html:4824
 msgid "Visibility-Filtered Scripts"
-msgstr ""
+msgstr "Op zichtbaarheid gefilterde scripts"
 
 #: index.html:4826
 msgid ""
 "When the 'Visible above horizon only' filter is active, the generated script"
 " includes:"
 msgstr ""
+"Wanneer het filter 'Alleen zichtbaar boven de horizon' actief is, bevat het gegenereerde script:\n"
+" "
 
 #: index.html:4829
 msgid "A header section listing 'Objects included: N / M'."
-msgstr ""
+msgstr "Een koptekstsectie met daarin 'Opgenomen objecten: N / M'."
 
 #: index.html:4830
 msgid "The observer location, UTC time, and Julian Day at generation time."
 msgstr ""
+"De waarnemerslocatie, UTC-tijd en Juliaanse dag op het moment van genereren."
 
 #: index.html:4831
 msgid ""
 "A 'LOCKED OBSERVER POSITION AND TIME' block that pins the script to that "
 "snapshot."
 msgstr ""
+"Een blok 'VERGRENDELDE WAARNEMERSPOSITIE EN -TIJD' dat het script vastzet op"
+" die momentopname."
 
 #: index.html:4832
 msgid ""
 "Optional commented blocks to save and restore your original location and "
 "time."
 msgstr ""
+"Optionele uitgeschakelde codeblokken om je oorspronkelijke locatie en tijd "
+"op te slaan en te herstellen."
 
 #: index.html:4835
 msgid ""
 "This makes the script reproducible: running it later or on another computer "
 "produces the same sky. See 'Star Controls Help' section 5 for details."
 msgstr ""
+"Dit maakt het script reproduceerbaar: als je het later of op een andere "
+"computer uitvoert, levert dit dezelfde hemel op. Zie 'Hulp bij "
+"Sterbediening' sectie 5 voor details."
 
 #: index.html:4838
 msgid "Multi-Select Integration"
-msgstr ""
+msgstr "Integratie van meervoudige selectie"
 
 #: index.html:4840
 msgid "Combine Multi-Select with filters and sorting for precise control:"
 msgstr ""
+"Combineer Meervoudige selectie met filters en sorteren voor nauwkeurige "
+"controle:"
 
 #: index.html:4843
 msgid "Filter by visibility to limit to tonight's sky."
-msgstr ""
+msgstr "Filter op zichtbaarheid om te beperken tot de hemel van vanavond."
 
 #: index.html:4844
 msgid "Sort by constellation, then use 'Select All' on groups."
 msgstr ""
+"Sorteer op sterrenbeeld en gebruik vervolgens 'Alles selecteren' op groepen."
 
 #: index.html:4845
 msgid "Or select stars individually after sorting by magnitude."
 msgstr ""
+"Of selecteer sterren afzonderlijk nadat je op magnitude hebt gesorteerd."
 
 #: index.html:4847
 msgid "See 'Controls Help' for the complete workflow."
-msgstr ""
+msgstr "Zie 'Hulp bij bediening' voor de volledige werkwijze."
 
 #: index.html:4851
 msgid ""
 "'Use save_state.inc' saves and restores all display settings. Unchecked "
 "manages state manually within the script."
 msgstr ""
+"'save_state.inc gebruiken' slaat alle weergave-instellingen op en herstelt "
+"deze. Niet aangevinkt beheert de status handmatig binnen het script."
 
 #: index.html:4857
 msgid "Zodiac Controls"
-msgstr ""
+msgstr "Dierenriembediening"
 
 #: index.html:4860
 msgid ""
 "The zodiac signs are the twelve constellations along the ecliptic — the "
 "Sun's apparent path across the sky."
 msgstr ""
+"De dierenriemtekens zijn de twaalf sterrenbeelden langs de ecliptica — de "
+"schijnbare baan van de zon aan de hemel."
 
 #: index.html:4863
 msgid "Navigate"
-msgstr ""
+msgstr "Navigeren"
 
 #: index.html:4865
 msgid ""
 "Click any zodiac sign to center the view on its constellation. The FOV is "
 "fixed at 40° for a balanced view of the sign."
 msgstr ""
+"Klik op een dierenriemteken om het beeld op het bijbehorende sterrenbeeld te"
+" centreren. Het gezichtsveld staat vast op 40° voor een gebalanceerd beeld "
+"van het teken."
 
 #: index.html:4868
 msgid "Zodiac Data"
-msgstr ""
+msgstr "Dierenriemgegevens"
 
 #: index.html:4870
 msgid ""
@@ -3668,66 +3922,86 @@ msgid ""
 "cultures define zodiac data — if this tab is empty, the current culture "
 "doesn't include it."
 msgstr ""
+"Dierenriemtekens worden rechtstreeks uitgelezen uit het bestand index.json "
+"van de hemelcultuur. Niet alle hemelculturen definiëren dierenriemgegevens —"
+" als dit tabblad leeg is, bevat de huidige hemelcultuur deze niet."
 
 #: index.html:4876
 msgid "Scripts Generator Controls"
-msgstr ""
+msgstr "Bediening van de Scriptgenerator"
 
 #: index.html:4879
 msgid ""
 "These controls filter and organize objects loaded from Stellarium for the "
 "selected object type."
 msgstr ""
+"Deze bedieningselementen filteren en ordenen objecten die vanuit Stellarium "
+"zijn geladen voor het geselecteerde objecttype."
 
 #: index.html:4882
 msgid "1. Filter Objects"
-msgstr ""
+msgstr "1. Objecten filteren"
 
 #: index.html:4885
 msgid ""
 "Shows only objects currently above your horizon. When enabled, you will "
 "immediately see a counter in the tab header showing 'visible / total'."
 msgstr ""
+"Toont alleen objecten die zich momenteel boven je horizon bevinden. Wanneer "
+"dit is ingeschakeld, zie je meteen een teller in de tabbladkop met "
+"'zichtbaar / totaal'."
 
 #: index.html:4889
 msgid ""
 "Allows sorting the objects by Name, Constellation, Brightness (Magnitude), "
 "or Object Type. Click 'Apply' to re-render the list with the new sort order."
 msgstr ""
+"Maakt het mogelijk om de objecten te sorteren op Naam, Sterrenbeeld, "
+"Helderheid (magnitude) of Objecttype. Klik op 'Toepassen' om de lijst "
+"opnieuw weer te geven met de nieuwe sorteervolgorde."
 
 #: index.html:4893
 msgid "Ascending or Descending order."
-msgstr ""
+msgstr "Oplopende of Aflopende volgorde."
 
 #: index.html:4896
 msgid "2. Multi-Select Workflow"
-msgstr ""
+msgstr "2. Werkwijze voor Meervoudige Selectie"
 
 #: index.html:4898
 msgid "Multi-Select lets you build a custom list of objects for a tour:"
 msgstr ""
+"Met Meervoudige selectie kun je een aangepaste lijst met objecten "
+"samenstellen voor een rondleiding:"
 
 #: index.html:4903
 msgid ""
 "Click objects to add/remove them. The counter shows how many are selected. "
 "Use 'Select All' or 'Clear' for quick actions."
 msgstr ""
+"Klik op objecten om ze toe te voegen of te verwijderen. De teller geeft aan "
+"hoeveel er zijn geselecteerd. Gebruik 'Alles selecteren' of 'Wissen' voor "
+"snelle acties."
 
 #: index.html:4904
 msgid ""
 "Click 'Generate Script'. Only the selected objects will be included, in the "
 "order they currently appear on screen."
 msgstr ""
+"Klik op 'Script genereren'. Alleen de geselecteerde objecten worden "
+"opgenomen, in de volgorde waarin ze momenteel op het scherm verschijnen."
 
 #: index.html:4907
 msgid ""
 "Note: If Multi-Select is OFF, all visible objects (after filters) are "
 "included in the generated script."
 msgstr ""
+"Opmerking: Als Meervoudige selectie UIT staat, worden alle zichtbare "
+"objecten (na filters) opgenomen in het gegenereerde script."
 
 #: index.html:4913
 msgid "Scripts Generator Tour Help"
-msgstr ""
+msgstr "Hulp bij Scriptgenerator voor Rondleidingen"
 
 #: index.html:4916
 msgid ""
@@ -3736,26 +4010,32 @@ msgid ""
 "is inserted into the Script Editor tab, where you can review, modify, and "
 "execute it."
 msgstr ""
+"De Scriptgenerator maakt een Stellarium-script (.ssc) dat een rondleiding langs de objecten van het geselecteerde type automatiseert. Het gegenereerde script wordt ingevoegd op het tabblad Scripteditor, waar je het kunt bekijken, aanpassen en uitvoeren.\n"
+" "
 
 #: index.html:4919
 msgid "1. Where the Script Goes"
-msgstr ""
+msgstr "1. Waar het Script terechtkomt"
 
 #: index.html:4921
 msgid ""
 "After clicking 'Generate Script', the SSC code is shown in the Preview area "
 "below the buttons. From there you can:"
 msgstr ""
+"Nadat je op 'Script genereren' hebt geklikt, wordt de SSC-code weergegeven "
+"in het voorbeeldgebied onder de knoppen. Van daaruit kun je:"
 
 #: index.html:4924
 msgid "Copies the entire script to your clipboard."
-msgstr ""
+msgstr "Kopieert het volledige script naar je klembord."
 
 #: index.html:4925
 msgid ""
 "Opens the script in the Script Editor tab. You can then run it by pressing "
 "the Run button, or continue editing it manually."
 msgstr ""
+"Opent het script op het tabblad Scripteditor. Je kunt het daarna uitvoeren "
+"door op de knop Uitvoeren te klikken, of het handmatig verder bewerken."
 
 #: index.html:4928
 msgid ""
@@ -3763,16 +4043,23 @@ msgid ""
 " LabelMgr.*, MarkerMgr.*, StelMovementMgr.*, etc.). It can be saved, shared,"
 " or run on any Stellarium installation that supports the same API version."
 msgstr ""
+"Opmerking: het gegenereerde script gebruikt de standaard script-API van "
+"Stellarium (core., LabelMgr., MarkerMgr., StelMovementMgr., enz.). Je kunt "
+"het opslaan, delen of uitvoeren op elke Stellarium-installatie die dezelfde "
+"API-versie ondersteunt."
 
 #: index.html:4931
 msgid "2. Highlighting Objects (Marker and Label)"
-msgstr ""
+msgstr "2. Objecten Markeren (Markering en Label)"
 
 #: index.html:4933
 msgid ""
 "In the 'Object Highlighting' section of Script Options you can enable two "
 "optional aids that appear on every object during the tour:"
 msgstr ""
+"In het gedeelte 'Objecten markeren' van de Scriptopties kun je twee "
+"optionele hulpmiddelen inschakelen die tijdens de rondleiding bij elk object"
+" verschijnen:"
 
 #: index.html:4936
 msgid ""
@@ -3780,6 +4067,9 @@ msgid ""
 "target, gear, etc.), a color, and a size. The marker is drawn with "
 "MarkerMgr.markerObject()."
 msgstr ""
+"Een vorm die rond het object wordt getekend. Kies uit 12 vormen (cirkel, "
+"kruis, doelwit, tandwiel, enz.), een kleur en een grootte. De markering "
+"wordt getekend met MarkerMgr.markerObject()."
 
 #: index.html:4937
 msgid ""
@@ -3787,6 +4077,9 @@ msgid ""
 "(N/S/E/W/...), and whether to draw a connecting line. The label is drawn "
 "with LabelMgr.labelObject()."
 msgstr ""
+"Een tekstlabel dat aan het object is gekoppeld. Kies een kleur, grootte, "
+"positie (N/Z/O/W/...) en of er een verbindingslijn moet worden getekend. Het"
+" label wordt getekend met LabelMgr.labelObject()."
 
 #: index.html:4940
 msgid ""
@@ -3796,10 +4089,16 @@ msgid ""
 " the next object is visited. This is controlled by the per-object cleanup "
 "flags in the generated script."
 msgstr ""
+"Voor elk van deze opties kun je kiezen om ze te behouden nadat de "
+"rondleiding naar het volgende object gaat. Als '... behouden na verlaten van"
+" object' is aangevinkt, blijft de markering of het label voor de rest van de"
+" rondleiding op het scherm staan. Anders wordt deze verwijderd zodra het "
+"volgende object wordt bezocht. Dit wordt geregeld door de opschoonvlaggen "
+"per object in het gegenereerde script."
 
 #: index.html:4943
 msgid "3. Cleanup at End of Tour"
-msgstr ""
+msgstr "3. Opschonen aan het Einde van de Rondleiding"
 
 #: index.html:4945
 msgid ""
@@ -3808,10 +4107,15 @@ msgid ""
 "of the tour. This is useful when you have chosen to keep the markers/labels "
 "during the tour but want to start the next presentation with a clean slate."
 msgstr ""
+"Twee extra selectievakjes bepalen of het script helemaal aan het einde van "
+"de rondleiding MarkerMgr.deleteAllMarkers() en LabelMgr.deleteAllLabels() "
+"aanroept. Dit is handig wanneer je ervoor hebt gekozen om de "
+"markeringen/labels tijdens de rondleiding te behouden, maar de volgende "
+"presentatie met een schone lei wilt beginnen."
 
 #: index.html:4948
 msgid "4. Deep Sky Options (only for DSO types)"
-msgstr ""
+msgstr "4. Deep Sky-opties (alleen voor DSO-types)"
 
 #: index.html:4950
 msgid ""
@@ -3819,20 +4123,27 @@ msgid ""
 "Catalogue, Nebulae, Supernovae), an additional 'Deep Sky Options' section "
 "becomes visible. It controls:"
 msgstr ""
+"Als het geselecteerde objecttype tot de deep-sky-familie behoort (bijv. "
+"Messier-catalogus, Nevels, Supernovae), wordt een extra gedeelte 'Deep Sky-"
+"opties' zichtbaar. Dit regelt:"
 
 #: index.html:4953
 msgid ""
 "Whether to show DSO hints (MarkerMgr-like markers drawn by "
 "NebulaMgr.setFlagHints)."
 msgstr ""
+"Of DSO-hints worden weergegeven (MarkerMgr-achtige markeringen die worden "
+"getekend door NebulaMgr.setFlagHints)."
 
 #: index.html:4954
 msgid "The amount of hints and labels (0 to 10)."
-msgstr ""
+msgstr "Het aantal hints en labels (0 tot 10)."
 
 #: index.html:4955
 msgid "Whether to show outlines for large DSOs (NebulaMgr.setFlagOutlines)."
 msgstr ""
+"Of er omtrekken voor grote DSO's worden weergegeven "
+"(NebulaMgr.setFlagOutlines)."
 
 #: index.html:4956
 msgid ""
@@ -3840,6 +4151,9 @@ msgid ""
 "(ToastMgr.setFlagShow). The DSS visibility time controls how long the script"
 " waits for the survey image to load before moving on."
 msgstr ""
+"Of de Digitized Sky Survey-achtergrond wordt ingeschakeld "
+"(ToastMgr.setFlagShow). De DSS-zichtbaarheidstijd bepaalt hoe lang het "
+"script wacht tot de survey-afbeelding is geladen voordat het verdergaat."
 
 #: index.html:4957
 msgid ""
@@ -3847,78 +4161,98 @@ msgid ""
 "(NebulaMgr.setCatalogFilters(4)) or 'Standard catalogs (M, NGC, IC)' "
 "(NebulaMgr.selectStandardCatalogs())."
 msgstr ""
+"Catalogusfilters: 'Alleen Messier-objecten tonen' "
+"(NebulaMgr.setCatalogFilters(4)) of 'Standaardcatalogi (M, NGC, IC)' "
+"(NebulaMgr.selectStandardCatalogs())."
 
 #: index.html:4960
 msgid ""
 "Tip: the DSO options are ignored for non-DSO types (stars, constellations, "
 "planets, etc.). They do not appear in the generated script."
 msgstr ""
+"Tip: de DSO-opties worden genegeerd voor niet-DSO-types (sterren, "
+"sterrenbeelden, planeten, enz.). Ze verschijnen niet in het gegenereerde "
+"script."
 
 #: index.html:4963
 msgid "5. Common Options"
-msgstr ""
+msgstr "5. Algemene Opties"
 
 #: index.html:4965
 msgid "The general Script Options control:"
-msgstr ""
+msgstr "De algemene Scriptopties instellen:"
 
 #: index.html:4968
 msgid "Duration per object, Zoom FOV, Overview FOV, Font size."
 msgstr ""
+"Duur per object, Zoom-gezichtsveld (FOV), Overzichtsgezichtsveld (FOV), "
+"Lettergrootte."
 
 #: index.html:4969
 msgid ""
 "Whether to show on-screen labels and selection markers "
 "(core.selectObjectByName)."
 msgstr ""
+"Of labels op het scherm en selectiemarkeringen worden weergegeven "
+"(core.selectObjectByName)."
 
 #: index.html:4970
 msgid ""
 "Whether to lock the current observer location and time "
 "(core.setObserverLocation / core.setJDay)."
 msgstr ""
+"Of de huidige waarnemerslocatie en -tijd worden vergrendeld "
+"(core.setObserverLocation / core.setJDay)."
 
 #: index.html:4971
 msgid ""
 "Whether to save and restore the whole display state with save_state.inc."
 msgstr ""
+"Of de volledige weergavestatus wordt opgeslagen en hersteld met "
+"save_state.inc."
 
 #: index.html:4972
 msgid ""
 "Whether to show the landscape/horizon at the beginning of the tour "
 "(LandscapeMgr.setFlagLandscape)."
 msgstr ""
+"Of het landschap/de horizon aan het begin van de rondleiding wordt "
+"weergegeven (LandscapeMgr.setFlagLandscape)."
 
 #: index.html:4975
 msgid "6. Adaptive Behavior by Type Family"
-msgstr ""
+msgstr "6. Aanpasbaar Gedrag per Typefamilie"
 
 #: index.html:4977
 msgid "The script automatically adapts to the selected type:"
-msgstr ""
+msgstr "Het script past zich automatisch aan het geselecteerde type aan:"
 
 #: index.html:4980
 msgid ""
 "core.clear('deepspace'), NebulaMgr.setFlagShow(true), hints and labels."
 msgstr ""
+"core.clear('deepspace'), NebulaMgr.setFlagShow(true), hints en labels."
 
 #: index.html:4981
 msgid "core.clear('deepspace')."
-msgstr ""
+msgstr "core.clear('deepspace')."
 
 #: index.html:4982 index.html:4984
 msgid "core.clear('starchart')."
-msgstr ""
+msgstr "core.clear('starchart')."
 
 #: index.html:4983
 msgid "core.clear('natural'), LandscapeMgr.setFlagLandscape(true)."
-msgstr ""
+msgstr "core.clear('natural'), LandscapeMgr.setFlagLandscape(true)."
 
 #: index.html:4987
 msgid ""
 "This behavior mirrors the presets documented in StelMainScriptAPI.hpp and "
 "provides a natural starting point for each type of astronomical content."
 msgstr ""
+"Dit gedrag weerspiegelt de voorinstellingen die zijn gedocumenteerd in "
+"StelMainScriptAPI.hpp en biedt een natuurlijk startpunt voor elk type "
+"astronomische inhoud."
 
 #: tablet7in.html:117
 msgid "Time Jump"
@@ -4079,22 +4413,23 @@ msgstr "Minor Standstill"
 #: tablet7in.html:895
 msgid "Show only constellations currently above horizon"
 msgstr ""
+"Toon alleen sterrenbeelden die zich momenteel boven de horizon bevinden"
 
 #: tablet7in.html:934
 msgid "Show only asterisms currently above horizon"
-msgstr ""
+msgstr "Toon alleen asterismen die zich momenteel boven de horizon bevinden"
 
 #: tablet7in.html:966
 msgid "Show only lunar mansions currently above horizon"
-msgstr ""
+msgstr "Toon alleen maanhuizen die zich momenteel boven de horizon bevinden"
 
 #: tablet7in.html:992
 msgid "Name (Alphabetical)"
-msgstr ""
+msgstr "Naam (Alfabetisch)"
 
 #: tablet7in.html:994
 msgid "Brightness (Magnitude)"
-msgstr ""
+msgstr "Helderheid (Magnitude)"
 
 #: tablet7in.html:2433
 msgid "Favorites"
