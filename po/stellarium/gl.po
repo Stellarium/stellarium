@@ -6612,11 +6612,11 @@ msgstr "Montura Alt-acimut"
 
 #: src/core/SimbadSearcher.cpp:102
 msgid "No answer from the server"
-msgstr ""
+msgstr "Sen resposta do servidor"
 
 #: src/core/SimbadSearcher.cpp:110
 msgid "Empty answer from the server"
-msgstr ""
+msgstr "Resposta baleira do servidor"
 
 #: src/core/SimbadSearcher.cpp:114
 #: plugins/OnlineQueries/src/HipOnlineQuery.cpp:67
@@ -6629,7 +6629,7 @@ msgstr "Erro de posición de análise"
 
 #: src/core/SimbadSearcher.cpp:236
 msgid "Unexpected answer from the server"
-msgstr ""
+msgstr "Resposta inesperada do servidor"
 
 #: src/core/SimbadSearcher.cpp:246
 #: plugins/OnlineQueries/src/HipOnlineQuery.cpp:89
@@ -9921,7 +9921,7 @@ msgstr "Oposición de planeta"
 
 #: src/gui/AstroCalcDialog.cpp:5404 src/ui_astroCalcCustomStepsDialog.h:256
 msgid "Same azimuth and altitude"
-msgstr ""
+msgstr "Mesmo azimut e altitude"
 
 #: src/gui/AstroCalcDialog.cpp:5440
 msgctxt "time unit measurement"
@@ -19302,14 +19302,16 @@ msgid ""
 "Find the moments when the selected object is at the same azimuth and "
 "altitude as at the current date and time"
 msgstr ""
+"Atopa os momentos nos que o obxecto seleccionado se atopa no mesmo azimut e "
+"altitude que na data e hora actuais."
 
 #: src/ui_astroCalcCustomStepsDialog.h:260
 msgid "Tolerance:"
-msgstr ""
+msgstr "Tolerancia:"
 
 #: src/ui_astroCalcCustomStepsDialog.h:262
 msgid "Largest accepted angular distance from the current position"
-msgstr ""
+msgstr "Maior distancia angular aceptada dende a posición actual"
 
 #: src/ui_astroCalcAlmanacWidget.h:962
 msgid "Morning nautical twilight"
@@ -24089,7 +24091,7 @@ msgstr "Usar a configuración de Stellarium"
 #: plugins/TelescopeControl/src/gui/TelescopeConfigurationDialog.cpp:129
 #: plugins/TelescopeControl/src/gui/TelescopeConfigurationDialog.cpp:548
 msgid "J2000"
-msgstr ""
+msgstr "J2000"
 
 #: plugins/TelescopeControl/src/gui/TelescopeConfigurationDialog.cpp:201
 msgid ""
@@ -24126,6 +24128,8 @@ msgstr "J2000 (predefinido)"
 msgid ""
 "Could not save the telescope \"%1\": check the host, port and device number."
 msgstr ""
+"Non foi posible gardar o telescopio \"%1\": comproba o host, o porto e o "
+"número de dispositivo."
 
 #: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:67
 msgid "N/A"
@@ -25212,7 +25216,7 @@ msgstr "local, ASCOM"
 #. TRANSLATORS: Telescope connection type
 #: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:595
 msgid "remote, ASCOM Alpaca"
-msgstr ""
+msgstr "remoto, ASCOM Alpaca"
 
 #: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:1015
 msgid "Start"
@@ -25400,7 +25404,7 @@ msgstr "Telescopio RTS2"
 
 #: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:648
 msgid "Telescope controlled over the network with the ASCOM Alpaca protocol"
-msgstr ""
+msgstr "Telescopio controlado a través da rede co protocolo ASCOM Alpaca"
 
 #: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:650
 msgid "Nothing, just simulate one (a moving reticle)"
@@ -25415,10 +25419,12 @@ msgid ""
 "Use the coordinate system the device reports (Alpaca EquatorialSystem). Most"
 " mounts report this correctly."
 msgstr ""
+"Usa o sistema de coordenadas que indica o dispositivo (Alpaca "
+"EquatorialSystem). A maioría das monturas indícano correctamente."
 
 #: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:661
 msgid "Auto (from device)"
-msgstr ""
+msgstr "Auto (dende dispositivo)"
 
 #: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:663
 msgid "Equinox of the date (JNow)"
