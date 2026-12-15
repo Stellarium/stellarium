@@ -1014,12 +1014,6 @@ IF(ENABLE_EXIV2)
                SET(EXPAT_INCLUDE_DIR "${EXPAT_INC}" CACHE PATH "Expat include directory" FORCE)
           ENDIF()
 
-          # Resolve iconv symbols from the bundled Exiv2 library at the final link on Apple.
-          IF(APPLE)
-               SET(CMAKE_SHARED_LINKER_FLAGS "${CMAKE_SHARED_LINKER_FLAGS} -liconv" CACHE STRING "Forced Apple shared link symbols" FORCE)
-               SET(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -liconv" CACHE STRING "Forced Apple execution link symbols" FORCE)
-          ENDIF()
-
           # Avoid appveyor failure when cross-compiling for Windows on ARM64
           IF((CMAKE_CROSSCOMPILING OR STELLARIUM_BUILD_ARM64) AND MSVC)
                SET(CXX_FILESYSTEM_HAVE_FS TRUE CACHE BOOL "" FORCE)
