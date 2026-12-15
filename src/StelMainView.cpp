@@ -2130,26 +2130,16 @@ struct AvmSpatialData
 	double scaleXDegPerPx;
 	double scaleYDegPerPx;
 	double rotationDeg;
-	int widthPx;
-	int heightPx;
 	double refPixelX;
 	double refPixelY;
 };
 
-AvmSpatialData computeAvmSpatial(StelCore* core, const StelProjectorP& proj, double devicePixelRatio = 1.0)
+AvmSpatialData computeAvmSpatial(StelCore* core, const StelProjectorP& proj)
 {
-	// Viewport rectangle [x0, y0, width, height] in logical pixels
-	const Vec4i vp = proj->getViewport();
-	const double vpX0 = static_cast<double>(vp[0]);
-	const double vpY0 = static_cast<double>(vp[1]);
-	const double vpW  = static_cast<double>(vp[2]);
-	const double vpH  = static_cast<double>(vp[3]);
-
-	// Exact projection tangent/zenith center in OpenGL window coordinates
-	// This accounts for viewportHorizontalOffset and viewportVerticalOffset!
-	const Vector2<qreal> projCenterWin = proj->getViewportCenter();
-	const double cx = static_cast<double>(projCenterWin[0]);
-	const double cy = static_cast<double>(projCenterWin[1]);
+	// The projector reports the center relative to its viewport origin in device pixels.
+	const auto viewportCenter = proj->getViewportCenter();
+	const double cx = viewportCenter[0] + proj->getViewportPosX();
+	const double cy = viewportCenter[1] + proj->getViewportPosY();
 
 	// 1. Unproject the true projection center to J2000 coordinates
 	Vec3d centerJ2000;
@@ -2183,24 +2173,17 @@ AvmSpatialData computeAvmSpatial(StelCore* core, const StelProjectorP& proj, dou
 	if (rotDeg < 0.0)
 		rotDeg += 360.0;
 
-	// 4. Pixel scale at the projection center (scaled for HiDPI output image)
-	const double distLogicalPx = std::hypot(dx, dy);
-	const double scaleDegPerLogicalPx = (deltaRad * 180.0 / M_PI) / distLogicalPx;
-	const double scaleDegPerImagePx   = scaleDegPerLogicalPx / devicePixelRatio;
+	// 4. Pixel scale at the projection center in degrees per device pixel
+	const double scaleDegPerImagePx = (deltaRad * 180.0 / M_PI) / std::hypot(dx, dy);
 
 	const bool mirrored = (core->getFlipHorz() != core->getFlipVert());
 	const double scaleX = mirrored ? scaleDegPerImagePx : -scaleDegPerImagePx;
 	const double scaleY = scaleDegPerImagePx;
 
-	// 5. Convert projection center to AVM ReferencePixel (top-left origin, scaled to image pixels)
-	// Relative to viewport bottom-left:
-	const double localX = cx - vpX0;
-	const double localYFromBottom = cy - vpY0;
-
-	// Flip Y so (0, 0) is top-left of the saved screenshot, and scale by devicePixelRatio
-	// Note: Use + 0.5 or + 1.0 depending on whether you align to pixel center (0-based vs 1-based)
-	const double refPixelX = localX * devicePixelRatio;
-	const double refPixelY = (vpH - localYFromBottom) * devicePixelRatio;
+	// 5. The lower-left pixel center is (0.5, 0.5) in OpenGL window coordinates.
+	// Add 0.5 to each coordinate to map that center to FITS (1, 1) for AVM.
+	const double refPixelX = cx + 0.5;
+	const double refPixelY = cy + 0.5;
 
 	double raDeg = raRad * (180.0 / M_PI);
 	if (raDeg < 0.0)
@@ -2212,8 +2195,6 @@ AvmSpatialData computeAvmSpatial(StelCore* core, const StelProjectorP& proj, dou
 		scaleX,
 		scaleY,
 		rotDeg,
-		static_cast<int>(std::lround(vpW * devicePixelRatio)),
-		static_cast<int>(std::lround(vpH * devicePixelRatio)),
 		refPixelX,
 		refPixelY
 	};
@@ -2345,7 +2326,7 @@ void StelMainView::writeExif(StelCore *core, QFileInfo shotPath, const int imWid
 
 		// We may want to use Xmp.avm (Astronomy Visualization Metadata) to extend descriptions with astronomical coordinates.
 		// A full table is at https://noirlab.edu/public/media/archives/techdocs/pdf/techdoc115.pdf
-		AvmSpatialData avm=computeAvmSpatial(core, screenshotProjector, devicePixelRatio());
+		AvmSpatialData avm=computeAvmSpatial(core, screenshotProjector);
 		xmpData["Xmp.avm.MetadataVersion"]         = "1.2";
 		xmpData["Xmp.avm.Type"]                    = "Simulation";
 		xmpData["Xmp.avm.Instrument"]              = "Stellarium " + StelUtils::getApplicationVersion().toStdString();
@@ -2357,7 +2338,7 @@ void StelMainView::writeExif(StelCore *core, QFileInfo shotPath, const int imWid
 		setSeq(xmpData, "Xmp.avm.Spatial.ReferencePixel",     {fmtDouble(avm.refPixelX, 2), fmtDouble(avm.refPixelY, 2)});
 		setSeq(xmpData, "Xmp.avm.Spatial.ReferenceValue",     {fmtDouble(avm.raDeg, 8), fmtDouble(avm.decDeg, 8)});
 		setSeq(xmpData, "Xmp.avm.Spatial.Scale",              {fmtDouble(avm.scaleXDegPerPx, 10), fmtDouble(avm.scaleYDegPerPx, 10)});
-		setSeq(xmpData, "Xmp.avm.Spatial.ReferenceDimension", {std::to_string(avm.widthPx), std::to_string(avm.heightPx)});
+		setSeq(xmpData, "Xmp.avm.Spatial.ReferenceDimension", {std::to_string(imWidth), std::to_string(imHeight)});
 		if (sel.length()>0)
 			xmpData["Xmp.avm.Subject.Name"] = sel[0]->getNameI18n().toStdString();
 
