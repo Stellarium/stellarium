@@ -861,17 +861,20 @@ ADD_CUSTOM_TARGET(uninstall
 SET_TARGET_PROPERTIES(uninstall PROPERTIES FOLDER "src")
 
 ### Zlib package
-FIND_PACKAGE(ZLIB QUIET) #quiet warnings about not found, we have our own version anyway
-
-# if a system zlib is found, let the user choose if to instead use our bundled version
-IF(ZLIB_FOUND)
-     IF(WIN32) #on win, we default to "no"
-          SET(USE_SYSTEM_ZLIB 0 CACHE BOOL "Use system-provided zlib instead of the bundled version")
-     ELSE() #else, we default to "yes"
-          SET(USE_SYSTEM_ZLIB 1 CACHE BOOL "Use system-provided zlib instead of the bundled version")
-     ENDIF()
+IF(WIN32)
+     SET(USE_SYSTEM_ZLIB 0 CACHE BOOL "Use system-provided zlib instead of the bundled version")
 ELSE()
-     SET(USE_SYSTEM_ZLIB 0)
+     SET(USE_SYSTEM_ZLIB 1 CACHE BOOL "Use system-provided zlib instead of the bundled version")
+ENDIF()
+
+# FindZLIB creates ZLIB::ZLIB for the system library. With bundled zlib, the Exiv2 setup below uses that target name to
+# link zlib_stel. Only call find_package(ZLIB) when USE_SYSTEM_ZLIB is enabled, otherwise if the lookup finds system
+# zlib, CPM-built Exiv2 can link against it even with USE_SYSTEM_ZLIB=OFF.
+IF(USE_SYSTEM_ZLIB)
+     FIND_PACKAGE(ZLIB QUIET)
+     IF(NOT ZLIB_FOUND)
+          SET(USE_SYSTEM_ZLIB 0)
+     ENDIF()
 ENDIF()
 
 IF(NOT USE_SYSTEM_ZLIB)
@@ -987,9 +990,10 @@ IF(ENABLE_EXIV2)
                URL https://github.com/libexpat/libexpat/archive/refs/tags/R_2_6_2.tar.gz
                URL_HASH SHA256=fbd032683370d761ba68dba2566d3280a154f5290634172d60a79b24d366d9dc
                SOURCE_SUBDIR expat     # CRITICAL: Routes CMake directly to the inner source folder!
+               EXCLUDE_FROM_ALL YES
           )
 
-          # Bundled Expat is linked statically into the shared Exiv2 library.
+          # The static archives may be linked into a shared stelMain library.
           IF(EXPAT_ADDED AND TARGET expat)
                set_target_properties(expat PROPERTIES POSITION_INDEPENDENT_CODE ON)
           ENDIF()
@@ -1010,10 +1014,7 @@ IF(ENABLE_EXIV2)
                SET(EXPAT_INCLUDE_DIR "${EXPAT_INC}" CACHE PATH "Expat include directory" FORCE)
           ENDIF()
 
-          # Inject -liconv directly into the global cache string variables *only* on Apple
-          # systems right before CPM runs. This guarantees that when libexiv2.dylib builds
-          # from source, it natively resolves the iconv dependencies without crashing
-          # or violating immutable ALIAS targets.
+          # Resolve iconv symbols from the bundled Exiv2 library at the final link on Apple.
           IF(APPLE)
                SET(CMAKE_SHARED_LINKER_FLAGS "${CMAKE_SHARED_LINKER_FLAGS} -liconv" CACHE STRING "Forced Apple shared link symbols" FORCE)
                SET(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -liconv" CACHE STRING "Forced Apple execution link symbols" FORCE)
@@ -1033,11 +1034,12 @@ IF(ENABLE_EXIV2)
                URL https://github.com/Exiv2/exiv2/archive/refs/tags/v0.28.3.tar.gz
                URL_HASH SHA256=1315e17d454bf4da3cc0edb857b1d2c143670f3485b537d0f946d9ed31d87b70
                FIND_PACKAGE_ARGUMENTS "NAMES exiv2 Exiv2"
+               EXCLUDE_FROM_ALL YES
                OPTIONS
                     "ZLIB_INCLUDE_DIR=${ZLIB_INC_DIR}"
                     "ZLIB_INCLUDE_DIRS=${ZLIB_INC_DIR}"
-                    "BUILD_SHARED_LIBS ON"
-                    "EXIV2_ENABLE_INSTALL OFF"      # Stops subproject installation collision
+                    "BUILD_SHARED_LIBS OFF"
+                    "CMAKE_POSITION_INDEPENDENT_CODE ON"
                     "EXIV2_ENABLE_XMP ON"           # Enabled for Adobe/GPano tags
                     "EXIV2_ENABLE_EXTERNAL_XMP OFF" # Tells Exiv2 to use our compiled Expat
                     "EXIV2_USE_EXPAT ON"            # Use Expat instead of building text stub engines
@@ -1050,7 +1052,6 @@ IF(ENABLE_EXIV2)
                     "EXIV2_ENABLE_VIDEO OFF"
                     "EXIV2_ENABLE_LENSDATA OFF"
           )
-          SET(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
           IF(NOT USE_SYSTEM_ZLIB AND TARGET zlib_stel)
                FOREACH(_exiv2_tgt exiv2lib_int exiv2lib)
                     IF(TARGET ${_exiv2_tgt})
@@ -1070,7 +1071,6 @@ IF(ENABLE_EXIV2)
           ENDIF()
 
           ADD_DEFINITIONS("-DHAVE_EXIV2")
-          ADD_DEFINITIONS("-DEXIV2_SHARED_LIBS")
 
           IF(TARGET Exiv2::exiv2lib)
                SET(EXIV2_LIBRARIES Exiv2::exiv2lib)
@@ -1116,7 +1116,7 @@ CPMFindPackage(NAME md4c
      URL https://github.com/mity/md4c/archive/refs/tags/release-0.5.2.tar.gz
      URL_HASH SHA256=55d0111d48fb11883aaee91465e642b8b640775a4d6993c2d0e7a8092758ef21
      EXCLUDE_FROM_ALL yes
-     OPTIONS "BUILD_MD2HTML_EXECUTABLE OFF")
+     OPTIONS "BUILD_SHARED_LIBS OFF" "BUILD_MD2HTML_EXECUTABLE OFF")
 IF(md4c_ADDED)
      SET(MD4C_STEL_LIBRARIES md4c-html)
 ELSE()
