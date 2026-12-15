@@ -922,171 +922,170 @@ ENDIF()
 SET(ENABLE_EXIV2 1 CACHE BOOL "Define whether to include Exiv2 (image metadata) for screenshots and plugins")
 
 IF(ENABLE_EXIV2)
-find_package(exiv2 NAMES exiv2 Exiv2 QUIET)
+     FIND_PACKAGE(exiv2 NAMES exiv2 Exiv2 QUIET)
 
-if(NOT exiv2_FOUND AND NOT TARGET Exiv2::exiv2lib AND NOT TARGET exiv2lib)
+     IF(NOT exiv2_FOUND AND NOT TARGET Exiv2::exiv2lib AND NOT TARGET exiv2lib)
+          # This requires even more add-ons: zlib and expat
+          # ------------------------------------------------------------------
+          # ZLIB Target Bridge for Exiv2 (Global Directory Property Fix)
+          # ------------------------------------------------------------------
+          SET(ZLIB_INC_DIR "${CMAKE_SOURCE_DIR}/src/external/zlib")
 
-     # This requires even more add-ons: zlib and expat
-     # ------------------------------------------------------------------
-     # ZLIB Target Bridge for Exiv2 (Global Directory Property Fix)
-     # ------------------------------------------------------------------
-     set(ZLIB_INC_DIR "${CMAKE_SOURCE_DIR}/src/external/zlib")
+          IF(NOT USE_SYSTEM_ZLIB AND TARGET zlib_stel)
+               # 1. Create a true namespaced IMPORTED target so export validation succeeds natively
+               IF(NOT TARGET ZLIB::ZLIB)
+                    ADD_LIBRARY(ZLIB::ZLIB INTERFACE IMPORTED GLOBAL)
+                    SET_TARGET_PROPERTIES(ZLIB::ZLIB PROPERTIES
+                         INTERFACE_LINK_LIBRARIES "zlib_stel"
+                         INTERFACE_INCLUDE_DIRECTORIES "${ZLIB_INC_DIR}"
+                    )
+               ENDIF()
 
-     if(NOT USE_SYSTEM_ZLIB AND TARGET zlib_stel)
-          # 1. Create a true namespaced IMPORTED target so export validation succeeds natively
-          if(NOT TARGET ZLIB::ZLIB)
-               add_library(ZLIB::ZLIB INTERFACE IMPORTED GLOBAL)
-               set_target_properties(ZLIB::ZLIB PROPERTIES
-                    INTERFACE_LINK_LIBRARIES "zlib_stel"
-                    INTERFACE_INCLUDE_DIRECTORIES "${ZLIB_INC_DIR}"
-               )
-          endif()
+               # CRITICAL FIX FOR INTERNAL OBJECT TARGETS (exiv2lib_int):
+               # Instead of relying on Exiv2 to pass the include paths to its sub-targets,
+               # we append Stellarium's bundled zlib path to the directory-level properties.
+               # Because CPM adds packages down-tree, all downstream subdirectories inherit this.
+               #include_directories("${ZLIB_INC_DIR}")
 
-          # CRITICAL FIX FOR INTERNAL OBJECT TARGETS (exiv2lib_int):
-          # Instead of relying on Exiv2 to pass the include paths to its sub-targets,
-          # we append Stellarium's bundled zlib path to the directory-level properties.
-          # Because CPM adds packages down-tree, all downstream subdirectories inherit this.
-          #include_directories("${ZLIB_INC_DIR}")
+               # Create our custom mock FindZLIB module as a safe fallback match
+               SET(MOCK_ZLIB_DIR "${CMAKE_BINARY_DIR}/cmake_zlib_bridge")
+               FILE(MAKE_DIRECTORY "${MOCK_ZLIB_DIR}")
 
-          # Create our custom mock FindZLIB module as a safe fallback match
-          set(MOCK_ZLIB_DIR "${CMAKE_BINARY_DIR}/cmake_zlib_bridge")
-          file(MAKE_DIRECTORY "${MOCK_ZLIB_DIR}")
+               FILE(WRITE "${MOCK_ZLIB_DIR}/FindZLIB.cmake" "
+                  SET(ZLIB_FOUND TRUE)
+                  SET(ZLIB_INCLUDE_DIR \"${ZLIB_INC_DIR}\")
+                  SET(ZLIB_INCLUDE_DIRS \"${ZLIB_INC_DIR}\")
+                  SET(ZLIB_LIBRARIES ZLIB::ZLIB)
+              ")
 
-          file(WRITE "${MOCK_ZLIB_DIR}/FindZLIB.cmake" "
-             set(ZLIB_FOUND TRUE)
-             set(ZLIB_INCLUDE_DIR \"${ZLIB_INC_DIR}\")
-             set(ZLIB_INCLUDE_DIRS \"${ZLIB_INC_DIR}\")
-             set(ZLIB_LIBRARIES ZLIB::ZLIB)
-         ")
+               # Force search lookup tracking to prefer our custom bridge folder
+               LIST(INSERT CMAKE_MODULE_PATH 0 "${MOCK_ZLIB_DIR}")
 
-          # Force search lookup tracking to prefer our custom bridge folder
-          list(INSERT CMAKE_MODULE_PATH 0 "${MOCK_ZLIB_DIR}")
+               # Fully drop sticky old cache variables that can break generation mapping
+               UNSET(ZLIB_LIBRARY CACHE)
+               UNSET(ZLIB_LIBRARIES CACHE)
+               UNSET(ZLIB_INCLUDE_DIR CACHE)
+               UNSET(ZLIB_INCLUDE_DIRS CACHE)
+               UNSET(ZLIB_FOUND CACHE)
+          ENDIF()
 
-          # Fully drop sticky old cache variables that can break generation mapping
-          unset(ZLIB_LIBRARY CACHE)
-          unset(ZLIB_LIBRARIES CACHE)
-          unset(ZLIB_INCLUDE_DIR CACHE)
-          unset(ZLIB_INCLUDE_DIRS CACHE)
-          unset(ZLIB_FOUND CACHE)
+          # ==============================================================================
+          # EXPAT (for EXIV2; handled natively through CPM)
+          # ==============================================================================
+          # Disable internal expat tests and binaries to optimize compilation speeds
+          SET(EXPAT_BUILD_TOOLS OFF CACHE BOOL "Disable expat binaries" FORCE)
+          SET(EXPAT_BUILD_EXAMPLES OFF CACHE BOOL "Disable expat examples" FORCE)
+          SET(EXPAT_BUILD_TESTS OFF CACHE BOOL "Disable expat tests" FORCE)
+          SET(EXPAT_SHARED_LIBS OFF CACHE BOOL "Build expat statically" FORCE)
+          SET(EXPAT_MSVC_STATIC_CRT OFF CACHE BOOL "Use shared CRT (/MD) matching Stellarium" FORCE)
+
+          CPMFindPackage(
+               NAME EXPAT
+               #GITHUB_REPOSITORY libexpat/libexpat
+               #GIT_TAG R_2_6_2
+               #GIT_SHALLOW TRUE
+               URL https://github.com/libexpat/libexpat/archive/refs/tags/R_2_6_2.tar.gz
+               URL_HASH SHA256=fbd032683370d761ba68dba2566d3280a154f5290634172d60a79b24d366d9dc
+               SOURCE_SUBDIR expat     # CRITICAL: Routes CMake directly to the inner source folder!
+          )
+
+          # Bundled Expat is linked statically into the shared Exiv2 library.
+          IF(EXPAT_ADDED AND TARGET expat)
+               set_target_properties(expat PROPERTIES POSITION_INDEPENDENT_CODE ON)
+          ENDIF()
+
+          # Bridge modern target for compatibility with Exiv2 internally
+          IF(TARGET expat AND NOT TARGET EXPAT::EXPAT)
+               ADD_LIBRARY(EXPAT::EXPAT INTERFACE IMPORTED GLOBAL)
+               TARGET_LINK_LIBRARIES(EXPAT::EXPAT INTERFACE expat)
+          ENDIF()
+
+          # We set the status flag so Exiv2 skips searching, but we completely
+          # AVOID setting EXPAT_LIBRARIES or EXPAT_LIBRARY cache strings!
+          # This forces CMake to use target propagation rather than raw text replacements.
+          SET(EXPAT_FOUND TRUE CACHE BOOL "Force true for Exiv2" FORCE)
+          IF(TARGET expat)
+               GET_TARGET_PROPERTY(EXPAT_INC expat INTERFACE_INCLUDE_DIRECTORIES)
+               SET(EXPAT_INCLUDE_DIRS "${EXPAT_INC}" CACHE PATH "Expat include directories" FORCE)
+               SET(EXPAT_INCLUDE_DIR "${EXPAT_INC}" CACHE PATH "Expat include directory" FORCE)
+          ENDIF()
+
+          # Inject -liconv directly into the global cache string variables *only* on Apple
+          # systems right before CPM runs. This guarantees that when libexiv2.dylib builds
+          # from source, it natively resolves the iconv dependencies without crashing
+          # or violating immutable ALIAS targets.
+          IF(APPLE)
+               SET(CMAKE_SHARED_LINKER_FLAGS "${CMAKE_SHARED_LINKER_FLAGS} -liconv" CACHE STRING "Forced Apple shared link symbols" FORCE)
+               SET(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -liconv" CACHE STRING "Forced Apple execution link symbols" FORCE)
+          ENDIF()
+
+          # Avoid appveyor failure when cross-compiling for Windows on ARM64
+          IF((CMAKE_CROSSCOMPILING OR STELLARIUM_BUILD_ARM64) AND MSVC)
+               SET(CXX_FILESYSTEM_HAVE_FS TRUE CACHE BOOL "" FORCE)
+               SET(CXX_FILESYSTEM_NO_LINK_NEEDED TRUE CACHE BOOL "" FORCE)
+               SET(CXX_FILESYSTEM_NO_LINK_NEEDED__TRYRUN_OUTPUT "" CACHE STRING "" FORCE)
+          ENDIF()
+
+          CPMAddPackage(NAME exiv2
+               #GITHUB_REPOSITORY Exiv2/exiv2
+               #GIT_TAG v0.28.3
+               #GIT_SHALLOW TRUE
+               URL https://github.com/Exiv2/exiv2/archive/refs/tags/v0.28.3.tar.gz
+               URL_HASH SHA256=1315e17d454bf4da3cc0edb857b1d2c143670f3485b537d0f946d9ed31d87b70
+               FIND_PACKAGE_ARGUMENTS "NAMES exiv2 Exiv2"
+               OPTIONS
+                    "ZLIB_INCLUDE_DIR=${ZLIB_INC_DIR}"
+                    "ZLIB_INCLUDE_DIRS=${ZLIB_INC_DIR}"
+                    "BUILD_SHARED_LIBS ON"
+                    "EXIV2_ENABLE_INSTALL OFF"      # Stops subproject installation collision
+                    "EXIV2_ENABLE_XMP ON"           # Enabled for Adobe/GPano tags
+                    "EXIV2_ENABLE_EXTERNAL_XMP OFF" # Tells Exiv2 to use our compiled Expat
+                    "EXIV2_USE_EXPAT ON"            # Use Expat instead of building text stub engines
+                    "EXIV2_ENABLE_INIH OFF"
+                    "EXIV2_ENABLE_BMFF OFF"
+                    "EXIV2_ENABLE_BROTLI OFF"
+                    "EXIV2_BUILD_SAMPLES OFF"
+                    "EXIV2_BUILD_UNIT_TESTS OFF"
+                    "EXIV2_BUILD_EXIV2_COMMAND OFF"
+                    "EXIV2_ENABLE_VIDEO OFF"
+                    "EXIV2_ENABLE_LENSDATA OFF"
+          )
+          SET(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
+          IF(NOT USE_SYSTEM_ZLIB AND TARGET zlib_stel)
+               FOREACH(_exiv2_tgt exiv2lib_int exiv2lib)
+                    IF(TARGET ${_exiv2_tgt})
+                         TARGET_INCLUDE_DIRECTORIES(${_exiv2_tgt} PRIVATE "${ZLIB_INC_DIR}")
+                    ENDIF()
+               ENDFOREACH()
+          ENDIF()
+     ENDIF(NOT exiv2_FOUND AND NOT TARGET Exiv2::exiv2lib AND NOT TARGET exiv2lib)
+
+     IF(exiv2_FOUND OR TARGET Exiv2::exiv2lib OR TARGET exiv2lib)
+          IF(exiv2_ADDED)
+               MESSAGE(STATUS "Built exiv2 ${CPM_PACKAGE_exiv2_VERSION} via CPM")
+          ELSEIF(DEFINED exiv2_VERSION)
+               MESSAGE(STATUS "Found exiv2 ${exiv2_VERSION}")
+          ELSE()
+               MESSAGE(STATUS "Found exiv2 ${exiv2_VERSION_MAJOR}.${exiv2_VERSION_MINOR}.${exiv2_VERSION_PATCH}")
+          ENDIF()
+
+          ADD_DEFINITIONS("-DHAVE_EXIV2")
+          ADD_DEFINITIONS("-DEXIV2_SHARED_LIBS")
+
+          IF(TARGET Exiv2::exiv2lib)
+               SET(EXIV2_LIBRARIES Exiv2::exiv2lib)
+          ELSE()
+               SET(EXIV2_LIBRARIES exiv2lib)
+          ENDIF()
+     #else() # activate these 3 lines for a graceful switch-off when not retrievable despite activation
+     #     set(EXIV2_LIBRARIES "")
+     #     message(STATUS "Exiv2 library not found. No EXIF data in screenshots!")
      endif()
 
-     # ==============================================================================
-     # EXPAT (for EXIV2; handled natively through CPM)
-     # ==============================================================================
-     # Disable internal expat tests and binaries to optimize compilation speeds
-     set(EXPAT_BUILD_TOOLS OFF CACHE BOOL "Disable expat binaries" FORCE)
-     set(EXPAT_BUILD_EXAMPLES OFF CACHE BOOL "Disable expat examples" FORCE)
-     set(EXPAT_BUILD_TESTS OFF CACHE BOOL "Disable expat tests" FORCE)
-     set(EXPAT_SHARED_LIBS OFF CACHE BOOL "Build expat statically" FORCE)
-     set(EXPAT_MSVC_STATIC_CRT OFF CACHE BOOL "Use shared CRT (/MD) matching Stellarium" FORCE)
-
-     CPMFindPackage(
-          NAME EXPAT
-          #GITHUB_REPOSITORY libexpat/libexpat
-          #GIT_TAG R_2_6_2
-          #GIT_SHALLOW TRUE
-          URL https://github.com/libexpat/libexpat/archive/refs/tags/R_2_6_2.tar.gz
-          URL_HASH SHA256=fbd032683370d761ba68dba2566d3280a154f5290634172d60a79b24d366d9dc
-          SOURCE_SUBDIR expat     # CRITICAL: Routes CMake directly to the inner source folder!
-     )
-
-     # Bundled Expat is linked statically into the shared Exiv2 library.
-     if(EXPAT_ADDED AND TARGET expat)
-          set_target_properties(expat PROPERTIES POSITION_INDEPENDENT_CODE ON)
-     endif()
-
-     # Bridge modern target for compatibility with Exiv2 internally
-     if(TARGET expat AND NOT TARGET EXPAT::EXPAT)
-          add_library(EXPAT::EXPAT INTERFACE IMPORTED GLOBAL)
-          target_link_libraries(EXPAT::EXPAT INTERFACE expat)
-     endif()
-
-     # We set the status flag so Exiv2 skips searching, but we completely
-     # AVOID setting EXPAT_LIBRARIES or EXPAT_LIBRARY cache strings!
-     # This forces CMake to use target propagation rather than raw text replacements.
-     set(EXPAT_FOUND TRUE CACHE BOOL "Force true for Exiv2" FORCE)
-     if(TARGET expat)
-          get_target_property(EXPAT_INC expat INTERFACE_INCLUDE_DIRECTORIES)
-          set(EXPAT_INCLUDE_DIRS "${EXPAT_INC}" CACHE PATH "Expat include directories" FORCE)
-          set(EXPAT_INCLUDE_DIR "${EXPAT_INC}" CACHE PATH "Expat include directory" FORCE)
-     endif()
-
-     # Inject -liconv directly into the global cache string variables *only* on Apple
-     # systems right before CPM runs. This guarantees that when libexiv2.dylib builds
-     # from source, it natively resolves the iconv dependencies without crashing
-     # or violating immutable ALIAS targets.
-     if(APPLE)
-          set(CMAKE_SHARED_LINKER_FLAGS "${CMAKE_SHARED_LINKER_FLAGS} -liconv" CACHE STRING "Forced Apple shared link symbols" FORCE)
-          set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -liconv" CACHE STRING "Forced Apple execution link symbols" FORCE)
-     endif()
-
-     # Avoid appveyor failure when cross-compiling for Windows on ARM64
-     if((CMAKE_CROSSCOMPILING OR STELLARIUM_BUILD_ARM64) AND MSVC)
-          set(CXX_FILESYSTEM_HAVE_FS TRUE CACHE BOOL "" FORCE)
-          set(CXX_FILESYSTEM_NO_LINK_NEEDED TRUE CACHE BOOL "" FORCE)
-          set(CXX_FILESYSTEM_NO_LINK_NEEDED__TRYRUN_OUTPUT "" CACHE STRING "" FORCE)
-     endif()
-
-     CPMFindPackage(NAME exiv2
-          #GITHUB_REPOSITORY Exiv2/exiv2
-          #GIT_TAG v0.28.3
-          #GIT_SHALLOW TRUE
-          URL https://github.com/Exiv2/exiv2/archive/refs/tags/v0.28.3.tar.gz
-          URL_HASH SHA256=1315e17d454bf4da3cc0edb857b1d2c143670f3485b537d0f946d9ed31d87b70
-          FIND_PACKAGE_ARGUMENTS "NAMES exiv2 Exiv2"
-          OPTIONS
-               "ZLIB_INCLUDE_DIR=${ZLIB_INC_DIR}"
-               "ZLIB_INCLUDE_DIRS=${ZLIB_INC_DIR}"
-               "BUILD_SHARED_LIBS ON"
-               "EXIV2_ENABLE_INSTALL OFF"      # Stops subproject installation collision
-               "EXIV2_ENABLE_XMP ON"           # Enabled for Adobe/GPano tags
-               "EXIV2_ENABLE_EXTERNAL_XMP OFF" # Tells Exiv2 to use our compiled Expat
-               "EXIV2_USE_EXPAT ON"            # Use Expat instead of building text stub engines
-               "EXIV2_ENABLE_INIH OFF"
-               "EXIV2_ENABLE_BMFF OFF"
-               "EXIV2_ENABLE_BROTLI OFF"
-               "EXIV2_BUILD_SAMPLES OFF"
-               "EXIV2_BUILD_UNIT_TESTS OFF"
-               "EXIV2_BUILD_EXIV2_COMMAND OFF"
-               "EXIV2_ENABLE_VIDEO OFF"
-               "EXIV2_ENABLE_LENSDATA OFF"
-     )
-     set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
-     if(NOT USE_SYSTEM_ZLIB AND TARGET zlib_stel)
-          foreach(_exiv2_tgt exiv2lib_int exiv2lib)
-               if(TARGET ${_exiv2_tgt})
-                    target_include_directories(${_exiv2_tgt} PRIVATE "${ZLIB_INC_DIR}")
-               endif()
-          endforeach()
-     endif()
-endif(NOT exiv2_FOUND AND NOT TARGET Exiv2::exiv2lib AND NOT TARGET exiv2lib)
-
-if(exiv2_FOUND OR TARGET Exiv2::exiv2lib OR TARGET exiv2lib)
-     if(exiv2_ADDED)
-          message(STATUS "Built exiv2 ${CPM_PACKAGE_exiv2_VERSION} via CPM")
-     elseif(DEFINED exiv2_VERSION)
-          message(STATUS "Found exiv2 ${exiv2_VERSION}")
-     else()
-          message(STATUS "Found exiv2 ${exiv2_VERSION_MAJOR}.${exiv2_VERSION_MINOR}.${exiv2_VERSION_PATCH}")
-     endif()
-
-     add_definitions("-DHAVE_EXIV2")
-     add_definitions("-DEXIV2_SHARED_LIBS")
-
-     if(TARGET Exiv2::exiv2lib)
-          set(EXIV2_LIBRARIES Exiv2::exiv2lib)
-     else()
-          set(EXIV2_LIBRARIES exiv2lib)
-     endif()
-#else() # activate these 3 lines for a graceful switch-off when not retrievable despite activation
-#     set(EXIV2_LIBRARIES "")
-#     message(STATUS "Exiv2 library not found. No EXIF data in screenshots!")
-endif()
-
-# We must repeat this after the exiv mock stuff
-if(NOT USE_SYSTEM_ZLIB)
-     set(ZLIB_LIBRARIES zlib_stel)
-endif()
+     # We must repeat this after the exiv mock stuff
+     IF(NOT USE_SYSTEM_ZLIB)
+          SET(ZLIB_LIBRARIES zlib_stel)
+     ENDIF()
 ENDIF(ENABLE_EXIV2)
 
 IF(USE_BUNDLED_QTCOMPRESS)
