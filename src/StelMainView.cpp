@@ -2306,14 +2306,6 @@ void StelMainView::writeExif(StelCore *core, QFileInfo shotPath, const int imWid
 		azimuth= StelUtils::fmodpos(180.-azimuth*M_180_PI, 360.);
 		altitude *= M_180_PI;
 
-		// These can be written e.g. into Xmp.avm tags
-		double ra2000=0;
-		double dec2000=0;
-		Vec3d j2000Aim=movMgr->getViewDirectionJ2000();
-		StelUtils::rectToSphe(&ra2000, &dec2000, j2000Aim);
-		ra2000   = StelUtils::fmodpos(ra2000*M_180_PI, 360.); // We use ra2000 in degrees here.
-		dec2000 *= M_180_PI;
-
 		exifData["Exif.GPSInfo.GPSImgDirection"]     = QString("%1/1000").arg(QString::number(int(round(azimuth*1000.0)))).toStdString(); // True azimuth, degrees [0..359.99]
 		exifData["Exif.Photo.CameraElevationAngle"]  = QString("%1/1000").arg(QString::number(int(round(altitude*1000.0)))).toStdString(); // center orientation, degrees
 		exifData["Exif.GPSInfo.GPSImgDirectionRef"]  = "T"; // azimuth value is True (not magnetic) azimuth
