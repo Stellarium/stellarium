@@ -60,6 +60,7 @@
 #include <QStorageInfo>
 #ifdef HAVE_EXIV2
 // To write EXIF metadata in screenshots
+#include <cstdlib>
 #include <sstream>
 #include <exiv2/exiv2.hpp>
 #include "StelObjectMgr.hpp"
@@ -1058,6 +1059,16 @@ void StelMainView::init()
 	customScreenshotHeight=configuration->value("main/screenshot_custom_height", 768).toInt();
 	screenshotDpi=configuration->value("main/screenshot_dpi", 72).toInt();
 #ifdef HAVE_EXIV2
+	try
+	{
+		Exiv2::XmpParser::initialize();
+		Exiv2::XmpProperties::registerNs("http://www.communicatingastronomy.org/avm/1.0/", "avm");
+		std::atexit(Exiv2::XmpParser::terminate);
+	}
+	catch (const Exiv2::Error& e)
+	{
+		qWarning() << "Could not initialize screenshot XMP metadata:" << e.what();
+	}
 	setFlagScreenshotWriteExif(configuration->value("main/screenshot_exif", true).toBool());
 	setFlagScreenshotWriteHostID(configuration->value("main/screenshot_exif_hostID", false).toBool());
 	setScreenshotArtist(configuration->value("main/screenshot_artist", "").toString());
@@ -2219,10 +2230,6 @@ void StelMainView::writeExif(StelCore *core, QFileInfo shotPath, const int imWid
 	};
 	try
 	{
-		// Claude.ai suggests 2 lines. XMP creation worked without, but maybe terminate is important?
-		Exiv2::XmpParser::initialize();           // needed for thread-safety / explicit setup
-		::atexit(Exiv2::XmpParser::terminate);
-
 		StelMovementMgr *movMgr=GETSTELMODULE(StelMovementMgr);
 		StelLocation loc=core->getCurrentLocation();
 		LandscapeMgr *landscapeMgr=dynamic_cast<LandscapeMgr*>(GETSTELMODULE(LandscapeMgr));
@@ -2338,9 +2345,6 @@ void StelMainView::writeExif(StelCore *core, QFileInfo shotPath, const int imWid
 
 		// We may want to use Xmp.avm (Astronomy Visualization Metadata) to extend descriptions with astronomical coordinates.
 		// A full table is at https://noirlab.edu/public/media/archives/techdocs/pdf/techdoc115.pdf
-		// Following lines suggested by Claude.ai.
-		// Register the AVM namespace (once per process, before using the prefix)
-		Exiv2::XmpProperties::registerNs("http://www.communicatingastronomy.org/avm/1.0/", "avm");
 		AvmSpatialData avm=computeAvmSpatial(core, screenshotProjector, devicePixelRatio());
 		xmpData["Xmp.avm.MetadataVersion"]         = "1.2";
 		xmpData["Xmp.avm.Type"]                    = "Simulation";
@@ -2391,7 +2395,6 @@ void StelMainView::writeExif(StelCore *core, QFileInfo shotPath, const int imWid
 				setSeq(xmpData, "Xmp.avm.Spatial.Scale",           {std::to_string(-360./imWidth), std::to_string(180./imHeight)});
 
 				// GPano tags. These describe a full-size equirectangular.
-				Exiv2::XmpProperties::registerNs("http://ns.google.com/photos/1.0/panorama/", "GPano");
 				xmpData["Xmp.GPano.ProjectionType"] = "equirectangular";
 				xmpData["Xmp.GPano.UsePanoramaViewer"] = "True";
 				xmpData["Xmp.GPano.FullPanoWidthPixels"]  = std::to_string(imWidth);
@@ -2412,7 +2415,6 @@ void StelMainView::writeExif(StelCore *core, QFileInfo shotPath, const int imWid
 				exifData["Exif.Photo.LensModel"] = QString("%1-degree VFoV Equidistant Cylinder Lens").arg(QString::number(fov, 'f', 1)).toStdString();
 
 				// GPano tags
-				Exiv2::XmpProperties::registerNs("http://ns.google.com/photos/1.0/panorama/", "GPano");
 				xmpData["Xmp.GPano.ProjectionType"] = "equirectangular";
 				xmpData["Xmp.GPano.UsePanoramaViewer"]    = "True";
 				xmpData["Xmp.GPano.CroppedAreaImageWidthPixels"]  = std::to_string(imWidth);
@@ -2469,7 +2471,6 @@ void StelMainView::writeExif(StelCore *core, QFileInfo shotPath, const int imWid
 				// Set the human-readable string descriptive name
 				exifData["Exif.Photo.LensModel"] = QString("%1-degree VFoV Mercator Lens").arg(QString::number(fov, 'f', 1)).toStdString();
 
-				Exiv2::XmpProperties::registerNs("http://ns.google.com/photos/1.0/panorama/", "GPano");
 				xmpData["Xmp.GPano.ProjectionType"] = "cylindrical";
 				xmpData["Xmp.GPano.CroppedAreaImageWidthPixels"]  = std::to_string(imWidth);
 				xmpData["Xmp.GPano.CroppedAreaImageHeightPixels"] = std::to_string(imHeight);
