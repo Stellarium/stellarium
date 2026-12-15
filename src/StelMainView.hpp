@@ -408,7 +408,7 @@ private:
 	//!           A full table is at https://noirlab.edu/public/media/archives/techdocs/pdf/techdoc115.pdf
 	//! - Exif.Photo.UserComment other data in JSON format. If an object is selected, its infoMap is integrated into the JSON.
 	void writeExif(StelCore *core, QFileInfo shotPath, const int imWidth, const int imHeight,
-	               const double centerPixelPerRadForMercator, const StelProjectorP& screenshotProjector);
+	               const StelProjectorP& screenshotProjector);
 	bool flagScreenShotWriteExif; // Write metadata EXIF/XMP tags into screenshots, including anything of the following
 	bool flagScreenShotWriteHostID; // Write computer name and OS
 	QString screenShotArtist;
