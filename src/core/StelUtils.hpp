@@ -1067,6 +1067,8 @@ namespace StelUtils
 	int getFixedFromGregorian(const int year, const int month, const int day);
 
 	//! Comparison two string versions and return a result in range -1,0,1
+	//! The versions are compared part by part as numbers, with any number of parts.
+	//! A missing part counts as 0, so "26.3" is equal to "26.3.0".
 	//! @param v1 string for version 1
 	//! @param v2 string for version 2
 	//! @return result (-1: v1<v2; 0: v1==v2; 1: v1>v2)

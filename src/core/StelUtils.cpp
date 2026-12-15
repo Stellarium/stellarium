@@ -3174,26 +3174,20 @@ int getFixedFromGregorian(const int year, const int month, const int day)
 int compareVersions(const QString v1, const QString v2)
 {
 	// result (-1: v1<v2; 0: v1==v2; 1: v1>v2)
-	int ver1, ver2, result = 0;
-	QStringList v1s = v1.split(".");	
-	QStringList v2s = v2.split(".");	
-	if (v1s.count()==3) // Full format: X.Y.Z
-		ver1 = v1s.at(0).toInt()*1000 + v1s.at(1).toInt()*100 + v1s.at(2).toInt();
-	else // Short format: X.Y
-		ver1 = v1s.at(0).toInt()*1000 + v1s.at(1).toInt()*100;
-	if (v2s.count()==3)
-		ver2 = v2s.at(0).toInt()*1000 + v2s.at(1).toInt()*100 + v2s.at(2).toInt();
-	else
-		ver2 = v2s.at(0).toInt()*1000 + v2s.at(1).toInt()*100;
-
-	if (ver1<ver2)
-		result = -1;
-	else if (ver1 == ver2)
-		result = 0;
-	else if (ver1 > ver2)
-		result = 1;
-
-	return result;
+	// Compare the versions part by part, so that a part above 9 (e.g. "3.23") or above 99
+	// (the day of the year in snapshot versions like "26.2.349") cannot outweigh the part
+	// before it. A missing part counts as 0: "26.3" is equal to "26.3.0".
+	const QStringList v1s = v1.split(".");
+	const QStringList v2s = v2.split(".");
+	const int parts = static_cast<int>(qMax(v1s.count(), v2s.count()));
+	for (int i=0; i<parts; ++i)
+	{
+		const int p1 = v1s.value(i).toInt();
+		const int p2 = v2s.value(i).toInt();
+		if (p1!=p2)
+			return (p1<p2) ? -1 : 1;
+	}
+	return 0;
 }
 
 int gcd(int a, int b)
