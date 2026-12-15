@@ -2085,7 +2085,8 @@ void StelMainView::setScreenshotTerms(const QString terms)
 }
 
 // Helper to convert decimal degrees to EXIF GPS rational components (Degrees, Minutes, Seconds)
-std::string convertToExifDms(double decimalDegrees) {
+std::string convertToExifDms(double decimalDegrees)
+{
 	double absolute = std::abs(decimalDegrees);
 	int degrees = static_cast<int>(absolute);
 
@@ -2111,7 +2112,8 @@ static void setSeq(Exiv2::XmpData& xmp, const std::string& key,
 	xmp.add(Exiv2::XmpKey(key), v.get());
 }
 
-struct AvmSpatialData {
+struct AvmSpatialData
+{
 	double raDeg;
 	double decDeg;
 	double scaleXDegPerPx;
@@ -2149,7 +2151,8 @@ AvmSpatialData computeAvmSpatial(StelCore* core, const StelProjectorP& proj, dou
 	constexpr double deltaRad = 10.0 * M_PI / (180.0 * 3600.0); // 10 arcseconds
 	double northDecRad = decRad + deltaRad;
 	double northRaRad  = raRad;
-	if (northDecRad > M_PI_2) {
+	if (northDecRad > M_PI_2)
+	{
 		northDecRad = M_PI - northDecRad;
 		northRaRad += M_PI;
 	}
@@ -2208,12 +2211,14 @@ AvmSpatialData computeAvmSpatial(StelCore* core, const StelProjectorP& proj, dou
 void StelMainView::writeExif(StelCore *core, QFileInfo shotPath, const int imWidth, const int imHeight,
 			    const StelProjectorP& screenshotProjector)
 {
-	auto fmtDouble = [](double val, int precision = 8) {
+	auto fmtDouble = [](double val, int precision = 8)
+	{
 		std::ostringstream oss;
 		oss << std::fixed << std::setprecision(precision) << val;
 		return oss.str();
-	    };
-	try {
+	};
+	try
+	{
 		// Claude.ai suggests 2 lines. XMP creation worked without, but maybe terminate is important?
 		Exiv2::XmpParser::initialize();           // needed for thread-safety / explicit setup
 		::atexit(Exiv2::XmpParser::terminate);
@@ -2519,7 +2524,7 @@ void StelMainView::writeExif(StelCore *core, QFileInfo shotPath, const int imWid
 			}
 			default:
 			{
-				const QMap<StelCore::ProjectionType, QPair<QString, QString>>pMap={
+				const QMap<StelCore::ProjectionType, QPair<QString, QString>>pMap = {
 					{StelCore::ProjectionStereographic, {"STG", "Stereographic"}},
 					{StelCore::ProjectionFisheye,       {"ARC", "Fisheye"}},
 					{StelCore::ProjectionEqualArea,     {"ZEA", "Equal-Area"}},
@@ -2541,7 +2546,7 @@ void StelMainView::writeExif(StelCore *core, QFileInfo shotPath, const int imWid
 
 		// We can throw in some more image information into Exif.Photo.UserComment. This can be a packed JSON string as well!
 
-		const QMap<StelMovementMgr::MountMode, QString>mountModeMap={
+		const QMap<StelMovementMgr::MountMode, QString>mountModeMap = {
 			{ StelMovementMgr::MountAltAzimuthal      , "azimuthal"},
 			{ StelMovementMgr::MountEquinoxEquatorial , "equatorial"},
 			{ StelMovementMgr::MountGalactic          , "galactic"},
@@ -2609,7 +2614,8 @@ void StelMainView::writeExif(StelCore *core, QFileInfo shotPath, const int imWid
 		image->setXmpData(xmpData);
 		image->writeMetadata();
 	}
-	catch (Exiv2::Error& e) {
+	catch (Exiv2::Error& e)
+	{
 		qCritical() << "Caught Exiv2 exception '" << e.what() << "' -- EXIF data not stored into" << shotPath.filePath();
 	}
 }
