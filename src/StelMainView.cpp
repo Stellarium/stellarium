@@ -1885,6 +1885,12 @@ void StelMainView::doScreenshot(void)
 		im=fbObj->toImage();
 	fbObj->release();
 	delete fbObj;
+#ifdef HAVE_EXIV2
+	const bool writeMetadata = flagScreenShotWriteExif &&
+	                           QStringList({"jpg", "jpeg", "png", "tif", "tiff"}).contains(screenShotFormat);
+	// Save the J2000 projector with the screenshot viewport before restoring the live viewport.
+	const StelProjectorP screenshotProjector = writeMetadata ? core->getProjection(StelCore::FrameJ2000) : StelProjectorP{};
+#endif
 	// reset viewport and GUI
 	core->setCurrentStelProjectorParams(pParams);
 	nightModeEffect->setEnabled(nightModeWasEnabled);
@@ -2039,9 +2045,8 @@ void StelMainView::doScreenshot(void)
 	}
 
 #ifdef HAVE_EXIV2
-	// Write EXIF metadata only to JPG, PNG or TIF:
-	if (flagScreenShotWriteExif && QStringList({"jpg", "jpeg", "png", "tif", "tiff"}).contains(screenShotFormat))
-		writeExif(core, shotPath, im.width(), im.height(), centerPixelPerRadForMercator);
+	if (writeMetadata)
+		writeExif(core, shotPath, im.width(), im.height(), centerPixelPerRadForMercator, screenshotProjector);
 #endif
 }
 
@@ -2120,12 +2125,8 @@ struct AvmSpatialData {
 	double refPixelY;
 };
 
-AvmSpatialData computeAvmSpatial(StelCore* core, double devicePixelRatio = 1.0)
+AvmSpatialData computeAvmSpatial(StelCore* core, const StelProjectorP& proj, double devicePixelRatio = 1.0)
 {
-	// Written by Gemini:
-	// Get the J2000 projector (handles refraction/aberration consistently with view)
-	StelProjectorP proj = core->getProjection(StelCore::FrameJ2000);
-
 	// Viewport rectangle [x0, y0, width, height] in logical pixels
 	const Vec4i vp = proj->getViewport();
 	const double vpX0 = static_cast<double>(vp[0]);
@@ -2206,7 +2207,8 @@ AvmSpatialData computeAvmSpatial(StelCore* core, double devicePixelRatio = 1.0)
 	};
 }
 
-void StelMainView::writeExif(StelCore *core, QFileInfo shotPath, const int imWidth, const int imHeight, const double centerPixelPerRadForMercator)
+void StelMainView::writeExif(StelCore *core, QFileInfo shotPath, const int imWidth, const int imHeight,
+			    const double centerPixelPerRadForMercator, const StelProjectorP& screenshotProjector)
 {
 	auto fmtDouble = [](double val, int precision = 8) {
 		std::ostringstream oss;
@@ -2336,7 +2338,7 @@ void StelMainView::writeExif(StelCore *core, QFileInfo shotPath, const int imWid
 		// Following lines suggested by Claude.ai.
 		// Register the AVM namespace (once per process, before using the prefix)
 		Exiv2::XmpProperties::registerNs("http://www.communicatingastronomy.org/avm/1.0/", "avm");
-		AvmSpatialData avm=computeAvmSpatial(core, devicePixelRatio());
+		AvmSpatialData avm=computeAvmSpatial(core, screenshotProjector, devicePixelRatio());
 		xmpData["Xmp.avm.MetadataVersion"]         = "1.2";
 		xmpData["Xmp.avm.Type"]                    = "Simulation";
 		xmpData["Xmp.avm.Instrument"]              = "Stellarium " + StelUtils::getApplicationVersion().toStdString();
