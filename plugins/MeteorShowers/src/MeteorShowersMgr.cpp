@@ -331,7 +331,7 @@ void MeteorShowersMgr::draw(StelCore* core)
 		else
 			omgr->addToExtraInfoString(StelObject::SolarLunarPosition,
 						   (withDesignations ? " &lambda;<sub>&#x2609;, J2000</sub>" : qc_("Solar Lng.", "ecliptical longitude") ) + ": " +
-						   StelUtils::radToDecDegStr(lambda, 2));
+						   StelUtils::radToDecDegStr(lambda, 2) + "<br/>");
 	}
 }
 
