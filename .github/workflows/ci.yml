@@ -337,10 +337,10 @@ jobs:
       run: |
         cmake --build build --config RelWithDebInfo -j ${{env.parallel_processes}} --target install
 
-#    - name: Run unit tests
-#      run: |
-#        cd ${{ github.workspace }}\build
-#        ctest --output-on-failure -C RelWithDebInfo
+    - name: Run unit tests
+      run: |
+        cd ${{ github.workspace }}\build
+        ctest --output-on-failure -C RelWithDebInfo
 
   # CI on Haiku (Qt6)
   ci-haiku-qt6:
