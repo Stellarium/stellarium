@@ -1029,6 +1029,8 @@ IF(ENABLE_EXIV2)
                URL_HASH SHA256=1315e17d454bf4da3cc0edb857b1d2c143670f3485b537d0f946d9ed31d87b70
                FIND_PACKAGE_ARGUMENTS "NAMES exiv2 Exiv2"
                EXCLUDE_FROM_ALL YES
+               PATCH_COMMAND "${CMAKE_COMMAND}" "-DEXIV2_SOURCE_DIR=<SOURCE_DIR>"
+                             -P "${CMAKE_CURRENT_SOURCE_DIR}/cmake/patches/Exiv2Cctype.cmake"
                OPTIONS
                     "ZLIB_INCLUDE_DIR=${ZLIB_INC_DIR}"
                     "ZLIB_INCLUDE_DIRS=${ZLIB_INC_DIR}"
