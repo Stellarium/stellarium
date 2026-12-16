@@ -46,6 +46,10 @@ private slots:
 	void jsonParsedInThread();
 	void layerDeletedWhileParsingJson();
 	void layerDeletedWithoutEventLoop();
+	void layerDeletedWhileDownloadingJson();
+	void noBlinkWhenProgressDrops();
+	//! Runs the application's event loop and quits it: keep it last.
+	void layerDeletedBeforeExit();
 };
 
 #endif // TESTSTELLOADINGBARDEBOUNCER_HPP

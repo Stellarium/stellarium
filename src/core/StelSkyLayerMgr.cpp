@@ -87,7 +87,10 @@ void StelSkyLayerMgr::init()
 
 void StelSkyLayerMgr::loadCollection(int decimateBy)
 {
-	// Delete the old layers, with their loading bars: they are no longer drawn, so they would never end their loads
+	// Delete the old layers, with their loading bars: they are no longer drawn, so they would never end their loads.
+	// This runs outside the drawing (e.g. from Ctrl+I), but their textures are freed only in the main GL context.
+	if (!allSkyLayers.isEmpty())
+		StelApp::getInstance().ensureGLContextCurrent();
 	for (auto* e : std::as_const(allSkyLayers))
 	{
 		disconnect(e->layer.data(), &StelSkyLayer::loadingStateChanged, this, &StelSkyLayerMgr::loadingStateChanged);
@@ -181,6 +184,9 @@ void StelSkyLayerMgr::removeSkyLayer(const QString& key)
 	if (allSkyLayers.contains(key))
 	{
 		SkyLayerElem* bEl = allSkyLayers[key];
+		// This runs outside the drawing (e.g. from a script), but the layer's textures, freed once its last reference
+		// goes, are freed only in the main GL context
+		StelApp::getInstance().ensureGLContextCurrent();
 		disconnect(bEl->layer.data(), &StelSkyLayer::loadingStateChanged, this, &StelSkyLayerMgr::loadingStateChanged);
 		delete bEl;
 		allSkyLayers.remove(key);

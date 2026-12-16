@@ -38,7 +38,8 @@ class StelSkyLayer;
 //! percentage of the current load was reported, or since the percentage last dropped because
 //! more tiles came into view. If the progress has not increased since then, or has not increased
 //! for StallMs, there is no sign that the load is about to end, so the estimate counts as unknown
-//! and does not prevent the bar.
+//! and does not prevent the bar. After a drop, the bar waits up to StallMs for the progress to
+//! increase again, so that a load which quickly recovers does not show it.
 //! Once shown, the bar stays until the load ends. A load that ends before the bar was shown never
 //! shows it.
 //! A layer that is not drawn reports nothing, so its load can neither progress nor end: while
@@ -113,6 +114,8 @@ private:
 	qint64 firstPercentMs = 0;
 	//! When the percentage last increased, or the current load was first or again timed.
 	qint64 lastIncreaseMs = 0;
+	//! When the percentage first dropped since it last increased, or -1.
+	qint64 dropMs = -1;
 };
 
 #endif // STELLOADINGBARDEBOUNCER_HPP

@@ -834,7 +834,7 @@ IF(ENABLE_TESTING)
           tests/testStelLoadingBarDebouncer.cpp
      )
      ADD_EXECUTABLE(testStelLoadingBarDebouncer ${tests_testStelLoadingBarDebouncer_SRCS})
-     TARGET_LINK_LIBRARIES(testStelLoadingBarDebouncer ${TESTS_LIBRARIES})
+     TARGET_LINK_LIBRARIES(testStelLoadingBarDebouncer ${TESTS_LIBRARIES} Qt${QT_VERSION_MAJOR}::Network)
      ADD_DEPENDENCIES(buildTests testStelLoadingBarDebouncer)
      ADD_TEST(testStelLoadingBarDebouncer testStelLoadingBarDebouncer)
      SET_TARGET_PROPERTIES(testStelLoadingBarDebouncer PROPERTIES FOLDER "src/tests")

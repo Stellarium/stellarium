@@ -51,6 +51,7 @@ void StelLoadingBarDebouncer::setLoading(bool b)
 	loading = b;
 	percent = -1;
 	firstPercent = -1;
+	dropMs = -1;
 	if (loading && active)
 	{
 		loadStartMs = now();
@@ -73,6 +74,7 @@ void StelLoadingBarDebouncer::setActive(bool b)
 		firstPercent = percent;
 		firstPercentMs = loadStartMs;
 		lastIncreaseMs = loadStartMs;
+		dropMs = -1;
 		pollTimer->start();
 	}
 	else if (!active)
@@ -100,12 +102,18 @@ void StelLoadingBarDebouncer::setPercent(int p)
 		lastIncreaseMs = firstPercentMs;
 	}
 	else if (p > percent)
+	{
 		lastIncreaseMs = now();
+		dropMs = -1;
+	}
 	else if (p < percent)
 	{
-		// More tiles came into view: estimate the rest of the load from this lower percentage
+		// More tiles came into view: estimate the rest of the load from this lower percentage,
+		// once it has had the time to progress from there
 		firstPercent = p;
 		firstPercentMs = now();
+		if (dropMs < 0)
+			dropMs = firstPercentMs;
 	}
 	percent = p;
 	if (barShown)
@@ -134,7 +142,12 @@ bool StelLoadingBarDebouncer::shouldShow() const
 {
 	if (!loading || !active || barShown)
 		return false;
-	if (now() - loadStartMs < ShowDelayMs)
+	const qint64 t = now();
+	if (t - loadStartMs < ShowDelayMs)
+		return false;
+	// The progress dropped and has not increased since: wait for it, as long as it would take to count as stalled.
+	// Otherwise a load that is about to finish would show its bar each time more tiles come into view, e.g. while panning.
+	if (dropMs >= 0 && t - dropMs < StallMs)
 		return false;
 	const qint64 remaining = estimateRemainingMs();
 	return remaining < 0 || remaining > MinRemainingMs;

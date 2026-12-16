@@ -23,7 +23,13 @@
 #include "MultiLevelJsonBase.hpp"
 
 #include <QEventLoop>
+#include <QNetworkAccessManager>
+#include <QNetworkProxy>
+#include <QNetworkReply>
 #include <QPointer>
+#include <QSemaphore>
+#include <QTcpServer>
+#include <QTcpSocket>
 #include <QThread>
 #include <QTimer>
 
@@ -38,26 +44,26 @@ public:
 	void draw(StelCore*, StelPainter&, float) override {}
 	//! Report the tiles in view and how many of them are not ready yet, as StelSkyImageTile::draw() does.
 	void setTiles(int tilesInView, int notReady) {updatePercent(tilesInView, notReady);}
-	//! Parse a JSON file in a thread, as when it was downloaded.
-	void parse(const QByteArray& json) {startJsonLoad(json);}
+	//! Parse a JSON file in a thread, as when it was downloaded. The thread calls beforeParse first.
+	void parse(const QByteArray& json, std::function<void()> beforeParse = std::function<void()>())
+	{
+		startJsonLoad(json, false, false, std::move(beforeParse));
+	}
+	//! Download a JSON file, then parse it.
+	void download(QNetworkAccessManager& manager, const QUrl& url) {startDownload(manager, QNetworkRequest(url));}
 	//! The number of keys of the map the layer was loaded from, or -1.
 	int loadedKeys = -1;
 protected:
 	void loadFromQVariantMap(const QVariantMap& map) override {loadedKeys = static_cast<int>(map.size());}
 };
 
-//! A JSON file large enough to take a while to parse
-QByteArray largeJson()
+//! Holds a JSON parser thread until the test lets it parse
+struct ParserGate
 {
-	const int n = 1000000;
-	QByteArray json;
-	json.reserve(2*n + 16);
-	json += "{\"a\": [";
-	for (int i = 0; i < n; ++i)
-		json += "0,";
-	json += "0]}";
-	return json;
-}
+	QSemaphore started;
+	QSemaphore go;
+	std::function<void()> hook() {return [this]{started.release(); go.acquire();};}
+};
 
 //! A layer and its debouncer, driven by a clock the test controls.
 //! No event loop runs, so the debouncer's own timer never fires: the test polls instead.
@@ -165,11 +171,15 @@ void TestStelLoadingBarDebouncer::barForStalledLoads()
 	QCOMPARE(f.shown.count(), 1);
 	QCOMPARE(f.shown.at(0).at(0).toInt(), 10);
 
-	// Progress that dropped (more tiles came into view) counts as stalled too
+	// Progress that dropped (more tiles came into view) and does not increase again counts as stalled too,
+	// StallMs after the drop
 	Fixture g;
 	g.progress(0, 40);
 	g.progress(300, 20);
 	g.at(500);
+	g.at(1299);
+	QCOMPARE(g.shown.count(), 0);
+	g.at(1300);
 	QCOMPARE(g.shown.count(), 1);
 }
 
@@ -429,12 +439,13 @@ void TestStelLoadingBarDebouncer::noStallWhileProgressing()
 	QCOMPARE(f.debouncer.estimateRemainingMs(), 114);
 	f.progress(10600, 100);
 	QCOMPARE(f.shown.count(), 0);
-	// A drop that is not followed by progress: the remaining time is unknown
+	// A drop that is not followed by progress: the remaining time is unknown, StallMs after the drop
 	f.progress(20000, 60);
 	f.progress(20100, 30);
-	f.at(20499);
-	QCOMPARE(f.shown.count(), 0);
 	f.at(20500);
+	f.at(21099);
+	QCOMPARE(f.shown.count(), 0);
+	f.at(21100);
 	QCOMPARE(f.shown.count(), 1);
 	QCOMPARE(f.shown.at(0).at(0).toInt(), 30);
 }
@@ -493,19 +504,25 @@ void TestStelLoadingBarDebouncer::layerDeletedWhileParsingJson()
 {
 	// Deleted during the parsing, as when the layers are reloaded (Ctrl+I) or removed while the program runs:
 	// this must neither abort (a QThread destroyed while it runs), nor block until the parsing ends,
-	// nor leak the thread
-	const QByteArray json = largeJson();
+	// nor leak the thread. The parser is held until the deletion returns.
+	ParserGate gate;
 	QEventLoop loop;
 	QPointer<QThread> thread;
 	bool runningAfterDelete = false;
 	QTimer::singleShot(0, &loop, [&]{
 		auto* layer = new FakeLayer;
-		layer->parse(json);
+		layer->parse("{\"a\": 1}", gate.hook());
+		if (!gate.started.tryAcquire(1, 10000))
+		{
+			loop.quit();
+			return;
+		}
 		thread = layer->findChild<QThread*>();
-		QVERIFY(thread);
-		QObject::connect(thread, &QObject::destroyed, &loop, &QEventLoop::quit);
+		if (thread)
+			QObject::connect(thread, &QObject::destroyed, &loop, &QEventLoop::quit);
 		delete layer;
 		runningAfterDelete = thread && thread->isRunning();
+		gate.go.release();
 		if (!thread)
 			loop.quit();
 	});
@@ -518,11 +535,111 @@ void TestStelLoadingBarDebouncer::layerDeletedWhileParsingJson()
 void TestStelLoadingBarDebouncer::layerDeletedWithoutEventLoop()
 {
 	// Deleted during the parsing with no event loop running, as at exit: nothing would delete the thread later,
-	// so the deletion waits for it
+	// so the deletion waits for it. The parser is let go only some time after the deletion started.
+	ParserGate gate;
 	auto* layer = new FakeLayer;
-	layer->parse(largeJson());
+	layer->parse("{\"a\": 1}", gate.hook());
+	QVERIFY(gate.started.tryAcquire(1, 10000));
 	const QPointer<QThread> thread = layer->findChild<QThread*>();
 	QVERIFY(thread);
+	QThread* releaser = QThread::create([&gate]{
+		QThread::msleep(100);
+		gate.go.release();
+	});
+	releaser->start();
 	delete layer;
+	releaser->wait();
+	delete releaser;
 	QVERIFY(thread.isNull());
+}
+
+void TestStelLoadingBarDebouncer::layerDeletedWhileDownloadingJson()
+{
+	// A server that accepts the request and never answers
+	QTcpServer server;
+	QVERIFY(server.listen(QHostAddress::LocalHost));
+	QNetworkAccessManager manager;
+	manager.setProxy(QNetworkProxy::NoProxy);
+	auto* layer = new FakeLayer;
+	layer->download(manager, QUrl(QString("http://127.0.0.1:%1/layer.json").arg(server.serverPort())));
+	const QPointer<QNetworkReply> reply = manager.findChild<QNetworkReply*>();
+	QVERIFY(reply);
+	QTRY_VERIFY_WITH_TIMEOUT(server.hasPendingConnections(), 10000);
+	QTcpSocket* socket = server.nextPendingConnection();
+	QTRY_VERIFY_WITH_TIMEOUT(socket->bytesAvailable() > 0, 10000);
+	// Deleted during the download, as on Ctrl+I: the request stops, and its reply is freed
+	delete layer;
+	QTRY_VERIFY_WITH_TIMEOUT(reply.isNull(), 5000);
+	QTRY_COMPARE_WITH_TIMEOUT(socket->state(), QAbstractSocket::UnconnectedState, 5000);
+}
+
+void TestStelLoadingBarDebouncer::noBlinkWhenProgressDrops()
+{
+	Fixture f;
+	// A load that progresses quickly enough to show no bar
+	f.progress(0, 20);
+	f.progress(400, 60);
+	f.at(500);
+	f.progress(550, 70);
+	f.at(600);
+	QCOMPARE(f.shown.count(), 0);
+	// Then more tiles come into view while panning: the progress drops past the delay. It must not show the bar
+	// before the load had the time to progress from there.
+	f.progress(650, 35);
+	QCOMPARE(f.shown.count(), 0);
+	f.at(700);
+	f.progress(800, 50);
+	f.at(900);
+	// (100-90)*250/(90-35) ms = 45 ms remain
+	f.progress(900, 90);
+	f.at(950);
+	f.progress(1000, 100);
+	QCOMPARE(f.shown.count(), 0);
+	QCOMPARE(f.hidden.count(), 0);
+	// Several drops in a row: the wait counts from the first one, so a load that keeps dropping without
+	// progressing still shows its bar once it counts as stalled
+	f.progress(10000, 60);
+	f.progress(10500, 50);
+	f.at(10600);
+	f.progress(11000, 40);
+	f.progress(11400, 30);
+	f.at(11499);
+	QCOMPARE(f.shown.count(), 0);
+	f.at(11500);
+	QCOMPARE(f.shown.count(), 1);
+	QCOMPARE(f.shown.at(0).at(0).toInt(), 30);
+}
+
+void TestStelLoadingBarDebouncer::layerDeletedBeforeExit()
+{
+	// Deleted during the parsing while the application runs, which then quits before the parsing ends:
+	// the thread, which would have deleted itself in the event loop, must not be left behind
+	ParserGate gate;
+	QPointer<QThread> thread;
+	bool runningAfterDelete = false;
+	// Lets the parser go as the application quits, before the layer's own handler
+	const auto release = QObject::connect(qApp, &QCoreApplication::aboutToQuit, qApp, [&gate]{gate.go.release();});
+	QTimer::singleShot(0, qApp, [&]{
+		auto* layer = new FakeLayer;
+		layer->parse("{\"a\": 1}", gate.hook());
+		if (!gate.started.tryAcquire(1, 10000))
+		{
+			QCoreApplication::quit();
+			return;
+		}
+		thread = layer->findChild<QThread*>();
+		delete layer;
+		runningAfterDelete = thread && thread->isRunning();
+		QCoreApplication::quit();
+	});
+	QCoreApplication::exec();
+	QObject::disconnect(release);
+	const bool deleted = thread.isNull();
+	if (!deleted)
+	{
+		thread->wait();
+		delete thread;
+	}
+	QVERIFY(runningAfterDelete);
+	QVERIFY(deleted);
 }

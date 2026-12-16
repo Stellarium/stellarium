@@ -25,6 +25,7 @@
 #include <QString>
 #include <QVariantMap>
 #include <QNetworkReply>
+#include <functional>
 
 class QIODevice;
 class StelCore;
@@ -122,7 +123,13 @@ protected:
 
 	//! Parse downloaded JSON content in a thread, then load the element from it in jsonLoadFinished().
 	//! If the element is deleted first during an event loop, the thread finishes alone and deletes itself.
-	void startJsonLoad(const QByteArray& content, bool qZcompressed=false, bool gzCompressed=false);
+	//! @param beforeParse if set, called by the thread before it parses (tests use it to hold the thread).
+	void startJsonLoad(const QByteArray& content, bool qZcompressed=false, bool gzCompressed=false,
+			   std::function<void()> beforeParse = std::function<void()>());
+
+	//! Download the JSON file, then parse it with startJsonLoad(). If the element is deleted during the
+	//! download, the request is aborted.
+	void startDownload(class QNetworkAccessManager& manager, const class QNetworkRequest& request);
 
 private:
 	//! Return the base URL prefixed to relative URL
