@@ -36,6 +36,7 @@
 
 #include <QDebug>
 #include <QDir>
+#include <QFile>
 #include <QOpenGLWidget>
 #include <QApplication>
 #include <QGuiApplication>
@@ -61,6 +62,7 @@
 #ifdef HAVE_EXIV2
 // To write EXIF metadata in screenshots
 #include <cstdlib>
+#include <limits>
 #include <sstream>
 #include <exiv2/exiv2.hpp>
 #include "StelObjectMgr.hpp"
@@ -69,8 +71,10 @@
 #include "Landscape.hpp"
 #include "LandscapeMgr.hpp"
 #include "StelPropertyMgr.hpp"
+#include <QBuffer>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QSaveFile>
 #endif
 #ifdef Q_OS_ANDROID
 	#include "StelMovementMgr.hpp"
@@ -2032,10 +2036,17 @@ void StelMainView::doScreenshot(void)
 	// Set preferred image resolution (for some printing workflows)
 	im.setDotsPerMeterX(qRound(screenshotDpi*100./2.54));
 	im.setDotsPerMeterY(qRound(screenshotDpi*100./2.54));
-	qInfo() << "Saving screenshot to file: " << QDir::toNativeSeparators(shotPath.filePath());
+	const QString path = shotPath.filePath();
+	qInfo() << "Saving screenshot to file: " << QDir::toNativeSeparators(path);
+	QFile file(path);
+	QIODevice* imageDevice = &file;
+#ifdef HAVE_EXIV2
+	QBuffer encodedImage;
+	if (writeMetadata)
+		imageDevice = &encodedImage;
+#endif
 	{
-		// We need to scope the ImageWriter!
-		QImageWriter imageWriter(shotPath.filePath());
+		QImageWriter imageWriter(imageDevice, screenShotFormat.toUtf8());
 		if (screenShotFormat=="tif")
 			imageWriter.setCompression(1); // use LZW
 		if (screenShotFormat=="jpg")
@@ -2048,14 +2059,23 @@ void StelMainView::doScreenshot(void)
 		}
 		if (!imageWriter.write(im))
 		{
-			qCritical() << "Failed to write screenshot to:" << QDir::toNativeSeparators(shotPath.filePath());
+			qCritical() << "Failed to write screenshot:" << path << qUtf8Printable(imageWriter.errorString());
+			return;
 		}
-		imageWriter.device()->close();
 	}
+	imageDevice->close();
 
 #ifdef HAVE_EXIV2
 	if (writeMetadata)
-		writeExif(core, shotPath, im.width(), im.height(), screenshotProjector);
+	{
+		QSaveFile output(path);
+		if (!output.open(QIODevice::WriteOnly) ||
+		    !writeExif(core, encodedImage.data(), output, im.width(), im.height(), screenshotProjector) ||
+		    !output.commit())
+		{
+			qCritical() << "Failed to save screenshot:" << path << qUtf8Printable(output.errorString());
+		}
+	}
 #endif
 }
 
@@ -2200,9 +2220,24 @@ AvmSpatialData computeAvmSpatial(StelCore* core, const StelProjectorP& proj)
 	};
 }
 
-void StelMainView::writeExif(StelCore *core, QFileInfo shotPath, const int imWidth, const int imHeight,
-			    const StelProjectorP& screenshotProjector)
+bool StelMainView::writeExif(StelCore *core, const QByteArray& imageBytes, QIODevice& output,
+			     const int imWidth, const int imHeight, const StelProjectorP& screenshotProjector)
 {
+	if (imageBytes.isEmpty())
+		return false;
+
+#if EXIV2_TEST_VERSION(0, 28, 0)
+	using ImageSize = size_t;
+#else
+	using ImageSize = long;
+#endif
+	constexpr auto maxImageSize = static_cast<quint64>(std::numeric_limits<ImageSize>::max());
+	if (static_cast<quint64>(imageBytes.size()) > maxImageSize)
+	{
+		qWarning() << "Screenshot is too large for Exiv2 metadata:" << imageBytes.size();
+		return output.write(imageBytes) == imageBytes.size();
+	}
+
 	auto fmtDouble = [](double val, int precision = 8)
 	{
 		std::ostringstream oss;
@@ -2217,8 +2252,8 @@ void StelMainView::writeExif(StelCore *core, QFileInfo shotPath, const int imWid
 		StelPropertyMgr *propMgr=StelApp::getInstance().getStelPropertyManager();
 		StelSkyDrawer *drawer=core->getSkyDrawer();
 
-		std::unique_ptr<Exiv2::Image> image = Exiv2::ImageFactory::open(shotPath.filePath().toStdString());
-		Q_ASSERT(image.get() != 0);
+		const auto* data = reinterpret_cast<const Exiv2::byte*>(imageBytes.constData());
+		auto image = Exiv2::ImageFactory::open(data, static_cast<ImageSize>(imageBytes.size()));
 		Exiv2::ExifData &exifData = image->exifData();
 		Exiv2::XmpData  &xmpData  = image->xmpData();
 
@@ -2583,15 +2618,23 @@ void StelMainView::writeExif(StelCore *core, QFileInfo shotPath, const int imWid
 		qDebug() << "WRITING EXIF ENTRIES DONE";
 
 		// *************************************************************************
-		// Finally, write the remaining Exif data to the image file
+		// Add the metadata to the encoded image in memory.
 		image->setExifData(exifData);
 		image->setXmpData(xmpData);
 		image->writeMetadata();
+
+		auto& imageIo = image->io();
+		const auto updatedSize = static_cast<qint64>(imageIo.size());
+		const auto* updatedBytes = reinterpret_cast<const char*>(imageIo.mmap());
+		if (updatedSize > 0 && updatedBytes)
+			return output.write(updatedBytes, updatedSize) == updatedSize;
+		qWarning() << "Cannot get updated screenshot data from Exiv2";
 	}
-	catch (Exiv2::Error& e)
+	catch (const Exiv2::Error& e)
 	{
-		qCritical() << "Caught Exiv2 exception '" << e.what() << "' -- EXIF data not stored into" << shotPath.filePath();
+		qWarning() << "Cannot add screenshot metadata:" << e.what();
 	}
+	return output.write(imageBytes) == imageBytes.size();
 }
 #endif
 

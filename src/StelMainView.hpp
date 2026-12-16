@@ -36,6 +36,7 @@ class QOpenGLDebugMessage;
 
 class StelGLWidget;
 class StelGraphicsScene;
+class QIODevice;
 class QMoveEvent;
 class QResizeEvent;
 class StelGuiBase;
@@ -398,7 +399,8 @@ private:
 	QString screenShotFileMask;
 	QString screenShotDir;
 #ifdef HAVE_EXIV2
-	//! Write EXIF and other (XMP-based) metadata into screenshots
+	//! Write an encoded screenshot to the open output device, adding EXIF and XMP when possible.
+	//! Return true if the complete image was written.
 	//! These are
 	//! - EXIF Image
 	//! - EXIF GPSInfo location
@@ -407,8 +409,8 @@ private:
 	//! - XMP AVM (Astronomical Visualization Metadata) https://noirlab.edu/public/education/avm/
 	//!           A full table is at https://noirlab.edu/public/media/archives/techdocs/pdf/techdoc115.pdf
 	//! - Exif.Photo.UserComment other data in JSON format. If an object is selected, its infoMap is integrated into the JSON.
-	void writeExif(StelCore *core, QFileInfo shotPath, const int imWidth, const int imHeight,
-	               const StelProjectorP& screenshotProjector);
+	bool writeExif(StelCore *core, const QByteArray& imageBytes, QIODevice& output,
+	               const int imWidth, const int imHeight, const StelProjectorP& screenshotProjector);
 	bool flagScreenShotWriteExif; // Write metadata EXIF/XMP tags into screenshots, including anything of the following
 	bool flagScreenShotWriteHostID; // Write computer name and OS
 	QString screenShotArtist;
