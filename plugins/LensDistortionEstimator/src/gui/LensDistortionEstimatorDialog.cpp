@@ -34,6 +34,7 @@
 #include <cassert>
 #include <complex>
 #include <QTimeZone>
+#include <QFile>
 #include <QFileInfo>
 #include <QValueAxis>
 #include <QFileDialog>
@@ -1251,9 +1252,37 @@ void LensDistortionEstimatorDialog::updateImage()
 		placeImageInCenterOfScreen();
 
 #ifdef HAVE_EXIV2
+	QFile input(path);
+	if(!input.open(QIODevice::ReadOnly))
+	{
+		qDebug() << "Cannot open image to read metadata:" << path << input.errorString();
+		return;
+	}
+
+#if EXIV2_TEST_VERSION(0, 28, 0)
+	using ImageSize = size_t;
+#else
+	using ImageSize = long;
+#endif
+	constexpr auto maxImageSize = static_cast<quint64>(std::numeric_limits<ImageSize>::max());
+	const qint64 fileSize = input.size();
+	if(fileSize <= 0 || static_cast<quint64>(fileSize) > maxImageSize)
+	{
+		qDebug() << "Invalid image size for metadata:" << path << fileSize;
+		return;
+	}
+	const QByteArray imageBytes = input.readAll();
+	if(imageBytes.size() != fileSize || input.error() != QFileDevice::NoError)
+	{
+		qDebug() << "Cannot read image metadata:" << path << input.errorString();
+		return;
+	}
+	input.close();
+
 	try
 	{
-		const auto image = Exiv2::ImageFactory::open(path.toStdString());
+		const auto* data = reinterpret_cast<const Exiv2::byte*>(imageBytes.constData());
+		const auto image = Exiv2::ImageFactory::open(data, static_cast<ImageSize>(imageBytes.size()));
 		if(!image.get()) return;
 		image->readMetadata();
 		const auto& exif = image->exifData();
