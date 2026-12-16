@@ -1021,6 +1021,13 @@ IF(ENABLE_EXIV2)
                SET(CXX_FILESYSTEM_NO_LINK_NEEDED__TRYRUN_OUTPUT "" CACHE STRING "" FORCE)
           ENDIF()
 
+          SET(EXIV2_PATCH_COMMAND "${CMAKE_COMMAND}" "-DEXIV2_SOURCE_DIR=<SOURCE_DIR>"
+               -P "${CMAKE_CURRENT_SOURCE_DIR}/cmake/patches/Exiv2Cctype.cmake")
+          IF(WIN32)
+               LIST(APPEND EXIV2_PATCH_COMMAND COMMAND "${CMAKE_COMMAND}" "-DEXIV2_SOURCE_DIR=<SOURCE_DIR>"
+                    -P "${CMAKE_CURRENT_SOURCE_DIR}/cmake/patches/Exiv2Utf8Paths.cmake")
+          ENDIF()
+
           CPMAddPackage(NAME exiv2
                #GITHUB_REPOSITORY Exiv2/exiv2
                #GIT_TAG v0.28.3
@@ -1029,8 +1036,7 @@ IF(ENABLE_EXIV2)
                URL_HASH SHA256=1315e17d454bf4da3cc0edb857b1d2c143670f3485b537d0f946d9ed31d87b70
                FIND_PACKAGE_ARGUMENTS "NAMES exiv2 Exiv2"
                EXCLUDE_FROM_ALL YES
-               PATCH_COMMAND "${CMAKE_COMMAND}" "-DEXIV2_SOURCE_DIR=<SOURCE_DIR>"
-                             -P "${CMAKE_CURRENT_SOURCE_DIR}/cmake/patches/Exiv2Cctype.cmake"
+               PATCH_COMMAND ${EXIV2_PATCH_COMMAND}
                OPTIONS
                     "ZLIB_INCLUDE_DIR=${ZLIB_INC_DIR}"
                     "ZLIB_INCLUDE_DIRS=${ZLIB_INC_DIR}"
