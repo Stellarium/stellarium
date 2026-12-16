@@ -282,9 +282,8 @@ void TestTelescopeControl_Alpaca::keepsRetryingWhileHubIsUnreachable()
 
 	server.unreachable = true;
 	QTRY_VERIFY_WITH_TIMEOUT(!dev->isOnline(), WAIT_MS);
-	QTest::qWait(250);
 	// several reconnect attempts, each starting with a Connected check
-	QVERIFY(server.count("GET", "connected") - connectedChecksBefore >= 2);
+	QTRY_VERIFY_WITH_TIMEOUT(server.count("GET", "connected") - connectedChecksBefore >= 2, WAIT_MS);
 
 	server.unreachable = false;
 	QTRY_VERIFY_WITH_TIMEOUT(dev->isOnline(), WAIT_MS);
