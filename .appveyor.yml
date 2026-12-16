@@ -43,8 +43,6 @@ environment:
     CMAKE_ARGS: -A x64 -DENABLE_XLSX=Off
     cmakeURL: https://github.com/Kitware/CMake/releases/download/v3.26.4/cmake-3.26.4-windows-x86_64.zip
     cmakeBaseName: cmake-3.26.4-windows-x86_64
-    exiv2url: https://github.com/10110111/exiv2/releases/download/ver0.28.0-final/exiv2-0.28.0-2017msvc64.zip
-    exiv2baseName: exiv2-0.28.0-2017msvc64
     # The Qt5.15 CI has issues around memory use in translation tools. 
 #  - BUILD_NAME: Win64 Qt5.15
 #    APPVEYOR_BUILD_WORKER_IMAGE: Visual Studio 2022
@@ -53,8 +51,6 @@ environment:
 #    QT_BASEDIR: C:\Qt\5.15\msvc2019_64
 #    CMAKE_GENERATOR: Visual Studio 17 2022
 #    CMAKE_ARGS: -A x64
-#    exiv2url: https://github.com/Exiv2/exiv2/releases/download/v0.28.0/exiv2-0.28.0-2019msvc64.zip
-#    exiv2baseName: exiv2-0.28.0-2019msvc64
   - BUILD_NAME: Arm64 Qt6.12
     APPVEYOR_BUILD_WORKER_IMAGE: Visual Studio 2022
     VSPATH: C:\Program Files\Microsoft Visual Studio\2022\Community\SDK\ScopeCppSDK\vc15\VC\bin
@@ -64,9 +60,6 @@ environment:
     QT_HOSTDIR: C:\Qt\6.12.1\msvc2022_64
     CMAKE_GENERATOR: Visual Studio 17 2022
     CMAKE_ARGS: -A ARM64 -DSTELLARIUM_BUILD_ARM64=ON -DQt6_DIR=C:/Qt/6.12.1/msvc2022_arm64/lib/cmake/Qt6 -DQT_HOST_PATH=C:/Qt/6.12.1/msvc2022_64 -DQt6LinguistTools_DIR=C:/Qt/6.12.1/msvc2022_64/lib/cmake/Qt6LinguistTools -DENABLE_QTWEBENGINE=ON -DENABLE_PCH=ON -DENABLE_CCACHE=OFF -DQT_ENABLE_VERBOSE_DEPLOYMENT=ON
-    #exiv2url: https://github.com/Exiv2/exiv2/releases/download/v0.28.0/exiv2-0.28.0-2019msvc64.zip
-    #exiv2baseName: exiv2-0.28.0-2019msvc64
-    # No arm binaries of exiv2 available. If needed, CPM will be used to fetch&build it.
 
 before_build:
   # push a few Artifacts created by windeploy to the AppVeyor result page for inspection (log, err files)?
@@ -121,13 +114,6 @@ before_build:
         $isExe = "$env:DL_CACHE\innosetup-6.7.4.exe"
         if(!(Test-Path $isExe)) { appveyor DownloadFile https://github.com/jrsoftware/issrc/releases/download/is-6_7_4/innosetup-6.7.4.exe -FileName $isExe }
         Start-Process $isExe -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/SP-' -Wait
-      }
-
-  - ps: |
-      if($env:exiv2url -ne $null) {
-        $zip = "$env:DL_CACHE\$env:exiv2baseName.zip"
-        if(!(Test-Path $zip)) { appveyor DownloadFile $env:exiv2url -FileName $zip }
-        7z e $zip -spf -oc:\
       }
 
   - ps: |
@@ -203,7 +189,6 @@ after_test:
       }
 #  - if [%PUBLISH_BINARY%]==[true] appveyor DownloadFile https://github.com/Stellarium/stellarium-data/releases/download/translations/translations.zip -FileName c:\translations.zip
 #  - if [%PUBLISH_BINARY%]==[true] 7z e c:\translations.zip -spf -oc:\stellarium-package\share\stellarium\
-#  - if [%PUBLISH_BINARY%]==[true] if NOT [%exiv2url%] == [] copy c:\%exiv2baseName%\bin\exiv2.dll c:\stellarium-package\bin\
 
   # Ensure Qt6 DLLs and QtWebEngine resources are deployed into qtstuff for both Win64 and Arm64
   - if [%PUBLISH_BINARY%]==[true] if [%QT_ARCH%]==[win64_msvc2022_64] C:\Qt\6.12.1\msvc2022_64\bin\windeployqt.exe --compiler-runtime --verbose 2 --dir c:\stellarium-package\qtstuff\ c:\stellarium-package\bin\stellarium.exe
