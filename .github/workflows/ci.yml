@@ -315,7 +315,7 @@ jobs:
       uses: jurplel/install-qt-action@bcb88e3bed2e992f5f9e24c0f9e364a231d278eb # v4.4.0
       with:
         aqtversion: '==3.3.*'
-        version: '6.8.3'
+        version: '6.9.3'
         host: 'windows'
         target: 'desktop'
         cache: true
