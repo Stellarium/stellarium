@@ -359,7 +359,7 @@ jobs:
       with:
         aqtversion: '==3.3.*'
         version: '6.9.3'
-        host: 'windows'
+        host: 'windows_arm64'
         target: 'desktop'
         cache: true
         arch: 'win64_msvc2022_arm64'
