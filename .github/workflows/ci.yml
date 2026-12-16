@@ -363,7 +363,7 @@ jobs:
         target: 'desktop'
         cache: true
         arch: 'win64_msvc2022_arm64'
-        modules: 'qtcharts qtimageformats qtlocation qtmultimedia qtpositioning qtscxml qtsensors qtserialbus qtserialport qtvirtualkeyboard qtwebchannel qtwebengine qtwebsockets qtwebview debug_info qt5compat qtquicktimeline qtshadertools qtspeech'
+        modules: 'qtcharts qtimageformats qtlocation qtmultimedia qtpositioning qtscxml qtsensors qtserialbus qtserialport qtvirtualkeyboard qtwebchannel qtwebsockets qtwebview debug_info qt5compat qtquicktimeline qtshadertools qtspeech'
 
     # Packages should be automatically downloaded using vcpkg through the toolchain
     - name: Configure CMake
