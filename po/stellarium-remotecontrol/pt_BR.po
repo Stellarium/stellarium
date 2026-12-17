@@ -27,7 +27,7 @@ msgstr ""
 
 #: plugins/RemoteControl/webroot/js/api/actions.js:60
 msgid "Could not retrieve action list"
-msgstr "Não foi possível recuperar a lista de ações"
+msgstr "Não foi possível obter a lista de ações"
 
 #: plugins/RemoteControl/webroot/js/api/actions.js:88
 msgid "Action '%1' not accepted by server: "
@@ -49,15 +49,15 @@ msgstr "Não foi possível obter a lista de localidades"
 
 #: plugins/RemoteControl/webroot/js/api/location.js:196
 msgid "Could not retrieve region list"
-msgstr "Não foi possível recuperar a lista de regiões"
+msgstr "Não foi possível obter a lista de regiões"
 
 #: plugins/RemoteControl/webroot/js/api/location.js:220
 msgid "Could not retrieve planet list"
-msgstr "Não foi possível recuperar a lista de planetas"
+msgstr "Não foi possível obter a lista de planetas"
 
 #: plugins/RemoteControl/webroot/js/api/properties.js:28
 msgid "Could not retrieve property list"
-msgstr "Não foi possível recuperar a lista de propriedades"
+msgstr "Não foi possível obter a lista de propriedades"
 
 #: plugins/RemoteControl/webroot/js/api/properties.js:96
 #: plugins/RemoteControl/webroot/js/api/properties.js:117
@@ -74,7 +74,7 @@ msgstr "Erro ao enviar o comando para o servidor:"
 
 #: plugins/RemoteControl/webroot/js/api/scripts.js:27
 msgid "Could not retrieve script list"
-msgstr "Não foi possível recuperar a lista de scripts"
+msgstr "Não foi possível obter a lista de scripts"
 
 #: plugins/RemoteControl/webroot/js/api/search.js:35
 msgid "querying"
@@ -102,12 +102,12 @@ msgstr "aguardando"
 
 #: plugins/RemoteControl/webroot/js/api/viewoptions.js:38
 msgid "Could not retrieve projection list"
-msgstr "Não foi possível recuperar a lista de projeções"
+msgstr "Não foi possível obter a lista de projeções"
 
 #: plugins/RemoteControl/webroot/js/api/viewoptions.js:51
 #: plugins/RemoteControl/webroot/js/api/viewoptions.js:64
 msgid "Could not retrieve landscape list"
-msgstr "Não foi possível recuperar a lista de paisagens"
+msgstr "Não foi possível obter a lista de paisagens"
 
 #: plugins/RemoteControl/webroot/js/plugins/archaeolines.js:138
 msgid "No object selected. Please select an object in Stellarium first."
@@ -131,7 +131,7 @@ msgstr "(Carregando no momento: %1)"
 
 #: plugins/RemoteControl/webroot/js/plugins/scenery3d.js:71
 msgid "Could not retrieve Scenery3d list"
-msgstr "Não foi possível recuperar a lista do Scenery3d"
+msgstr "Não foi possível obter a lista do Scenery3d"
 
 #: plugins/RemoteControl/webroot/js/ui/actions.js:170 index.html:1746
 #: tablet7in.html:2007
@@ -150,7 +150,7 @@ msgstr "desligado"
 
 #: plugins/RemoteControl/webroot/js/ui/combobox.js:58
 msgid "Show All Items"
-msgstr "Mostrar Todos os Itens"
+msgstr "Exibir todos os itens"
 
 #: plugins/RemoteControl/webroot/js/ui/combobox.js:124
 msgid "Input did not match any item"
@@ -490,7 +490,7 @@ msgstr "Alternar para"
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:264
 #: tablet7in.html:1009
 msgid "Show only objects currently above horizon"
-msgstr "Mostrar apenas objetos atualmente acima do horizonte"
+msgstr "Exibir somente objetos atualmente acima do horizonte"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:265
 #: index.html:4458 index.html:4526 index.html:4568 index.html:4610
@@ -556,7 +556,7 @@ msgstr "Navegar sem isolamento"
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:404
 #: tablet7in.html:914 tablet7in.html:1015
 msgid "Show names as:"
-msgstr "Mostrar nomes como:"
+msgstr "Exibir nomes como:"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:406
 #: index.html:4632 tablet7in.html:916 tablet7in.html:1017
@@ -992,7 +992,7 @@ msgstr "RÓTULOS NA TELA"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2544
 msgid "Show on Screen"
-msgstr "Mostrar na tela"
+msgstr "Exibir na tela"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2547
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2845
@@ -1012,7 +1012,7 @@ msgstr "LINHAS DO SISTEMA LUNAR"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2570
 msgid "Show Lines"
-msgstr "Mostrar linhas"
+msgstr "Exibir linhas"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2605
 #: index.html:4790
@@ -2909,7 +2909,7 @@ msgid ""
 "Shows only constellations currently above your horizon. When enabled, you "
 "will immediately see:"
 msgstr ""
-"Exibe apenas as constelações que estão atualmente acima do seu horizonte. "
+"Exibe somente as constelações que estão atualmente acima do seu horizonte. "
 "Quando ativado, você verá imediatamente:"
 
 #: index.html:4462
@@ -3113,7 +3113,7 @@ msgid ""
 "counter and the location/time snapshot below the controls are refreshed "
 "automatically on the selected interval."
 msgstr ""
-"Exibe apenas os asterismos que estão atualmente acima do seu horizonte. Na "
+"Exibe somente os asterismos que estão atualmente acima do seu horizonte. Na "
 "primeira ativação, a lista é obtida do Stellarium (isso pode levar algum "
 "tempo em culturas celestes grandes). O contador e o registro de localização "
 "e horário abaixo dos controles são atualizados automaticamente no intervalo "
@@ -3198,9 +3198,9 @@ msgid ""
 "location/time snapshot below the controls are refreshed automatically on the"
 " selected interval."
 msgstr ""
-"Exibe apenas as mansões lunares que estão atualmente acima do seu horizonte."
-" O contador e o registro da localização e do horário abaixo dos controles "
-"são atualizados automaticamente no intervalo selecionado."
+"Exibe somente as mansões lunares que estão atualmente acima do seu "
+"horizonte. O contador e o registro da localização e do horário abaixo dos "
+"controles são atualizados automaticamente no intervalo selecionado."
 
 #: index.html:4583
 msgid ""
@@ -3208,7 +3208,7 @@ msgid ""
 "wider FOV may show the full station."
 msgstr ""
 "Nível de zoom aplicado ao clicar em uma mansão lunar. As mansões lunares "
-"costumam ser grandes, portanto um FOV mais amplo pode mostrar toda a sua "
+"costumam ser grandes, portanto um FOV mais amplo pode exibir toda a sua "
 "extensão."
 
 #: index.html:4588
@@ -3259,11 +3259,11 @@ msgid ""
 " take a few seconds for large cultures such as Modern with ~660 entries). "
 "Once cached, subsequent toggles are instant."
 msgstr ""
-"Exibe apenas as estrelas e os objetos celestes que estão atualmente acima do"
-" seu horizonte. Na primeira ativação, os dados são obtidos para cada objeto "
-"nomeado da cultura celeste (isso pode levar alguns segundos em culturas "
-"grandes, como a Moderna, com cerca de 660 entradas). Após o armazenamento em"
-" cache, as ativações seguintes são instantâneas."
+"Exibe somente as estrelas e os objetos celestes que estão atualmente acima "
+"do seu horizonte. Na primeira ativação, os dados são obtidos para cada "
+"objeto nomeado da cultura celeste (isso pode levar alguns segundos em "
+"culturas grandes, como a Moderna, com cerca de 660 entradas). Após o "
+"armazenamento em cache, as ativações seguintes são instantâneas."
 
 #: index.html:4614
 msgid "While the filter is active, a snapshot below the controls displays:"
@@ -4383,15 +4383,15 @@ msgstr "Lunistício Menor"
 
 #: tablet7in.html:895
 msgid "Show only constellations currently above horizon"
-msgstr "Exibir apenas constelações atualmente acima do horizonte"
+msgstr "Exibir somente constelações atualmente acima do horizonte"
 
 #: tablet7in.html:934
 msgid "Show only asterisms currently above horizon"
-msgstr "Exibir apenas asterismos atualmente acima do horizonte"
+msgstr "Exibir somente asterismos atualmente acima do horizonte"
 
 #: tablet7in.html:966
 msgid "Show only lunar mansions currently above horizon"
-msgstr "Exibir apenas mansões lunares atualmente acima do horizonte"
+msgstr "Exibir somente mansões lunares atualmente acima do horizonte"
 
 #: tablet7in.html:992
 msgid "Name (Alphabetical)"
