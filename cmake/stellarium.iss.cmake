@@ -149,9 +149,11 @@ begin
     usPostUninstall:
       begin
         if SuppressibleMsgBox(ExpandConstant('{cm:DeleteUserData}'), mbConfirmation, MB_YESNO, IDNO) = IDYES then
+        begin
           DelTree(ExpandConstant('{userappdata}\Stellarium'), True, True, True);
           DelTree(ExpandConstant('{userdocs}\Stellarium'), True, True, True);
           DelTree(ExpandConstant('{localappdata}\stellarium'), True, True, True);
+        end;
       end;
   end;
 end;
