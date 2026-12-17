@@ -38,3 +38,6 @@ AngleD3D11ScaleMode=(ANGLE Direct3D 11 mode; scale 75%)
 OpenGLScaleMode=(scale 75%)
 RedistRun=Installing Microsoft's C/C++ runtime...
 DeleteUserData=ATTENTION: Do you want to delete user data (Stellarium settings, landscapes, 3D sceneries and other Stellarium data files)? Say NO to keep these files for later re-use.
+DonateText=If you like Stellarium, please consider donating to support its further development.
+DonateLink=OpenCollective ; Do not change unless agreed with the Stellarium team
+DonateURL=https://opencollective.com/stellarium/donate ; Do not change unless agreed with the Stellarium team
