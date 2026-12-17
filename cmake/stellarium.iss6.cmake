@@ -154,3 +154,34 @@ begin
       end;
   end;
 end;
+procedure DonateLinkClick(Sender: TObject);
+var
+ErrorCode: Integer;
+begin
+ShellExecAsOriginalUser('open', CustomMessage('DonateURL'), '', '', SW_SHOWNORMAL, ewNoWait, ErrorCode);
+end;
+
+procedure InitializeWizard;
+var
+DonateLabel, LinkLabel: TNewStaticText;
+begin
+LinkLabel := TNewStaticText.Create(WizardForm);
+LinkLabel.Parent := WizardForm.FinishedPage;
+LinkLabel.Caption := CustomMessage('DonateLink');
+LinkLabel.Left := WizardForm.FinishedLabel.Left;
+LinkLabel.Font.Style := [fsUnderline];
+LinkLabel.Font.Color := clBlue;
+LinkLabel.Cursor := crHand;
+LinkLabel.OnClick := @DonateLinkClick;
+LinkLabel.Top := WizardForm.FinishedPage.ClientHeight - LinkLabel.Height - ScaleY(16);
+
+DonateLabel := TNewStaticText.Create(WizardForm);
+DonateLabel.Parent := WizardForm.FinishedPage;
+DonateLabel.Left := WizardForm.FinishedLabel.Left;
+DonateLabel.Width := WizardForm.FinishedLabel.Width;
+DonateLabel.AutoSize := False;
+DonateLabel.WordWrap := True;
+DonateLabel.Caption := CustomMessage('DonateText');
+DonateLabel.AdjustHeight;
+DonateLabel.Top := LinkLabel.Top - DonateLabel.Height - ScaleY(4);
+end;

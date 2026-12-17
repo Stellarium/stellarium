@@ -9,3 +9,7 @@ charset = utf-8
 end_of_line = lf
 trim_trailing_whitespace = false
 insert_final_newline = false
+
+# Inno Setup language files: Inno Setup 6 reads UTF-8 only with a BOM
+[util/ISL/*CM.isl]
+charset = utf-8-bom
