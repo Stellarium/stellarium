@@ -129,8 +129,8 @@ PDFcompile=${PDFLATEX} -output-directory="${PDFdir}"
 PDFindex=${MAKEINDEX} -s indexstyle.ist -o "${PDFdir}/guide.ind" -t "${PDFdir}/guide.ilg" "${PDFdir}/guide.idx"
 
 HTMLdir=build-html
-HTMLtex=$(addprefix ${HTMLdir}/,$(wildcard *.tex) htFixes.cfg guide.mk4)
-HTMLstaged=$(addprefix ${HTMLdir}/,${GUIDEtex} htFixes.cfg guide.mk4 ${GUIDEimages})
+HTMLtex=$(addprefix ${HTMLdir}/,$(wildcard *.tex) htFixes.cfg guide.mk4 umvs.htf)
+HTMLstaged=$(addprefix ${HTMLdir}/,${GUIDEtex} htFixes.cfg guide.mk4 umvs.htf ${GUIDEimages})
 HTMLassets=$(addprefix ${HTMLdir}/,${PICSpdfpng} $(addsuffix .xbb,$(basename ${GUIDEpng} ${PICSpdfpng} ${PICSjpg})))
 
 
