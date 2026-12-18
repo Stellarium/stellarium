@@ -36,6 +36,7 @@ environment:
     QT_VERSION_MAJOR: 6
     QT_ARCH: win64_msvc2022_64
     QT_BASEDIR: C:\Qt\6.12.1\msvc2022_64
+    DEPS_PREFIX: C:\deps-cache\x64-vs2022
     CMAKE_GENERATOR: Visual Studio 17 2022
     CMAKE_ARGS: -A x64 -DSCM_SHOULD_ENABLE_CONVERTER=ON -DENABLE_QTWEBENGINE=ON -DENABLE_PCH=ON -DENABLE_CCACHE=OFF
     scConverterEnabled: true
@@ -44,6 +45,7 @@ environment:
     VSPATH: C:\Program Files (x86)\Microsoft Visual Studio\2017\Community\SDK\ScopeCppSDK\VC\bin
     QT_VERSION_MAJOR: 5
     QT_BASEDIR: C:\Qt\5.12\msvc2017_64
+    DEPS_PREFIX: C:\deps-cache\x64-vs2017
     CMAKE_GENERATOR: Visual Studio 15 2017
     CMAKE_ARGS: -A x64 -DENABLE_XLSX=Off
     cmakeURL: https://github.com/Kitware/CMake/releases/download/v3.26.4/cmake-3.26.4-windows-x86_64.zip
@@ -65,6 +67,7 @@ environment:
     QT_ARCH: win64_msvc2022_arm64_cross_compiled
     QT_BASEDIR: C:\Qt\6.12.1\msvc2022_arm64
     QT_HOSTDIR: C:\Qt\6.12.1\msvc2022_64
+    DEPS_PREFIX: C:\deps-cache\arm64-vs2022
     CMAKE_GENERATOR: Visual Studio 17 2022
     CMAKE_ARGS: -A ARM64 -DSTELLARIUM_BUILD_ARM64=ON -DQt6_DIR=C:/Qt/6.12.1/msvc2022_arm64/lib/cmake/Qt6 -DQT_HOST_PATH=C:/Qt/6.12.1/msvc2022_64 -DQt6LinguistTools_DIR=C:/Qt/6.12.1/msvc2022_64/lib/cmake/Qt6LinguistTools -DENABLE_QTWEBENGINE=ON -DENABLE_PCH=ON -DENABLE_CCACHE=OFF -DQT_ENABLE_VERBOSE_DEPLOYMENT=ON
     scConverterEnabled: false
@@ -77,6 +80,7 @@ before_build:
   - set USE_EXT_LIBSSL=false
   - set USE_EXT_LIBGLES=false
   - set SIGNING=false
+  - set SKIP_TESTS=false
   - set INSTALL_CONVERTER=false
   - set INSTALL_CONVERTER_DEPS=false
   - set INNSPATH=C:\Program Files (x86)\Inno Setup 5;C:\Program Files (x86)\Inno Setup 6
@@ -111,6 +115,8 @@ before_build:
   # The [publish] trigger builds 2 installers, and current patch installer packs another huge qwebengine. Packing qwebengine two times takes too long. Prefer Publish1. 
   - ps: if($env:APPVEYOR_REPO_COMMIT_MESSAGE -match '\[publish1\]') { $env:PUBLISH_BINARY = 'true'; $env:USE_EXTRA_EXE = 'false' }
   - ps: if($env:APPVEYOR_REPO_COMMIT_MESSAGE -match '\[notest\]') { $env:SKIP_TESTS = 'true' }
+  - ps: if($env:SKIP_TESTS -eq 'true' -or $env:PUBLISH_BINARY -eq "true") { $env:CMAKE_ARGS += " -DENABLE_TESTING=Off" } else { $env:CMAKE_ARGS += " -DENABLE_TESTING=On" }
+
   # This is a "quick cache warmup" that just downloads qt6.12 and cpm stuff to save several minutes. Use it after appveyor fails to build in 90 minutes.
   - ps: if($env:APPVEYOR_REPO_COMMIT_MESSAGE -match '\[cache\]') { $env:CACHE_ONLY = 'true' }
 
@@ -156,11 +162,20 @@ before_build:
 
   - if [%PUBLISH_BINARY%]==[true] appveyor DownloadFile https://github.com/Stellarium/stellarium-data/releases/download/guide/guide.pdf -FileName c:\stellarium\guide\guide.pdf
 
-
   - cd c:\stellarium
   - mkdir build && cd build
-  - if [%PUBLISH_BINARY%]==[true] cmake -DCMAKE_PREFIX_PATH=c:\%gettextBaseName%;c:\%tidyBaseName% -DENABLE_MEDIA=On -DCMAKE_INSTALL_PREFIX=c:\stellarium-package -G "%CMAKE_GENERATOR%" %CMAKE_ARGS% ..
-  - if [%PUBLISH_BINARY%]==[false] cmake -DCMAKE_PREFIX_PATH=c:\%gettextBaseName%;c:\%tidyBaseName% -DENABLE_MEDIA=On -DENABLE_TESTING=On -DENABLE_NLS=Off -DCMAKE_INSTALL_PREFIX=c:\stellarium-package -G "%CMAKE_GENERATOR%" %CMAKE_ARGS% ..
+  - if [%PUBLISH_BINARY%]==[true] cmake -DCMAKE_PREFIX_PATH=%DEPS_PREFIX%;c:\%gettextBaseName%;c:\%tidyBaseName% -DENABLE_MEDIA=On -DCMAKE_INSTALL_PREFIX=c:\stellarium-package -G "%CMAKE_GENERATOR%" %CMAKE_ARGS% ..
+  - if [%PUBLISH_BINARY%]==[false] cmake -DCMAKE_PREFIX_PATH=%DEPS_PREFIX%;c:\%gettextBaseName%;c:\%tidyBaseName% -DENABLE_MEDIA=On -DENABLE_NLS=Off -DCMAKE_INSTALL_PREFIX=c:\stellarium-package -G "%CMAKE_GENERATOR%" %CMAKE_ARGS% ..
+
+  # Build and cache expat/exiv2 into DEPS_PREFIX when not yet cached (especially useful during [cache] runs).
+  - ps: |
+      if((Test-Path "c:\stellarium\build\_deps\exiv2-build") -and !(Test-Path "$env:DEPS_PREFIX\lib\cmake\exiv2\exiv2Config.cmake")) {
+        Write-Host "Prebuilding expat + exiv2 for $env:BUILD_NAME into $env:DEPS_PREFIX..."
+        cmake --build c:\stellarium\build\_deps\expat-build --config Release -- /m:1
+        cmake --install c:\stellarium\build\_deps\expat-build --config Release --prefix "$env:DEPS_PREFIX"
+        cmake --build c:\stellarium\build\_deps\exiv2-build --config Release -- /m:1
+        cmake --install c:\stellarium\build\_deps\exiv2-build --config Release --prefix "$env:DEPS_PREFIX"
+      }
 
   # Check size of cpm cache to test whether it will fit in 1GB allowed cache size.
   - ps: |
@@ -249,12 +264,13 @@ after_test:
 cache:
 # A full unpacked Qt6.12 is too large.
 #  - C:\Qt\6.12.1
-# This still saves several minutes of download. A dependency (cache invalidation) is marked with an arrow. Here CPM stuff is void when these CMakeLists are changed.
+# This still saves several minutes of download, and exiv/expat about 15 minutes of build time. A dependency (cache invalidation) is marked with an arrow. Here CPM stuff is void when these CMakeLists are changed.
 # Use a dedicated commit with appended [cache] trigger to 'warm up' (pre-load) the cache so that subsequent commits find it and save time. 
   - C:\Users\appveyor\AppData\Local\pip\cache
   - C:\dl-cache
-  #- C:\aqt-cache
+  - C:\deps-cache -> .appveyor.yml, CMakeLists.txt, cmake/patches/Exiv2Cctype.cmake, cmake/patches/Exiv2Utf8Paths.cmake
   - C:\cpm-cache -> CMakeLists.txt, src/external/CMakeLists.txt
+
 
 # deployment
 deploy:
