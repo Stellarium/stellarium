@@ -10,6 +10,9 @@ LanguageName=Deutsch
 LanguageID=$0407
 LanguageCodePage=1252
 
+[Messages]
+ClickFinish=Wählen Sie eine Option zum Beenden.
+
 [CustomMessages]
 ForAllUsers=Für alle Benutzer
 ForCurrentUserOnly=Nur für den aktuellen Benutzer
@@ -38,5 +41,6 @@ OpenGLScaleMode=(skaliert 75%)
 RedistRun=Installiere Microsofts C/C++ Runtime...
 DeleteUserData=ACHTUNG: Benutzerdaten löschen (Stellarium-Einstellungen, Landschaften, 3D-Szenerien und andere eigene Stellarium-Daten)? NEIN um sie beizubehalten.
 DonateText=Wenn Ihnen Stellarium gefällt, unterstützen Sie bitte die weitere Entwicklung mit einer Spende.
-DonateLink=OpenCollective
+DonateYes=Gerne, jetzt spenden
+DonateNo=Nein, diesmal nicht
 DonateURL=https://opencollective.com/stellarium/donate

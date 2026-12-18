@@ -10,6 +10,9 @@ LanguageName=English
 LanguageID=$0409
 LanguageCodePage=0
 
+[Messages]
+ClickFinish=Choose one of the buttons below to exit Setup.
+
 [CustomMessages]
 ForAllUsers=For all users
 ForCurrentUserOnly=For the current user only
@@ -39,5 +42,6 @@ OpenGLScaleMode=(scale 75%)
 RedistRun=Installing Microsoft's C/C++ runtime...
 DeleteUserData=ATTENTION: Do you want to delete user data (Stellarium settings, landscapes, 3D sceneries and other Stellarium data files)? Say NO to keep these files for later re-use.
 DonateText=If you like Stellarium, please consider donating to support its further development.
-DonateLink=OpenCollective ; Do not change unless agreed with the Stellarium team
+DonateYes=Yes, donate now
+DonateNo=Not this time
 DonateURL=https://opencollective.com/stellarium/donate ; Do not change unless agreed with the Stellarium team
