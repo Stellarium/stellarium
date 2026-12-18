@@ -179,7 +179,7 @@ before_build:
 #  verbosity: minimal
 
 build_script:
-  - if not [%CACHE_ONLY%]==[true] msbuild "c:\stellarium\build\Stellarium.sln" /m /verbosity:minimal /logger:"C:\Program Files\AppVeyor\BuildAgent\Appveyor.MSBuildLogger.dll"
+  - if not [%CACHE_ONLY%]==[true] msbuild "c:\stellarium\build\Stellarium.sln" /m:1 /verbosity:minimal /logger:"C:\Program Files\AppVeyor\BuildAgent\Appveyor.MSBuildLogger.dll"
 
 test_script:
   - ps: if($env:CACHE_ONLY -ne "true" -and $env:SKIP_TESTS -ne "true" -and $env:PUBLISH_BINARY -eq "false" -and $env:BUILD_NAME.contains("Win")) { ctest --output-on-failure }
