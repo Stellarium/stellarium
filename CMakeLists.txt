@@ -925,6 +925,15 @@ ENDIF()
 SET(ENABLE_EXIV2 1 CACHE BOOL "Define whether to include Exiv2 (image metadata) for screenshots and plugins")
 
 IF(ENABLE_EXIV2)
+     # In Appveyor CI, exiv2Config.cmake installed in C:\arm64-deps would complain that ZLIB::ZLIB does not exist when FIND_PACKAGE(exiv2) runs.
+     SET(ZLIB_INC_DIR "${CMAKE_SOURCE_DIR}/src/external/zlib")
+     IF(NOT USE_SYSTEM_ZLIB AND TARGET zlib_stel AND NOT TARGET ZLIB::ZLIB)
+          ADD_LIBRARY(ZLIB::ZLIB INTERFACE IMPORTED GLOBAL)
+          SET_TARGET_PROPERTIES(ZLIB::ZLIB PROPERTIES
+               INTERFACE_LINK_LIBRARIES "zlib_stel"
+               INTERFACE_INCLUDE_DIRECTORIES "${ZLIB_INC_DIR}"
+          )
+     ENDIF()
      FIND_PACKAGE(exiv2 NAMES exiv2 Exiv2 QUIET)
 
      IF(NOT exiv2_FOUND AND NOT TARGET Exiv2::exiv2lib AND NOT TARGET exiv2lib)
