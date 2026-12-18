@@ -1,4 +1,4 @@
-CMAKE_MINIMUM_REQUIRED(VERSION 3.18)
+CMAKE_MINIMUM_REQUIRED(VERSION 3.22)
 # CMake 3.20+ is required if x-compiling for Windows on ARM
 MESSAGE(STATUS "Found CMake ${CMAKE_VERSION}")
 
@@ -547,7 +547,19 @@ IF(ENABLE_SCRIPTING)
      ENDIF(ENABLE_SCRIPT_QML)
 ENDIF(ENABLE_SCRIPTING)
 
+# We can have an option dropdown!
 SET(STELLARIUM_GUI_MODE Standard CACHE STRING "Choose the type of GUI to build, options are: Standard, None")
+IF(DEFINED CACHE{STELLARIUM_GUI_MODE})
+     SET_PROPERTY(CACHE STELLARIUM_GUI_MODE PROPERTY STRINGS "Standard" "None")
+ENDIF()
+
+# Switching Standard back on overlooks the plugins. We must delete them on reconfigure.
+IF(DEFINED CACHE{_PREV_STELLARIUM_GUI_MODE} AND NOT "${_PREV_STELLARIUM_GUI_MODE}" STREQUAL "${STELLARIUM_GUI_MODE}")
+     MESSAGE(STATUS "STELLARIUM_GUI_MODE changed (${_PREV_STELLARIUM_GUI_MODE} -> ${STELLARIUM_GUI_MODE}); removing ${CMAKE_BINARY_DIR}/plugins")
+     FILE(REMOVE_RECURSE "${CMAKE_BINARY_DIR}/plugins")
+ENDIF()
+SET(_PREV_STELLARIUM_GUI_MODE "${STELLARIUM_GUI_MODE}" CACHE INTERNAL "Previous STELLARIUM_GUI_MODE")
+
 
 SET(GENERATE_PACKAGE_TARGET 1 CACHE BOOL "Set to 1 or true if you want to have make package target")
 
@@ -837,27 +849,255 @@ ELSE(ENABLE_TESTING)
      MESSAGE(STATUS "Unit tests support: disabled")
 ENDIF(ENABLE_TESTING)
 
-### Zlib package
-FIND_PACKAGE(ZLIB QUIET) #quiet warnings about not found, we have our own version anyway
+########### uninstall files ###############
+# This block must come before exiv so that this does not conflict with its own uninstall target.
+CONFIGURE_FILE(
+     "${CMAKE_CURRENT_SOURCE_DIR}/cmake/cmake_uninstall.cmake.in"
+     "${CMAKE_CURRENT_BINARY_DIR}/cmake_uninstall.cmake"
+     IMMEDIATE @ONLY)
 
-# if a system zlib is found, let the user choose if to instead use our bundled version
-IF(ZLIB_FOUND)
-     IF(WIN32) #on win, we default to "no"
-          SET(USE_SYSTEM_ZLIB 0 CACHE BOOL "Use system-provided zlib instead of the bundled version")
-     ELSE() #else, we default to "yes"
-          SET(USE_SYSTEM_ZLIB 1 CACHE BOOL "Use system-provided zlib instead of the bundled version")
-     ENDIF()
+ADD_CUSTOM_TARGET(uninstall
+     "${CMAKE_COMMAND}" -P "${CMAKE_CURRENT_BINARY_DIR}/cmake_uninstall.cmake")
+SET_TARGET_PROPERTIES(uninstall PROPERTIES FOLDER "src")
+
+### Zlib package
+IF(WIN32)
+     SET(USE_SYSTEM_ZLIB 0 CACHE BOOL "Use system-provided zlib instead of the bundled version")
 ELSE()
-     SET(USE_SYSTEM_ZLIB 0)
+     SET(USE_SYSTEM_ZLIB 1 CACHE BOOL "Use system-provided zlib instead of the bundled version")
+ENDIF()
+
+# FindZLIB creates ZLIB::ZLIB for the system library. With bundled zlib, the Exiv2 setup below uses that target name to
+# link zlib_stel. Only call find_package(ZLIB) when USE_SYSTEM_ZLIB is enabled, otherwise if the lookup finds system
+# zlib, CPM-built Exiv2 can link against it even with USE_SYSTEM_ZLIB=OFF.
+IF(USE_SYSTEM_ZLIB)
+     FIND_PACKAGE(ZLIB QUIET)
+     IF(NOT ZLIB_FOUND)
+          SET(USE_SYSTEM_ZLIB 0)
+     ENDIF()
 ENDIF()
 
 IF(NOT USE_SYSTEM_ZLIB)
-     #use our own zlib
      MESSAGE(STATUS "Using bundled zlib version at ${CMAKE_SOURCE_DIR}/src/external/zlib")
+     SET(zlib_SRCS
+          src/external/zlib/adler32.c
+          src/external/zlib/compress.c
+          src/external/zlib/crc32.c
+          src/external/zlib/crc32.h
+          src/external/zlib/deflate.c
+          src/external/zlib/deflate.h
+          src/external/zlib/gzclose.c
+          src/external/zlib/gzguts.h
+          src/external/zlib/gzlib.c
+          src/external/zlib/gzread.c
+          src/external/zlib/gzwrite.c
+          src/external/zlib/infback.c
+          src/external/zlib/inffast.c
+          src/external/zlib/inffast.h
+          src/external/zlib/inffixed.h
+          src/external/zlib/inflate.c
+          src/external/zlib/inflate.h
+          src/external/zlib/inftrees.c
+          src/external/zlib/inftrees.h
+          src/external/zlib/trees.c
+          src/external/zlib/trees.h
+          src/external/zlib/uncompr.c
+          src/external/zlib/zconf.h
+          src/external/zlib/zlib.h
+          src/external/zlib/zutil.c
+          src/external/zlib/zutil.h)
+
+     add_library(zlib_stel STATIC EXCLUDE_FROM_ALL ${zlib_SRCS})
+     target_include_directories(zlib_stel PUBLIC src/external/zlib)
+     set_target_properties(zlib_stel PROPERTIES
+          AUTOMOC 0
+          POSITION_INDEPENDENT_CODE ON
+          FOLDER "src/external")
      SET(ZLIB_LIBRARIES zlib_stel)
 ELSE()
      MESSAGE(STATUS "Using system-provided zlib at ${ZLIB_LIBRARIES}")
 ENDIF()
+
+
+# ==============================================================================
+# EXIV2 (for screenshots and plugins. Automatically inherits EXPAT::EXPAT)
+# ==============================================================================
+SET(ENABLE_EXIV2 1 CACHE BOOL "Define whether to include Exiv2 (image metadata) for screenshots and plugins")
+
+IF(ENABLE_EXIV2)
+     # In Appveyor CI, exiv2Config.cmake installed in C:\arm64-deps would complain that ZLIB::ZLIB does not exist when FIND_PACKAGE(exiv2) runs.
+     SET(ZLIB_INC_DIR "${CMAKE_SOURCE_DIR}/src/external/zlib")
+     IF(NOT USE_SYSTEM_ZLIB AND TARGET zlib_stel AND NOT TARGET ZLIB::ZLIB)
+          ADD_LIBRARY(ZLIB::ZLIB INTERFACE IMPORTED GLOBAL)
+          SET_TARGET_PROPERTIES(ZLIB::ZLIB PROPERTIES
+               INTERFACE_LINK_LIBRARIES "zlib_stel"
+               INTERFACE_INCLUDE_DIRECTORIES "${ZLIB_INC_DIR}"
+          )
+     ENDIF()
+     FIND_PACKAGE(exiv2 NAMES exiv2 Exiv2 QUIET)
+
+     IF(NOT exiv2_FOUND AND NOT TARGET Exiv2::exiv2lib AND NOT TARGET exiv2lib)
+          # This requires even more add-ons: zlib and expat
+          # ------------------------------------------------------------------
+          # ZLIB Target Bridge for Exiv2 (Global Directory Property Fix)
+          # ------------------------------------------------------------------
+          SET(ZLIB_INC_DIR "${CMAKE_SOURCE_DIR}/src/external/zlib")
+
+          IF(NOT USE_SYSTEM_ZLIB AND TARGET zlib_stel)
+               # 1. Create a true namespaced IMPORTED target so export validation succeeds natively
+               IF(NOT TARGET ZLIB::ZLIB)
+                    ADD_LIBRARY(ZLIB::ZLIB INTERFACE IMPORTED GLOBAL)
+                    SET_TARGET_PROPERTIES(ZLIB::ZLIB PROPERTIES
+                         INTERFACE_LINK_LIBRARIES "zlib_stel"
+                         INTERFACE_INCLUDE_DIRECTORIES "${ZLIB_INC_DIR}"
+                    )
+               ENDIF()
+
+               # CRITICAL FIX FOR INTERNAL OBJECT TARGETS (exiv2lib_int):
+               # Instead of relying on Exiv2 to pass the include paths to its sub-targets,
+               # we append Stellarium's bundled zlib path to the directory-level properties.
+               # Because CPM adds packages down-tree, all downstream subdirectories inherit this.
+               #include_directories("${ZLIB_INC_DIR}")
+
+               # Create our custom mock FindZLIB module as a safe fallback match
+               SET(MOCK_ZLIB_DIR "${CMAKE_BINARY_DIR}/cmake_zlib_bridge")
+               FILE(MAKE_DIRECTORY "${MOCK_ZLIB_DIR}")
+
+               FILE(WRITE "${MOCK_ZLIB_DIR}/FindZLIB.cmake" "
+                  SET(ZLIB_FOUND TRUE)
+                  SET(ZLIB_INCLUDE_DIR \"${ZLIB_INC_DIR}\")
+                  SET(ZLIB_INCLUDE_DIRS \"${ZLIB_INC_DIR}\")
+                  SET(ZLIB_LIBRARIES ZLIB::ZLIB)
+              ")
+
+               # Force search lookup tracking to prefer our custom bridge folder
+               LIST(INSERT CMAKE_MODULE_PATH 0 "${MOCK_ZLIB_DIR}")
+
+               # Fully drop sticky old cache variables that can break generation mapping
+               UNSET(ZLIB_LIBRARY CACHE)
+               UNSET(ZLIB_LIBRARIES CACHE)
+               UNSET(ZLIB_INCLUDE_DIR CACHE)
+               UNSET(ZLIB_INCLUDE_DIRS CACHE)
+               UNSET(ZLIB_FOUND CACHE)
+          ENDIF()
+
+          # ==============================================================================
+          # EXPAT (for EXIV2; handled natively through CPM)
+          # ==============================================================================
+          # Disable internal expat tests and binaries to optimize compilation speeds
+          SET(EXPAT_BUILD_TOOLS OFF CACHE BOOL "Disable expat binaries" FORCE)
+          SET(EXPAT_BUILD_EXAMPLES OFF CACHE BOOL "Disable expat examples" FORCE)
+          SET(EXPAT_BUILD_TESTS OFF CACHE BOOL "Disable expat tests" FORCE)
+          SET(EXPAT_SHARED_LIBS OFF CACHE BOOL "Build expat statically" FORCE)
+          SET(EXPAT_MSVC_STATIC_CRT OFF CACHE BOOL "Use shared CRT (/MD) matching Stellarium" FORCE)
+
+          CPMFindPackage(
+               NAME EXPAT
+               #GITHUB_REPOSITORY libexpat/libexpat
+               #GIT_TAG R_2_6_2
+               #GIT_SHALLOW TRUE
+               URL https://github.com/libexpat/libexpat/archive/refs/tags/R_2_6_2.tar.gz
+               URL_HASH SHA256=fbd032683370d761ba68dba2566d3280a154f5290634172d60a79b24d366d9dc
+               SOURCE_SUBDIR expat     # CRITICAL: Routes CMake directly to the inner source folder!
+               EXCLUDE_FROM_ALL YES
+          )
+
+          # The static archives may be linked into a shared stelMain library.
+          IF(EXPAT_ADDED AND TARGET expat)
+               set_target_properties(expat PROPERTIES POSITION_INDEPENDENT_CODE ON)
+          ENDIF()
+
+          # Bridge modern target for compatibility with Exiv2 internally
+          IF(TARGET expat AND NOT TARGET EXPAT::EXPAT)
+               ADD_LIBRARY(EXPAT::EXPAT INTERFACE IMPORTED GLOBAL)
+               TARGET_LINK_LIBRARIES(EXPAT::EXPAT INTERFACE expat)
+          ENDIF()
+
+          # We set the status flag so Exiv2 skips searching, but we completely
+          # AVOID setting EXPAT_LIBRARIES or EXPAT_LIBRARY cache strings!
+          # This forces CMake to use target propagation rather than raw text replacements.
+          SET(EXPAT_FOUND TRUE CACHE BOOL "Force true for Exiv2" FORCE)
+          IF(TARGET expat)
+               GET_TARGET_PROPERTY(EXPAT_INC expat INTERFACE_INCLUDE_DIRECTORIES)
+               SET(EXPAT_INCLUDE_DIRS "${EXPAT_INC}" CACHE PATH "Expat include directories" FORCE)
+               SET(EXPAT_INCLUDE_DIR "${EXPAT_INC}" CACHE PATH "Expat include directory" FORCE)
+          ENDIF()
+
+          # Avoid appveyor failure when cross-compiling for Windows on ARM64
+          IF((CMAKE_CROSSCOMPILING OR STELLARIUM_BUILD_ARM64) AND MSVC)
+               SET(CXX_FILESYSTEM_HAVE_FS TRUE CACHE BOOL "" FORCE)
+               SET(CXX_FILESYSTEM_NO_LINK_NEEDED TRUE CACHE BOOL "" FORCE)
+               SET(CXX_FILESYSTEM_NO_LINK_NEEDED__TRYRUN_OUTPUT "" CACHE STRING "" FORCE)
+          ENDIF()
+
+          SET(EXIV2_PATCH_COMMAND "${CMAKE_COMMAND}" "-DEXIV2_SOURCE_DIR=<SOURCE_DIR>"
+               -P "${CMAKE_CURRENT_SOURCE_DIR}/cmake/patches/Exiv2Cctype.cmake")
+          IF(WIN32)
+               LIST(APPEND EXIV2_PATCH_COMMAND COMMAND "${CMAKE_COMMAND}" "-DEXIV2_SOURCE_DIR=<SOURCE_DIR>"
+                    -P "${CMAKE_CURRENT_SOURCE_DIR}/cmake/patches/Exiv2Utf8Paths.cmake")
+          ENDIF()
+
+          CPMAddPackage(NAME exiv2
+               #GITHUB_REPOSITORY Exiv2/exiv2
+               #GIT_TAG v0.28.3
+               #GIT_SHALLOW TRUE
+               URL https://github.com/Exiv2/exiv2/archive/refs/tags/v0.28.3.tar.gz
+               URL_HASH SHA256=1315e17d454bf4da3cc0edb857b1d2c143670f3485b537d0f946d9ed31d87b70
+               FIND_PACKAGE_ARGUMENTS "NAMES exiv2 Exiv2"
+               EXCLUDE_FROM_ALL YES
+               PATCH_COMMAND ${EXIV2_PATCH_COMMAND}
+               OPTIONS
+                    "ZLIB_INCLUDE_DIR=${ZLIB_INC_DIR}"
+                    "ZLIB_INCLUDE_DIRS=${ZLIB_INC_DIR}"
+                    "BUILD_SHARED_LIBS OFF"
+                    "CMAKE_POSITION_INDEPENDENT_CODE ON"
+                    "EXIV2_ENABLE_XMP ON"           # Enabled for Adobe/GPano tags
+                    "EXIV2_ENABLE_EXTERNAL_XMP OFF" # Tells Exiv2 to use our compiled Expat
+                    "EXIV2_USE_EXPAT ON"            # Use Expat instead of building text stub engines
+                    "EXIV2_ENABLE_INIH OFF"
+                    "EXIV2_ENABLE_BMFF OFF"
+                    "EXIV2_ENABLE_BROTLI OFF"
+                    "EXIV2_BUILD_SAMPLES OFF"
+                    "EXIV2_BUILD_UNIT_TESTS OFF"
+                    "EXIV2_BUILD_EXIV2_COMMAND OFF"
+                    "EXIV2_ENABLE_VIDEO OFF"
+                    "EXIV2_ENABLE_LENSDATA OFF"
+          )
+          IF(NOT USE_SYSTEM_ZLIB AND TARGET zlib_stel)
+               FOREACH(_exiv2_tgt exiv2lib_int exiv2lib)
+                    IF(TARGET ${_exiv2_tgt})
+                         TARGET_INCLUDE_DIRECTORIES(${_exiv2_tgt} PRIVATE "${ZLIB_INC_DIR}")
+                    ENDIF()
+               ENDFOREACH()
+          ENDIF()
+     ENDIF(NOT exiv2_FOUND AND NOT TARGET Exiv2::exiv2lib AND NOT TARGET exiv2lib)
+
+     IF(exiv2_FOUND OR TARGET Exiv2::exiv2lib OR TARGET exiv2lib)
+          IF(exiv2_ADDED)
+               MESSAGE(STATUS "Built exiv2 ${CPM_PACKAGE_exiv2_VERSION} via CPM")
+          ELSEIF(DEFINED exiv2_VERSION)
+               MESSAGE(STATUS "Found exiv2 ${exiv2_VERSION}")
+          ELSE()
+               MESSAGE(STATUS "Found exiv2 ${exiv2_VERSION_MAJOR}.${exiv2_VERSION_MINOR}.${exiv2_VERSION_PATCH}")
+          ENDIF()
+
+          ADD_DEFINITIONS("-DHAVE_EXIV2")
+
+          IF(TARGET Exiv2::exiv2lib)
+               SET(EXIV2_LIBRARIES Exiv2::exiv2lib)
+          ELSE()
+               SET(EXIV2_LIBRARIES exiv2lib)
+          ENDIF()
+     #else() # activate these 3 lines for a graceful switch-off when not retrievable despite activation
+     #     set(EXIV2_LIBRARIES "")
+     #     message(STATUS "Exiv2 library not found. No EXIF data in screenshots!")
+     endif()
+
+     # We must repeat this after the exiv mock stuff
+     IF(NOT USE_SYSTEM_ZLIB)
+          SET(ZLIB_LIBRARIES zlib_stel)
+     ENDIF()
+ENDIF(ENABLE_EXIV2)
 
 IF(USE_BUNDLED_QTCOMPRESS)
      ADD_DEFINITIONS(-DUSE_BUNDLED_QTCOMPRESS)
@@ -887,7 +1127,7 @@ CPMFindPackage(NAME md4c
      URL https://github.com/mity/md4c/archive/refs/tags/release-0.5.2.tar.gz
      URL_HASH SHA256=55d0111d48fb11883aaee91465e642b8b640775a4d6993c2d0e7a8092758ef21
      EXCLUDE_FROM_ALL yes
-     OPTIONS "BUILD_MD2HTML_EXECUTABLE OFF")
+     OPTIONS "BUILD_SHARED_LIBS OFF" "BUILD_MD2HTML_EXECUTABLE OFF")
 IF(md4c_ADDED)
      SET(MD4C_STEL_LIBRARIES md4c-html)
 ELSE()
@@ -895,6 +1135,7 @@ ELSE()
      # https://github.com/cpm-cmake/CPM.cmake/issues/132).
      SET(MD4C_STEL_LIBRARIES md4c::md4c-html)
 ENDIF()
+
 
 ########### Set some global variables ###########
 IF(UNIX AND NOT WIN32)
@@ -1007,16 +1248,6 @@ IF(CMAKE_BUILD_TYPE STREQUAL "Release" OR CMAKE_BUILD_TYPE STREQUAL "RelWithDebI
 ENDIF()
 
 CONFIGURE_FILE(${CMAKE_SOURCE_DIR}/cmake/default_cfg.ini.cmake ${CMAKE_SOURCE_DIR}/data/default_cfg.ini @ONLY)
-
-########### uninstall files ###############
-CONFIGURE_FILE(
-     "${CMAKE_CURRENT_SOURCE_DIR}/cmake/cmake_uninstall.cmake.in"
-     "${CMAKE_CURRENT_BINARY_DIR}/cmake_uninstall.cmake"
-     IMMEDIATE @ONLY)
-
-ADD_CUSTOM_TARGET(uninstall
-     "${CMAKE_COMMAND}" -P "${CMAKE_CURRENT_BINARY_DIR}/cmake_uninstall.cmake")
-SET_TARGET_PROPERTIES(uninstall PROPERTIES FOLDER "src")
 
 ########### Packaging info for CPack ###########
 

@@ -1,12 +1,17 @@
-FIND_PACKAGE(exiv2)
-
 # NOTE: Old C macros was removed from NLopt library since version 2.9.1 - she cannot be compiled by MSVC2017 without patches anymore.
+# NOTE 2: The win32 guards silence a warning about cpack already included.
+IF(WIN32)
+     UNSET(CPack_CMake_INCLUDED)
+ENDIF()
 CPMFindPackage(NAME NLopt
                URL https://github.com/stevengj/nlopt/archive/refs/tags/v2.9.0.tar.gz
                URL_HASH SHA256=6e899e297485e457ec1bf84844de29921aeef674f9d5caf60277df45dca6ff76
                EXCLUDE_FROM_ALL yes
-               OPTIONS "NLOPT_CXX ON" "NLOPT_FORTRAN OFF" "NLOPT_GUILE OFF" "NLOPT_LUKSAN OFF" "NLOPT_MATLAB OFF" "NLOPT_OCTAVE OFF" "NLOPT_PYTHON OFF" "NLOPT_SWIG OFF" "NLOPT_TESTS OFF"
+               OPTIONS "BUILD_SHARED_LIBS OFF" "NLOPT_CXX ON" "NLOPT_FORTRAN OFF" "NLOPT_GUILE OFF" "NLOPT_LUKSAN OFF" "NLOPT_MATLAB OFF" "NLOPT_OCTAVE OFF" "NLOPT_PYTHON OFF" "NLOPT_SWIG OFF" "NLOPT_TESTS OFF"
               )
+IF(WIN32)
+     SET(CPack_CMake_INCLUDED TRUE)
+ENDIF()
 
 INCLUDE_DIRECTORIES(
      .
@@ -44,14 +49,8 @@ ADD_LIBRARY(LensDistortionEstimator-static STATIC ${LensDistortionEstimator_SRCS
 TARGET_LINK_LIBRARIES(LensDistortionEstimator-static Qt${QT_VERSION_MAJOR}::Core Qt${QT_VERSION_MAJOR}::Widgets Qt${QT_VERSION_MAJOR}::OpenGL Qt${QT_VERSION_MAJOR}::Charts)
 SET_TARGET_PROPERTIES(LensDistortionEstimator-static PROPERTIES OUTPUT_NAME "LensDistortionEstimator")
 SET_TARGET_PROPERTIES(LensDistortionEstimator-static PROPERTIES COMPILE_FLAGS "-DQT_STATICPLUGIN")
-if(exiv2_FOUND)
-     MESSAGE(STATUS "Found exiv2 ${exiv2_VERSION_MAJOR}.${exiv2_VERSION_MINOR}.${exiv2_VERSION_PATCH}")
-     TARGET_COMPILE_OPTIONS(LensDistortionEstimator-static PRIVATE "-DHAVE_EXIV2")
-     IF(${exiv2_VERSION_MAJOR}.${exiv2_VERSION_MINOR}.${exiv2_VERSION_PATCH} VERSION_GREATER_EQUAL 0.28.1)
-	     TARGET_LINK_LIBRARIES(LensDistortionEstimator-static Exiv2::exiv2lib)
-     ELSE()
-	     TARGET_LINK_LIBRARIES(LensDistortionEstimator-static exiv2lib)
-     ENDIF()
+if(EXIV2_LIBRARIES)
+     target_link_libraries(LensDistortionEstimator-static ${EXIV2_LIBRARIES})
 endif()
 
 TARGET_COMPILE_OPTIONS(LensDistortionEstimator-static PRIVATE "-DHAVE_NLOPT")
