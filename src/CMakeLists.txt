@@ -267,6 +267,7 @@ SET(stellarium_lib_SRCS
      core/modules/SpecialMarkersMgr.hpp
      core/modules/SpecificTimeMgr.cpp
      core/modules/SpecificTimeMgr.hpp
+     StelFrameTimer.hpp
      StelMainView.hpp
      StelMainView.cpp
      StelSplashScreen.hpp
@@ -786,6 +787,12 @@ IF(ENABLE_TESTING)
      # Custom target used to build all tests at once
      ADD_CUSTOM_TARGET(buildTests)
      SET_TARGET_PROPERTIES(buildTests PROPERTIES FOLDER "src/tests")
+
+     ADD_EXECUTABLE(testStelFrameTimer tests/testStelFrameTimer.cpp StelFrameTimer.hpp)
+     TARGET_LINK_LIBRARIES(testStelFrameTimer Qt${QT_VERSION_MAJOR}::Core Qt${QT_VERSION_MAJOR}::Test)
+     ADD_DEPENDENCIES(buildTests testStelFrameTimer)
+     ADD_TEST(testStelFrameTimer testStelFrameTimer)
+     SET_TARGET_PROPERTIES(testStelFrameTimer PROPERTIES FOLDER "src/tests")
 
      SET(tests_testDates_SRCS
           tests/testDates.hpp
