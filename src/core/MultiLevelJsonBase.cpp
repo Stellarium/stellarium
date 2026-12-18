@@ -31,11 +31,13 @@
 #include <QDir>
 #include <QBuffer>
 #include <QThread>
+#include <QCoreApplication>
 #include <QNetworkAccessManager>
 #include <QNetworkRequest>
 #include <QNetworkReply>
 #include <stdexcept>
 #include <cstdio>
+#include <utility>
 
 // #include <QNetworkDiskCache>
 
@@ -64,28 +66,34 @@ QNetworkAccessManager& MultiLevelJsonBase::getNetworkAccessManager()
 class JsonLoadThread : public QThread
 {
 	public:
-		JsonLoadThread(MultiLevelJsonBase* atile, QByteArray content, bool aqZcompressed=false, bool agzCompressed=false) : QThread(static_cast<QObject*>(atile)),
-			tile(atile), data(content), qZcompressed(aqZcompressed), gzCompressed(agzCompressed){}
+		JsonLoadThread(MultiLevelJsonBase* atile, QByteArray content, bool aqZcompressed, bool agzCompressed, std::function<void()> abeforeParse) : QThread(static_cast<QObject*>(atile)),
+			data(content), qZcompressed(aqZcompressed), gzCompressed(agzCompressed), beforeParse(std::move(abeforeParse)){}
 		void run() override;
+		//! The parsed map, once finished. The thread keeps its result itself, so that it may outlive its tile.
+		QVariantMap result;
+		//! Set to true if the parsing failed, once finished.
+		bool errorOccured = false;
 	private:
-		MultiLevelJsonBase* tile;
 		QByteArray data;
 		const bool qZcompressed;
 		const bool gzCompressed;
+		const std::function<void()> beforeParse;
 };
 
 void JsonLoadThread::run()
 {
 	try
 	{
+		if (beforeParse)
+			beforeParse();
 		QBuffer buf(&data);
 		buf.open(QIODevice::ReadOnly);
-		tile->temporaryResultMap = MultiLevelJsonBase::loadFromJSON(buf, qZcompressed, gzCompressed);
+		result = MultiLevelJsonBase::loadFromJSON(buf, qZcompressed, gzCompressed);
 	}
 	catch (std::runtime_error& e)
 	{
 		qWarning() << "Can't parse loaded JSON description: " << e.what();
-		tile->errorOccured = true;
+		errorOccured = true;
 	}
 }
 
@@ -165,17 +173,9 @@ void MultiLevelJsonBase::initFromUrl(const QString& url)
 			Q_ASSERT(parent->getBaseUrl().startsWith("http", Qt::CaseInsensitive));
 			qurl.setUrl(parent->getBaseUrl()+url);
 		}
-		Q_ASSERT(httpReply==Q_NULLPTR);
 		QNetworkRequest req(qurl);
 		req.setRawHeader("User-Agent", StelUtils::getUserAgentString().toLatin1());
-		httpReply = getNetworkAccessManager().get(req);
-		//qDebug() << "Started downloading " << httpReply->request().url().path();
-		Q_ASSERT(httpReply->error()==QNetworkReply::NoError);
-		//qDebug() << httpReply->attribute(QNetworkRequest::SourceIsFromCacheAttribute).toBool();
-		connect(httpReply, &QNetworkReply::finished, this, &MultiLevelJsonBase::downloadFinished);
-		//connect(httpReply, &QNetworkReply::error, this, &MultiLevelJsonBase::downloadError);
-		//connect(httpReply, &QNetworkReply::destroyed, this, &MultiLevelJsonBase::replyDestroyed);
-		downloading = true;
+		startDownload(getNetworkAccessManager(), req);
 		QString turl = qurl.toString();
 		baseUrl = turl.left(turl.lastIndexOf('/')+1);
 	}
@@ -208,25 +208,47 @@ MultiLevelJsonBase::~MultiLevelJsonBase()
 {
 	if (httpReply)
 	{
-		//qDebug() << "Abort: " << httpReply->request().url().path();
-		//httpReply->abort();
-
-		// TODO: This line should not be commented, but I have to keep it because of a Qt bug.
-		// It should be fixed with Qt 4.5.1
-		// It causes a nasty memory leak, but prevents an even more nasty
-		//httpReply->deleteLater();
+		// The JSON file is still downloading: stop the request, and free its reply, which the network manager
+		// would otherwise keep until exit. abort() emits finished(), so disconnect it from this tile first.
+		disconnect(httpReply, Q_NULLPTR, this, Q_NULLPTR);
+		httpReply->abort();
+		httpReply->deleteLater();
 		httpReply = Q_NULLPTR;
 	}
-	if (loadThread && loadThread->isRunning())
+	if (loadThread)
 	{
-		//qDebug() << "--> Abort thread " << contructorUrl;
+		// The JSON file may still be parsed. The parser can't be interrupted, and a QThread must not be
+		// destroyed while it runs.
 		disconnect(loadThread, &JsonLoadThread::finished, this, &MultiLevelJsonBase::jsonLoadFinished);
-		// The thread is currently running, it needs to be properly stopped
-		if (loadThread->wait(1)==false)
+		if (loadThread->isFinished() || QThread::currentThread()->loopLevel()==0 || QCoreApplication::closingDown())
 		{
-			loadThread->terminate();
-			//loadThread->wait(2000);
+			// Done or about to be, or no event loop would delete it later (e.g. at exit): wait for it
+			loadThread->wait();
+			delete loadThread;
 		}
+		else
+		{
+			// Don't block the GUI: it can't stay a child of this tile, so let it finish, then delete itself.
+			// It doesn't access this tile.
+			loadThread->setParent(Q_NULLPTR);
+			connect(loadThread, &JsonLoadThread::finished, loadThread, &QObject::deleteLater);
+			// If the application quits first, that deferred deletion never comes: wait for the thread then
+			if (QCoreApplication* app = QCoreApplication::instance())
+			{
+				JsonLoadThread* thread = loadThread;
+				connect(app, &QCoreApplication::aboutToQuit, thread, [thread]{
+					thread->wait();
+					delete thread;
+				});
+			}
+			// It may have finished before the connections were made
+			if (loadThread->isFinished())
+			{
+				loadThread->wait();
+				delete loadThread;
+			}
+		}
+		loadThread = Q_NULLPTR;
 	}
 	for (auto* tile : std::as_const(subTiles))
 	{
@@ -318,8 +340,23 @@ void MultiLevelJsonBase::downloadFinished()
 	httpReply->deleteLater();
 	httpReply=Q_NULLPTR;
 
+	startJsonLoad(content, qZcompressed, gzCompressed);
+}
+
+void MultiLevelJsonBase::startDownload(QNetworkAccessManager& manager, const QNetworkRequest& request)
+{
+	Q_ASSERT(httpReply==Q_NULLPTR);
+	httpReply = manager.get(request);
+	//qDebug() << "Started downloading " << httpReply->request().url().path();
+	Q_ASSERT(httpReply->error()==QNetworkReply::NoError);
+	connect(httpReply, &QNetworkReply::finished, this, &MultiLevelJsonBase::downloadFinished);
+	downloading = true;
+}
+
+void MultiLevelJsonBase::startJsonLoad(const QByteArray& content, bool qZcompressed, bool gzCompressed, std::function<void()> beforeParse)
+{
 	Q_ASSERT(loadThread==Q_NULLPTR);
-	loadThread = new JsonLoadThread(this, content, qZcompressed, gzCompressed);
+	loadThread = new JsonLoadThread(this, content, qZcompressed, gzCompressed, std::move(beforeParse));
 	connect(loadThread, &JsonLoadThread::finished, this, &MultiLevelJsonBase::jsonLoadFinished);
 	loadThread->start(QThread::LowestPriority);
 }
@@ -328,6 +365,9 @@ void MultiLevelJsonBase::downloadFinished()
 void MultiLevelJsonBase::jsonLoadFinished()
 {
 	loadThread->wait();
+	const QVariantMap map = loadThread->result;
+	if (loadThread->errorOccured)
+		errorOccured = true;
 	delete loadThread;
 	loadThread = Q_NULLPTR;
 	downloading = false;
@@ -335,7 +375,7 @@ void MultiLevelJsonBase::jsonLoadFinished()
 		return;
 	try
 	{
-		loadFromQVariantMap(temporaryResultMap);
+		loadFromQVariantMap(map);
 	}
 	catch (std::runtime_error& e)
 	{
@@ -378,7 +418,8 @@ void MultiLevelJsonBase::deleteUnusedSubTiles()
 
 void MultiLevelJsonBase::updatePercent(int tot, int toBeLoaded)
 {
-	if (tot+toBeLoaded==0)
+	// Loading means that some of the tiles in view are not ready yet
+	if (tot<=0 || toBeLoaded<=0)
 	{
 		if (loadingState==true)
 		{
@@ -388,24 +429,15 @@ void MultiLevelJsonBase::updatePercent(int tot, int toBeLoaded)
 		return;
 	}
 
-	const int p = qBound(0, static_cast<int>(100.f*tot/(tot+toBeLoaded)), 100);
-	if (p==100 || p==0)
+	if (loadingState==false)
 	{
-		if (loadingState==true)
-		{
-			loadingState=false;
-			emit loadingStateChanged(false);
-		}
-		return;
+		loadingState=true;
+		// Report the first percentage of each load, even if the previous load reported the same one
+		lastPercent=-1;
+		emit loadingStateChanged(true);
 	}
-	else
-	{
-		if (loadingState==false)
-		{
-			loadingState=true;
-			emit loadingStateChanged(true);
-		}
-	}
+	// The percentage of the tiles in view which are already loaded
+	const int p = qBound(0, static_cast<int>(100.f*(tot-toBeLoaded)/tot), 100);
 	if (p==lastPercent)
 		return;
 	lastPercent=p;
