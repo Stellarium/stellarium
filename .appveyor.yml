@@ -181,7 +181,9 @@ cache:
 # This might save 20-30 seconds
   - C:\Users\appveyor\AppData\Local\pip\cache -> .appveyor.yml
   - C:\dl-cache -> .appveyor.yml
-  - C:\cpm-cache -> CMakeLists.txt, src/external/CMakeLists.txt
+  #- C:\cpm-cache -> CMakeLists.txt, src/external/CMakeLists.txt
+  # Until things have settled, do not void the cache here!
+  - C:\cpm-cache
 
 # deployment
 deploy:
