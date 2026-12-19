@@ -87,7 +87,7 @@ before_build:
   - set SIGNING=false
   - set INSTALL_CONVERTER=false
   - set INSTALL_CONVERTER_DEPS=false
-  - set INNSPATH=C:\Program Files (x86)\Inno Setup 5;C:\Program Files (x86)\Inno Setup 6
+  - set INNSPATH=C:\Program Files (x86)\Inno Setup 6
   - set PATH=%VSPATH%;%QT_BASEDIR%;%QT_BASEDIR%\bin;c:\%exiv2baseName%\bin;%INNSPATH%;c:\%gettextBaseName%\bin;c:\%tidyBaseName%\bin;c:\skyculture-converter;%PATH%
   - ps: if($env:QT_HOSTDIR -ne $null) { $env:PATH="$env:QT_HOSTDIR\bin;$env:PATH" }
 
