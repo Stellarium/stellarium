@@ -259,28 +259,31 @@ QString radToDecDegNarration(const double angle, const int precision, const bool
 *************************************************************************/
 QString radToHmsStrAdapt(const double angle)
 {
-	unsigned int h,m;
-	double s;
+	// Round once to tenths of a second, the most that is shown, and then split, so that
+	// 59.96s carries into the minutes instead of being printed as 60.0s.
+	const qint64 tenths = std::llround(fmodpos(angle, 2.0*M_PI) * 12. / M_PI * 36000.) % (24 * 36000);
+	const qint64 h = tenths / 36000;
+	const qint64 m = (tenths / 600) % 60;
+	const qint64 s10 = tenths % 600;
 	QString buf;
 	QTextStream ts(&buf);
-	StelUtils::radToHms(angle+0.005*M_PI/12/(60*60), h, m, s);
 	ts << h << 'h';
-	if (std::fabs(s*100-static_cast<int>(s)*100)>=1)
+	if (s10 % 10 != 0)
 	{
 		ts << m << 'm';
 		ts.setRealNumberNotation(QTextStream::FixedNotation);
 		ts.setPadChar('0');
 		ts.setFieldWidth(4);
 		ts.setRealNumberPrecision(1);
-		ts << s;
+		ts << static_cast<double>(s10) / 10.;
 		ts.reset();
 		ts << 's';
 	}
-	else if (static_cast<int>(s)!=0)
+	else if (s10 != 0)
 	{
-		ts << m << 'm' << static_cast<int>(s) << 's';
+		ts << m << 'm' << s10 / 10 << 's';
 	}
-	else if (m!=0)
+	else if (m != 0)
 	{
 		ts << m << 'm';
 	}
@@ -379,12 +382,14 @@ QString radToDmsStrAdapt(const double angle, const bool useD)
 	bool sign;
 	unsigned int d,m;
 	double s;
-	StelUtils::radToDms(angle, sign, d, m, s);
+	// Round to hundredths of an arcsecond, the most that is shown, before splitting.
+	// Without a precision radToDms moves anything above 59.9" to the next minute.
+	StelUtils::radToDms(angle, sign, d, m, s, 2);
 	QString str;
 	QTextStream os(&str);
 
 	os << (sign?'+':'-') << d << degsign;
-	if (std::fabs(s*100-static_cast<int>(s)*100)>=1)
+	if (qRound(s*100) % 100 != 0)
 	{
 		#if (QT_VERSION>=QT_VERSION_CHECK(5, 14, 0))
 		os << m << '\'' << Qt::fixed << qSetRealNumberPrecision(2) << qSetFieldWidth(5) << qSetPadChar('0') << s << qSetFieldWidth(0) << '\"';
