@@ -99,7 +99,7 @@ Type: files; Name: "{userappdata}\Stellarium\log.txt"
 [Icons]
 ; The default ones are already installed.
 
-; Recommended use Inno Setup 5.5.3+
+; Recommended use Inno Setup 6.2.0+
 [Languages]
 ; Official translations of GUI of Inno Setup + translation Stellarium specific lines
 Name: "en"; MessagesFile: "compiler:Default.isl,@CMAKE_SOURCE_DIR@\util\ISL\EnglishCM.isl"
@@ -126,3 +126,66 @@ Name: "uk"; MessagesFile: "compiler:Languages\Ukrainian.isl,@CMAKE_SOURCE_DIR@\u
 Name: "ko"; MessagesFile: "@CMAKE_SOURCE_DIR@\util\ISL\Korean.isl,@CMAKE_SOURCE_DIR@\util\ISL\KoreanCM.isl"
 Name: "zh_CN"; MessagesFile: "@CMAKE_SOURCE_DIR@\util\ISL\ChineseSimplified.isl,@CMAKE_SOURCE_DIR@\util\ISL\ChineseSimplifiedCM.isl"
 Name: "zh_TW"; MessagesFile: "@CMAKE_SOURCE_DIR@\util\ISL\ChineseTraditional.isl,@CMAKE_SOURCE_DIR@\util\ISL\ChineseTraditionalCM.isl"
+
+[Code]
+; This is a copy of the donate button from the main installer.
+var
+DonateButton: TNewButton;
+
+procedure DonateButtonClick(Sender: TObject);
+var
+ErrorCode: Integer;
+begin
+ShellExecAsOriginalUser('open', CustomMessage('DonateURL'), '', '', SW_SHOWNORMAL, ewNoWait, ErrorCode);
+// Finish Setup exactly as if the normal finish button had been pressed
+WizardForm.NextButton.OnClick(WizardForm.NextButton);
+end;
+
+procedure InitializeWizard;
+var
+DonateLabel: TNewStaticText;
+begin
+// Donation message at the bottom of the "Finished" page
+DonateLabel := TNewStaticText.Create(WizardForm);
+DonateLabel.Parent := WizardForm.FinishedPage;
+DonateLabel.Left := WizardForm.FinishedLabel.Left;
+DonateLabel.Width := WizardForm.FinishedLabel.Width;
+DonateLabel.AutoSize := False;
+DonateLabel.WordWrap := True;
+DonateLabel.Font.Style := [fsBold];
+DonateLabel.Caption := CustomMessage('DonateText');
+DonateLabel.AdjustHeight;
+DonateLabel.Top := WizardForm.FinishedPage.ClientHeight - DonateLabel.Height - ScaleY(16);
+
+// Extra button, shown only on the "Finished" page
+DonateButton := TNewButton.Create(WizardForm);
+DonateButton.Parent := WizardForm;
+DonateButton.Caption := CustomMessage('DonateYes');
+DonateButton.Top := WizardForm.NextButton.Top;
+DonateButton.Height := WizardForm.NextButton.Height;
+DonateButton.Anchors := WizardForm.NextButton.Anchors;
+DonateButton.Visible := False;
+DonateButton.OnClick := @DonateButtonClick;
+//DonateButton.Default := True; // activate to prefer the yes...
+end;
+
+procedure CurPageChanged(CurPageID: Integer);
+var
+W: Integer;
+begin
+if CurPageID = wpFinished then
+begin
+WizardForm.NextButton.Caption := CustomMessage('DonateNo');
+
+
+
+// Make both buttons wide enough for the longer caption (translations!)
+W := WizardForm.CalculateButtonWidth([CustomMessage('DonateYes'), CustomMessage('DonateNo')]);
+WizardForm.NextButton.Left := WizardForm.NextButton.Left + WizardForm.NextButton.Width - W;
+WizardForm.NextButton.Width := W;
+
+DonateButton.Width := W;
+DonateButton.Left := WizardForm.NextButton.Left - W - ScaleX(10);
+DonateButton.Visible := True;
+end;
+end;
