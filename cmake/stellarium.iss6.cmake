@@ -140,15 +140,76 @@ Name: "zh_TW"; MessagesFile: "@CMAKE_SOURCE_DIR@\util\ISL\ChineseTraditional.isl
 [Code]
 procedure CurUninstallStepChanged (CurUninstallStep: TUninstallStep);
 var
-  mres : integer;
+	mres : integer;
 begin
-  case CurUninstallStep of
-    usPostUninstall:
-      begin
-        if SuppressibleMsgBox(ExpandConstant('{cm:DeleteUserData}'), mbConfirmation, MB_YESNO, IDNO) = IDYES then
-          DelTree(ExpandConstant('{userappdata}\Stellarium'), True, True, True);
-          DelTree(ExpandConstant('{userdocs}\Stellarium'), True, True, True);
-          DelTree(ExpandConstant('{localappdata}\stellarium'), True, True, True);
-      end;
-  end;
+	case CurUninstallStep of
+		usPostUninstall:
+			begin
+				if SuppressibleMsgBox(ExpandConstant('{cm:DeleteUserData}'), mbConfirmation, MB_YESNO, IDNO) = IDYES then
+				begin
+					DelTree(ExpandConstant('{userappdata}\Stellarium'), True, True, True);
+					DelTree(ExpandConstant('{userdocs}\Stellarium'), True, True, True);
+					DelTree(ExpandConstant('{localappdata}\stellarium'), True, True, True);
+				end;
+			end;
+	end;
+end;
+
+var
+	DonateButton: TNewButton;
+
+procedure DonateButtonClick(Sender: TObject);
+var
+	ErrorCode: Integer;
+begin
+	ShellExecAsOriginalUser('open', CustomMessage('DonateURL'), '', '', SW_SHOWNORMAL, ewNoWait, ErrorCode);
+	// Finish Setup exactly as if the normal finish button had been pressed
+	WizardForm.NextButton.OnClick(WizardForm.NextButton);
+end;
+
+procedure InitializeWizard;
+var
+	DonateLabel: TNewStaticText;
+begin
+	// Donation message at the bottom of the "Finished" page
+	DonateLabel := TNewStaticText.Create(WizardForm);
+	DonateLabel.Parent := WizardForm.FinishedPage;
+	DonateLabel.Left := WizardForm.FinishedLabel.Left;
+	DonateLabel.Width := WizardForm.FinishedLabel.Width;
+	DonateLabel.AutoSize := False;
+	DonateLabel.WordWrap := True;
+	DonateLabel.Font.Style := [fsBold];
+	DonateLabel.Caption := CustomMessage('DonateText');
+	DonateLabel.AdjustHeight;
+	DonateLabel.Top := WizardForm.FinishedPage.ClientHeight - DonateLabel.Height - ScaleY(16);
+
+	// Extra button, shown only on the "Finished" page
+	DonateButton := TNewButton.Create(WizardForm);
+	DonateButton.Parent := WizardForm;
+	DonateButton.Caption := CustomMessage('DonateYes');
+	DonateButton.Top := WizardForm.NextButton.Top;
+	DonateButton.Height := WizardForm.NextButton.Height;
+	DonateButton.Anchors := WizardForm.NextButton.Anchors;
+	DonateButton.Visible := False;
+	DonateButton.OnClick := @DonateButtonClick;
+	//DonateButton.Default := True; // activate to prefer the yes...
+end;
+
+procedure CurPageChanged(CurPageID: Integer);
+var
+	W: Integer;
+begin
+	if CurPageID = wpFinished then
+	begin
+		WizardForm.NextButton.Caption := CustomMessage('DonateNo');
+
+		// Make both buttons wide enough for the longer caption (translations!)
+		W := WizardForm.CalculateButtonWidth([CustomMessage('DonateYes'), CustomMessage('DonateNo')]);
+		WizardForm.NextButton.Left := WizardForm.NextButton.Left + WizardForm.NextButton.Width - W;
+		WizardForm.NextButton.Width := W;
+
+		DonateButton.Width := W;
+		DonateButton.Left := WizardForm.NextButton.Left - W - ScaleX(10);
+		DonateButton.Visible := True;
+	end;
 end;
