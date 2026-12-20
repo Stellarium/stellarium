@@ -617,18 +617,7 @@ void Comet::draw(StelCore* core, float maxMagLabels, const QFont& planetNameFont
 		drawTail(core,transfo,false); // dust tail
 	}
 	//Coma: this is just a fan disk tilted towards the observer;-)
-	// Unlike the tails, it is centered on the nucleus: skip it when it is entirely out of view. Hundreds of comets
-	// may be loaded, and at small fields of view most of them are bright enough to get here.
-	if (tailFactors[0] > 0.f)
-	{
-		const Vec3d comaDir = getJ2000EquatorialPos(core);
-		const double distance = comaDir.norm();
-		// Some margin for refraction and aberration
-		const double comaAngularRadius = std::atan2(0.5*static_cast<double>(tailFactors[0]), distance) + 2.*M_PI_180;
-		const SphericalCap comaCap(comaDir/distance, std::cos(qMin(M_PI, comaAngularRadius)));
-		if (core->getProjection(StelCore::FrameJ2000)->getBoundingCap().intersects(comaCap))
-			drawComa(core, transfo);
-	}
+	drawComa(core, transfo);
 	return;
 }
 
