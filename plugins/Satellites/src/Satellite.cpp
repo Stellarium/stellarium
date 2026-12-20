@@ -674,7 +674,7 @@ float Satellite::getVMagnitude(const StelCore* core) const
 				m[1].rotate(120, Vz);
 				m[2].rotate(-120, Vz);
 
-				StelLocation loc   = StelApp::getInstance().getCore()->getCurrentLocation();
+				const StelLocation& loc = StelApp::getInstance().getCore()->getCurrentLocation();
 				const double  radLatitude    = loc.getLatitude() * KDEG2RAD;
 				const double  theta          = pSatWrapper->getEpoch().toThetaLMST(loc.getLongitude() * KDEG2RAD);
 				const double sinRadLatitude=sin(radLatitude);

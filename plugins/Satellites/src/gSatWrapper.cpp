@@ -107,7 +107,7 @@ void gSatWrapper::calcObserverECIPosition(Vec3d& ao_position, Vec3d& ao_velocity
 {
 	if (epoch != lastCalcObserverECIPosition)
 	{
-		StelLocation loc   = StelApp::getInstance().getCore()->getCurrentLocation();
+		const StelLocation& loc = StelApp::getInstance().getCore()->getCurrentLocation();
 
 		const double radLatitude	= loc.getLatitude() * M_PI_180;
 		const double theta		= epoch.toThetaLMST(loc.getLongitude() * M_PI_180);
@@ -132,7 +132,7 @@ void gSatWrapper::calcObserverECIPosition(Vec3d& ao_position, Vec3d& ao_velocity
 
 Vec3d gSatWrapper::getAltAz() const
 {
-	const StelLocation loc   = StelApp::getInstance().getCore()->getCurrentLocation();
+	const StelLocation& loc = StelApp::getInstance().getCore()->getCurrentLocation();
 
 	const double radLatitude    = loc.getLatitude() * M_PI_180;
 	const double sinRadLatitude = sin(radLatitude);
