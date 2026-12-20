@@ -71,16 +71,6 @@ SET( SCM_UIS
      gui/scmStartDialog.ui
 )
 
-if(SCM_CONVERTER_ENABLED)
-  list(APPEND SkyCultureMaker_SRCS
-    gui/ScmConvertDialog.hpp
-    gui/ScmConvertDialog.cpp
-  )
-  list(APPEND SCM_UIS
-    gui/scmConvertDialog.ui
-  )
-endif()
-
 ################# compiles resources files ############
 SET(SkyCultureMaker_RES ../resources/SkyCultureMaker.qrc)
 IF (${QT_VERSION_MAJOR} EQUAL "5")
@@ -100,11 +90,6 @@ IF (${QT_VERSION_MAJOR} EQUAL "5")
 ELSE()
      list(APPEND SKY_CULTURE_MAKER_PLUGIN_LINK_LIBS Qt${QT_VERSION_MAJOR}::SvgWidgets)
 ENDIF()
-
-# SCM_CONVERTER_ENABLED is inherited from the parent CMakeLists.txt scope
-if(SCM_CONVERTER_ENABLED)
-  list(APPEND SKY_CULTURE_MAKER_PLUGIN_LINK_LIBS libskycultureconverter unarr)
-endif()
 
 TARGET_LINK_LIBRARIES(SkyCultureMaker-static ${SKY_CULTURE_MAKER_PLUGIN_LINK_LIBS})
 SET_TARGET_PROPERTIES(SkyCultureMaker-static PROPERTIES COMPILE_FLAGS "-DQT_STATICPLUGIN")

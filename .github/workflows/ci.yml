@@ -79,7 +79,7 @@ jobs:
                             qt6-qpa-plugins qt6-image-formats-plugins qt6-l10n-tools qt6-webengine-dev qt6-webengine-dev-tools libqt6charts6-dev \
                             libqt6charts6 libqt6opengl6-dev libqt6positioning6-plugins qt6-serialport-dev qt6-base-dev libqt6webenginecore6-bin \
                             libqt6webengine6-data libexiv2-dev libnlopt-cxx-dev zlib1g-dev libgl1-mesa-dev libdrm-dev libglx-dev libxkbcommon-x11-dev \
-                            libgps-dev libmd4c-dev libmd4c-html0-dev cmake gettext libgettextpo-dev libtidy-dev qt6-svg-dev libqt6svgwidgets6 \
+                            libgps-dev libmd4c-dev libmd4c-html0-dev cmake gettext qt6-svg-dev libqt6svgwidgets6 \
                             libqt6texttospeech6 qt6-speech-dev qt6-speech-speechd-plugin qt6-speech-flite-plugin \
                             flite speech-dispatcher speech-dispatcher-flite speech-dispatcher-espeak-ng
 
@@ -96,7 +96,6 @@ jobs:
         cmake -DCMAKE_BUILD_TYPE=RelWithDebInfo \
               -DSTELLARIUM_RELEASE_BUILD=Off \
               -DENABLE_TESTING=On \
-              -DSCM_SHOULD_ENABLE_CONVERTER=On \
               "${{ github.workspace }}"
 
     - name: Compile
@@ -127,7 +126,7 @@ jobs:
                             qt6-qpa-plugins qt6-image-formats-plugins qt6-l10n-tools qt6-webengine-dev qt6-webengine-dev-tools libqt6charts6-dev \
                             libqt6charts6 libqt6opengl6-dev libqt6positioning6-plugins qt6-serialport-dev qt6-base-dev libqt6webenginecore6-bin \
                             libqt6webengine6-data libexiv2-dev libnlopt-cxx-dev zlib1g-dev libgl1-mesa-dev libdrm-dev libglx-dev libxkbcommon-x11-dev \
-                            libgps-dev libmd4c-dev libmd4c-html0-dev cmake gettext libgettextpo-dev libtidy-dev qt6-svg-dev libqt6svgwidgets6 \
+                            libgps-dev libmd4c-dev libmd4c-html0-dev cmake gettext qt6-svg-dev libqt6svgwidgets6 \
                             libqt6texttospeech6 qt6-speech-dev qt6-speech-speechd-plugin qt6-speech-flite-plugin \
                             flite speech-dispatcher speech-dispatcher-flite speech-dispatcher-espeak-ng
 
@@ -144,7 +143,6 @@ jobs:
         cmake -DCMAKE_BUILD_TYPE=RelWithDebInfo \
               -DSTELLARIUM_RELEASE_BUILD=Off \
               -DENABLE_TESTING=On \
-              -DSCM_SHOULD_ENABLE_CONVERTER=On \
               "${{ github.workspace }}"
 
     - name: Compile
@@ -269,7 +267,7 @@ jobs:
       run: |
         # brew update
         # brew upgrade
-        brew install qt@6 nlopt exiv2 tidy-html5
+        brew install qt@6 nlopt exiv2
 
     - name: Checkout repository
       uses: actions/checkout@v7
@@ -286,7 +284,6 @@ jobs:
               -DCMAKE_BUILD_TYPE=RelWithDebInfo \
               -DSTELLARIUM_RELEASE_BUILD=Off \
               -DENABLE_TESTING=On \
-              -DSCM_SHOULD_ENABLE_CONVERTER=On \
               "${{ github.workspace }}"
 
     - name: Compile
@@ -330,7 +327,7 @@ jobs:
       # Configure CMake in a 'build' subdirectory. `CMAKE_BUILD_TYPE` is only required if you are using a single-configuration generator such as make.
       # See https://cmake.org/cmake/help/latest/variable/CMAKE_BUILD_TYPE.html?highlight=cmake_build_type
       run: |
-        cmake -B build -S "${{ github.workspace }}" -DCMAKE_BUILD_TYPE=RelWithDebInfo -DSTELLARIUM_RELEASE_BUILD=Off -DENABLE_TESTING=On -DCMAKE_INSTALL_PREFIX=stellarium-bin -DSCM_SHOULD_ENABLE_CONVERTER=OFF -G "Visual Studio 18 2026" -A x64
+        cmake -B build -S "${{ github.workspace }}" -DCMAKE_BUILD_TYPE=RelWithDebInfo -DSTELLARIUM_RELEASE_BUILD=Off -DENABLE_TESTING=On -DCMAKE_INSTALL_PREFIX=stellarium-bin -G "Visual Studio 18 2026" -A x64
 
     - name: Build
       # Build your program with the given configuration
@@ -373,7 +370,7 @@ jobs:
       # Configure CMake in a 'build' subdirectory. `CMAKE_BUILD_TYPE` is only required if you are using a single-configuration generator such as make.
       # See https://cmake.org/cmake/help/latest/variable/CMAKE_BUILD_TYPE.html?highlight=cmake_build_type
       run: |
-        cmake -B build -S "${{ github.workspace }}" -DCMAKE_BUILD_TYPE=RelWithDebInfo -DSTELLARIUM_RELEASE_BUILD=Off -DENABLE_TESTING=On -DCMAKE_INSTALL_PREFIX=stellarium-bin -DSCM_SHOULD_ENABLE_CONVERTER=OFF -G "Visual Studio 18 2026" -A arm64
+        cmake -B build -S "${{ github.workspace }}" -DCMAKE_BUILD_TYPE=RelWithDebInfo -DSTELLARIUM_RELEASE_BUILD=Off -DENABLE_TESTING=On -DCMAKE_INSTALL_PREFIX=stellarium-bin -G "Visual Studio 18 2026" -A arm64
 
     - name: Build
       # Build your program with the given configuration

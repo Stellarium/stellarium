@@ -293,12 +293,6 @@ void SkyCultureMaker::stopScm()
 		// also reset visibility map so that next time SCM is started, all dialogs are closed
 		dialogVisibilityMap[dialogId] = false;
 	}
-	// If the converter dialog is visible, hide it
-	if (isValidDialog(scm::DialogID::StartDialog))
-	{
-		ScmStartDialog *scmStartDialog = static_cast<ScmStartDialog *>(dialogMap[scm::DialogID::StartDialog]);
-		scmStartDialog->setConverterDialogVisibility(false);
-	}
 	// reset dialog content
 	resetScmDialogs();
 	// Create a new empty sky culture
