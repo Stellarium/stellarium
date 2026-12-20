@@ -1135,7 +1135,11 @@ Many sky cultures have been created and maintained outside of Stellarium. All fi
 To ease the transition we have developed a converter tool. It is a console application that takes a path to the old-format sky culture directory, 
 and a path where to put the converted sky culture. 
 
-The converter is installed together with the program, but there is no menu entry for it. 
+Up to version 26.3, the converter was shipped with Stellarium and could also be started from the Sky Culture Maker plugin. 
+Since version 26.4\newFeature{26.4} it is no longer part of Stellarium.
+It is available as a separate program from its own repository, \url{https://github.com/Stellarium/stellarium-skyculture-converter}.
+A ready-to-use Windows build can be downloaded from the \emph{Releases} section there; on other platforms, build it from the source code.
+There is no menu entry for it; it is run from a command console.
 On Windows, press the Windows key and type \texttt{cmd} to startup the command console. 
 
 Let us assume you have created a skyculture following the format used until version 24.4 and described in previous editions of this Guide, 

@@ -44,7 +44,7 @@ The Sky Culture Maker plugin is embedded in the Stellarium project. Therefore, n
 
 Stellarium already comes with everything you need.
 
-> **Note:** The integrated converter for old `.fab` sky cultures was removed after Stellarium 26.3. To convert an old sky culture, use the standalone [stellarium-skyculture-converter](https://github.com/Stellarium/stellarium-skyculture-converter) or an older Stellarium release.
+> **Note:** The integrated converter for old `.fab` sky cultures was removed in Stellarium 26.4. To convert an old sky culture, use the standalone [stellarium-skyculture-converter](https://github.com/Stellarium/stellarium-skyculture-converter) (Windows binaries are published on its Releases page; on other platforms, build it from source) or an older Stellarium release.
 
 ### 1.2 Activating the Plugin in Stellarium
 
