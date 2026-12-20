@@ -18,7 +18,6 @@
 
 #include "StelLocationMgr.hpp"
 #include "LandscapeMgr.hpp"
-#include "SolarSystem.hpp"
 #include "StelLocationMgr_p.hpp"
 
 #include "StelApp.hpp"
@@ -493,7 +492,6 @@ StelLocationMgr::StelLocationMgr()
 	lastResortLocation = locationForString(conf->value("init_location/last_location", "Paris, Western Europe").toString());
 
 	planetName="Earth";
-	planetSurfaceMap=QImage(":/graphicGui/miscWorldMap.jpg");
 	connect(StelApp::getInstance().getCore(), &StelCore::locationChanged, this, &StelLocationMgr::changePlanetMapForLocation);
 
 }
@@ -1741,25 +1739,26 @@ void StelLocationMgr::changePlanetMapForLocation(StelLocation loc)
 		return;
 
 	planetName=loc.planetName;
+	planetSurfaceMap=QImage(); // loaded when a color is needed
+}
+
+void StelLocationMgr::loadPlanetSurfaceMap() const
+{
 	if (planetName=="Earth")
 		planetSurfaceMap=QImage(":/graphicGui/miscWorldMap.jpg");
 	else
 	{
-		SolarSystem *ssm=GETSTELMODULE(SolarSystem);
-		PlanetP p=ssm->searchByEnglishName(loc.planetName);
-		QString mapName="textures/" + (p ? p->getTextMapName() : planetName) + ".png";
-
-		if (!planetSurfaceMap.load(StelFileMgr::findFile(mapName, StelFileMgr::File)))
-		{
-			// texture not found. Use a gray pixel.
-			planetSurfaceMap=QImage(16,16,QImage::Format_RGB32);
-			planetSurfaceMap.fill(QColor(64, 64, 64));
-		}
+		// There is no color map for other planets. Use a gray pixel.
+		planetSurfaceMap=QImage(16,16,QImage::Format_RGB32);
+		planetSurfaceMap.fill(QColor(64, 64, 64));
 	}
 }
 
 QColor StelLocationMgr::getColorForCoordinates(const double lng, const double lat) const
 {
+	if (planetSurfaceMap.isNull())
+		loadPlanetSurfaceMap();
+
 	QPoint imgPoint( (lng+180.)/ 360. * planetSurfaceMap.width(),
 			 (90.-lat) / 180. * planetSurfaceMap.height());
 

@@ -233,7 +233,9 @@ private:
 
 	//! Used to sample a color from our current planet's surface map.
 	//! This must be kept in-sync with the map shown in the LocationDialog.
-	QImage planetSurfaceMap;
+	//! Loaded when first needed by getColorForCoordinates().
+	mutable QImage planetSurfaceMap;
+	void loadPlanetSurfaceMap() const;
 	//! Auxiliary to the surface map. This tracks whether we actually have to load a new image.
 	QString planetName;
 
