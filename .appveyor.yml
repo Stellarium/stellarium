@@ -149,7 +149,10 @@ before_build:
 #  parallel: true
 #  verbosity: minimal
 
+
 build_script:
+  # .qm generation (lconvert) runs out of memory when it shares the machine with the parallel compile, so run it first, serially
+  - if [%PUBLISH_BINARY%]==[true] cmake --build c:\stellarium\build --config %configuration% --target translations -- /m:1 /verbosity:minimal
   - if not [%CACHE_ONLY%]==[true] msbuild "c:\stellarium\build\Stellarium.sln" /m /verbosity:minimal /logger:"C:\Program Files\AppVeyor\BuildAgent\Appveyor.MSBuildLogger.dll"
 
 test_script:
