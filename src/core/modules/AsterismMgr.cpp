@@ -614,7 +614,6 @@ void AsterismMgr::setSelected(const StelObject *s)
 // Return a QList<Asterism*>, will allow result from overlapping asterisms
 QList<Asterism*> AsterismMgr::isObjectIn(const StelObject *s) const
 {
-	StelCore *core = StelApp::getInstance().getCore();
 	QList<Asterism*> result;
 	for (auto* asterism : asterisms)
 	{
@@ -783,7 +782,8 @@ void AsterismMgr::selectAsterismByObjectName(const QString& englishName)
 {
 	if (!getFlagIsolateSelected())
 		setFlagIsolateSelected(true); // Enable isolated selection
-		setSelectedAsterism(isObjectIn(GETSTELMODULE(StelObjectMgr)->searchByName(englishName).data()));
+
+	setSelectedAsterism(isObjectIn(GETSTELMODULE(StelObjectMgr)->searchByName(englishName).data()));
 }
 
 void AsterismMgr::deselectAsterism(const QString &englishName)

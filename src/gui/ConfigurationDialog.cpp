@@ -2516,8 +2516,8 @@ void ConfigurationDialog::storeFontSettings()
 
 void ConfigurationDialog::populateSpeechEngineCombo()
 {
-	static StelSpeechMgr *speechMgr=StelApp::getInstance().getStelSpeechMgr();
 #ifdef ENABLE_SPEECH
+	static StelSpeechMgr *speechMgr=StelApp::getInstance().getStelSpeechMgr();
 	if (speechMgr->enabled())
 	{
 		const QString currentEngine=speechMgr->getEngine();
