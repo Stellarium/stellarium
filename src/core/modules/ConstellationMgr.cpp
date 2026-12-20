@@ -471,6 +471,10 @@ void ConstellationMgr::setFontSize(const int newFontSize)
 {
 	fontSize=newFontSize;
 	StelApp::immediateSave("viewing/constellation_font_size", newFontSize);
+	if (zodiac)
+		zodiac->setFontSize(fontSize);
+	if (lunarSystem)
+		lunarSystem->setFontSize(fontSize);
 	emit fontSizeChanged(newFontSize);
 }
 

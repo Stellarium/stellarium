@@ -135,9 +135,9 @@ class QJsonObject;
 //! It is usually parallel to the ecliptical or equatorial coordinates of date, and splits the ecliptic (or equator)
 //! in @param partitions[0] partitions of equal number of @param partitions[1] subpartitions.
 //!
-class StelSkyCultureSkyPartition: QObject
+class StelSkyCultureSkyPartition
 {
-	Q_OBJECT
+	Q_GADGET
 public:
         StelSkyCultureSkyPartition(const QJsonObject &description);
 	~StelSkyCultureSkyPartition();

@@ -175,7 +175,6 @@ StelSkyCultureSkyPartition::StelSkyCultureSkyPartition(const QJsonObject &json):
 	// Font size is linked to Constellation label size
 	static ConstellationMgr *cstMgr=GETSTELMODULE(ConstellationMgr);
 	setFontSize(cstMgr->getFontSize());
-	connect(cstMgr, &ConstellationMgr::fontSizeChanged, this, [=](int s){setFontSize(s);});
 	updateLabels();
 
 	// Recapitulate what we have loaded:
