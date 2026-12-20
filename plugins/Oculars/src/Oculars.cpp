@@ -439,6 +439,12 @@ void Oculars::handleMouseClicks(class QMouseEvent* event)
 	const auto eventPosY = event->y();
 #endif
 
+	StelMovementMgr *movementManager = core->getMovementMgr();
+	// Clicks on the GUI panel and outside the ocular circle are gobbled below, but a left button release there may
+	// end a drag of the view which started elsewhere. StelMovementMgr must handle it, or the view would keep following
+	// the mouse after the button has been released (GH #4570).
+	const bool isLeftButtonRelease = event->type()==QEvent::MouseButtonRelease && event->button()==Qt::LeftButton;
+
 #ifndef NO_GUI
 	if (guiPanel)
 	{
@@ -446,6 +452,8 @@ void Oculars::handleMouseClicks(class QMouseEvent* event)
 		// Remove all events on the sky within Ocular GUI Panel.
 		if (eventPosX > guiPanel->pos().x()*ratio && eventPosY > prj->getViewportHeight() - ratio*guiPanel->size().height())
 		{
+			if (isLeftButtonRelease)
+				movementManager->handleMouseReleaseWithoutSelection(event);
 			event->setAccepted(true);
 			return;
 		}
@@ -469,12 +477,16 @@ void Oculars::handleMouseClicks(class QMouseEvent* event)
 
 		if (mx*mx+my*my>static_cast<float>(inner*inner)) // click outside ocular circle? Gobble event.
 		{
+			// ...but let the view be dragged from there like from anywhere else (GH #4570).
+			// Without dragging, the release below ends the press without selecting a hidden object.
+			if (event->type()==QEvent::MouseButtonPress && event->button()==Qt::LeftButton)
+				return; // not accepted: StelMovementMgr handles it next
+			if (isLeftButtonRelease)
+				movementManager->handleMouseReleaseWithoutSelection(event);
 			event->setAccepted(true);
 			return;
 		}
 	}
-
-	StelMovementMgr *movementManager = core->getMovementMgr();
 
 	if (flagShowOculars)
 		movementManager->handleMouseClicks(event); // force it here for selection!

@@ -597,6 +597,20 @@ void StelMovementMgr::addTimeDragPoint(int x, int y)
 		timeDragHistory.removeFirst();
 }
 
+void StelMovementMgr::handleMouseReleaseWithoutSelection(QMouseEvent* event)
+{
+	if (event->type()!=QEvent::MouseButtonRelease || event->button()!=Qt::LeftButton)
+		return;
+	if (isDragging && hasDragged)
+	{
+		// End the drag (and time dragging) as usual
+		handleMouseClicks(event);
+		return;
+	}
+	isDragging = false;
+	event->accept();
+}
+
 bool StelMovementMgr::handlePinch(qreal scale, bool started)
 {
 	if (flagEnableMouseNavigation == false || flagEnableMouseZooming==false)

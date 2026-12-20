@@ -157,6 +157,12 @@ public:
 	//! Increment/decrement smoothly the vision field and position. Called in StelCore.update().
 	void updateMotion(double deltaTime);
 
+	//! Handle a left mouse button release like handleMouseClicks() does when it ends a drag of the view,
+	//! but if the press was a simple click, only end it without selecting an object at the mouse position.
+	//! For modules which handle mouse clicks before StelMovementMgr and prevent selection in parts of the screen:
+	//! if they do not pass the release of a press StelMovementMgr has seen, the view keeps following the mouse.
+	void handleMouseReleaseWithoutSelection(class QMouseEvent* event);
+
 	//! Get the zoom speed
 	// TODO: what are the units?
 	double getZoomSpeed() const {return static_cast<double>(keyZoomSpeed);}
