@@ -189,7 +189,7 @@ void Cardinals::draw(const StelCore* core, double latitude) const
 			it4w.next();
 			QString directionLabel = labels.value(it4w.key(), "");
 
-			const float sshift = (flagMask ? ppx*static_cast<float>(sPainter.getFontMetrics().boundingRect(directionLabel).width())*0.5f : 0.0f);
+			const float sshift = (flagMask ? ppx*static_cast<float>(sPainter.getTextBoundingRect(directionLabel).width())*0.5f : 0.0f);
 
 			if (prj->project(it4w.value(), xy))
 			{
@@ -214,7 +214,7 @@ void Cardinals::draw(const StelCore* core, double latitude) const
 			{
 				it8w.next();
 				QString directionLabel = labels.value(it8w.key(), "");
-				const float bshift = (flagMask ? ppx*static_cast<float>(sPainter.getFontMetrics().boundingRect(directionLabel).width())*0.5f : 0.0f);
+				const float bshift = (flagMask ? ppx*static_cast<float>(sPainter.getTextBoundingRect(directionLabel).width())*0.5f : 0.0f);
 
 				if (prj->project(it8w.value(), xy))
 				{
@@ -239,7 +239,7 @@ void Cardinals::draw(const StelCore* core, double latitude) const
 					it16w.next();
 					QString directionLabel = labels.value(it16w.key(), "");
 
-					const float cshift = (flagMask ? ppx*static_cast<float>(sPainter.getFontMetrics().boundingRect(directionLabel).width())*0.5f : 0.0f);
+					const float cshift = (flagMask ? ppx*static_cast<float>(sPainter.getTextBoundingRect(directionLabel).width())*0.5f : 0.0f);
 
 					if (prj->project(it16w.value(), xy))
 					{
@@ -264,7 +264,7 @@ void Cardinals::draw(const StelCore* core, double latitude) const
 						it32w.next();
 						QString directionLabel = labels.value(it32w.key(), "");
 
-						const float dshift = (flagMask ? ppx*static_cast<float>(sPainter.getFontMetrics().boundingRect(directionLabel).width())*0.5f : 0.0f);
+						const float dshift = (flagMask ? ppx*static_cast<float>(sPainter.getTextBoundingRect(directionLabel).width())*0.5f : 0.0f);
 
 						if (prj->project(it32w.value(), xy))
 						{

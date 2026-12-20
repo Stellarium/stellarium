@@ -2080,7 +2080,7 @@ void Oculars::paintCCDBounds()
 			QString resolutionOverlayText = QString("%1%3 %4 %2%3").arg(QString::number(actualCropOverlayX, 'd', 0), QString::number(actualCropOverlayY, 'd', 0), qc_("px", "pixels"), QChar(0x00D7));
 			if(actualCropOverlayX!=ccdCropOverlayHSize || actualCropOverlayY!=ccdCropOverlayVSize)
 				resolutionOverlayText.append(" [*]");
-			a = transform.map(QPoint(qRound(overlayWidth*0.5f - painter.getFontMetrics().boundingRect(resolutionOverlayText).width()), qRound(-overlayHeight*0.5f - fontSize*scaleFactor)));
+			a = transform.map(QPoint(qRound(overlayWidth*0.5f - painter.getTextBoundingRect(resolutionOverlayText).width()), qRound(-overlayHeight*0.5f - fontSize*scaleFactor)));
 			painter.drawText(a.x(), a.y(), resolutionOverlayText, textRotationAngle);
 		}
 
@@ -2325,7 +2325,7 @@ void Oculars::paintText(const StelCore* core)
 	font.setPixelSize(fontSize);
 	painter.setFont(font);
 	QString widthString = "MMMMMMMMMMMMMMMMMMMMMM";
-	const double insetFromRHS = painter.getFontMetrics().boundingRect(widthString).width();
+	const double insetFromRHS = painter.getTextBoundingRect(widthString).width();
 	StelProjector::StelProjectorParams projectorParams = core->getCurrentStelProjectorParams();
 	int yPositionOffset = qRound(projectorParams.viewportXywh[3]*projectorParams.viewportCenterOffset[1]);
 	const double ppx = projectorParams.devicePixelsPerPixel;

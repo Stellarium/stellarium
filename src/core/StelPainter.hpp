@@ -266,6 +266,11 @@ public:
 	//! Get the font metrics for the current font.
 	QFontMetrics getFontMetrics() const;
 
+	//! Get the bounding rectangle of @p str for the current font, like getFontMetrics().boundingRect(str).
+	//! The result is cached, which makes this much cheaper for labels which are measured in every frame,
+	//! because QFontMetrics::boundingRect() has to shape the text again on every call.
+	QRect getTextBoundingRect(const QString& str) const;
+
 	//! Enable OpenGL blending. By default, blending is disabled.
 	//! The additional parameters specify the blending mode, the default parameters are suitable for
 	//! "normal" blending operations that you want in most cases. Blending will be automatically disabled when
@@ -387,6 +392,7 @@ private:
 
 	// From text-use-opengl-buffer
 	static QCache<QByteArray, struct StringTexture> texCache;
+	static QCache<QByteArray, QRect> textBoundingRectCache;
 	struct StringTexture* getTextTexture(const QString& str, int pixelSize) const;
 
 	//! Struct describing one opengl array
