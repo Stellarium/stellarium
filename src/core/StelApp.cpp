@@ -96,6 +96,7 @@
 #include <QDir>
 #include <QCoreApplication>
 #include <QGuiApplication>
+#include <QApplication>
 #include <QScreen>
 #include <QDateTime>
 #include <QRegularExpression>
@@ -1586,7 +1587,8 @@ void StelApp::setGuiFontSize(int s)
 	{
 		QFont font=QGuiApplication::font();
 		font.setPixelSize(s);
-		QGuiApplication::setFont(font);
+		// QApplication::setFont() also resets platform per-widget-class fonts (see main.cpp)
+		QApplication::setFont(font);
 		StelApp::immediateSave("gui/gui_font_size", s);
 		emit guiFontSizeChanged(s);
 	}
@@ -1619,7 +1621,8 @@ void StelApp::setAppFont(QFont font)
 	#else
 	font.setStyleHint(QFont::AnyStyle, QFont::OpenGLCompatible);
 	#endif
-	QGuiApplication::setFont(font);
+	// QApplication::setFont() also resets platform per-widget-class fonts (see main.cpp)
+	QApplication::setFont(font);
 	emit fontChanged(font);
 }
 

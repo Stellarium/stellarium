@@ -452,10 +452,13 @@ int main(int argc, char **argv)
 
 	// Set the default application font and font size.
 	// Note that style sheet will possibly override this setting.
+	// Use QApplication::setFont() rather than QGuiApplication::setFont(): only the former also resets
+	// the per-widget-class fonts that some platform themes (notably macOS) assign to e.g. QCheckBox,
+	// QLabel and QPushButton, which would otherwise keep the system font and ignore our font size.
 	QString baseFont = confSettings->value("gui/base_font_name", "Noto Sans").toString();
 	QFont tmpFont(baseFont);
 	tmpFont.setPixelSize(confSettings->value("gui/gui_font_size", DEFAULT_FONT_SIZE).toInt());
-	QGuiApplication::setFont(tmpFont);
+	QApplication::setFont(tmpFont);
 
 	if (qApp->property("onetime_fontinfo").toBool())
 	{
