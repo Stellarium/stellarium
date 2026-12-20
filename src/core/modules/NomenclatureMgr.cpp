@@ -376,13 +376,27 @@ QList<StelObjectP> NomenclatureMgr::searchAround(const Vec3d& av, double limitFo
 	const double cosLimFov = cos(limitFov * M_PI/180.);
 	Vec3d equPos;
 
-	for (const auto& nItem : nomenclatureItems)
+	// Only items which NomenclatureItem::getSelectPriority() allows to select: it rejects all of them while the
+	// nomenclature is hidden, and all those of a planet which is too faint or too small in the view. Looking at
+	// the others is wasted time, and there are thousands of them.
+	if (!NomenclatureItem::getFlagLabels())
+		return result;
+	const float fov = core->getProjection(StelCore::FrameJ2000)->getFov();
+	for (const auto& p : nomenclatureItems.uniqueKeys())
 	{
-		equPos = nItem->getJ2000EquatorialPos(core);
-		equPos.normalize();
-		if (equPos.dot(v) >= cosLimFov)
+		const float planetScale = 2.f*static_cast<float>(p->getAngularRadius(core))/fov;
+		if (planetScale <= 0.1f || p->getVMagnitude(core) >= 20.f)
+			continue;
+
+		for (auto i = nomenclatureItems.find(p); i != nomenclatureItems.end() && i.key() == p; ++i)
 		{
-			result.append(qSharedPointerCast<StelObject>(nItem));
+			const NomenclatureItemP& nItem = i.value();
+			equPos = nItem->getJ2000EquatorialPos(core);
+			equPos.normalize();
+			if (equPos.dot(v) >= cosLimFov)
+			{
+				result.append(qSharedPointerCast<StelObject>(nItem));
+			}
 		}
 	}
 	return result;
