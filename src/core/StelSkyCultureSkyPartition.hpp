@@ -135,9 +135,9 @@ class QJsonObject;
 //! It is usually parallel to the ecliptical or equatorial coordinates of date, and splits the ecliptic (or equator)
 //! in @param partitions[0] partitions of equal number of @param partitions[1] subpartitions.
 //!
-class StelSkyCultureSkyPartition
+class StelSkyCultureSkyPartition: QObject
 {
-	Q_GADGET
+	Q_OBJECT
 public:
         StelSkyCultureSkyPartition(const QJsonObject &description);
 	~StelSkyCultureSkyPartition();
@@ -155,7 +155,6 @@ public:
 	//! For Lunar systems, it is usually only STATION or, with partitions, STATION:part
 	//! with @param narration true, create a speech-friendly longer string.
 	QString getLongitudeCoordinate(Vec3d &eqPos, bool narration=false) const;
-
 private:
 	void drawCap(StelPainter &sPainter, const SphericalCap& viewPortSphericalCap, double latDeg) const;
 	void drawMansionCap(StelPainter &sPainter, const SphericalCap& viewPortSphericalCap, double latDeg, double lon1, double lon2) const;
