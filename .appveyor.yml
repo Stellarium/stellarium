@@ -102,6 +102,13 @@ before_build:
   - ps: if($env:PUBLISH_BINARY -eq "true" -and $env:APPVEYOR_REPO_COMMIT_MESSAGE.contains('[signing]')) { $env:SIGNING = 'true' }
   - ps: if($env:SIGNING -eq "true") { $env:USE_EXTRA_EXE = 'false' }
 
+  # This is a "quick cache warmup" that just downloads qt6.12 and cpm stuff to save several minutes. Use it after appveyor fails to build in 90 minutes.
+  - ps: | 
+      if($env:APPVEYOR_REPO_COMMIT_MESSAGE -match '\[cache\]') { 
+        $env:CACHE_ONLY = 'true' 
+        $env:PUBLISH_BINARY = 'false' 
+      }
+
   - ps: if(!(Test-Path $env:DL_CACHE)) { mkdir $env:DL_CACHE | Out-Null }
 
   - ps: |
@@ -128,15 +135,20 @@ before_build:
   - if [%PUBLISH_BINARY%]==[true] cmake -DCMAKE_PREFIX_PATH=c:\%exiv2baseName% -DENABLE_MEDIA=On -DCMAKE_INSTALL_PREFIX=c:\stellarium-package -G "%CMAKE_GENERATOR%" %CMAKE_ARGS% ..
   - if [%PUBLISH_BINARY%]==[false] cmake -DCMAKE_PREFIX_PATH=c:\%exiv2baseName% -DENABLE_MEDIA=On -DENABLE_TESTING=On -DENABLE_NLS=Off -DCMAKE_INSTALL_PREFIX=c:\stellarium-package -G "%CMAKE_GENERATOR%" %CMAKE_ARGS% ..
 
-build:
-  project: c:\stellarium\build\Stellarium.sln
-  parallel: true
-  verbosity: minimal
+# Superseded by build_script below
+#build:
+#  project: c:\stellarium\build\Stellarium.sln
+#  parallel: true
+#  verbosity: minimal
+
+build_script:
+  - if not [%CACHE_ONLY%]==[true] msbuild "c:\stellarium\build\Stellarium.sln" /m /verbosity:minimal /logger:"C:\Program Files\AppVeyor\BuildAgent\Appveyor.MSBuildLogger.dll"
 
 test_script:
-  - ps: if($env:PUBLISH_BINARY -eq "false" -and $env:BUILD_NAME.contains("Win")) { ctest --output-on-failure }
+  - ps: if($env:CACHE_ONLY -ne "true" -and $env:PUBLISH_BINARY -eq "false" -and $env:BUILD_NAME.contains("Win")) { ctest --output-on-failure }
 
 after_test:
+  - if [%CACHE_ONLY%]==[true] exit 0
   - if [%PUBLISH_BINARY%]==[true] cmake --build c:\stellarium\build\ --config %configuration% --target install
   - if [%PUBLISH_BINARY%]==[true] if not exist c:\stellarium-package\qtstuff mkdir c:\stellarium-package\qtstuff
   - if [%DEBUG_WINDEPLOYQT%]==[true] cd c:\stellarium\build\
@@ -176,11 +188,12 @@ after_test:
   - if [%PUBLISH_BINARY%]==[true] for %%i in (*.exe) do appveyor PushArtifact %%i
 
 cache:
-# This is too large.
-#  - C:\Qt\6.12.1 -> .appveyor.yml
-# This might save 20-30 seconds
-  - C:\Users\appveyor\AppData\Local\pip\cache -> .appveyor.yml
-  - C:\dl-cache -> .appveyor.yml
+# A full unpacked Qt6.12 is too large.
+#  - C:\Qt\6.12.1
+# This still saves several minutes of download. A dependency (cache invalidation) is marked with an arrow. Here CPM stuff is void when these CMakeLists are changed.
+# Use a dedicated commit with appended [cache] trigger to 'warm up' (pre-load) the cache so that subsequent commits find it and save time. 
+  - C:\Users\appveyor\AppData\Local\pip\cache
+  - C:\dl-cache
   #- C:\cpm-cache -> CMakeLists.txt, src/external/CMakeLists.txt
   # Until things have settled, do not void the cache here!
   - C:\cpm-cache
