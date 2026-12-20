@@ -52,6 +52,7 @@
 namespace
 {
 static const int TEX_CACHE_LIMIT = 7000000;
+static const int TEXT_BOUNDING_RECT_CACHE_LIMIT = 20000; // number of cached strings
 
 // These raw pointers are never deleted, because the only time their pointees
 // need to be destroyed is when the whole program is exiting, and at this point
@@ -70,6 +71,7 @@ QMutex* StelPainter::globalMutex = new QMutex();
 #endif
 
 QCache<QByteArray, StringTexture> StelPainter::texCache(TEX_CACHE_LIMIT);
+QCache<std::pair<QString, QFont>, QRect> StelPainter::textBoundingRectCache(TEXT_BOUNDING_RECT_CACHE_LIMIT);
 QOpenGLShaderProgram* StelPainter::texturesShaderProgram=Q_NULLPTR;
 QOpenGLShaderProgram* StelPainter::adjustedTexturesShaderProgram=Q_NULLPTR;
 QOpenGLShaderProgram* StelPainter::textShaderProgram=Q_NULLPTR;
@@ -272,6 +274,17 @@ Vec4f StelPainter::getColor() const
 QFontMetrics StelPainter::getFontMetrics() const
 {
 	return QFontMetrics(currentFont);
+}
+
+QRect StelPainter::getTextBoundingRect(const QString& str) const
+{
+	// QFont::key() omits settings such as kerning that can change the bounds.
+	const auto key = std::make_pair(str, currentFont);
+	if (const QRect* cachedRect = textBoundingRectCache.object(key))
+		return *cachedRect;
+	const QRect rect = QFontMetrics(currentFont).boundingRect(str);
+	textBoundingRectCache.insert(key, new QRect(rect));
+	return rect;
 }
 
 void StelPainter::setBlending(bool enableBlending, GLenum blendSrc, GLenum blendDst)
@@ -2700,6 +2713,7 @@ void StelPainter::deinitGLShaders()
 	delete colorfulWideLineShaderProgram;
 	colorfulWideLineShaderProgram = Q_NULLPTR;
 	texCache.clear();
+	textBoundingRectCache.clear();
 }
 
 
