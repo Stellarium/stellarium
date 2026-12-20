@@ -328,6 +328,17 @@ void TestStelSphericalGeometry::testSphericalPolygon()
 	QCOMPARE(bigSquare.getIntersection(smallSquare)->getArea(), smallSquare.getArea());
 	QCOMPARE(bigSquare.getSubtraction(smallSquare)->getArea(), bigSquare.getArea()-smallSquare.getArea());
 
+	// Two convex polygons which don't intersect, although their bounding caps do
+	auto direction = [](double lngDeg, double latDeg) {Vec3d v; StelUtils::spheToRect(lngDeg*M_PI/180., latDeg*M_PI/180., v); return v;};
+	const SphericalConvexPolygon triangle(QVector<Vec3d>({direction(60., -30.), direction(20., -30.), direction(20., 2.)}));
+	const SphericalConvexPolygon tinyTriangle(QVector<Vec3d>({direction(49.35, -42.30), direction(49.15, -42.30), direction(49.25, -42.15)}));
+	QVERIFY(triangle.getArea()>0.);
+	QVERIFY(tinyTriangle.getArea()>0.);
+	QVERIFY(triangle.getBoundingCap().intersects(tinyTriangle.getBoundingCap()));
+	QVERIFY(!triangle.intersects(tinyTriangle));
+	QCOMPARE(triangle.getIntersection(tinyTriangle)->getArea(), 0.);
+	QCOMPARE(tinyTriangle.getIntersection(triangle)->getArea(), 0.);
+
 	// Point contain methods
 	Vec3d v0, v1;
 	StelUtils::spheToRect(0.00000, 0.00000, v0);

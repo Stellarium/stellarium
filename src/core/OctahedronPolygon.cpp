@@ -722,7 +722,10 @@ QString OctahedronPolygon::toJson() const
 void OctahedronPolygon::inPlaceIntersection(const OctahedronPolygon& mpoly)
 {
 	if (!intersectsBoundingCap(capN, capD, mpoly.capN, mpoly.capD))
+	{
+		*this = getEmptyOctahedronPolygon();
 		return;
+	}
 	append(mpoly);
 	tesselate(WindingAbsGeqTwo);
 	//tesselate(WindingPositive);
