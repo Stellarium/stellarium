@@ -64,7 +64,7 @@ WcsResult PlateSolver::parseWcsText(const QString& wcsText)
 	WcsResult result;
 	result.valid = false;
 
-	QRegularExpression regex(R"((CRPIX1|CRPIX2|CRVAL1|CRVAL2|CD1_1|CD1_2|CD2_1|CD2_2|IMAGEW|IMAGEH)\s*=\s*(-?\d+(\.\d+)?([eE][-+]?\d+)?))");
+	static const QRegularExpression regex(R"((CRPIX1|CRPIX2|CRVAL1|CRVAL2|CD1_1|CD1_2|CD2_1|CD2_2|IMAGEW|IMAGEH)\s*=\s*(-?\d+(\.\d+)?([eE][-+]?\d+)?))");
 	QStringList lines;
 	for (int i = 0; i < wcsText.length(); i += 80)
 		lines.append(wcsText.mid(i, 80));

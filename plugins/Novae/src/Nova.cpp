@@ -114,7 +114,7 @@ QString Nova::getNameI18n() const
 {
 	const StelTranslator& trans = StelApp::getInstance().getLocaleMgr().getSkyTranslator();
 	// Parse the nova name to get parts to translation
-	QRegularExpression nn("^Nova\\s+(\\w+|\\w+\\s+\\w+)\\s+(\\d+|\\d+\\s+#\\d+)$");
+	static const QRegularExpression nn("^Nova\\s+(\\w+|\\w+\\s+\\w+)\\s+(\\d+|\\d+\\s+#\\d+)$");
 	QRegularExpressionMatch nnMatch=nn.match(novaName);
 	QString nameI18n = novaName;
 	if (nnMatch.hasMatch())

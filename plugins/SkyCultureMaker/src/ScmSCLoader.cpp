@@ -330,7 +330,7 @@ bool ScmSCLoader::parseDescriptionMd(const QDir &dir, scm::ScmSkyCulture *sc, QS
 	QString name;
 
 	// scans for markdown headings with depth 1-6
-	static QRegularExpression headingRe("^(#{1,6})\\s+(.+)$");
+	static const QRegularExpression headingRe("^(#{1,6})\\s+(.+)$");
 
 	for (const QString &rawLine : text.split('\n'))
 	{

@@ -51,8 +51,8 @@ struct ConstellationLine
 	 */
 	static QString getFormattedStarId(QString starId)
 	{
-		QRegularExpression hipExpression(R"(HIP\s+(\d+))");
-		QRegularExpression gaiaExpression(R"(Gaia DR3\s+(\d+))");
+		static const QRegularExpression hipExpression(R"(HIP\s+(\d+))");
+		static const QRegularExpression gaiaExpression(R"(Gaia DR3\s+(\d+))");
 
 		QRegularExpressionMatch hipMatch = hipExpression.match(starId);
 		if (hipMatch.hasMatch())

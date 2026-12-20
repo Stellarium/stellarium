@@ -92,7 +92,7 @@ void ScmConstellationImageAnchor::setStarHip(StarId hip)
 
 bool ScmConstellationImageAnchor::trySetStarHip(const QString &id)
 {
-	QRegularExpression hipExpression(R"(HIP\s+(\d+))");
+	static const QRegularExpression hipExpression(R"(HIP\s+(\d+))");
 
 	QRegularExpressionMatch hipMatch = hipExpression.match(id);
 	if (hipMatch.hasMatch())

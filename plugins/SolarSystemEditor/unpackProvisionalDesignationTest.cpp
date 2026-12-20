@@ -78,7 +78,7 @@ int TestClass::unpackAlphanumericNumber (QChar prefix, int lastDigit)
 
 QString TestClass::unpackMinorPlanetProvisionalDesignation (QString packedDesignation, bool returnHTML)
 {
-	QRegularExpression packedFormat("^([IJK])(\\d\\d)([A-Z])([\\dA-Za-z])(\\d)([A-Z])$");
+	static const QRegularExpression packedFormat("^([IJK])(\\d\\d)([A-Z])([\\dA-Za-z])(\\d)([A-Z])$");
 	QRegularExpressionMatch match;
 	if (packedDesignation.indexOf(packedFormat, 0, &match) != 0)
 	{
@@ -114,7 +114,7 @@ QString TestClass::unpackMinorPlanetProvisionalDesignation (QString packedDesign
 
 QString TestClass::unpackCometProvisionalDesignation(QString packedDesignation)
 {
-	QRegularExpression packedFormat("^([IJK])(\\d\\d)([A-Z])([\\dA-Z])(\\d)([0a-z])$");
+	static const QRegularExpression packedFormat("^([IJK])(\\d\\d)([A-Z])([\\dA-Z])(\\d)([0a-z])$");
 	QRegularExpressionMatch match;
 	if (packedDesignation.indexOf(packedFormat, 0, &match) != 0)
 	{

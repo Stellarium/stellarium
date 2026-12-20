@@ -71,7 +71,7 @@ OcularDialog::OcularDialog(Oculars* pluginPtr,
 			     lensModel,
 			     lensModel->propertyMap());
 
-	QRegularExpression nameExp("^\\S.*");
+	static const QRegularExpression nameExp("^\\S.*");
 	validatorName = new QRegularExpressionValidator(nameExp, this);
 }
 
