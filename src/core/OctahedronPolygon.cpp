@@ -26,11 +26,6 @@
 
 #include <deque>
 
-// Note on changes inflicted by Qt6:
-
-// Apparently the combination of QVector and QList in Qt6 causes issues in getUnion and getIntersection methods. These are currently (2022) not used.
-// We keep them available for the sake of future developers who may be interested in the functions, but will have to debug them first.
-
 // Here are a few defines which may help in debugging. They control verbose data dumps.
 //#define DUMP_OCT_SUBS 1
 //#define DUMP_OCT_SUBS_REV 1
