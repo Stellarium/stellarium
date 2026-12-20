@@ -44,3 +44,5 @@ DonateText=Wenn Ihnen Stellarium gefällt, unterstützen Sie bitte die weitere Ent
 DonateYes=Gerne, jetzt spenden
 DonateNo=Nein, diesmal nicht
 DonateURL=https://opencollective.com/stellarium/donate
+; Note: This will be a file name (Start menu group), so no characters that are illegal in file names (: ? * " < > | / \)
+DonationsLink=Spende für Stellarium

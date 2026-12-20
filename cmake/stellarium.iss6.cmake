@@ -62,6 +62,10 @@ Name: desktopicon; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm
 ; An option to start Stellarium after setup has finished
 Filename: "{app}\stellarium.exe"; Description: "{cm:LaunchProgram,Stellarium}"; Flags: postinstall nowait skipifsilent unchecked
 
+[INI]
+; Internet shortcut to the language-specific donation page
+Filename: "{app}\donate.url"; Section: "InternetShortcut"; Key: "URL"; String: "{cm:DonateURL}"
+
 [InstallDelete]
 ;The old log file in all cases
 Type: files; Name: "{userappdata}\Stellarium\log.txt"
@@ -71,6 +75,7 @@ Type: files; Name: "{userappdata}\Stellarium\log.txt"
 ; Type: filesandordirs; Name: "{localappdata}\stellarium\stellarium"; Tasks: removecache
 
 [UninstallDelete]
+Type: files; Name: "{app}\donate.url"
 
 [Icons]
 ; Programs
@@ -93,6 +98,7 @@ Name: "{group}\{cm:ChangeLog}"; Filename: "{app}\ChangeLog.txt"
 @ISS_GUIDE@
 Name: "{group}\{cm:ProgramOnTheWeb,Stellarium}"; Filename: "{app}\stellarium.url"; IconFilename: "{app}\data\stellarium.ico"
 Name: "{group}\{cm:DevelopersDocsOnTheWeb}"; Filename: "{app}\stellarium-devdocs.url"; IconFilename: "{app}\data\stellarium.ico"
+Name: "{group}\{cm:DonationsLink}"; Filename: "{app}\donate.url"; IconFilename: "{app}\data\stellarium.ico"
 ; Uninstaller
 Name: "{group}\{cm:UninstallProgram,Stellarium}"; Filename: "{uninstallexe}"
 ; Common desktop
