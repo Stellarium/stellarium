@@ -167,6 +167,13 @@ void TestConversions::testRadToHMSStrAdapt()
 	data << M_PI/36		<< "0h20m";
 	data << 7*M_PI/8	<< "10h30m";
 	data << 2*M_PI/5	<< "4h48m";
+	// seconds that round up to 60.0s carry into the minutes and hours
+	data << 59.96/43200*M_PI	<< "0h1m";
+	data << (5*3600+7*60+59.97)/43200*M_PI	<< "5h8m";
+	data << (23*3600+59*60+59.97)/43200*M_PI	<< "0h";
+	data << (5*3600+7*60+12.34)/43200*M_PI	<< "5h7m12.3s";
+	data << (5*3600+7*60+12.249)/43200*M_PI	<< "5h7m12.2s";
+	data << (2*60+5.)/43200*M_PI	<< "0h2m5s";
 
 	while (data.count()>=2)
 	{
@@ -247,12 +254,15 @@ void TestConversions::testRadToDMSStrAdapt()
 	data << 61*M_PI/360		<< "+30°30'"		<< false;
 	data << M_PI/648000		<< "+0°0'1\""		<< false;
 	data << 1213*M_PI/2400		<< "+90°58'30\""	<< false;
-	data << 39599*M_PI/648000	<< "+10°59'59.00\""	<< false;
+	data << 39599*M_PI/648000	<< "+10°59'59\""	<< false;
 	data << -M_PI/36		<< "-5°"		<< false;
 	data << -7*M_PI/8		<< "-157°30'"		<< false;
 	data << -2*M_PI/5		<< "-72°"		<< false;
 	data << -M_PI			<< "-180°"		<< false;
-	data << -10*M_PI/648		<< "-2°46'40.00\""	<< false;
+	data << -10*M_PI/648		<< "-2°46'40\""	<< false;
+	data << (36000+59.95)/648000*M_PI	<< "+10°0'59.95\""	<< false;
+	data << (36000+59.92)/648000*M_PI	<< "+10°0'59.92\""	<< false;
+	data << (36000+4.01)/648000*M_PI	<< "+10°0'04.01\""	<< false;
 
 	data << 0.			<< "+0d"		<< true;
 	data << M_PI/6			<< "+30d"		<< true;
@@ -267,12 +277,15 @@ void TestConversions::testRadToDMSStrAdapt()
 	data << 61*M_PI/360		<< "+30d30'"		<< true;
 	data << M_PI/648000		<< "+0d0'1\""		<< true;
 	data << 1213*M_PI/2400		<< "+90d58'30\""	<< true;
-	data << 39599*M_PI/648000	<< "+10d59'59.00\""	<< true;
+	data << 39599*M_PI/648000	<< "+10d59'59\""	<< true;
 	data << -M_PI/36		<< "-5d"		<< true;
 	data << -7*M_PI/8		<< "-157d30'"		<< true;
 	data << -2*M_PI/5		<< "-72d"		<< true;
 	data << -M_PI			<< "-180d"		<< true;
-	data << -10*M_PI/648		<< "-2d46'40.00\""	<< true;
+	data << -10*M_PI/648		<< "-2d46'40\""	<< true;
+	data << (36000+59.95)/648000*M_PI	<< "+10d0'59.95\""	<< true;
+	data << (36000+59.92)/648000*M_PI	<< "+10d0'59.92\""	<< true;
+	data << (36000+4.01)/648000*M_PI	<< "+10d0'04.01\""	<< true;
 
 	while (data.count()>=3)
 	{
