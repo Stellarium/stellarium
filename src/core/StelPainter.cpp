@@ -47,8 +47,6 @@
 #include <QStringView>
 #include <QVector>
 
-#include <cstring>
-#include <initializer_list>
 #include <vector>
 
 namespace
@@ -63,35 +61,8 @@ QOpenGLVertexArrayObject* vao;
 QOpenGLBuffer* verticesVBO;
 QOpenGLBuffer* indicesVBO;
 
-// CPU-side staging memory for uploadToVerticesVBO(), kept between calls to avoid reallocations.
+// CPU-side staging memory for StelOpenGL::uploadToArrayBuffer()
 std::vector<char> verticesStagingBuffer;
-
-struct VertexAttribData
-{
-	const void* data;
-	size_t size; // in bytes
-};
-
-// Upload the given attribute arrays, one after another, into verticesVBO using a single glBufferData() call.
-// The caller binds verticesVBO beforehand. Supplying the whole content in one glBufferData() lets the driver orphan
-// the storage still in use by previous draw calls of this frame. Allocating an empty buffer and then filling it with
-// glBufferSubData() instead makes some drivers (notably Apple's OpenGL implementation on top of Metal) flush and
-// submit the pending command buffer on every call, which is very slow when thousands of small draws use this VBO.
-void uploadToVerticesVBO(std::initializer_list<VertexAttribData> attribs)
-{
-	size_t totalSize = 0;
-	for (const auto& attrib : attribs)
-		totalSize += attrib.size;
-	if (verticesStagingBuffer.size() < totalSize)
-		verticesStagingBuffer.resize(totalSize);
-	char* dst = verticesStagingBuffer.data();
-	for (const auto& attrib : attribs)
-	{
-		std::memcpy(dst, attrib.data, attrib.size);
-		dst += attrib.size;
-	}
-	verticesVBO->allocate(verticesStagingBuffer.data(), static_cast<int>(totalSize));
-}
 }
 
 #ifndef NDEBUG
@@ -917,10 +888,11 @@ void StelPainter::drawText(float x, float y, const QString& str, float angleDeg,
 		auto& pr = *textShaderProgram;
 		pr.bind();
 
-		const auto vertexDataSize = vertexArray.vertexSizeInBytes()*vertexCount;
+		const GLsizeiptr vertexDataSize = vertexArray.vertexSizeInBytes()*vertexCount;
 		const auto texCoordDataOffset = vertexDataSize;
-		const auto texCoordDataSize = texCoordArray.vertexSizeInBytes()*vertexCount;
-		uploadToVerticesVBO({{vertexArray.pointer, vertexDataSize}, {texCoordArray.pointer, texCoordDataSize}});
+		const GLsizeiptr texCoordDataSize = texCoordArray.vertexSizeInBytes()*vertexCount;
+		StelOpenGL::uploadToArrayBuffer(this, verticesStagingBuffer,
+		                                {{vertexArray.pointer, vertexDataSize}, {texCoordArray.pointer, texCoordDataSize}});
 
 		pr.setAttributeBuffer(textShaderVars.vertex, vertexArray.type, 0, vertexArray.size);
 		pr.enableAttributeArray(textShaderVars.vertex);
@@ -3016,10 +2988,11 @@ void StelPainter::drawFromArray(DrawingMode mode, int count, int offset, bool do
 		const TexturesShaderVars& shaderVars = useAdjustedTextureShader ? adjustedTexturesShaderVars : texturesShaderVars;
 		pr->bind();
 
-		const auto vertexDataSize = projectedVertexArray.vertexSizeInBytes()*numberOfVerticesToCopy;
+		const GLsizeiptr vertexDataSize = projectedVertexArray.vertexSizeInBytes()*numberOfVerticesToCopy;
 		const auto texCoordDataOffset = vertexDataSize;
-		const auto texCoordDataSize = texCoordArray.vertexSizeInBytes()*numberOfVerticesToCopy;
-		uploadToVerticesVBO({{projectedVertexArray.pointer, vertexDataSize}, {texCoordArray.pointer, texCoordDataSize}});
+		const GLsizeiptr texCoordDataSize = texCoordArray.vertexSizeInBytes()*numberOfVerticesToCopy;
+		StelOpenGL::uploadToArrayBuffer(this, verticesStagingBuffer,
+		                                {{projectedVertexArray.pointer, vertexDataSize}, {texCoordArray.pointer, texCoordDataSize}});
 
 		pr->setAttributeBuffer(shaderVars.vertex, projectedVertexArray.type, 0, projectedVertexArray.size);
 		pr->enableAttributeArray(shaderVars.vertex);
@@ -3044,13 +3017,14 @@ void StelPainter::drawFromArray(DrawingMode mode, int count, int offset, bool do
 		pr = texturesColorShaderProgram;
 		pr->bind();
 
-		const auto vertexDataSize = projectedVertexArray.vertexSizeInBytes()*numberOfVerticesToCopy;
+		const GLsizeiptr vertexDataSize = projectedVertexArray.vertexSizeInBytes()*numberOfVerticesToCopy;
 		const auto texCoordDataOffset = vertexDataSize;
-		const auto texCoordDataSize = texCoordArray.vertexSizeInBytes()*numberOfVerticesToCopy;
+		const GLsizeiptr texCoordDataSize = texCoordArray.vertexSizeInBytes()*numberOfVerticesToCopy;
 		const auto colorDataOffset = vertexDataSize + texCoordDataSize;
-		const auto colorDataSize = colorArray.vertexSizeInBytes()*numberOfVerticesToCopy;
-		uploadToVerticesVBO({{projectedVertexArray.pointer, vertexDataSize}, {texCoordArray.pointer, texCoordDataSize},
-		                     {colorArray.pointer, colorDataSize}});
+		const GLsizeiptr colorDataSize = colorArray.vertexSizeInBytes()*numberOfVerticesToCopy;
+		StelOpenGL::uploadToArrayBuffer(this, verticesStagingBuffer,
+		                                {{projectedVertexArray.pointer, vertexDataSize}, {texCoordArray.pointer, texCoordDataSize},
+		                                 {colorArray.pointer, colorDataSize}});
 
 		pr->setAttributeBuffer(texturesColorShaderVars.vertex, projectedVertexArray.type, 0, projectedVertexArray.size);
 		pr->enableAttributeArray(texturesColorShaderVars.vertex);
@@ -3074,10 +3048,11 @@ void StelPainter::drawFromArray(DrawingMode mode, int count, int offset, bool do
 		pr = coreProfileWideLineMode ? colorfulWideLineShaderProgram : colorShaderProgram;
 		pr->bind();
 
-		const auto vertexDataSize = projectedVertexArray.vertexSizeInBytes()*numberOfVerticesToCopy;
+		const GLsizeiptr vertexDataSize = projectedVertexArray.vertexSizeInBytes()*numberOfVerticesToCopy;
 		const auto colorDataOffset = vertexDataSize;
-		const auto colorDataSize = colorArray.vertexSizeInBytes()*numberOfVerticesToCopy;
-		uploadToVerticesVBO({{projectedVertexArray.pointer, vertexDataSize}, {colorArray.pointer, colorDataSize}});
+		const GLsizeiptr colorDataSize = colorArray.vertexSizeInBytes()*numberOfVerticesToCopy;
+		StelOpenGL::uploadToArrayBuffer(this, verticesStagingBuffer,
+		                                {{projectedVertexArray.pointer, vertexDataSize}, {colorArray.pointer, colorDataSize}});
 
 		if(coreProfileWideLineMode)
 		{

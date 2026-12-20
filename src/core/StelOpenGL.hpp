@@ -24,6 +24,9 @@
 #include <QByteArray>
 #include <QOpenGLFunctions>
 
+#include <initializer_list>
+#include <vector>
+
 #ifndef QT_NO_DEBUG
 # define GL(line) do { \
 	/*for debugging, we make sure we use our main context*/\
@@ -79,6 +82,17 @@ namespace StelOpenGL
 	QByteArray globalShaderPrefix(ShaderType);
 	//! Returns high-graphics OpenGL functions, for use in non-ANGLE/CompatProfile/etc. modes.
 	HighGraphicsFunctions* highGraphicsFunctions();
+
+	//! An array of @c size bytes, for uploadToArrayBuffer().
+	struct BufferPart
+	{
+		const void* data;
+		GLsizeiptr size;
+	};
+	//! Fill the bound GL_ARRAY_BUFFER with the parts, one after another, with a single glBufferData() (stream draw).
+	//! They are copied into @p staging first, which the caller keeps between calls to avoid reallocations.
+	//! Don't use glBufferSubData() instead: Apple's OpenGL on Metal then flushes the command buffer each time.
+	void uploadToArrayBuffer(QOpenGLFunctions* gl, std::vector<char>& staging, std::initializer_list<BufferPart> parts);
 }
 
 // This is still needed for the ARM platform (armhf)

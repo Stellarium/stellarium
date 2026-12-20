@@ -55,8 +55,6 @@
 
 #include <limits>
 #include <vector>
-#include <initializer_list>
-#include <cstring>
 #include <QByteArray>
 #include <QFile>
 #include <QTextStream>
@@ -81,31 +79,8 @@
 
 namespace
 {
-struct BufferPart
-{
-	const void* data;
-	GLsizeiptr size; // in bytes
-};
-
-// Fill the bound GL_ARRAY_BUFFER with the given arrays, one after another, using a single glBufferData() call.
-// Allocating the buffer and then filling it with glBufferSubData() makes some drivers (notably Apple's OpenGL
-// implementation on top of Metal) flush and submit the pending command buffer for every call.
-void uploadToArrayBuffer(QOpenGLFunctions* gl, std::initializer_list<BufferPart> parts)
-{
-	static std::vector<char> staging;
-	GLsizeiptr totalSize = 0;
-	for (const auto& part : parts)
-		totalSize += part.size;
-	if (staging.size() < static_cast<size_t>(totalSize))
-		staging.resize(static_cast<size_t>(totalSize));
-	char* dst = staging.data();
-	for (const auto& part : parts)
-	{
-		std::memcpy(dst, part.data, static_cast<size_t>(part.size));
-		dst += part.size;
-	}
-	gl->glBufferData(GL_ARRAY_BUFFER, totalSize, staging.data(), GL_STREAM_DRAW);
-}
+// CPU-side staging memory for StelOpenGL::uploadToArrayBuffer()
+std::vector<char> vertexStagingBuffer;
 }
 
 const QString Planet::PLANET_TYPE = QStringLiteral("Planet");
@@ -5366,8 +5341,9 @@ void Planet::drawSphere(const StelPainterLight& light, StelPainter* painter, flo
 	const auto indicesOffset = texCoordsOffset + texCoordsSize;
 	const auto indicesSize = model.indiceArr.size() * GLsizeiptr(sizeof model.indiceArr[0]);
 
-	uploadToArrayBuffer(gl, {{projectedVertexArr.constData(), projectedVertArrSize}, {model.vertexArr.constData(), modelVertArrSize},
-	                          {model.texCoordArr.constData(), texCoordsSize}, {model.indiceArr.constData(), indicesSize}});
+	StelOpenGL::uploadToArrayBuffer(gl, vertexStagingBuffer,
+	                                {{projectedVertexArr.constData(), projectedVertArrSize}, {model.vertexArr.constData(), modelVertArrSize},
+	                                 {model.texCoordArr.constData(), texCoordsSize}, {model.indiceArr.constData(), indicesSize}});
 
 	GL(shader->setAttributeBuffer(shaderVars->vertex, GL_FLOAT, 0, 3));
 	GL(shader->enableAttributeArray(shaderVars->vertex));
@@ -5455,8 +5431,9 @@ void Planet::drawSphere(const StelPainterLight& light, StelPainter* painter, flo
 		const auto indicesOffset = texCoordsOffset + texCoordsSize;
 		const auto indicesSize = ringModel.indiceArr.size() * GLsizeiptr(sizeof ringModel.indiceArr[0]);
 
-		uploadToArrayBuffer(gl, {{projectedVertexArr.constData(), projectedVertArrSize}, {ringModel.vertexArr.constData(), modelVertArrSize},
-		                          {ringModel.texCoordArr.constData(), texCoordsSize}, {ringModel.indiceArr.constData(), indicesSize}});
+		StelOpenGL::uploadToArrayBuffer(gl, vertexStagingBuffer,
+		                                {{projectedVertexArr.constData(), projectedVertArrSize}, {ringModel.vertexArr.constData(), modelVertArrSize},
+		                                 {ringModel.texCoordArr.constData(), texCoordsSize}, {ringModel.indiceArr.constData(), indicesSize}});
 
 		GL(shader->setAttributeBuffer(shaderVars->vertex, GL_FLOAT, 0, 3));
 		GL(shader->enableAttributeArray(shaderVars->vertex));
@@ -5590,8 +5567,9 @@ void Planet::drawSurvey(const StelPainterLight& light, StelCore* core, StelPaint
 		const auto indicesOffset = texCoordsOffset + texCoordsSize;
 		const auto indicesSize = indices.size() * GLsizeiptr(sizeof indices[0]);
 
-		uploadToArrayBuffer(gl, {{projectedVertsArray.constData(), projectedVertArrSize}, {vertsArray.constData(), modelVertArrSize},
-		                          {tex.constData(), texCoordsSize}, {indices.constData(), indicesSize}});
+		StelOpenGL::uploadToArrayBuffer(gl, vertexStagingBuffer,
+		                                {{projectedVertsArray.constData(), projectedVertArrSize}, {vertsArray.constData(), modelVertArrSize},
+		                                 {tex.constData(), texCoordsSize}, {indices.constData(), indicesSize}});
 
 		GL(shader->setAttributeBuffer(shaderVars->vertex, GL_FLOAT, 0, 3));
 		GL(shader->enableAttributeArray(shaderVars->vertex));

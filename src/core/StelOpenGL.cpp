@@ -19,6 +19,8 @@
 #include "StelOpenGL.hpp"
 #include <QDebug>
 #include "StelMainView.hpp"
+
+#include <cstring>
 #if !QT_CONFIG(opengles2)
 # include <QOpenGLFunctions_3_3_Core>
 #endif
@@ -149,4 +151,21 @@ auto StelOpenGL::highGraphicsFunctions() -> HighGraphicsFunctions*
 #else
 	return QOpenGLContext::currentContext()->extraFunctions();
 #endif
+}
+
+void StelOpenGL::uploadToArrayBuffer(QOpenGLFunctions* gl, std::vector<char>& staging,
+                                     std::initializer_list<BufferPart> parts)
+{
+	GLsizeiptr totalSize = 0;
+	for (const auto& part : parts)
+		totalSize += part.size;
+	if (staging.size() < static_cast<size_t>(totalSize))
+		staging.resize(static_cast<size_t>(totalSize));
+	char* dst = staging.data();
+	for (const auto& part : parts)
+	{
+		std::memcpy(dst, part.data, static_cast<size_t>(part.size));
+		dst += part.size;
+	}
+	gl->glBufferData(GL_ARRAY_BUFFER, totalSize, staging.data(), GL_STREAM_DRAW);
 }
