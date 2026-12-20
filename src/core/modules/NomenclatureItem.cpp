@@ -498,8 +498,9 @@ void NomenclatureItem::draw(StelCore* core, StelPainter *painter, const float fo
 	// Most items are small craters, too small to be drawn (scale test below) unless zoomed in on them. The item can't
 	// be closer than the near surface of its planet: if it is too small even from there, skip it before computing
 	// its position. (The tiny margin covers rounding in the computed position.)
+	// Not while forceItems is set: then every item must update its cached position, as it won't when time is frozen.
 	const double minDistance = (equPos.norm() - planet->getEquatorialRadius()*planet->getSphereScale()) * (1.-1e-6);
-	if (minDistance > 0.)
+	if (!forceItems && minDistance > 0.)
 	{
 		const double maxAngularRadius = std::atan2(0.5*size*planet->getSphereScale()/AU, minDistance) * M_180_PI;
 		if (static_cast<float>(2.*maxAngularRadius)/fov <= 0.04f)
