@@ -674,7 +674,7 @@ double getDecAngle(const QString& str)
 				  );
 
 	#if (QT_VERSION >= QT_VERSION_CHECK(5, 12, 0))
-	QRegularExpression rex(QRegularExpression::anchoredPattern(reStr), QRegularExpression::CaseInsensitiveOption);
+	static const QRegularExpression rex(QRegularExpression::anchoredPattern(reStr), QRegularExpression::CaseInsensitiveOption);
 	QRegularExpressionMatch match=rex.match(str);
 	if( match.hasMatch() )
 	{
