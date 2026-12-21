@@ -1,4 +1,4 @@
-; *** Inno Setup version 5.5.3+ English messages for Stellarium ***
+﻿; *** Inno Setup version 5.5.3+ English messages for Stellarium ***
 ;
 ; Note: When translating this text, do not add periods (.) to the end of
 ; messages that didn't have them already, because on those messages Inno
@@ -6,12 +6,12 @@
 ; two periods being displayed).
 
 [LangOptions]
-LanguageName=Catal<00E0>
+LanguageName=Català
 LanguageID=$0403
 LanguageCodePage=1252
 
 [Messages]
-ClickFinish=Trieu un dels botons de sota per sortir de l'instal·lació.
+ClickFinish=Trieu un dels botons de sota per sortir de l'instalació.
 
 [CustomMessages]
 ForAllUsers=Per tots els usuaris
