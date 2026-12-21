@@ -66,7 +66,7 @@ QMutex* StelPainter::globalMutex = new QMutex();
 #endif
 
 QCache<QByteArray, StringTexture> StelPainter::texCache(TEX_CACHE_LIMIT);
-QCache<QByteArray, QRect> StelPainter::textBoundingRectCache(TEXT_BOUNDING_RECT_CACHE_LIMIT);
+QCache<QPair<QString, QFont>, QRect> StelPainter::textBoundingRectCache(TEXT_BOUNDING_RECT_CACHE_LIMIT);
 QOpenGLShaderProgram* StelPainter::texturesShaderProgram=Q_NULLPTR;
 QOpenGLShaderProgram* StelPainter::adjustedTexturesShaderProgram=Q_NULLPTR;
 QOpenGLShaderProgram* StelPainter::textShaderProgram=Q_NULLPTR;
@@ -273,7 +273,8 @@ QFontMetrics StelPainter::getFontMetrics() const
 
 QRect StelPainter::getTextBoundingRect(const QString& str) const
 {
-	const QByteArray key = str.toUtf8() + '\0' + currentFont.key().toUtf8();
+	// QFont::key() omits settings such as kerning that can change the bounds.
+	const auto key = qMakePair(str, currentFont);
 	if (const QRect* cachedRect = textBoundingRectCache.object(key))
 		return *cachedRect;
 	const QRect rect = QFontMetrics(currentFont).boundingRect(str);
@@ -2710,6 +2711,7 @@ void StelPainter::deinitGLShaders()
 	delete colorfulWideLineShaderProgram;
 	colorfulWideLineShaderProgram = Q_NULLPTR;
 	texCache.clear();
+	textBoundingRectCache.clear();
 }
 
 

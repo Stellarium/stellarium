@@ -30,6 +30,7 @@
 #include <QString>
 #include <QVarLengthArray>
 #include <QFontMetrics>
+#include <QPair>
 
 class QOpenGLBuffer;
 class QOpenGLShaderProgram;
@@ -392,7 +393,7 @@ private:
 
 	// From text-use-opengl-buffer
 	static QCache<QByteArray, struct StringTexture> texCache;
-	static QCache<QByteArray, QRect> textBoundingRectCache;
+	static QCache<QPair<QString, QFont>, QRect> textBoundingRectCache;
 	struct StringTexture* getTextTexture(const QString& str, int pixelSize) const;
 
 	//! Struct describing one opengl array
