@@ -127,7 +127,7 @@ msgstr "-ingen-"
 
 #: plugins/RemoteControl/webroot/js/plugins/scenery3d.js:28
 msgid "(Currently loading: %1)"
-msgstr "(Aktuell laddning: %1)"
+msgstr "(Läser in: %1)"
 
 #: plugins/RemoteControl/webroot/js/plugins/scenery3d.js:71
 msgid "Could not retrieve Scenery3d list"
@@ -136,7 +136,7 @@ msgstr "Det gick inte att hämta Scenery3d-listan"
 #: plugins/RemoteControl/webroot/js/ui/actions.js:170 index.html:1746
 #: tablet7in.html:2007
 msgid "Search actions..."
-msgstr "Sök händelser..."
+msgstr "Sök åtgärder…"
 
 #: plugins/RemoteControl/webroot/js/ui/actions.js:217
 #: plugins/RemoteControl/webroot/js/ui/actions.js:257
@@ -1108,7 +1108,7 @@ msgstr "HIP-nummer"
 
 #: index.html:7 tablet7in.html:7
 msgid "Stellarium remote control plugin"
-msgstr "Stellariums fjärrstyrningsinsticksmodul"
+msgstr "Stellariums insticksmodul för fjärrstyrning"
 
 #: index.html:103 tablet7in.html:103
 msgid "Please wait, loading"
@@ -1116,7 +1116,7 @@ msgstr "Vänta, läser in"
 
 #: index.html:112 tablet7in.html:112
 msgid "Stellarium remote control"
-msgstr "Stellarium fjärrkontroll"
+msgstr "Fjärrstyrning av Stellarium"
 
 #: index.html:116 tablet7in.html:116
 msgid "Main controls"
@@ -1136,7 +1136,7 @@ msgstr "Åtgärder och skript"
 
 #: index.html:127 tablet7in.html:132
 msgid "Gamepad Controller"
-msgstr "Gamepad-kontroll"
+msgstr "Spelkontroll"
 
 #: index.html:166
 msgid "Pause"
@@ -1191,7 +1191,7 @@ msgstr "Hastighet:"
 
 #: index.html:226 tablet7in.html:188
 msgid "View towards horizon at Azimuth"
-msgstr "Vy mot horisonten vid Azimut"
+msgstr "Vy mot horisonten vid azimut"
 
 #: index.html:245 tablet7in.html:210
 msgid "Vertical View offset"
@@ -1323,7 +1323,7 @@ msgstr "Bortle-klass:"
 
 #: index.html:475 tablet7in.html:545
 msgid "Extinction Coefficient:"
-msgstr "Absorptionskoefficient:"
+msgstr "Extinktionskoefficient:"
 
 #: index.html:476 tablet7in.html:546
 msgid "Only extinction/refraction, no blue skylight"
@@ -1487,7 +1487,7 @@ msgstr ""
 
 #: index.html:859 tablet7in.html:1079
 msgid "Label constellations with font size"
-msgstr "Märk konstellationer med teckenstorlek"
+msgstr "Märk stjärnbilder med teckenstorlek"
 
 #: index.html:871 index.html:899 index.html:927 index.html:957 index.html:982
 #: index.html:1010 index.html:1038 index.html:1068 index.html:1096
@@ -1592,8 +1592,8 @@ msgid ""
 "Each row is interactive — click to select and navigate to the object in "
 "Stellarium."
 msgstr ""
-"Varje rad är interaktiv — klicka för att selektera och navigera till "
-"objektet i Stellarium."
+"Varje rad är interaktiv – klicka för att markera objektet och gå till det i "
+"Stellarium."
 
 #: index.html:1191 tablet7in.html:1455
 msgid "Select Sky Culture"
@@ -1615,8 +1615,8 @@ msgstr "Anmärkningsvärda stjärnor och objekt"
 msgid ""
 "Search constellations... (click row to isolate at 60° FOV) | ESC to reset"
 msgstr ""
-"Välj stjärnbilder... (klicka på en rad för att isolera vid 60° synfält) | "
-"ESC återställer"
+"Sök stjärnbilder… (klicka på en rad för att isolera vid 60° synfält) | Esc "
+"återställer"
 
 #: index.html:1249 tablet7in.html:1513
 msgid ""
@@ -1649,7 +1649,7 @@ msgstr "Stjärn-ID:n"
 #: index.html:1273 tablet7in.html:1537
 msgid "Search asterisms... (click row to center at 30° FOV) | ESC to reset"
 msgstr ""
-"Välj asterismer... (klicka på en rad för att isolera vid 30° synfält) | ESC "
+"Sök asterismer… (klicka på en rad för att centrera vid 30° synfält) | Esc "
 "återställer"
 
 #: index.html:1280 tablet7in.html:1544
@@ -1678,8 +1678,8 @@ msgstr ""
 msgid ""
 "Search stars & objects... (click row to center at 15° FOV) | ESC to reset"
 msgstr ""
-"Välj stjärnor och objekt... (klicka på en rad för att isolera vid 15° "
-"synfält) | ESC återställer"
+"Sök stjärnor och objekt… (klicka på en rad för att centrera vid 15° synfält)"
+" | Esc återställer"
 
 #: index.html:1355 tablet7in.html:1619
 msgid ""
@@ -1866,7 +1866,7 @@ msgstr "Totalt antal rader i redigeraren"
 
 #: index.html:1608 tablet7in.html:1869
 msgid "lines"
-msgstr "linjer"
+msgstr "rader"
 
 #: index.html:1621 tablet7in.html:1882
 msgid "Shortcuts:"
@@ -4327,7 +4327,7 @@ msgstr "Solstånd"
 
 #: tablet7in.html:641
 msgid "Crossquarters"
-msgstr "Korsningsdagar"
+msgstr "Mellanliggande årstidsdagar"
 
 #: tablet7in.html:642
 msgid "Major Standstill"
