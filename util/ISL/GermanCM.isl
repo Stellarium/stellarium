@@ -43,7 +43,6 @@ DeleteUserData=ACHTUNG: Benutzerdaten löschen (Stellarium-Einstellungen, Landsch
 DonateText=Wenn Ihnen Stellarium gefällt, unterstützen Sie bitte die weitere Entwicklung mit einer Spende.
 DonateYes=Gerne, jetzt spenden
 DonateNo=Nein, diesmal nicht
-DonateURL=https://opencollective.com/stellarium/donate
 ; Note: This will be a file name (Start menu group), so no characters that are illegal in file names (: ? * " < > | / \)
 DonationsLink=Spende für Stellarium
 SingleBuffer=(Einfachpufferung)

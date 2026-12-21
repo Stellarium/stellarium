@@ -47,4 +47,4 @@ DeleteUserData=УВАГА: Вилучити дані користувача (налаштування Stellarium, ландша
 DonateText=Якщо вам подобається Stellarium, будь ласка, підтримайте його подальший розвиток пожертвою.
 DonateYes=Так, пожертвувати зараз
 DonateNo=Не цього разу
-DonationsLink=Пожертвувати на Stellarium
+DonationsLink=Пожертвувати на розвиток Stellarium

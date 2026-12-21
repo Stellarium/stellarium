@@ -45,4 +45,4 @@ DonateNo=Not this time
 ; Do not change unless agreed with the Stellarium team:
 DonateURL=https://opencollective.com/stellarium/donate
 ; Note: This will be a file name (Start menu group), so no characters that are illegal in file names (: ? * " < > | / \)
-DonationsLink=Donate for Stellarium
+DonationsLink=Donate to Stellarium
