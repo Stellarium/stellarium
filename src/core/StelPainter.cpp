@@ -65,7 +65,7 @@ QOpenGLBuffer* indicesVBO;
 QMutex* StelPainter::globalMutex = new QMutex();
 #endif
 
-QCache<QByteArray, StringTexture> StelPainter::texCache(TEX_CACHE_LIMIT);
+QCache<QPair<QString, QFont>, StringTexture> StelPainter::texCache(TEX_CACHE_LIMIT);
 QCache<QPair<QString, QFont>, QRect> StelPainter::textBoundingRectCache(TEXT_BOUNDING_RECT_CACHE_LIMIT);
 QOpenGLShaderProgram* StelPainter::texturesShaderProgram=Q_NULLPTR;
 QOpenGLShaderProgram* StelPainter::adjustedTexturesShaderProgram=Q_NULLPTR;
@@ -791,15 +791,15 @@ struct StringTexture
 	~StringTexture() {delete texture;}
 };
 
-StringTexture* StelPainter::getTextTexture(const QString& str, int pixelSize) const
+StringTexture* StelPainter::getTextTexture(const QString& str) const
 {
-	QByteArray hash = str.toUtf8() + QByteArray::number(pixelSize) + currentFont.key().toUtf8();
-	StringTexture* cachedTex = texCache.object(hash);
-	if (cachedTex)
-		return cachedTex;
 	QFont tmpFont = currentFont;
 	tmpFont.setPixelSize(currentFont.pixelSize()*prj->getDevicePixelsPerPixel());
 	tmpFont.setStyleStrategy(QFont::NoSubpixelAntialias); // The text may rotate, which would break subpixel AA
+	const auto key = qMakePair(str, tmpFont);
+	if (StringTexture* cachedTex = texCache.object(key))
+		return cachedTex;
+
 	QRect strRect = QFontMetrics(tmpFont).boundingRect(str);
 	int w = strRect.width()+1+static_cast<int>(0.02f*strRect.width());
 	int h = strRect.height();
@@ -822,9 +822,9 @@ StringTexture* StelPainter::getTextTexture(const QString& str, int pixelSize) co
 	tex->setMinMagFilters(QOpenGLTexture::Linear, QOpenGLTexture::Linear);
 	tex->release();
 	StringTexture* newTex = new StringTexture(tex, QSize(w, h), QPoint(strRect.x(), -(strRect.y()+h)));
-	texCache.insert(hash, newTex, static_cast<long>(w)*h*3);
+	texCache.insert(key, newTex, static_cast<long>(w)*h*3);
 	// simply returning newTex is dangerous as the object is owned by the cache now. (Coverity Scan barks.)
-	return texCache.object(hash);
+	return texCache.object(key);
 }
 
 void StelPainter::drawText(float x, float y, const QString& str, float angleDeg, float xshift, float yshift, bool noGravity)
@@ -835,7 +835,7 @@ void StelPainter::drawText(float x, float y, const QString& str, float angleDeg,
 	}
 	else
 	{
-		StringTexture* tex = getTextTexture(str, currentFont.pixelSize());
+		StringTexture* tex = getTextTexture(str);
 		Q_ASSERT(tex);
 		if (!noGravity)
 			angleDeg += prj->defaultAngleForGravityText;

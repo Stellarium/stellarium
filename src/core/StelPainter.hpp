@@ -392,9 +392,9 @@ private:
 	} glState;
 
 	// From text-use-opengl-buffer
-	static QCache<QByteArray, struct StringTexture> texCache;
+	static QCache<QPair<QString, QFont>, struct StringTexture> texCache;
 	static QCache<QPair<QString, QFont>, QRect> textBoundingRectCache;
-	struct StringTexture* getTextTexture(const QString& str, int pixelSize) const;
+	struct StringTexture* getTextTexture(const QString& str) const;
 
 	//! Struct describing one opengl array
 	typedef struct ArrayDesc
