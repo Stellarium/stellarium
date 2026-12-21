@@ -140,7 +140,7 @@ void StelFileMgr::init()
 	searchPaths += QFile::decodeName(INSTALL_DATADIR);
 #endif
 
-#ifndef NDEBUG
+#if !defined(NDEBUG) && defined(INSTALL_DATADIR_FOR_DEBUG)
 	searchPaths += INSTALL_DATADIR_FOR_DEBUG;
 #endif
 
