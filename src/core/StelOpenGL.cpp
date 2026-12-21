@@ -164,7 +164,8 @@ void StelOpenGL::uploadToArrayBuffer(QOpenGLFunctions* gl, std::vector<char>& st
 	char* dst = staging.data();
 	for (const auto& part : parts)
 	{
-		std::memcpy(dst, part.data, static_cast<size_t>(part.size));
+		if (part.size > 0) // an empty array may have no data pointer
+			std::memcpy(dst, part.data, static_cast<size_t>(part.size));
 		dst += part.size;
 	}
 	gl->glBufferData(GL_ARRAY_BUFFER, totalSize, staging.data(), GL_STREAM_DRAW);
