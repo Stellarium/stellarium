@@ -224,7 +224,7 @@ bool ClientLocationHandler::handleMessage(QDataStream &stream, SyncProtocol::tPa
 	if (!dontSyncLandscape && landscapeID=="zero")
 	{
 		static const StelLocationMgr &locMgr=StelApp::getInstance().getLocationMgr();
-		QColor color=locMgr.getColorForCoordinates(loc.getLongitude(), loc.getLatitude());
+		QColor color=locMgr.getColorForCoordinates(loc.getLongitude(), loc.getLatitude(), loc.planetName);
 		landscapeID=QString("ZeroColor(%1)").arg(Vec3f(color).toStr());
 	}
 

@@ -650,7 +650,7 @@ void StelApp::init(QSettings* conf)
 	if (landscape->getFlagLandscapeAutoSelection() && (confSettings->value("init_location/location", "auto").toString() == "auto"))
 	{
 		StelLocation loc=core->getCurrentLocation();
-		QColor color=planetLocationMgr->getColorForCoordinates(loc.getLongitude(), loc.getLatitude());
+		QColor color=planetLocationMgr->getColorForCoordinates(loc.getLongitude(), loc.getLatitude(), loc.planetName);
 		QString landscapeAutoName=QString("ZeroColor(%1)").arg(Vec3f(color).toStr());
 		emit core->targetLocationChanged(loc, landscapeAutoName); // inform others about our next location. E.g., let LandscapeMgr load a new landscape.
 	}

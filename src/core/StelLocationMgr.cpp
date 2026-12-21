@@ -1068,7 +1068,7 @@ void StelLocationMgr::positionUpdatedFromOS(const QGeoPositionInfo &info)
 	QString landscapeAutoName;
 	if (lMgr && lMgr->getFlagLandscapeAutoSelection())
 	{
-		QColor color=getColorForCoordinates(loc.getLongitude(), loc.getLatitude());
+		QColor color=getColorForCoordinates(loc.getLongitude(), loc.getLatitude(), loc.planetName);
 		landscapeAutoName=QString("ZeroColor(%1)").arg(Vec3f(color).toStr());
 	}
 	core->moveObserverTo(loc, 0.0, 0.0, landscapeAutoName);
@@ -1197,7 +1197,7 @@ void StelLocationMgr::changeLocationFromGPSQuery(const StelLocation &locin)
 	QString landscapeAutoName;
 	if (lMgr->getFlagLandscapeAutoSelection())
 	{
-		QColor color=getColorForCoordinates(longitude, latitude);
+		QColor color=getColorForCoordinates(longitude, latitude, loc.planetName);
 		landscapeAutoName=QString("ZeroColor(%1)").arg(Vec3f(color).toStr());
 	}
 	core->moveObserverTo(loc, 0.0, 0.0, landscapeAutoName);
@@ -1322,7 +1322,7 @@ void StelLocationMgr::changeLocationFromNetworkLookup()
 			QString landscapeAutoName;
 			if (lMgr && lMgr->getFlagLandscapeAutoSelection())
 			{
-				QColor color=getColorForCoordinates(loc.getLongitude(), loc.getLatitude());
+				QColor color=getColorForCoordinates(loc.getLongitude(), loc.getLatitude(), loc.planetName);
 				landscapeAutoName=QString("ZeroColor(%1)").arg(Vec3f(color).toStr());
 			}
 			core->moveObserverTo(loc, 0.0, 0.0, landscapeAutoName);
@@ -1740,18 +1740,20 @@ void StelLocationMgr::changePlanetMapForLocation(StelLocation loc)
 		return;
 
 	planetName=loc.planetName;
-	planetSurfaceMap=QImage(); // loaded when a color is needed
+	if (planetSurfaceMapName!=planetName)
+		planetSurfaceMap=QImage(); // loaded when a color is needed
 }
 
-void StelLocationMgr::loadPlanetSurfaceMap() const
+void StelLocationMgr::loadPlanetSurfaceMap(const QString& planet) const
 {
-	if (planetName=="Earth")
+	planetSurfaceMapName=planet;
+	if (planet=="Earth")
 		planetSurfaceMap=QImage(":/graphicGui/miscWorldMap.jpg");
 	else
 	{
 		// The texture name already has its extension.
-		const PlanetP p=GETSTELMODULE(SolarSystem)->searchByEnglishName(planetName);
-		const QString mapName="textures/" + (p ? p->getTextMapName() : planetName + ".png");
+		const PlanetP p=GETSTELMODULE(SolarSystem)->searchByEnglishName(planet);
+		const QString mapName="textures/" + (p ? p->getTextMapName() : planet + ".png");
 		const QString mapPath=StelFileMgr::findFile(mapName, StelFileMgr::File);
 
 		if (mapPath.isEmpty() || !planetSurfaceMap.load(mapPath))
@@ -1763,10 +1765,12 @@ void StelLocationMgr::loadPlanetSurfaceMap() const
 	}
 }
 
-QColor StelLocationMgr::getColorForCoordinates(const double lng, const double lat) const
+QColor StelLocationMgr::getColorForCoordinates(const double lng, const double lat, const QString& planet) const
 {
-	if (planetSurfaceMap.isNull())
-		loadPlanetSurfaceMap();
+	// The observer may still be on another planet than the one asked for.
+	const QString& name=planet.isEmpty() ? planetName : planet;
+	if (planetSurfaceMap.isNull() || planetSurfaceMapName!=name)
+		loadPlanetSurfaceMap(name);
 
 	QPoint imgPoint( (lng+180.)/ 360. * planetSurfaceMap.width(),
 			 (90.-lat) / 180. * planetSurfaceMap.height());

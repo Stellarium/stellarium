@@ -148,8 +148,9 @@ public slots:
 	//! return a QStringList of valid timezone names in Stellarium's location database.
 	QStringList getAllTimezoneNames() const;
 
-	//! Retrieve a color from coordinate lookup into the current planet texture (or specialized earth map)
-	QColor getColorForCoordinates(const double lng, const double lat) const;
+	//! Retrieve a color from coordinate lookup into the texture of @p planet (or specialized earth map).
+	//! An empty name stands for the planet of the current location.
+	QColor getColorForCoordinates(const double lng, const double lat, const QString& planet=QString()) const;
 
 #ifdef ENABLE_GPS
 	//! Try to get a location from GPS lookup.
@@ -235,7 +236,9 @@ private:
 	//! This must be kept in-sync with the map shown in the LocationDialog.
 	//! Loaded when first needed by getColorForCoordinates().
 	mutable QImage planetSurfaceMap;
-	void loadPlanetSurfaceMap() const;
+	//! The planet whose map is in planetSurfaceMap.
+	mutable QString planetSurfaceMapName;
+	void loadPlanetSurfaceMap(const QString& planet) const;
 	//! Auxiliary to the surface map. This tracks whether we actually have to load a new image.
 	QString planetName;
 
