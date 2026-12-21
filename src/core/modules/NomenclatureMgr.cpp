@@ -363,15 +363,9 @@ QList<StelObjectP> NomenclatureMgr::searchAround(const Vec3d& av, double limitFo
 {
 	QList<StelObjectP> result;
 
-	const bool withAberration=core->getUseAberration();
+	// No correction for aberration: items are where their planet is drawn, which already includes it.
 	Vec3d v(av);
 	v.normalize();
-	if (withAberration)
-	{
-		const Vec3d vel = core->getAberrationVec(core->getJDE());
-	    v+=vel;
-	    v.normalize();
-	}
 
 	const double cosLimFov = cos(limitFov * M_PI/180.);
 	Vec3d equPos;
