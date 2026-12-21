@@ -18,6 +18,7 @@
 
 #include "StelLocationMgr.hpp"
 #include "LandscapeMgr.hpp"
+#include "SolarSystem.hpp"
 #include "StelLocationMgr_p.hpp"
 
 #include "StelApp.hpp"
@@ -1748,9 +1749,17 @@ void StelLocationMgr::loadPlanetSurfaceMap() const
 		planetSurfaceMap=QImage(":/graphicGui/miscWorldMap.jpg");
 	else
 	{
-		// There is no color map for other planets. Use a gray pixel.
-		planetSurfaceMap=QImage(16,16,QImage::Format_RGB32);
-		planetSurfaceMap.fill(QColor(64, 64, 64));
+		// The texture name already has its extension.
+		const PlanetP p=GETSTELMODULE(SolarSystem)->searchByEnglishName(planetName);
+		const QString mapName="textures/" + (p ? p->getTextMapName() : planetName + ".png");
+		const QString mapPath=StelFileMgr::findFile(mapName, StelFileMgr::File);
+
+		if (mapPath.isEmpty() || !planetSurfaceMap.load(mapPath))
+		{
+			// texture not found. Use a gray pixel.
+			planetSurfaceMap=QImage(16,16,QImage::Format_RGB32);
+			planetSurfaceMap.fill(QColor(64, 64, 64));
+		}
 	}
 }
 
