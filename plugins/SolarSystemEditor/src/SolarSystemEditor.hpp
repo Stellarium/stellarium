@@ -27,7 +27,11 @@
 #include <QHash>
 #include <QList>
 #include <QString>
+#include <QStringList>
 #include <QVariant>
+
+#include <utility>
+#include <vector>
 
 class SolarSystemManagerWindow;
 class SolarSystem;
@@ -262,8 +266,14 @@ private:
 	//! When importing MPC data, some extra info can be added from this.
 	QHash<QString, CometDiscoveryData> cometCrossref;
 
-	//! The list of discovery circumstances for numbered minor planets
-	QHash<int, DiscoveryCircumstances> numberedMinorPlanets;
+	//! Discovery circumstances of the numbered minor planets, loaded on first use by
+	//! getMinorPlanetDiscoveryCircumstances(): for each number, the indices of its discovery date in discoveryDates
+	//! and of its discoverer in discoverers, or -1. There are about 900,000 numbered minor planets but only a few
+	//! thousand distinct dates and discoverers, so each of these is stored once.
+	mutable std::vector<std::pair<int, int>> minorPlanetDiscoveries;
+	mutable QStringList discoveryDates;
+	mutable QStringList discoverers;
+	mutable bool minorPlanetDataLoaded = false;
 
 	//! The list of periodic comet number for comet-like asteroids
 	QHash<int, QString> cometLikeAsteroids;
@@ -290,7 +300,11 @@ private:
 	void initCometCrossref();
 
 	//! Load the list of discovery circumstances for numbered minor planets
-	void initMinorPlanetData();
+	void initMinorPlanetData() const;
+
+	//! Discovery date and discoverer of a numbered minor planet, or empty strings if they are not known.
+	//! The data is loaded on the first call: it is only needed when importing orbital elements.
+	DiscoveryCircumstances getMinorPlanetDiscoveryCircumstances(int number) const;
 
 	//! Converts an alphanumeric digit as used in MPC packed dates to an integer.
 	//! See http://www.minorplanetcenter.org/iau/info/PackedDates.html

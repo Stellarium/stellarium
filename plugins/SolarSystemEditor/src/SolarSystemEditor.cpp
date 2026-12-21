@@ -142,7 +142,6 @@ void SolarSystemEditor::init()
 	        { 457175, "362P" }
 	};
 
-	initMinorPlanetData();
 	initCometCrossref();
 
 	connect(&StelApp::getInstance(), &StelApp::languageChanged, this, &SolarSystemEditor::updateI18n);
@@ -542,9 +541,9 @@ void SolarSystemEditor::initCometCrossref()
 	}
 }
 
-void SolarSystemEditor::initMinorPlanetData()
+void SolarSystemEditor::initMinorPlanetData() const
 {
-	Q_ASSERT(numberedMinorPlanets.isEmpty());
+	minorPlanetDataLoaded = true;
 
 	QFile dcdata(":/SolarSystemEditor/discovery_circumstances.dat");
 	// Open file
@@ -562,28 +561,54 @@ void SolarSystemEditor::initMinorPlanetData()
 		buf.open(QIODevice::ReadOnly);
 		unsigned int numLines = 0;
 
-		// regular expression to find the comments and empty lines
-		static const QRegularExpression commentRx("^(\\s*#.*|\\s*)$");
+		// Each distinct date and discoverer is stored once
+		QHash<QByteArray, int> dateIndices, discovererIndices;
+		auto indexOf = [](QHash<QByteArray, int> &indices, QStringList &values, const QByteArray &value)
+		{
+			const auto it = indices.constFind(value);
+			if (it != indices.constEnd())
+				return it.value();
+			values.append(QString::fromUtf8(value));
+			indices.insert(value, static_cast<int>(values.size()-1));
+			return static_cast<int>(values.size()-1);
+		};
 
 		while (!buf.atEnd())
 		{
-			QString line = QString::fromUtf8(buf.readLine());
+			const QByteArray line = buf.readLine().trimmed();
 
-			// Skip comments
-			if (commentRx.match(line).hasMatch() || line.startsWith("//"))
+			// Skip comments and empty lines
+			if (line.isEmpty() || line.startsWith('#') || line.startsWith("//"))
+				continue;
+
+			const QList<QByteArray> list = line.split('\t');
+			const int number = list.at(0).trimmed().toInt();
+			if (list.size() < 3 || number <= 0)
 				continue;
 
 			numLines++;
-			QStringList list=line.split("\t");
-			int number = list.at(0).trimmed().toInt();
+			if (static_cast<size_t>(number) >= minorPlanetDiscoveries.size())
+				minorPlanetDiscoveries.resize(static_cast<size_t>(number)+1, {-1, -1});
 			// The first entry is the date of discovery, the second is the name of discoverer
-			DiscoveryCircumstances discovery(list.at(1).trimmed(), list.at(2).trimmed());
-
-			numberedMinorPlanets.insert(number, discovery);
+			minorPlanetDiscoveries[static_cast<size_t>(number)] = {indexOf(dateIndices, discoveryDates, list.at(1).trimmed()),
+									      indexOf(discovererIndices, discoverers, list.at(2).trimmed())};
 		}
 		buf.close();
+		minorPlanetDiscoveries.shrink_to_fit();
 		qInfo().noquote() << "Loaded" << numLines << "discovery circumstances records for minor planets...";
 	}
+}
+
+DiscoveryCircumstances SolarSystemEditor::getMinorPlanetDiscoveryCircumstances(int number) const
+{
+	if (number <= 0)
+		return DiscoveryCircumstances("", "");
+	if (!minorPlanetDataLoaded)
+		initMinorPlanetData();
+	if (static_cast<size_t>(number) >= minorPlanetDiscoveries.size() || minorPlanetDiscoveries[static_cast<size_t>(number)].first < 0)
+		return DiscoveryCircumstances("", "");
+	const auto &discovery = minorPlanetDiscoveries[static_cast<size_t>(number)];
+	return DiscoveryCircumstances(discoveryDates.at(discovery.first), discoverers.at(discovery.second));
 }
 
 QHash<QString,QString> SolarSystemEditor::listAllLoadedSsoIdentifiers() const
@@ -1206,7 +1231,7 @@ SsoElements SolarSystemEditor::readMpcOneLineMinorPlanetElements(const QString &
 
 	// Loader will estimate albedo and radius
 
-	DiscoveryCircumstances dc = numberedMinorPlanets.value(minorPlanetNumber, DiscoveryCircumstances("",""));
+	DiscoveryCircumstances dc = getMinorPlanetDiscoveryCircumstances(minorPlanetNumber);
 	if (!dc.first.isEmpty())
 	{
 		result.insert("discovery", dc.first);
@@ -1413,7 +1438,7 @@ bool SolarSystemEditor::appendToSolarSystemConfigurationFile(const QList<SsoElem
 			if (mpn==0)
 			{
 				// this is a minor planet
-				DiscoveryCircumstances dc = numberedMinorPlanets.value(mpn, DiscoveryCircumstances("",""));
+				DiscoveryCircumstances dc = getMinorPlanetDiscoveryCircumstances(mpn);
 				if (!dc.first.isEmpty())
 				{
 					extraData.append(DiscoveryCircumstances("discovery", dc.first));
