@@ -205,6 +205,7 @@ procedure CurPageChanged(CurPageID: Integer);
 begin
 	if CurPageID = wpFinished then
 	begin
+		WizardForm.NextButton.Caption := CustomMessage('DonateNo');
 		DonateButton.Width := WizardForm.CalculateButtonWidth([CustomMessage('DonateYes')]);
 		// RTL languages (Hebrew): Inno has already mirrored the wizard, so the
 		// "before Finish" side is to the right of NextButton, not to the left.
