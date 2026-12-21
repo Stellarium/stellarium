@@ -829,7 +829,7 @@ $ hdiutil create -format UDZO -srcfolder Stellarium Stellarium.dmg
 
 ### Windows specifics
 
-To create a Windows installer you need to have installed [Inno Setup 6](https://www.jrsoftware.org/inno-setup).
+To create a Windows installer you need to have installed [Inno Setup 6](https://www.jrsoftware.org/inno-setup) (version 6.2 or later).
 
 If you have followed all the above procedures the current build will generate the necessary 
 `stellarium.iss` file in `C:\Devel\stellarium\builds\msvc`.
