@@ -5,10 +5,8 @@
 ; Setup adds the periods automatically (appending a period would result in
 ; two periods being displayed).
 
-[LangOptions]
-LanguageName=English
-LanguageID=$0409
-LanguageCodePage=0
+; No [LangOptions] here: this file is also loaded as English fallback for all other
+; languages (lang.isl, EnglishCM.isl, langCM.isl) and must not override their settings.
 
 [Messages]
 ClickFinish=Choose one of the buttons below to exit Setup.

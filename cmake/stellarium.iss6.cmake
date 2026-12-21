@@ -119,29 +119,29 @@ Root: HKA; Subkey: "Software\Classes\Stellarium.Script\shell\open\command"; Valu
 [Languages]
 ; Official translations of GUI of Inno Setup + translation Stellarium specific lines
 Name: "en"; MessagesFile: "compiler:Default.isl,@CMAKE_SOURCE_DIR@\util\ISL\EnglishCM.isl"
-Name: "ca"; MessagesFile: "compiler:Languages\Catalan.isl,@CMAKE_SOURCE_DIR@\util\ISL\CatalanCM.isl"
-Name: "co"; MessagesFile: "compiler:Languages\Corsican.isl"
-Name: "cs"; MessagesFile: "compiler:Languages\Czech.isl"
-Name: "da"; MessagesFile: "compiler:Languages\Danish.isl"
-Name: "nl"; MessagesFile: "compiler:Languages\Dutch.isl"
-Name: "fi"; MessagesFile: "compiler:Languages\Finnish.isl"
-Name: "fr"; MessagesFile: "compiler:Languages\French.isl,@CMAKE_SOURCE_DIR@\util\ISL\FrenchCM.isl"
-Name: "de"; MessagesFile: "compiler:Languages\German.isl,@CMAKE_SOURCE_DIR@\util\ISL\GermanCM.isl"
-Name: "he"; MessagesFile: "compiler:Languages\Hebrew.isl"
-Name: "it"; MessagesFile: "compiler:Languages\Italian.isl"
-Name: "ja"; MessagesFile: "compiler:Languages\Japanese.isl"
-Name: "no"; MessagesFile: "compiler:Languages\Norwegian.isl,@CMAKE_SOURCE_DIR@\util\ISL\NorwegianCM.isl"
-Name: "pl"; MessagesFile: "compiler:Languages\Polish.isl"
-Name: "pt_BR"; MessagesFile: "compiler:Languages\BrazilianPortuguese.isl,@CMAKE_SOURCE_DIR@\util\ISL\BrazilianPortugueseCM.isl"
-Name: "pt"; MessagesFile: "compiler:Languages\Portuguese.isl"
-Name: "ru"; MessagesFile: "compiler:Languages\Russian.isl,@CMAKE_SOURCE_DIR@\util\ISL\RussianCM.isl"
-Name: "sl"; MessagesFile: "compiler:Languages\Slovenian.isl"
-Name: "es"; MessagesFile: "compiler:Languages\Spanish.isl"
-Name: "uk"; MessagesFile: "compiler:Languages\Ukrainian.isl,@CMAKE_SOURCE_DIR@\util\ISL\UkrainianCM.isl"
+Name: "ca"; MessagesFile: "compiler:Languages\Catalan.isl,@CMAKE_SOURCE_DIR@\util\ISL\EnglishCM.isl,@CMAKE_SOURCE_DIR@\util\ISL\CatalanCM.isl"
+Name: "co"; MessagesFile: "compiler:Languages\Corsican.isl,@CMAKE_SOURCE_DIR@\util\ISL\EnglishCM.isl,@CMAKE_SOURCE_DIR@\util\ISL\CorsicanCM.isl"
+Name: "cs"; MessagesFile: "compiler:Languages\Czech.isl,@CMAKE_SOURCE_DIR@\util\ISL\EnglishCM.isl,@CMAKE_SOURCE_DIR@\util\ISL\CzechCM.isl"
+Name: "da"; MessagesFile: "compiler:Languages\Danish.isl,@CMAKE_SOURCE_DIR@\util\ISL\EnglishCM.isl,@CMAKE_SOURCE_DIR@\util\ISL\DanishCM.isl"
+Name: "nl"; MessagesFile: "compiler:Languages\Dutch.isl,@CMAKE_SOURCE_DIR@\util\ISL\EnglishCM.isl,@CMAKE_SOURCE_DIR@\util\ISL\DutchCM.isl"
+Name: "fi"; MessagesFile: "compiler:Languages\Finnish.isl,@CMAKE_SOURCE_DIR@\util\ISL\EnglishCM.isl,@CMAKE_SOURCE_DIR@\util\ISL\FinnishCM.isl"
+Name: "fr"; MessagesFile: "compiler:Languages\French.isl,@CMAKE_SOURCE_DIR@\util\ISL\EnglishCM.isl,@CMAKE_SOURCE_DIR@\util\ISL\FrenchCM.isl"
+Name: "de"; MessagesFile: "compiler:Languages\German.isl,@CMAKE_SOURCE_DIR@\util\ISL\EnglishCM.isl,@CMAKE_SOURCE_DIR@\util\ISL\GermanCM.isl"
+Name: "he"; MessagesFile: "compiler:Languages\Hebrew.isl,@CMAKE_SOURCE_DIR@\util\ISL\EnglishCM.isl,@CMAKE_SOURCE_DIR@\util\ISL\HebrewCM.isl"
+Name: "it"; MessagesFile: "compiler:Languages\Italian.isl,@CMAKE_SOURCE_DIR@\util\ISL\EnglishCM.isl,@CMAKE_SOURCE_DIR@\util\ISL\ItalianCM.isl"
+Name: "ja"; MessagesFile: "compiler:Languages\Japanese.isl,@CMAKE_SOURCE_DIR@\util\ISL\EnglishCM.isl,@CMAKE_SOURCE_DIR@\util\ISL\JapaneseCM.isl"
+Name: "no"; MessagesFile: "compiler:Languages\Norwegian.isl,@CMAKE_SOURCE_DIR@\util\ISL\EnglishCM.isl,@CMAKE_SOURCE_DIR@\util\ISL\NorwegianCM.isl"
+Name: "pl"; MessagesFile: "compiler:Languages\Polish.isl,@CMAKE_SOURCE_DIR@\util\ISL\EnglishCM.isl,@CMAKE_SOURCE_DIR@\util\ISL\PolishCM.isl"
+Name: "pt_BR"; MessagesFile: "compiler:Languages\BrazilianPortuguese.isl,@CMAKE_SOURCE_DIR@\util\ISL\EnglishCM.isl,@CMAKE_SOURCE_DIR@\util\ISL\BrazilianPortugueseCM.isl"
+Name: "pt"; MessagesFile: "compiler:Languages\Portuguese.isl,@CMAKE_SOURCE_DIR@\util\ISL\EnglishCM.isl,@CMAKE_SOURCE_DIR@\util\ISL\PortugueseCM.isl"
+Name: "ru"; MessagesFile: "compiler:Languages\Russian.isl,@CMAKE_SOURCE_DIR@\util\ISL\EnglishCM.isl,@CMAKE_SOURCE_DIR@\util\ISL\RussianCM.isl"
+Name: "sl"; MessagesFile: "compiler:Languages\Slovenian.isl,@CMAKE_SOURCE_DIR@\util\ISL\EnglishCM.isl,@CMAKE_SOURCE_DIR@\util\ISL\SlovenianCM.isl"
+Name: "es"; MessagesFile: "compiler:Languages\Spanish.isl,@CMAKE_SOURCE_DIR@\util\ISL\EnglishCM.isl,@CMAKE_SOURCE_DIR@\util\ISL\SpanishCM.isl"
+Name: "uk"; MessagesFile: "compiler:Languages\Ukrainian.isl,@CMAKE_SOURCE_DIR@\util\ISL\EnglishCM.isl,@CMAKE_SOURCE_DIR@\util\ISL\UkrainianCM.isl"
 ; Unofficial translations of GUI of Inno Setup
-Name: "ko"; MessagesFile: "@CMAKE_SOURCE_DIR@\util\ISL\Korean.isl,@CMAKE_SOURCE_DIR@\util\ISL\KoreanCM.isl"
-Name: "zh_CN"; MessagesFile: "@CMAKE_SOURCE_DIR@\util\ISL\ChineseSimplified.isl,@CMAKE_SOURCE_DIR@\util\ISL\ChineseSimplifiedCM.isl"
-Name: "zh_TW"; MessagesFile: "@CMAKE_SOURCE_DIR@\util\ISL\ChineseTraditional.isl,@CMAKE_SOURCE_DIR@\util\ISL\ChineseTraditionalCM.isl"
+Name: "ko"; MessagesFile: "@CMAKE_SOURCE_DIR@\util\ISL\Korean.isl,@CMAKE_SOURCE_DIR@\util\ISL\EnglishCM.isl,@CMAKE_SOURCE_DIR@\util\ISL\KoreanCM.isl"
+Name: "zh_CN"; MessagesFile: "@CMAKE_SOURCE_DIR@\util\ISL\ChineseSimplified.isl,@CMAKE_SOURCE_DIR@\util\ISL\EnglishCM.isl,@CMAKE_SOURCE_DIR@\util\ISL\ChineseSimplifiedCM.isl"
+Name: "zh_TW"; MessagesFile: "@CMAKE_SOURCE_DIR@\util\ISL\ChineseTraditional.isl,@CMAKE_SOURCE_DIR@\util\ISL\EnglishCM.isl,@CMAKE_SOURCE_DIR@\util\ISL\ChineseTraditionalCM.isl"
 
 [Code]
 procedure CurUninstallStepChanged (CurUninstallStep: TUninstallStep);
@@ -202,20 +202,16 @@ begin
 end;
 
 procedure CurPageChanged(CurPageID: Integer);
-var
-	W: Integer;
 begin
 	if CurPageID = wpFinished then
 	begin
-		WizardForm.NextButton.Caption := CustomMessage('DonateNo');
-
-		// Make both buttons wide enough for the longer caption (translations!)
-		W := WizardForm.CalculateButtonWidth([CustomMessage('DonateYes'), CustomMessage('DonateNo')]);
-		WizardForm.NextButton.Left := WizardForm.NextButton.Left + WizardForm.NextButton.Width - W;
-		WizardForm.NextButton.Width := W;
-
-		DonateButton.Width := W;
-		DonateButton.Left := WizardForm.NextButton.Left - W - ScaleX(10);
+		DonateButton.Width := WizardForm.CalculateButtonWidth([CustomMessage('DonateYes')]);
+		// RTL languages (Hebrew): Inno has already mirrored the wizard, so the
+		// "before Finish" side is to the right of NextButton, not to the left.
+		if WizardForm.ControlsFlipped then
+			DonateButton.Left := WizardForm.NextButton.Left + WizardForm.NextButton.Width + ScaleX(10)
+		else
+			DonateButton.Left := WizardForm.NextButton.Left - DonateButton.Width - ScaleX(10);
 		DonateButton.Visible := True;
 	end;
 end;

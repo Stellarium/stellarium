@@ -49,3 +49,4 @@ DonateNo=Не в этот раз
 DonateURL=https://opencollective.com/stellarium/donate
 ; Note: This will be a file name (Start menu group), so no characters that are illegal in file names (: ? * " < > | / \)
 DonationsLink=Пожертвовать на развитие Stellarium
+SingleBuffer=(одинарная буферизация)
