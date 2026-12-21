@@ -4822,7 +4822,7 @@ msgstr "Kan inte skapa Spout sender. För detaljer, se logg."
 
 #: src/core/StelApp.cpp:801
 msgid "Loading plugin"
-msgstr "Läser in insticksprogram"
+msgstr "Läser in insticksmodul"
 
 #: src/core/StelCore.cpp:310 src/gui/AstroCalcDialog.cpp:1808
 #: src/gui/AstroCalcDialog.cpp:2730 src/gui/AstroCalcDialog.cpp:2756
@@ -6952,7 +6952,7 @@ msgstr "Rapportering om buggar och önskade funktioner kan göras {here}."
 #. TRANSLATORS: The text between braces is the text of an HTML link.
 #: src/core/StelModuleMgr.cpp:340
 msgid "Further information can be found in the {developer documentation}."
-msgstr "Mer information finns i {utvecklardokumentationen}."
+msgstr "Mer information finns i {developer documentation}."
 
 #: src/core/StelUtils.cpp:155
 msgctxt "duration"
@@ -7267,7 +7267,7 @@ msgstr "S"
 
 #: src/gui/ConfigurationDialog.cpp:130 src/ui_configurationDialog.h:2391
 msgid "Plugins"
-msgstr "Insticksprogram"
+msgstr "Insticksmoduler"
 
 #: src/gui/ConfigurationDialog.cpp:462
 msgid ""
@@ -7950,12 +7950,12 @@ msgstr "{Stellarium Wiki} - allmän information."
 #. TRANSLATORS: The text between braces is the text of an HTML link.
 #: src/gui/HelpDialog.cpp:469
 msgid "{The landscapes} - user-contributed landscapes for Stellarium."
-msgstr "{Landskap} – användarnas egna vyer för Stellarium."
+msgstr "{The landscapes} – användarnas egna vyer för Stellarium."
 
 #. TRANSLATORS: The text between braces is the text of an HTML link.
 #: src/gui/HelpDialog.cpp:474
 msgid "{The scripts} - user-contributed and official scripts for Stellarium."
-msgstr "{Skript} – både användarskapade och officiella."
+msgstr "{The scripts} – både användarskapade och officiella."
 
 #. TRANSLATORS: The text between braces is the text of an HTML link.
 #: src/gui/HelpDialog.cpp:479
@@ -12453,8 +12453,8 @@ msgid ""
 "Flash of the supernova observed by Tycho Brahe in 1572. The Historical "
 "Supernovae plugin has to be enabled."
 msgstr ""
-"Supernovan som sågs av Tycho Brahe år 1572. Insticksprogrammet för "
-"historiska supernovor måste vara aktiverat."
+"Supernovan som sågs av Tycho Brahe år 1572. Insticksmodulen för historiska "
+"supernovor måste vara aktiverat."
 
 #: src/translations.h:598
 msgid ""
@@ -15466,8 +15466,7 @@ msgstr "Position"
 #: src/ui_searchDialogGui.h:875
 msgid "Some objects may be found after activation respective plug-ins"
 msgstr ""
-"Vissa objekt kan hittas först efter att respektive insticksprogram "
-"aktiverats"
+"Vissa objekt kan hittas först efter att respektive insticksmodul aktiverats"
 
 #: src/ui_searchDialogGui.h:877
 msgid "names in English"
@@ -17614,7 +17613,7 @@ msgstr "Supergalaktiska koordinater"
 
 #: src/ui_configurationDialog.h:2525
 msgid "Additional coordinates (from plugins)"
-msgstr "Ytterligare koordinater (från insticksprogram)"
+msgstr "Ytterligare koordinater (från insticksmodul)"
 
 #: src/ui_configurationDialog.h:2527 src/ui_configurationDialog.h:2531
 msgid "Elongation and phase angle"
@@ -20245,7 +20244,7 @@ msgstr "PV"
 
 #: plugins/AngleMeasure/src/gui/AngleMeasureDialog.cpp:98
 msgid "Angle Measure Plug-in"
-msgstr "Insticksprogram för vinkelmått"
+msgstr "Insticksmodul för vinkelmått"
 
 #: plugins/AngleMeasure/src/gui/AngleMeasureDialog.cpp:107
 msgid ""
@@ -20253,7 +20252,7 @@ msgid ""
 "angular distance between two points on the sky (and calculation of position "
 "angle between those two points)."
 msgstr ""
-"Insticksprogrammet för vinkelmått är ett verktyg som används för att mäta "
+"Insticksmodulen för vinkelmått är ett verktyg som används för att mäta "
 "vinkelavstånd mellan två punkter på himlen (och beräkning av "
 "positionsvinkeln mellan dessa två punkter)."
 
@@ -20285,7 +20284,7 @@ msgstr ""
 #: plugins/AngleMeasure/src/ui_angleMeasureDialog.h:285
 #: plugins/AngleMeasure/src/ui_angleMeasureDialog.h:286
 msgid "Angle Measure Plug-in Configuration"
-msgstr "Konfigurera insticksprogrammet för vinkelmått"
+msgstr "Konfigurera insticksmodulen för vinkelmått"
 
 #: plugins/AngleMeasure/src/ui_angleMeasureDialog.h:287
 msgid "Show in Equatorial Coordinates"
@@ -21030,7 +21029,7 @@ msgstr "Fältstopp:"
 
 #: plugins/Oculars/src/gui/OcularDialog.cpp:624
 msgid "Oculars Plug-in"
-msgstr "Insticksprogrammet Oculars"
+msgstr "Insticksmodulen Oculars"
 
 #: plugins/Oculars/src/gui/OcularDialog.cpp:632
 msgid "Barlow lens feature"
@@ -21057,7 +21056,7 @@ msgid ""
 "and telescopes, as well as CCD Sensors.  Your first time running the app "
 "will populate some samples to get you started."
 msgstr ""
-"Detta insticksprogram är avsett att simulera vad du skulle se genom ett "
+"Denna insticksmodul är avsedd att simulera vad du skulle se genom ett "
 "okular.  Denna konfigurationsdialog kan användas för att lägga till, ändra "
 "eller ta bort okular och teleskop samt CCD-sensorer.  Första gången du kör "
 "appen kommer några exempel att fyllas i för att du ska komma igång."
@@ -21136,7 +21135,7 @@ msgid ""
 "The plug-in's key bindings can be edited in the Keyboard shortcuts editor "
 "(F7)."
 msgstr ""
-"Du kan redigera insticksprogrammets kortkommandon under Kortkommandon (F7)."
+"Du kan redigera insticksmodulens kortkommandon under Kortkommandon (F7)."
 
 #: plugins/Oculars/src/gui/OcularDialog.cpp:656
 #: plugins/Pulsars/src/Pulsar.cpp:311
@@ -21587,7 +21586,7 @@ msgstr "Stöd för Oculus Rift"
 
 #: plugins/Oculus/src/Oculus.cpp:214
 msgid "Oculus Plugin"
-msgstr "Oculus-insticksprogram"
+msgstr "Oculus-insticksmodul"
 
 #: plugins/Oculus/src/Oculus.cpp:215
 msgid ""
@@ -22615,14 +22614,14 @@ msgstr "artificiell satellit"
 
 #: plugins/Satellites/src/gui/SatellitesDialog.cpp:772
 msgid "Stellarium Satellites Plugin"
-msgstr "Insticksprogram för satelliter till Stellarium"
+msgstr "Insticksmodul för satelliter till Stellarium"
 
 #: plugins/Satellites/src/gui/SatellitesDialog.cpp:783
 msgid ""
 "The Satellites plugin predicts the positions of artificial satellites in "
 "Earth orbit."
 msgstr ""
-"Insticksprogrammet för satelliter förutsäger positionerna till artificiella "
+"Insticksmodulen för satelliter förutsäger positionerna till artificiella "
 "satelliter i bana runt jorden."
 
 #: plugins/Satellites/src/gui/SatellitesDialog.cpp:785
@@ -22680,7 +22679,7 @@ msgid ""
 "The Satellites plugin is still under development.  Some features are "
 "incomplete, missing or buggy."
 msgstr ""
-"Insticksprogrammet för satelliter är under utveckling. Några funktioner är "
+"Insticksmodulen för satelliter är under utveckling. Några funktioner är "
 "ofullständiga, saknas eller kan innehålla fel."
 
 #: plugins/Satellites/src/gui/SatellitesDialog.cpp:798
@@ -22897,7 +22896,7 @@ msgid ""
 "sources, and by default the plugin will do this if the existing data is more"
 " than 72 hours old. "
 msgstr ""
-"Insticksprogrammet för satelliter kan ladda ner TLE-data från internet "
+"Insticksmodulen för satelliter kan ladda ner TLE-data från internet "
 "automatiskt, och har som standard att göra det om befintliga data är mer än "
 "72 timmar gammal. "
 
@@ -23818,9 +23817,8 @@ msgid ""
 "This plug-in allows Stellarium to send \"slew\" commands to a telescope on a"
 " computerized mount (a \"GoTo telescope\")."
 msgstr ""
-"Det här insticksprogrammet låter Stellarium skicka riktningskommandon till "
-"ett teleskop på ett fäste som anslutits till en dator (ett \"GoTo-"
-"teleskop\")."
+"Den här insticksmodulen låter Stellarium skicka riktningskommandon till ett "
+"teleskop på ett fäste som anslutits till en dator (ett \"GoTo-teleskop\")."
 
 #: plugins/TelescopeControl/src/TelescopeControl.cpp:171
 #: plugins/TelescopeControl/src/TelescopeControl.cpp:240
@@ -23866,7 +23864,7 @@ msgid ""
 "Telescope Control plugin is obsolete."
 msgstr ""
 "Den befintliga versionen av konfigurationsdata för teleskop i "
-"insticksprogrammet Telescope Control är föråldrad."
+"insticksmodulen Telescope Control är föråldrad."
 
 #. TRANSLATORS: Description for Meade AutoStar compatible mounts
 #: plugins/TelescopeControl/src/TelescopeControl.cpp:1867
@@ -24116,7 +24114,7 @@ msgstr "Teleskopkontrollstillägg"
 
 #: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:279
 msgid "Plug-in and GUI programming"
-msgstr "Programmering för GUI och insticksprogram"
+msgstr "Programmering för GUI och insticksmodul"
 
 #: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:280
 msgid "ASCOM Telescope Client"
@@ -24139,7 +24137,7 @@ msgid ""
 "This plug-in is based on and reuses a lot of code under the GNU General "
 "Public License:"
 msgstr ""
-"Detta insticksprogram baseras på och återanvänder en hel del kod under GNU "
+"Denna insticksmodul bygger på och återanvänder en hel del kod under GNU "
 "General Public License:"
 
 #: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:290
@@ -24192,7 +24190,7 @@ msgid ""
 "A more complete and up-to-date documentation for this plug-in can be found "
 "in the Stellarium User Guide."
 msgstr ""
-"En mer komplett och uppdaterad dokumentation över detta insticksprogram kan "
+"En mer komplett och uppdaterad dokumentation över denna insticksmodul kan "
 "hittas i Stellariums användarhandbok."
 
 #: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:303
@@ -24212,7 +24210,7 @@ msgstr "Orginalfunktionen för teleskopkontroll"
 #: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:306
 #: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:331
 msgid "Using this plug-in"
-msgstr "Använd detta insticksprogram"
+msgstr "Använd denna insticksmodul"
 
 #: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:307
 #: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:355
@@ -24279,7 +24277,7 @@ msgid ""
 "collisions and similar situations. (To abort a slew, you can start another "
 "one to a safe position.)"
 msgstr ""
-"Detta insticksprogram gör det möjligt för Stellarium att endast "
+"Denna insticksmodul gör det möjligt för Stellarium att endast "
 "skicka<b>\"slew</b>\"-kommandon (\"gå till\") till enheten och att ta emot "
 "dess aktuella position. Den kan inte ge några andra kommandon, så användarna"
 " bör vara medvetna om risken för kollisioner med fästen och liknande "
@@ -24345,15 +24343,15 @@ msgid ""
 msgstr ""
 "Sedan Stellarium 0.10.5 har teleskopkontrollsfunktionen tagits bort. Det "
 "finns inte längre något sätt att kontrollera ett teleskop i Stellarium utan "
-"att använda sig av detta insticksprogram."
+"att använda sig av denna insticksmodul."
 
 #: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:332
 msgid ""
 "Here are two general ways to control a device with this plug-in, depending "
 "on the situation:"
 msgstr ""
-"Det finns två allmänna sätt att styra en enhet med det här "
-"insticksprogrammet, beroende på situationen:"
+"Det finns två allmänna sätt att styra en enhet med den här insticksmodulen, "
+"beroende på situationen:"
 
 #: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:333
 msgid "DIRECT CONNECTION"
@@ -24365,8 +24363,8 @@ msgid ""
 "A {device supported by the plug-in} is connected with a cable to the "
 "computer running Stellarium;"
 msgstr ""
-"En {enhet som stöds av insticksprogrammet} ansluts med en kabel till den "
-"dator som kör Stellarium;"
+"En {enhet som stöds av insticksmodulen} ansluts med en kabel till den dator "
+"som kör Stellarium;"
 
 #: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:338
 msgid "INDIRECT CONNECTION"
@@ -24414,9 +24412,9 @@ msgid ""
 "Windows, a USB connection may require a 'virtual serial port' software, if "
 "it is not supplied with the cable or the telescope."
 msgstr ""
-"På Linux och Mac OS X hanteras båda fallen på samma sätt av "
-"insticksprogrammet. I Windows kan en USB-anslutning kräva programvara för en"
-" ”virtuell serieport” om den inte medföljer kabeln eller teleskopet."
+"På Linux och Mac OS X hanteras båda fallen på samma sätt av insticksmodulen."
+" I Windows kan en USB-anslutning kräva programvara för en ”virtuell "
+"serieport” om den inte medföljer kabeln eller teleskopet."
 
 #: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:350
 msgid ""
@@ -24424,7 +24422,7 @@ msgid ""
 "real USB port so it can be used by the plug-in."
 msgstr ""
 "Programvaran skapar en virtuell (”falsk”) COM-port som motsvarar den fysiska"
-" USB-porten, så att insticksprogrammet kan använda den."
+" USB-porten, så att insticksmodulen kan använda den."
 
 #: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:351
 msgid ""
@@ -24446,7 +24444,7 @@ msgstr ""
 
 #: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:356
 msgid "The plug-in's main window can be opened:"
-msgstr "Insticksprogrammets huvudfönster kan öppnas:"
+msgstr "Insticksmodulens huvudfönster kan öppnas:"
 
 #: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:357
 msgid ""
@@ -24454,8 +24452,8 @@ msgid ""
 "Stellarium's Configuration window (opened by pressing <b>F2</b> or the "
 "respective button in the left toolbar)."
 msgstr ""
-"Genom att trycka på knappen \"Konfigurera\" för insticksprogrammet på fliken"
-" \"Insticksprogram\" i Stellariums konfigurationsfönster (öppnas genom att "
+"Genom att trycka på knappen \"Konfigurera\" för insticksmodulen på fliken "
+"\"Insticksmodul\" i Stellariums konfigurationsfönster (öppnas genom att "
 "trycka på <b>F2</b> eller respektive knapp i det vänstra verktygsfältet)."
 
 #. TRANSLATORS: The text between braces is the text of an HTML link.
@@ -24565,7 +24563,7 @@ msgid ""
 msgstr ""
 "<b>Stellarium, direkt (serieport eller nätverk)</b> innebär en "
 "direktanslutning. Monteringar som stöder LX200 eller NexStar kan anslutas "
-"via en serieport eller ett TCP/IP-nätverk (se {Enhetsinställningar})."
+"via en serieport eller ett TCP/IP-nätverk (se {Device settings})."
 
 #: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:388
 msgid "<b>External software or a remote computer</b> is the INDIRECT case"
@@ -24777,7 +24775,7 @@ msgid ""
 "<strong>Oculars</strong> plug-in existed."
 msgstr ""
 "Du kan lägga till cirklar som visar olika synfält runt teleskopmarkören. "
-"Funktionen är en kvarleva från tiden innan insticksprogrammet "
+"Funktionen är en kvarleva från tiden innan insticksmodulen "
 "<strong>Oculars</strong> fanns."
 
 #: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:446
@@ -24865,7 +24863,7 @@ msgid ""
 "of the plug-in."
 msgstr ""
 "Genom att trycka på knappen <b>Configure telescopes</b>... öppnas "
-"{huvudfönstret} för insticksprogrammet."
+"{huvudfönstret} för insticksmodulen."
 
 #: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:470
 msgid "Sending commands"
@@ -25015,8 +25013,8 @@ msgid ""
 msgstr ""
 "<b>SynScan</b> är också namnet på den handkontroll som används i andra Sky-"
 "Watcher GoTo-fästen, och det verkar som om alla fästen som använder en "
-"SynScan-kontroll version 3.0 eller senare stöds av insticksprogrammet, "
-"eftersom det använder NexStar-protokollet."
+"SynScan-kontroll version 3.0 eller senare stöds av insticksmodulen, eftersom"
+" det använder NexStar-protokollet."
 
 #: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:503
 msgid "Argo Navis is a 'Digital Telescope Computer' by Wildcard Innovations."
@@ -25050,11 +25048,11 @@ msgid ""
 "that will react in the same way as the reticle of a real telescope "
 "controlled by the plug-in."
 msgstr ""
-"Om du vill testa insticksprogrammet utan att en verklig enhet är ansluten "
-"till datorn väljer du <b>Nothing, utan simulerar bara en sådan (en rörlig "
-"ret</b> ikel) i fältet <b>Telescope controlled by:.</b> Det kommer att visa "
-"ett teleskop som reagerar på samma sätt som ett riktigt teleskop som styrs "
-"av insticksprogrammet."
+"Om du vill testa insticksmodulen utan att en verklig enhet är ansluten till "
+"datorn väljer du <b>Nothing, utan simulerar bara en sådan (en rörlig ret</b>"
+" ikel) i fältet <b>Telescope controlled by:.</b> Det kommer att visa ett "
+"teleskop som reagerar på samma sätt som ett riktigt teleskop som styrs av "
+"insticksmodulen."
 
 #. TRANSLATORS: The text between braces is the text of an HTML link.
 #: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:513
@@ -25062,7 +25060,7 @@ msgid ""
 "See the section above about {field of view indicators} for a possible "
 "practical application (emulating 'Telrad' circles)."
 msgstr ""
-"Se avsnittet ovan om {siktfältsindikatorer} för en möjlig praktisk "
+"Se avsnittet ovan om {field of view indicators} för en möjlig praktisk "
 "tillämpning (emulering av \"Telrad\"-cirklar)."
 
 #. TRANSLATORS: The text between braces is the text of an HTML link.
@@ -25557,7 +25555,7 @@ msgid ""
 "Plugin implementation of 0.9.x series Text User Interface (TUI), used in "
 "planetarium systems"
 msgstr ""
-"Insticksprogram för versioner ur 0,9-seriernas Användargränssnitt för text, "
+"Insticksmodul för versioner ur 0,9-seriernas Användargränssnitt för text, "
 "som används i planetariumsystem"
 
 #: plugins/TextUserInterface/src/TextUserInterface.cpp:155
@@ -25996,7 +25994,7 @@ msgid ""
 "bodies. If something goes wrong and Stellarium crashes and/or doesn't start,"
 " you can manually delete that file from:"
 msgstr ""
-"Det här insticksprogrammet redigerar en anpassad konfigurationsfil för "
+"Den här insticksmodulen redigerar en anpassad konfigurationsfil för "
 "småkroppar i solsystemet. Om något går fel och Stellarium kraschar eller "
 "inte startar kan du radera filen manuellt här:"
 
@@ -26046,7 +26044,7 @@ msgstr "Historiska supernovor"
 
 #: plugins/Supernovae/src/Supernovae.cpp:76
 msgid "This plugin allows you to see some bright historical supernovae."
-msgstr "Detta insticksprogram visar ljusa historiska supernovor."
+msgstr "Denna insticksmodul visar ljusa historiska supernovor."
 
 #: plugins/Supernovae/src/Supernovae.cpp:157
 msgid "Historical Supernovae configuration window"
@@ -26070,7 +26068,7 @@ msgstr "Insticksmodulen Historiska supernovor"
 
 #: plugins/Supernovae/src/gui/SupernovaeDialog.cpp:120
 msgid "This plugin allows you to see some bright historical supernovae: "
-msgstr "Detta insticksprogram visar några ljusa historiska supernovor: "
+msgstr "Denna insticksmodul visar några ljusa historiska supernovor: "
 
 #: plugins/Supernovae/src/gui/SupernovaeDialog.cpp:122
 #: plugins/Novae/src/gui/NovaeDialog.cpp:124
@@ -26095,8 +26093,8 @@ msgid ""
 " supernovae. Figures and a description of the model can be found in the "
 "Stellarium User Guide."
 msgstr ""
-"Detta insticksprogram implementerar en enkel modell över ljuskurvor för typ "
-"I- och typ II-supernovor. Figurer och förklaring över modellen hittas i "
+"Denna insticksmodul implementerar en enkel modell över ljuskurvor för typ I-"
+" och typ II-supernovor. Figurer och förklaring över modellen hittas i "
 "Stellariums användarhandbok."
 
 #: plugins/Supernovae/src/gui/SupernovaeDialog.cpp:129
@@ -26179,7 +26177,7 @@ msgstr "Navigationsstjärnor"
 #: plugins/NavStars/src/gui/NavStarsWindow.cpp:304
 msgid "This plugin marks navigational stars from a selected set."
 msgstr ""
-"Detta insticksprogram markerar navigationsstjärnor från en utvald samling."
+"Denna insticksmodul markerar navigationsstjärnor från en utvald samling."
 
 #: plugins/NavStars/src/NavStars.cpp:124
 msgid "Mark the navigational stars"
@@ -26494,7 +26492,7 @@ msgstr "Apollo rymdprogram"
 
 #: plugins/NavStars/src/gui/NavStarsWindow.cpp:297
 msgid "Navigational Stars Plug-in"
-msgstr "Insticksprogram för navigationsstjärnor"
+msgstr "Insticksmodul för navigationsstjärnor"
 
 #: plugins/NavStars/src/gui/NavStarsWindow.cpp:308
 msgid ""
@@ -26502,7 +26500,7 @@ msgid ""
 "&gt; Additional coordinates (from plugins)\""
 msgstr ""
 "Ytterligare informationsfält kan visas genom att trycka på \"Information "
-"&gt; Ytterligare koordinater (från insticksprogram)\""
+"&gt; Ytterligare koordinater (från insticksmodul)\""
 
 #: plugins/NavStars/src/gui/NavStarsWindow.cpp:312
 msgid "These fields are:"
@@ -26719,7 +26717,7 @@ msgstr "Ljusa novor"
 
 #: plugins/Novae/src/Novae.cpp:76 plugins/Novae/src/gui/NovaeDialog.cpp:119
 msgid "A plugin that shows some bright novae in the Milky Way galaxy."
-msgstr "Ett insticksprogram som visar några ljusstarka novor i Vintergatan."
+msgstr "En insticksmodul som visar några ljusstarka novor i Vintergatan."
 
 #: plugins/Novae/src/Novae.cpp:151
 msgid "Bright Novae configuration window"
@@ -26743,7 +26741,7 @@ msgstr ""
 
 #: plugins/Novae/src/gui/NovaeDialog.cpp:122
 msgid "This plugin allows you to see recent bright novae: "
-msgstr "Detta insticksprogram visar nyliga ljusstarka novor: "
+msgstr "Denna insticksmodul visar nyliga ljusstarka novor: "
 
 #: plugins/Novae/src/gui/NovaeDialog.cpp:125
 #, qt-format
@@ -26755,7 +26753,7 @@ msgid ""
 "This plugin uses a very simple model for calculation of light curves for "
 "novae stars."
 msgstr ""
-"Detta insticksprogram använder sig av en enkel modell för beräkning av "
+"Denna insticksmodul använder sig av en enkel modell för beräkning av "
 "ljuskurvor för stjärnnovor."
 
 #: plugins/Novae/src/gui/NovaeDialog.cpp:128
@@ -26772,8 +26770,8 @@ msgid ""
 "If a nova has no values for decay of magnitude then this plugin will use "
 "generalized values for it."
 msgstr ""
-"Om en nova inte har några värden för minskning av ljusstyrka kommer detta "
-"insticksprogram att använda generaliserade värden."
+"Om en nova inte har några värden för minskning av ljusstyrka kommer denna "
+"insticksmodul att använda generaliserade värden."
 
 #: plugins/Novae/src/gui/NovaeDialog.cpp:211
 msgid "Novae is updated"
@@ -26793,9 +26791,9 @@ msgid ""
 "catalogue of quasars was compiled from 'Quasars and Active Galactic Nuclei' "
 "(13th Ed.) (Veron+ 2010)"
 msgstr ""
-"Ett insticksprogram som visar några kvasarer som är ljusare än visuell "
-"magnitud 18. Katalogen över kvasarer har sammanställts från \"Quasars and "
-"Active Galactic Nuclei\" (13th Ed.) (Veron+ 2010)"
+"En insticksmodul som visar några kvasarer som är ljusare än visuell magnitud"
+" 18. Katalogen över kvasarer har sammanställts från \"Quasars and Active "
+"Galactic Nuclei\" (13th Ed.) (Veron+ 2010)"
 
 #: plugins/Quasars/src/Quasars.cpp:178
 msgid "Show quasars"
@@ -26835,9 +26833,9 @@ msgid ""
 "visual magnitude 18. The catalogue of quasars was compiled from \"Quasars "
 "and Active Galactic Nuclei\" (13th Ed.)"
 msgstr ""
-"Insticksprogrammet Quasars ger visualisering av vissa kvasarer som är "
-"ljusare än visuell magnitud 18. Katalogen över kvasarer har sammanställts "
-"från \"Quasars and Active Galactic Nuclei\" (13th Ed.)"
+"Insticksmodulen Quasars ger visualisering av vissa kvasarer som är ljusare "
+"än visuell magnitud 18. Katalogen över kvasarer har sammanställts från "
+"\"Quasars and Active Galactic Nuclei\" (13th Ed.)"
 
 #: plugins/Quasars/src/gui/QuasarsDialog.cpp:126
 msgid "Veron+ 2010"
@@ -26882,7 +26880,7 @@ msgid ""
 "This plugin plots the position of various pulsars, with object information "
 "about each one."
 msgstr ""
-"Detta insticksprogram visar flera pulsarers positioner, med information om "
+"Denna insticksmodul visar flera pulsarers positioner, med information om "
 "varje."
 
 #: plugins/Pulsars/src/Pulsars.cpp:177
@@ -27135,7 +27133,7 @@ msgid ""
 "This plugin was created in the 2015 campaign of the ESA Summer of Code in "
 "Space programme."
 msgstr ""
-"Detta insticksprogram skapades under 2015 års kampanj inom ESA:s program "
+"Denna insticksmodul skapades under 2015 års kampanj inom ESA:s program "
 "Summer of Code in Space."
 
 #: plugins/RemoteControl/src/RemoteControl.cpp:160
@@ -27148,14 +27146,14 @@ msgstr "Konfiguration av fjärrkontroll"
 
 #: plugins/RemoteControl/src/gui/RemoteControlDialog.cpp:134
 msgid "Remote Control Plug-in"
-msgstr "Insticksprogrammet för fjärrstyrning"
+msgstr "Insticksmodulen för fjärrstyrning"
 
 #: plugins/RemoteControl/src/gui/RemoteControlDialog.cpp:142
 msgid ""
 "The Remote Control plugin provides a web interface to allow state changes "
 "and triggering scripts using a connected webbrowser."
 msgstr ""
-"Insticksprogrammet för fjärrkontroll ger ett webbgränssnitt som tillåter "
+"Insticksmodulen för fjärrkontroll ger ett webbgränssnitt som tillåter "
 "statusförändringar och startar skript med hjälp av en ansluten webbläsare."
 
 #: plugins/RemoteControl/src/gui/RemoteControlDialog.cpp:148
@@ -27169,13 +27167,12 @@ msgstr ""
 
 #: plugins/RemoteControl/src/gui/RemoteControlDialog.cpp:155
 msgid "This plugin was developed during ESA SoCiS 2015."
-msgstr "Detta insticksprogram utvecklades under ESA SoCiS 2015."
+msgstr "Denna insticksmodul utvecklades under ESA SoCiS 2015."
 
 #. TRANSLATORS: The text between braces is the text of an HTML link.
 #: plugins/RemoteControl/src/gui/RemoteControlDialog.cpp:157
 msgid "This plugin uses the {QtWebApp HTTP server} by Stefan Frings."
-msgstr ""
-"Detta insticksprogram använder {QtWebApp HTTP-server} av Stefan Frings."
+msgstr "Denna insticksmodul använder {QtWebApp HTTP-server} av Stefan Frings."
 
 #: plugins/RemoteControl/src/gui/RemoteControlDialog.cpp:159
 #: plugins/ArchaeoLines/src/gui/ArchaeoLinesDialog.cpp:244
@@ -27189,7 +27186,7 @@ msgstr "Publikationer"
 #: plugins/Calendars/src/gui/CalendarsDialog.cpp:241
 #: plugins/OnlineQueries/src/gui/OnlineQueriesDialog.cpp:199
 msgid "If you use this plugin in your publications, please cite:"
-msgstr "Om du använder detta insticksprogram i dina publikationer, citera:"
+msgstr "Om du använder denna insticksmodul i dina publikationer, citera:"
 
 #: plugins/RemoteControl/src/gui/RemoteControlDialog.cpp:205
 #, qt-format
@@ -27207,7 +27204,7 @@ msgstr "Konfiguration för fjärrstyrning"
 
 #: plugins/RemoteControl/src/ui_remoteControlDialog.h:260
 msgid "Remote Control Plug-in Configuration"
-msgstr "Konfiguration för insticksprogrammet för fjärrstyrning"
+msgstr "Konfiguration för insticksmodulen för fjärrstyrning"
 
 #: plugins/RemoteControl/src/ui_remoteControlDialog.h:261
 msgid "Port Number:"
@@ -27300,7 +27297,7 @@ msgid ""
 "This plugin was created in the 2015/2016 campaigns of the ESA Summer of Code"
 " in Space programme."
 msgstr ""
-"Detta insticksprogram skapades under 2015/2016 års kampanjer inom ESA-"
+"Denna insticksmodul skapades under 2015/2016 års kampanjer inom ESA-"
 "programmet Summer of Code in Space."
 
 #: plugins/RemoteSync/src/gui/RemoteSyncDialog.cpp:132
@@ -27362,14 +27359,14 @@ msgstr "Ansluten till %1: %2"
 
 #: plugins/RemoteSync/src/gui/RemoteSyncDialog.cpp:207
 msgid "Remote Sync Plug-in"
-msgstr "Insticksprogram för fjärrsynkronisering"
+msgstr "Insticksmodul för fjärrsynkronisering"
 
 #: plugins/RemoteSync/src/gui/RemoteSyncDialog.cpp:215
 msgid ""
 "The Remote Sync plugin provides state synchronization for multiple "
 "Stellarium instances running in a network."
 msgstr ""
-"Insticksprogrammet Remote Sync tillhandahåller tillståndssynkronisering för "
+"Insticksmodulen Remote Sync tillhandahåller tillståndssynkronisering för "
 "flera Stellarium-instanser som körs i ett nätverk."
 
 #: plugins/RemoteSync/src/gui/RemoteSyncDialog.cpp:216
@@ -27394,7 +27391,7 @@ msgstr "Se manualen för en detaljerad beskrivning."
 
 #: plugins/RemoteSync/src/gui/RemoteSyncDialog.cpp:219
 msgid "This plugin was developed during ESA SoCiS 2015&amp;2016."
-msgstr "Detta insticksprogram utvecklades under ESA SoCiS 2015&amp;2016."
+msgstr "Denna insticksmodul utvecklades under ESA SoCiS 2015&amp;2016."
 
 #: plugins/RemoteSync/src/gui/RemoteSyncDialog.cpp:248
 msgid "Server Name"
@@ -27406,7 +27403,7 @@ msgstr "Server ej aktiv."
 
 #: plugins/RemoteSync/src/ui_remoteSyncDialog.h:422
 msgid "Remote Sync Plug-in Configuration"
-msgstr "Inställningar för insticksprogrammet Fjärrsynkronisering"
+msgstr "Inställningar för insticksmodulen Fjärrsynkronisering"
 
 #: plugins/RemoteSync/src/ui_remoteSyncDialog.h:423
 #: plugins/MeteorShowers/src/ui_MSConfigDialog.h:430
@@ -27509,7 +27506,7 @@ msgid ""
 "This plugin plots the position of stars with exoplanets. Exoplanets data is "
 "derived from the 'Extrasolar Planets Encyclopaedia' at exoplanet.eu"
 msgstr ""
-"Detta insticksprogram visar stjärnor med exoplaneter och deras positioner. "
+"Denna insticksmodul visar stjärnor med exoplaneter och deras positioner. "
 "Informationen är hämtad från 'Extrasolar Planets Encyclopaedia' på hemsidan "
 "exoplanet.eu"
 
@@ -27781,7 +27778,7 @@ msgid ""
 "This plugin plots the position of stars with exoplanets. Exoplanets data is "
 "derived from \"%1The Extrasolar Planets Encyclopaedia%2\""
 msgstr ""
-"Detta insticksprogram visar stjärnor med exoplaneter och deras positioner. "
+"Denna insticksmodul visar stjärnor med exoplaneter och deras positioner. "
 "Informationen är hämtad från \"%1The Extrasolar Planets Encyclopaedia%2\""
 
 #: plugins/Exoplanets/src/gui/ExoplanetsDialog.cpp:295
@@ -27821,8 +27818,8 @@ msgid ""
 "This plugin can display potential habitable exoplanets (orange marker) and "
 "some information about those planets."
 msgstr ""
-"Detta insticksprogram visar möjliga beboeliga planeter (orangemarkerade) och"
-" information om dessa planeter."
+"Denna insticksmodul visar möjliga beboeliga planeter (orangemarkerade) och "
+"information om dessa planeter."
 
 #: plugins/Exoplanets/src/gui/ExoplanetsDialog.cpp:321
 msgid ""
@@ -30453,7 +30450,7 @@ msgstr ""
 "räknas som observerbart om det befinner sig över horisonten någon del av "
 "natten. Här visas också datumen för det största vinkelavståndet från solen "
 "samt akronykisk och kosmisk uppgång och nedgång. Förklaringar finns under "
-"fliken ”Om” i insticksprogrammets inställningar."
+"fliken ”Om” i insticksmodulens inställningar."
 
 #: plugins/Observability/src/Observability.cpp:162
 #, qt-format
@@ -30596,10 +30593,10 @@ msgid ""
 "taken into account.<br><br> The author thanks Alexander Wolf and Georg Zotti"
 " for their advice.<br><br>Ivan Marti-Vidal (Onsala Space Observatory)"
 msgstr ""
-"Insticksprogram som analyserar synligheten för en vald källa (eller mitten "
-"av skärmen, om ingen källa är vald). Tillägget kan också visa tid för "
-"uppgång, högsta höjd över horisonten och nedgång och även bästa synligheten "
-"på året (största vinkelavståndet från solen), datumspann när källan är över "
+"Insticksmodul som analyserar synligheten för en vald källa (eller mitten av "
+"skärmen, om ingen källa är vald). Tillägget kan också visa tid för uppgång, "
+"högsta höjd över horisonten och nedgång och även bästa synligheten på året "
+"(största vinkelavståndet från solen), datumspann när källan är över "
 "horisonten när himlen är mörk och datum för akronykisk och kosmisk "
 "uppgång/nedgång. <br>Bandata för solsystemsobjekt och parallax tas med i "
 "beräkningen.<br><br> Skaparen tackar Alexander Wolf och Georg Zotti för "
@@ -30751,7 +30748,7 @@ msgstr ""
 " nedgången'. I det andra exemplet (t.ex. ett tidsspann på formen 1 jan till "
 "20 maj och 21 sep till 31 dec) kommer det första datumet (20 maj i detta "
 "fall) ligga nära den heliakiska nedgången, och det andra (21 sep) ligga nära"
-" den heliakiska uppgången. I framtida versioner av detta insticksprogram "
+" den heliakiska uppgången. I framtida versioner av denna insticksmodul "
 "kommer mer exakta ekvationer för att uppskatta heliakisk uppgång/nedgång för"
 " stjärnor och planeter (som då inte påverkas av ett av användaren "
 "förinställt värde på solens höjd) att finnas tillgängliga."
@@ -30835,7 +30832,7 @@ msgstr "Tidsekvation"
 #: plugins/EquationOfTime/src/EquationOfTime.cpp:53
 #: plugins/EquationOfTime/src/gui/EquationOfTimeWindow.cpp:92
 msgid "This plugin shows the value of the equation of time."
-msgstr "Detta insticksprogram visar värdet på tidsekvationen."
+msgstr "Denna insticksmodul visar värdet på tidsekvationen."
 
 #: plugins/EquationOfTime/src/EquationOfTime.cpp:98
 msgid "Show value of the equation of time"
@@ -30843,7 +30840,7 @@ msgstr "Visa värdet av tidsekvationen"
 
 #: plugins/EquationOfTime/src/gui/EquationOfTimeWindow.cpp:86
 msgid "Equation of Time plug-in"
-msgstr "Insticksprogram för tidsekvation"
+msgstr "Insticksmodul för tidsekvation"
 
 #: plugins/EquationOfTime/src/ui_equationOfTimeWindow.h:209
 msgid ""
@@ -30868,7 +30865,7 @@ msgstr ""
 
 #: plugins/EquationOfTime/src/ui_equationOfTimeWindow.h:211
 msgid "Show plug-ins button on toolbar"
-msgstr "Visa knapp för insticksprogrammet på verktygsfältet"
+msgstr "Visa knapp för insticksmodulen på verktygsfältet"
 
 #: plugins/EquationOfTime/src/ui_equationOfTimeWindow.h:212
 msgid "Use minutes and seconds"
@@ -30923,8 +30920,8 @@ msgid ""
 "This plugin was initially created in the 2013 campaign of the ESA Summer of "
 "Code in Space programme."
 msgstr ""
-"Detta insticksprogram skapades ursprungligen under 2013 års kampanj inom "
-"ESA-programmet Summer of Code in Space."
+"Denna insticksmodul skapades ursprungligen under 2013 års kampanj inom ESA-"
+"programmet Summer of Code in Space."
 
 #: plugins/MeteorShowers/src/MeteorShowersMgr.cpp:678
 msgid ""
@@ -30936,13 +30933,13 @@ msgid ""
 "and <a href=\"https://www.ta3.sk/IAUC22DB/MDC2007/\">IAU Meteor Data "
 "Center</a>.</p>"
 msgstr ""
-"<p>Med detta insticksprogram kan du simulera periodiska meteorregn och visa "
-"en markör för varje aktiv och inaktiv radiant.</p><p>Genom ett enda klick på"
-" radiantens markör kan du se alla detaljer om dess position och aktivitet. "
-"De flesta data som används i detta insticksprogram kommer från den "
-"officiella <a href=\"http://imo.net\">International Meteor Organization-"
-"katalogen</a> och <a href=\"https://www.ta3.sk/IAUC22DB/MDC2007/\">IAU "
-"Meteor Data Center</a>.</p>"
+"<p>Med denna insticksmodul kan du simulera periodiska meteorregn och visa en"
+" markör för varje aktiv och inaktiv radiant.</p><p>Genom ett enda klick på "
+"radiantens markör kan du se alla detaljer om dess position och aktivitet. De"
+" flesta data som används i denna insticksmodul kommer från den officiella <a"
+" href=\"http://imo.net\">International Meteor Organization-katalogen</a> och"
+" <a href=\"https://www.ta3.sk/IAUC22DB/MDC2007/\">IAU Meteor Data "
+"Center</a>.</p>"
 
 #: plugins/MeteorShowers/src/MeteorShowers.cpp:145
 #: plugins/MeteorShowers/src/ui_MSConfigDialog.h:422
@@ -31525,15 +31522,15 @@ msgstr "Uppdatering lyckades"
 
 #: plugins/MeteorShowers/src/gui/MSConfigDialog.cpp:193
 msgid "Meteor Showers Plug-in"
-msgstr "Insticksprogram för meteorregn"
+msgstr "Insticksmodul för meteorregn"
 
 #: plugins/MeteorShowers/src/gui/MSConfigDialog.cpp:203
 msgid ""
 "This plugin enables you to simulate and predict periodic meteor showers and "
 "to display a marker for each active and inactive radiant."
 msgstr ""
-"Med detta insticksprogram kan du simulera och förutsäga periodiska "
-"meteorregn och visa en markör för varje aktiv och inaktiv radiant."
+"Med denna insticksmodul kan du simulera och förutsäga periodiska meteorregn "
+"och visa en markör för varje aktiv och inaktiv radiant."
 
 #: plugins/MeteorShowers/src/gui/MSConfigDialog.cpp:209
 msgid ""
@@ -31544,7 +31541,7 @@ msgid ""
 " Center</a>."
 msgstr ""
 "Genom ett enda klick på radiantens markör kan du se alla detaljer om dess "
-"position och aktivitet. De flesta data som används i detta insticksprogram "
+"position och aktivitet. De flesta data som används i denna insticksmodul "
 "kommer från den officiella <a href=\"https://imo.net\">International Meteor "
 "Organization-katalogen</a> och <a "
 "href=\"https://www.ta3.sk/IAUC22DB/MDC2007/\">IAU Meteor Data Center</a>."
@@ -31579,11 +31576,11 @@ msgid ""
 " are taken into account. Moonlight can also reduce the hourly rate, but it "
 "doesn't take into account."
 msgstr ""
-"Detta insticksprogram använder två modeller för att beräkna ZHR, förutsatt "
-"att aktivitetsprofilen för meteorregn följer den dubbla exponentiella "
-"formen. För att förutsäga den lokala timfrekvensen tas hänsyn till "
-"strålningshöjden och himlens gränsmagnitud. Månljus kan också minska "
-"timfrekvensen, men det tas inte med i beräkningen."
+"Denna insticksmodul använder två modeller för att beräkna ZHR, förutsatt att"
+" aktivitetsprofilen för meteorregn följer den dubbla exponentiella formen. "
+"För att förutsäga den lokala timfrekvensen tas hänsyn till strålningshöjden "
+"och himlens gränsmagnitud. Månljus kan också minska timfrekvensen, men det "
+"tas inte med i beräkningen."
 
 #: plugins/MeteorShowers/src/gui/MSConfigDialog.cpp:241
 msgid "Terms"
@@ -31734,8 +31731,8 @@ msgid ""
 "This plugin was initially created as a project of the ESA Summer of Code in "
 "Space 2013."
 msgstr ""
-"Detta insticksprogram skapades ursprungligen som ett projekt under ESA "
-"Summer of Code in Space 2013."
+"Denna insticksmodul skapades ursprungligen som ett projekt under ESA Summer "
+"of Code in Space 2013."
 
 #: plugins/MeteorShowers/src/gui/MSConfigDialog.cpp:298
 msgid "Info"
@@ -31804,11 +31801,11 @@ msgstr "Allmänna inställningar"
 
 #: plugins/MeteorShowers/src/ui_MSConfigDialog.h:397
 msgid "Enable plugin at startup"
-msgstr "Aktivera insticksprogram vid uppstart"
+msgstr "Aktivera insticksmodul vid uppstart"
 
 #: plugins/MeteorShowers/src/ui_MSConfigDialog.h:398
 msgid "Show a button to enable/disable the plugin"
-msgstr "Visa en knapp för aktivering/inaktivering av insticksprogram"
+msgstr "Visa en knapp för aktivering/inaktivering av insticksmodul"
 
 #: plugins/MeteorShowers/src/ui_MSConfigDialog.h:399
 msgid "Show a button to open the search panel"
@@ -31936,7 +31933,7 @@ msgstr "Läs mer på"
 
 #: plugins/MosaicCamera/src/gui/MosaicCameraDialog.cpp:231
 msgid "Mosaic Camera Plug-in"
-msgstr "Kameramosaikens insticksprogram"
+msgstr "Kameramosaikens insticksmodul"
 
 #: plugins/MosaicCamera/src/gui/MosaicCameraDialog.cpp:235
 msgid ""
@@ -31944,8 +31941,8 @@ msgid ""
 "position of an overlay is defined by its J2000 RA/Dec coordinates, and a "
 "camera rotation angle."
 msgstr ""
-"Kameramosaikens insticksprogram visar kamerasensorernas gränser på himlen. "
-"Ett överläggs position anges med dess rektascensions- och "
+"Kameramosaikens insticksmodul visar kamerasensorernas gränser på himlen. Ett"
+" överläggs position anges med dess rektascensions- och "
 "deklinationskoordinater för J2000 samt kamerans rotationsvinkel."
 
 #: plugins/MosaicCamera/src/ui_mosaicCameraDialog.h:244
@@ -31956,7 +31953,7 @@ msgstr "Konfiguration för kameramosaik"
 #: plugins/PointerCoordinates/src/ui_pointerCoordinatesWindow.h:268
 #: plugins/TimeNavigator/src/ui_timeNavigatorDialog.h:1271
 msgid "Show plug-in button on toolbar"
-msgstr "Visa knapp för insticksprogrammet på verktygsfältet"
+msgstr "Visa knapp för insticksmodulen på verktygsfältet"
 
 #: plugins/MosaicCamera/src/ui_mosaicCameraDialog.h:251
 msgid "Right Ascension:"
@@ -32094,7 +32091,7 @@ msgstr "Pekarkoordinater"
 
 #: plugins/PointerCoordinates/src/PointerCoordinates.cpp:61
 msgid "This plugin shows the coordinates of the mouse pointer."
-msgstr "Detta insticksprogram visar muspekarens koordinater."
+msgstr "Denna insticksmodul visar muspekarens koordinater."
 
 #: plugins/PointerCoordinates/src/PointerCoordinates.cpp:110
 msgid "Show coordinates of the mouse pointer"
@@ -32152,7 +32149,7 @@ msgstr "HA/Dec"
 
 #: plugins/PointerCoordinates/src/gui/PointerCoordinatesWindow.cpp:121
 msgid "Pointer Coordinates plug-in"
-msgstr "Insticksprogrammet för pekarkoordinater"
+msgstr "Insticksmodulen för pekarkoordinater"
 
 #: plugins/PointerCoordinates/src/gui/PointerCoordinatesWindow.cpp:128
 msgid "Show coordinates of the mouse cursor on the screen."
@@ -32264,7 +32261,7 @@ msgstr "Y-koordinat"
 
 #: plugins/Scenery3d/src/Scenery3d.cpp:284
 msgid "Scenery3d plugin loaded!"
-msgstr "Insticksprogrammet för 3D-scener inläst!"
+msgstr "Insticksmodulen för 3D-scener inläst!"
 
 #: plugins/Scenery3d/src/Scenery3d.cpp:342
 msgid "Scenery3d: 3D landscapes"
@@ -32450,7 +32447,7 @@ msgid ""
 "Institute for Archaeological Prospection and Virtual Archaeology, Vienna, "
 "Austria (http://archpro.lbg.ac.at/)."
 msgstr ""
-"Utvecklingen av detta insticksprogram har delvis stöttats av projektet "
+"Utvecklingen av denna insticksmodul har delvis stöttats av projektet "
 "ASTROSIM (P 21208-G19; https://astrosim.univie.ac.at/) inom ramen för den "
 "österrikiska vetenskapsfonden (FWF). <br/>Ytterligare utveckling stöds "
 "delvis av Ludwig Boltzmann Institute for Archaeological Prospection and "
@@ -32877,8 +32874,7 @@ msgstr ""
 
 #: plugins/SkyCultureMaker/src/SkyCultureMaker.cpp:68
 msgid "Plugin to draw and export sky cultures in Stellarium."
-msgstr ""
-"Insticksprogram för att rita och exportera himmelskulturer i Stellarium"
+msgstr "Insticksmodul för att rita och exportera himmelskulturer i Stellarium"
 
 #: plugins/SkyCultureMaker/src/SkyCultureMaker.cpp:554
 msgid "INFO"
@@ -34025,14 +34021,14 @@ msgstr "fel om du kan läsa detta"
 
 #: plugins/ArchaeoLines/src/gui/ArchaeoLinesDialog.cpp:213
 msgid "ArchaeoLines Plug-in"
-msgstr "Insticksprogram för arkeolinjer"
+msgstr "Insticksmodul för arkeolinjer"
 
 #: plugins/ArchaeoLines/src/gui/ArchaeoLinesDialog.cpp:220
 msgid ""
 "The ArchaeoLines plugin displays any combination of declination arcs most "
 "relevant to archaeo- or ethnoastronomical studies."
 msgstr ""
-"Insticksprogrammet för arkeolinjer visar alla kombinationer av "
+"Insticksmodulen för arkeolinjer visar alla kombinationer av "
 "deklinationslinjer som är relevanta för studier av arkeo- och etnoastronomi."
 
 #: plugins/ArchaeoLines/src/gui/ArchaeoLinesDialog.cpp:221
@@ -34300,8 +34296,7 @@ msgstr "Vts"
 
 #: plugins/Vts/src/Vts.cpp:155
 msgid "Allow to use Stellarium as a plugin in CNES VTS."
-msgstr ""
-"Gör det möjligt att använda Stellarium som insticksprogram i CNES VTS."
+msgstr "Gör det möjligt att använda Stellarium som insticksmodul i CNES VTS."
 
 #: plugins/Calendars/src/Calendars.cpp:92
 #: plugins/Calendars/src/Calendars.cpp:224
@@ -39582,15 +39577,15 @@ msgstr "Jezdegerdiska eran"
 
 #: plugins/Calendars/src/gui/CalendarsDialog.cpp:194
 msgid "Calendars Plug-in"
-msgstr "Insticksprogrammet Kalendrar"
+msgstr "Insticksmodulen Kalendrar"
 
 #: plugins/Calendars/src/gui/CalendarsDialog.cpp:201
 msgid ""
 "The Calendars plugin provides an interface to various calendars used around "
 "the world."
 msgstr ""
-"Insticksprogrammet Kalendrar skapar ett gränssnitt för flera olika kalendrar"
-" som används världen över."
+"Insticksmodulen Kalendrar skapar ett gränssnitt för flera olika kalendrar "
+"som används världen över."
 
 #: plugins/Calendars/src/gui/CalendarsDialog.cpp:202
 msgid "Julian Calendar"
@@ -39725,8 +39720,8 @@ msgid ""
 "The plugin is still under development. Please cross-check results and report"
 " errors."
 msgstr ""
-"Insticksprogrammet är fortfarande under utveckling. Kontrollera resultaten "
-"med andra källor, och rapportera in fel."
+"Insticksmodulen är fortfarande under utveckling. Kontrollera resultaten med "
+"andra källor, och rapportera in fel."
 
 #: plugins/Calendars/src/gui/CalendarsDialog.cpp:238
 msgid ""
@@ -39741,7 +39736,7 @@ msgstr "Referenser"
 
 #: plugins/Calendars/src/gui/CalendarsDialog.cpp:248
 msgid "This plugin is based on:"
-msgstr "Detta insticksprogram är baserat på:"
+msgstr "Denna insticksmodul är baserad på:"
 
 #: plugins/Calendars/src/ui_calendarsDialog.h:1000
 msgid "Calendars Configuration"
@@ -39749,7 +39744,7 @@ msgstr "Konfiguration för kalendrar"
 
 #: plugins/Calendars/src/ui_calendarsDialog.h:1001
 msgid "Calendars Plug-in Configuration"
-msgstr "Konfiguration för insticksprogrammet Kalendrar"
+msgstr "Konfiguration för insticksmodulen Kalendrar"
 
 #: plugins/Calendars/src/ui_calendarsDialog.h:1009
 msgctxt "calendar"
@@ -40141,7 +40136,7 @@ msgid ""
 "This plugin allows object information retrieval from selected online "
 "services."
 msgstr ""
-"Detta insticksprogram möjliggör hämtning av objektinformation från utvalda "
+"Denna insticksmodul möjliggör hämtning av objektinformation från utvalda "
 "onlinetjänster."
 
 #: plugins/OnlineQueries/src/OnlineQueries.cpp:116
@@ -40240,8 +40235,8 @@ msgid ""
 "The OnlineQueries plugin provides an interface to various online sources for"
 " astronomical information."
 msgstr ""
-"Insticksprogrammet för onlineförfrågningar ger ett gränssnitt till flertalet"
-" onlinekällor med astronomisk information."
+"Insticksmodulen för onlineförfrågningar ger ett gränssnitt till flertalet "
+"onlinekällor med astronomisk information."
 
 #: plugins/OnlineQueries/src/gui/OnlineQueriesDialog.cpp:189
 msgid "Wikipedia, the free online encyclopedia"
@@ -40697,14 +40692,14 @@ msgstr "Internt fel: dålig distorsionsmodell vald"
 
 #: plugins/LensDistortionEstimator/src/gui/LensDistortionEstimatorDialog.cpp:1748
 msgid "Lens Distortion Estimator Plug-in"
-msgstr "Insticksprogram för beräkning av linsdistorsion"
+msgstr "Insticksmodul för beräkning av linsdistorsion"
 
 #: plugins/LensDistortionEstimator/src/gui/LensDistortionEstimatorDialog.cpp:1757
 msgid ""
 "This plugin lets you estimate distortion of the objective lens of your "
 "camera and generate a distortion model for use with the lensfun library."
 msgstr ""
-"Med detta insticksprogram kan du uppskatta distorsionen i objektivet på din "
+"Med denna insticksmodul kan du uppskatta distorsionen i objektivet på din "
 "kamera och generera en distorsionsmodell för användning med biblioteket "
 "Lensfun."
 
@@ -41147,8 +41142,8 @@ msgid ""
 "This plugin can plate-solve and position astronomical images, adding them as"
 " custom deep-sky object textures for rendering."
 msgstr ""
-"Det här insticksprogrammet bestämmer astronomiska bilders himmelskoordinater"
-" genom astrometrisk bildlösning och använder bilderna som egna texturer för "
+"Den här insticksmodulen bestämmer astronomiska bilders himmelskoordinater "
+"genom astrometrisk bildlösning och använder bilderna som egna texturer för "
 "djuprymdsobjekt."
 
 #: plugins/NebulaTextures/src/NebulaTextures.cpp:92
@@ -41203,7 +41198,7 @@ msgstr "World Coordinate System-datanedladdning klar. Bearbetar..."
 
 #: plugins/NebulaTextures/src/gui/NebulaTexturesDialog.cpp:301
 msgid "Nebula Textures Plugin"
-msgstr "Insticksprogrammet Nebulosatexturer"
+msgstr "Insticksmodulen Nebulosatexturer"
 
 #: plugins/NebulaTextures/src/gui/NebulaTexturesDialog.cpp:307
 msgid ""
@@ -41227,8 +41222,7 @@ msgstr ""
 #: plugins/NebulaTextures/src/gui/NebulaTexturesDialog.cpp:312
 msgid "See User Guide for details. Plugin data is located in:"
 msgstr ""
-"Se användarhandboken för mer information. Insticksprogrammets data finns "
-"här:"
+"Se användarhandboken för mer information. Insticksmodulens data finns här:"
 
 #: plugins/NebulaTextures/src/gui/NebulaTexturesDialog.cpp:368
 msgid "Open Image"
@@ -41331,7 +41325,7 @@ msgstr "Textur borttagen."
 #: plugins/NebulaTextures/src/ui_nebulaTexturesDialog.h:479
 #: plugins/NebulaTextures/src/ui_nebulaTexturesDialog.h:480
 msgid "Nebula Textures Plug-in Configuration"
-msgstr "Inställningar för insticksprogrammet Nebulosatexturer"
+msgstr "Inställningar för insticksmodulen Nebulosatexturer"
 
 #: plugins/NebulaTextures/src/ui_nebulaTexturesDialog.h:481
 msgid "Online plate-solving"
@@ -41881,7 +41875,7 @@ msgstr ""
 
 #: plugins/ObjectVisibility/src/ObjectVisibility.cpp:168
 msgid "Object Visibility plug-in dialog"
-msgstr "Dialog för insticksprogrammet Objektsynbarhet"
+msgstr "Dialog för insticksmodulen Objektsynbarhet"
 
 #: plugins/ObjectVisibility/src/ui_objectVisibilityDialog.h:939
 msgid "Object Visibility Configuration"
@@ -41890,7 +41884,7 @@ msgstr "Inställningar för objektsynbarhet"
 #: plugins/ObjectVisibility/src/ui_objectVisibilityDialog.h:940
 #: plugins/ObjectVisibility/src/gui/ObjectVisibilityDialog.cpp:1237
 msgid "Object Visibility plug-in"
-msgstr "Insticksprogrammet Objektsynbarhet"
+msgstr "Insticksmodulen Objektsynbarhet"
 
 #: plugins/ObjectVisibility/src/ui_objectVisibilityDialog.h:941
 #: plugins/ObjectVisibility/src/gui/ObjectVisibilityDialog.cpp:1158
@@ -42094,7 +42088,7 @@ msgstr "Skymningskarta"
 #: plugins/ObjectVisibility/src/gui/ObjectVisibilityDialog.cpp:295
 msgid "Only stars and DSOs may be used in this plugin!"
 msgstr ""
-"Endast stjärnor och djuprymdsobjekt kan väljas i det här insticksprogrammet!"
+"Endast stjärnor och djuprymdsobjekt kan väljas i den här insticksmodulen!"
 
 #: plugins/ObjectVisibility/src/gui/ObjectVisibilityDialog.cpp:297
 #, qt-format
@@ -42103,7 +42097,7 @@ msgid ""
 "Pluto and the four Galilean moons.  The current observing body (%1) is not "
 "supported."
 msgstr ""
-"Det här insticksprogrammet stöder observationer från jorden, månen, de åtta "
+"Den här insticksmodulen stöder observationer från jorden, månen, de åtta "
 "planeterna, Pluto och Jupiters fyra galileiska månar.  Det går inte att "
 "observera från den valda himlakroppen (%1)."
 
@@ -42211,7 +42205,7 @@ msgstr "inte en stjärna eller ett djuprymdsobjekt"
 #, qt-format
 msgid "%1 is %2. This plug-in only supports stars and deep-sky objects."
 msgstr ""
-"%1 är %2. Det här insticksprogrammet stöder endast stjärnor och "
+"%1 är %2. Den här insticksmodulen stöder endast stjärnor och "
 "djuprymdsobjekt."
 
 #: plugins/ObjectVisibility/src/gui/ObjectVisibilityDialog.cpp:1220
@@ -42231,11 +42225,11 @@ msgid ""
 "&delta; at the current epoch (precession and proper motion taken into "
 "account), five lines are drawn at fixed geographic latitudes:"
 msgstr ""
-"Det här insticksprogrammet visar på en karta över den himlakropp "
-"observatören befinner sig på var en vald stjärna eller ett valt "
-"djuprymdsobjekt kan ses.  För ett objekt med deklinationen &delta; vid "
-"aktuell epok (med hänsyn till precession och egenrörelse) ritas fem linjer "
-"vid fasta geografiska latituder:"
+"Den här insticksmodulen visar på en karta över den himlakropp observatören "
+"befinner sig på var en vald stjärna eller ett valt djuprymdsobjekt kan ses."
+"  För ett objekt med deklinationen &delta; vid aktuell epok (med hänsyn till"
+" precession och egenrörelse) ritas fem linjer vid fasta geografiska "
+"latituder:"
 
 #: plugins/ObjectVisibility/src/gui/ObjectVisibilityDialog.cpp:1254
 msgid ""
