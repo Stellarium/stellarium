@@ -939,8 +939,9 @@ void OctahedronPolygon::splitContourByPlan(int onLine, const SubContour& inputCo
 
 void OctahedronPolygon::computeBoundingCap()
 {
-	const QVector<Vec3d>& trianglesArray = outlineCachedVertexArray.vertex;
-	if (trianglesArray.isEmpty())
+	// The outline has no vertex inside the polygon, so that it can't bound a polygon as large as a hemisphere.
+	const QVector<Vec3d>& vertices = fillCachedVertexArray.vertex;
+	if (vertices.isEmpty())
 	{
 		capN.set(1,0,0);
 		capD = 2.;
@@ -948,22 +949,40 @@ void OctahedronPolygon::computeBoundingCap()
 	}
 	// This is a quite crappy algorithm
 	capN.set(0,0,0);
-	for (const auto& v : trianglesArray)
-		capN+=v;
-	capN.normalize();
+	for (int i=0;i+2<vertices.size();i+=3)
+	{
+		const Vec3d& v0 = vertices.at(i);
+		const Vec3d& v1 = vertices.at(i+1);
+		const Vec3d& v2 = vertices.at(i+2);
+		// Weigh the triangles by their size: the vertices are denser along the outline.
+		capN += (v0+v1+v2) * ((v1-v0)^(v2-v0)).norm();
+	}
+	if (capN.normSquared()>0.)
+		capN.normalize();
+	else
+		capN.set(1,0,0);
 	capD = 1.;
-	for (const auto& v : trianglesArray)
+	for (const auto& v : vertices)
 	{
 		if (capN*v<capD)
 			capD = capN*v;
 	}
+	// A cap larger than a hemisphere isn't convex. A fill triangle stays inside one octant, where a point
+	// is at most sqrt(3) times as far behind the plane of the cap as the vertices are.
+	if (capD<0.)
+		capD *= std::sqrt(3.);
 	capD*=capD>0 ? 0.9999999 : 1.0000001;
 #ifndef NDEBUG
-	for (const auto& v : trianglesArray)
+	for (const auto& v : vertices)
 	{
 		Q_ASSERT(capN*v>=capD);
 	}
 #endif
+	if (capD<=-1.)
+	{
+		capN.set(1,0,0);
+		capD = -2.;
+	}
 }
 
 OctahedronPolygon OctahedronPolygon::createAllSkyOctahedronPolygon()

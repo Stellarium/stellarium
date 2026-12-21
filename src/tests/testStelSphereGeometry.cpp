@@ -163,6 +163,27 @@ void TestStelSphericalGeometry::benchmarkSphericalCap()
 	}
 }
 
+void TestStelSphericalGeometry::testPolygonBoundingCap()
+{
+	// The ground below a horizon line at an altitude of 2 degrees is larger than a hemisphere.
+	QVector<Vec3d> horizon;
+	for (int azimuth=350; azimuth>=0; azimuth-=10)
+	{
+		Vec3d v;
+		StelUtils::spheToRect(azimuth*M_PI_180, 2.*M_PI_180, v);
+		horizon << v;
+	}
+	const SphericalRegionP ground = AllSkySphericalRegion().getSubtraction(SphericalPolygon(horizon));
+	const Vec3d zenith(0., 0., 1.), nadir(0., 0., -1.);
+	QVERIFY(ground->contains(nadir));
+	QVERIFY(!ground->contains(zenith));
+	const SphericalCap cap = ground->getBoundingCap();
+	QVERIFY(cap.contains(nadir));
+	QVERIFY(!cap.contains(zenith));
+	for (const auto& v : ground->getFillVertexArray().vertex)
+		QVERIFY(cap.contains(v));
+}
+
 void TestStelSphericalGeometry::testConsistency()
 {
 	QCOMPARE(bigSquare.getArea(), bigSquareConvex.getArea());
