@@ -46,12 +46,6 @@ inline bool intersectsBoundingCap(const Vec3d& n1, double d1, const Vec3d& n2, d
 	return d1+d2<=0. || a<=0. || (a<=1. && a*a <= (1.-d1*d1)*(1.-d2*d2));
 }
 
-inline bool containsBoundingCap(const Vec3d& n1, double d1, const Vec3d& n2, double d2)
-{
-	const double a = n1*n2-d1*d2;
-	return d1<=d2 && ( a>=1. || (a>=0. && a*a >= (1.-d1*d1)*(1.-d2*d2)));
-}
-
 static int getSide(const Vec3d& v, int onLine)
 {
 	Q_ASSERT(onLine>=0 && onLine<3);
@@ -763,8 +757,12 @@ bool OctahedronPolygon::intersects(const OctahedronPolygon& mpoly) const
 
 bool OctahedronPolygon::contains(const OctahedronPolygon& mpoly) const
 {
-	if (!containsBoundingCap(capN, capD, mpoly.capN, mpoly.capD))
-		return false;
+	// A polygon inside this one is inside its bounding cap, which the bounding cap of that polygon doesn't need to be.
+	for (const auto& v : mpoly.fillCachedVertexArray.vertex)
+	{
+		if (capN*v<capD)
+			return false;
+	}
 	OctahedronPolygon resOct(*this);
 	resOct.inPlaceUnion(mpoly);
 	return resOct.getArea()-getArea()<0.00000000001;

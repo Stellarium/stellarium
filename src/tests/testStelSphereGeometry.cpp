@@ -182,6 +182,19 @@ void TestStelSphericalGeometry::testPolygonBoundingCap()
 	QVERIFY(!cap.contains(zenith));
 	for (const auto& v : ground->getFillVertexArray().vertex)
 		QVERIFY(cap.contains(v));
+
+	// A polygon contains itself, whatever its bounding cap is.
+	for (int lon=0; lon<360; lon+=15)
+	{
+		QVector<Vec3d> corners(4);
+		StelUtils::spheToRect(lon*M_PI_180, 10.*M_PI_180, corners[0]);
+		StelUtils::spheToRect(lon*M_PI_180, 40.*M_PI_180, corners[1]);
+		StelUtils::spheToRect((lon+30)*M_PI_180, 40.*M_PI_180, corners[2]);
+		StelUtils::spheToRect((lon+30)*M_PI_180, 10.*M_PI_180, corners[3]);
+		const SphericalPolygon box(corners);
+		QVERIFY(box.getArea() > 0.);
+		QVERIFY(box.contains(box));
+	}
 }
 
 void TestStelSphericalGeometry::testConsistency()
