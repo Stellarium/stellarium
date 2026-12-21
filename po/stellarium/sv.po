@@ -96,7 +96,7 @@ msgstr "Asterismetiketter"
 
 #: src/core/modules/AsterismMgr.cpp:104
 msgid "Toggle single asterism selection mode"
-msgstr "Slå på enkel selektering av asterismer"
+msgstr "Växla läge för val av en enda asterism"
 
 #: src/core/modules/AsterismMgr.cpp:105 src/ui_viewDialog.h:5477
 msgid "Ray helpers"
@@ -158,7 +158,7 @@ msgstr "Välj alla stjärnbilder"
 
 #: src/core/modules/ConstellationMgr.cpp:162
 msgid "Reload the sky culture"
-msgstr "Läs om stjärnmytologin"
+msgstr "Läs in himmelskulturen igen"
 
 #: src/core/modules/ConstellationMgr.cpp:851 src/translations.h:896
 msgctxt "IAU constellation name"
@@ -708,7 +708,7 @@ msgstr "Halvskugga"
 
 #: src/core/modules/GridLinesMgr.cpp:786
 msgid "Invariable Plane"
-msgstr "Oföränderliga planet"
+msgstr "Invariabla planet"
 
 #: src/core/modules/GridLinesMgr.cpp:790 src/ui_viewDialog.h:5104
 msgid "Projected Solar Equator"
@@ -840,7 +840,7 @@ msgstr "Ekliptisk linje J2000"
 
 #: src/core/modules/GridLinesMgr.cpp:2055
 msgid "Invariable Plane line"
-msgstr "Linje för det oföränderliga planet"
+msgstr "Linje för det invariabla planet"
 
 #: src/core/modules/GridLinesMgr.cpp:2056
 msgid "Solar Equator Plane line"
@@ -2290,7 +2290,7 @@ msgstr "mörk nebulosa"
 
 #: src/core/modules/Nebula.cpp:84
 msgid "reflection nebula"
-msgstr "reflektionsnebulosa"
+msgstr "reflexionsnebulosa"
 
 #: src/core/modules/Nebula.cpp:85
 msgid "bipolar nebula"
@@ -2477,7 +2477,7 @@ msgstr "Orienteringsvinkel"
 #: plugins/Exoplanets/src/Exoplanet.cpp:334
 msgctxt "distance"
 msgid "ly"
-msgstr "lå"
+msgstr "ljusår"
 
 #. TRANSLATORS: distance
 #: src/core/modules/Nebula.cpp:389 src/core/modules/Nebula.cpp:435
@@ -2507,7 +2507,7 @@ msgstr "Mpc"
 #: src/core/modules/Nebula.cpp:421
 msgctxt "distance"
 msgid "M ly"
-msgstr "Mlå"
+msgstr "Mljusår"
 
 #: src/core/modules/Nebula.cpp:450 plugins/Quasars/src/Quasar.cpp:146
 msgid "Redshift"
@@ -2974,7 +2974,7 @@ msgstr "en mörk nebulosa"
 #: src/core/modules/Nebula.cpp:1895 src/translations.h:997
 msgctxt "Nebula narration"
 msgid "a Reflection nebula"
-msgstr "en reflektionsnebulosa"
+msgstr "en reflexionsnebulosa"
 
 #: src/core/modules/Nebula.cpp:1896 src/translations.h:998
 msgctxt "Nebula narration"
@@ -4496,7 +4496,7 @@ msgstr "Digitized Sky Survey (TOAST)"
 
 #: src/core/modules/HipsMgr.cpp:182
 msgid "Toggle Hierarchical Progressive Surveys"
-msgstr "Växla hierarkiska progressiva mätningar"
+msgstr "Växla hierarkisk progressiv himmelskartläggning"
 
 #: src/core/modules/HipsMgr.cpp:183
 msgid "Toggle HiPS dialog"
@@ -4782,7 +4782,7 @@ msgstr "Initierar användaretiketter..."
 
 #: src/core/StelApp.cpp:679
 msgid "Initializing sky cultures..."
-msgstr "Initierar stjärnkulturer..."
+msgstr "Initierar himmelskulturer…"
 
 #: src/core/StelApp.cpp:683
 msgid "Initializing user markers..."
@@ -4966,7 +4966,7 @@ msgstr "Lägg till 1 anomalistiskt år"
 
 #: src/core/StelCore.cpp:344
 msgid "Add 100 anomalistic years"
-msgstr "Lägg till 100 anomalistiskt år"
+msgstr "Lägg till 100 anomalistiska år"
 
 #: src/core/StelCore.cpp:345
 msgid "Add 1 mean tropical month"
@@ -6936,8 +6936,7 @@ msgid ""
 "Support is provided via the Github website.  Be sure to put \"%1\" in the "
 "subject when posting."
 msgstr ""
-"Hjälp förses via Github-hemsidan. Var noga med att skriva \"%1\" i "
-"ämnesfältet när du postar."
+"Support ges via GitHubs webbplats. Ange ”%1” i ämnesraden när du postar."
 
 #. TRANSLATORS: The text between braces is the text of an HTML link.
 #: src/core/StelModuleMgr.cpp:332
@@ -6952,7 +6951,7 @@ msgstr "Rapportering om buggar och önskade funktioner kan göras {here}."
 #. TRANSLATORS: The text between braces is the text of an HTML link.
 #: src/core/StelModuleMgr.cpp:340
 msgid "Further information can be found in the {developer documentation}."
-msgstr "Mer information finns i {developer documentation}."
+msgstr "Mer information finns i {utvecklardokumentationen}."
 
 #: src/core/StelUtils.cpp:155
 msgctxt "duration"
@@ -8036,7 +8035,7 @@ msgstr ""
 #: src/gui/HelpDialog.cpp:574
 #, qt-format
 msgid "Doc author/developer: %1"
-msgstr "Dokument författare / utvecklare: %1"
+msgstr "Dokumentationsförfattare/utvecklare: %1"
 
 #: src/gui/HelpDialog.cpp:585 src/gui/HelpDialog.cpp:586
 #, qt-format
@@ -8200,7 +8199,7 @@ msgstr "Avsluta"
 
 #: src/gui/StelGui.cpp:276
 msgid "Copy selected object information to clipboard"
-msgstr "Kopierade markerad objektinformation till Urklipp"
+msgstr "Kopiera information om valt objekt till urklipp"
 
 #: src/gui/StelGui.cpp:282
 msgid "Auto hide horizontal button bar"
@@ -8618,7 +8617,7 @@ msgstr "Fel!"
 #: src/gui/AddRemoveLandscapesDialog.cpp:154
 #: src/ui_addRemoveLandscapesDialog.h:232
 msgid "Remove an installed landscape"
-msgstr "Ta bort ett installerat lanskap"
+msgstr "Ta bort ett installerat landskap"
 
 #: src/gui/AddRemoveLandscapesDialog.cpp:155
 msgid "Do you really want to remove this landscape?"
@@ -8700,7 +8699,7 @@ msgstr "rensa karta: stjärnkarta"
 #: src/gui/ScriptConsole.cpp:91
 msgctxt "command"
 msgid "clear map: deepspace"
-msgstr "tydlig karta: djuprymden"
+msgstr "Rensa karta: djuprymden"
 
 #: src/gui/ScriptConsole.cpp:92
 msgctxt "command"
@@ -9593,7 +9592,7 @@ msgstr "Kunde inte öppna utdatafil"
 #: src/gui/AstroCalcDialog.cpp:4451
 #, qt-format
 msgid "Failed to open output KML file: %1"
-msgstr "Kunde inte öppna utdatafil i KLM-format: %1"
+msgstr "Kunde inte öppna utdatafilen i KML-format: %1"
 
 #: src/gui/AstroCalcDialog.cpp:4467
 msgid "Failed to save image"
@@ -10521,7 +10520,7 @@ msgstr "Begränsa vinkelseparation:"
 
 #: src/gui/AstroCalcDialog.cpp:8508
 msgid "Set limits for angular separation for visible double stars"
-msgstr "Still in gräns för vinkelseparation för synliga dubbelstjärnor"
+msgstr "Ställ in gränser för vinkelseparation för synliga dubbelstjärnor"
 
 #: src/gui/AstroCalcDialog.cpp:8509
 msgid "Minimal angular separation for visible double stars"
@@ -10537,7 +10536,7 @@ msgstr "Spara lista över objekt som..."
 
 #: src/gui/AstroCalcDialog.cpp:8892 src/ui_astroCalcDialog.h:2441
 msgid "What's Up Tonight"
-msgstr "Vad är uppe inatt?"
+msgstr "Vad syns på himlen i kväll?"
 
 #. TRANSLATORS: Part of unit of measure for mean motion - degrees per day
 #: src/gui/AstroCalcDialog.cpp:8970
@@ -11091,16 +11090,16 @@ msgid ""
 "Insufficient OpenGL version. Please update drivers, graphics hardware, or "
 "use --angle-mode (or --mesa-mode) option."
 msgstr ""
-"Bristfällig version av OpenGL. Var god uppdatera drivrutiner, grafikhårdvara"
-" och använd -angle-mode (eller -mesa-mode)."
+"Otillräcklig OpenGL-version. Uppdatera drivrutinerna eller grafikhårdvaran, "
+"eller använd --angle-mode (eller --mesa-mode)."
 
 #: src/StelMainView.cpp:1210
 msgid ""
 "Insufficient OpenGL version. Please update drivers, graphics hardware, or "
 "use --mesa-mode option."
 msgstr ""
-"Bristfällig version av OpenGL. Uppdatera drivrutiner, grafikhårdvara eller "
-"använd -mesa-läge."
+"Otillräcklig OpenGL-version. Uppdatera drivrutinerna eller grafikhårdvaran, "
+"eller använd --mesa-mode."
 
 #: src/StelMainView.cpp:1214
 msgid ""
@@ -11121,8 +11120,9 @@ msgid ""
 "Your OpenGL/Mesa subsystem has problems. See log for details.\n"
 "Ignore and suppress this notice in the future and try to continue in degraded mode anyway?"
 msgstr ""
-"Problem har uppstått med ditt DirectX-/Mesa-undersystem. Se loggen för detaljer.\n"
-"Vill du ignorera och tysta ner denna notis i framtiden och försöka att fortsätta i försämrat läge ändå?"
+"Problem har uppstått med ditt OpenGL-/Mesa-undersystem. Se loggen för "
+"detaljer.\\nVill du ignorera detta och dölja meddelandet i framtiden samt "
+"försöka fortsätta i begränsat läge?"
 
 #: src/StelMainView.cpp:1368
 msgid ""
@@ -11732,7 +11732,7 @@ msgstr "Nebulosor"
 #. TRANSLATORS: Type of objects (for "Lists" in the search tool)
 #: src/translations.h:294
 msgid "Clusters associated with nebulosity"
-msgstr "Hop förknippad med nebulositet"
+msgstr "Hopar förknippade med nebulositet"
 
 #. TRANSLATORS: Type of objects (for "Lists" in the search tool)
 #: src/translations.h:296
@@ -11762,7 +11762,7 @@ msgstr "Stjärnhopar"
 #. TRANSLATORS: Type of objects (for "Lists" in the search tool)
 #: src/translations.h:310 src/ui_dsoColorsDialog.h:601
 msgid "Stellar associations"
-msgstr "Stjärnassociationer"
+msgstr "Stellära associationer"
 
 #. TRANSLATORS: Type of objects (for "Lists" in the search tool)
 #: src/translations.h:312 src/ui_dsoColorsDialog.h:620
@@ -11837,7 +11837,7 @@ msgstr "Caldwells katalog"
 #. TRANSLATORS: Catalogue of objects (for "Lists" in the search tool)
 #: src/translations.h:354
 msgid "Barnard Catalogue"
-msgstr "Banards katalog"
+msgstr "Barnards katalog"
 
 #. TRANSLATORS: Catalogue of objects (for "Lists" in the search tool)
 #: src/translations.h:356
@@ -11952,32 +11952,32 @@ msgstr "Herschel 400-katalogen"
 #. TRANSLATORS: Catalogue of objects (for "Lists" in the search tool)
 #: src/translations.h:400
 msgid "Jack Bennett's deep sky catalogue"
-msgstr "Jack Bennetts katalog över djupa himlar"
+msgstr "Jack Bennetts djuprymdskatalog"
 
 #. TRANSLATORS: Catalogue of objects (for "Lists" in the search tool)
 #: src/translations.h:402
 msgid "James Dunlop's southern deep sky catalogue"
-msgstr "James Dunlops södra deep sky-katalog"
+msgstr "James Dunlops katalog över södra djuprymden"
 
 #. TRANSLATORS: Catalogue of objects (for "Lists" in the search tool)
 #: src/translations.h:404 src/ui_viewDialog.h:4714
 msgid "Trumpler Catalogue"
-msgstr "Trumpler katalog"
+msgstr "Trumplers katalog"
 
 #. TRANSLATORS: Catalogue of objects (for "Lists" in the search tool)
 #: src/translations.h:406 src/ui_viewDialog.h:4650
 msgid "Stock Catalogue"
-msgstr "Stock katalog"
+msgstr "Stocks katalog"
 
 #. TRANSLATORS: Catalogue of objects (for "Lists" in the search tool)
 #: src/translations.h:408 src/ui_viewDialog.h:4653
 msgid "Ruprecht Catalogue"
-msgstr "Ruprecht katalog"
+msgstr "Ruprechts katalog"
 
 #. TRANSLATORS: Catalogue of objects (for "Lists" in the search tool)
 #: src/translations.h:410
 msgid "van den Bergh-Hagen Catalogue"
-msgstr "van den Bergh-Hagen katalog"
+msgstr "van den Bergh-Hagens katalog"
 
 #. TRANSLATORS: Type of stars (for "Lists" in the search tool)
 #: src/translations.h:415
@@ -12122,7 +12122,7 @@ msgstr "Stjärnbildsrundtur"
 #. TRANSLATORS: Name of script
 #: src/translations.h:506
 msgid "Modern Constellations Tour"
-msgstr "Rundtur moderna stjärnbilder"
+msgstr "Rundtur bland moderna stjärnbilder"
 
 #. TRANSLATORS: Name of script
 #: src/translations.h:508
@@ -12169,7 +12169,7 @@ msgstr ""
 #. TRANSLATORS: Name of script
 #: src/translations.h:524
 msgid "Earth and Mars Greatest Elongations and Transits from Callisto"
-msgstr "Jordens och Mars största elongationer och ljusstyrkor från Callisto"
+msgstr "Jordens och Mars största elongationer och passager från Callisto"
 
 #. TRANSLATORS: Name of script
 #: src/translations.h:526
@@ -12194,7 +12194,7 @@ msgstr "Kikarens höjdpunkter"
 #. TRANSLATORS: Name of script
 #: src/translations.h:534
 msgid "20 Fun Naked-Eye Double Stars"
-msgstr "20 dubbelstjärnor för blotta ögat"
+msgstr "20 spännande dubbelstjärnor för blotta ögat"
 
 #. TRANSLATORS: Name of script
 #: src/translations.h:536
@@ -12299,10 +12299,10 @@ msgid ""
 "variable STEL_SCRIPT_OBEY_SKYCULTURE_STYLE evaluates true. (Style is "
 "restored at end.)"
 msgstr ""
-"Titta på varje installerad himmelskultur. Etikettstilen är tvingad enligt "
-"\"Ursprunglig,Översatt,Modern\" oavsett användarinställning, såvida inte "
-"STEL_SCRIPT_OBEY_SKYCULTURE_STYLE är satt till \"true\". (Stil sparas vid "
-"avslut.)"
+"Betrakta varje installerad himmelskultur. Etikettstilen tvingas till "
+"”Native,Translated,Modern” oavsett användarinställning, såvida inte "
+"miljövariabeln STEL_SCRIPT_OBEY_SKYCULTURE_STYLE är sann. (Stilen återställs"
+" vid slutet.)"
 
 #: src/translations.h:579
 msgid "Script to demonstrate a partial lunar eclipse."
@@ -12575,8 +12575,8 @@ msgid ""
 "This script demonstrates interesting phenomena - occultations bright stars "
 "by planets, 2000 to 2040."
 msgstr ""
-"Detta manus visar intressanta fenomen - ockultationer av ljusa stjärnor av "
-"planeter, 2000 till 2040."
+"Detta skript visar intressanta fenomen: ockultationer av ljusa stjärnor "
+"genom planeter, 2000 till 2040."
 
 #: src/translations.h:612
 msgid ""
@@ -12641,20 +12641,20 @@ msgid ""
 " environment variable OUTPUT_DATA. Please read the script to understand how "
 "to apply it to your projects."
 msgstr ""
-"Skapar 6 tiles (nord/öst/syd/väst/upp/ner) för en skybox. Dessa kan användas"
-" vidare i t.ex. Unity3D eller andra 3D-miljöer. Utdatakatalog och filnamn "
-"kan ställas in med miljövariablerna STEL_SKYBOX_DIR och "
-"STEL_SKYBOX_BASENAME. En datafil skrivs också, du kan ställa in dess namn "
-"med miljövariabeln OUTPUT_DATA. Läs skriptet för att förstå hur du tillämpar"
-" det i dina projekt."
+"Skapar 6 rutor (nord/öst/syd/väst/upp/ner) för en skybox. De kan användas "
+"vidare i till exempel Unity3D eller andra 3D-miljöer. Utdatakatalog och "
+"filnamn kan anges med miljövariablerna STEL_SKYBOX_DIR och "
+"STEL_SKYBOX_BASENAME. En datafil skrivs också. Dess namn kan anges med "
+"miljövariabeln OUTPUT_DATA. Läs skriptet för att förstå hur du använder det "
+"i dina projekt."
 
 #: src/translations.h:620
 msgid ""
 "This script will help you make practical works for celestial navigation - he"
 " sets a random location and hides it from the GUI."
 msgstr ""
-"Detta skript hjälper dig att göra praktiska arbeten för celestial navigering"
-" - han ställer in en slumpmässig plats och döljer den från GUI."
+"Detta skript hjälper dig att öva på astronomisk navigation genom att välja "
+"en slumpmässig plats och dölja den i gränssnittet."
 
 #: src/translations.h:621
 msgid "Jupiter's Moons Orbital Simulation"
@@ -13103,7 +13103,7 @@ msgstr "Nebulosa"
 #: src/translations.h:714
 msgctxt "SIMBAD object type"
 msgid "Reflection Nebula"
-msgstr "Reflektionsnebulosa"
+msgstr "Reflexionsnebulosa"
 
 #: src/translations.h:715
 msgctxt "SIMBAD object type"
@@ -13283,7 +13283,7 @@ msgstr "Galaxhop"
 #: src/translations.h:750
 msgctxt "SIMBAD object type"
 msgid "Proto Cluster of Galaxies"
-msgstr "Protokluster av galaxer"
+msgstr "Protookluster av galaxer"
 
 #: src/translations.h:751
 msgctxt "SIMBAD object type"
@@ -13547,7 +13547,7 @@ msgstr "Redigera kortkommandon …"
 #. TRANSLATORS: See http://en.wikipedia.org/wiki/Bayer_designation
 #: src/translations.h:820 src/ui_searchDialogGui.h:851
 msgid "Greek letters for Bayer designations"
-msgstr "Grekiska bokstäver för Bayers beskrivningar"
+msgstr "Grekiska bokstäver för Bayerbeteckningar"
 
 #. TRANSLATORS: The title of the window will be set during runtime
 #: src/translations.h:824
@@ -13671,11 +13671,11 @@ msgstr "Fil&namn:"
 
 #: src/translations.h:859
 msgid "Copy &Link Location"
-msgstr "Kopiera &Länka plats"
+msgstr "Kopiera &länkadress"
 
 #: src/translations.h:860
 msgid "Abort"
-msgstr "Ta bort"
+msgstr "Avbryt"
 
 #: src/translations.h:861
 msgid "Ignore"
@@ -19921,7 +19921,7 @@ msgstr "Färg på småplaneters omloppsbanor"
 
 #: src/ui_orbitColorsDialog.h:407
 msgid "Color of dwarf planet orbits"
-msgstr "Färg på dvärgplaneters omloppbanor"
+msgstr "Färg på dvärgplaneters omloppsbanor"
 
 #: src/ui_orbitColorsDialog.h:410
 msgid "Color of plutino orbits"
@@ -20097,18 +20097,18 @@ msgstr ""
 
 #: src/ui_tonemappingDialog.h:144
 msgid "Tone Mapping Details"
-msgstr "Tone mapping-detaljer"
+msgstr "Tonmappningsdetaljer"
 
 #: src/ui_tonemappingDialog.h:145
 msgid "Custom settings for Tone Mapping"
-msgstr "Anpassade inställningar för tone mapping"
+msgstr "Anpassade inställningar för tonmappning"
 
 #: src/ui_tonemappingDialog.h:147
 msgid ""
 "Maximum luminance of the display (see display data sheet). Default 100cd/m²"
 msgstr ""
-"Skärmens maximala ljusstyrka (de skärmens tekniska specifikation). Standard "
-"100 cd/m²"
+"Skärmens maximala luminans (se skärmens tekniska specifikationer). "
+"Standardvärde 100 cd/m²"
 
 #: src/ui_tonemappingDialog.h:149
 msgid "Display max luminance:"
@@ -20292,7 +20292,7 @@ msgstr "Visa i ekvatoriella koordinater"
 
 #: plugins/AngleMeasure/src/ui_angleMeasureDialog.h:288
 msgid "Display with position angle"
-msgstr "Via med positionsvinkel"
+msgstr "Visa med positionsvinkel"
 
 #: plugins/AngleMeasure/src/ui_angleMeasureDialog.h:290
 #: plugins/AngleMeasure/src/ui_angleMeasureDialog.h:299
@@ -20985,15 +20985,15 @@ msgstr "Rotera prismat 90 grader medurs"
 
 #: plugins/Oculars/src/gui/OcularDialog.cpp:118
 msgid "Cannot delete the last sensor."
-msgstr "Kan inte radera föregående sensor."
+msgstr "Kan inte radera den sista sensorn."
 
 #: plugins/Oculars/src/gui/OcularDialog.cpp:135
 msgid "Cannot delete the last ocular."
-msgstr "Kan inte radera föregående okular."
+msgstr "Kan inte radera det sista okularet."
 
 #: plugins/Oculars/src/gui/OcularDialog.cpp:152
 msgid "Cannot delete the last telescope."
-msgstr "Kan inte radera föregående teleskop."
+msgstr "Kan inte radera det sista teleskopet."
 
 #. TRANSLATORS: tFOV for binoculars (tFOV = True Field of View)
 #: plugins/Oculars/src/gui/OcularDialog.cpp:580
@@ -21070,8 +21070,8 @@ msgid ""
 "This is intended to show you a better comparison of what one "
 "eyepiece/telescope combination will be like when compared to another."
 msgstr ""
-"Detta är avsett att visa en bättre jämförelse av hur en kombination av "
-"okular och teleskop kommer se ut jämfört med en annan."
+"Detta gör det lättare att jämföra hur olika kombinationer av okular och "
+"teleskop fungerar."
 
 #: plugins/Oculars/src/gui/OcularDialog.cpp:643
 msgid ""
@@ -21667,7 +21667,7 @@ msgstr "Internationella laboratoriet för astrofysik rörande gammastrålning"
 #. TRANSLATORS: Satellite description.
 #: plugins/Satellites/src/Satellites.cpp:1778
 msgid "The Microvariability and Oscillations of Stars telescope"
-msgstr "The Microvariability and Oscillations of Stars telescope"
+msgstr "Teleskopet för stjärnors mikrovariabilitet och oscillationer"
 
 #. TRANSLATORS: Satellite description.
 #: plugins/Satellites/src/Satellites.cpp:1780
@@ -21969,7 +21969,7 @@ msgstr "argos"
 #. https://celestrak.org/NORAD/elements/gp.php?GROUP=spire&FORMAT=csv
 #: plugins/Satellites/src/Satellites.cpp:3999
 msgid "spire"
-msgstr "spira"
+msgstr "spire"
 
 #. TRANSLATORS: Satellite group: Active Geosynchronous Satellites
 #. TRANSLATORS: CelesTrak source [Active Geosynchronous]:
@@ -22571,17 +22571,17 @@ msgstr "kHz"
 #: plugins/Satellites/src/Satellite.cpp:766
 msgctxt "operational status"
 msgid "operational"
-msgstr "opererbar"
+msgstr "i drift"
 
 #: plugins/Satellites/src/Satellite.cpp:767
 msgctxt "operational status"
 msgid "non-operational"
-msgstr "ej opererbar"
+msgstr "ur drift"
 
 #: plugins/Satellites/src/Satellite.cpp:768
 msgctxt "operational status"
 msgid "partially operational"
-msgstr "delvis opererbar"
+msgstr "delvis i drift"
 
 #: plugins/Satellites/src/Satellite.cpp:769
 msgctxt "operational status"
@@ -22621,7 +22621,7 @@ msgid ""
 "The Satellites plugin predicts the positions of artificial satellites in "
 "Earth orbit."
 msgstr ""
-"Insticksmodulen för satelliter förutsäger positionerna till artificiella "
+"Insticksmodulen för satelliter förutsäger positionerna för artificiella "
 "satelliter i bana runt jorden."
 
 #: plugins/Satellites/src/gui/SatellitesDialog.cpp:785
@@ -22916,8 +22916,8 @@ msgid ""
 "<b>Note:</b> if the name of a satellite in update data has anything in "
 "square brackets at the end, it will be removed before the data is used."
 msgstr ""
-"<b>Obs:</b> Om namnet på satelliten i uppdateringen har hakparenteser i "
-"namnet, kommer den raderas föra datan används."
+"<b>Obs:</b> Om satellitnamnet i uppdateringsdata slutar med text inom "
+"hakparenteser tas den bort innan uppgifterna används."
 
 #: plugins/Satellites/src/gui/SatellitesDialog.cpp:848
 msgid "Adding new satellites"
@@ -23117,7 +23117,7 @@ msgstr "[fel i beräkning av omloppsbana]"
 
 #: plugins/Satellites/src/gui/SatellitesDialog.cpp:1130
 msgid "[atmospheric entry]"
-msgstr "[atmosfärisk post]"
+msgstr "[inträde i atmosfären]"
 
 #: plugins/Satellites/src/gui/SatellitesDialog.cpp:1131
 msgid "[all newly added]"
@@ -23133,7 +23133,7 @@ msgstr "[alla som visas]"
 
 #: plugins/Satellites/src/gui/SatellitesDialog.cpp:1134
 msgid "[all communications]"
-msgstr "[alla meddelanden]"
+msgstr "[all kommunikation]"
 
 #: plugins/Satellites/src/gui/SatellitesDialog.cpp:1135
 msgid "[small satellites]"
@@ -23500,8 +23500,8 @@ msgid ""
 "Distance to the center of umbra from Earth's surface (height of imagined "
 "satellite above a spherical Earth)"
 msgstr ""
-"Avstånd till umbras mittpunkt från jordytan (den tänkta satellitens höjd "
-"över en sfärisk jord)"
+"Avstånd till kärnskuggans centrum från jordytan (den tänkta satellitens höjd"
+" över en sfärisk jord)"
 
 #: plugins/Satellites/src/ui_satellitesDialog.h:1245
 msgid "Show umbra/penumbra at altitude:"
@@ -23600,7 +23600,7 @@ msgstr "I.D.:"
 
 #: plugins/Satellites/src/ui_satellitesDialog.h:1313
 msgid "Standard magnitude:"
-msgstr "Standardstorlek:"
+msgstr "Standardmagnitud:"
 
 #: plugins/Satellites/src/ui_satellitesDialog.h:1315
 #: plugins/Satellites/src/ui_satellitesDialog.h:1319
@@ -23835,7 +23835,7 @@ msgstr "Rikta teleskop #%1 mot punkten i skärmens mitt"
 #: plugins/TelescopeControl/src/TelescopeControl.cpp:183
 #, qt-format
 msgid "Sync telescope #%1 position to selected object"
-msgstr "Synkronisera teleskop #%1 position till valt objekt"
+msgstr "Synkronisera positionen för teleskop #%1 med det valda objektet"
 
 #: plugins/TelescopeControl/src/TelescopeControl.cpp:189
 #: plugins/TelescopeControl/src/TelescopeControl.cpp:244
@@ -23856,7 +23856,7 @@ msgstr "Rikta ett teleskop mot givna koordinater"
 #: plugins/TelescopeControl/src/TelescopeControl.cpp:256
 #, qt-format
 msgid "Center the screen on telescope #%1 coordinates"
-msgstr "Centrera skärmen på teleskopets #%1 coordinater"
+msgstr "Centrera skärmen på koordinaterna för teleskop #%1"
 
 #: plugins/TelescopeControl/src/TelescopeControl.cpp:779
 msgid ""
@@ -24043,8 +24043,8 @@ msgid ""
 "The approximate time it takes for the signals from the telescope to reach "
 "Stellarium. Increase this value if the reticle is skipping."
 msgstr ""
-"Ungefärlig tid för att signalerna från teleskopet ska nå Stellarium. Öka "
-"detta värde om hårkorset saknas."
+"Ungefärlig tid för signalerna från teleskopet att nå Stellarium. Öka värdet "
+"om hårkorset rör sig ryckigt."
 
 #: plugins/TelescopeControl/src/gui/TelescopeConfigurationDialog.cpp:205
 msgid ""
@@ -24844,8 +24844,8 @@ msgid ""
 "Pressing the <b>Slew</b> button slews the selected device to the selected "
 "set of coordinates."
 msgstr ""
-"Genom att trycka på <b>Slew-knappen</b> svänger den valda enheten till den "
-"valda koordinatuppsättningen."
+"När du trycker på <b>Rikta</b> riktas den valda enheten mot de valda "
+"koordinaterna."
 
 #. TRANSLATORS: The text between braces is the text of an HTML link.
 #: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:462
@@ -24875,8 +24875,8 @@ msgid ""
 "telescope reticle labelled with the telescope's name on its current position"
 " in the sky."
 msgstr ""
-"När ett teleskop har startats/anslutits visar Stellarium ett teleskopnät med"
-" teleskopets namn på dess aktuella position på himlen."
+"När ett teleskop har startats eller anslutits visar Stellarium ett hårkors "
+"med teleskopets namn på dess aktuella position på himlen."
 
 #: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:472
 msgid ""
@@ -24884,8 +24884,8 @@ msgid ""
 " with the mouse, it can be tracked and it appears as an object in the "
 "'Search' window."
 msgstr ""
-"Näthinnan är ett objekt som alla andra i Stellarium - den kan väljas med "
-"musen, den kan spåras och den visas som ett objekt i fönstret \"Search\"."
+"Hårkorset är ett objekt som alla andra i Stellarium. Du kan välja det med "
+"musen och spåra det, och det visas i sökfönstret."
 
 #: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:473
 #, qt-format
@@ -25048,10 +25048,10 @@ msgid ""
 "that will react in the same way as the reticle of a real telescope "
 "controlled by the plug-in."
 msgstr ""
-"Om du vill testa insticksmodulen utan att en verklig enhet är ansluten till "
-"datorn väljer du <b>Nothing, utan simulerar bara en sådan (en rörlig ret</b>"
-" ikel) i fältet <b>Telescope controlled by:.</b> Det kommer att visa ett "
-"teleskop som reagerar på samma sätt som ett riktigt teleskop som styrs av "
+"Om du vill testa insticksmodulen utan att ha en verklig enhet ansluten till "
+"datorn väljer du <b>Nothing, just simulate one (a moving reticle)</b> i "
+"fältet <b>Telescope controlled by:</b>. Då visas ett hårkors som reagerar på"
+" samma sätt som hårkorset för ett riktigt teleskop som styrs av "
 "insticksmodulen."
 
 #. TRANSLATORS: The text between braces is the text of an HTML link.
@@ -25105,9 +25105,9 @@ msgid ""
 "control a telescope on its own, but it is still possible to do it through an"
 " external application or to connect to a remote host."
 msgstr ""
-"Inga instruktioner för anordningen finns tillgängliga. Stellarium kommer "
-"inte kunna kontrollera ett teleskop självt, men det är fortfarande möjligt "
-"att göra det genom externa program eller genom att ansluta en fjärrkontroll."
+"Det finns inga beskrivningar av enhetsmodeller. Stellarium kan inte styra "
+"ett teleskop på egen hand, men det går att göra det via ett externt program "
+"eller genom att ansluta till en fjärrvärd."
 
 #. TRANSLATORS: The translated name of the Add button is automatically
 #. inserted.
@@ -25709,11 +25709,11 @@ msgstr "Zodiakalljusets intensitet:"
 
 #: plugins/TextUserInterface/src/TextUserInterface.cpp:534
 msgid "Run local script"
-msgstr "Kör lokalt script"
+msgstr "Kör lokalt skript"
 
 #: plugins/TextUserInterface/src/TextUserInterface.cpp:540
 msgid "Stop running script"
-msgstr "Stanna lokalt script"
+msgstr "Stoppa skriptet som körs"
 
 #: plugins/TextUserInterface/src/TextUserInterface.cpp:551
 #: plugins/TextUserInterface/src/TextUserInterface.cpp:555
@@ -25930,7 +25930,7 @@ msgstr "En fil som innehåller en lista över objekt"
 
 #: plugins/SolarSystemEditor/src/ui_mpcImportWindow.h:489
 msgid "Get orbital elements"
-msgstr "Skaffa omloppsbana"
+msgstr "Hämta banelement"
 
 #: plugins/SolarSystemEditor/src/ui_mpcImportWindow.h:492
 #: plugins/SolarSystemEditor/src/ui_mpcImportWindow.h:493
@@ -25977,7 +25977,7 @@ msgstr ""
 
 #: plugins/SolarSystemEditor/src/ui_mpcImportWindow.h:507
 msgid "Update only the orbital elements"
-msgstr "Uppdatera endast omloppsbanorna"
+msgstr "Uppdatera endast banelementen"
 
 #: plugins/SolarSystemEditor/src/ui_mpcImportWindow.h:511
 msgid "Add objects"
@@ -26729,7 +26729,7 @@ msgstr "nova"
 
 #: plugins/Novae/src/gui/NovaeDialog.cpp:113
 msgid "Bright Novae Plug-in"
-msgstr "Ljusa novor-tillägg"
+msgstr "Insticksmodul för ljusa novor"
 
 #: plugins/Novae/src/gui/NovaeDialog.cpp:120
 msgid ""
@@ -26783,7 +26783,7 @@ msgstr "Konfiguration för ljusa novor"
 
 #: plugins/Novae/src/ui_novaeDialog.h:201
 msgid "Bright Novae Plug-in Configuration"
-msgstr "Konfiguration för ljusa novor-tillägget"
+msgstr "Konfiguration för insticksmodulen för ljusa novor"
 
 #: plugins/Quasars/src/Quasars.cpp:77
 msgid ""
@@ -26825,7 +26825,7 @@ msgstr "Radioflödestäthet kring 1,4 GHz (21 cm)"
 
 #: plugins/Quasars/src/gui/QuasarsDialog.cpp:117
 msgid "Quasars Plug-in"
-msgstr "Kvasartillägg"
+msgstr "Insticksmodul för kvasarer"
 
 #: plugins/Quasars/src/gui/QuasarsDialog.cpp:124
 msgid ""
@@ -26856,7 +26856,7 @@ msgstr "Kvasarkonfiguration"
 
 #: plugins/Quasars/src/ui_quasarsDialog.h:255
 msgid "Quasars Plug-in Configuration"
-msgstr "Konfiguration för kvasartillägg"
+msgstr "Konfiguration för insticksmodulen för kvasarer"
 
 #: plugins/Quasars/src/ui_quasarsDialog.h:262
 msgid "Settings for quasars"
@@ -26933,7 +26933,7 @@ msgstr "cm"
 
 #: plugins/Pulsars/src/Pulsar.cpp:238
 msgid "Spin down energy loss rate"
-msgstr "Minska energiförlusten"
+msgstr "Hastighet för energiförlust vid rotationsavmattning"
 
 #. TRANSLATORS: Unit of measure for power - erg per second
 #: plugins/Pulsars/src/Pulsar.cpp:241
@@ -27033,7 +27033,7 @@ msgstr "pulsar med glitchar"
 
 #: plugins/Pulsars/src/gui/PulsarsDialog.cpp:130
 msgid "Pulsars Plug-in"
-msgstr "Pulsartillägg"
+msgstr "Insticksmodul för pulsarer"
 
 #: plugins/Pulsars/src/gui/PulsarsDialog.cpp:137
 #, qt-format
@@ -27082,7 +27082,7 @@ msgstr "Pulsarer uppdaterade"
 #: plugins/Pulsars/src/ui_pulsarsDialog.h:290
 #: plugins/Pulsars/src/ui_pulsarsDialog.h:291
 msgid "Pulsars Plug-in Configuration"
-msgstr "Konfiguration för pulsartillägget"
+msgstr "Konfiguration för insticksmodulen för pulsarer"
 
 #: plugins/Pulsars/src/ui_pulsarsDialog.h:298
 msgid "Settings for pulsars"
@@ -27465,7 +27465,7 @@ msgstr "Vyriktning"
 
 #: plugins/RemoteSync/src/ui_remoteSyncDialog.h:446
 msgid "Property filters"
-msgstr "Filter för fastigheter"
+msgstr "Egenskapsfilter"
 
 #: plugins/RemoteSync/src/ui_remoteSyncDialog.h:447
 msgid "Exclude GUI-related properties"
@@ -27482,7 +27482,7 @@ msgstr ""
 
 #: plugins/RemoteSync/src/ui_remoteSyncDialog.h:454
 msgid "Excluded Properties"
-msgstr "Uteslutna fastigheter"
+msgstr "Undantagna egenskaper"
 
 #: plugins/RemoteSync/src/ui_remoteSyncDialog.h:455
 msgid "Synchronized Properties"
@@ -27532,7 +27532,7 @@ msgstr "Slå endast på visning av möjliga beboeliga exoplaneter"
 #: plugins/Exoplanets/src/Exoplanets.cpp:188
 #: plugins/Exoplanets/src/ui_exoplanetsDialog.h:548
 msgid "Enable display of designations for exoplanets"
-msgstr "Slå på visning av beteckningar för exoplanter"
+msgstr "Visa beteckningar för exoplaneter"
 
 #: plugins/Exoplanets/src/Exoplanets.cpp:189
 #: plugins/Exoplanets/src/ui_exoplanetsDialog.h:549
@@ -27696,7 +27696,7 @@ msgstr "Upptäcktsmetod"
 
 #: plugins/Exoplanets/src/Exoplanet.cpp:370
 msgid "Planetary class"
-msgstr "Palnetklass"
+msgstr "Planetklass"
 
 #. TRANSLATORS: Full phrase is "Surface Temperature"
 #: plugins/Exoplanets/src/Exoplanet.cpp:372
