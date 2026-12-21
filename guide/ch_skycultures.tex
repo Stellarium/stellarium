@@ -1146,6 +1146,7 @@ Let us assume you have created a skyculture following the format used until vers
 and that this skyculture \texttt{mine} resides in the default user data directory on Windows (see \ref{sec:Directories} for other platforms). 
 First we rename the skyculture to indicate that it is old and outdated. Then we must call the converter in its absolute path name, 
 with names of old (source) and new (target) directories as \emph{program arguments}.
+In the example below, replace \texttt{<CONVERTER-DIR>} with the directory where you have unpacked or built the converter.
 
  
 Example command to run it:
@@ -1153,7 +1154,7 @@ Example command to run it:
 \begin{commands}[\footnotesize]
 cd c:\Users\<ME>\AppData\Roaming\skycultures
 move mine mine.old
-"c:\Program Files\stellarium\skyculture-converter" mine.old mine
+"<CONVERTER-DIR>\skyculture-converter" mine.old mine
 \end{commands}
 
 While the converter tries hard to convert the description text from HTML to Markdown adding some sections from other parts of the sky culture, the conversion result may not be perfect. 
