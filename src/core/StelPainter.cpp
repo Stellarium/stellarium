@@ -47,6 +47,8 @@
 #include <QStringView>
 #include <QVector>
 
+#include <vector>
+
 namespace
 {
 static const int TEX_CACHE_LIMIT = 7000000;
@@ -58,6 +60,9 @@ static const int TEX_CACHE_LIMIT = 7000000;
 QOpenGLVertexArrayObject* vao;
 QOpenGLBuffer* verticesVBO;
 QOpenGLBuffer* indicesVBO;
+
+// CPU-side staging memory for StelOpenGL::uploadToArrayBuffer()
+std::vector<char> verticesStagingBuffer;
 }
 
 #ifndef NDEBUG
@@ -883,14 +888,11 @@ void StelPainter::drawText(float x, float y, const QString& str, float angleDeg,
 		auto& pr = *textShaderProgram;
 		pr.bind();
 
-		const auto bufferSize = vertexArray.vertexSizeInBytes()*vertexCount +
-		                        texCoordArray.vertexSizeInBytes()*vertexCount;
-		verticesVBO->allocate(bufferSize);
-		const auto vertexDataSize = vertexArray.vertexSizeInBytes()*vertexCount;
-		verticesVBO->write(0, vertexArray.pointer, vertexDataSize);
+		const GLsizeiptr vertexDataSize = vertexArray.vertexSizeInBytes()*vertexCount;
 		const auto texCoordDataOffset = vertexDataSize;
-		const auto texCoordDataSize = texCoordArray.vertexSizeInBytes()*vertexCount;
-		verticesVBO->write(texCoordDataOffset, texCoordArray.pointer, texCoordDataSize);
+		const GLsizeiptr texCoordDataSize = texCoordArray.vertexSizeInBytes()*vertexCount;
+		StelOpenGL::uploadToArrayBuffer(this, verticesStagingBuffer,
+		                                {{vertexArray.pointer, vertexDataSize}, {texCoordArray.pointer, texCoordDataSize}});
 
 		pr.setAttributeBuffer(textShaderVars.vertex, vertexArray.type, 0, vertexArray.size);
 		pr.enableAttributeArray(textShaderVars.vertex);
@@ -2986,14 +2988,11 @@ void StelPainter::drawFromArray(DrawingMode mode, int count, int offset, bool do
 		const TexturesShaderVars& shaderVars = useAdjustedTextureShader ? adjustedTexturesShaderVars : texturesShaderVars;
 		pr->bind();
 
-		const auto bufferSize = projectedVertexArray.vertexSizeInBytes()*numberOfVerticesToCopy +
-								texCoordArray.vertexSizeInBytes()*numberOfVerticesToCopy;
-		verticesVBO->allocate(bufferSize);
-		const auto vertexDataSize = projectedVertexArray.vertexSizeInBytes()*numberOfVerticesToCopy;
-		verticesVBO->write(0, projectedVertexArray.pointer, vertexDataSize);
+		const GLsizeiptr vertexDataSize = projectedVertexArray.vertexSizeInBytes()*numberOfVerticesToCopy;
 		const auto texCoordDataOffset = vertexDataSize;
-		const auto texCoordDataSize = texCoordArray.vertexSizeInBytes()*numberOfVerticesToCopy;
-		verticesVBO->write(texCoordDataOffset, texCoordArray.pointer, texCoordDataSize);
+		const GLsizeiptr texCoordDataSize = texCoordArray.vertexSizeInBytes()*numberOfVerticesToCopy;
+		StelOpenGL::uploadToArrayBuffer(this, verticesStagingBuffer,
+		                                {{projectedVertexArray.pointer, vertexDataSize}, {texCoordArray.pointer, texCoordDataSize}});
 
 		pr->setAttributeBuffer(shaderVars.vertex, projectedVertexArray.type, 0, projectedVertexArray.size);
 		pr->enableAttributeArray(shaderVars.vertex);
@@ -3018,18 +3017,14 @@ void StelPainter::drawFromArray(DrawingMode mode, int count, int offset, bool do
 		pr = texturesColorShaderProgram;
 		pr->bind();
 
-		const auto bufferSize = projectedVertexArray.vertexSizeInBytes()*numberOfVerticesToCopy +
-								texCoordArray.vertexSizeInBytes()*numberOfVerticesToCopy +
-								colorArray.vertexSizeInBytes()*numberOfVerticesToCopy;
-		verticesVBO->allocate(bufferSize);
-		const auto vertexDataSize = projectedVertexArray.vertexSizeInBytes()*numberOfVerticesToCopy;
-		verticesVBO->write(0, projectedVertexArray.pointer, vertexDataSize);
+		const GLsizeiptr vertexDataSize = projectedVertexArray.vertexSizeInBytes()*numberOfVerticesToCopy;
 		const auto texCoordDataOffset = vertexDataSize;
-		const auto texCoordDataSize = texCoordArray.vertexSizeInBytes()*numberOfVerticesToCopy;
-		verticesVBO->write(texCoordDataOffset, texCoordArray.pointer, texCoordDataSize);
+		const GLsizeiptr texCoordDataSize = texCoordArray.vertexSizeInBytes()*numberOfVerticesToCopy;
 		const auto colorDataOffset = vertexDataSize + texCoordDataSize;
-		const auto colorDataSize = colorArray.vertexSizeInBytes()*numberOfVerticesToCopy;
-		verticesVBO->write(colorDataOffset, colorArray.pointer, colorDataSize);
+		const GLsizeiptr colorDataSize = colorArray.vertexSizeInBytes()*numberOfVerticesToCopy;
+		StelOpenGL::uploadToArrayBuffer(this, verticesStagingBuffer,
+		                                {{projectedVertexArray.pointer, vertexDataSize}, {texCoordArray.pointer, texCoordDataSize},
+		                                 {colorArray.pointer, colorDataSize}});
 
 		pr->setAttributeBuffer(texturesColorShaderVars.vertex, projectedVertexArray.type, 0, projectedVertexArray.size);
 		pr->enableAttributeArray(texturesColorShaderVars.vertex);
@@ -3053,14 +3048,11 @@ void StelPainter::drawFromArray(DrawingMode mode, int count, int offset, bool do
 		pr = coreProfileWideLineMode ? colorfulWideLineShaderProgram : colorShaderProgram;
 		pr->bind();
 
-		const auto bufferSize = projectedVertexArray.vertexSizeInBytes()*numberOfVerticesToCopy +
-								colorArray.vertexSizeInBytes()*numberOfVerticesToCopy;
-		verticesVBO->allocate(bufferSize);
-		const auto vertexDataSize = projectedVertexArray.vertexSizeInBytes()*numberOfVerticesToCopy;
-		verticesVBO->write(0, projectedVertexArray.pointer, vertexDataSize);
+		const GLsizeiptr vertexDataSize = projectedVertexArray.vertexSizeInBytes()*numberOfVerticesToCopy;
 		const auto colorDataOffset = vertexDataSize;
-		const auto colorDataSize = colorArray.vertexSizeInBytes()*numberOfVerticesToCopy;
-		verticesVBO->write(colorDataOffset, colorArray.pointer, colorDataSize);
+		const GLsizeiptr colorDataSize = colorArray.vertexSizeInBytes()*numberOfVerticesToCopy;
+		StelOpenGL::uploadToArrayBuffer(this, verticesStagingBuffer,
+		                                {{projectedVertexArray.pointer, vertexDataSize}, {colorArray.pointer, colorDataSize}});
 
 		if(coreProfileWideLineMode)
 		{
