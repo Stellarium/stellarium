@@ -3429,6 +3429,101 @@ QString getGreekLetterByName(const QString& potentialGreekLetterName)
 	return potentialGreekLetterName;
 }
 
+// Reverse of getGreekLetterByName: turn a Latin or abbreviated Bayer-letter name
+// (e.g. "alpha", "alf", "Beta", "bet") into the corresponding Greek character,
+// so that searches like "alf Lup" resolve to the built-in designation "α Lup".
+QString getGreekCharByName(const QString& potentialLatinLetterName)
+{
+	static const QHash<QString, QChar> map =
+	{
+		// Full English names
+		{"alpha", QChar(0x03B1)}, {"beta", QChar(0x03B2)}, {"gamma", QChar(0x03B3)},
+		{"delta", QChar(0x03B4)}, {"epsilon", QChar(0x03B5)}, {"zeta", QChar(0x03B6)},
+		{"eta", QChar(0x03B7)}, {"theta", QChar(0x03B8)}, {"iota", QChar(0x03B9)},
+		{"kappa", QChar(0x03BA)}, {"lambda", QChar(0x03BB)}, {"mu", QChar(0x03BC)},
+		{"nu", QChar(0x03BD)}, {"xi", QChar(0x03BE)}, {"omicron", QChar(0x03BF)},
+		{"pi", QChar(0x03C0)}, {"rho", QChar(0x03C1)}, {"sigma", QChar(0x03C3)},
+		{"tau", QChar(0x03C4)}, {"upsilon", QChar(0x03C5)}, {"phi", QChar(0x03C6)},
+		{"chi", QChar(0x03C7)}, {"psi", QChar(0x03C8)}, {"omega", QChar(0x03C9)},
+		// Common short abbreviations
+		{"alf", QChar(0x03B1)}, {"alp", QChar(0x03B1)}, {"bet", QChar(0x03B2)}, {"gam", QChar(0x03B3)},
+		{"del", QChar(0x03B4)}, {"eps", QChar(0x03B5)}, {"zet", QChar(0x03B6)},
+		{"the", QChar(0x03B8)}, {"tet", QChar(0x03B8)}, {"iot", QChar(0x03B9)}, {"kap", QChar(0x03BA)},
+		{"lam", QChar(0x03BB)}, {"omi", QChar(0x03BF)}, {"sig", QChar(0x03C3)},
+		{"ups", QChar(0x03C5)}, {"ome", QChar(0x03C9)}
+	};
+
+	QString lower = potentialLatinLetterName.toLower();
+	QString core = lower;
+	QString suffix;
+	// Keep a possible trailing index, e.g. "alf1" -> "α1". Some catalogs zero-pad
+	// the index ("alf01 And"), so accept arbitrary digits and strip leading zeros
+	// to match the built-in designation "α1 And".
+	int digitStart = lower.size();
+	while (digitStart > 0 && lower.at(digitStart-1).isDigit())
+		--digitStart;
+	if (digitStart > 0 && digitStart < lower.size())
+	{
+		core = lower.left(digitStart);
+		suffix = lower.mid(digitStart);
+		while (suffix.size() > 1 && suffix.startsWith('0'))
+			suffix.remove(0, 1);
+	}
+	if (map.contains(core))
+		return QString(map.value(core)) + suffix;
+	return potentialLatinLetterName;
+}
+
+// Convert the leading Bayer-letter token of a designation from its Latin or
+// abbreviated spelling to the Greek character (e.g. "alf Lup" -> "α Lup").
+// A single-token input like "alf" is converted as well.
+QString substituteGreekReverse(const QString& keyString)
+{
+	if (!keyString.contains(' '))
+		return getGreekCharByName(keyString);
+
+	#if (QT_VERSION>=QT_VERSION_CHECK(5, 14, 0))
+	QStringList nameComponents = keyString.split(" ", Qt::SkipEmptyParts);
+	#else
+	QStringList nameComponents = keyString.split(" ", QString::SkipEmptyParts);
+	#endif
+	if (!nameComponents.isEmpty())
+		nameComponents[0] = getGreekCharByName(nameComponents[0]);
+	return nameComponents.join(" ");
+}
+
+// Some published catalogs zero-pad the star index ("alf01 And", "b04 Hya"),
+// while Stellarium's designations store it unpadded ("α1 And", "b4 Hya").
+// Strip the padding of the leading token so such input can match.
+QString unpadDesignationIndex(const QString& keyString)
+{
+	const QString trimmed = keyString.trimmed();
+	if (trimmed.isEmpty())
+		return keyString;
+
+	const int spacePos = trimmed.indexOf(' ');
+	const QString head = (spacePos >= 0) ? trimmed.left(spacePos) : trimmed;
+	const QString tail = (spacePos >= 0) ? trimmed.mid(spacePos) : QString();
+
+	int digitStart = head.size();
+	while (digitStart > 0 && head.at(digitStart-1).isDigit())
+		--digitStart;
+
+	// The token must keep a non-numeric part, otherwise it is a plain catalog
+	// number (e.g. "00323") which must not be modified.
+	if (digitStart == 0 || digitStart == head.size())
+		return keyString;
+
+	QString number = head.mid(digitStart);
+	if (number.size() < 2 || number.at(0) != '0')
+		return keyString;
+
+	while (number.size() > 1 && number.startsWith('0'))
+		number.remove(0, 1);
+
+	return head.left(digitStart) + number + tail;
+}
+
 double circlesIntersectionArea(double R1, double R2, double d)
 {
 	using namespace std;
