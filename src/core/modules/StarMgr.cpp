@@ -1980,12 +1980,21 @@ QVector<QPair<QString,StelObjectP>> StarMgr::listMatchingObjects(const QString& 
 		return name.contains(prefix, Qt::CaseInsensitive) || rx.match(name).hasMatch();
 	};
 
+	// A bare Greek letter is not a Bayer designation: a designation is only
+	// complete together with its constellation ("α CMa"). Using just "α" as a
+	// prefix would match every star of that letter in all constellations and
+	// crowd unrelated objects out of the result list, so skip the scientific
+	// designation indexes for such a query. Common names, cultural names and
+	// catalogue numbers are still searched everywhere else in this function.
+	const QString trimmedPrefix = objPrefix.trimmed();
+	const bool searchSciDesignations = !(trimmedPrefix.size() == 1 && isGreekLetter(trimmedPrefix.at(0)));
+
 	// NOTE: sciDesignationsIndex and sciExtraDesignationsIndex are QHash containers
 	// whose iteration order is not sorted by key. Do not break out of the loops below
 	// on a first-character mismatch: doing so silently skips valid matches such as
 	// "α CMa". Always scan the whole index (maxNbItem still bounds the work).
 	QHashIterator<QString,StarId>it(sciDesignationsIndex);
-	while (it.hasNext())
+	while (searchSciDesignations && it.hasNext())
 	{
 		it.next();
 		if (it.key().indexOf(bayerRegEx)==0 || it.key().indexOf(objPrefix)==0)
@@ -2013,7 +2022,7 @@ QVector<QPair<QString,StelObjectP>> StarMgr::listMatchingObjects(const QString& 
 	}
 
 	it.toFront(); // reset
-	while (it.hasNext())
+	while (searchSciDesignations && it.hasNext())
 	{
 		it.next();
 		if (it.key().indexOf(bayerRegExCI)==0 || it.key().startsWith(objPrefix, Qt::CaseInsensitive))
@@ -2041,7 +2050,7 @@ QVector<QPair<QString,StelObjectP>> StarMgr::listMatchingObjects(const QString& 
 	}
 
 	QHashIterator<QString,StarId>ite(sciExtraDesignationsIndex);
-	while (ite.hasNext())
+	while (searchSciDesignations && ite.hasNext())
 	{
 		ite.next();
 		if (ite.key().indexOf(bayerRegEx)==0 || ite.key().indexOf(objPrefix)==0)
@@ -2069,7 +2078,7 @@ QVector<QPair<QString,StelObjectP>> StarMgr::listMatchingObjects(const QString& 
 	}
 
 	ite.toFront(); // reset
-	while (ite.hasNext())
+	while (searchSciDesignations && ite.hasNext())
 	{
 		ite.next();
 		if (ite.key().indexOf(bayerRegExCI)==0 || ite.key().startsWith(objPrefix, Qt::CaseInsensitive))
@@ -2097,6 +2106,8 @@ QVector<QPair<QString,StelObjectP>> StarMgr::listMatchingObjects(const QString& 
 	}
 
 	// Search for sci names for var stars
+	// (varStarsIndex is a QHash too, so scan all entries rather than stopping at
+	// the first key that does not match the prefix.)
 	QHashIterator<QString,StarId>itv(varStarsIndex);
 	while (itv.hasNext())
 	{
@@ -2114,8 +2125,6 @@ QVector<QPair<QString,StelObjectP>> StarMgr::listMatchingObjects(const QString& 
 				--maxNbItem;
 			}
 		}
-		else
-			break;
 	}
 
 	StarId sid;
