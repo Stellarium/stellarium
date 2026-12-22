@@ -1980,14 +1980,31 @@ QVector<QPair<QString,StelObjectP>> StarMgr::listMatchingObjects(const QString& 
 		return name.contains(prefix, Qt::CaseInsensitive) || rx.match(name).hasMatch();
 	};
 
-	// A bare Greek letter is not a Bayer designation: a designation is only
-	// complete together with its constellation ("α CMa"). Using just "α" as a
-	// prefix would match every star of that letter in all constellations and
-	// crowd unrelated objects out of the result list, so skip the scientific
-	// designation indexes for such a query. Common names, cultural names and
-	// catalogue numbers are still searched everywhere else in this function.
+	// A Bayer designation only identifies a star together with its constellation
+	// ("α CMa", "alf Ori"). A query consisting solely of a Greek letter (or its
+	// Latin or abbreviated spelling: "alpha", "alp", "alf", "the", ...) is not a
+	// usable designation prefix: a lone "α" would match every α star in all
+	// constellations and crowd unrelated objects out of the result list. So skip
+	// the scientific designation indexes unless the query carries either a
+	// constellation part (contains a space) or an index ("alf1", "α01").
+	// Common names, cultural names and catalogue numbers are searched
+	// independently of this flag and are never affected.
 	const QString trimmedPrefix = objPrefix.trimmed();
-	const bool searchSciDesignations = !(trimmedPrefix.size() == 1 && isGreekLetter(trimmedPrefix.at(0)));
+	const bool searchSciDesignations = [&]()
+	{
+		if (trimmedPrefix.isEmpty() || trimmedPrefix.contains(' '))
+			return true;
+		int end = trimmedPrefix.size();
+		while (end > 0 && trimmedPrefix.at(end - 1).isDigit())
+			--end;
+		if (end < trimmedPrefix.size())
+			return true; // carries an index such as "alf1" or "α1"
+		const QString head = trimmedPrefix.left(end);
+		if (head.size() == 1 && isGreekLetter(head.at(0)))
+			return false;
+		const QString greek = StelUtils::getGreekCharByName(head);
+		return greek == head || greek.size() != 1 || !isGreekLetter(greek.at(0));
+	}();
 
 	// NOTE: sciDesignationsIndex and sciExtraDesignationsIndex are QHash containers
 	// whose iteration order is not sorted by key. Do not break out of the loops below
@@ -2108,8 +2125,10 @@ QVector<QPair<QString,StelObjectP>> StarMgr::listMatchingObjects(const QString& 
 	// Search for sci names for var stars
 	// (varStarsIndex is a QHash too, so scan all entries rather than stopping at
 	// the first key that does not match the prefix.)
+	// The GCVS catalog also lists Bayer-designated variable stars ("α And"), so
+	// the same lone-Greek-letter guard as above applies here.
 	QHashIterator<QString,StarId>itv(varStarsIndex);
-	while (itv.hasNext())
+	while (searchSciDesignations && itv.hasNext())
 	{
 		itv.next();
 		if (itv.key().startsWith(objPrefixUpper))
