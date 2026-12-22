@@ -202,10 +202,19 @@ begin
 end;
 
 procedure CurPageChanged(CurPageID: Integer);
+var
+	NewWidth: Integer;
 begin
 	if CurPageID = wpFinished then
 	begin
 		WizardForm.NextButton.Caption := CustomMessage('DonateNo');
+		NewWidth := WizardForm.CalculateButtonWidth([CustomMessage('DonateNo')]);
+		// Grow towards the (hidden) Back button, never towards the window edge.
+		// LTR: keep the right edge.  RTL (mirrored by Inno): keep the left edge.
+		if not WizardForm.ControlsFlipped then
+			WizardForm.NextButton.Left := WizardForm.NextButton.Left + WizardForm.NextButton.Width - NewWidth;
+		WizardForm.NextButton.Width := NewWidth;
+
 		DonateButton.Width := WizardForm.CalculateButtonWidth([CustomMessage('DonateYes')]);
 		// RTL languages (Hebrew): Inno has already mirrored the wizard, so the
 		// "before Finish" side is to the right of NextButton, not to the left.
