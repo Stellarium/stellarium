@@ -1389,7 +1389,8 @@ SphericalRegionP SphericalRegionP::loadFromQVariant(const QVariantList& l)
 		return capFromQVariantList(l);
 	else if (code=="INTERSECTION")
 	{
-		Q_ASSERT(l.size()>2);
+		if (l.size()<3)
+			throw std::runtime_error("INTERSECTION expects at least two regions");
 		SphericalRegionP reg1 = loadFromQVariant(l.at(1).toList());
 		for (int n=2;n<l.size();++n)
 		{
@@ -1400,7 +1401,8 @@ SphericalRegionP SphericalRegionP::loadFromQVariant(const QVariantList& l)
 	}
 	else if (code=="SUBTRACTION")
 	{
-		Q_ASSERT(l.size()==3);
+		if (l.size()!=3)
+			throw std::runtime_error("SUBTRACTION expects exactly two regions");
 		SphericalRegionP reg1 = loadFromQVariant(l.at(1).toList());
 		SphericalRegionP reg2 = loadFromQVariant(l.at(2).toList());
 		SphericalRegionP regIntersection = reg1->getIntersection(reg2.data());

@@ -409,6 +409,37 @@ void TestStelSphericalGeometry::testLoading()
 	QVERIFY(reg->getType()==SphericalRegion::Polygon);
 	qDebug() << reg->getArea()*M_180_PI*M_180_PI;
 
+	const QByteArray outer = "[[10,10],[10,20],[20,20],[20,10]]";
+	const QByteArray inner = "[[12,12],[12,18],[18,18],[18,12]]";
+	const auto load = [](const QByteArray& coords)
+	{
+		return SphericalRegionP::loadFromJson("{\"worldCoords\":" + coords + "}");
+	};
+	const auto intersection = load("[\"INTERSECTION\"," + outer + "," + inner + "]");
+	const auto subtraction = load("[\"SUBTRACTION\"," + outer + "," + inner + "]");
+	const double innerArea = load(inner)->getArea();
+	QVERIFY(std::abs(intersection->getArea() - innerArea) < 1e-9);
+	QVERIFY(std::abs(subtraction->getArea() - (load(outer)->getArea() - innerArea)) < 1e-9);
+
+	// A wrong number of operands is rejected like any other malformed definition.
+	const auto isRejected = [&load](const QByteArray& coords)
+	{
+		try
+		{
+			load(coords);
+		}
+		catch (const std::runtime_error&)
+		{
+			return true;
+		}
+		return false;
+	};
+	QVERIFY(isRejected("[\"INTERSECTION\"]"));
+	QVERIFY(isRejected("[\"INTERSECTION\"," + outer + "]"));
+	QVERIFY(isRejected("[\"SUBTRACTION\"]"));
+	QVERIFY(isRejected("[\"SUBTRACTION\"," + outer + "]"));
+	QVERIFY(isRejected("[\"SUBTRACTION\"," + outer + "," + inner + "," + inner + "]"));
+
 	// FIXME: WTF?!?
 	//StelVertexArray vertexAr = reg->getOutlineVertexArray();
 	//QVERIFY(vertexAr.primitiveType==StelVertexArray::Lines && vertexAr.vertex.size()%2==0);
