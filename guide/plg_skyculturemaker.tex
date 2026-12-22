@@ -37,48 +37,13 @@ Once activated, a toolbar button \guibutton{0.5}{bt_SCM_Off.png} will appear.
 This button is also an indicator of whether the SCM is currently open: pressing it toggles the icon to a glowing version and opens the start dialog shown in Figure~\ref{fig:plugins:SCM:DialogStart}.
 
 The \textit{Create} button opens the main dialog where you can build a new sky culture.
-If the Sky Culture Converter was enabled at build time, a \textit{Convert} button also appears (see section~\ref{sec:plugins:SCM:Converting} for details).
 The \textit{Edit} button opens a file chooser where you can select an existing sky culture. It will be loaded into the SCM for editing.
 
 \subsection{Converting an Existing Sky Culture}
 \label{sec:plugins:SCM:Converting}
 
-The SCM includes a UI for the \textit{Sky Culture Converter} (section~\ref{ch:SkyCultures:converter}) that transforms legacy sky cultures using the old \file{.fab} format into the new JSON-based format (Chapter~\ref{ch:SkyCultures}).
-
-\subsubsection*{Build-time requirement}
-The converter is not built by default.
-To enable it, pass \texttt{-DSCM\_SHOULD\_ENABLE\_CONVERTER=ON} to CMake when configuring the build.
-The converter requires Qt~6 or later and it is automatically disabled for Qt~5 builds and Windows ARM64 targets.
-It also depends on \href{https://www.html-tidy.org/}{Tidy HTML}, \href{https://www.gnu.org/software/gettext/}{GNU gettext}, and \href{https://www.zlib.net}{zlib}. 
-CMake will download the converter library automatically via CPM.
-
-\subsubsection*{Using the converter}
-When the converter has been built, a \textit{Convert} button appears in the SCM start dialog alongside the \textit{Create} button (Figure~\ref{fig:plugins:SCM:DialogStartConverter}).
-
-\begin{figure}[ht]
-\centering
-\begin{tabular}{cc}
-\includegraphics[height=30mm]{scm_dialog_start_converter.png} &
-\includegraphics[height=30mm]{scm_dialog_converter_file.png} \\
-(a) Start dialog with \textit{Convert} button & (b) Converter file chooser
-\end{tabular}
-\caption{SCM plugin: converter workflow dialogs}
-\label{fig:plugins:SCM:DialogStartConverter}
-\end{figure}
-
-\begin{enumerate}
-\item Press \textit{Convert} in the start dialog.
-\item A file chooser opens (Figure~\ref{fig:plugins:SCM:DialogStartConverter}, panel b). Select an archive that contains the old sky culture files.
-Supported formats: \texttt{.zip}, \texttt{.rar}, \texttt{.tar}, \texttt{.7z}.
-Selecting a plain directory is not supported by the converter.
-Note that only plain \texttt{.tar} archives are supported. 
-Compressed variants such as \texttt{.tar.gz} or \texttt{.tar.bz2} are not.
-\item The converter processes the archive and writes the resulting files directly into Stellarium's \directory{skycultures} directory.
-If the application does not have write permission there, a dialog prompts you to choose an alternative output folder.
-\end{enumerate}
-
-\noindent\textbf{Note:} Sky culture identifiers are case-sensitive.
-For example, \texttt{chinese\_chenzhuo} and \texttt{chinese\_Chenzhuo} are treated as different cultures.
+Up to version 26.3, the SCM contained an optional graphical front end for the Sky Culture Converter.\newFeature{26.4}
+It was removed in version 26.4. To convert a legacy sky culture in the old \file{.fab} format, use the standalone converter described in section~\ref{ch:SkyCultures:converter}.
 
 \subsection{Creating a New Sky Culture}
 \label{sec:plugins:SCM:CreatingSkyCulture}

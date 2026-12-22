@@ -7,7 +7,6 @@
 The plugin provides an intuitive interface for both amateur astronomers and advanced users to:
 - Create sky cultures directly in Stellarium with real-time visualization
 - Define new constellations by drawing directly in the Stellarium sky view  
-- Convert `.fab` data into JSON
 
 This documentation explains how to activate and use the Sky Culture Maker plugin, as well as its functionalities.
 
@@ -43,17 +42,9 @@ The Sky Culture Maker plugin is embedded in the Stellarium project. Therefore, n
  
 ### 1.1 Prerequisites
 
-The Sky Culture Maker currently consists of two main features. The first is the Maker, which is used to create new sky cultures within Stellarium. The second is a converter that transforms old `.fab` sky culture files into the new JSON format.
+Stellarium already comes with everything you need.
 
-**Maker**
-
-- Stellarium already comes with everything you need.
-
-**Converter**
-
-- [Tidy HTML](https://www.html-tidy.org/) (used for formatting HTML descriptions)
-- [gettext](https://www.gnu.org/software/gettext/)
-- [Zlib](https://www.zlib.net)
+> **Note:** The integrated converter for old `.fab` sky cultures was removed in Stellarium 26.4. To convert an old sky culture, use the standalone [stellarium-skyculture-converter](https://github.com/Stellarium/stellarium-skyculture-converter) (Windows binaries are published on its Releases page; on other platforms, build it from source) or an older Stellarium release.
 
 ### 1.2 Activating the Plugin in Stellarium
 
@@ -74,9 +65,9 @@ The Sky Culture Maker icon should now appear in the Stellarium toolbar.
 
 ## 2. Getting Started
 
-Sky Culture Maker provides a seamless workflow to create custom sky cultures directly within Stellarium. This section will guide you through the initial steps to get familiar with the interface and start creating your first sky culture and how to use the converter.
+Sky Culture Maker provides a seamless workflow to create custom sky cultures directly within Stellarium. This section will guide you through the initial steps to get familiar with the interface and start creating your first sky culture.
 
-After activating the plugin, you can start it via the Stellarium toolbar. After starting the Sky Culture Maker, the Start dialog window will appear. There, you will find the options **Create**, **Convert**, and **Cancel**. Let's look at **Create** first.
+After activating the plugin, you can start it via the Stellarium toolbar. After starting the Sky Culture Maker, the Start dialog window will appear. There, you will find the options **Create**, **Edit**, and **Cancel**. Let's look at **Create** first.
 
 ### Maker
 
@@ -156,31 +147,9 @@ These files allow your sky culture to be loaded and displayed within Stellarium 
 
 ---
 
-### Converting a Sky Culture (Converter)
-
-To convert a sky culture:
-
-1. Click on **Convert** in the main window.
-2. Select an archive file containing the sky culture files.  
-    **Supported formats:** `.zip`, `.rar`, `.tar`, `.7z`  
-    > ⚠️ **Note:** Only regular `.tar` archives are supported.  
-    > Compressed formats like `.tar.gz` or `.tar.bz2` are **not** supported.
-
-3. The converted files will be saved in Stellarium's sky culture folder.
-
-> **Case Sensitivity:**  
-> The constellation names are **case-sensitive**.  
-> For example, `chinese_chenzhuo` is **not** the same as `chinese_Chenzhuo`.
-
-> <span style="color:#b22222"><strong>Important:</strong></span>  
-> The conversion process **requires Qt6 or later**.  
-> If you are using an older version of Qt, the converter will **not** be built and the conversion feature will be **disabled**.
-
----
-
 ## 3. File Structure and Output
 
-After creating or converting a sky culture, the files are stored in Stellarium's `skycultures` directory by default.
+After creating a sky culture, the files are stored in Stellarium's `skycultures` directory by default.
 
 If the user does not have permission to write to Stellarium's directory, a dialog will prompt the user to select an alternative existing folder where the sky culture can be saved.
 
