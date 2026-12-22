@@ -1756,17 +1756,20 @@ QColor StelLocationMgr::getColorForCoordinates(const double lng, const double la
 
 	const QPoint pixel=mapPixelForCoordinates(lng, lat, mapSize);
 
-	// Positions from a GPS keep asking for the same pixel.
-	if (mapPath!=sampledMapPath || pixel!=sampledPixel)
+	// GPS fixes can alternate between neighboring pixels. Read their colors together
+	// so that crossing a pixel boundary doesn't keep decoding the same JPEG rows.
+	if (mapPath!=sampledMapPath || !sampledPixels.valid(pixel - sampleOrigin))
 	{
-		// Don't keep a decoded map (56 MiB for the world map). A JPEG is only decoded down to this pixel.
-		reader.setClipRect(QRect(pixel, QSize(1, 1)));
-		const QImage sampledPix=reader.read();
-		sampledColor=sampledPix.isNull() ? gray : sampledPix.pixelColor(0,0);
+		const QRect area = QRect(pixel - QPoint(1, 1), QSize(3, 3)).intersected(QRect(QPoint(), mapSize));
+		reader.setClipRect(area);
+		const QImage pixels = reader.read();
+		if (pixels.size()!=area.size())
+			return gray;
+		sampledPixels=pixels;
 		sampledMapPath=mapPath;
-		sampledPixel=pixel;
+		sampleOrigin=area.topLeft();
 	}
-	return sampledColor;
+	return sampledPixels.pixelColor(pixel - sampleOrigin);
 }
 
 //! Return a valid location when no valid one was found.

@@ -25,6 +25,7 @@
 #include <QMetaType>
 #include <QMap>
 #include <QColor>
+#include <QImage>
 #include <QPoint>
 #include <QSize>
 #include <QtPositioning/QGeoPositionInfoSource>
@@ -154,7 +155,7 @@ public slots:
 	QStringList getAllTimezoneNames() const;
 
 	//! Retrieve a color from coordinate lookup into the texture of @p planet (or specialized earth map).
-	//! No map is kept: the file is read for each new position.
+	//! Only a small neighborhood of the last sample is kept.
 	QColor getColorForCoordinates(const double lng, const double lat, const QString& planet) const;
 
 #ifdef ENABLE_GPS
@@ -235,10 +236,10 @@ private:
 	
 	StelLocation lastResortLocation;
 
-	//! The last color sampled by getColorForCoordinates(), with its map and pixel.
+	//! Up to 3x3 pixels around the last lookup, in full-resolution map coordinates.
 	mutable QString sampledMapPath;
-	mutable QPoint sampledPixel;
-	mutable QColor sampledColor;
+	mutable QPoint sampleOrigin;
+	mutable QImage sampledPixels;
 
 	GPSLookupHelper *nmeaHelper,*libGpsHelper;
 	// Used in the Location from Network query
