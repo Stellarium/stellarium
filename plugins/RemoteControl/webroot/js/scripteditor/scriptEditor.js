@@ -263,7 +263,8 @@ define([
     // ----------------------------------------------------------------
     "codemirror", "cm-mode-javascript", "cm-addon-continuelist", "cm-addon-foldcode", "cm-addon-foldgutter", "cm-addon-brace-fold",
 		"cm-addon-indent-fold", "cm-addon-active-line", "cm-addon-matchbrackets", "cm-addon-closebrackets", "cm-addon-show-hint",
-		"cm-addon-javascript-hint", "cm-addon-comment", "cm-addon-searchcursor", "cm-addon-search", "cm-addon-dialog", "cm-addon-placeholder"], 
+		"cm-addon-javascript-hint", "cm-addon-comment", "cm-addon-searchcursor", "cm-addon-search", "cm-addon-dialog",
+		"cm-addon-placeholder", "cm-addon-fullscreen", "cm-addon-panel"], 
 		function(
     $, scriptApi, rc, propApi, scriptReference, stelUtils, CodeMirror)
 		{
@@ -1286,8 +1287,79 @@ define([
 				
 				bindQuickReferenceEvents();
 				setupQuickReferenceSearch();
-				
+				// Update counters (functions + modules)
+				updateQuickReferenceCounters(moduleIds, snippets);
+
 				console.log('[QuickRef] Built with ' + moduleIds.length + ' categories and ' + snippets.length + ' snippets');
+		}
+
+		// =====================================================================
+		// QUICK REFERENCE COUNTERS
+		// =====================================================================
+		// Updates the two badges in the Quick Reference header:
+		//   - #ref-function-count : total valid Stellarium functions
+		//   - #ref-module-count   : total Stellarium modules
+		//
+		// Sources:
+		//   - moduleIds      : array of module IDs (from getCategorizedReference)
+		//   - scriptReference.getAutocompleteItems() : flat list of all functions
+		//
+		// Why compute functions from autocomplete items and not from
+		// categorizedData? Because categorizedData is grouped by module, and
+		// some modules may have zero items (we skip them in buildQuickReference).
+		// autocomplete items are the canonical flat list.
+		// ---------------------------------------------------------------------
+		function updateQuickReferenceCounters(moduleIds, snippets) {
+				var $fnBadge  = $('#ref-function-count-badge');
+				var $modBadge = $('#ref-module-count-badge');
+				var $fnCount  = $('#ref-function-count');
+				var $modCount = $('#ref-module-count');
+
+				if (!$fnCount.length && !$modCount.length) {
+						return; // counters not present in this build of the UI
+				}
+
+				// --- Functions count ---
+				var functionCount = 0;
+				try {
+						if (scriptReference && scriptReference.isLoaded() &&
+								typeof scriptReference.getAutocompleteItems === 'function') {
+								var items = scriptReference.getAutocompleteItems();
+								functionCount = (items && items.length) ? items.length : 0;
+						}
+				} catch (e) {
+						console.warn('[QuickRef] Could not read autocomplete items for counter:', e);
+				}
+
+				// --- Modules count ---
+				var moduleCount = (moduleIds && moduleIds.length) ? moduleIds.length : 0;
+
+				// --- Update DOM ---
+				if ($fnCount.length) {
+						$fnCount.text(functionCount);
+						$fnBadge.toggleClass('empty', functionCount === 0);
+				}
+				if ($modCount.length) {
+						$modCount.text(moduleCount);
+						$modBadge.toggleClass('empty', moduleCount === 0);
+				}
+
+				// --- Optional: update tooltips with more detail ---
+				if ($fnBadge.length) {
+						$fnBadge.attr('title',
+								tr('Total valid Stellarium functions') +
+								' (' + functionCount + ')');
+				}
+				if ($modBadge.length) {
+						$modBadge.attr('title',
+								tr('Total Stellarium modules') +
+								' (' + moduleCount + ')');
+				}
+
+				console.log('[QuickRef] Counters updated: ' +
+						functionCount + ' functions, ' +
+						moduleCount + ' modules, ' +
+						(snippets ? snippets.length : 0) + ' snippets');
 		}
 
 		/**
@@ -1771,6 +1843,13 @@ define([
                     { keys: ["Ctrl", "Shift", "Z"], desc: "Redo (alternative)" }
                 ]
             },
+						{
+								name: "View",
+								shortcuts: [
+										{ keys: ["F11"], description: "Toggle fullscreen" },
+										{ keys: ["Esc"], description: "Exit fullscreen (when active)" }
+								]
+						},
             {
                 name: "Line Operations",
                 shortcuts: [
@@ -2899,7 +2978,15 @@ define([
 										}
 								},
 								'Tab': function(cm) { cm.replaceSelection('    ', 'end'); },
-								'Ctrl-/': function(cm) { cm.execCommand('toggleComment'); }
+								'Ctrl-/': function(cm) { cm.execCommand('toggleComment'); },
+								'F11': function(cm) {	cm.setOption('fullScreen', !cm.getOption('fullScreen')); },
+								'Esc': function(cm) {
+										if (cm.getOption('fullScreen')) {
+												cm.setOption('fullScreen', false);
+										} else {
+												return CodeMirror.Pass;
+										}
+								}
 						},
 						
 						hintOptions: {
@@ -2908,6 +2995,52 @@ define([
 								alignWithWord: false
 						}
 				});
+
+				// =====================================================================
+				// STATUS PANEL (Ln, Col, Length, Lines) - Correct DOM Node Approach
+				// =====================================================================
+				// The panel addon requires a DOM node as the first argument,
+				// not an HTML string. We create the node with document.createElement.
+				// ---------------------------------------------------------------------
+				var statusPanelNode = document.createElement('div');
+				statusPanelNode.className = 'cm-status-panel';
+				statusPanelNode.innerHTML =
+						'<span id="cm-status-ln">Ln 1</span>' +
+						'<span id="cm-status-col">Col 1</span>' +
+						'<span id="cm-status-length">Length 0</span>' +
+						'<span id="cm-status-lines">Lines 0</span>';
+
+				var statusPanel = codeMirrorInstance.addPanel(statusPanelNode, {
+						position: 'top' // or 'bottom', 'after-top', 'before-bottom'
+				});
+
+				function updateStatusPanel(cm) {
+						var cursor = cm.getCursor();
+						var totalLines = cm.lineCount();
+						var totalLength = cm.getValue().length;
+
+						// Cache the DOM references to avoid repeated queries
+						var lnEl = statusPanelNode.querySelector('#cm-status-ln');
+						var colEl = statusPanelNode.querySelector('#cm-status-col');
+						var lenEl = statusPanelNode.querySelector('#cm-status-length');
+						var linesEl = statusPanelNode.querySelector('#cm-status-lines');
+
+						if (lnEl) lnEl.textContent = 'Ln ' + (cursor.line + 1);
+						if (colEl) colEl.textContent = 'Col ' + (cursor.ch + 1);
+						if (lenEl) lenEl.textContent = 'Length ' + totalLength;
+						if (linesEl) linesEl.textContent = 'Lines ' + totalLines;
+				}
+
+				// Update on cursor move and on any change
+				codeMirrorInstance.on('cursorActivity', function(cm) {
+						updateStatusPanel(cm);
+				});
+				codeMirrorInstance.on('change', function(cm) {
+						updateStatusPanel(cm);
+				});
+
+				// Initial update
+				updateStatusPanel(codeMirrorInstance);
 
 				// =====================================================================
 				// STEP 6: SMART BRACKET COMPLETION
@@ -4014,6 +4147,12 @@ define([
 				$('#btn-editor-replace').off('click').on('click', function(e) {
 						e.preventDefault();
 						if (codeMirrorInstance) codeMirrorInstance.execCommand('replace');
+				});
+
+				$('#btn-editor-fullscreen').off('click').on('click', function(e) {
+						e.preventDefault();
+						if (codeMirrorInstance) {	codeMirrorInstance.setOption('fullScreen', !codeMirrorInstance.getOption('fullScreen'));
+						}
 				});
 				
 				// ================================================================
