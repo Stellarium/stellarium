@@ -623,7 +623,11 @@ void LocationDialog::setLocationFromMap(double longitude, double latitude)
 		QString landscapeAutoName;
 		if (GETSTELMODULE(LandscapeMgr)->getFlagLandscapeAutoSelection())
 		{
-			QColor color=StelApp::getInstance().getLocationMgr().getColorForCoordinates(longitude, latitude, loc.planetName);
+			// Use the original image, independent of the widget's zoom and display scale.
+			const QImage map = ui->mapWidget->mapImage();
+			const QColor color = map.isNull()
+				? StelApp::getInstance().getLocationMgr().getColorForCoordinates(longitude, latitude, loc.planetName)
+				: map.pixelColor(StelLocationMgr::mapPixelForCoordinates(longitude, latitude, map.size()));
 			landscapeAutoName=QString("ZeroColor(%1)").arg(Vec3f(color).toStr());
 		}
 		core->moveObserverTo(loc, 0., 1., landscapeAutoName);

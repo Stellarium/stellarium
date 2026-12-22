@@ -24,6 +24,7 @@
 
 #include <QRect>
 #include <QWidget>
+#include <QImage>
 #include <QPixmap>
 #include <QPainterPath>
 
@@ -49,6 +50,8 @@ public:
 	void setLocationFilter(double longitude, double latitude, double searchRadius);
 
 	void setMap(const QPixmap &map);
+	//! Full-resolution image for sampling the color of a clicked location.
+	QImage mapImage() const { return map.toImage(); }
 
 	void getMapView(double& centerLongitude, double& centerLatitude,
 	                double& zoom) const;

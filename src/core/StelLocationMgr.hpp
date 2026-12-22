@@ -26,6 +26,7 @@
 #include <QMap>
 #include <QColor>
 #include <QPoint>
+#include <QSize>
 #include <QtPositioning/QGeoPositionInfoSource>
 #include <QLoggingCategory>
 #include "VecMath.hpp"
@@ -137,6 +138,9 @@ public:
 	//! Find UTM zone designation. The letters are usually not important for finding the coordinates.
 	//! This works for the whole globe, even for polar zones, and observes the adjusted zones of Svalbard and Norway.
 	static QPair<int, QChar>utmZone(const double longitude, const double latitude);
+
+	//! Pixel sampled for a ground color on a non-empty equirectangular map.
+	static QPoint mapPixelForCoordinates(double longitude, double latitude, const QSize& mapSize);
 
 public slots:
 	//! Return the StelLocation for a given string

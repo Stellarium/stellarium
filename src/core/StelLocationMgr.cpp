@@ -1727,6 +1727,14 @@ QStringList StelLocationMgr::getAllTimezoneNames() const
 	return ret;
 }
 
+QPoint StelLocationMgr::mapPixelForCoordinates(double longitude, double latitude, const QSize& mapSize)
+{
+	// The pixel before the position in both directions, kept inside the map.
+	const int x = static_cast<int>((longitude + 180.) / 360. * mapSize.width());
+	const int y = static_cast<int>((90. - latitude) / 180. * mapSize.height());
+	return QPoint(qBound(0, x-1, mapSize.width()-1), qBound(0, y-1, mapSize.height()-1));
+}
+
 QColor StelLocationMgr::getColorForCoordinates(const double lng, const double lat, const QString& planet) const
 {
 	static const QColor gray(64, 64, 64); // when there is no texture
@@ -1746,10 +1754,7 @@ QColor StelLocationMgr::getColorForCoordinates(const double lng, const double la
 	if (mapSize.isEmpty())
 		return gray;
 
-	const QPoint imgPoint( (lng+180.)/ 360. * mapSize.width(),
-			       (90.-lat) / 180. * mapSize.height());
-	// Sample the color of the map pixel before this point in both directions. It must be inside the map.
-	const QPoint pixel(qBound(0, imgPoint.x()-1, mapSize.width()-1), qBound(0, imgPoint.y()-1, mapSize.height()-1));
+	const QPoint pixel=mapPixelForCoordinates(lng, lat, mapSize);
 
 	// Positions from a GPS keep asking for the same pixel.
 	if (mapPath!=sampledMapPath || pixel!=sampledPixel)
