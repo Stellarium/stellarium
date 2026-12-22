@@ -419,6 +419,20 @@ void SearchDialog::createDialogContent()
 	connect(ui->titleBar, &TitleBar::closeClicked, this, &StelDialog::close);
 	connect(ui->titleBar, &TitleBar::movedTo, this, &SearchDialog::handleMovedTo);
 	connect(ui->lineEditSearchSkyObject, &QLineEdit::textChanged, this, &SearchDialog::onSearchTextChanged);
+	connect(ui->lineEditSearchSkyObject, &QLineEdit::selectionChanged, this, [this]()
+	{
+		QLineEdit* edit = ui->lineEditSearchSkyObject;
+		if (edit->hasSelectedText())
+		{
+			savedSelectionStart = edit->selectionStart();
+			savedSelectionLength = edit->selectedText().size();
+		}
+		else if (edit->hasFocus())
+		{
+			savedSelectionStart = -1;
+			savedSelectionLength = 0;
+		}
+	});
 	connect(ui->simbadCooQueryButton, &QPushButton::clicked, this, &SearchDialog::lookupCoordinates);
 	connect(GETSTELMODULE(StelObjectMgr), &StelObjectMgr::selectedObjectChanged, this, &SearchDialog::clearSimbadText);
 	connect(ui->pushButtonGotoSearchSkyObject, &QPushButton::clicked, this, qOverload<>(&SearchDialog::gotoObject));
@@ -918,6 +932,8 @@ void SearchDialog::manualPositionChanged()
 
 void SearchDialog::onSearchTextChanged(const QString& text)
 {
+	savedSelectionStart = -1;
+	savedSelectionLength = 0;
 	clearSimbadText(StelModule::ReplaceSelection);
 	// This block needs to go before the trimmedText.isEmpty() or the SIMBAD result does not
 	// get properly cleared.
@@ -1389,7 +1405,18 @@ void SearchDialog::greekLetterClicked()
 		// selection. Read the Shift state at click time so it cannot get stuck.
 		const bool upper = QApplication::keyboardModifiers() & Qt::ShiftModifier;
 		const QString text = upper ? sender->text().toUpper() : sender->text();
+		// Clicking the button may move focus and clear the live selection (the
+		// cursor then stays at the end of the selected text and insert() would
+		// append there). Restore the range remembered on FocusOut in that case.
+		if (!sso->hasSelectedText() && savedSelectionLength > 0 &&
+		    savedSelectionStart >= 0 &&
+		    savedSelectionStart + savedSelectionLength <= sso->text().size())
+		{
+			sso->setSelection(savedSelectionStart, savedSelectionLength);
+		}
 		sso->insert(text);
+		savedSelectionStart = -1;
+		savedSelectionLength = 0;
 	}
 	sso->setFocus();
 }
@@ -1535,6 +1562,19 @@ void SearchDialog::searchListClear()
 
 bool SearchDialog::eventFilter(QObject*, QEvent *event)
 {
+	QLineEdit* searchEdit = ui->lineEditSearchSkyObject;
+	if (event->type() == QEvent::FocusOut && searchEdit && searchEdit->hasSelectedText())
+	{
+		// Remember the selected range before Qt clears the selection on focus loss.
+		savedSelectionStart = searchEdit->selectionStart();
+		savedSelectionLength = searchEdit->selectedText().size();
+	}
+	else if (event->type() == QEvent::FocusIn)
+	{
+		// Returning to the box manually starts with a clean slate.
+		savedSelectionStart = -1;
+		savedSelectionLength = 0;
+	}
 	if (event->type() == QEvent::KeyRelease)
 	{
 		QKeyEvent *keyEvent = static_cast<QKeyEvent *>(event);

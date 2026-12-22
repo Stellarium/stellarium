@@ -311,6 +311,12 @@ private:
 	QStringListModel* listModel;
 	QSortFilterProxyModel *proxyModel;
 
+	//! Text selection last seen in the search box. Remembered when the box loses
+	//! focus (clicking a Greek letter button can clear the live selection), so
+	//! that the clicked letter still replaces the selected text.
+	int savedSelectionStart = -1;
+	int savedSelectionLength = 0;
+
 	bool useStartOfWords = false;
 	bool useLengthSorting = false;
 	bool useLockPosition = true;
