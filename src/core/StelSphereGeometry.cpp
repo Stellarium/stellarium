@@ -354,35 +354,47 @@ bool SphericalCap::intersectsTriangle(const Vec3d* v) const
 	return true;
 }
 
-bool SphericalCap::intersectsConvexContour(const Vec3d* vertice, int nbVertice) const
+bool SphericalCap::intersectsConvexContour(const Vec3d* vertices, int count) const
 {
-	for (int i=0;i<nbVertice;++i)
+	if (count<3)
+		return false;
+	for (int i=0; i<count; ++i)
 	{
-		if (contains(vertice[i]))
+		if (contains(vertices[i]))
 			return true;
 	}
-	// No points of the convex polygon are inside the cap
-	if (d<=0)
+	// All vertices lie in the convex complement of a cap at least as large as a hemisphere.
+	if (d<=0.)
 		return false;
 
-	for (int i=0;i<nbVertice-1;++i)
+	bool centerInside = true;
+	for (int i=0; i<count; ++i)
 	{
-		if (!sideHalfSpaceIntersects(vertice[i], vertice[i+1], *this))
-			return false;
-	}
-	if (!sideHalfSpaceIntersects(vertice[nbVertice-1], vertice[0], *this))
-		return false;
+		const Vec3d& a = vertices[i];
+		const Vec3d& b = vertices[(i+1)%count];
+		const Vec3d normal = a^b;
+		const double offset = normal*n;
+		if (offset<=0.)
+			continue;
+		centerInside = false;
 
-	// Warning!!!! There is a last case which is not managed!
-	// When all the points of the polygon are outside the circle but the halfspace of the corner the closest to the
-	// circle intersects the circle halfspace..
-	return true;
+		// The center lies outside this edge. If the cap cannot reach its great
+		// circle, the entire polygon is out of reach.
+		if (offset*offset > (1.-d*d)*normal.normSquared())
+			return false;
+
+		// The closest point on the great circle must lie on the finite arc.
+		// Otherwise the closest endpoint was already tested above.
+		const Vec3d tangent = normal^n;
+		if (tangent*a<=0. && tangent*b>=0.)
+			return true;
+	}
+	return centerInside;
 }
 
 // Returns whether a SphericalPolygon intersects the region.
 bool SphericalCap::intersects(const SphericalConvexPolygon& cvx) const
 {
-	// TODO This algo returns sometimes false positives!!
 	return intersectsConvexContour(cvx.getConvexContour().constData(), cvx.getConvexContour().size());
 }
 

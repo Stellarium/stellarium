@@ -309,6 +309,33 @@ void TestStelSphericalGeometry::testEnlarge()
 	}
 }
 
+void TestStelSphericalGeometry::testCapPolygonIntersection()
+{
+	const auto direction = [](double lon, double lat)
+	{
+		Vec3d v;
+		StelUtils::spheToRect(lon*M_PI_180, lat*M_PI_180, v);
+		return v;
+	};
+	const QVector<Vec3d> corners{direction(10.,10.), direction(10.,20.), direction(20.,20.), direction(20.,10.)};
+	const SphericalPolygon polygon(corners);
+	const SphericalConvexPolygon convex(corners);
+	const auto check = [&](double lon, double lat, double radius, bool expected)
+	{
+		const SphericalCap cap(direction(lon,lat), std::cos(radius*M_PI_180));
+		QCOMPARE(polygon.intersects(cap), expected);
+		QCOMPARE(cap.intersects(polygon), expected);
+		QCOMPARE(convex.intersects(cap), expected);
+		QCOMPARE(cap.intersects(convex), expected);
+	};
+	// Both extended sides meet the cap, but the nearest corner is about 1.4 degrees away.
+	check(9., 9., 1.2, false);
+	check(9., 9., 1.5, true);
+	check(9., 15., 1.2, true);  // Crosses an edge without containing a vertex.
+	check(15., 14., 0.1, true); // Entirely inside.
+	check(189., -9., 1.2, false);
+}
+
 void TestStelSphericalGeometry::testSphericalPolygon()
 {
 	SphericalRegionP holySquare2 = bigSquare.getSubtraction(smallSquare);
