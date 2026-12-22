@@ -1958,6 +1958,10 @@ QVector<QPair<QString,StelObjectP>> StarMgr::listMatchingObjects(const QString& 
 	if (objPrefixUpper.at(0).unicode() >= 0x0391 && objPrefixUpper.at(0).unicode() <= 0x03A9)
 		bayerRegExCI.setPattern(bayerPatternCI.insert(1,"\\d?"));
 
+	// NOTE: sciDesignationsIndex and sciExtraDesignationsIndex are QHash containers
+	// whose iteration order is not sorted by key. Do not break out of the loops below
+	// on a first-character mismatch: doing so silently skips valid matches such as
+	// "α CMa". Always scan the whole index (maxNbItem still bounds the work).
 	QHashIterator<QString,StarId>it(sciDesignationsIndex);
 	while (it.hasNext())
 	{
@@ -1987,8 +1991,6 @@ QVector<QPair<QString,StelObjectP>> StarMgr::listMatchingObjects(const QString& 
 				}
 			}
 		}
-		else if (it.key().at(0) != objPrefix.at(0))
-			break;
 	}
 
 	it.toFront(); // reset
@@ -2020,8 +2022,6 @@ QVector<QPair<QString,StelObjectP>> StarMgr::listMatchingObjects(const QString& 
 				}
 			}
 		}
-		else if (it.key().at(0) != objPrefixUpper.at(0))
-			break;
 	}
 
 	QHashIterator<QString,StarId>ite(sciExtraDesignationsIndex);
@@ -2053,8 +2053,6 @@ QVector<QPair<QString,StelObjectP>> StarMgr::listMatchingObjects(const QString& 
 				}
 			}
 		}
-		else if (ite.key().at(0) != objPrefix.at(0))
-			break;
 	}
 
 	ite.toFront(); // reset
@@ -2086,8 +2084,6 @@ QVector<QPair<QString,StelObjectP>> StarMgr::listMatchingObjects(const QString& 
 				}
 			}
 		}
-		else if (ite.key().at(0) != objPrefixUpper.at(0))
-			break;
 	}
 
 	// Search for sci names for var stars

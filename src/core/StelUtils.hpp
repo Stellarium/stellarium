@@ -1223,6 +1223,15 @@ namespace StelUtils
 	QString substituteGreek(const QString& keyString);
 	//! Returns the Greek unicode character for the specified letter string (i.e. "alpha", "beta", ...)
 	QString getGreekLetterByName(const QString& potentialGreekLetterName);
+	//! Returns the Greek unicode character for a Latin or abbreviated Bayer letter name
+	//! (i.e. "alpha", "alf", "alf1" -> "α", "α1").
+	QString getGreekCharByName(const QString& potentialLatinLetterName);
+	//! Replaces the leading Latin or abbreviated Bayer letter token with the actual
+	//! Greek character (e.g. "alf Lup" -> "α Lup").
+	QString substituteGreekReverse(const QString& keyString);
+	//! Removes zero padding from the leading designation index (e.g. "alf01 And" -> "alf1 And",
+	//! "b04 Hya" -> "b4 Hya"), so that zero-padded catalog spellings can be matched.
+	QString unpadDesignationIndex(const QString& keyString);
 
 	//! @brief Computes the area of intersection of two circles with given parameters
 	//!
