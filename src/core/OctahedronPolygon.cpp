@@ -1047,5 +1047,8 @@ QDataStream& operator>>(QDataStream& in, OctahedronPolygon& p)
 	in >> p.outlineCachedVertexArray;
 	in >> p.capN;
 	in >> p.capD;
+	// Older streams may contain a cap computed from the outline alone.
+	if (in.status()==QDataStream::Ok)
+		p.computeBoundingCap();
 	return in;
 }

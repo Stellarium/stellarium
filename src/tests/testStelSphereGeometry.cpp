@@ -183,6 +183,26 @@ void TestStelSphericalGeometry::testPolygonBoundingCap()
 	for (const auto& v : ground->getFillVertexArray().vertex)
 		QVERIFY(cap.contains(v));
 
+	// Simulate the outline-based cap stored by older versions while keeping the fill intact.
+	QByteArray bytes;
+	QDataStream out(&bytes, QIODevice::WriteOnly);
+	out << ground->getOctahedronPolygon();
+	QCOMPARE(out.status(), QDataStream::Ok);
+	QByteArray legacyCapBytes;
+	QDataStream legacyCap(&legacyCapBytes, QIODevice::WriteOnly);
+	legacyCap << zenith << std::sin(2.*M_PI_180);
+	QCOMPARE(legacyCap.status(), QDataStream::Ok);
+	bytes.replace(bytes.size() - legacyCapBytes.size(), legacyCapBytes.size(), legacyCapBytes);
+
+	OctahedronPolygon loaded;
+	QDataStream in(bytes);
+	in >> loaded;
+	QCOMPARE(in.status(), QDataStream::Ok);
+	QVERIFY(in.atEnd());
+	QCOMPARE(loaded.getArea(), ground->getArea());
+	QVERIFY(SphericalPolygon(loaded).getBoundingCap().contains(nadir));
+	QVERIFY(loaded.contains(loaded));
+
 	// A polygon contains itself, whatever its bounding cap is.
 	for (int lon=0; lon<360; lon+=15)
 	{
