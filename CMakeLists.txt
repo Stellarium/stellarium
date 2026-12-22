@@ -1083,13 +1083,8 @@ ENDIF()
 IF(WIN32)
      FIND_PACKAGE(ISCC)
      IF(ISS_COMPILER_FOUND)
-          IF(${ISS_COMPILER_VERSION_MAJOR} EQUAL 6)
-               CONFIGURE_FILE(${PROJECT_SOURCE_DIR}/cmake/stellarium.iss6.cmake ${CMAKE_CURRENT_BINARY_DIR}/stellarium.iss @ONLY)
-               CONFIGURE_FILE(${PROJECT_SOURCE_DIR}/cmake/stellarium-patch.iss6.cmake ${CMAKE_CURRENT_BINARY_DIR}/stellarium-patch.iss @ONLY)
-          ELSE()
-               CONFIGURE_FILE(${PROJECT_SOURCE_DIR}/cmake/stellarium.iss.cmake ${CMAKE_CURRENT_BINARY_DIR}/stellarium.iss @ONLY)
-               CONFIGURE_FILE(${PROJECT_SOURCE_DIR}/cmake/stellarium-patch.iss.cmake ${CMAKE_CURRENT_BINARY_DIR}/stellarium-patch.iss @ONLY)
-          ENDIF()
+          CONFIGURE_FILE(${PROJECT_SOURCE_DIR}/cmake/stellarium.iss6.cmake ${CMAKE_CURRENT_BINARY_DIR}/stellarium.iss @ONLY)
+          CONFIGURE_FILE(${PROJECT_SOURCE_DIR}/cmake/stellarium-patch.iss6.cmake ${CMAKE_CURRENT_BINARY_DIR}/stellarium-patch.iss @ONLY)
 
           # Add a full installer target
           ADD_CUSTOM_TARGET(
@@ -1105,9 +1100,9 @@ IF(WIN32)
                COMMENT "Making an installer package for Windows..."
                VERBATIM
           )
-     ELSE()
+     ELSE(ISS_COMPILER_FOUND)
           MESSAGE(STATUS "Could NOT find Inno Setup compiler. You won't be able to build setup files.")
-     ENDIF()
+     ENDIF(ISS_COMPILER_FOUND)
 ENDIF()
 
 ########### Generate doxygen doc ###############

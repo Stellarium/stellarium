@@ -10,6 +10,9 @@ LanguageName=Deutsch
 LanguageID=$0407
 LanguageCodePage=1252
 
+[Messages]
+ClickFinish=Wählen Sie eine Option zum Beenden.
+
 [CustomMessages]
 ForAllUsers=Für alle Benutzer
 ForCurrentUserOnly=Nur für den aktuellen Benutzer
@@ -31,5 +34,15 @@ AngleWarpMode=(ANGLE WARP Modus)
 MesaMode=(MESA-Modus)
 DebugMode=(mit OpenGL Diagnostik)
 SpoutMode=(mit Spout-Sender)
+MesaScaleMode=(MESA-Modus; skaliert 75%)
+AngleScaleMode=(ANGLE-Modus; skaliert 75%)
+AngleD3D11ScaleMode=(ANGLE Direct3D 11 Modus; skaliert 75%)
+OpenGLScaleMode=(skaliert 75%)
 RedistRun=Installiere Microsofts C/C++ Runtime...
 DeleteUserData=ACHTUNG: Benutzerdaten löschen (Stellarium-Einstellungen, Landschaften, 3D-Szenerien und andere eigene Stellarium-Daten)? NEIN um sie beizubehalten.
+DonateText=Wenn Ihnen Stellarium gefällt, unterstützen Sie bitte die weitere Entwicklung mit einer Spende.
+DonateYes=Gerne, jetzt spenden
+DonateNo=Nein, diesmal nicht
+; Note: This will be a file name (Start menu group), so no characters that are illegal in file names (: ? * " < > | / \)
+DonationsLink=Spende für Stellarium
+SingleBuffer=(Einfachpufferung)

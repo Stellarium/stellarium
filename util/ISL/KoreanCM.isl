@@ -11,6 +11,9 @@ LanguageName=한국어
 LanguageID=$0412
 LanguageCodePage=65001
 
+[Messages]
+ClickFinish=아래 버튼 중 하나를 선택하여 설치를 종료하세요.
+
 [CustomMessages]
 ForAllUsers=모든 사용자에게 추가
 ForCurrentUserOnly=현재 사용자만 추가
@@ -34,3 +37,12 @@ DebugMode=(OpenGL 진단 포함)
 SpoutMode=(Spout sender 포함)
 RedistRun=Microsoft's C/C++ runtime을 설치하는 중...
 DeleteUserData=주의: 사용자 정보를 삭제하시겠습니까? (스텔라리움 설정, 풍경, 3D배경 등) 사용자 정보를 유지하려면 아니오를 누르세요.
+SingleBuffer=(단일 버퍼)
+MesaScaleMode=(MESA 모드, 배율 75%)
+AngleScaleMode=(ANGLE 모드, 배율 75%)
+AngleD3D11ScaleMode=(ANGLE Direct3D 11 모드, 배율 75%)
+OpenGLScaleMode=(배율 75%)
+DonateText=스텔라리움이 마음에 드신다면 앞으로의 개발을 위해 후원을 고려해 주세요.
+DonateYes=네, 지금 후원하기
+DonateNo=이번에는 하지 않음
+DonationsLink=스텔라리움 후원하기
