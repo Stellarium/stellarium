@@ -1946,17 +1946,39 @@ QVector<QPair<QString,StelObjectP>> StarMgr::listMatchingObjects(const QString& 
 
 	// Search for sci names
 	// need special character escape because many stars have name starting with "*"
-	QString bayerPattern = objPrefix;
-	QRegularExpression bayerRegEx(QRegularExpression::escape(bayerPattern));
-	QString bayerPatternCI = objPrefixUpper;
-	QRegularExpression bayerRegExCI(QRegularExpression::escape(bayerPatternCI));
+	auto isGreekLetter = [](QChar c)
+	{
+		const ushort u = c.unicode();
+		return (u >= 0x0391 && u <= 0x03A9) || (u >= 0x03B1 && u <= 0x03C9);
+	};
+	auto designationPattern = [&isGreekLetter](const QString& prefix)
+	{
+		// If the first character is a Greek letter, an optional numeric index
+		// may follow it in the catalog ("θ1 Ori", "α2 Cen"). Searching without
+		// the index ("θ Ori", "θ2 Ori") should match every indexed variant.
+		// QRegularExpression::escape() also escapes non-ASCII characters, so
+		// escape the leading Greek letter separately and insert the optional
+		// index right after it (inserting into the escaped string would land
+		// between the backslash and the letter).
+		if (!prefix.isEmpty() && isGreekLetter(prefix.at(0)) &&
+		    (prefix.size() == 1 || !prefix.at(1).isDigit()))
+		{
+			return QRegularExpression::escape(prefix.left(1)) + "\\d*" + QRegularExpression::escape(prefix.mid(1));
+		}
+		return QRegularExpression::escape(prefix);
+	};
+	QRegularExpression bayerRegEx(designationPattern(objPrefix));
+	QRegularExpression bayerRegExCI(designationPattern(objPrefixUpper),
+					QRegularExpression::CaseInsensitiveOption);
 
-	// if the first character is a Greek letter, check if there's an index
-	// after it, such as "alpha1 Cen".
-	if (objPrefix.at(0).unicode() >= 0x0391 && objPrefix.at(0).unicode() <= 0x03A9)
-		bayerRegEx.setPattern(bayerPattern.insert(1,"\\d?"));	
-	if (objPrefixUpper.at(0).unicode() >= 0x0391 && objPrefixUpper.at(0).unicode() <= 0x03A9)
-		bayerRegExCI.setPattern(bayerPatternCI.insert(1,"\\d?"));
+	// Inner filter: the index entry matched via the designation pattern, so a
+	// name from that entry may carry a Bayer index the query did not spell out.
+	auto sciNameMatches = [useStartOfWords](const QString& name, const QString& prefix, const QRegularExpression& rx)
+	{
+		if (useStartOfWords)
+			return name.startsWith(prefix, Qt::CaseInsensitive) || rx.match(name).capturedStart() == 0;
+		return name.contains(prefix, Qt::CaseInsensitive) || rx.match(name).hasMatch();
+	};
 
 	// NOTE: sciDesignationsIndex and sciExtraDesignationsIndex are QHash containers
 	// whose iteration order is not sorted by key. Do not break out of the loops below
@@ -1974,10 +1996,7 @@ QVector<QPair<QString,StelObjectP>> StarMgr::listMatchingObjects(const QString& 
 			QStringList names = getSciDesignation(id).split(" - ");
 			for (const auto &name : std::as_const(names))
 			{
-				if (useStartOfWords && name.startsWith(objPrefix, Qt::CaseInsensitive))
-					found = true;
-				else found = (!useStartOfWords && name.contains(objPrefix, Qt::CaseInsensitive));
-
+				found = sciNameMatches(name, objPrefix, bayerRegExCI);
 				if (!found) continue;
 
 				const auto star = id <= NR_OF_HIP ? searchHP(id) : searchGaia(id);
@@ -1997,7 +2016,7 @@ QVector<QPair<QString,StelObjectP>> StarMgr::listMatchingObjects(const QString& 
 	while (it.hasNext())
 	{
 		it.next();
-		if (it.key().indexOf(bayerRegExCI)==0 || it.key().indexOf(objPrefixUpper)==0)
+		if (it.key().indexOf(bayerRegExCI)==0 || it.key().startsWith(objPrefix, Qt::CaseInsensitive))
 		{
 			if (maxNbItem<=0)
 				break;
@@ -2005,10 +2024,7 @@ QVector<QPair<QString,StelObjectP>> StarMgr::listMatchingObjects(const QString& 
 			QStringList names = getSciDesignation(id).split(" - ");
 			for (const auto &name : std::as_const(names))
 			{
-				if (useStartOfWords && name.startsWith(objPrefix, Qt::CaseInsensitive))
-					found = true;
-				else found = (!useStartOfWords && name.contains(objPrefix, Qt::CaseInsensitive));
-
+				found = sciNameMatches(name, objPrefix, bayerRegExCI);
 				if (!found) continue;
 
 				const auto star = id <= NR_OF_HIP ? searchHP(id) : searchGaia(id);
@@ -2036,10 +2052,7 @@ QVector<QPair<QString,StelObjectP>> StarMgr::listMatchingObjects(const QString& 
 			QStringList names = getSciExtraDesignation(id).split(" - ");
 			for (const auto &name : std::as_const(names))
 			{
-				if (useStartOfWords && name.startsWith(objPrefix, Qt::CaseInsensitive))
-					found = true;
-				else found = (!useStartOfWords && name.contains(objPrefix, Qt::CaseInsensitive));
-
+				found = sciNameMatches(name, objPrefix, bayerRegExCI);
 				if (!found) continue;
 
 				const auto star = id <= NR_OF_HIP ? searchHP(id) : searchGaia(id);
@@ -2059,7 +2072,7 @@ QVector<QPair<QString,StelObjectP>> StarMgr::listMatchingObjects(const QString& 
 	while (ite.hasNext())
 	{
 		ite.next();
-		if (ite.key().indexOf(bayerRegExCI)==0 || ite.key().indexOf(objPrefixUpper)==0)
+		if (ite.key().indexOf(bayerRegExCI)==0 || ite.key().startsWith(objPrefix, Qt::CaseInsensitive))
 		{
 			if (maxNbItem<=0)
 				break;
@@ -2067,10 +2080,7 @@ QVector<QPair<QString,StelObjectP>> StarMgr::listMatchingObjects(const QString& 
 			QStringList names = getSciExtraDesignation(id).split(" - ");
 			for (const auto &name : std::as_const(names))
 			{
-				if (useStartOfWords && name.startsWith(objPrefix, Qt::CaseInsensitive))
-					found = true;
-				else found = (!useStartOfWords && name.contains(objPrefix, Qt::CaseInsensitive));
-
+				found = sciNameMatches(name, objPrefix, bayerRegExCI);
 				if (!found) continue;
 
 				const auto star = id <= NR_OF_HIP ? searchHP(id) : searchGaia(id);
