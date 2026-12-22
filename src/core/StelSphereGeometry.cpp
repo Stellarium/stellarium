@@ -196,7 +196,10 @@ SphericalRegionP SphericalRegion::getIntersection(const SphericalRegion* r) cons
 SphericalRegionP SphericalRegion::getIntersection(const SphericalPolygon& r) const {return getIntersectionDefault(&r);}
 SphericalRegionP SphericalRegion::getIntersection(const SphericalConvexPolygon& r) const {return getIntersectionDefault(&r);}
 SphericalRegionP SphericalRegion::getIntersection(const SphericalCap& r) const {return getIntersectionDefault(&r);}
-SphericalRegionP SphericalRegion::getIntersection(const SphericalPoint& r) const {return getIntersectionDefault(&r);}
+SphericalRegionP SphericalRegion::getIntersection(const SphericalPoint& r) const
+{
+	return contains(r.n) ? SphericalRegionP(new SphericalPoint(r)) : EmptySphericalRegion::staticInstance;
+}
 SphericalRegionP SphericalRegion::getIntersection(const AllSkySphericalRegion& r) const {return getIntersectionDefault(&r);}
 SphericalRegionP SphericalRegion::getIntersection(const EmptySphericalRegion&) const {return SphericalRegionP(new EmptySphericalRegion());}
 
@@ -277,6 +280,10 @@ bool SphericalRegion::intersectsDefault(const SphericalRegion* r) const
 // Return a new SphericalPolygon consisting of the intersection of this and the given SphericalPolygon.
 SphericalRegionP SphericalRegion::getIntersectionDefault(const SphericalRegion* r) const
 {
+	// A point has no area for the polygon tessellator to intersect.
+	if (getType()==Point)
+		return r->getIntersection(static_cast<const SphericalPoint&>(*this));
+
 	if (!getBoundingCap().intersects(r->getBoundingCap()))
 		return SphericalRegionP(new EmptySphericalRegion());
 	OctahedronPolygon resOct(getOctahedronPolygon());

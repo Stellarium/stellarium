@@ -339,6 +339,22 @@ void TestStelSphericalGeometry::testSphericalPolygon()
 	QCOMPARE(triangle.getIntersection(tinyTriangle)->getArea(), 0.);
 	QCOMPARE(tinyTriangle.getIntersection(triangle)->getArea(), 0.);
 
+	// A point inside the polygon survives intersection in either operand order.
+	const SphericalPoint inside(Vec3d(1., 0., 0.));
+	const SphericalPoint outside(Vec3d(-1., 0., 0.));
+	const auto polygonFirst = bigSquare.getIntersection(inside);
+	const auto pointFirst = inside.getIntersection(bigSquare);
+	QCOMPARE(polygonFirst->getType(), SphericalRegion::Point);
+	QCOMPARE(pointFirst->getType(), SphericalRegion::Point);
+	QVERIFY(polygonFirst->contains(inside.n));
+	QVERIFY(pointFirst->contains(inside.n));
+	QVERIFY(bigSquare.getIntersection(outside)->isEmpty());
+	QVERIFY(outside.getIntersection(bigSquare)->isEmpty());
+
+	// Point intersections also work for regions using the default overload.
+	QCOMPARE(smallSquareConvex.getIntersection(inside)->getType(), SphericalRegion::Point);
+	QCOMPARE(inside.getIntersection(smallSquareConvex)->getType(), SphericalRegion::Point);
+
 	// Point contain methods
 	Vec3d v0, v1;
 	StelUtils::spheToRect(0.00000, 0.00000, v0);
