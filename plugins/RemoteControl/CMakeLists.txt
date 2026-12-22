@@ -43,4 +43,6 @@ INSTALL(DIRECTORY ${REMOTECONTROL_WEBROOT_PATH} DESTINATION ${SDATALOC}/webroot 
      PATTERN "translate_files"
      PATTERN "*.ico"
      PATTERN "*.txt"
+     PATTERN "*.md"
+     PATTERN "*.json"
 )
