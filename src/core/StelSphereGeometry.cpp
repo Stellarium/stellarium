@@ -294,6 +294,16 @@ SphericalRegionP SphericalRegion::getIntersectionDefault(const SphericalRegion* 
 // Return a new SphericalPolygon consisting of the union of this and the given SphericalPolygon.
 SphericalRegionP SphericalRegion::getUnionDefault(const SphericalRegion* r) const
 {
+	// A single point cannot be represented by the tessellated polygon.
+	if (getType()==Point)
+	{
+		const auto& point = static_cast<const SphericalPoint&>(*this);
+		if (r->isEmpty() || (r->getType()==Point && r->contains(point.n)))
+			return SphericalRegionP(new SphericalPoint(point));
+	}
+	if (r->getType()==Point && isEmpty())
+		return SphericalRegionP(new SphericalPoint(static_cast<const SphericalPoint&>(*r)));
+
 	OctahedronPolygon resOct(getOctahedronPolygon());
 	resOct.inPlaceUnion(r->getOctahedronPolygon());
 	return SphericalRegionP(new SphericalPolygon(resOct));

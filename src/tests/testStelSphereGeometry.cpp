@@ -309,6 +309,25 @@ void TestStelSphericalGeometry::testEnlarge()
 	}
 }
 
+void TestStelSphericalGeometry::testPointUnion()
+{
+	const SphericalPoint point(Vec3d(1.,0.,0.));
+	const SphericalPoint samePoint(point.n);
+	const EmptySphericalRegion empty;
+	const SphericalPolygon emptyPolygon;
+	const auto verifyPoint = [&point](const SphericalRegionP& result)
+	{
+		QCOMPARE(result->getType(), SphericalRegion::Point);
+		QVERIFY(result->contains(point.n));
+	};
+	verifyPoint(point.getUnion(samePoint));
+	verifyPoint(point.getUnion(empty));
+	verifyPoint(empty.getUnion(point));
+	verifyPoint(point.getUnion(emptyPolygon));
+	verifyPoint(emptyPolygon.getUnion(point));
+	verifyPoint(empty.getUnion(&point));
+}
+
 void TestStelSphericalGeometry::testCapPolygonIntersection()
 {
 	const auto direction = [](double lon, double lat)
