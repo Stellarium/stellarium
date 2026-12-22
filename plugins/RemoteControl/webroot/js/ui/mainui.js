@@ -1167,7 +1167,7 @@ define(["jquery", "settings", "globalize", "api/remotecontrol", "api/actions",
 		// INITIALIZE SKY CULTURE MODULE (UPDATED FOR MODULAR ARCHITECTURE)
 		// =====================================================================
 		// The skyculture module has been refactored into a modular
-		// architecture (13 files in js/skyculture/). The public API is
+		// architecture (12 files in js/ui/skyculture/). The public API is
 		// backward-compatible with the previous version:
 		// 
 		//   skyculture.init(cultureContainer, patternsContainers, iframe, options)
@@ -1286,107 +1286,55 @@ define(["jquery", "settings", "globalize", "api/remotecontrol", "api/actions",
 		// =====================================================================
 		// INITIALIZE SCRIPT EDITOR MODULE
 		// =====================================================================
-		if (typeof require !== 'undefined') {
-				require(["scripteditor/scriptEditor"], function(scriptEditor) {
-						if (scriptEditor && typeof scriptEditor.init === 'function') {
+		if (typeof scriptEditor !== 'undefined' && scriptEditor && typeof scriptEditor.init === 'function') {		
+
+				setTimeout(function() {
 								scriptEditor.init();
 								console.log("[MainUI] Script Editor module initialized");
+				}, 200);
 						} else {
 								console.warn("[MainUI] Script Editor module not available");
-						}
-				});
-		}
+						}		
 
 		// =====================================================================
 		// INITIALIZE CODE GENERATOR MODULE
 		// =====================================================================
-		if (typeof require !== 'undefined') {
-				require(["scripteditor/codeGenerator"], function(codeGenerator) {
-						if (codeGenerator && typeof codeGenerator.init === 'function') {
-								codeGenerator.init();
-								console.log("[MainUI] Code Generator module initialized");
-						} else {
-								console.warn("[MainUI] Code Generator module not available");
-						}
-				});
+		if (typeof codeGenerator !== 'undefined' && codeGenerator && typeof codeGenerator.init === 'function') {
+				codeGenerator.init();
+				console.log("[MainUI] Code Generator module initialized");
+		} else {
+				console.warn("[MainUI] Code Generator module not available");
 		}
 
 		// =====================================================================
 		// INITIALIZE API EXPLORER MODULE
 		// =====================================================================
-		if (typeof require !== 'undefined') {
-				require(["scripteditor/apiExplorer"], function(apiExplorer) {
-						if (apiExplorer && typeof apiExplorer.init === 'function') {
-								apiExplorer.init();
-								console.log("[MainUI] API Explorer module initialized");
-						} else {
-								console.warn("[MainUI] API Explorer module not available");
-						}
-				});
-		}
-		
-		// =====================================================================
-		// INITIALIZE BUTTON GENERATOR MODULE
-		// =====================================================================
-		if (typeof require !== 'undefined') {
-				require(["scripteditor/btnGenerator"], function(btnGenerator) {
-						if (btnGenerator && typeof btnGenerator.init === 'function') {
-								setTimeout(function() {
-										btnGenerator.init();
-										console.log("[MainUI] Button Generator module initialized");
-								}, 200);
-						} else {
-								console.warn("[MainUI] Button Generator module not available or missing init()");
-						}
-				});
+		if (typeof apiExplorer !== 'undefined' && apiExplorer && typeof apiExplorer.init === 'function') {
+				apiExplorer.init();
+				console.log("[MainUI] API Explorer module initialized");
+		} else {
+				console.warn("[MainUI] API Explorer module not available");
 		}
 
 		// =====================================================================
+		// INITIALIZE BUTTON GENERATOR MODULE
+		// =====================================================================
+		if (typeof btnGenerator !== 'undefined' && btnGenerator && typeof btnGenerator.init === 'function') {
+				setTimeout(function() {
+						btnGenerator.init();
+						console.log("[MainUI] Button Generator module initialized");
+				}, 200);
+		} else {
+				console.warn("[MainUI] Button Generator module not available or missing init()");
+		}
+		// =====================================================================
 		// INITIALIZE ACTIONS CATEGORIZED BUTTONS MODULE
 		// =====================================================================
-		if (typeof actionsCategorized !== 'undefined' && actionsCategorized && 
-				typeof actionsCategorized.init === 'function') {
+		if (typeof actionsCategorized !== 'undefined' && actionsCategorized && typeof actionsCategorized.init === 'function') {
 				
 				setTimeout(function() {
 						if ($('#stelaction-categorized').length) {
-								actionsCategorized.init({
-										containerSelector: '#stelaction-categorized',
-										categoryTabsId: 'actions-category-tabs',
-										categoryTabListId: 'actions-category-tab-list',
-										categoryPanelsId: 'actions-category-panels',
-										searchInputId: 'categorized-action-search',
-										countDisplayId: 'categorized-action-count',
-										
-										// UI Behavior
-										doubleClickToExecute: true,
-										animateChanges: true,
-										maxButtonsPerCategory: 0,
-										
-										// Search behavior
-										searchMinChars: 1,
-										
-										// API endpoints
-										apiEndpoint: '/api/stelaction/list',
-										apiActionEndpoint: '/api/stelaction/do',
-										
-										// UI Text
-										loadingText: 'Loading actions...',
-										errorText: 'Failed to load actions. Check Stellarium connection.',
-										
-										// Callbacks
-										onActionExecuted: function(actionId, success) {
-												console.log('[MainUI] Action executed:', actionId, success ? '✓' : '✗');
-										},
-										onActionsLoaded: function(totalActions, totalCategories) {
-												console.log('[MainUI] Actions loaded:', totalActions, 'in', totalCategories, 'categories');
-										},
-										onCategoryChanged: function(categoryName) {
-												console.log('[MainUI] Category changed to:', categoryName);
-										},
-										onError: function(error) {
-												console.error('[MainUI] Actions error:', error);
-										}
-								});
+								actionsCategorized.init();
 								console.log("[MainUI] Actions Categorized module initialized (v3.0 - unified)");
 						} else {
 								console.warn("[MainUI] Actions container #stelaction-categorized not found");
@@ -1406,8 +1354,7 @@ define(["jquery", "settings", "globalize", "api/remotecontrol", "api/actions",
 		// It reuses the same API endpoints, styling, and tour generation
 		// infrastructure as the Sky Culture tab.
 		// =====================================================================
-		if (typeof scriptsGenerator !== 'undefined' && scriptsGenerator &&
-				typeof scriptsGenerator.init === 'function') {
+		if (typeof scriptsGenerator !== 'undefined' && scriptsGenerator && typeof scriptsGenerator.init === 'function') {
 
 				// Delay init slightly to ensure:
 				//   1. The sub-tabs widget (#actions-sub-tabs) has been built
@@ -1426,20 +1373,8 @@ define(["jquery", "settings", "globalize", "api/remotecontrol", "api/actions",
 		}
 		
 		// =====================================================================
-		// INITIALIZE PLUGINS SUB-TABS (inside #plugins_tab)
+		// INITIALIZE PLUGINS SUB-TABS (inside #tab_plugins)
 		// =====================================================================
-		$(document).on('pluginsProcessed', function() {
-				var $pluginTabs = $("tab_plugins .plugins-tabs");
-				if ($pluginTabs.length && !$pluginTabs.hasClass("ui-tabs")) {
-						$pluginTabs.tabs({
-								active: 0,
-								heightStyle: "content"
-						});
-						console.log("[MainUI] Plugins sub-tabs initialized");
-				}
-		});
-
-		// Fallback: also try after a delay in case pluginsProcessed was already fired
 		setTimeout(function() {
 				var $pluginTabs = $("#tab_plugins .plugins-tabs");
 				if ($pluginTabs.length && !$pluginTabs.hasClass("ui-tabs")) {
@@ -1449,7 +1384,7 @@ define(["jquery", "settings", "globalize", "api/remotecontrol", "api/actions",
 						});
 						console.log("[MainUI] Plugins sub-tabs initialized (fallback)");
 				}
-		}, 1000);
+		}, 800);
 		
 	});
 
