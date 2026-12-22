@@ -2189,15 +2189,18 @@ AvmSpatialData computeAvmSpatial(StelCore* core, const StelProjectorP& proj)
 	const double dx = winNorth[0] - winCenter[0];
 	const double dy = winNorth[1] - winCenter[1];
 
-	double rotDeg = std::atan2(dx, dy) * (180.0 / M_PI);
+	// AVM 1.2, 6.2.2: the sign of Scale[1] marks a mirrored image, Scale[2] is always positive.
+	const bool mirrored = (core->getFlipHorz() != core->getFlipVert());
+	// AVM 1.2, 6.2.1: positive rotation turns north counter-clockwise from "up" (clockwise in a mirrored image).
+	double rotDeg = std::atan2(mirrored ? dx : -dx, dy) * (180.0 / M_PI);
 	if (rotDeg < 0.0)
 		rotDeg += 360.0;
 
 	// 4. Pixel scale at the projection center in degrees per device pixel
 	const double scaleDegPerImagePx = (deltaRad * 180.0 / M_PI) / std::hypot(dx, dy);
 
-	const double scaleX = core->getFlipHorz() ?  scaleDegPerImagePx : -scaleDegPerImagePx;
-	const double scaleY = core->getFlipVert() ? -scaleDegPerImagePx :  scaleDegPerImagePx;
+	const double scaleX = mirrored ? scaleDegPerImagePx : -scaleDegPerImagePx;
+	const double scaleY = scaleDegPerImagePx;
 
 	// 5. The lower-left pixel center is (0.5, 0.5) in OpenGL window coordinates.
 	// Add 0.5 to each coordinate to map that center to FITS (1, 1) for AVM.
@@ -2354,7 +2357,7 @@ bool StelMainView::writeExif(StelCore *core, const QByteArray& imageBytes, QIODe
 		AvmSpatialData avm=computeAvmSpatial(core, screenshotProjector);
 		xmpData["Xmp.avm.MetadataVersion"]         = "1.2";
 		xmpData["Xmp.avm.Type"]                    = "Simulation";
-		xmpData["Xmp.avm.Instrument"]              = "Stellarium " + StelUtils::getApplicationVersion().toStdString();
+		setSeq(xmpData, "Xmp.avm.Instrument", {"Stellarium " + StelUtils::getApplicationVersion().toStdString()}); // an ordered list in AVM
 		xmpData["Xmp.avm.Spatial.CoordinateFrame"] = "ICRS";
 		xmpData["Xmp.avm.Spatial.Equinox"]         = "J2000";
 		xmpData["Xmp.avm.Spatial.Quality"]         = "Full";
@@ -2365,7 +2368,7 @@ bool StelMainView::writeExif(StelCore *core, const QByteArray& imageBytes, QIODe
 		setSeq(xmpData, "Xmp.avm.Spatial.Scale",              {fmtDouble(avm.scaleXDegPerPx, 10), fmtDouble(avm.scaleYDegPerPx, 10)});
 		setSeq(xmpData, "Xmp.avm.Spatial.ReferenceDimension", {std::to_string(imWidth), std::to_string(imHeight)});
 		if (sel.length()>0)
-			xmpData["Xmp.avm.Subject.Name"] = sel[0]->getNameI18n().toStdString();
+			xmpData["Xmp.dc.subject"] = sel[0]->getNameI18n().toStdString(); // AVM Subject.Name is stored as dc:subject
 
 		// BIG TOPIC: Projections. A few non-perspective projections are defined as panorama formats by Google. But for some, we can only specify projection name and our VFoV.
 		const double fov=core->getMovementMgr()->getCurrentFov();
@@ -2395,8 +2398,8 @@ bool StelMainView::writeExif(StelCore *core, const QByteArray& imageBytes, QIODe
 				// AVM
 				xmpData["Xmp.avm.Spatial.CoordsystemProjection"] = "CAR"; // Plate Carrée
 				// The values from AVM are only correct if W==2H. For 'general' screenshots this is not guaranteed, we must recompute.
-				setSeq(xmpData, "Xmp.avm.Spatial.Scale", {std::to_string((core->getFlipHorz() ?  360. : -360.)/imWidth),
-									  std::to_string((core->getFlipVert() ? -180. :  180.)/imHeight)});
+				setSeq(xmpData, "Xmp.avm.Spatial.Scale", {std::to_string((avm.scaleXDegPerPx>0 ? 360. : -360.)/imWidth),
+									  std::to_string(180./imHeight)});
 
 				// GPano tags. These describe a full-size equirectangular.
 				xmpData["Xmp.GPano.ProjectionType"] = "equirectangular";
