@@ -256,9 +256,6 @@ private slots:
 	//! Whether to show FOV center marker when coordinates are used or not.
 	void enableFOVCenterMarker(bool enable);
 
-	//! Set flagHasSelectedText as true, if search box has selected text
-	void setHasSelectedFlag();
-
 	//! Called when a SIMBAD server is selected in the list.
 	void selectSimbadServer(int index);
 
@@ -314,9 +311,6 @@ private:
 	QStringListModel* listModel;
 	QSortFilterProxyModel *proxyModel;
 
-	//! Used when substituting text with a Greek letter.
-	bool flagHasSelectedText;
-
 	bool useStartOfWords = false;
 	bool useLengthSorting = false;
 	bool useLockPosition = true;
@@ -335,8 +329,6 @@ private:
 	bool simbadGetMorpho = false; //!< get morphological description
 	bool simbadGetTypes = false;  //!< get object types
 	bool simbadGetDims = false;   //!< get dimensions
-
-	bool shiftPressed;   //!< follow Shift button status
 
 	void populateSimbadServerList();
 

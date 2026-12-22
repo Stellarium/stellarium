@@ -215,8 +215,6 @@ SearchDialog::SearchDialog(QObject* parent)
 	, simbadReply(nullptr)
 	, listModel(nullptr)
 	, proxyModel(nullptr)
-	, flagHasSelectedText(false)
-	, shiftPressed(false)
 {
 	setObjectName("SearchDialog");
 	ui = new Ui_searchDialogForm;
@@ -426,7 +424,6 @@ void SearchDialog::createDialogContent()
 	connect(ui->pushButtonGotoSearchSkyObject, &QPushButton::clicked, this, qOverload<>(&SearchDialog::gotoObject));
 	onSearchTextChanged(ui->lineEditSearchSkyObject->text());
 	connect(ui->lineEditSearchSkyObject, &QLineEdit::returnPressed, this, qOverload<>(&SearchDialog::gotoObject));
-	connect(ui->lineEditSearchSkyObject, &QLineEdit::selectionChanged, this, &SearchDialog::setHasSelectedFlag);
 	connect(ui->lineEditSearchSkyObject, &QLineEdit::customContextMenuRequested, this, &SearchDialog::showContextMenu);
 
 	ui->lineEditSearchSkyObject->installEventFilter(this);	
@@ -587,11 +584,6 @@ void SearchDialog::changeTab(int index)
 		updateListTab();
 		ui->searchInListLineEdit->setFocus();
 	}
-}
-
-void SearchDialog::setHasSelectedFlag()
-{
-	flagHasSelectedText = true;
 }
 
 void SearchDialog::enableSimbadSearch(bool enable)
@@ -1391,17 +1383,13 @@ void SearchDialog::greekLetterClicked()
 {
 	QPushButton *sender = qobject_cast<QPushButton *>(this->sender());
 	QLineEdit* sso = ui->lineEditSearchSkyObject;
-	QString text;
 	if (sender)
 	{
-		shiftPressed ? text = sender->text().toUpper() : text = sender->text();
-		if (flagHasSelectedText)
-		{
-			sso->setText(text);
-			flagHasSelectedText = false;
-		}
-		else
-			sso->setText(sso->text() + text);
+		// Insert at the cursor position; if text is selected, only replace the
+		// selection. Read the Shift state at click time so it cannot get stuck.
+		const bool upper = QApplication::keyboardModifiers() & Qt::ShiftModifier;
+		const QString text = upper ? sender->text().toUpper() : sender->text();
+		sso->insert(text);
 	}
 	sso->setFocus();
 }
@@ -1547,17 +1535,6 @@ void SearchDialog::searchListClear()
 
 bool SearchDialog::eventFilter(QObject*, QEvent *event)
 {
-	if (event->type() == QEvent::KeyPress)
-	{
-		QKeyEvent *keyEvent = static_cast<QKeyEvent *>(event);
-
-		if (keyEvent->key() == Qt::Key_Shift)
-		{
-			shiftPressed = true;
-			event->accept();
-			return true;
-		}
-	}
 	if (event->type() == QEvent::KeyRelease)
 	{
 		QKeyEvent *keyEvent = static_cast<QKeyEvent *>(event);
@@ -1577,12 +1554,6 @@ bool SearchDialog::eventFilter(QObject*, QEvent *event)
 			int row = searchListModel->getSelectedIdx();
 			ui->searchListView->scrollTo(searchListModel->index(row));
 			ui->searchListView->setCurrentIndex(searchListModel->index(row));
-			event->accept();
-			return true;
-		}
-		if (keyEvent->key() == Qt::Key_Shift)
-		{
-			shiftPressed = false;
 			event->accept();
 			return true;
 		}
