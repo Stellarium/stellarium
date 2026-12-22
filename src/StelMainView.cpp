@@ -2196,9 +2196,8 @@ AvmSpatialData computeAvmSpatial(StelCore* core, const StelProjectorP& proj)
 	// 4. Pixel scale at the projection center in degrees per device pixel
 	const double scaleDegPerImagePx = (deltaRad * 180.0 / M_PI) / std::hypot(dx, dy);
 
-	const bool mirrored = (core->getFlipHorz() != core->getFlipVert());
-	const double scaleX = mirrored ? scaleDegPerImagePx : -scaleDegPerImagePx;
-	const double scaleY = scaleDegPerImagePx;
+	const double scaleX = core->getFlipHorz() ?  scaleDegPerImagePx : -scaleDegPerImagePx;
+	const double scaleY = core->getFlipVert() ? -scaleDegPerImagePx :  scaleDegPerImagePx;
 
 	// 5. The lower-left pixel center is (0.5, 0.5) in OpenGL window coordinates.
 	// Add 0.5 to each coordinate to map that center to FITS (1, 1) for AVM.
@@ -2266,7 +2265,6 @@ bool StelMainView::writeExif(StelCore *core, const QByteArray& imageBytes, QIODe
 		}
 
 		// See https://exiv2.org/examples.html#example2, but we can use more modern syntax that reads/assigns respective data type automatically.
-		qDebug() << "WRITING EXIF ENTRIES";
 
 		// TECHNICALITIES
 
@@ -2369,7 +2367,6 @@ bool StelMainView::writeExif(StelCore *core, const QByteArray& imageBytes, QIODe
 		if (sel.length()>0)
 			xmpData["Xmp.avm.Subject.Name"] = sel[0]->getNameI18n().toStdString();
 
-		qDebug() << "EXIF: Projections...";
 		// BIG TOPIC: Projections. A few non-perspective projections are defined as panorama formats by Google. But for some, we can only specify projection name and our VFoV.
 		const double fov=core->getMovementMgr()->getCurrentFov();
 
@@ -2387,10 +2384,7 @@ bool StelMainView::writeExif(StelCore *core, const QByteArray& imageBytes, QIODe
 
 				// Tentative first tags, suggested by Claude.
 				xmpData["Xmp.avm.Spatial.CoordsystemProjection"] = "TAN";
-				const double scale=fov/imHeight; // simple approximation formula for perspective views.
-				setSeq(xmpData, "Xmp.avm.Spatial.Scale",              {std::to_string(-scale), std::to_string(scale)});
 
-				qDebug() << "EXIF: Done writing ProjectionPerspective data";
 				break;
 			}
 			case StelCore::ProjectionCylinderFill:
@@ -2400,7 +2394,9 @@ bool StelMainView::writeExif(StelCore *core, const QByteArray& imageBytes, QIODe
 
 				// AVM
 				xmpData["Xmp.avm.Spatial.CoordsystemProjection"] = "CAR"; // Plate Carrée
-				setSeq(xmpData, "Xmp.avm.Spatial.Scale",           {std::to_string(-360./imWidth), std::to_string(180./imHeight)});
+				// The values from AVM are only correct if W==2H. For 'general' screenshots this is not guaranteed, we must recompute.
+				setSeq(xmpData, "Xmp.avm.Spatial.Scale", {std::to_string((core->getFlipHorz() ?  360. : -360.)/imWidth),
+									  std::to_string((core->getFlipVert() ? -180. :  180.)/imHeight)});
 
 				// GPano tags. These describe a full-size equirectangular.
 				xmpData["Xmp.GPano.ProjectionType"] = "equirectangular";
@@ -2414,7 +2410,6 @@ bool StelMainView::writeExif(StelCore *core, const QByteArray& imageBytes, QIODe
 					exifData["Exif.Photo.LensModel"] = "360x180-degree Rectangular Lens";
 				}
 				// TBD: We can offset viewport centre also here, but it may not be meaningful in XMP terms.
-				qDebug() << "EXIF: Done writing ProjectionCylinderFill data";
 				break;
 			}
 			case StelCore::ProjectionCylinder:
@@ -2469,9 +2464,7 @@ bool StelMainView::writeExif(StelCore *core, const QByteArray& imageBytes, QIODe
 
 				// AVM
 				xmpData["Xmp.avm.Spatial.CoordsystemProjection"] = "CAR"; // Plate Carrée
-				setSeq(xmpData, "Xmp.avm.Spatial.Scale",          {std::to_string(-360./(2.*hFull)), std::to_string(180./hFull)});
 
-				qDebug() << "EXIF: Done writing ProjectionCylinder data";
 				break;
 			}
 			case StelCore::ProjectionMercator:
@@ -2499,7 +2492,7 @@ bool StelMainView::writeExif(StelCore *core, const QByteArray& imageBytes, QIODe
 				if (imWidth>=int(2*M_PI*centerPixelPerRad)) // fully zoomed out?
 					xmpData["Xmp.GPano.CroppedAreaLeftPixels"]   = std::to_string(0);
 				else
-					xmpData["Xmp.GPano.CroppedAreaLeftPixels"]   = std::to_string(int(centerPixelPerRad-imWidth/2));
+					xmpData["Xmp.GPano.CroppedAreaLeftPixels"]   = std::to_string(int(M_PI*centerPixelPerRad-imWidth/2));
 
 				// Spatial Orientation (Pan/Tilt/Roll)
 				double gpanoHeading, gpanoPitch;
@@ -2528,7 +2521,6 @@ bool StelMainView::writeExif(StelCore *core, const QByteArray& imageBytes, QIODe
 
 				xmpData["Xmp.avm.Spatial.CoordsystemProjection"] = "MER"; // Mercator
 
-				qDebug() << "EXIF: Done writing ProjectionMercator data";
 				break;
 			}
 			default:
@@ -2551,8 +2543,6 @@ bool StelMainView::writeExif(StelCore *core, const QByteArray& imageBytes, QIODe
 		}
 
 		// NOW, ADD SOME IMAGE DESCRIPTION
-		qDebug() << "EXIF: Image description...";
-
 		// We can throw in some more image information into Exif.Photo.UserComment. This can be a packed JSON string as well!
 
 		const QMap<StelMovementMgr::MountMode, QString>mountModeMap = {
@@ -2614,8 +2604,6 @@ bool StelMainView::writeExif(StelCore *core, const QByteArray& imageBytes, QIODe
 		exifData["Exif.Image.ImageDescription"] = QString("%1 (%2: %3°)").arg(sel.length()>0 ?  sel[0]->getNameI18n() : qc_("Stellarium View", "Screenshot default title"),
 										      qc_("FOV", "abbreviation"),
 										      QString::number(fov, 'g', 3)).toStdString();
-
-		qDebug() << "WRITING EXIF ENTRIES DONE";
 
 		// *************************************************************************
 		// Add the metadata to the encoded image in memory.
