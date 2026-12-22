@@ -302,6 +302,13 @@ SphericalRegionP SphericalRegion::getUnionDefault(const SphericalRegion* r) cons
 // Return a new SphericalPolygon consisting of the subtraction of the given SphericalPolygon from this.
 SphericalRegionP SphericalRegion::getSubtractionDefault(const SphericalRegion* r) const
 {
+	// A point has no area for the polygon tessellator to subtract from.
+	if (getType()==Point)
+	{
+		const SphericalPoint& point = static_cast<const SphericalPoint&>(*this);
+		return r->contains(point.n) ? EmptySphericalRegion::staticInstance : SphericalRegionP(new SphericalPoint(point));
+	}
+
 	OctahedronPolygon resOct(getOctahedronPolygon());
 	resOct.inPlaceSubtraction(r->getOctahedronPolygon());
 	return SphericalRegionP(new SphericalPolygon(resOct));

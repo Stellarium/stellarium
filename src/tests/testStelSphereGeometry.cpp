@@ -355,6 +355,12 @@ void TestStelSphericalGeometry::testSphericalPolygon()
 	QCOMPARE(smallSquareConvex.getIntersection(inside)->getType(), SphericalRegion::Point);
 	QCOMPARE(inside.getIntersection(smallSquareConvex)->getType(), SphericalRegion::Point);
 
+	// Subtracting a region from a point leaves the point if it is outside the region.
+	QCOMPARE(outside.getSubtraction(bigSquare)->getType(), SphericalRegion::Point);
+	QVERIFY(outside.getSubtraction(bigSquare)->contains(outside.n));
+	QVERIFY(inside.getSubtraction(bigSquare)->isEmpty());
+	QVERIFY(inside.getSubtraction(smallSquareConvex)->isEmpty());
+
 	// Point contain methods
 	Vec3d v0, v1;
 	StelUtils::spheToRect(0.00000, 0.00000, v0);
