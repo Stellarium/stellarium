@@ -221,7 +221,8 @@ bool ClientLocationHandler::handleMessage(QDataStream &stream, SyncProtocol::tPa
 
 	QString landscapeID=dontSyncLandscape? QString() : GETSTELMODULE(LandscapeMgr)->getCurrentLandscapeID();
 
-	if (!dontSyncLandscape && landscapeID=="zero")
+	// The color is only used on Earth with automatic landscape selection.
+	if (!dontSyncLandscape && landscapeID=="zero" && loc.planetName=="Earth" && GETSTELMODULE(LandscapeMgr)->getFlagLandscapeAutoSelection())
 	{
 		static const StelLocationMgr &locMgr=StelApp::getInstance().getLocationMgr();
 		QColor color=locMgr.getColorForCoordinates(loc.getLongitude(), loc.getLatitude(), loc.planetName);

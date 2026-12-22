@@ -22,7 +22,7 @@
 #include <cmath>
 #include <QPainter>
 #include <QMouseEvent>
-#include "StelLocationMgr.hpp"
+#include "StelLocation.hpp"
 #include "StelApp.hpp"
 
 namespace
@@ -123,12 +123,9 @@ void MapWidget::mouseReleaseEvent(QMouseEvent* event)
 
 	const auto [lon, lat] = mapPointToLonLat(pos);
 
-	StelLocationMgr* locationMgr = &StelApp::getInstance().getLocationMgr();
-	QColor color=locationMgr->getColorForCoordinates(lon, lat);
-
 	dragStart = QPointF(-1,-1);
 
-	emit positionChanged(lon, lat, color);
+	emit positionChanged(lon, lat);
 }
 
 void MapWidget::wheelEvent(QWheelEvent* event)

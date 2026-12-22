@@ -126,13 +126,13 @@ public:
 signals:
 	//! Forwarded to the dialog when the user clicked on the map and we
 	//! were in click-to-set mode.  Mirrors MapWidget::positionChanged.
-	void locationPicked(double longitude, double latitude, const QColor &color);
+	void locationPicked(double longitude, double latitude);
 
 protected:
 	void paintEvent(QPaintEvent* event) override;
 
 private slots:
-	void onPositionChanged(double longitude, double latitude, const QColor &color);
+	void onPositionChanged(double longitude, double latitude);
 
 private:
 	void drawLatitudeLine(QPainter& painter, double latitudeDeg,

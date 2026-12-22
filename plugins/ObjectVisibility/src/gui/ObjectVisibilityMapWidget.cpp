@@ -214,11 +214,10 @@ void ObjectVisibilityMapWidget::clearTwilightMap()
 }
 
 void ObjectVisibilityMapWidget::onPositionChanged(double longitude,
-                                                  double latitude,
-                                                  const QColor& color)
+                                                  double latitude)
 {
 	if (!clickToSetMode) return;
-	emit locationPicked(longitude, latitude, color);
+	emit locationPicked(longitude, latitude);
 	// We deliberately stay in click-to-set mode so the user can pick
 	// multiple locations in a row.  The dialog's checkbox is the
 	// canonical control; we only react to its state.
