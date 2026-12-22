@@ -24,7 +24,8 @@
 #include <QObject>
 #include <QMetaType>
 #include <QMap>
-#include <QImage>
+#include <QColor>
+#include <QPoint>
 #include <QtPositioning/QGeoPositionInfoSource>
 #include <QLoggingCategory>
 #include "VecMath.hpp"
@@ -149,8 +150,8 @@ public slots:
 	QStringList getAllTimezoneNames() const;
 
 	//! Retrieve a color from coordinate lookup into the texture of @p planet (or specialized earth map).
-	//! An empty name stands for the planet of the current location.
-	QColor getColorForCoordinates(const double lng, const double lat, const QString& planet=QString()) const;
+	//! No map is kept: the file is read for each new position.
+	QColor getColorForCoordinates(const double lng, const double lat, const QString& planet) const;
 
 #ifdef ENABLE_GPS
 	//! Try to get a location from GPS lookup.
@@ -187,8 +188,6 @@ signals:
 private slots:
 	//! Process answer from online lookup of IP address
 	void changeLocationFromNetworkLookup();
-	//! To be connected from StelCore::locationChanged(loc)
-	void changePlanetMapForLocation(StelLocation loc);
 #ifdef ENABLE_GPS
 	void changeLocationFromGPSQuery(const StelLocation& loc);
 	void gpsQueryError(const QString& err);
@@ -232,15 +231,10 @@ private:
 	
 	StelLocation lastResortLocation;
 
-	//! Used to sample a color from our current planet's surface map.
-	//! This must be kept in-sync with the map shown in the LocationDialog.
-	//! Loaded when first needed by getColorForCoordinates().
-	mutable QImage planetSurfaceMap;
-	//! The planet whose map is in planetSurfaceMap.
-	mutable QString planetSurfaceMapName;
-	void loadPlanetSurfaceMap(const QString& planet) const;
-	//! Auxiliary to the surface map. This tracks whether we actually have to load a new image.
-	QString planetName;
+	//! The last color sampled by getColorForCoordinates(), with its map and pixel.
+	mutable QString sampledMapPath;
+	mutable QPoint sampledPixel;
+	mutable QColor sampledColor;
 
 	GPSLookupHelper *nmeaHelper,*libGpsHelper;
 	// Used in the Location from Network query

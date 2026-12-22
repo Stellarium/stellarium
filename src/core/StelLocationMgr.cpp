@@ -32,6 +32,7 @@
 #include <QDebug>
 #include <QFile>
 #include <QDir>
+#include <QImageReader>
 #include <QNetworkInterface>
 #include <QNetworkAccessManager>
 #include <QNetworkRequest>
@@ -491,10 +492,6 @@ StelLocationMgr::StelLocationMgr()
 #endif
 	// Init to Paris France because it's the center of the world.
 	lastResortLocation = locationForString(conf->value("init_location/last_location", "Paris, Western Europe").toString());
-
-	planetName="Earth";
-	connect(StelApp::getInstance().getCore(), &StelCore::locationChanged, this, &StelLocationMgr::changePlanetMapForLocation);
-
 }
 
 StelLocationMgr::~StelLocationMgr()
@@ -1730,54 +1727,41 @@ QStringList StelLocationMgr::getAllTimezoneNames() const
 	return ret;
 }
 
-// To be connected from StelCore::locationChanged(loc)
-void StelLocationMgr::changePlanetMapForLocation(StelLocation loc)
+QColor StelLocationMgr::getColorForCoordinates(const double lng, const double lat, const QString& planet) const
 {
-	if (loc.planetName==planetName)
-		return;
-	
-	if(loc.planetName.contains("spaceship", Qt::CaseInsensitive) || loc.planetName.contains("->"))
-		return;
+	static const QColor gray(64, 64, 64); // when there is no texture
 
-	planetName=loc.planetName;
-	if (planetSurfaceMapName!=planetName)
-		planetSurfaceMap=QImage(); // loaded when a color is needed
-}
-
-void StelLocationMgr::loadPlanetSurfaceMap(const QString& planet) const
-{
-	planetSurfaceMapName=planet;
-	if (planet=="Earth")
-		planetSurfaceMap=QImage(":/graphicGui/miscWorldMap.jpg");
-	else
+	QString mapPath(":/graphicGui/miscWorldMap.jpg");
+	if (planet!="Earth")
 	{
 		// The texture name already has its extension.
 		const PlanetP p=GETSTELMODULE(SolarSystem)->searchByEnglishName(planet);
-		const QString mapName="textures/" + (p ? p->getTextMapName() : planet + ".png");
-		const QString mapPath=StelFileMgr::findFile(mapName, StelFileMgr::File);
-
-		if (mapPath.isEmpty() || !planetSurfaceMap.load(mapPath))
-		{
-			// texture not found. Use a gray pixel.
-			planetSurfaceMap=QImage(16,16,QImage::Format_RGB32);
-			planetSurfaceMap.fill(QColor(64, 64, 64));
-		}
+		mapPath=StelFileMgr::findFile("textures/" + (p ? p->getTextMapName() : planet + ".png"), StelFileMgr::File);
+		if (mapPath.isEmpty())
+			return gray;
 	}
-}
 
-QColor StelLocationMgr::getColorForCoordinates(const double lng, const double lat, const QString& planet) const
-{
-	// The observer may still be on another planet than the one asked for.
-	const QString& name=planet.isEmpty() ? planetName : planet;
-	if (planetSurfaceMap.isNull() || planetSurfaceMapName!=name)
-		loadPlanetSurfaceMap(name);
+	QImageReader reader(mapPath);
+	const QSize mapSize=reader.size();
+	if (mapSize.isEmpty())
+		return gray;
 
-	QPoint imgPoint( (lng+180.)/ 360. * planetSurfaceMap.width(),
-			 (90.-lat) / 180. * planetSurfaceMap.height());
+	const QPoint imgPoint( (lng+180.)/ 360. * mapSize.width(),
+			       (90.-lat) / 180. * mapSize.height());
+	// Sample the color of the map pixel before this point in both directions. It must be inside the map.
+	const QPoint pixel(qBound(0, imgPoint.x()-1, mapSize.width()-1), qBound(0, imgPoint.y()-1, mapSize.height()-1));
 
-	// Sample the map pixel color. Use a small box to avoid 1-pixel surprises.
-	QImage sampledPix=planetSurfaceMap.copy(QRect(imgPoint-QPoint(1,1), QSize(2,2))).scaled(1,1);
-	return sampledPix.pixelColor(0,0);
+	// Positions from a GPS keep asking for the same pixel.
+	if (mapPath!=sampledMapPath || pixel!=sampledPixel)
+	{
+		// Don't keep a decoded map (56 MiB for the world map). A JPEG is only decoded down to this pixel.
+		reader.setClipRect(QRect(pixel, QSize(1, 1)));
+		const QImage sampledPix=reader.read();
+		sampledColor=sampledPix.isNull() ? gray : sampledPix.pixelColor(0,0);
+		sampledMapPath=mapPath;
+		sampledPixel=pixel;
+	}
+	return sampledColor;
 }
 
 //! Return a valid location when no valid one was found.
