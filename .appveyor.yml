@@ -109,6 +109,8 @@ before_build:
         $env:PUBLISH_BINARY = 'false' 
       }
 
+  - ps: if(!(Test-Path $env:DL_CACHE)) { mkdir $env:DL_CACHE | Out-Null }
+
   # install Inno Setup 6 from cache (or download first) when not available (Qt5/MSVC2017 build).
   - ps: |
       if($env:PUBLISH_BINARY -eq "true" -and !(Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) {
@@ -116,8 +118,6 @@ before_build:
         if(!(Test-Path $isExe)) { appveyor DownloadFile https://github.com/jrsoftware/issrc/releases/download/is-6_7_4/innosetup-6.7.4.exe -FileName $isExe }
         Start-Process $isExe -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/SP-' -Wait
       }
-
-  - ps: if(!(Test-Path $env:DL_CACHE)) { mkdir $env:DL_CACHE | Out-Null }
 
   - ps: |
       if($env:exiv2url -ne $null) {
