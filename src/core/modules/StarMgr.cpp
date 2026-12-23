@@ -2209,6 +2209,20 @@ QVector<QPair<QString,StelObjectP>> StarMgr::listMatchingObjects(const QString& 
 		}
 	}
 
+	// The two scans below stop after maxNbItem entries of an unsorted table. Add a completely typed designation
+	// first, or it can be missing when many others start with it ("HDS 1", "HDS 10", "HDS 100", ...).
+	const auto exactExtra = sciExtraDesignationsIndex.constFind(objPrefix);
+	if (searchExtraDesignations && maxNbItem>0 && exactExtra != sciExtraDesignationsIndex.constEnd())
+	{
+		const StarId id = exactExtra.value();
+		const auto star = id <= NR_OF_HIP ? searchHP(id) : searchGaia(id);
+		if (star)
+		{
+			result.append({exactExtra.key(), star});
+			--maxNbItem;
+		}
+	}
+
 	QHashIterator<QString,StarId>ite(sciExtraDesignationsIndex);
 	while (searchExtraDesignations && ite.hasNext())
 	{
