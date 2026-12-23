@@ -3434,67 +3434,70 @@ QString getGreekLetterByName(const QString& potentialGreekLetterName)
 // so that searches like "alf Lup" resolve to the built-in designation "α Lup".
 QString getGreekCharByName(const QString& potentialLatinLetterName)
 {
-	static const QHash<QString, QChar> map =
+	struct GreekLetterName
 	{
-		// Full English names
-		{"alpha", QChar(0x03B1)}, {"beta", QChar(0x03B2)}, {"gamma", QChar(0x03B3)},
-		{"delta", QChar(0x03B4)}, {"epsilon", QChar(0x03B5)}, {"zeta", QChar(0x03B6)},
-		{"eta", QChar(0x03B7)}, {"theta", QChar(0x03B8)}, {"iota", QChar(0x03B9)},
-		{"kappa", QChar(0x03BA)}, {"lambda", QChar(0x03BB)}, {"mu", QChar(0x03BC)},
-		{"nu", QChar(0x03BD)}, {"xi", QChar(0x03BE)}, {"omicron", QChar(0x03BF)},
-		{"pi", QChar(0x03C0)}, {"rho", QChar(0x03C1)}, {"sigma", QChar(0x03C3)},
-		{"tau", QChar(0x03C4)}, {"upsilon", QChar(0x03C5)}, {"phi", QChar(0x03C6)},
-		{"chi", QChar(0x03C7)}, {"psi", QChar(0x03C8)}, {"omega", QChar(0x03C9)},
-		// Common short abbreviations
-		{"alf", QChar(0x03B1)}, {"alp", QChar(0x03B1)}, {"bet", QChar(0x03B2)}, {"gam", QChar(0x03B3)},
-		{"del", QChar(0x03B4)}, {"eps", QChar(0x03B5)}, {"zet", QChar(0x03B6)},
-		{"the", QChar(0x03B8)}, {"tet", QChar(0x03B8)}, {"iot", QChar(0x03B9)}, {"kap", QChar(0x03BA)},
-		{"lam", QChar(0x03BB)}, {"omi", QChar(0x03BF)}, {"sig", QChar(0x03C3)},
-		{"ups", QChar(0x03C5)}, {"ome", QChar(0x03C9)}
+		const char* name;
+		ushort codePoint;
+	};
+	// Full English names (lowercase Greek letters are contiguous except for the
+	// final sigma U+03C2, so the code points are spelled out).
+	static const GreekLetterName fullNames[] =
+	{
+		{"alpha", 0x03B1}, {"beta", 0x03B2}, {"gamma", 0x03B3}, {"delta", 0x03B4},
+		{"epsilon", 0x03B5}, {"zeta", 0x03B6}, {"eta", 0x03B7}, {"theta", 0x03B8},
+		{"iota", 0x03B9}, {"kappa", 0x03BA}, {"lambda", 0x03BB}, {"mu", 0x03BC},
+		{"nu", 0x03BD}, {"xi", 0x03BE}, {"omicron", 0x03BF}, {"pi", 0x03C0},
+		{"rho", 0x03C1}, {"sigma", 0x03C3}, {"tau", 0x03C4}, {"upsilon", 0x03C5},
+		{"phi", 0x03C6}, {"chi", 0x03C7}, {"psi", 0x03C8}, {"omega", 0x03C9}
+	};
+	// Abbreviations that are not a prefix of the full English name.
+	static const QHash<QString, QChar> aliases =
+	{
+		{"alf", QChar(0x03B1)}, // alpha
+		{"tet", QChar(0x03B8)}  // theta
 	};
 
-	QString lower = potentialLatinLetterName.toLower();
+	const QString lower = potentialLatinLetterName.toLower();
 	QString core = lower;
 	QString suffix;
 	// Keep a possible trailing index, e.g. "alf1" -> "α1". Some catalogs zero-pad
 	// the index ("alf01 And"), so accept arbitrary digits and strip leading zeros
 	// to match the built-in designation "α1 And".
 	int digitStart = lower.size();
-	while (digitStart > 0 && lower.at(digitStart-1).isDigit())
+	while (digitStart > 0 && lower.at(digitStart - 1).isDigit())
 		--digitStart;
 	if (digitStart > 0 && digitStart < lower.size())
 	{
 		core = lower.left(digitStart);
 		suffix = lower.mid(digitStart);
-		while (suffix.size() > 1 && suffix.startsWith('0'))
+		while (suffix.size() > 1 && suffix.startsWith(QLatin1Char('0')))
 			suffix.remove(0, 1);
 	}
-	if (map.contains(core))
-		return QString(map.value(core)) + suffix;
 
-	// Accept any prefix of at least 3 letters of a full English name in
-	// addition to the explicit abbreviations above ("omic" -> omicron,
-	// "alph" -> alpha), so partial spellings longer than the common
-	// 3-letter abbreviations keep working.
+	for (const GreekLetterName& entry : fullNames)
+	{
+		if (core == QLatin1String(entry.name))
+			return QString(QChar(entry.codePoint)) + suffix;
+	}
+	if (aliases.contains(core))
+		return QString(aliases.value(core)) + suffix;
+
+	// Accept any prefix of at least 3 letters of a full English name as well as
+	// the explicit abbreviations ("omic" -> omicron, "alph" -> alpha). An
+	// ambiguous prefix stays unconverted.
 	if (core.size() >= 3)
 	{
-		static const QStringList fullNames = {
-			"alpha", "beta", "gamma", "delta", "epsilon", "zeta", "eta",
-			"theta", "iota", "kappa", "lambda", "mu", "nu", "xi", "omicron",
-			"pi", "rho", "sigma", "tau", "upsilon", "phi", "chi", "psi", "omega"
-		};
-		QString matchedName;
-		for (const QString& fullName : fullNames)
+		int matchedCode = -1;
+		for (const GreekLetterName& entry : fullNames)
 		{
-			if (fullName.startsWith(core))
-			{
-				if (!matchedName.isEmpty())
-					return potentialLatinLetterName; // ambiguous prefix
-				matchedName = fullName;
-			}
+			if (!QString::fromLatin1(entry.name).startsWith(core))
+				continue;
+			if (matchedCode >= 0)
+				return potentialLatinLetterName;
+			matchedCode = entry.codePoint;
 		}
-		if (!matchedName.isEmpty())
-			return QString(map.value(matchedName)) + suffix;
+		if (matchedCode >= 0)
+			return QString(QChar(matchedCode)) + suffix;
 	}
 	return potentialLatinLetterName;
 }
