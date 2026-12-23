@@ -2391,8 +2391,6 @@ QVector<QPair<QString,StelObjectP>> StarMgr::listMatchingObjects(const QString& 
 					--maxNbItem;
 				}
 			}
-			else
-				break;
 		}
 	}
 
