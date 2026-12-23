@@ -71,6 +71,12 @@ Q_GLOBAL_STATIC(QStringList, objtype_array);
 // It should always match the version field of the defaultStarsConfig.json file
 static const int StarCatalogFormatVersion = 27;
 
+#if (QT_VERSION>=QT_VERSION_CHECK(5, 14, 0))
+constexpr auto SkipEmptyParts = Qt::SkipEmptyParts;
+#else
+constexpr auto SkipEmptyParts = QString::SkipEmptyParts;
+#endif
+
 // Initialise statics
 bool StarMgr::flagSciNames = true;
 bool StarMgr::flagAdditionalStarNames = true;
@@ -1894,7 +1900,7 @@ QStringList splitDesignationTokens(const QString& text)
 	// Catalog files use '_' between the tokens; accept it in queries as well.
 	QString normalized = text;
 	normalized.replace(QLatin1Char('_'), QLatin1Char(' '));
-	return normalized.simplified().split(QLatin1Char(' '), Qt::SkipEmptyParts);
+	return normalized.simplified().split(QLatin1Char(' '), SkipEmptyParts);
 }
 
 // Index of the constellation abbreviation in a designation such as "α CMa",
@@ -2522,11 +2528,7 @@ void StarMgr::updateSkyCulture(const StelSkyCulture& skyCulture)
 	QSet<int>excludeRefs;
 	if (!exclude.isEmpty())
 	{
-#if  (QT_VERSION<QT_VERSION_CHECK(5,14,0))
-		const QStringList excludeRefStrings = exclude.split(",", QString::SkipEmptyParts);
-#else
-		const QStringList excludeRefStrings = exclude.split(",", Qt::SkipEmptyParts);
-#endif
+		const QStringList excludeRefStrings = exclude.split(",", SkipEmptyParts);
 		//qInfo() << "Skyculture" << skyCulture.id << "configured to exclude references" << excludeRefStrings;
 		for (const QString &s: excludeRefStrings)
 		{
