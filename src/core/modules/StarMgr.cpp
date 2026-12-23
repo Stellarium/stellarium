@@ -2051,7 +2051,6 @@ QVector<QPair<QString,StelObjectP>> StarMgr::listMatchingObjects(const QString& 
 				break;
 			const StarId id = i.value();
 			const auto star = id <= NR_OF_HIP ? searchHP(id) : searchGaia(id);
-			assert(star);
 			if(star)
 			{
 				result.append({getCommonNameI18n(id), star});
@@ -2074,7 +2073,6 @@ QVector<QPair<QString,StelObjectP>> StarMgr::listMatchingObjects(const QString& 
 				break;
 			const StarId id = j.value();
 			const auto star = id <= NR_OF_HIP ? searchHP(id) : searchGaia(id);
-			assert(star);
 			if(star)
 			{
 				result.append({getCommonEnglishName(id), star});
@@ -2127,7 +2125,6 @@ QVector<QPair<QString,StelObjectP>> StarMgr::listMatchingObjects(const QString& 
 
 				const StarId id = it.value();
 				const auto star = id <= NR_OF_HIP ? searchHP(id) : searchGaia(id);
-				assert(star);
 				if(star)
 				{
 					result.append({finalName, star});
@@ -2210,12 +2207,25 @@ QVector<QPair<QString,StelObjectP>> StarMgr::listMatchingObjects(const QString& 
 				continue;
 			const StarId id = it.value();
 			const auto star = id <= NR_OF_HIP ? searchHP(id) : searchGaia(id);
-			assert(star);
 			if (star)
 			{
 				result.append({it.key(), star});
 				--maxNbItem;
 			}
+		}
+	}
+
+	// The two scans below stop after maxNbItem entries of an unsorted table. Add a completely typed designation
+	// first, or it can be missing when many others start with it ("HDS 1", "HDS 10", "HDS 100", ...).
+	const auto exactExtra = sciExtraDesignationsIndex.constFind(objPrefix);
+	if (searchExtraDesignations && maxNbItem>0 && exactExtra != sciExtraDesignationsIndex.constEnd())
+	{
+		const StarId id = exactExtra.value();
+		const auto star = id <= NR_OF_HIP ? searchHP(id) : searchGaia(id);
+		if (star)
+		{
+			result.append({exactExtra.key(), star});
+			--maxNbItem;
 		}
 	}
 
@@ -2235,7 +2245,6 @@ QVector<QPair<QString,StelObjectP>> StarMgr::listMatchingObjects(const QString& 
 				if (!found) continue;
 
 				const auto star = id <= NR_OF_HIP ? searchHP(id) : searchGaia(id);
-				assert(star);
 				if(star)
 				{
 					if (maxNbItem<=0)
@@ -2263,7 +2272,6 @@ QVector<QPair<QString,StelObjectP>> StarMgr::listMatchingObjects(const QString& 
 				if (!found) continue;
 
 				const auto star = id <= NR_OF_HIP ? searchHP(id) : searchGaia(id);
-				assert(star);
 				if(star)
 				{
 					if (maxNbItem<=0)
@@ -2294,7 +2302,6 @@ QVector<QPair<QString,StelObjectP>> StarMgr::listMatchingObjects(const QString& 
 				break;
 			const StarId id = itv.value();
 			const auto star = id <= NR_OF_HIP ? searchHP(id) : searchGaia(id);
-			assert(star);
 			if(star)
 			{
 				result.append({getGcvsDesignation(itv.value()), star});
@@ -2390,15 +2397,12 @@ QVector<QPair<QString,StelObjectP>> StarMgr::listMatchingObjects(const QString& 
 					break;
 				const StarId id = wds.value();
 				const auto star = id <= NR_OF_HIP ? searchHP(id) : searchGaia(id);
-				assert(star);
 				if(star)
 				{
 					result.append({getWdsDesignation(wds.value()), star});
 					--maxNbItem;
 				}
 			}
-			else
-				break;
 		}
 	}
 
@@ -2649,7 +2653,6 @@ QVector<QPair<QString,StelObjectP>> StarMgr::listAllObjects(bool inEnglish) cons
 			const StarId id = (*it).first;
 			const QString name = (*it).second;
 			const auto star = id <= NR_OF_HIP ? searchHP(id) : searchGaia(id);
-			assert(star);
 			if(star) map[name] = star;
 		}
 
@@ -2663,7 +2666,6 @@ QVector<QPair<QString,StelObjectP>> StarMgr::listAllObjects(bool inEnglish) cons
 			ci.next();
 			const StarId id = ci.key();
 			const auto star = id <= NR_OF_HIP ? searchHP(id) : searchGaia(id);
-			assert(star);
 			if (star)
 			{
 				map[ci.value().native] = star;
@@ -2680,7 +2682,6 @@ QVector<QPair<QString,StelObjectP>> StarMgr::listAllObjects(bool inEnglish) cons
 			const StarId id = (*it).first;
 			const QString name = (*it).second;
 			const auto star = id <= NR_OF_HIP ? searchHP(id) : searchGaia(id);
-			assert(star);
 			if(star) map[name] = star;
 		}
 
@@ -2694,7 +2695,6 @@ QVector<QPair<QString,StelObjectP>> StarMgr::listAllObjects(bool inEnglish) cons
 			ci.next();
 			const StarId id = ci.key();
 			const auto star = id <= NR_OF_HIP ? searchHP(id) : searchGaia(id);
-			assert(star);
 			if (star)
 			{
 				map[ci.value().native] = star;
