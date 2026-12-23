@@ -941,6 +941,16 @@ IF(ENABLE_TESTING)
      ADD_TEST(testComparisons testComparisons)
      SET_TARGET_PROPERTIES(testComparisons PROPERTIES FOLDER "src/tests")
 
+     SET(tests_testStarDesignation_SRCS
+          tests/testStarDesignation.hpp
+          tests/testStarDesignation.cpp
+     )
+     ADD_EXECUTABLE(testStarDesignation ${tests_testStarDesignation_SRCS})
+     TARGET_LINK_LIBRARIES(testStarDesignation ${TESTS_LIBRARIES})
+     ADD_DEPENDENCIES(buildTests testStarDesignation)
+     ADD_TEST(testStarDesignation testStarDesignation)
+     SET_TARGET_PROPERTIES(testStarDesignation PROPERTIES FOLDER "src/tests")
+
      SET(tests_testExtinction_SRCS
           tests/testExtinction.hpp
           tests/testExtinction.cpp

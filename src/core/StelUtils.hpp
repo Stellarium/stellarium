@@ -28,6 +28,7 @@
 #include <QVariantMap>
 #include <QDateTime>
 #include <QString>
+#include <QStringList>
 
 // astronomical unit (km)
 #define AU 149597870.691
@@ -1236,6 +1237,45 @@ namespace StelUtils
 	//! Removes zero padding from the leading designation index (e.g. "alf01 And" -> "alf1 And",
 	//! "b04 Hya" -> "b4 Hya"), so that zero-padded catalog spellings can be matched.
 	QString unpadDesignationIndex(const QString& keyString);
+
+	//! Returns true for Greek letters (upper and lower case) as used in Bayer designations.
+	bool isGreekLetterChar(QChar c);
+
+	//! A parsed stellar designation query such as "α CMa", "alf Lup" or "22 And".
+	//! Built once per search so that matching many designations does not repeat
+	//! the tokenization and Greek-letter conversion for every entry.
+	struct DesignationQuery
+	{
+		explicit DesignationQuery(const QString& query);
+		bool hasDesignationAndConstellation() const { return tokens.size() >= 2; }
+		QString queryText;      //!< the query as typed, trimmed
+		QStringList tokens;     //!< whitespace-separated query tokens
+		QStringList greekForms; //!< tokens with Greek-letter names converted to Greek characters
+	};
+
+	//! Decide whether a scientific designation (name.fab or GCVS Bayer style)
+	//! matches the query. The designation and constellation are separate tokens:
+	//! a query only matches once it provides the complete designation token(s),
+	//! a whitespace separator and at least the start of the constellation
+	//! abbreviation ("α CMa", "alp Ori", "22 And", "82G Eri", "82 G. Eri").
+	//! Queries such as "α", "alp", "22" or "82 G" do not match designations.
+	bool designationMatchesQuery(const QString& name, const DesignationQuery& query);
+
+	//! Like designationMatchesQuery(), but returns a relevance score instead of
+	//! a boolean: -1 for no match, higher is better. A complete designation with
+	//! the full constellation scores far above a constellation-prefix match, and
+	//! exact letter case (Latin Bayer letters are case sensitive: "a Car" and
+	//! "A Car" are different stars) and an explicitly given index add bonuses.
+	//! Use it to order matches deterministically before truncating a result list.
+	int designationMatchScore(const QString& name, const DesignationQuery& query);
+
+	//! Score for an exact designation lookup: like designationMatchScore(), but
+	//! the query must be complete, including the full constellation abbreviation
+	//! and the component suffix if the designation has one. An omitted Bayer
+	//! index still matches the indexed variants ("α Cen" matches "α1 Cen"), so
+	//! callers resolving a single object should pick the highest score and break
+	//! ties by name. Returns -1 if the designation does not match exactly.
+	int designationExactMatchScore(const QString& name, const DesignationQuery& query);
 
 	//! @brief Computes the area of intersection of two circles with given parameters
 	//!
