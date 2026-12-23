@@ -3471,6 +3471,31 @@ QString getGreekCharByName(const QString& potentialLatinLetterName)
 	}
 	if (map.contains(core))
 		return QString(map.value(core)) + suffix;
+
+	// Accept any prefix of at least 3 letters of a full English name in
+	// addition to the explicit abbreviations above ("omic" -> omicron,
+	// "alph" -> alpha), so partial spellings longer than the common
+	// 3-letter abbreviations keep working.
+	if (core.size() >= 3)
+	{
+		static const QStringList fullNames = {
+			"alpha", "beta", "gamma", "delta", "epsilon", "zeta", "eta",
+			"theta", "iota", "kappa", "lambda", "mu", "nu", "xi", "omicron",
+			"pi", "rho", "sigma", "tau", "upsilon", "phi", "chi", "psi", "omega"
+		};
+		QString matchedName;
+		for (const QString& fullName : fullNames)
+		{
+			if (fullName.startsWith(core))
+			{
+				if (!matchedName.isEmpty())
+					return potentialLatinLetterName; // ambiguous prefix
+				matchedName = fullName;
+			}
+		}
+		if (!matchedName.isEmpty())
+			return QString(map.value(matchedName)) + suffix;
+	}
 	return potentialLatinLetterName;
 }
 
