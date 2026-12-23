@@ -45,7 +45,7 @@ msgstr "Erro ao realizar a pesquisa"
 
 #: plugins/RemoteControl/webroot/js/api/location.js:157
 msgid "Could not retrieve location list"
-msgstr "Não foi possível obter a lista de localidades"
+msgstr "Não foi possível obter a lista de localizações"
 
 #: plugins/RemoteControl/webroot/js/api/location.js:196
 msgid "Could not retrieve region list"
@@ -178,7 +178,7 @@ msgstr "Teste de vibração enviado para"
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:720
 msgid "Vibration not supported on this device/browser"
-msgstr "Vibração não compatível com este dispositivo/navegador"
+msgstr "Vibração não suportada neste dispositivo/navegador"
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1068
 msgid "Warning: This profile was created for a different controller type."
@@ -330,7 +330,7 @@ msgstr "Arquivo de perfil inválido"
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2182
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2276
 msgid "Vibration feedback enabled"
-msgstr "Feedback de vibração ativado"
+msgstr "Resposta tátil ativada"
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2182
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2276
@@ -537,7 +537,7 @@ msgstr "Atualizar os dados de visibilidade agora"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:357
 msgid "Location:"
-msgstr "Localidade:"
+msgstr "Localização:"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:362
 msgid "Time:"
@@ -637,7 +637,7 @@ msgstr "º"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:559
 msgid "Enable to select custom array for tour generation"
-msgstr "Habilitar a seleção de um array personalizado para gerar o passeio"
+msgstr "Habilitar a seleção de uma lista personalizada para gerar o passeio"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:560
 #: index.html:2226 index.html:4719 index.html:4766 index.html:4795
@@ -761,7 +761,7 @@ msgstr "Gerar script de passeio pelas constelações"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1747
 msgid "Generates script with embedded constellation name array"
-msgstr "Gera um script com um array de nomes de constelações incorporado"
+msgstr "Gera um script com uma lista de nomes de constelações incorporada"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1753
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2217
@@ -771,7 +771,7 @@ msgstr "Gerar script de passeio pelos asterismos"
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1754
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2216
 msgid "Generates script with embedded asterism name array"
-msgstr "Gera um script com um array de nomes de asterismos incorporado"
+msgstr "Gera um script com uma lista de nomes de asterismos incorporada"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1760
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2497
@@ -781,7 +781,7 @@ msgstr "Gerar script de passeio pelas mansões lunares"
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1761
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2496
 msgid "Generates script with embedded lunar mansion name array"
-msgstr "Gera um script com um array de nomes de mansões lunares incorporado"
+msgstr "Gera um script com uma lista de nomes de mansões lunares incorporada"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1767
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2712
@@ -791,7 +791,7 @@ msgstr "Gerar script de passeio pelas estrelas"
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1768
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2711
 msgid "Generates script with embedded star/object array"
-msgstr "Gera um script com um array de estrelas/objetos incorporado"
+msgstr "Gera um script com uma lista de estrelas/objetos incorporada"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1790
 msgid "No data available for this tour"
@@ -834,12 +834,12 @@ msgstr "Gerar script dinâmico de passeio pelas constelações"
 msgid ""
 "Embeds constellation names as a static array - portable and self-contained"
 msgstr ""
-"Incorpora os nomes das constelações em um array estático - portátil e "
+"Incorpora os nomes das constelações em uma lista estática - portátil e "
 "autossuficiente"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1847
 msgid "Generate Static Array Constellations Tour Script"
-msgstr "Gerar script de passeio de constelações com array estático"
+msgstr "Gerar script de passeio de constelações com lista estática"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1852
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2222
@@ -2587,7 +2587,7 @@ msgstr "Redefinir zoom"
 
 #: index.html:2638 tablet7in.html:2453
 msgid "Type to search location"
-msgstr "Digite para pesquisar um local"
+msgstr "Digite para pesquisar uma localização"
 
 #: index.html:2640
 msgid "Radius:"
@@ -2758,7 +2758,7 @@ msgstr "Teste manual (usa intensidade máxima)"
 
 #: index.html:4301 tablet7in.html:2637
 msgid "Vibration Feedback"
-msgstr "Feedback de Vibração"
+msgstr "Resposta tátil"
 
 #: index.html:4302 tablet7in.html:2638
 msgid "works in Chrome/Edge"
@@ -3065,7 +3065,7 @@ msgid ""
 "constellations will be included, in the order they currently appear on "
 "screen."
 msgstr ""
-"Clique em 'Gerar script de passeio de constelações com array estático'. "
+"Clique em 'Gerar script de passeio de constelações com lista estática'. "
 "Somente as constelações selecionadas serão incluídas, na ordem em que "
 "aparecem atualmente na tela."
 
@@ -3199,7 +3199,7 @@ msgid ""
 " selected interval."
 msgstr ""
 "Exibe somente as mansões lunares que estão atualmente acima do seu "
-"horizonte. O contador e o registro da localização e do horário abaixo dos "
+"horizonte. O contador e o registro de localização e horário abaixo dos "
 "controles são atualizados automaticamente no intervalo selecionado."
 
 #: index.html:4583
@@ -3555,7 +3555,7 @@ msgid ""
 "Embeds the constellation names as an array. Self-contained, useful for "
 "sharing or for large cultures where dynamic lookup is slow."
 msgstr ""
-"Incorpora os nomes das constelações em um array. É autossuficiente e útil "
+"Incorpora os nomes das constelações em uma lista. É autossuficiente e útil "
 "para compartilhamento ou para culturas celestes grandes, nas quais a "
 "consulta dinâmica é lenta."
 
@@ -3577,8 +3577,8 @@ msgid ""
 msgstr ""
 "Quando a seleção múltipla está ativa na aba Constelações, o botão Dinâmica "
 "fica desativado para evitar confusão, pois o script dinâmico ignoraria sua "
-"seleção. Desative a seleção múltipla para usar a variante dinâmica ou "
-"mantenha-a ativa e use a variante com array estático."
+"seleção. Desative a seleção múltipla para usar a variante dinâmica ou a "
+"mantenha ativa e use a variante com lista estática."
 
 #: index.html:4724 index.html:4771 index.html:4800 index.html:4849
 msgid "Save State"
