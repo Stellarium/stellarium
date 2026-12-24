@@ -26,6 +26,7 @@
 #include <QWidget>
 #include <QLocale>
 #include <limits>
+#include <cmath>
 #include <QRegularExpression>
 
 AngleSpinBox::AngleSpinBox(QWidget* parent, DisplayFormat format, PrefixType prefix)
@@ -402,8 +403,9 @@ void AngleSpinBox::formatText(void)
 			m = static_cast<int>((angle - d)*60);
 			s = (angle-d)*3600-60*m;
 
-			// we may have seconds as 60 and one less minute...
-			if (s > 60.0 - ::pow(10.0, -1 * (decimalPlaces+1)))
+			// Seconds that print as 60 (they round up at decimalPlaces) move to the minutes.
+			const double halfUnit = 0.5 * std::pow(10.0, -decimalPlaces);
+			if (s >= 60.0 - halfUnit)
 			{
 				m+=1;
 				s-=60.0;
@@ -416,8 +418,8 @@ void AngleSpinBox::formatText(void)
 				m-=60;
 			}
 
-			// fix when we have tiny tiny tiny values.
-			if (abs(s) < ::pow(10.0, -1 * (decimalPlaces+1)))
+			// fix when we have tiny tiny tiny values, so they don't print as -0.
+			if (std::abs(s) < halfUnit)
 				s= 0.0;
 
 			QString signInd = positivePrefix(currentPrefixType);
@@ -446,8 +448,9 @@ void AngleSpinBox::formatText(void)
 			m = static_cast<unsigned int>((angle-h)*60);
 			s = (angle-h)*3600.-60.*m;
 
-			// we may have seconds as 60 and one less minute...
-			if (s > 60.0 - ::pow(10.0, -1 * (decimalPlaces+1)))
+			// Seconds that print as 60 (they round up at decimalPlaces) move to the minutes.
+			const double halfUnit = 0.5 * std::pow(10.0, -decimalPlaces);
+			if (s >= 60.0 - halfUnit)
 			{
 				m+=1;
 				s-=60.0;
@@ -460,8 +463,8 @@ void AngleSpinBox::formatText(void)
 				m-=60;
 			}
 
-			// fix when we have tiny tiny tiny values.
-			if (abs(s) < ::pow(10.0, -1 * (decimalPlaces+1)))
+			// fix when we have tiny tiny tiny values, so they don't print as -0.
+			if (std::abs(s) < halfUnit)
 				s= 0.0;
 
 			if (angleSpinBoxFormat == HMSLetters)
