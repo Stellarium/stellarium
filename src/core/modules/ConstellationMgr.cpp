@@ -540,6 +540,14 @@ void ConstellationMgr::setLunarSystemThickness(const int thickness)
 
 void ConstellationMgr::loadLinesNamesAndArt(const StelSkyCulture &culture)
 {
+	// The old constellations are not deleted, because others can still point to them (StelObjectMgr keeps the last
+	// selected object), but the textures of their figures are: up to 290 MB for a sky culture.
+	if (!constellations.isEmpty())
+	{
+		StelApp::getInstance().ensureGLContextCurrent();
+		for (auto* constellation : std::as_const(constellations))
+			constellation->artTexture.clear();
+	}
 	constellations.clear();
 	Constellation::seasonalRuleEnabled = false;
 
