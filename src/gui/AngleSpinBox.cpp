@@ -418,9 +418,10 @@ void AngleSpinBox::formatText(void)
 				m-=60;
 			}
 
-			// fix when we have tiny tiny tiny values, so they don't print as -0.
-			if (std::abs(s) < halfUnit)
-				s= 0.0;
+			// After the carry s can sit just below 0 (it rounds to 0 at decimalPlaces);
+			// clamp it so it does not print as -0. The sign is handled separately above.
+			if (s < 0.0)
+				s = 0.0;
 
 			QString signInd = positivePrefix(currentPrefixType);
 			if (!sign)
@@ -463,9 +464,10 @@ void AngleSpinBox::formatText(void)
 				m-=60;
 			}
 
-			// fix when we have tiny tiny tiny values, so they don't print as -0.
-			if (std::abs(s) < halfUnit)
-				s= 0.0;
+			// After the carry s can sit just below 0 (it rounds to 0 at decimalPlaces);
+			// clamp it so it does not print as -0. The sign is handled separately above.
+			if (s < 0.0)
+				s = 0.0;
 
 			if (angleSpinBoxFormat == HMSLetters)
 				lineEdit()->setText(QString("%1h %2m %3s")
