@@ -1330,7 +1330,7 @@ void StarMgr::loadBinaryOrbitalData(const QString& orbitalParamFile)
 	qInfo().noquote() << "Loaded" << readOk << "/" << totalRecords << "orbital parameters data for binary system";
 }
 
-int StarMgr::getMaxSearchLevel() const
+int StarMgr::getMaxVisibleGridLevel() const
 {
 	int rval = -1;
 	for (const auto* z : gridLevels)
@@ -1359,7 +1359,7 @@ void StarMgr::draw(StelCore* core)
 	const bool currentSkycultureUsesCommonStarnames=scMgr->getFlagOverrideUseCommonNames() ||
 							scMgr->currentSkycultureUsesCommonNames();
 
-	int maxSearchLevel = getMaxSearchLevel();
+	int maxSearchLevel = getMaxVisibleGridLevel();
 	double margin = 0.;  // pixel margin to be applied to viewport convex polygon
 	if (core->getSkyDrawer()->getFlagHasAtmosphere())
 	{
