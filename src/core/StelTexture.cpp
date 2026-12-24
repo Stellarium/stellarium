@@ -562,17 +562,9 @@ bool StelTexture::glLoad(const GLData& data)
 		{
 			const int anisotropy = std::min(maxAnisotropy, desiredAnisotropyLevel);
 			gl->glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAX_ANISOTROPY, anisotropy);
+		}
 
-			// Assuming maximum possible anisotropy, all mipmaps will require
-			// 4× the size of base mip level. Generally anisotropy may be
-			// lower, but we prefer to overestimate VRAM consumption than to
-			// underestimate it.
-			glSize *= 4;
-		}
-		else
-		{
-			glSize = glSize + glSize/3; //mipmaps require 1/3 more mem
-		}
+		glSize += glSize/3; // Mipmaps require 1/3 more mem regardless of anisotropic filtering
 
 		StelOpenGL::checkGLErrors(__FILE__, __LINE__);
 		if(internalFormat == GL_SRGB8 && StelMainView::getInstance().getGLInformation().isGLES)
