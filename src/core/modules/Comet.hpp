@@ -117,6 +117,11 @@ public:
 	// re-implementation of Planet's update() to prepare tails (extinction etc). @param deltaTime: ms (since last call)
 	void update(int deltaTime) override;
 
+	//! Compute the orientation of the dust tail, which lags behind the comet's motion.
+	//! @param gasTailRot rotation from the Z axis to the antisolar direction (ecliptic coordinates)
+	//! @param velocity orbital velocity of the comet [AU/d] (ecliptic coordinates)
+	static Mat4d computeDustTailRotation(const Mat4d& gasTailRot, const Vec3d& velocity);
+
 protected:
 	// components for Planet::getInfoString() that are overridden here:
 	//! Any flags&Name information to be displayed

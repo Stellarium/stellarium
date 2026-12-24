@@ -1055,6 +1055,16 @@ IF(ENABLE_TESTING)
      SET_TESTS_PROPERTIES(testEphemeris PROPERTIES
           ENVIRONMENT "STELLARIUM_DATA_ROOT=${PROJECT_SOURCE_DIR}")
 
+     SET(tests_testComet_SRCS
+          tests/testComet.hpp
+          tests/testComet.cpp
+     )
+     ADD_EXECUTABLE(testComet ${tests_testComet_SRCS})
+     TARGET_LINK_LIBRARIES(testComet ${TESTS_LIBRARIES})
+     ADD_DEPENDENCIES(buildTests testComet)
+     ADD_TEST(testComet testComet)
+     SET_TARGET_PROPERTIES(testComet PROPERTIES FOLDER "src/tests")
+
      SET(tests_testStelSkyCultureMgr_SRCS
           tests/testStelSkyCultureMgr.hpp
           tests/testStelSkyCultureMgr.cpp
