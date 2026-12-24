@@ -925,61 +925,34 @@ ENDIF()
 SET(ENABLE_EXIV2 1 CACHE BOOL "Define whether to include Exiv2 (image metadata) for screenshots and plugins")
 
 IF(ENABLE_EXIV2)
-     # In Appveyor CI, exiv2Config.cmake installed in C:\arm64-deps would complain that ZLIB::ZLIB does not exist when FIND_PACKAGE(exiv2) runs.
      SET(ZLIB_INC_DIR "${CMAKE_SOURCE_DIR}/src/external/zlib")
-     IF(NOT USE_SYSTEM_ZLIB AND TARGET zlib_stel AND NOT TARGET ZLIB::ZLIB)
-          ADD_LIBRARY(ZLIB::ZLIB INTERFACE IMPORTED GLOBAL)
-          SET_TARGET_PROPERTIES(ZLIB::ZLIB PROPERTIES
-               INTERFACE_LINK_LIBRARIES "zlib_stel"
-               INTERFACE_INCLUDE_DIRECTORIES "${ZLIB_INC_DIR}"
-          )
+     IF(NOT USE_SYSTEM_ZLIB AND TARGET zlib_stel)
+          IF(NOT TARGET ZLIB::ZLIB)
+               ADD_LIBRARY(ZLIB::ZLIB INTERFACE IMPORTED GLOBAL)
+               SET_TARGET_PROPERTIES(ZLIB::ZLIB PROPERTIES
+                    INTERFACE_LINK_LIBRARIES "zlib_stel"
+                    INTERFACE_INCLUDE_DIRECTORIES "${ZLIB_INC_DIR}")
+          ENDIF()
+          # find_package(ZLIB) must succeed with the bundled zlib in both cases:
+          # - prebuilt exiv2 (e.g. AppVeyor deps cache): exiv2Config.cmake calls find_dependency(ZLIB REQUIRED)
+          # - exiv2 built from source via CPM: exiv2's own CMake calls find_package(ZLIB)
+          SET(MOCK_ZLIB_DIR "${CMAKE_BINARY_DIR}/cmake_zlib_bridge")
+          FILE(WRITE "${MOCK_ZLIB_DIR}/FindZLIB.cmake" "
+               SET(ZLIB_FOUND TRUE)
+               SET(ZLIB_INCLUDE_DIR \"${ZLIB_INC_DIR}\")
+               SET(ZLIB_INCLUDE_DIRS \"${ZLIB_INC_DIR}\")
+               SET(ZLIB_LIBRARIES ZLIB::ZLIB)
+          ")
+          LIST(INSERT CMAKE_MODULE_PATH 0 "${MOCK_ZLIB_DIR}")
+          UNSET(ZLIB_LIBRARY CACHE)
+          UNSET(ZLIB_LIBRARIES CACHE)
+          UNSET(ZLIB_INCLUDE_DIR CACHE)
+          UNSET(ZLIB_INCLUDE_DIRS CACHE)
+          UNSET(ZLIB_FOUND CACHE)
      ENDIF()
      FIND_PACKAGE(exiv2 NAMES exiv2 Exiv2 QUIET)
 
      IF(NOT exiv2_FOUND AND NOT TARGET Exiv2::exiv2lib AND NOT TARGET exiv2lib)
-          # This requires even more add-ons: zlib and expat
-          # ------------------------------------------------------------------
-          # ZLIB Target Bridge for Exiv2 (Global Directory Property Fix)
-          # ------------------------------------------------------------------
-          SET(ZLIB_INC_DIR "${CMAKE_SOURCE_DIR}/src/external/zlib")
-
-          IF(NOT USE_SYSTEM_ZLIB AND TARGET zlib_stel)
-               # 1. Create a true namespaced IMPORTED target so export validation succeeds natively
-               IF(NOT TARGET ZLIB::ZLIB)
-                    ADD_LIBRARY(ZLIB::ZLIB INTERFACE IMPORTED GLOBAL)
-                    SET_TARGET_PROPERTIES(ZLIB::ZLIB PROPERTIES
-                         INTERFACE_LINK_LIBRARIES "zlib_stel"
-                         INTERFACE_INCLUDE_DIRECTORIES "${ZLIB_INC_DIR}"
-                    )
-               ENDIF()
-
-               # CRITICAL FIX FOR INTERNAL OBJECT TARGETS (exiv2lib_int):
-               # Instead of relying on Exiv2 to pass the include paths to its sub-targets,
-               # we append Stellarium's bundled zlib path to the directory-level properties.
-               # Because CPM adds packages down-tree, all downstream subdirectories inherit this.
-               #include_directories("${ZLIB_INC_DIR}")
-
-               # Create our custom mock FindZLIB module as a safe fallback match
-               SET(MOCK_ZLIB_DIR "${CMAKE_BINARY_DIR}/cmake_zlib_bridge")
-               FILE(MAKE_DIRECTORY "${MOCK_ZLIB_DIR}")
-
-               FILE(WRITE "${MOCK_ZLIB_DIR}/FindZLIB.cmake" "
-                  SET(ZLIB_FOUND TRUE)
-                  SET(ZLIB_INCLUDE_DIR \"${ZLIB_INC_DIR}\")
-                  SET(ZLIB_INCLUDE_DIRS \"${ZLIB_INC_DIR}\")
-                  SET(ZLIB_LIBRARIES ZLIB::ZLIB)
-              ")
-
-               # Force search lookup tracking to prefer our custom bridge folder
-               LIST(INSERT CMAKE_MODULE_PATH 0 "${MOCK_ZLIB_DIR}")
-
-               # Fully drop sticky old cache variables that can break generation mapping
-               UNSET(ZLIB_LIBRARY CACHE)
-               UNSET(ZLIB_LIBRARIES CACHE)
-               UNSET(ZLIB_INCLUDE_DIR CACHE)
-               UNSET(ZLIB_INCLUDE_DIRS CACHE)
-               UNSET(ZLIB_FOUND CACHE)
-          ENDIF()
 
           # ==============================================================================
           # EXPAT (for EXIV2; handled natively through CPM)
