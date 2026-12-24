@@ -1675,7 +1675,6 @@ StelObjectP StarMgr::searchHP(int hp) const
 // Search the star by Gaia source_id
 StelObjectP StarMgr::searchGaia(StarId source_id) const
 {
-	int maxSearchLevel = getMaxSearchLevel();
 	int matched = 0;
 	int index = 0;
 	// get the level 12 HEALPix index of the source
@@ -1685,10 +1684,12 @@ StelObjectP StarMgr::searchGaia(StarId source_id) const
 	healpix_pix2vec(int(pow(2., 12.)), lv12_pix, v.v);  // search which pixel the source is in and turn to coordinates
 	Vec3f vf = v.toVec3f();
 
+	// As deep as the deepest catalogue: one which was added while running is deeper than the grid in use
+	const StelGeodesicGrid*const grid = StelApp::getInstance().getCore()->getGeodesicGrid(maxGeodesicGridLevel);
 	for (const auto* z : gridLevels)
 	{
 		// search the zone where the source is in
-		index = StelApp::getInstance().getCore()->getGeodesicGrid(maxSearchLevel)->getZoneNumberForPoint(vf, z->level);
+		index = grid->getZoneNumberForPoint(vf, z->level);
 		so = z->searchGaiaID(index, source_id, matched);
 		if (matched)
 			return so;
