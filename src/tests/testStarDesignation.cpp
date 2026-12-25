@@ -85,6 +85,9 @@ void TestStarDesignation::testDesignationMatches()
 	const StelUtils::DesignationQuery designationQuery(query);
 	QCOMPARE(StelUtils::designationMatchesQuery(name, designationQuery), matches);
 	QCOMPARE(StelUtils::designationExactMatchScore(name, designationQuery) >= 0, exact);
+	// StarMgr::searchByName() scores only the designations which have the key of the query
+	if (exact)
+		QCOMPARE(StelUtils::designationConstellationKey(name), StelUtils::designationConstellationKey(query));
 	if (matches)
 		QVERIFY(StelUtils::designationMatchScore(name, designationQuery) >= 0);
 	else
@@ -111,6 +114,18 @@ void TestStarDesignation::testDesignationScoreOrdering()
 	const StelUtils::DesignationQuery alphaQuery("α And");
 	QVERIFY(StelUtils::designationMatchScore("α And", alphaQuery)
 		> StelUtils::designationMatchScore("α And", StelUtils::DesignationQuery("α A")));
+}
+
+void TestStarDesignation::testDesignationConstellationKey()
+{
+	QCOMPARE(StelUtils::designationConstellationKey("α1 Cen"), QString("cen"));
+	QCOMPARE(StelUtils::designationConstellationKey(" alf_CEN "), QString("cen"));
+	QCOMPARE(StelUtils::designationConstellationKey("γ And B"), QString("and"));
+	QCOMPARE(StelUtils::designationConstellationKey("82 G. Eri"), QString("eri"));
+	// no constellation: one token, or only a designation and a component
+	QCOMPARE(StelUtils::designationConstellationKey("Sirius"), QString());
+	QCOMPARE(StelUtils::designationConstellationKey("α B"), QString());
+	QCOMPARE(StelUtils::designationConstellationKey(""), QString());
 }
 
 void TestStarDesignation::testGreekCharByName_data()

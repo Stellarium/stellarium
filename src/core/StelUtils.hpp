@@ -1277,6 +1277,13 @@ namespace StelUtils
 	//! ties by name. Returns -1 if the designation does not match exactly.
 	int designationExactMatchScore(const QString& name, const DesignationQuery& query);
 
+	//! The constellation abbreviation of a designation or of a query, case folded
+	//! ("α1 Cen" and "alf_cen" give "cen", "γ And B" gives "and"), or an empty string
+	//! if the text has none. A designation and a query which match in
+	//! designationExactMatchScore() have the same key, so a caller can score only
+	//! the designations which have the key of the query.
+	QString designationConstellationKey(const QString& text);
+
 	//! @brief Computes the area of intersection of two circles with given parameters
 	//!
 	//! @param R1 radius of the second circle

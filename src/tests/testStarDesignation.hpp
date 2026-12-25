@@ -30,6 +30,7 @@ private slots:
 	void testDesignationMatches_data();
 	void testDesignationMatches();
 	void testDesignationScoreOrdering();
+	void testDesignationConstellationKey();
 	void testGreekCharByName_data();
 	void testGreekCharByName();
 };

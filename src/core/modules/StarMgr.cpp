@@ -96,8 +96,10 @@ QMultiMap<QString, StarId> StarMgr::culturalNamesUppercaseIndex; // reverse mapp
 
 QHash<StarId,QString> StarMgr::sciDesignationsMap;      // Bayer/Flamsteed. TODO: Convert map target to QStringList?
 QHash<QString,StarId> StarMgr::sciDesignationsIndex;
+QHash<QString,QStringList> StarMgr::sciDesignationsByConstellation;
 QHash<StarId,QString> StarMgr::sciExtraDesignationsMap; // Other sci designations. TODO: Convert map target to QStringList?
 QHash<QString,StarId> StarMgr::sciExtraDesignationsIndex;
+QHash<QString,QString> StarMgr::sciExtraDesignationsFoldedIndex;
 QHash<StarId, varstar> StarMgr::varStarsMap;
 QHash<QString, StarId> StarMgr::varStarsIndex;
 QHash<StarId, wds> StarMgr::wdsStarsMap;
@@ -1848,42 +1850,38 @@ StelObjectP StarMgr::searchByName(const QString& name) const
 		int bestScore = -1;
 		QString bestName;
 		StarId bestId = 0;
-		for (auto it=sciDesignationsIndex.constBegin(); it!=sciDesignationsIndex.constEnd(); ++it)
+		// Only the designations of the constellation in the query can match.
+		const QStringList candidates = sciDesignationsByConstellation.value(StelUtils::designationConstellationKey(name));
+		for (const QString& key : candidates)
 		{
-			const int score = StelUtils::designationExactMatchScore(it.key(), designationQuery);
+			const int score = StelUtils::designationExactMatchScore(key, designationQuery);
 			if (score<0)
 				continue;
-			if (score>bestScore || (score==bestScore && it.key()<bestName))
+			if (score>bestScore || (score==bestScore && key<bestName))
 			{
 				bestScore = score;
-				bestName = it.key();
-				bestId = it.value();
+				bestName = key;
+				bestId = sciDesignationsIndex.value(key);
 			}
 		}
 		if (bestScore>=0)
 			return (bestId <= NR_OF_HIP) ? searchHP(bestId) : searchGaia(bestId);
 	}
 
-	// Search by extra scientific name, case insensitively ("hds 1" finds
-	// "HDS 1"); an exact-case spelling wins over a case-insensitive one.
+	// Search by extra scientific name, case insensitively: the smallest key which is
+	// the name in another letter case. A key which is the uppercase of its case folded
+	// form ("HDS 1") is looked up directly, the others ("β 860") by that folded form.
+	const QString nameFolded = name.toCaseFolded();
+	QString extraKey = nameFolded.toUpper();
+	if (!sciExtraDesignationsIndex.contains(extraKey) || extraKey.compare(name, Qt::CaseInsensitive)!=0)
+		extraKey.clear();
+	const auto folded = sciExtraDesignationsFoldedIndex.constFind(nameFolded);
+	if (folded!=sciExtraDesignationsFoldedIndex.constEnd() && (extraKey.isEmpty() || *folded<extraKey))
+		extraKey = *folded;
+	if (!extraKey.isEmpty())
 	{
-		int bestScore = -1;
-		QString bestName;
-		StarId bestId = 0;
-		for (auto it=sciExtraDesignationsIndex.constBegin(); it!=sciExtraDesignationsIndex.constEnd(); ++it)
-		{
-			if (it.key().compare(name, Qt::CaseInsensitive) != 0)
-				continue;
-			const int score = (it.key() == name) ? 2 : 1;
-			if (score>bestScore || (score==bestScore && it.key()<bestName))
-			{
-				bestScore = score;
-				bestName = it.key();
-				bestId = it.value();
-			}
-		}
-		if (bestScore>=0)
-			return (bestId <= NR_OF_HIP) ? searchHP(bestId) : searchGaia(bestId);
+		sid = sciExtraDesignationsIndex.value(extraKey);
+		return (sid <= NR_OF_HIP) ? searchHP(sid) : searchGaia(sid);
 	}
 
 	return StelObjectP();
@@ -2470,12 +2468,29 @@ void StarMgr::populateStarsDesignations()
 		qWarning() << "Could not load scientific star names file: stars/hip_gaia3/name.fab";
 	else
 		loadSciDesignations(filePath, sciDesignationsMap, sciDesignationsIndex);
+	sciDesignationsByConstellation.clear();
+	for (auto it=sciDesignationsIndex.constBegin(); it!=sciDesignationsIndex.constEnd(); ++it)
+	{
+		const QString key = StelUtils::designationConstellationKey(it.key());
+		if (!key.isEmpty())
+			sciDesignationsByConstellation[key].append(it.key());
+	}
 
 	filePath = StelFileMgr::findFile("stars/hip_gaia3/extra_name.fab");
 	if (filePath.isEmpty())
 		qWarning() << "Could not load scientific star extra names file: stars/hip_gaia3/extra_name.fab";
 	else
 		loadSciDesignations(filePath, sciExtraDesignationsMap, sciExtraDesignationsIndex);
+	sciExtraDesignationsFoldedIndex.clear();
+	for (auto it=sciExtraDesignationsIndex.constBegin(); it!=sciExtraDesignationsIndex.constEnd(); ++it)
+	{
+		const QString folded = it.key().toCaseFolded();
+		if (folded.toUpper() == it.key())
+			continue; // searchByName() looks this key up directly
+		QString& smallest = sciExtraDesignationsFoldedIndex[folded];
+		if (smallest.isEmpty() || it.key() < smallest)
+			smallest = it.key();
+	}
 
 	filePath = StelFileMgr::findFile("stars/hip_gaia3/gcvs.cat");
 	if (filePath.isEmpty())
