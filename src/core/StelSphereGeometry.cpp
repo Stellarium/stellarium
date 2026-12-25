@@ -112,6 +112,21 @@ SphericalCap SphericalCap::enlargedForAberration(const Vec3d& velocity) const
 	return SphericalCap(n, radius >= M_PI ? -1. : std::cos(radius));
 }
 
+SphericalCap SphericalCap::aberratedBoundingCap(const Vec3d& velocity) const
+{
+	if (velocity == Vec3d(0.) || d <= -1.)
+		return *this;
+
+	Vec3d shiftedCenter = n + velocity;
+	const double distanceSquared = shiftedCenter.normSquared();
+	// The original cap lies within this chord-radius ball around its center.
+	const double radiusSquared = 2. * (1. - d);
+	if (distanceSquared <= radiusSquared)
+		return SphericalCap(n, -1.);
+	shiftedCenter.normalize();
+	return SphericalCap(shiftedCenter, std::sqrt(1. - radiusSquared / distanceSquared));
+}
+
 QVector<SphericalCap> SphericalRegion::getBoundingSphericalCaps() const
 {
 	QVector<SphericalCap> res;

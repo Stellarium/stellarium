@@ -80,7 +80,7 @@ const ToastSurvey* ToastTile::getSurvey() const
 }
 
 
-bool ToastTile::isVisible(const SphericalCap& viewportShape, int maxVisibleLevel) const
+bool ToastTile::isVisible(const SphericalCap& viewportShape, int maxVisibleLevel, const Vec3d& velocity) const
 {
 	if (empty)
 		return false;
@@ -88,16 +88,16 @@ bool ToastTile::isVisible(const SphericalCap& viewportShape, int maxVisibleLevel
 		return true;
 	if (level > maxVisibleLevel)
 		return false;
-	return viewportShape.intersects(boundingCap);
+	return viewportShape.intersects(boundingCap.aberratedBoundingCap(velocity));
 }
 
-bool ToastTile::isCovered(const SphericalCap& viewportShape) const
+bool ToastTile::isCovered(const SphericalCap& viewportShape, const Vec3d& velocity) const
 {
 	// The tile is covered if we have at least one visible child and all the visible children are all ready to be drawn.
 	int nbVisibleChildren = 0;
 	for (const auto* child : subTiles)
 	{
-		if (!viewportShape.intersects(child->boundingCap))
+		if (!viewportShape.intersects(child->boundingCap.aberratedBoundingCap(velocity)))
 			continue;
 		nbVisibleChildren++;
 		if (!child->readyDraw || child->texFader.state()==QTimeLine::Running)
@@ -107,7 +107,7 @@ bool ToastTile::isCovered(const SphericalCap& viewportShape) const
 }
 
 
-void ToastTile::prepareDraw(Vec3f color)
+void ToastTile::prepareDraw(Vec3f color, const Vec3d& velocity)
 {
 	Q_ASSERT(!empty);
 
@@ -142,15 +142,14 @@ void ToastTile::prepareDraw(Vec3f color)
 			colorArray.append(color);
 	}
 
-	if (core->getUseAberration())
+	if (velocity != Vec3d(0.))
 	{
-		const Vec3d vel = core->getAberrationVec(core->getJDE());
 		vertexArray=QVector<Vec3d>(originalVertexArray);
 		for (int i=0; i<originalVertexArray.size(); i++)
 		{
 			Vec3d vert=originalVertexArray.at(i);
 			Q_ASSERT_X(fabs(vert.normSquared()-1.0)<0.0001, "StelToast aberration", "vertex length not unity");
-			vert+=vel;
+			vert+=velocity;
 			vert.normalize();
 
 			vertexArray[i]=vert;
@@ -209,9 +208,9 @@ void ToastTile::prepareDraw(Vec3f color)
 }
 
 
-void ToastTile::drawTile(StelPainter* sPainter, Vec3f color)
+void ToastTile::drawTile(StelPainter* sPainter, Vec3f color, const Vec3d& velocity)
 {
-	prepareDraw(color);
+	prepareDraw(color, velocity);
 
 	// Still not ready
 	if (texture.isNull() || !texture->bind())
@@ -245,9 +244,9 @@ void ToastTile::drawTile(StelPainter* sPainter, Vec3f color)
 }
 
 
-void ToastTile::draw(StelPainter* sPainter, const SphericalCap& viewportShape, int maxVisibleLevel, Vec3f color)
+void ToastTile::draw(StelPainter* sPainter, const SphericalCap& viewportShape, int maxVisibleLevel, Vec3f color, const Vec3d& velocity)
 {
-	if (!isVisible(viewportShape, maxVisibleLevel))
+	if (!isVisible(viewportShape, maxVisibleLevel, velocity))
 	{
 		// Clean up to save memory.
 		for (auto* child : std::as_const(subTiles))
@@ -262,13 +261,13 @@ void ToastTile::draw(StelPainter* sPainter, const SphericalCap& viewportShape, i
 		//readyDraw = false;
 		return;
 	}
-	if (level==maxVisibleLevel || !isCovered(viewportShape))
-		drawTile(sPainter, color);
+	if (level==maxVisibleLevel || !isCovered(viewportShape, velocity))
+		drawTile(sPainter, color, velocity);
 
 	// Draw all the children
 	for (auto* child : std::as_const(subTiles))
 	{
-		child->draw(sPainter, viewportShape, maxVisibleLevel, color);
+		child->draw(sPainter, viewportShape, maxVisibleLevel, color, velocity);
 	}
 }
 
@@ -346,7 +345,10 @@ void ToastSurvey::draw(StelPainter* sPainter)
 
 	// We also get the viewport shape to discard invisible tiles.
 	const SphericalCap& viewportRegion = sPainter->getProjector()->getBoundingCap();
-	rootTile->draw(sPainter, viewportRegion, maxVisibleLevel, color);
+	Vec3d velocity(0.);
+	if (core->getUseAberration() && core->getCurrentPlanet())
+		velocity = core->getAberrationVec(core->getJDE());
+	rootTile->draw(sPainter, viewportRegion, maxVisibleLevel, color, velocity);
 }
 
 

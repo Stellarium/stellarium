@@ -223,6 +223,7 @@ private:
 	    @return Whether a tile has been successfully bound.
 	 */
 	bool bindTextures(HipsTile& tile, int orderMin, Vec2f& texCoordShift, float& texCoordScale, bool& tileIsLoaded);
+	static SphericalCap tileBoundingCap(const Vec3d& center, double radiusCos, const Vec3d& observerVelocity);
 	// draw a single tile. observerVelocity (in the correct hipsFrame) is necessary for aberration correction. Set to 0 for no aberration correction.
 	void drawTile(int order, int pix, int drawOrder, int splitOrder, bool outside,
 	              const SphericalCap& viewportShape, StelPainter* sPainter, Vec3d observerVelocity,
