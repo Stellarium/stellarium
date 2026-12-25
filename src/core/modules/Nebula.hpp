@@ -35,6 +35,7 @@ class QDataStream;
 class Nebula : public StelObject
 {
 friend class NebulaMgr;
+friend class TestStelSphericalIndex;
 
 	//Required for the correct working of the Q_FLAG macro (which requires a MOC pass)
 	Q_GADGET

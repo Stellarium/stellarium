@@ -81,6 +81,9 @@ public:
 	//! @return a GeodesicSearchResult instance which must be used with GeodesicSearchBorderIterator and GeodesicSearchInsideIterator
 	const GeodesicSearchResult* search(const QVector<SphericalCap>& convex, int maxSearchLevel, const Vec3d vel) const;
 
+	//! Return candidate zones at each level whose aberrated bounds intersect the apparent search cap.
+	QVector<QVector<int>> searchAround(const SphericalCap& cap, int maxSearchLevel, const Vec3d& velocity) const;
+
 private:
 	friend class GeodesicSearchResult;
 	

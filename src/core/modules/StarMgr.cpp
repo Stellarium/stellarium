@@ -1457,7 +1457,7 @@ void StarMgr::draw(StelCore* core)
 
 
 // Return a QList containing the stars located
-// inside the limFov circle around position vv (in J2000 frame without aberration)
+// inside the limFov circle around the apparent J2000 position vv.
 QList<StelObjectP > StarMgr::searchAround(const Vec3d& vv, double limFov, const StelCore* core) const
 {
 	QList<StelObjectP > result;
@@ -1467,47 +1467,10 @@ QList<StelObjectP > StarMgr::searchAround(const Vec3d& vv, double limFov, const 
 	Vec3d v(vv);
 	v.normalize();
 
-	// find any vectors h0 and h1 (length 1), so that h0*v=h1*v=h0*h1=0
-	int i;
-	{
-		const double a0 = fabs(v[0]);
-		const double a1 = fabs(v[1]);
-		const double a2 = fabs(v[2]);
-		if (a0 <= a1)
-		{
-			if (a0 <= a2) i = 0;
-			else i = 2;
-		} else
-		{
-			if (a1 <= a2) i = 1;
-			else i = 2;
-		}
-	}
-	Vec3d h0(0.0,0.0,0.0);
-	h0[i] = 1.0;
-	Vec3d h1 = h0 ^ v;
-	h1.normalize();
-	h0 = h1 ^ v;
-	h0.normalize();
-
-	// Now we have h0*v=h1*v=h0*h1=0.
-	// Construct a region with 4 corners e0,e1,e2,e3 inside which all desired stars must be:
-	double f = 1.4142136 * tan(limFov * M_PI_180);
-	h0 *= f;
-	h1 *= f;
-	Vec3d e0 = v + h0;
-	Vec3d e1 = v + h1;
-	Vec3d e2 = v - h0;
-	Vec3d e3 = v - h1;
-	f = 1.0/e0.norm();
-	e0 *= f;
-	e1 *= f;
-	e2 *= f;
-	e3 *= f;
-	// Search the triangles
-	SphericalConvexPolygon c(e3, e2, e2, e0);
-	Vec3d vel(0.);
-	const GeodesicSearchResult* geodesic_search_result = core->getGeodesicGrid(lastMaxSearchLevel)->search(c.getBoundingSphericalCaps(),lastMaxSearchLevel,vel);
+	const double f = cos(limFov * M_PI/180.);
+	const Vec3d velocity = core->getUseAberration() ? core->getAberrationVec(core->getJDE()) : Vec3d(0.);
+	const auto zones = core->getGeodesicGrid(lastMaxSearchLevel)->searchAround(
+		SphericalCap(v, f), lastMaxSearchLevel, velocity);
 
 	double withParallax = core->getUseParallax() * core->getParallaxFactor();
 	Vec3d diffPos(0., 0., 0.);
@@ -1516,23 +1479,13 @@ QList<StelObjectP > StarMgr::searchAround(const Vec3d& vv, double limFov, const 
 	}
 
 	// Iterate over the stars inside the triangles
-	f = cos(limFov * M_PI/180.);
 	for (auto* z : gridLevels)
 	{
-		//qDebug() << "search inside(" << it->first << "):";
-		int zone;
-		for (GeodesicSearchInsideIterator it1(*geodesic_search_result,z->level);(zone = it1.next()) >= 0;)
+		if (z->level < zones.size())
 		{
-			z->searchAround(core, zone, v, withParallax, diffPos, f, result);
-			//qDebug() << " " << zone;
+			for (const int zone : zones[z->level])
+				z->searchAround(core, zone, v, withParallax, diffPos, f, result);
 		}
-		//qDebug() << StelUtils::getEndLineChar() << "search border(" << it->first << "):";
-		for (GeodesicSearchBorderIterator it1(*geodesic_search_result,z->level); (zone = it1.next()) >= 0;)
-		{
-			z->searchAround(core, zone, v, withParallax, diffPos, f, result);
-			//qDebug() << " " << zone;
-		}
-		// always search the last zone because it is a global zone
 		z->searchAround(core, (20<<(z->level<<1)), v, withParallax, diffPos, f, result);
 	}
 	return result;

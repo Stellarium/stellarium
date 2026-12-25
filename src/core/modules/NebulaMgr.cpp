@@ -1033,7 +1033,7 @@ NebulaP NebulaMgr::search(const Vec3d& apos)
 }
 
 
-QList<StelObjectP> NebulaMgr::searchAround(const Vec3d& av, double limitFov, const StelCore*) const
+QList<StelObjectP> NebulaMgr::searchAround(const Vec3d& av, double limitFov, const StelCore* core) const
 {
 	QList<StelObjectP> result;
 	if (!getFlagShow())
@@ -1045,7 +1045,7 @@ QList<StelObjectP> NebulaMgr::searchAround(const Vec3d& av, double limitFov, con
 	Vec3d equPos;
 	for (const auto& n : std::as_const(dsoArray))
 	{
-		equPos = n->XYZ;
+		equPos = n->getJ2000EquatorialPos(core);
 		equPos.normalize();
 		if (equPos*v >= cosLimFov)
 		{

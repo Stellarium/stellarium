@@ -88,6 +88,47 @@ static const TopLevelTriangle icosahedron_triangles[20] =
         {{ 8, 9, 5}}  //  8
     };
 
+QVector<QVector<int>> StelGeodesicGrid::searchAround(const SphericalCap& cap, int maxSearchLevel, const Vec3d& velocity) const
+{
+	maxSearchLevel = std::max(0, std::min(maxSearchLevel, maxLevel));
+	QVector<QVector<int>> result(maxSearchLevel + 1);
+	auto visit = [&](auto&& self, int level, int index, const Vec3f& c0, const Vec3f& c1, const Vec3f& c2) -> void
+	{
+		Vec3d p0 = c0.toVec3d();
+		Vec3d p1 = c1.toVec3d();
+		Vec3d p2 = c2.toVec3d();
+		p0.normalize();
+		p1.normalize();
+		p2.normalize();
+		Vec3d center = p0 + p1 + p2;
+		center.normalize();
+		const double minDot = std::min({center*p0, center*p1, center*p2});
+		// This sub-hemisphere cap contains the triangle; pad its radius for float coordinates.
+		const double radius = std::acos(std::max(-1., std::min(1., minDot))) + 1.e-6;
+		const SphericalCap bound(center, std::cos(radius));
+		if (!bound.aberratedBoundingCap(velocity).intersects(cap))
+			return;
+
+		result[level].append(index);
+		if (level == maxSearchLevel)
+			return;
+
+		const Triangle& t = triangles[level][index];
+		const int child = index << 2;
+		self(self, level+1, child, c0, t.e2, t.e1);
+		self(self, level+1, child+1, t.e2, c1, t.e0);
+		self(self, level+1, child+2, t.e1, t.e0, c2);
+		self(self, level+1, child+3, t.e0, t.e1, t.e2);
+	};
+	for (int i=0; i<20; ++i)
+	{
+		const TopLevelTriangle& t = icosahedron_triangles[i];
+		visit(visit, 0, i, icosahedron_corners[t.corners[0]],
+		      icosahedron_corners[t.corners[1]], icosahedron_corners[t.corners[2]]);
+	}
+	return result;
+}
+
 StelGeodesicGrid::StelGeodesicGrid(const int lev) : maxLevel(lev<0?0:lev), lastMaxSearchlevel(-1)
 {
 	if (maxLevel > 0)

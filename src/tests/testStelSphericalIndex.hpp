@@ -33,6 +33,8 @@ private slots:
 	void testBase();
 	void testThresholdLimitedProcessing();
 	void testAberratedPointSelection();
+	void testAberratedStarZones();
+	void testAberratedNebulaSelection();
 private:
 };
 

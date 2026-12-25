@@ -28,6 +28,9 @@
 #include "StelSphereGeometry.hpp"
 #include "StelUtils.hpp"
 #include "StelRegionObject.hpp"
+#include "StelGeodesicGrid.hpp"
+#include "modules/Nebula.hpp"
+#include "modules/NebulaMgr.hpp"
 
 
 QTEST_GUILESS_MAIN(TestStelSphericalIndex)
@@ -232,4 +235,80 @@ void TestStelSphericalIndex::testAberratedPointSelection()
 	grid.processIntersectingPointInRegions(&expanded, 2.f, after);
 	QCOMPARE(after.objects.size(), 1);
 	QCOMPARE(after.objects.first(), shifted.data());
+}
+
+void TestStelSphericalIndex::testAberratedStarZones()
+{
+	constexpr int level = 5;
+	const StelGeodesicGrid grid(level);
+	const QVector<Vec3d> velocities{
+		Vec3d(0., 0., 0.), Vec3d(0., 0.0001, 0.), Vec3d(0.7, 0.3, 0.),
+		Vec3d(1.1, 0.2, 0.1), Vec3d(2., 0., 0.), Vec3d(-1., 0., 0.)
+	};
+	QRandomGenerator random(123456);
+	for (const Vec3d& velocity : velocities)
+	{
+		for (int i=0; i<80; ++i)
+		{
+			Vec3f original(static_cast<float>(2.*random.generateDouble()-1.),
+			               static_cast<float>(2.*random.generateDouble()-1.),
+			               static_cast<float>(2.*random.generateDouble()-1.));
+			original.normalize();
+			Vec3d apparent = original.toVec3d();
+			apparent.normalize();
+			apparent += velocity;
+			apparent.normalize();
+			Vec3d tangent = apparent ^ Vec3d(0., 0., 1.);
+			if (tangent.normSquared() < 1.e-12)
+				tangent = apparent ^ Vec3d(0., 1., 0.);
+			tangent.normalize();
+			const double offset = (i%2 ? 0.019 : 0.)*M_PI_180;
+			const Vec3d click = apparent*std::cos(offset) + tangent*std::sin(offset);
+			const auto zones = grid.searchAround(SphericalCap(click, std::cos(0.02*M_PI_180)), level, velocity);
+			for (int l=0; l<=level; ++l)
+			{
+				const int zone = grid.getZoneNumberForPoint(original, l);
+				QVERIFY(zone >= 0);
+				QVERIFY2(zones[l].contains(zone), "The apparent star's catalog zone was excluded");
+			}
+			if (velocity == Vec3d(0.7, 0.3, 0.))
+				QVERIFY2(zones[level].size() < 150, "A narrow search selected too many star zones");
+		}
+	}
+}
+
+class TestSelectionNebula : public Nebula
+{
+public:
+	TestSelectionNebula(const Vec3d& catalogPosition, const Vec3d& velocity)
+		: position(catalogPosition), shift(velocity) {}
+	Vec3d getJ2000EquatorialPos(const StelCore*) const override
+	{
+		Vec3d apparent = position + shift;
+		apparent.normalize();
+		return apparent;
+	}
+	Vec3d position;
+	Vec3d shift;
+};
+
+void TestStelSphericalIndex::testAberratedNebulaSelection()
+{
+	NebulaMgr manager;
+	manager.setFlagShow(true);
+	const Vec3d direction(1., 0., 0.);
+	QSharedPointer<TestSelectionNebula> nebula(new TestSelectionNebula(direction, Vec3d(0.)));
+	nebula->XYZ = direction;
+	manager.dsoArray.append(nebula);
+	QCOMPARE(manager.searchAround(direction, 0.1, nullptr).size(), 1);
+
+	for (const Vec3d& velocity : {Vec3d(0., 0.0001, 0.), Vec3d(0., 0.5, 0.), Vec3d(0., 2., 0.)})
+	{
+		nebula->shift = velocity;
+		const Vec3d apparent = nebula->getJ2000EquatorialPos(nullptr);
+		QCOMPARE(manager.searchAround(apparent, 0.001, nullptr).size(), 1);
+		QVERIFY(manager.searchAround(direction, 0.001, nullptr).isEmpty());
+	}
+	manager.setFlagShow(false);
+	QVERIFY(manager.searchAround(direction, 1., nullptr).isEmpty());
 }
