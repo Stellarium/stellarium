@@ -161,8 +161,12 @@ public:
 			qDebug() << "StelGLWidget has CompatibilityProfile:" << (ctx->format().profile()==QSurfaceFormat::CompatibilityProfile ? "yes" : "no") << "(" <<context()->format().profile() << ")";
 		}
 
+		// A message box which opens during the initialization lets Qt paint the main view too early: the OpenGL
+		// widget has no framebuffer yet, and the plugins are not initialized. So no updates until all is ready.
+		parent->setUpdatesEnabled(false);
 		parent->init();
 		initialized = true;
+		parent->setUpdatesEnabled(true);
 	}
 
 protected:
