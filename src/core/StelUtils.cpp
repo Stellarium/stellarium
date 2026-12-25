@@ -3795,6 +3795,17 @@ int designationExactMatchScore(const QString& name, const DesignationQuery& quer
 	return designationScore(name, query, true);
 }
 
+QString designationConstellationKey(const QString& text)
+{
+	// The token which constellationTokenIndex() points at. Whether it is an
+	// abbreviation is left to the matcher: this is only a key.
+	const QStringList tokens = splitDesignationTokens(text);
+	int idx = tokens.size() - 1;
+	if (idx >= 1 && tokens.at(idx).size() == 1)
+		--idx;
+	return (idx >= 1) ? tokens.at(idx).toCaseFolded() : QString();
+}
+
 double circlesIntersectionArea(double R1, double R2, double d)
 {
 	using namespace std;
