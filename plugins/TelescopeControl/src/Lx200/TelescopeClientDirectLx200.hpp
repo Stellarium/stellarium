@@ -62,7 +62,7 @@ public:
 	void communicationResetReceived(void);
 	void longFormatUsedReceived(bool long_format);
 	void raReceived(unsigned int ra_int);
-	void decReceived(unsigned int dec_int);
+	void decReceived(int dec_int);
 	
 private:
 	//======================================================================

@@ -18,4 +18,10 @@ target_link_libraries(TelescopeControl_Lx200
     TelescopeControl_common
     )
 
+target_include_directories(TelescopeControl_Lx200 INTERFACE ${CMAKE_CURRENT_SOURCE_DIR})
+
+IF(ENABLE_TESTING)
+    add_subdirectory(test)
+ENDIF(ENABLE_TESTING)
+
 SET_TARGET_PROPERTIES(TelescopeControl_Lx200 PROPERTIES FOLDER "plugins/TelescopeControl")
