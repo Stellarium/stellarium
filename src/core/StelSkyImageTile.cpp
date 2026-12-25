@@ -95,19 +95,13 @@ void StelSkyImageTile::draw(StelCore* core, StelPainter& sPainter, float opacity
 
 	const float limitLuminance = core->getSkyDrawer()->getLimitLuminance();
 	QMultiMap<double, StelSkyImageTile*> result;
-	// TODO: adjust that viewportconvexpolygon by aberration to select the right tiles.
-	// I thought the viewportpolygon needs to be enlarged just a bit. (I use 20 arcseconds here as estimate of max. aberration from earth.)
-	//getTilesToDraw(result, core, prj->getViewportConvexPolygon(0,0)->getEnlarged(20./3600.*M_PI_180 *core->getAberrationFactor()), limitLuminance, true);
-	// But it seems not even the AllSky region prevents clipping, so it must be caused somewhere else.
-//	const SphericalCap& hp = prj->getBoundingCap();
-//	getTilesToDraw(result, core, SphericalRegionP(new SphericalCap(hp)), limitLuminance, true);
 	getTilesToDraw(result, core, SphericalRegionP(new AllSkySphericalRegion()), limitLuminance, true);
 
-	// The tiles are selected on the whole sky (see above), but a tile is only drawn, and so its texture
-	// only requested, if StelPainter::drawSphericalRegion() may draw one of its polygons with this painter.
+	// Match the painter's aberration-aware culling before requesting textures.
 	// Otherwise the textures of all the tiles of the sky whose resolution limit is reached would be requested
 	// in every frame, delaying textures that are in view, although the painter would draw none of them.
-	const QList<StelSkyImageTile*> toDraw = selectTilesToDrawAndUpdateProgress(result, sPainter.getProjector()->getBoundingCap());
+	const SphericalCap viewportCap = sPainter.getProjector()->getBoundingCap().enlargedForAberration(vel);
+	const QList<StelSkyImageTile*> toDraw = selectTilesToDrawAndUpdateProgress(result, viewportCap);
 
 	sPainter.setBlending(true, GL_ONE, GL_ONE);
 	for (auto* tile : toDraw)

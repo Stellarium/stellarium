@@ -113,10 +113,11 @@ public:
 
 	//! Return false if drawSphericalRegion() draws nothing of @p region with a projector whose bounding cap
 	//! (see StelProjector::getBoundingCap()) is @p viewportCap, true if it may draw some of it.
+	//! @param observerVelocity is the aberration shift applied when drawing the region.
 	//! Code that prepares a region for drawing (e.g. loads its texture) can use it to skip regions out of view.
-	static bool mayDrawSphericalRegion(const SphericalCap& viewportCap, const SphericalRegion& region)
+	static bool mayDrawSphericalRegion(const SphericalCap& viewportCap, const SphericalRegion& region, const Vec3d& observerVelocity=Vec3d(0.))
 	{
-		return viewportCap.intersects(region.getBoundingCap());
+		return viewportCap.enlargedForAberration(observerVelocity).intersects(region.getBoundingCap());
 	}
 
 	void drawGreatCircleArcs(const StelVertexArray& va, const SphericalCap* clippingCap=Q_NULLPTR);

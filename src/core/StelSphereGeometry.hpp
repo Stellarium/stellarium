@@ -368,6 +368,9 @@ public:
 	//! Return the radiusof the cap  in radian
 	double getRadius() const {return std::acos(d);}
 
+	//! Enlarge the cap to include directions shifted into it by the given aberration vector.
+	SphericalCap enlargedForAberration(const Vec3d& velocity) const;
+
 	//! Returns whether a HalfSpace (like a SphericalCap with d=0) intersects with this SphericalCap.
 	//! @param hn0 the x direction of the halfspace.
 	//! @param hn1 the y direction of the halfspace.

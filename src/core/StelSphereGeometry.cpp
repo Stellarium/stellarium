@@ -100,6 +100,18 @@ SphericalRegionP SphericalRegion::getEnlarged(double margin) const
 	return SphericalRegionP(new SphericalCap(cap.n, std::cos(newRadius)));
 }
 
+SphericalCap SphericalCap::enlargedForAberration(const Vec3d& velocity) const
+{
+	const double speed = velocity.norm();
+	if (speed == 0.)
+		return *this;
+	if (speed >= 1. || d <= -1.)
+		return SphericalCap(n, -1.);
+	// Normalizing direction + velocity can move a direction by at most asin(|velocity|).
+	const double radius = std::acos(qBound(-1., d, 1.)) + std::asin(speed);
+	return SphericalCap(n, radius >= M_PI ? -1. : std::cos(radius));
+}
+
 QVector<SphericalCap> SphericalRegion::getBoundingSphericalCaps() const
 {
 	QVector<SphericalCap> res;
@@ -878,6 +890,7 @@ StelVertexArray SphericalConvexPolygon::getFillVertexArray(const Vec3d &observer
 		{
 			Q_ASSERT(qAbs(v.normSquared()-1.0)<0.0001);
 			Vec3d vec=v+observerVelocityForAberration;
+			vec.normalize();
 			aberratedContour.append(vec);
 		}
 
@@ -1113,6 +1126,7 @@ StelVertexArray SphericalTexturedConvexPolygon::getFillVertexArray(const Vec3d &
 		{
 			Q_ASSERT(qAbs(v.normSquared()-1.0)<0.0001);
 			Vec3d vec=v+observerVelocityForAberration;
+			vec.normalize();
 			aberratedContour.append(vec);
 		}
 
