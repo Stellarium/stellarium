@@ -1793,7 +1793,49 @@ StelObjectP StarMgr::searchByName(const QString& name) const
 		}
 	}
 
-	// Search by scientific name. Use the same designation matching as the
+	// Exact spellings first, in the order used before the designation
+	// matcher was shared with the completion: scientific and extra
+	// designations (exact case, then uppercase), then GCVS and WDS names.
+	// This matters where a variable-star name collides with a designation
+	// the matcher would read differently: "T Tau" is the variable star, not
+	// "t Tau", and "MU CMa" is the variable star, not "μ CMa". The scoring
+	// scan below must only run when no exact spelling matches.
+	if (sciDesignationsIndex.contains(name)) // case sensitive!
+	{
+		sid = sciDesignationsIndex.value(name);
+		return (sid <= NR_OF_HIP) ? searchHP(sid) : searchGaia(sid);
+	}
+	if (sciDesignationsIndex.contains(nameUpper)) // case insensitive!
+	{
+		sid = sciDesignationsIndex.value(nameUpper);
+		return (sid <= NR_OF_HIP) ? searchHP(sid) : searchGaia(sid);
+	}
+	if (sciExtraDesignationsIndex.contains(name)) // case sensitive!
+	{
+		sid = sciExtraDesignationsIndex.value(name);
+		return (sid <= NR_OF_HIP) ? searchHP(sid) : searchGaia(sid);
+	}
+	if (sciExtraDesignationsIndex.contains(nameUpper)) // case insensitive!
+	{
+		sid = sciExtraDesignationsIndex.value(nameUpper);
+		return (sid <= NR_OF_HIP) ? searchHP(sid) : searchGaia(sid);
+	}
+
+	// Search by GCVS name
+	if (varStarsIndex.contains(nameUpper))
+	{
+		sid = varStarsIndex.value(nameUpper);
+		return (sid <= NR_OF_HIP) ? searchHP(sid) : searchGaia(sid);
+	}
+
+	// Search by WDS name
+	if (wdsStarsIndex.contains(nameUpper))
+	{
+		sid = wdsStarsIndex.value(nameUpper);
+		return (sid <= NR_OF_HIP) ? searchHP(sid) : searchGaia(sid);
+	}
+
+	// No exact spelling matched: use the same designation matching as the
 	// search dialog completion, so every spelling that completes there also
 	// resolves here ("alf Lup", "alf01 And", "22 and"), not only the exact
 	// catalog spelling. Several designations can match when the Bayer index
@@ -1841,20 +1883,6 @@ StelObjectP StarMgr::searchByName(const QString& name) const
 		}
 		if (bestScore>=0)
 			return (bestId <= NR_OF_HIP) ? searchHP(bestId) : searchGaia(bestId);
-	}
-
-	// Search by GCVS name
-	if (varStarsIndex.contains(nameUpper))
-	{
-		sid = varStarsIndex.value(nameUpper);
-		return (sid <= NR_OF_HIP) ? searchHP(sid) : searchGaia(sid);
-	}
-
-	// Search by WDS name
-	if (wdsStarsIndex.contains(nameUpper))
-	{
-		sid = wdsStarsIndex.value(nameUpper);
-		return (sid <= NR_OF_HIP) ? searchHP(sid) : searchGaia(sid);
 	}
 
 	return StelObjectP();
