@@ -404,8 +404,9 @@ void AngleSpinBox::formatText(void)
 			s = (angle-d)*3600-60*m;
 
 			// Seconds that print as 60 (they round up at decimalPlaces) move to the minutes.
-			const double halfUnit = 0.5 * std::pow(10.0, -decimalPlaces);
-			if (s >= 60.0 - halfUnit)
+			// Ask Qt exactly how s will format rather than computing a threshold manually:
+			// a manually computed threshold can be slightly off from Qt's rounding boundary.
+			if (QString::number(s, 'f', decimalPlaces).startsWith("60"))
 			{
 				m+=1;
 				s-=60.0;
@@ -414,7 +415,9 @@ void AngleSpinBox::formatText(void)
 			// may have to carry to the degrees...
 			if (m >= 60)
 			{
-				d= (d+1) % 360;
+				d++;
+				if (wrapping())
+					d = d % 360;
 				m-=60;
 			}
 
@@ -450,14 +453,14 @@ void AngleSpinBox::formatText(void)
 			s = (angle-h)*3600.-60.*m;
 
 			// Seconds that print as 60 (they round up at decimalPlaces) move to the minutes.
-			const double halfUnit = 0.5 * std::pow(10.0, -decimalPlaces);
-			if (s >= 60.0 - halfUnit)
+			// Ask Qt exactly how s will format rather than computing a threshold manually.
+			if (QString::number(s, 'f', decimalPlaces).startsWith("60"))
 			{
 				m+=1;
 				s-=60.0;
 			}
 
-			// may have to carry to the degrees...
+			// may have to carry to the hours...
 			if (m >= 60)
 			{
 				h = (h+1) % 24;
