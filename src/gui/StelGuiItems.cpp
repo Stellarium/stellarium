@@ -58,25 +58,28 @@
 
 void StelButton::brightenImage(QImage &img, float factor)
 {
+	// Scaling the HSV value is the same as scaling R, G and B alike,
+	// limited so that the largest of them does not exceed 255.
+	const QImage::Format format = img.format();
+	if (format != QImage::Format_ARGB32 && format != QImage::Format_RGB32)
+		img = img.convertToFormat(QImage::Format_ARGB32);
 	for (int y=0; y<img.height(); y++)
+	{
+		QRgb* line = reinterpret_cast<QRgb*>(img.scanLine(y));
 		for (int x=0; x<img.width(); x++)
 		{
-			QColor col=img.pixelColor(x, y);
-#if (QT_VERSION<QT_VERSION_CHECK(6,0,0))
-			qreal h, s, v, a;
-#else
-			float h, s, v, a;
-#endif
-			col.getHsvF(&h, &s, &v, &a);
-			v*=factor; // increase brightness.
-#if (QT_VERSION<QT_VERSION_CHECK(6,0,0))
-			v=qBound(0., v, 1.);
-#else
-			v=qBound(0.f, v, 1.f);
-#endif
-			col.setHsvF(h, s, v, a);
-			img.setPixelColor(x, y, col);
+			const QRgb px = line[x];
+			const int r = qRed(px), g = qGreen(px), b = qBlue(px);
+			const int maxChannel = qMax(r, qMax(g, b));
+			if (maxChannel == 0)
+				continue; // black stays black
+			const float scale = qMin(factor, 255.f / static_cast<float>(maxChannel));
+			auto scaled = [scale](int c) { return static_cast<int>(static_cast<float>(c) * scale + 0.5f); };
+			line[x] = qRgba(scaled(r), scaled(g), scaled(b), qAlpha(px));
 		}
+	}
+	if (img.format() != format)
+		img = img.convertToFormat(format);
 }
 
 void StelButton::initCtor(const QPixmap& apixOn,
@@ -90,18 +93,17 @@ void StelButton::initCtor(const QPixmap& apixOn,
 {
 	// Allow a much-wanted brightness tweak, at least manually configured.
 	const float brightenFactor=qBound(1.f, StelApp::getInstance().getSettings()->value("gui/pixmaps_brightness", 1.0).toFloat(), 1.8f);
-	QImage pixOnImg=apixOn.toImage();
-	QImage pixOffImg=apixOff.toImage();
-	QImage pixHoverImg=apixHover.toImage();
-	QImage pixNoChangeImg=apixNoChange.toImage();
-	brightenImage(pixOnImg, brightenFactor);
-	brightenImage(pixOffImg, brightenFactor);
-	brightenImage(pixHoverImg, brightenFactor);
-	brightenImage(pixNoChangeImg, brightenFactor);
-	pixOn = QPixmap::fromImage(pixOnImg);
-	pixOff = QPixmap::fromImage(pixOffImg);
-	pixHover = QPixmap::fromImage(pixHoverImg);
-	pixNoChange = QPixmap::fromImage(pixNoChangeImg);
+	auto brightened = [brightenFactor](const QPixmap& pixmap) {
+		if (brightenFactor <= 1.f) // the default
+			return pixmap;
+		QImage image = pixmap.toImage();
+		brightenImage(image, brightenFactor);
+		return QPixmap::fromImage(image);
+	};
+	pixOn = brightened(apixOn);
+	pixOff = brightened(apixOff);
+	pixHover = brightened(apixHover);
+	pixNoChange = brightened(apixNoChange);
 
 	if(!pixmapsScale)
 	{
