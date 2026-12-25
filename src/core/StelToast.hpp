@@ -42,6 +42,7 @@ class ToastSurvey;
 //! The tiles are stored in a tree structure
 class ToastTile
 {
+	friend class TestStelToast;
 public:
 	//! Triple struct for a coordinate of a ToastTile
 	struct Coord
@@ -133,6 +134,7 @@ inline uint qHash(const ToastTile::Coord& key, uint seed = 0)
 //! Represents a full Toast survey.
 class ToastSurvey : public QObject
 {
+	friend class TestStelToast;
 	Q_OBJECT
 
 public:

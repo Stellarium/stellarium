@@ -210,3 +210,26 @@ void TestStelSphericalIndex::testThresholdLimitedProcessing()
 		QCOMPARE(limited.objects, reference.objects);
 	}
 }
+
+void TestStelSphericalIndex::testAberratedPointSelection()
+{
+	const SphericalCap viewport(Vec3d(0., 0., 1.), std::cos(30.*M_PI_180));
+	const Vec3d velocity(-0.5, 0., 0.);
+	const Vec3d original(std::sin(55.*M_PI_180), 0., std::cos(55.*M_PI_180));
+	Vec3d apparent = original + velocity;
+	apparent.normalize();
+	QVERIFY(viewport.contains(apparent));
+
+	StelSphericalIndex grid(1);
+	StelRegionObjectP shifted(new TestPointObject(original, 1.f));
+	grid.insert(shifted, 1.f);
+	grid.insert(StelRegionObjectP(new TestPointObject(Vec3d(0., 0., -1.), 1.f)), 1.f);
+	CollectFuncObject before;
+	grid.processIntersectingPointInRegions(&viewport, 2.f, before);
+	QVERIFY(before.objects.isEmpty());
+	const SphericalCap expanded = viewport.enlargedForAberration(velocity);
+	CollectFuncObject after;
+	grid.processIntersectingPointInRegions(&expanded, 2.f, after);
+	QCOMPARE(after.objects.size(), 1);
+	QCOMPARE(after.objects.first(), shifted.data());
+}

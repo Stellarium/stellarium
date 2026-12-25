@@ -49,6 +49,7 @@ Q_DECLARE_METATYPE(HipsSurveyP)
 class HipsSurvey : public QObject
 {
 	friend class HipsMgr;
+	friend class TestStelHips;
 	Q_OBJECT
 
 	Q_PROPERTY(QString url MEMBER url CONSTANT)

@@ -891,6 +891,26 @@ IF(ENABLE_TESTING)
      ADD_TEST(testStelSkyImageTile testStelSkyImageTile)
      SET_TARGET_PROPERTIES(testStelSkyImageTile PROPERTIES FOLDER "src/tests")
 
+     SET(tests_testStelHips_SRCS
+          tests/testStelHips.hpp
+          tests/testStelHips.cpp
+     )
+     ADD_EXECUTABLE(testStelHips ${tests_testStelHips_SRCS})
+     TARGET_LINK_LIBRARIES(testStelHips ${TESTS_LIBRARIES})
+     ADD_DEPENDENCIES(buildTests testStelHips)
+     ADD_TEST(testStelHips testStelHips)
+     SET_TARGET_PROPERTIES(testStelHips PROPERTIES FOLDER "src/tests")
+
+     SET(tests_testStelToast_SRCS
+          tests/testStelToast.hpp
+          tests/testStelToast.cpp
+     )
+     ADD_EXECUTABLE(testStelToast ${tests_testStelToast_SRCS})
+     TARGET_LINK_LIBRARIES(testStelToast ${TESTS_LIBRARIES})
+     ADD_DEPENDENCIES(buildTests testStelToast)
+     ADD_TEST(testStelToast testStelToast)
+     SET_TARGET_PROPERTIES(testStelToast PROPERTIES FOLDER "src/tests")
+
      SET(tests_testStelVertexArray_SRCS
           tests/testStelVertexArray.hpp
           tests/testStelVertexArray.cpp
