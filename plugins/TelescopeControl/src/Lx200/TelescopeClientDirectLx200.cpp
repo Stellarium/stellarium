@@ -282,12 +282,12 @@ void TelescopeClientDirectLx200::raReceived(unsigned int ra_int)
 
 //! Called by Lx200CommandGetDec::readAnswerFromBuffer().
 //! Should be called after raReceived(), as it contains a call to sendPosition().
-void TelescopeClientDirectLx200::decReceived(unsigned int dec_int)
+void TelescopeClientDirectLx200::decReceived(int dec_int)
 {
 	answers_received = true;
 	qCDebug(Telescopes) << getLogPrefix() << "TelescopeClientDirectLx200::decReceived:" << dec_int;
 	const int lx200_status = 0;
-	sendPosition(last_ra, static_cast<int>(dec_int), lx200_status);
+	sendPosition(last_ra, dec_int, lx200_status);
 	queue_get_position = true;
 }
 
