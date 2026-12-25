@@ -182,6 +182,10 @@ public:
 	// Currently ensured by SolarSystem::init()
 	static void init();
 
+	//! Load the textures named in the constructor.
+	//! @param knownPaths files found so far, or empty strings for missing ones.
+	void loadTextures(QHash<QString, QString>& knownPaths);
+
 	///////////////////////////////////////////////////////////////////////////
 	// Methods inherited from StelObject
 	//! Get a string with data about the Planet.

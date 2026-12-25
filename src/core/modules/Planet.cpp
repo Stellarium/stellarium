@@ -293,46 +293,6 @@ Planet::Planet(const QString& englishName,
 	}
 	Q_ASSERT(pType != Planet::isUNDEFINED);
 
-	auto& texMan = StelApp::getInstance().getTextureManager();
-	//only try loading textures when there is actually something to load!
-	//prevents some overhead when starting
-	texMapFileOrig = QString();
-	if(!texMapName.isEmpty())
-	{
-		// TODO: use StelFileMgr::findFileInAllPaths() after introducing an Add-On Manager
-		QString texMapFile = StelFileMgr::findFile("textures/"+texMapName, StelFileMgr::File);
-		if (!texMapFile.isEmpty())
-		{
-			texMap = texMan.createTextureThread(texMapFile, StelTexture::Params().enableMipmapGen().setWrapMode(GL_REPEAT), false);
-			texMapFileOrig = texMapFile;
-		}
-		else
-			qWarning()<<"Cannot resolve path to texture file"<<texMapName<<"of object"<<englishName;
-	}
-
-	normalMapFileOrig = QString();
-	if(!normalMapName.isEmpty())
-	{
-		// TODO: use StelFileMgr::findFileInAllPaths() after introducing an Add-On Manager
-		QString normalMapFile = StelFileMgr::findFile("textures/"+normalMapName, StelFileMgr::File);
-		if (!normalMapFile.isEmpty())
-		{
-			const auto params = StelTexture::Params().enableMipmapGen().setWrapMode(GL_REPEAT).useLinearSRGB();
-			normalMap = texMan.createTextureThread(normalMapFile, params, false);
-			normalMapFileOrig = normalMapFile;
-		}
-	}
-	if(!horizonMapName.isEmpty())
-	{
-		// TODO: use StelFileMgr::findFileInAllPaths() after introducing an Add-On Manager
-		QString horizonMapFile = StelFileMgr::findFile("textures/"+horizonMapName, StelFileMgr::File);
-		if (!horizonMapFile.isEmpty())
-		{
-			const auto params = StelTexture::Params().enableMipmapGen().setWrapMode(GL_REPEAT).useLinearSRGB();
-			horizonMap = texMan.createTextureThread(horizonMapFile, params, false);
-			horizonMapFileOrig = horizonMapFile;
-		}
-	}
 	//the OBJ is lazily loaded when first required
 	if(!aobjModelName.isEmpty())
 	{
@@ -350,6 +310,56 @@ Planet::Planet(const QString& englishName,
 	propMgr = StelApp::getInstance().getStelPropertyManager();
 
 	Q_ASSERT_X(oneMinusOblateness<=1., "Planet.cpp", QString("1-oblateness too large: %1").arg(QString::number(oneMinusOblateness, 'f', 10)).toLatin1() );
+}
+
+void Planet::loadTextures(QHash<QString, QString>& knownPaths)
+{
+	const auto findTexture = [&knownPaths](const QString& name)
+	{
+		// TODO: use StelFileMgr::findFileInAllPaths() after introducing an Add-On Manager
+		auto it = knownPaths.constFind(name);
+		if (it == knownPaths.constEnd())
+			it = knownPaths.insert(name, StelFileMgr::findFile("textures/"+name, StelFileMgr::File));
+		return *it;
+	};
+
+	auto& texMan = StelApp::getInstance().getTextureManager();
+	//only try loading textures when there is actually something to load!
+	//prevents some overhead when starting
+	texMapFileOrig = QString();
+	if(!texMapName.isEmpty())
+	{
+		QString texMapFile = findTexture(texMapName);
+		if (!texMapFile.isEmpty())
+		{
+			texMap = texMan.createTextureThread(texMapFile, StelTexture::Params().enableMipmapGen().setWrapMode(GL_REPEAT), false);
+			texMapFileOrig = texMapFile;
+		}
+		else
+			qWarning()<<"Cannot resolve path to texture file"<<texMapName<<"of object"<<englishName;
+	}
+
+	normalMapFileOrig = QString();
+	if(!normalMapName.isEmpty())
+	{
+		QString normalMapFile = findTexture(normalMapName);
+		if (!normalMapFile.isEmpty())
+		{
+			const auto params = StelTexture::Params().enableMipmapGen().setWrapMode(GL_REPEAT).useLinearSRGB();
+			normalMap = texMan.createTextureThread(normalMapFile, params, false);
+			normalMapFileOrig = normalMapFile;
+		}
+	}
+	if(!horizonMapName.isEmpty())
+	{
+		QString horizonMapFile = findTexture(horizonMapName);
+		if (!horizonMapFile.isEmpty())
+		{
+			const auto params = StelTexture::Params().enableMipmapGen().setWrapMode(GL_REPEAT).useLinearSRGB();
+			horizonMap = texMan.createTextureThread(horizonMapFile, params, false);
+			horizonMapFileOrig = horizonMapFile;
+		}
+	}
 }
 
 // called in SolarSystem::init() before first planet is created. May initialize static variables.
