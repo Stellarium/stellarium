@@ -141,6 +141,7 @@ void StelButton::initCtor(const QPixmap& apixOn,
 		Q_ASSERT(!pixNoChange.isNull());
 	}
 
+	setPixmap(pixOn); // only its size is used, for the shape. See drawIcon() for what is painted.
 	setShapeMode(QGraphicsPixmapItem::BoundingRectShape);	
 	setAcceptHoverEvents(true);
 	timeLine = new QTimeLine(250, this);
@@ -310,13 +311,18 @@ void StelButton::mouseReleaseEvent(QGraphicsSceneMouseEvent* event)
 
 void StelButton::updateIcon()
 {
-	if (opacity < 0.)
-		opacity = 0;
+	// The icon is only drawn when it is painted: the button bars update every button many times.
+	scaledCurrentPixmap = {};
+	update();
+}
+
+QPixmap StelButton::drawIcon() const
+{
 	QPixmap pix(pixOn.size());
 	pix.setDevicePixelRatio(pixmapsScale);
 	pix.fill(QColor(0,0,0,0));
 	QPainter painter(&pix);
-	painter.setOpacity(opacity);
+	painter.setOpacity(qMax(0., opacity));
 	if (!pixBackground.isNull() && noBckground==false && StelApp::getInstance().getStelPropertyManager()->getStelPropertyValue("StelGui.flagUseButtonsBackground").toBool())
 		painter.drawPixmap(0, 0, pixBackground);
 
@@ -327,11 +333,10 @@ void StelButton::updateIcon()
 
 	if (hoverOpacity > 0)
 	{
-		painter.setOpacity(hoverOpacity * opacity);
+		painter.setOpacity(hoverOpacity * qMax(0., opacity));
 		painter.drawPixmap(0, 0, pixHover);
 	}
-	setPixmap(pix);
-	scaledCurrentPixmap = {};
+	return pix;
 }
 
 void StelButton::animValueChanged(qreal value)
@@ -388,7 +393,7 @@ void StelButton::paint(QPainter* painter, const QStyleOptionGraphicsItem*, QWidg
 	if(scaledCurrentPixmap.isNull() || ratio != scaledCurrentPixmap.devicePixelRatioF())
 	{
 		const auto size = boundingRect().size() * ratio;
-		scaledCurrentPixmap = pixmap().scaled(size.toSize(), Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
+		scaledCurrentPixmap = drawIcon().scaled(size.toSize(), Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
 		scaledCurrentPixmap.setDevicePixelRatio(ratio);
 	}
 	// Align the pixmap to pixel grid, otherwise we'll get artifacts at some scaling factors.
