@@ -24,25 +24,41 @@ class TestStelScriptWait : public QObject
 	Q_OBJECT
 
 private slots:
+	void shortWait()
+	{
+		StelScriptWait loop;
+		QElapsedTimer elapsed;
+		elapsed.start();
+		QCOMPARE(loop.execTimed(103), 0);
+		QVERIFY(elapsed.elapsed() >= 103);
+	}
+
 	void pauseTimedWait()
 	{
 		StelScriptWait loop;
 		QSignalSpy paused(&loop, &StelScriptWait::paused);
+		QElapsedTimer active;
+		qint64 beforePause = 0;
 		bool resumed = false;
 		QTimer::singleShot(0, &loop, [&]() {
+			beforePause = active.elapsed();
 			loop.pause();
 			loop.pause();
 			// Stay paused beyond the original deadline.
 			QTimer::singleShot(100, &loop, [&]() {
 				resumed = true;
+				active.restart();
 				loop.resume();
 				loop.resume();
 			});
 		});
 		QTimer::singleShot(5000, &loop, [&]() { loop.exit(1); });
+		active.start();
 		QCOMPARE(loop.execTimed(50), 0);
 		QCOMPARE(paused.count(), 1);
 		QVERIFY(resumed);
+		// Exclude the pause itself and allow for millisecond rounding on both sides.
+		QVERIFY(beforePause + active.elapsed() >= 48);
 	}
 
 	void explicitPause()

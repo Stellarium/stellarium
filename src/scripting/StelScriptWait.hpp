@@ -32,6 +32,7 @@ public:
 	explicit StelScriptWait(QObject* parent=nullptr) : QEventLoop(parent)
 	{
 		timer.setSingleShot(true);
+		timer.setTimerType(Qt::PreciseTimer);
 		connect(&timer, &QTimer::timeout, this, &QEventLoop::quit);
 	}
 

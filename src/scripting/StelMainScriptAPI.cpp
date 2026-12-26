@@ -987,7 +987,7 @@ double StelMainScriptAPI::jdFromDateString(const QString& dt, const QString& spe
 void StelMainScriptAPI::wait(double t)
 {
 	StelScriptMgr* scriptMgr = &StelApp::getInstance().getScriptMgr();
-	QCoreApplication::processEvents();
+	// Start the timer before dispatching a Pause queued while the script was busy.
 	if (scriptMgr->getWaitEventLoop()->execTimed(qRound(1000*t)) != 0)
 	{
 		emit requestExit(); // causes a call of stopScript
