@@ -63,6 +63,7 @@ define(["jquery", "api/remotecontrol"],
     var currentOpData = null;
     var currentRawResponse = null;      // Store raw response for toggling
     var currentFormattedHtml = null;    // Store formatted HTML for toggling
+    var currentFormattedNode = null;    // Store safe DOM node for toggling
     var currentDisplayMode = 'formatted'; // 'formatted' or 'raw'		
 		var currentTextDirection = 'ltr'; // 'ltr' or 'rtl'
 		var currentExecutionError = null;  // Set by collectExplorerParams when validation fails
@@ -2800,7 +2801,13 @@ curl -X POST -d "position=[0.12,0.34,0.56]" http://localhost:8090/api/main/focus
 				} else {
 						// Switch to formatted mode
 						currentDisplayMode = 'formatted';
-						$('#explorer-response-area .response-content-wrapper').html(currentFormattedHtml);
+						var $wrapper = $('#explorer-response-area .response-content-wrapper');
+						$wrapper.empty();
+						if (currentFormattedNode) {
+								$wrapper.append(currentFormattedNode.clone(true, true));
+						} else {
+								$wrapper.text(currentFormattedHtml || '');
+						}
 						$('#toggle-display-btn').html('[Show Raw]');
 				}
 		}
@@ -5029,6 +5036,14 @@ curl -X POST -d "position=[0.12,0.34,0.56]" http://localhost:8090/api/main/focus
 				return params;
 		}
 		
+		function sanitizeDisplayUrl(url) {
+				if (!url || typeof url !== 'string') return '';
+				// Allow only same-origin relative API paths or absolute http(s) URLs.
+				if (url.indexOf('/api/') === 0) return url;
+				if (/^https?:\/\//i.test(url)) return url;
+				return '';
+		}
+		
 		/**
 		 * Execute the current API request and display the response.
 		 * 
@@ -5219,15 +5234,52 @@ curl -X POST -d "position=[0.12,0.34,0.56]" http://localhost:8090/api/main/focus
 						currentRawResponse = 'Image: ' + imageUrl;
 						currentDisplayMode = 'formatted';
 						
-						var formattedContent = '<div class="image-response-container" style="text-align:center;padding:10px;">' +
-								'<div style="margin-bottom:10px;font-size:12px;color:#FD971F;">' + escapeHtml(requestedFilePath) + '</div>' +
-								'<img src="' + imageUrl + '" alt="' + escapeHtml(requestedFilePath) + '" style="max-width:100%;max-height:70vh;border:1px solid #ccc;border-radius:4px;" onerror="this.style.display=\'none\';this.parentElement.innerHTML=\'<div style=\\\'color:#888;padding:20px;\\\'><strong>Image not available</strong><br>Could not load: ' + escapeHtml(requestedFilePath) + '</div>\'">' +
-								'<div style="margin-top:10px;color:#888;font-size:11px;">' +
-								'URL: <a href="' + imageUrl + '" target="_blank" style="color:#66D9EF;">' + escapeHtml(imageUrl) + '</a>' +
-								'</div>' +
-								'</div>';
+						var safeImageUrl = sanitizeDisplayUrl(imageUrl);
+						var $formattedContainer = $('<div class="image-response-container"></div>').css({
+								'text-align': 'center',
+								'padding': '10px'
+						});
+						var $title = $('<div></div>').css({
+								'margin-bottom': '10px',
+								'font-size': '12px',
+								'color': '#FD971F'
+						}).text(requestedFilePath);
+						var $img = $('<img/>').attr('alt', requestedFilePath).css({
+								'max-width': '100%',
+								'max-height': '70vh',
+								'border': '1px solid #ccc',
+								'border-radius': '4px'
+						});
+						var $urlLine = $('<div></div>').css({
+								'margin-top': '10px',
+								'color': '#888',
+								'font-size': '11px'
+						});
+						var $urlLabel = $('<span></span>').text('URL: ');
+						var $urlLink = $('<a target="_blank" style="color:#66D9EF;"></a>');
 						
-						currentFormattedHtml = formattedContent;
+						if (safeImageUrl) {
+								$img.attr('src', safeImageUrl);
+								$urlLink.attr('href', safeImageUrl).text(safeImageUrl);
+						} else {
+								$urlLink.text('Invalid image URL');
+						}
+						
+						$img.on('error', function() {
+								$(this).hide();
+								$formattedContainer.append(
+										$('<div></div>').css({'color': '#888', 'padding': '20px'})
+												.append($('<strong></strong>').text('Image not available'))
+												.append('<br>')
+												.append(document.createTextNode('Could not load: ' + requestedFilePath))
+								);
+						});
+						
+						$urlLine.append($urlLabel).append($urlLink);
+						$formattedContainer.append($title).append($img).append($urlLine);
+						
+						currentFormattedNode = $formattedContainer;
+						currentFormattedHtml = null;
 						
 						$responseArea.html(
 								'<div class="response-toolbar">' +
