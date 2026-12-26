@@ -62,7 +62,6 @@
 #include <QDir>
 #include <QTemporaryFile>
 #include <QRegularExpression>
-#include <QBuffer>
 #if (QT_VERSION>=QT_VERSION_CHECK(6,0,0))
 #include <QtConcurrent>
 #endif
@@ -483,25 +482,29 @@ void Satellites::init()
 		qWarning() << "[Satellites] init error: " << e.what();
 		return;
 	}
+	QVariantMap catalog;
 	// If the json file does not already exist, create it from the resource in the Qt resource
 	if(QFileInfo::exists(catalogPath))
 	{
-		if (!checkJsonFileFormat() || readCatalogVersion() != SatellitesCatalogVersion)
+		catalog = loadDataMap();
+		if (getCatalogVersion(catalog) != SatellitesCatalogVersion) // also if the file cannot be parsed
 		{
 			displayMessage(q_("The old satellites.json file is no longer compatible - using default file"), "#bb0000");
 			restoreDefaultCatalog();
+			catalog = loadDataMap();
 		}
 	}
 	else
 	{
 		qInfo().noquote() << "[Satellites] satellites.json does not exist - copying default file to " << QDir::toNativeSeparators(catalogPath);
 		restoreDefaultCatalog();
+		catalog = loadDataMap();
 	}
 
 	qInfo().noquote() << "[Satellites] loading catalogue file:" << QDir::toNativeSeparators(catalogPath);
 
 	// create satellites according to content of satellites.json file
-	loadCatalog();
+	setDataMap(catalog);
 	// create list of "supergroups" for satellites
 	createSuperGroupsList();
 
@@ -1407,28 +1410,9 @@ void Satellites::loadCatalog()
 	setDataMap(loadDataMap());
 }
 
-const QString Satellites::readCatalogVersion()
+QString Satellites::getCatalogVersion(const QVariantMap& map)
 {
 	QString jsonVersion("unknown");
-	QFile satelliteJsonFile(catalogPath);
-	if (!satelliteJsonFile.open(QIODevice::ReadOnly))
-	{
-		qWarning() << "[Satellites] cannot open " << QDir::toNativeSeparators(catalogPath);
-		return jsonVersion;
-	}
-
-	QVariantMap map;
-	try
-	{
-		map = StelJsonParser::parse(&satelliteJsonFile).toMap();
-		satelliteJsonFile.close();
-	}
-	catch (std::runtime_error &e)
-	{
-		qDebug() << "[Satellites] File format is wrong! Error: " << e.what();
-		return jsonVersion;
-	}
-
 	if (map.contains("version"))
 	{
 		QString version = map.value("version").toString();
@@ -3377,9 +3361,6 @@ QString Satellites::getSatIdFromLine2(const QString& line)
 
 void Satellites::loadExtraData()
 {
-	// regular expression to find the comments and empty lines
-	static const QRegularExpression commentRx("^(\\s*#.*|\\s*)$");
-
 	// Details: https://github.com/Stellarium/stellarium-data/tree/master/satellites
 	QFile satFile(":/satellites/satellites.dat");
 	qsMagList.clear();
@@ -3387,26 +3368,22 @@ void Satellites::loadExtraData()
 
 	if (satFile.open(QIODevice::ReadOnly))
 	{
-		QByteArray data = StelUtils::uncompress(satFile);
+		const QList<QByteArray> lines = StelUtils::uncompress(satFile).split('\n');
 		satFile.close();
 
-		QBuffer buf(&data);
-		buf.open(QIODevice::ReadOnly);
-		while (!buf.atEnd())
+		for (const auto& line : lines)
 		{
-			QString line = QString::fromUtf8(buf.readLine());
-
-			// Skip comments
-			if (commentRx.match(line).hasMatch())
+			const QList<QByteArray> list = line.split('\t');
+			// Skip comments and empty lines
+			if (line.startsWith('#') || list.size()<3)
 				continue;
 
-			QStringList list = line.split("\t");
 			int noradID = list.at(0).trimmed().toInt();
-			QString smag = list.at(1).trimmed();
+			const QByteArray smag = list.at(1).trimmed();
 			if (!smag.isEmpty())
 				qsMagList.insert(noradID, smag.toDouble());
 
-			QString srcs = list.at(2).trimmed();
+			const QByteArray srcs = list.at(2).trimmed();
 			if (!srcs.isEmpty())
 				rcsList.insert(noradID, srcs.toDouble());
 		}
@@ -3626,30 +3603,6 @@ void Satellites::drawCircles(StelCore* core, StelPainter &painter)
 		painter.drawStelVertexArray(penumbra, true);
 	}
 	painter.setProjector(saveProj);
-}
-
-bool Satellites::checkJsonFileFormat()
-{
-	QFile jsonFile(catalogPath);
-	if (!jsonFile.open(QIODevice::ReadOnly))
-	{
-		qWarning() << "[Satellites] cannot open " << QDir::toNativeSeparators(catalogPath);
-		return false;
-	}
-
-	QVariantMap map;
-	try
-	{
-		map = StelJsonParser::parse(&jsonFile).toMap();
-		jsonFile.close();
-	}
-	catch (std::runtime_error& e)
-	{
-		qDebug() << "[Satellites] File format is wrong! Error:" << e.what();
-		return false;
-	}
-
-	return true;
 }
 
 bool Satellites::isValidRangeDates(const StelCore *core) const

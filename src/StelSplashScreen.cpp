@@ -22,6 +22,8 @@
 
 #include <QOpenGLContext>
 #include <QPainter>
+#include <QScreen>
+#include <QGuiApplication>
 #include <QSurface>
 #include <cmath>
 
@@ -186,30 +188,31 @@ void SplashScreen::present(const double sizeRatio)
 
 void SplashScreen::showMessage(QString const& message)
 {
+	if (!instance) // may be called after finish()
+		return;
 	OpenGLContextPresever contextPreserver;
-	Q_ASSERT(instance);
 	instance->showMessage(message, Qt::AlignLeft|Qt::AlignBottom, Qt::white);
 }
 
-void SplashScreen::finish(QWidget* mainWindow)
+void SplashScreen::finish()
 {
 	OpenGLContextPresever contextPreserver;
 	Q_ASSERT(instance);
-	instance->hide();
-	instance->finish(mainWindow);
 	delete instance;
 	instance=nullptr;
 }
 
 void SplashScreen::clearMessage()
 {
+	if (!instance)
+		return;
 	OpenGLContextPresever contextPreserver;
-	Q_ASSERT(instance);
 	instance->clearMessage();
 }
 
 SplashScreen::SplashScreenWidget::SplashScreenWidget(const double sizeRatio)
-	: textHolder(new SplashTextHolder)
+	: QWidget(nullptr, Qt::SplashScreen | Qt::FramelessWindowHint)
+	, textHolder(new SplashTextHolder)
 	, titleFont("DejaVu Sans")
 	, sizeRatio(sizeRatio)
 {
@@ -248,12 +251,42 @@ SplashScreen::SplashScreenWidget::SplashScreenWidget(const double sizeRatio)
 	setPixmap(makePixmap(sizeRatio));
 }
 
-void SplashScreen::SplashScreenWidget::paintEvent(QPaintEvent* event)
+void SplashScreen::SplashScreenWidget::setPixmap(const QPixmap& newPixmap)
+{
+	pixmap = newPixmap;
+	const QSize size = (QSizeF(pixmap.size()) / pixmap.devicePixelRatio()).toSize();
+	setFixedSize(size);
+	if (const QScreen* screen = QGuiApplication::primaryScreen())
+		move(screen->geometry().center() - rect().center());
+}
+
+void SplashScreen::SplashScreenWidget::showMessage(const QString& newMessage, int alignment, const QColor& color)
+{
+	message = newMessage;
+	messageAlignment = alignment;
+	messageColor = color;
+	repaint();
+}
+
+void SplashScreen::SplashScreenWidget::clearMessage()
+{
+	message.clear();
+	repaint();
+}
+
+void SplashScreen::SplashScreenWidget::paintEvent(QPaintEvent*)
 {
 	OpenGLContextPresever contextPreserver;
-	QSplashScreen::paintEvent(event);
 
 	QPainter p(this);
+	p.drawPixmap(0, 0, pixmap);
+
+	if (!message.isEmpty())
+	{
+		p.setPen(messageColor);
+		p.drawText(rect().adjusted(5, 5, -5, -5), messageAlignment, message);
+	}
+
 	p.setRenderHint(QPainter::Antialiasing);
 	p.setPen(Qt::white);
 

@@ -128,6 +128,7 @@ private:
 	typedef QMap<GLuint,QWeakPointer<StelTexture> > IdMap;
 	QMutex mutex;
 	TexCache textureCache;
+	QHash<QString, QString> canonicalPaths; //!< Resolving a path is slow, and many objects share a texture.
 	IdMap idMap;
 	StelTextureSP ditheringTexture;
 	GLint maxTexSize; // Useful to avoid loading too large textures

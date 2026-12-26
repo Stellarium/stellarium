@@ -121,11 +121,11 @@ StelSkyDrawer::StelSkyDrawer(StelCore* acore) :
 	setAtmosphereTemperature(conf->value("landscape/temperature_C", 15.0).toDouble());
 	setAtmospherePressure(conf->value("landscape/pressure_mbar", 1013.0).toDouble());
 
-	// four extras for finetuning
-	setFlagDrawSunAfterAtmosphere(conf->value("landscape/draw_sun_after_atmosphere",false).toBool());
-	setFlagEarlySunHalo(conf->value("landscape/early_solar_halo",false).toBool());
-	setFlagTfromK(conf->value("landscape/use_T_from_k",false).toBool());
-	setT(conf->value("landscape/turbidity",5.).toDouble());
+	// four extras for finetuning. The set methods would write them to the settings again.
+	flagDrawSunAfterAtmosphere=conf->value("landscape/draw_sun_after_atmosphere",false).toBool();
+	flagEarlySunHalo=conf->value("landscape/early_solar_halo",false).toBool();
+	flagTfromK=conf->value("landscape/use_T_from_k",false).toBool();
+	turbidity=conf->value("landscape/turbidity",5.).toFloat();
 
 	// Initialize buffers for use by gl vertex array
 	vertexArray = new StarVertex[maxPointSources*6];

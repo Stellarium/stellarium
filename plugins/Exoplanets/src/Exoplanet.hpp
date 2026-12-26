@@ -139,21 +139,24 @@ public:
 
 	QList<double> getData(int mode)
 	{
-		return QMap<int, QList<double>>{
-			{1, semiAxisList},
-			{2, massList},
-			{3, radiusList},
-			{4, periodList},
-			{5, angleDistanceList},
-			{6, effectiveTempHostStarList},
-			{7, yearDiscoveryList},
-			{8, metallicityHostStarList},
-			{9, vMagHostStarList},
-			{10, raHostStarList},
-			{11, decHostStarList},
-			{12, distanceHostStarList},
-			{13, massHostStarList},
-			{14, radiusHostStarList}}.value(mode,eccentricityList);
+		switch (mode)
+		{
+			case 1:  return semiAxisList;
+			case 2:  return massList;
+			case 3:  return radiusList;
+			case 4:  return periodList;
+			case 5:  return angleDistanceList;
+			case 6:  return effectiveTempHostStarList;
+			case 7:  return yearDiscoveryList;
+			case 8:  return metallicityHostStarList;
+			case 9:  return vMagHostStarList;
+			case 10: return raHostStarList;
+			case 11: return decHostStarList;
+			case 12: return distanceHostStarList;
+			case 13: return massHostStarList;
+			case 14: return radiusHostStarList;
+			default: return eccentricityList;
+		}
 	}
 
 private:

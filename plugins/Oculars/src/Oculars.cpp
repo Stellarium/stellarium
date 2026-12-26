@@ -67,6 +67,15 @@ extern void qt_set_sequence_auto_mnemonic(bool b);
 
 static QSettings *settings; //!< The settings as read in from the ini file.
 
+//! Save a changed setting immediately. Unchanged values are skipped because each save rewrites the whole file.
+static void saveSetting(const QString& key, const QVariant& value)
+{
+	if (settings->value(key).toString() == value.toString())
+		return;
+	settings->setValue(key, value);
+	settings->sync();
+}
+
 //! This method is the one called automatically by the StelModuleMgr just
 //! after loading the dynamic library
 StelModule* OcularsStelPluginInterface::getStelModule() const
@@ -759,8 +768,7 @@ void Oculars::setFlagScaleImageCircle(bool state)
 		determineMaxEyepieceAngle();
 	}
 	flagScaleImageCircle = state;
-	settings->setValue("use_max_exit_circle", state);
-	settings->sync();
+	saveSetting("use_max_exit_circle", state);
 	emit flagScaleImageCircleChanged(state);
 }
 
@@ -817,8 +825,7 @@ void Oculars::enableGuiPanel(bool enable)
 	}
 #endif
 	flagGuiPanelEnabled = enable;
-	settings->setValue("enable_control_panel", enable);
-	settings->sync();
+	saveSetting("enable_control_panel", enable);
 	emit flagGuiPanelEnabledChanged(enable);
 }
 
@@ -2896,8 +2903,7 @@ QMenu* Oculars::addTelescopeSubmenu(QMenu *parent)
 void Oculars::setFlagDMSDegrees(const bool b)
 {
 	flagDMSDegrees = b;
-	settings->setValue("use_decimal_degrees", !b);
-	settings->sync();
+	saveSetting("use_decimal_degrees", !b);
 	emit flagDMSDegreesChanged(b);
 }
 
@@ -2909,8 +2915,7 @@ bool Oculars::getFlagDMSDegrees() const
 void Oculars::setFlagHorizontalCoordinates(const bool b)
 {
 	flagHorizontalCoordinates = b;
-	settings->setValue("use_horizontal_coordinates", b);
-	settings->sync();
+	saveSetting("use_horizontal_coordinates", b);
 	emit flagHorizontalCoordinatesChanged(b);
 }
 
@@ -2922,8 +2927,7 @@ bool Oculars::getFlagHorizontalCoordinates() const
 void Oculars::setFlagShowCCDCenter(const bool b)
 {
 	flagShowCCDCenter = b;
-	settings->setValue("show_ccd_center", b);
-	settings->sync();
+	saveSetting("show_ccd_center", b);
 	emit flagShowCCDCenterChanged(b);
 }
 
@@ -2935,8 +2939,7 @@ bool Oculars::getFlagShowCCDCenter() const
 void Oculars::setFlagRequireSelection(const bool b)
 {
 	flagRequireSelection = b;
-	settings->setValue("require_selection_to_zoom", b);
-	settings->sync();
+	saveSetting("require_selection_to_zoom", b);
 	emit flagRequireSelectionChanged(b);
 }
 
@@ -2948,8 +2951,7 @@ bool Oculars::getFlagRequireSelection() const
 void Oculars::setFlagAutoLimitMagnitude(const bool b)
 {
 	flagAutoLimitMagnitude = b;
-	settings->setValue("autolimit_stellar_magnitude", b);
-	settings->sync();
+	saveSetting("autolimit_stellar_magnitude", b);
 	emit flagAutoLimitMagnitudeChanged(b);
 }
 
@@ -2961,8 +2963,7 @@ bool Oculars::getFlagAutoLimitMagnitude() const
 void Oculars::setMagLimitStarsOcularsManual(double mag)
 {
 	magLimitStarsOculars = mag;
-	settings->setValue("limit_stellar_magnitude_oculars_val", mag);
-	settings->sync();
+	saveSetting("limit_stellar_magnitude_oculars_val", mag);
 	// This is no property, no need to emit a signal.
 }
 
@@ -2974,8 +2975,7 @@ double Oculars::getMagLimitStarsOcularsManual() const
 void Oculars::setFlagInitFovUsage(const bool b)
 {
 	flagInitFOVUsage = b;
-	settings->setValue("use_initial_fov", b);
-	settings->sync();
+	saveSetting("use_initial_fov", b);
 	emit flagInitFOVUsageChanged(b);
 }
 
@@ -2987,8 +2987,7 @@ bool Oculars::getFlagInitFovUsage() const
 void Oculars::setFlagInitDirectionUsage(const bool b)
 {
 	flagInitDirectionUsage = b;
-	settings->setValue("use_initial_direction", b);
-	settings->sync();
+	saveSetting("use_initial_direction", b);
 	emit flagInitDirectionUsageChanged(b);
 }
 
@@ -3000,8 +2999,7 @@ bool Oculars::getFlagInitDirectionUsage() const
 void Oculars::setFlagAutosetMountForCCD(const bool b)
 {
 	flagAutosetMountForCCD = b;
-	settings->setValue("use_mount_autoset", b);
-	settings->sync();
+	saveSetting("use_mount_autoset", b);
 
 	if (!b)
 	{
@@ -3019,8 +3017,7 @@ bool Oculars::getFlagAutosetMountForCCD() const
 void Oculars::setFlagScalingFOVForTelrad(const bool b)
 {
 	flagScalingFOVForTelrad = b;
-	settings->setValue("use_telrad_fov_scaling", b);
-	settings->sync();
+	saveSetting("use_telrad_fov_scaling", b);
 	emit flagScalingFOVForTelradChanged(b);
 }
 
@@ -3032,8 +3029,7 @@ bool Oculars::getFlagScalingFOVForTelrad() const
 void Oculars::setTelradFOV(const Vec4f &fov)
 {
 	telradFOV = fov;
-	settings->setValue("telrad_fov", fov.toStr());
-	settings->sync();
+	saveSetting("telrad_fov", fov.toStr());
 	emit telradFOVChanged(fov);
 }
 
@@ -3045,8 +3041,7 @@ Vec4f Oculars::getTelradFOV() const
 void Oculars::setFlagScalingFOVForCCD(const bool b)
 {
 	flagScalingFOVForCCD = b;
-	settings->setValue("use_ccd_fov_scaling", b);
-	settings->sync();
+	saveSetting("use_ccd_fov_scaling", b);
 	emit flagScalingFOVForCCDChanged(b);
 }
 
@@ -3058,8 +3053,7 @@ bool Oculars::getFlagScalingFOVForCCD() const
 void Oculars::setFlagMaxExposureTimeForCCD(const bool b)
 {
 	flagMaxExposureTimeForCCD = b;
-	settings->setValue("show_ccd_exposure_time", b);
-	settings->sync();
+	saveSetting("show_ccd_exposure_time", b);
 	emit flagMaxExposureTimeForCCDChanged(b);
 }
 
@@ -3071,8 +3065,7 @@ bool Oculars::getFlagMaxExposureTimeForCCD() const
 void Oculars::setFlagUseSemiTransparency(const bool b)
 {
 	flagSemiTransparency = b;
-	settings->setValue("use_semi_transparency", b);
-	settings->sync();
+	saveSetting("use_semi_transparency", b);
 	emit flagUseSemiTransparencyChanged(b);
 }
 
@@ -3084,8 +3077,7 @@ bool Oculars::getFlagUseSemiTransparency() const
 void Oculars::setTransparencyMask(const int v)
 {
 	transparencyMask = v;
-	settings->setValue("transparency_mask", v);
-	settings->sync();
+	saveSetting("transparency_mask", v);
 	emit transparencyMaskChanged(v);
 }
 
@@ -3097,8 +3089,7 @@ int Oculars::getTransparencyMask() const
 void Oculars::setFlagShowResolutionCriteria(const bool b)
 {
 	flagShowResolutionCriteria = b;
-	settings->setValue("show_resolution_criteria", b);
-	settings->sync();
+	saveSetting("show_resolution_criteria", b);
 	emit flagShowResolutionCriteriaChanged(b);
 }
 
@@ -3109,23 +3100,20 @@ bool Oculars::getFlagShowResolutionCriteria() const
 
 void Oculars::setCcdCropOverlayHSize(int size) {
 	ccdCropOverlayHSize = size;
-	settings->setValue("ccd_crop_overlay_hsize", size);
-	settings->sync();
+	saveSetting("ccd_crop_overlay_hsize", size);
 	emit ccdCropOverlayHSizeChanged(size);
 }
 
 void Oculars::setCcdCropOverlayVSize(int size) {
 	ccdCropOverlayVSize = size;
-	settings->setValue("ccd_crop_overlay_vsize", size);
-	settings->sync();
+	saveSetting("ccd_crop_overlay_vsize", size);
 	emit ccdCropOverlayVSizeChanged(size);
 }
 
 void Oculars::setFlagShowCcdCropOverlay(const bool b)
 {
 	flagShowCcdCropOverlay = b;
-	settings->setValue("show_ccd_crop_overlay", b);
-	settings->sync();
+	saveSetting("show_ccd_crop_overlay", b);
 	emit flagShowCcdCropOverlayChanged(b);
 }
 
@@ -3137,8 +3125,7 @@ bool Oculars::getFlagShowCcdCropOverlay(void) const
 void Oculars::setFlagShowCcdCropOverlayPixelGrid(const bool b)
 {
 	flagShowCcdCropOverlayPixelGrid = b;
-	settings->setValue("ccd_crop_overlay_pixel_grid", b);
-	settings->sync();
+	saveSetting("ccd_crop_overlay_pixel_grid", b);
 	emit flagShowCcdCropOverlayPixelGridChanged(b);
 }
 
@@ -3153,8 +3140,7 @@ void Oculars::setFlagShowFocuserOverlay(const bool b)
 	if (flagShowFocuserOverlay!=b)
 	{
 		flagShowFocuserOverlay = b;
-		settings->setValue("show_focuser_overlay", b);
-		settings->sync();
+		saveSetting("show_focuser_overlay", b);
 		emit flagShowFocuserOverlayChanged(b);
 	}
 }
@@ -3167,8 +3153,7 @@ bool Oculars::getFlagShowFocuserOverlay(void) const
 void Oculars::setFlagShowOAGLimits(const bool b)
 {
 	flagShowOAGLimits = b;
-	settings->setValue("show_oag_limits", b);
-	settings->sync();
+	saveSetting("show_oag_limits", b);
 	emit flagShowOAGLimitsChanged(b);
 }
 
@@ -3180,8 +3165,7 @@ bool Oculars::getFlagShowOAGLimits(void) const
 void Oculars::setFlagUseSmallFocuserOverlay(const bool b)
 {
 	flagUseSmallFocuserOverlay = b;
-	settings->setValue("use_small_focuser_overlay", b);
-	settings->sync();
+	saveSetting("use_small_focuser_overlay", b);
 	emit flagUseSmallFocuserOverlayChanged(b);
 }
 
@@ -3193,8 +3177,7 @@ bool Oculars::getFlagUseSmallFocuserOverlay(void) const
 void Oculars::setFlagUseMediumFocuserOverlay(const bool b)
 {
 	flagUseMediumFocuserOverlay = b;
-	settings->setValue("use_medium_focuser_overlay", b);
-	settings->sync();
+	saveSetting("use_medium_focuser_overlay", b);
 	emit flagUseMediumFocuserOverlayChanged(b);
 }
 
@@ -3206,8 +3189,7 @@ bool Oculars::getFlagUseMediumFocuserOverlay(void) const
 void Oculars::setFlagUseLargeFocuserOverlay(const bool b)
 {
 	flagUseLargeFocuserOverlay = b;
-	settings->setValue("use_large_focuser_overlay", b);
-	settings->sync();
+	saveSetting("use_large_focuser_overlay", b);
 	emit flagUseLargeFocuserOverlayChanged(b);
 }
 
@@ -3219,8 +3201,7 @@ bool Oculars::getFlagUseLargeFocuserOverlay(void) const
 void Oculars::setFlagShowContour(const bool b)
 {
 	flagShowContour = b;
-	settings->setValue("show_ocular_contour", b);
-	settings->sync();
+	saveSetting("show_ocular_contour", b);
 	emit flagShowContourChanged(b);
 }
 
@@ -3232,8 +3213,7 @@ bool Oculars::getFlagShowContour(void) const
 void Oculars::setFlagShowCardinals(const bool b)
 {
 	flagShowCardinals = b;
-	settings->setValue("show_ocular_cardinals", b);
-	settings->sync();
+	saveSetting("show_ocular_cardinals", b);
 	emit flagShowCardinalsChanged(b);
 }
 
@@ -3245,8 +3225,7 @@ bool Oculars::getFlagShowCardinals(void) const
 void Oculars::setFlagAlignCrosshair(const bool b)
 {
 	flagAlignCrosshair = b;
-	settings->setValue("align_crosshair", b);
-	settings->sync();
+	saveSetting("align_crosshair", b);
 	emit flagAlignCrosshairChanged(b);
 }
 
@@ -3258,8 +3237,7 @@ bool Oculars::getFlagAlignCrosshair(void) const
 void Oculars::setArrowButtonScale(const int val)
 {
 	arrowButtonScale = val;
-	settings->setValue("arrow_scale", val);
-	settings->sync();
+	saveSetting("arrow_scale", val);
 	emit arrowButtonScaleChanged(val);
 }
 
@@ -3273,8 +3251,7 @@ void Oculars::setFlagHideGridsLines(const bool b)
 	if (b != flagHideGridsLines)
 	{
 		flagHideGridsLines = b;
-		settings->setValue("hide_grids_and_lines", b);
-		settings->sync();
+		saveSetting("hide_grids_and_lines", b);
 		emit flagHideGridsLinesChanged(b);
 
 		if (b && flagShowOculars)
@@ -3359,8 +3336,7 @@ void Oculars::setFlagShowOcularsButton(bool b)
 	}
 #endif
 	flagShowOcularsButton = b;
-	settings->setValue("show_toolbar_button", b);
-	settings->sync();
+	saveSetting("show_toolbar_button", b);
 
 	emit flagShowOcularsButtonChanged(b);
 }
@@ -3379,8 +3355,7 @@ void Oculars::setGuiPanelFontSize(int size)
 		if (guiPanelVisible)
 			enableGuiPanel(true);
 
-		settings->setValue("gui_panel_fontsize", size);
-		settings->sync();
+		saveSetting("gui_panel_fontsize", size);
 		emit guiPanelFontSizeChanged(size);
 	}
 #endif

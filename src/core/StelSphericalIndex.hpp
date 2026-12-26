@@ -202,9 +202,9 @@ private:
 			}
 
 			//! Insert the given element in the StelSphericalIndex.
-			void insert(const NodeElem& el, int level)
+			void insert(NodeElem&& el, int level)
 			{
-				insert(*this, el, level);
+				insert(*this, std::move(el), level);
 			}
 
 			//! Process all the objects intersecting the given region using the passed function object.
@@ -248,38 +248,37 @@ private:
 
 		private:
 			//! Insert the given element in the given node.
-			void insert(Node& node, const NodeElem& el, int level)
+			void insert(Node& node, NodeElem&& el, int level)
 			{
 				node.minThreshold = qMin(node.minThreshold, el.threshold);
 				if (node.children.isEmpty())
 				{
-					node.elements.append(el);
+					node.elements.append(std::move(el));
 					// If we have too many objects in the node, we split it.
 					if (level<maxLevel && node.elements.size() > maxObjectsPerNode)
 					{
 						node.split();
-						const QVector<NodeElem> nodeElems = node.elements;
-						node.elements.clear();
+						QVector<NodeElem> nodeElems;
+						nodeElems.swap(node.elements);
 						// Re-insert the elements
-						for (QVector<NodeElem>::ConstIterator iter = nodeElems.constBegin();iter != nodeElems.constEnd(); ++iter)
-						{
-							insert(node, *iter, level);
-						}
+						for (auto& elem : nodeElems)
+							insert(node, std::move(elem), level);
 					}
 					return;
 				}
 
+				const SphericalRegionP region = el.obj->getRegion();
 				// If we have children and one of them contains the element, store it in a sub-level
 				for (auto& child : node.children)
 				{
-					if (((SphericalRegion*)&(child.triangle))->contains(el.obj->getRegion().data()))
+					if (((SphericalRegion*)&(child.triangle))->contains(region.data()))
 					{
-						insert(child, el, level + 1);
+						insert(child, std::move(el), level + 1);
 						return;
 					}
 				}
 				// Else store it here
-				node.elements.append(el);
+				node.elements.append(std::move(el));
 			}
 
 			//! Process all the objects intersecting the given region using the passed function object.

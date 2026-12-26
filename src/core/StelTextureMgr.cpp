@@ -147,11 +147,16 @@ StelTextureSP StelTextureMgr::createTextureThread(const QString& url, const Stel
 	if (url.isEmpty())
 		return StelTextureSP();
 
+	//lock it for thread safety
+	QMutexLocker locker(&mutex);
+
 	QString canPath = url;
 	if(!url.startsWith("http", Qt::CaseInsensitive) && !url.startsWith("file://", Qt::CaseInsensitive))
 	{
-		QFileInfo info(url);
-		canPath = info.canonicalFilePath();
+		QString& known = canonicalPaths[url];
+		if (known.isEmpty())
+			known = QFileInfo(url).canonicalFilePath();
+		canPath = known;
 	}
 
 	if(canPath.isEmpty()) //file does not exist
@@ -159,9 +164,6 @@ StelTextureSP StelTextureMgr::createTextureThread(const QString& url, const Stel
 		qCWarning(Tex)<<"Texture"<<url<<"does not exist";
 		return StelTextureSP();
 	}
-
-	//lock it for thread safety
-	QMutexLocker locker(&mutex);
 
 	//try to find out if the tex is already loaded
 	StelTextureSP cache = lookupCache(canPath);

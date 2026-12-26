@@ -298,13 +298,10 @@ QSet<QString> StelFileMgr::listContents(const QString& path, const StelFileMgr::
 			continue;
 
 		const QDir thisDir(thisPath.absoluteFilePath());
-		for (const auto& fileIt : thisDir.entryList())
+		for (const auto& file : thisDir.entryInfoList(QDir::AllEntries | QDir::NoDotAndDotDot))
 		{
-			if (fileIt == ".." || fileIt == ".")
-				continue;
-			QFileInfo fullPath(thisDir.filePath(fileIt));
-			if (fileFlagsCheck(fullPath, flags))
-				result.insert(fileIt);
+			if (fileFlagsCheck(file, flags))
+				result.insert(file.fileName());
 		}
 	}
 

@@ -25,6 +25,7 @@
 #include <functional>
 #include "VecMath.hpp"
 
+#include <QtEndian>
 #include <QVariantMap>
 #include <QDateTime>
 #include <QString>
@@ -1088,6 +1089,54 @@ namespace StelUtils
 	//! always stops when inflate() returns Z_STREAM_END. Positive values can be used for interleaving compressed data
 	//! with other data.
 	QByteArray uncompress(QIODevice &device, qint64 maxBytes=-1);
+
+	//! Reads data written by a QDataStream (version Qt_4_6 or later, with its default settings) directly from memory.
+	//! This is much faster than QDataStream for many small values. Values after the end of the data are 0 or empty.
+	class DataReader
+	{
+	public:
+		explicit DataReader(const QByteArray& adata) : data(adata), pos(data.constData()), end(pos+data.size()) {}
+		bool atEnd() const { return pos==end; }
+
+		DataReader& operator>>(quint32& value) { value = read<quint32>(); return *this; }
+		DataReader& operator>>(qint32& value) { value = read<qint32>(); return *this; }
+		DataReader& operator>>(bool& value) { value = read<qint8>()!=0; return *this; }
+		DataReader& operator>>(QChar& value) { value = QChar(read<quint16>()); return *this; }
+		//! QDataStream writes a float as a double.
+		DataReader& operator>>(float& value) { value = static_cast<float>(read<double>()); return *this; }
+		DataReader& operator>>(QString& value)
+		{
+			const quint32 size = read<quint32>(); // in bytes, 0xffffffff for a null string
+			value = size==0xffffffff ? QString() : QStringLiteral("");
+			if (size==0 || size==0xffffffff)
+				return *this;
+			if (size > static_cast<quint64>(end-pos))
+			{
+				pos = end;
+				return *this;
+			}
+			value.resize(static_cast<int>(size/2));
+			qFromBigEndian<quint16>(pos, value.size(), value.data());
+			pos += size;
+			return *this;
+		}
+
+	private:
+		template<class T> T read()
+		{
+			if (end-pos < static_cast<qptrdiff>(sizeof(T)))
+			{
+				pos = end;
+				return T();
+			}
+			const T value = qFromBigEndian<T>(pos);
+			pos += sizeof(T);
+			return value;
+		}
+		const QByteArray data;
+		const char* pos;
+		const char* const end;
+	};
 
 	//! Greatest Common Divisor (Euclid's algorithm)
 	//! @param a first number

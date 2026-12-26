@@ -65,8 +65,13 @@ void StelSpeechMgr::init()
 	m_rate  =qBound(-1.0, conf->value("speech/rate",   0.0).toDouble(), 1.0);
 	m_pitch =qBound(-1.0, conf->value("speech/pitch",  0.0).toDouble(), 1.0);
 	m_volume=qBound( 0.0, conf->value("speech/volume", 0.5).toDouble(), 1.0);
+}
 
 #ifdef ENABLE_SPEECH
+void StelSpeechMgr::createEngine()
+{
+	engineCreationTried = true;
+	QSettings *conf=StelApp::getInstance().getSettings();
 	QStringList availableEngines = QTextToSpeech::availableEngines();
 	availableEngines.removeOne("mock"); // remove unhelpful dummy
 	// we are only running when enabled(), i.e. at least the default engine is available.
@@ -99,12 +104,14 @@ void StelSpeechMgr::init()
 		qCWarning(Speech) << "Cannot Initialize Text to Speech";
 		Q_ASSERT(0); // is there a chance to ever come here?
 	}
-#endif
 }
+#endif
 
 bool StelSpeechMgr::enabled() const
 {
 #ifdef ENABLE_SPEECH
+	if (!engineCreationTried)
+		const_cast<StelSpeechMgr*>(this)->createEngine();
 	return (m_speech && m_speech->state()!=QTextToSpeech::State::Error);
 #else
 	return false;
@@ -117,7 +124,8 @@ QTextToSpeech::State StelSpeechMgr::getState() const
 {
 	if (m_speech)
 		return m_speech->state();
-	qCCritical(Speech) << "StelSpeechMgr::getState: no m_speech engine!";
+	if (engineCreationTried) // before first use there is no engine yet, which is fine
+		qCCritical(Speech) << "StelSpeechMgr::getState: no m_speech engine!";
 	return QTextToSpeech::State::Error;
 }
 #endif
@@ -243,8 +251,8 @@ QString StelSpeechMgr::getEngine() const
 {
 	if (m_speech)
 		return m_speech->engine();
-	else
-		return QString();
+	// Not created yet, report the configured one.
+	return StelApp::getInstance().getSettings()->value("speech/engine").toString();
 }
 
 // Re-apply settings and re-configure current/configured language.
