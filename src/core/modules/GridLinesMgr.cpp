@@ -296,7 +296,7 @@ void viewportEdgeIntersectCallback(const Vec3d& screenPos, const Vec3d& directio
 	if (angleDeg>90.f || angleDeg<-90.f)
 	{
 		angleDeg+=180.f;
-		xshift=-(static_cast<float>(d->sPainter->getFontMetrics().boundingRect(text).width()) + xshift*ppx);
+		xshift=-(static_cast<float>(d->sPainter->getTextBoundingRect(text).width()) + xshift*ppx);
 	}
 	// DEBUG INFO ONLY!
 	//text=QString(" <:%1°").arg(QString::number(angleDeg, 'f', 2));
@@ -304,16 +304,16 @@ void viewportEdgeIntersectCallback(const Vec3d& screenPos, const Vec3d& directio
 	//		QString::number(viewportWidth),	QString::number(viewportHeight)));
 	if ((fabs(screenPos[0])<1.) && (angleDeg>0.f )) // LEFT
 	{
-		xshift+=0.5f*tan(angleDeg*M_PI_180f)*d->sPainter->getFontMetrics().boundingRect(text).height();
+		xshift+=0.5f*tan(angleDeg*M_PI_180f)*d->sPainter->getTextBoundingRect(text).height();
 	}
 	else if ((fabs(screenPos[0]-viewportWidth)<1.) && (angleDeg>180.f )) // RIGHT
 	{
-		xshift += 0.5 * tan(angleDeg*M_PI_180f)*d->sPainter->getFontMetrics().boundingRect(text).height();
+		xshift += 0.5 * tan(angleDeg*M_PI_180f)*d->sPainter->getTextBoundingRect(text).height();
 	}
 	else if ((fabs(screenPos[1]-viewportHeight)<1.) && fabs(angleDeg)>5.f) // TOP
 	{
 		const float sign = angleDeg<-90.f ? 0.5f : -0.5f;
-		xshift += sign * (1./tan(angleDeg*M_PI_180f))*d->sPainter->getFontMetrics().boundingRect(text).height();
+		xshift += sign * (1./tan(angleDeg*M_PI_180f))*d->sPainter->getTextBoundingRect(text).height();
 	}
 	// It seems bottom edge is always OK!
 
@@ -1029,7 +1029,7 @@ void SkyLine::draw(StelPainter &sPainter, const float oldLineWidth) const
 							double dy=screenPosTgtL[1]-screenPosTgt[1];
 							float textAngle=static_cast<float>(atan2(dy,dx));
 
-							const float shiftx = -5.f - static_cast<float>(sPainter.getFontMetrics().boundingRect(label).width());
+							const float shiftx = -5.f - static_cast<float>(sPainter.getTextBoundingRect(label).width());
 							const float shifty = - static_cast<float>(sPainter.getFontMetrics().height()) / 4.f;
 							sPainter.drawText(ptTgt, label, textAngle*M_180_PIf, shiftx, shifty, true);
 						}
@@ -1207,7 +1207,7 @@ void SkyLine::draw(StelPainter &sPainter, const float oldLineWidth) const
 					double dy=screenPosTgtL[1]-screenPosTgt[1];
 					float textAngle=static_cast<float>(atan2(dy,dx))+extraTextAngle;
 					// Gravity labels look outright terrible here! Disable them.
-					float shiftx = - static_cast<float>(sPainter.getFontMetrics().boundingRect(label).width()) * 0.5f;
+					float shiftx = - static_cast<float>(sPainter.getTextBoundingRect(label).width()) * 0.5f;
 					sPainter.drawText(end10, label, textAngle*M_180_PIf, shiftx, shifty, true);
 				}
 			}
@@ -1261,7 +1261,7 @@ void SkyLine::draw(StelPainter &sPainter, const float oldLineWidth) const
 						int value=i;
 						float extraTextAngle=0.f;
 						// shiftx/y is OK for equator, horizon, ecliptic.
-						float shiftx = - static_cast<float>(sPainter.getFontMetrics().boundingRect(QString("%1°").arg(value)).width()) * 0.5f;
+						float shiftx = - static_cast<float>(sPainter.getTextBoundingRect(QString("%1°").arg(value)).width()) * 0.5f;
 						float shifty = - static_cast<float>(sPainter.getFontMetrics().height());
 						QString unit("°");
 						QString label;
@@ -1295,19 +1295,19 @@ void SkyLine::draw(StelPainter &sPainter, const float oldLineWidth) const
 								{
 									value=-i;
 									extraTextAngle = (line_type==COLURE_1 && southernHemi) ? 0.f : 180.f;
-									shiftx = (line_type==COLURE_1 && southernHemi) ? 3.f : - static_cast<float>(sPainter.getFontMetrics().boundingRect(QString("%1°").arg(value)).width()) - 3.f;
+									shiftx = (line_type==COLURE_1 && southernHemi) ? 3.f : - static_cast<float>(sPainter.getTextBoundingRect(QString("%1°").arg(value)).width()) - 3.f;
 								}
 								else if (i>270) // Zenith..South | CNP..ARI0
 								{
 									value=360-i;
 									extraTextAngle = (line_type==COLURE_1 && southernHemi) ? 0.f : 180.f;
-									shiftx = (line_type==COLURE_1 && southernHemi) ? 3.f : - static_cast<float>(sPainter.getFontMetrics().boundingRect(QString("%1°").arg(value)).width()) - 3.f;
+									shiftx = (line_type==COLURE_1 && southernHemi) ? 3.f : - static_cast<float>(sPainter.getTextBoundingRect(QString("%1°").arg(value)).width()) - 3.f;
 								}
 								else // Nadir..North..Zenith | CSP..Equator:12h..CNP
 								{
 									value=i-180;
 									extraTextAngle = (line_type==COLURE_1 && southernHemi) ? 180.f : 0.f;
-									shiftx = (line_type==COLURE_1 && southernHemi) ? - static_cast<float>(sPainter.getFontMetrics().boundingRect(QString("%1°").arg(value)).width()) - 3.f : 3.f;
+									shiftx = (line_type==COLURE_1 && southernHemi) ? - static_cast<float>(sPainter.getTextBoundingRect(QString("%1°").arg(value)).width()) - 3.f : 3.f;
 								}
 								break;
 							case PRIME_VERTICAL:
@@ -1317,19 +1317,19 @@ void SkyLine::draw(StelPainter &sPainter, const float oldLineWidth) const
 								{
 									value=i;
 									extraTextAngle = (line_type==COLURE_2 && southernHemi) ? 0.f : 180.f;
-									shiftx = (line_type==COLURE_2 && southernHemi) ? 3.f : - static_cast<float>(sPainter.getFontMetrics().boundingRect(QString("%1°").arg(value)).width()) - 3.f;
+									shiftx = (line_type==COLURE_2 && southernHemi) ? 3.f : - static_cast<float>(sPainter.getTextBoundingRect(QString("%1°").arg(value)).width()) - 3.f;
 								}
 								else if (i<270) // Zenith..West..Nadir | CNP..WinterSolstice..CSP
 								{
 									value=180-i;
 									extraTextAngle = (line_type==COLURE_2 && southernHemi) ? 180.f : 0.f;
-									shiftx = (line_type==COLURE_2 && southernHemi) ? - static_cast<float>(sPainter.getFontMetrics().boundingRect(QString("%1°").arg(value)).width()) - 3.f : 3.f;
+									shiftx = (line_type==COLURE_2 && southernHemi) ? - static_cast<float>(sPainter.getTextBoundingRect(QString("%1°").arg(value)).width()) - 3.f : 3.f;
 								}
 								else // Nadir..East | CSP..Equator:6h
 								{
 									value=i-360;
 									extraTextAngle = (line_type==COLURE_2 && southernHemi) ? 0.f : 180.f;
-									shiftx = (line_type==COLURE_2 && southernHemi) ? 3.f : - static_cast<float>(sPainter.getFontMetrics().boundingRect(QString("%1°").arg(value)).width()) - 3.f;
+									shiftx = (line_type==COLURE_2 && southernHemi) ? 3.f : - static_cast<float>(sPainter.getTextBoundingRect(QString("%1°").arg(value)).width()) - 3.f;
 								}
 								break;
 							case CURRENT_VERTICAL:
@@ -1340,7 +1340,7 @@ void SkyLine::draw(StelPainter &sPainter, const float oldLineWidth) const
 							case LONGITUDE:
 								value=( i<180 ? 90-i : i-270 );
 								shifty = - static_cast<float>(sPainter.getFontMetrics().height()) * 0.25f;
-								shiftx = ((i<180) ^ southernHemi) ? 3.f : -static_cast<float>(sPainter.getFontMetrics().boundingRect(QString("%1°").arg(value)).width()) - 3.f;
+								shiftx = ((i<180) ^ southernHemi) ? 3.f : -static_cast<float>(sPainter.getTextBoundingRect(QString("%1°").arg(value)).width()) - 3.f;
 								extraTextAngle = ((i<180) ^ southernHemi) ? 0.f : 180.f;
 								break;
 							case GALACTICEQUATOR:

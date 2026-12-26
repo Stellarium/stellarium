@@ -444,7 +444,7 @@ void Constellation::drawName(const Vec3d &xyName, StelPainter& sPainter) const
 	{
 		QString name = getScreenLabel();
 		sPainter.setColor(labelColor, nameFader.getInterstate());
-		sPainter.drawText(static_cast<float>(xyName[0]), static_cast<float>(xyName[1]), name, 0., -sPainter.getFontMetrics().boundingRect(name).width()/2, 0, false);
+		sPainter.drawText(static_cast<float>(xyName[0]), static_cast<float>(xyName[1]), name, 0., -sPainter.getTextBoundingRect(name).width()/2, 0, false);
 	}
 }
 

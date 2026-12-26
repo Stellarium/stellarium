@@ -306,9 +306,9 @@ bool SkyLabel::draw(StelCore* core, StelPainter& sPainter)
 	double jxOffset(0.);
 	double jyOffset(0.); 
 	if (hJustify == 'r')
-		jxOffset = sPainter.getFontMetrics().boundingRect(labelText).width();
+		jxOffset = sPainter.getTextBoundingRect(labelText).width();
 	else if (hJustify == 'c')
-		jxOffset = sPainter.getFontMetrics().boundingRect(labelText).width() / 2.;
+		jxOffset = sPainter.getTextBoundingRect(labelText).width() / 2.;
 
 	if (vJustify == 't')
 		jyOffset = sPainter.getFontMetrics().height();
@@ -440,9 +440,9 @@ bool EquatorialLabel::draw(StelCore *core, StelPainter& sPainter)
 	double jxOffset(0.);
 	double jyOffset(0.);
 	if (hJustify == 'r')
-		jxOffset = sPainter.getFontMetrics().boundingRect(labelText).width();
+		jxOffset = sPainter.getTextBoundingRect(labelText).width();
 	else if (hJustify == 'c')
-		jxOffset = sPainter.getFontMetrics().boundingRect(labelText).width() / 2.;
+		jxOffset = sPainter.getTextBoundingRect(labelText).width() / 2.;
 
 	if (vJustify == 't')
 		jyOffset = sPainter.getFontMetrics().height();
