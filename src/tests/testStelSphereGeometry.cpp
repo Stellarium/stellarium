@@ -163,6 +163,60 @@ void TestStelSphericalGeometry::benchmarkSphericalCap()
 	}
 }
 
+void TestStelSphericalGeometry::testPolygonBoundingCap()
+{
+	// The ground below a horizon line at an altitude of 2 degrees is larger than a hemisphere.
+	QVector<Vec3d> horizon;
+	for (int azimuth=350; azimuth>=0; azimuth-=10)
+	{
+		Vec3d v;
+		StelUtils::spheToRect(azimuth*M_PI_180, 2.*M_PI_180, v);
+		horizon << v;
+	}
+	const SphericalRegionP ground = AllSkySphericalRegion().getSubtraction(SphericalPolygon(horizon));
+	const Vec3d zenith(0., 0., 1.), nadir(0., 0., -1.);
+	QVERIFY(ground->contains(nadir));
+	QVERIFY(!ground->contains(zenith));
+	const SphericalCap cap = ground->getBoundingCap();
+	QVERIFY(cap.contains(nadir));
+	QVERIFY(!cap.contains(zenith));
+	for (const auto& v : ground->getFillVertexArray().vertex)
+		QVERIFY(cap.contains(v));
+
+	// Simulate the outline-based cap stored by older versions while keeping the fill intact.
+	QByteArray bytes;
+	QDataStream out(&bytes, QIODevice::WriteOnly);
+	out << ground->getOctahedronPolygon();
+	QCOMPARE(out.status(), QDataStream::Ok);
+	QByteArray legacyCapBytes;
+	QDataStream legacyCap(&legacyCapBytes, QIODevice::WriteOnly);
+	legacyCap << zenith << std::sin(2.*M_PI_180);
+	QCOMPARE(legacyCap.status(), QDataStream::Ok);
+	bytes.replace(bytes.size() - legacyCapBytes.size(), legacyCapBytes.size(), legacyCapBytes);
+
+	OctahedronPolygon loaded;
+	QDataStream in(bytes);
+	in >> loaded;
+	QCOMPARE(in.status(), QDataStream::Ok);
+	QVERIFY(in.atEnd());
+	QCOMPARE(loaded.getArea(), ground->getArea());
+	QVERIFY(SphericalPolygon(loaded).getBoundingCap().contains(nadir));
+	QVERIFY(loaded.contains(loaded));
+
+	// A polygon contains itself, whatever its bounding cap is.
+	for (int lon=0; lon<360; lon+=15)
+	{
+		QVector<Vec3d> corners(4);
+		StelUtils::spheToRect(lon*M_PI_180, 10.*M_PI_180, corners[0]);
+		StelUtils::spheToRect(lon*M_PI_180, 40.*M_PI_180, corners[1]);
+		StelUtils::spheToRect((lon+30)*M_PI_180, 40.*M_PI_180, corners[2]);
+		StelUtils::spheToRect((lon+30)*M_PI_180, 10.*M_PI_180, corners[3]);
+		const SphericalPolygon box(corners);
+		QVERIFY(box.getArea() > 0.);
+		QVERIFY(box.contains(box));
+	}
+}
+
 void TestStelSphericalGeometry::testConsistency()
 {
 	QCOMPARE(bigSquare.getArea(), bigSquareConvex.getArea());
