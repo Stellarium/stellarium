@@ -295,6 +295,7 @@ IF(ENABLE_SCRIPTING)
           scripting/V3d.hpp
           scripting/StelScriptMgr.cpp
           scripting/StelScriptMgr.hpp
+          scripting/StelScriptWait.hpp
           scripting/ScreenImageMgr.hpp
           scripting/ScreenImageMgr.cpp
           scripting/StelMainScriptAPI.cpp
@@ -800,6 +801,14 @@ IF(ENABLE_TESTING)
      # Custom target used to build all tests at once
      ADD_CUSTOM_TARGET(buildTests)
      SET_TARGET_PROPERTIES(buildTests PROPERTIES FOLDER "src/tests")
+
+     IF(ENABLE_SCRIPTING)
+          ADD_EXECUTABLE(testStelScriptWait tests/testStelScriptWait.cpp)
+          TARGET_LINK_LIBRARIES(testStelScriptWait ${TESTS_LIBRARIES})
+          ADD_DEPENDENCIES(buildTests testStelScriptWait)
+          ADD_TEST(testStelScriptWait testStelScriptWait)
+          SET_TARGET_PROPERTIES(testStelScriptWait PROPERTIES FOLDER "src/tests")
+     ENDIF()
 
      SET(tests_testDates_SRCS
           tests/testDates.hpp

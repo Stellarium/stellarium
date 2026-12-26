@@ -69,7 +69,6 @@
 #include <QSet>
 #include <QStringList>
 #include <QTemporaryFile>
-#include <QTimer>
 #include <QEventLoop>
 #include <LabelMgr.hpp>
 
@@ -789,7 +788,12 @@ void StelMainScriptAPI::setScriptRate(double r)
 void StelMainScriptAPI::pauseScript()
 {
 #ifdef ENABLE_SCRIPT_QML
-	qCWarning(Scripting) << "NOTE: pauseScript() is no longer supported. Ignoring.";
+	StelScriptMgr& scriptMgr = StelApp::getInstance().getScriptMgr();
+	// Resume ends the wait with code 0. On Stop, stopScript() first exits
+	// the nested loop with code 1. Call it again to interrupt the script
+	// before it executes the next statement (see StelScriptMgr::stopScript).
+	if (scriptMgr.getWaitEventLoop()->execPaused() != 0)
+		scriptMgr.stopScript();
 #else
 	return StelApp::getInstance().getScriptMgr().pauseScript();
 #endif
@@ -983,10 +987,8 @@ double StelMainScriptAPI::jdFromDateString(const QString& dt, const QString& spe
 void StelMainScriptAPI::wait(double t)
 {
 	StelScriptMgr* scriptMgr = &StelApp::getInstance().getScriptMgr();
-	QCoreApplication::processEvents();
-	QEventLoop* loop = scriptMgr->getWaitEventLoop();
-	QTimer::singleShot(qRound(1000*t), loop, &QEventLoop::quit);
-	if( loop->exec() != 0 )
+	// Start the timer before dispatching a Pause queued while the script was busy.
+	if (scriptMgr->getWaitEventLoop()->execTimed(qRound(1000*t)) != 0)
 	{
 		emit requestExit(); // causes a call of stopScript
 	}
@@ -1008,9 +1010,7 @@ void StelMainScriptAPI::waitFor(const QString& dt, const QString& spec)
 		return;
 	}
 	StelScriptMgr* scriptMgr = &StelApp::getInstance().getScriptMgr();
-	QEventLoop* loop = scriptMgr->getWaitEventLoop();
-	QTimer::singleShot(interval, loop, &QEventLoop::quit);
-	if( loop->exec() != 0 )
+	if (scriptMgr->getWaitEventLoop()->execTimed(interval) != 0)
 	{
 		emit requestExit(); // causes a call of stopScript
 	}
