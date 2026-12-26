@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: stellarium-remotecontrol\n"
 "Report-Msgid-Bugs-To: stellarium@googlegroups.com\n"
-"POT-Creation-Date: 2026-12-11 21:46+0700\n"
+"POT-Creation-Date: 2026-12-23 18:54+0700\n"
 "PO-Revision-Date: 2022-10-05 14:25+0000\n"
 "Last-Translator: Gediminas Tauras, 2026\n"
 "Language-Team: Lithuanian (https://app.transifex.com/stellarium/teams/80998/lt/)\n"
@@ -119,7 +119,7 @@ msgstr "Nepavyko išgauti prašomos koordinatės iš pasirinkto objekto."
 
 #: plugins/RemoteControl/webroot/js/plugins/scenery3d.js:22
 #: plugins/RemoteControl/webroot/js/ui/scripts.js:242 index.html:1767
-#: index.html:2786 tablet7in.html:2415 tablet7in.html:2484
+#: index.html:2786 tablet7in.html:2660 tablet7in.html:2856
 msgid "-none-"
 msgstr "-nėra-"
 
@@ -132,7 +132,7 @@ msgid "Could not retrieve Scenery3d list"
 msgstr "Nepavyko gauti Scenery3d sąrašo"
 
 #: plugins/RemoteControl/webroot/js/ui/actions.js:170 index.html:1746
-#: tablet7in.html:2007
+#: tablet7in.html:1809
 msgid "Search actions..."
 msgstr "Paieškos veiksmai..."
 
@@ -160,13 +160,13 @@ msgid "No action"
 msgstr "Veiksmo nėra"
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:710
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2064
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2071
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2091
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2298
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2405
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2406
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2407
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2077
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2084
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2104
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2311
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2418
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2419
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2420
 msgid "No controller connected"
 msgstr "Valdiklis neprijungtas"
 
@@ -183,7 +183,7 @@ msgid "Warning: This profile was created for a different controller type."
 msgstr "Įspėjimas: šis profilis sukurtas kitokio tipo valdikliui."
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1251 index.html:4241
-#: tablet7in.html:2577
+#: tablet7in.html:4288
 msgid "centered"
 msgstr "centruota"
 
@@ -232,7 +232,7 @@ msgid "slow"
 msgstr "lėtai"
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1578 index.html:4202
-#: tablet7in.html:2538
+#: tablet7in.html:4249
 msgid "No devices connected"
 msgstr "Prijungtų įrenginių nėra"
 
@@ -244,180 +244,180 @@ msgstr "Prijunkite valdiklį, kad pritaikytumėte mygtukus"
 msgid "Button %1 mapped to %2"
 msgstr "Mygtukas %1 priskirtas %2"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1878
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1891
 msgid "Please connect a controller first"
 msgstr "Pirmiausia prijunkite valdiklį"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1892
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1905
 msgid "Calibrating..."
 msgstr "Kalibruojama..."
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1893
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1906
 msgid "Move both joysticks in circles, then press any button to finish"
 msgstr ""
 "Sukite abi vairasvirtis ratu, tada paspauskite bet kurį mygtuką, kad "
 "užbaigtumėte"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1942
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1948
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1974 index.html:4280
-#: tablet7in.html:2616
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1955
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1961
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1987 index.html:4280
+#: tablet7in.html:4327
 msgid "Calibrate"
 msgstr "Kalibruoti"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1975
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1988
 msgid "Calibration complete! "
 msgstr "Kalibravimas baigtas! "
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1975
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1988
 msgid " samples collected."
 msgstr " mėginiai surinkti."
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1985
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1998
 msgid "Calibrating... Collected %1 samples"
 msgstr "Kalibruojama... Gauta %1 mėginių"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1987
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2000
 msgid "Move joysticks in circles, press any button to finish"
 msgstr ""
 "Sukite vairasvirtis ratu, tada paspauskite bet kurį mygtuką, kad "
 "užbaigtumėte"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1993
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2006
 msgid "Left X offset:"
 msgstr "Kairysis X poslinkis:"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1994
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2007
 msgid "Left Y offset:"
 msgstr "Kairysis Y poslinkis:"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1995
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2008
 msgid "Right X offset:"
 msgstr "Dešinysis X poslinkis:"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1996
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2009
 msgid "Right Y offset:"
 msgstr "Dešinysis Y poslinkis:"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2000
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2013
 msgid "Not calibrated"
 msgstr "Nekalibruota"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2013
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2026
 msgid "Calibration reset for "
 msgstr "Kalibravimo nustatymas iš naujo įrenginiui "
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2062
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2075
 msgid "Button mappings reset to defaults for "
 msgstr "Mygtukų priskyrimai atkurti į numatytuosius įrenginiui "
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2085
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2098
 msgid "Profile exported: "
 msgstr "Profilis eksportuotas:"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2102
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2115
 msgid "Profile imported successfully for "
 msgstr "Profilis sėkmingai importuotas įrenginiui "
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2104
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2117
 msgid "Failed to import profile"
 msgstr "Nepavyko importuoti profilio"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2108
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2121
 msgid "Invalid profile file"
 msgstr "Netinkamas profilio failas"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2182
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2276
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2195
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2289
 msgid "Vibration feedback enabled"
 msgstr "Vibracijos grįžtamasis ryšys įjungtas"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2182
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2276
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2195
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2289
 msgid "Vibration feedback disabled"
 msgstr "Vibracijos grįžtamasis ryšys išjungtas"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2296
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2309
 msgid "Button mappings saved for "
 msgstr "Mygtukų susiejimai išsaugoti įrenginiui"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2320
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2333
 msgid "Scanning..."
 msgstr "Skanuojama..."
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2350
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2355
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2363
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2368
 msgid "Found "
 msgstr "Rasta"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2350
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2355
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2363
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2368
 msgid " controller(s)"
 msgstr "valdiklis(iai)"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2357
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2370
 msgid "No controllers found. Please connect a controller and try again."
 msgstr "Valdiklių nerasta. Prijunkite valdiklį ir bandykite dar kartą."
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2413
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2414
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2415
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2426
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2427
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2428
 msgid "Controller data not available"
 msgstr "Duomenų apie valdiklį nėra"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2433
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2446
 msgid "No button data available"
 msgstr "Duomenų apie mygtuką nėra"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2469
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2482
 msgid "No axis data available"
 msgstr "Nėra ašies duomenų"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2475
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2488
 msgid "Left X"
 msgstr "Kairė X"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2476
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2489
 msgid "Left Y"
 msgstr "Kairė Y"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2477
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2490
 msgid "Right X"
 msgstr "Dešinė X"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2478
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2491
 msgid "Right Y"
 msgstr "Dešinė Y"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2479
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2492
 msgid "L2 Trigger"
 msgstr "L2 Trigeris"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2480
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2493
 msgid "R2 Trigger"
 msgstr "R2 Trigeris"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2519
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2532
 msgid "Device Name"
 msgstr "Įrenginio pavadinimas"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2520
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2533
 msgid "Vendor/Product ID"
 msgstr "Pardavėjo / Gaminio ID"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2521
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2534
 msgid "Button Count"
 msgstr "Mygtukų kiekis"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2522
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2535
 msgid "Axis Count"
 msgstr "Ašių kiekis"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2523
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2536
 msgid "Operating System"
 msgstr "Operacinė sistema"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2524
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2537
 msgid "Browser"
 msgstr "Naršyklė"
 
@@ -486,189 +486,181 @@ msgid "Switch to"
 msgstr "Perjungti į"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:264
-#: tablet7in.html:1009
 msgid "Show only objects currently above horizon"
 msgstr "Rodyti tik tuos objektus, kurie šiuo metu yra virš horizonto"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:265
 #: index.html:4458 index.html:4526 index.html:4568 index.html:4610
-#: index.html:4884 tablet7in.html:896 tablet7in.html:935 tablet7in.html:967
-#: tablet7in.html:1010
+#: index.html:4884 tablet7in.html:4505 tablet7in.html:4573 tablet7in.html:4615
+#: tablet7in.html:4657 tablet7in.html:4931
 msgid "Visible above horizon only"
 msgstr "Matomi tik esantys virš horizonto"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:276
 msgid "Time until next automatic refresh"
-msgstr ""
+msgstr "Laikas iki kito automatinio atnaujinimo"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:282
 msgid "Visible items / total items"
-msgstr ""
+msgstr "Rodomi elementai / visi elementai"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:291
 msgid "Refresh visibility:"
-msgstr ""
+msgstr "Atnaujinti matomumą:"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:296
 msgid "Refresh every 60 seconds (balanced)"
-msgstr ""
+msgstr "Atnaujinti kas 60 sekundžių (subalansuota)"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:305
 msgid "Refresh every 180 seconds (less server load)"
-msgstr ""
+msgstr "Atnaujinti kas 180 sekundžių (mažesnė serverio apkrova)"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:314
 msgid "Refresh every 7 minutes (minimal server load)"
-msgstr ""
+msgstr "Atnaujinti kas 7 minutes (mažiausia serverio apkrova)"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:323
 msgid "Refresh manually only — click the Refresh button"
-msgstr ""
+msgstr "Atnaujinti tik rankiniu būdu — spustelėkite mygtuką „Atnaujinti“"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:327
 msgid "Manual"
-msgstr ""
+msgstr "Rankinis"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:334
 msgid "Refresh visibility data now"
-msgstr ""
+msgstr "Atnaujinti matomumo duomenis dabar"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:357
 msgid "Location:"
-msgstr ""
+msgstr "Vieta:"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:362
 msgid "Time:"
 msgstr "Laikas:"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:387
-#: tablet7in.html:902
 msgid "Navigate to constellation without isolation"
-msgstr ""
+msgstr "Pereiti į žvaigždyną be izoliacijos"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:388
-#: index.html:4481 tablet7in.html:903
+#: index.html:4481 tablet7in.html:4528
 msgid "Navigate without Isolation"
-msgstr ""
+msgstr "Perėjimas be izoliacijos"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:404
-#: tablet7in.html:914 tablet7in.html:1015
 msgid "Show names as:"
-msgstr ""
+msgstr "Rodyti pavadinimus kaip:"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:406
-#: index.html:4632 tablet7in.html:916 tablet7in.html:1017
+#: index.html:4632 tablet7in.html:4679
 msgid "Default"
 msgstr "Numatytasis"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:409
-#: index.html:4633 tablet7in.html:1018
+#: index.html:4633 tablet7in.html:4680
 msgid "Cultural Names"
-msgstr ""
+msgstr "Kultūriniai pavadinimai"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:412
-#: index.html:4634 tablet7in.html:917 tablet7in.html:1019
+#: index.html:4634 tablet7in.html:4681
 msgid "Translated Names"
-msgstr ""
+msgstr "Išversti pavadinimai"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:455
-#: tablet7in.html:990
 msgid "Sort by:"
-msgstr ""
+msgstr "Rūšiuoti pagal:"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:480
-#: tablet7in.html:1000
 msgid "Order:"
-msgstr ""
+msgstr "Seka:"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:482
-#: tablet7in.html:1002
 msgid "Ascending"
-msgstr ""
+msgstr "Didėjančiai"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:483
-#: tablet7in.html:1003
 msgid "Descending"
-msgstr ""
+msgstr "Mažėjančiai"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:510
 msgid "Star Type:"
-msgstr ""
+msgstr "Žvaigždės tipas:"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:512
 msgid "All"
-msgstr ""
+msgstr "Visos"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:513
 msgid "Regular Stars"
-msgstr ""
+msgstr "Įprastos žvaigždės"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:514
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2869
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2886
 msgid "Double Stars"
-msgstr ""
+msgstr "Dvigubos žvaigždės"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:515
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2873
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2890
 msgid "Variable Stars"
-msgstr ""
+msgstr "Kintamosios žvaigždės"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:535
-#: tablet7in.html:908 tablet7in.html:940 tablet7in.html:972
-#: tablet7in.html:1030
 msgid "Navigation FOV:"
-msgstr ""
+msgstr "Navigacijos matymo laukas:"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:541
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1879
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1890
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2249
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2260
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2523
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2534
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2744
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2755
-#: index.html:2266 index.html:2272 tablet7in.html:910 tablet7in.html:942
-#: tablet7in.html:974 tablet7in.html:1032
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2266
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2277
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2540
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2551
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2761
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2772
+#: index.html:2266 index.html:2272 tablet7in.html:2303 tablet7in.html:2309
 msgid "deg"
-msgstr ""
+msgstr "lpsn"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:559
 msgid "Enable to select custom array for tour generation"
-msgstr ""
+msgstr "Leisti pasirinkti pasirinktinį masyvą turo kūrimui"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:560
 #: index.html:2226 index.html:4719 index.html:4766 index.html:4795
+#: tablet7in.html:2263 tablet7in.html:4766 tablet7in.html:4813
+#: tablet7in.html:4842
 msgid "Multi-Select"
-msgstr ""
+msgstr "Daugialypė atranka"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:561
 msgid "Pick multiple"
-msgstr ""
+msgstr "Pasirinkite kelis"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:564
-#: index.html:2230 index.html:4138
+#: index.html:2230 index.html:4138 tablet7in.html:2267 tablet7in.html:4184
 msgid "selected"
-msgstr ""
+msgstr "pasirinkta"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:582
 msgid "How to use the controls"
-msgstr ""
+msgstr "Kaip naudotis valdymo elementais"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:584
 msgid "Controls Help"
-msgstr ""
+msgstr "Pagalba dėl valdymo elementų"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:1008
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:1053
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-render.js:554
 msgid "Close"
-msgstr ""
+msgstr "Arti"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:1011
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:1056
 msgid "Got it"
-msgstr ""
+msgstr "Gauti"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-render.js:204
 msgid "No sky cultures available"
@@ -681,25 +673,25 @@ msgstr "Šioje kultūroje nėra žinomų žvaigždžių pavadinimų"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-render.js:406
 msgid "objects"
-msgstr ""
+msgstr "objektai"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-render.js:489
-#: index.html:836 tablet7in.html:1056
+#: index.html:836 tablet7in.html:900
 msgid "No artwork available for this culture"
-msgstr ""
+msgstr "Šiai kultūrai nėra jokių vaizdų"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-render.js:516
 msgid "Image not found"
-msgstr ""
+msgstr "Vaizdas nerastas"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-render.js:518
-#: index.html:2629
+#: index.html:2629 tablet7in.html:2704
 msgid "Zoom in"
-msgstr ""
+msgstr "Didinti"
 
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-tours.js:2365
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-tours.js:2374
 msgid "How to use this section"
-msgstr ""
+msgstr "Kaip naudotis šiuo skyriumi"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:251
 msgid "Error loading sky cultures"
@@ -727,15 +719,15 @@ msgstr "Įkeliami žvaigždžių pavadinimai..."
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:364
 msgid "Loading artwork..."
-msgstr ""
+msgstr "Kraunami vaizdai..."
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1145
 msgid "Refreshing visibility..."
-msgstr ""
+msgstr "Atnaujinamas matomumas..."
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1202
 msgid "Error loading data"
-msgstr ""
+msgstr "Klaida įkeliant duomenis"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1275
 msgid "No constellations available for this culture"
@@ -755,370 +747,376 @@ msgstr "Šioje kultūroje nėra mėnulio dvarų"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1746
 msgid "Generate Constellations Tour Script"
-msgstr ""
+msgstr "Sukurti žvaigždynų turo scenarijų"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1747
 msgid "Generates script with embedded constellation name array"
-msgstr ""
+msgstr "Sukuria skriptą su įterptu žvaigždynų pavadinimų masyvu"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1753
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2217
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2234
 msgid "Generate Asterisms Tour Script"
-msgstr ""
+msgstr "Sukurti asterizmų turo scenarijų"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1754
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2216
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2233
 msgid "Generates script with embedded asterism name array"
-msgstr ""
+msgstr "Sukuria skriptą su įterptu asterizmų pavadinimų masyvu"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1760
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2497
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2514
 msgid "Generate Lunar Mansions Tour Script"
-msgstr ""
+msgstr "Sukurti Mėnulio dvarų turo scenarijų"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1761
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2496
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2513
 msgid "Generates script with embedded lunar mansion name array"
-msgstr ""
+msgstr "Sukuria skriptą su įterptu mėnulio dvarų pavadinimų masyvu"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1767
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2712
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2729
 msgid "Generate Stars Tour Script"
-msgstr ""
+msgstr "Sukurti žvaigždžių turo scenarijų"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1768
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2711
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2728
 msgid "Generates script with embedded star/object array"
-msgstr ""
+msgstr "Sukuria skriptą su įterptu žvaigždžių/objektų masyvu"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1790
 msgid "No data available for this tour"
-msgstr ""
+msgstr "Šiam turui duomenų nėra"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1794
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2168
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2451
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2664
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2923
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2146
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2185
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2468
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2681
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2940
 msgid "Error generating tour script"
-msgstr ""
+msgstr "Klaida kuriant turo scenarijų"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1822
-#: index.html:4697
+#: index.html:4697 tablet7in.html:4744
 msgid "Constellations Tour Generator"
-msgstr ""
+msgstr "Žvaigždynų turo generatorius"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1824
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2199
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2479
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2694
-#: index.html:2546
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2216
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2496
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2711
+#: index.html:2546 tablet7in.html:2583
 msgid "Tour Generator Help"
-msgstr ""
+msgstr "Turų generatoriaus pagalba"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1841
 msgid ""
 "Uses ConstellationMgr.getConstellationsEnglishNames() - works with any "
 "culture"
 msgstr ""
+"Naudoja „ConstellationMgr.getConstellationsEnglishNames()“ – veikia bet "
+"kurioje kultūroje"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1842
 msgid "Generate Dynamic Constellations Tour Script"
-msgstr ""
+msgstr "Sukurti dinaminį žvaigždynų turo scenarijų"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1846
 msgid ""
 "Embeds constellation names as a static array - portable and self-contained"
 msgstr ""
+"Integruoja žvaigždynų pavadinimus kaip statinį masyvą – nešiojamą ir "
+"savarankišką"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1847
 msgid "Generate Static Array Constellations Tour Script"
-msgstr ""
+msgstr "Generuoti statinių masyvų žvaigždynų turo scenarijų"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1852
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2222
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2717
-#: index.html:2309
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2239
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2734
+#: index.html:2309 tablet7in.html:2346
 msgid "Use save_state.inc"
-msgstr ""
+msgstr "Naudoti save_state.inc"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1868
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2238
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2512
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2733
-#: index.html:2260 index.html:2468
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2255
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2529
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2750
+#: index.html:2260 index.html:2468 tablet7in.html:2297 tablet7in.html:2505
 msgid "sec"
-msgstr ""
+msgstr "sek"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1872
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2242
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2516
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2737
-#: index.html:2264
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2259
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2533
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2754
+#: index.html:2264 tablet7in.html:2301
 msgid "Zoom FOV:"
-msgstr ""
+msgstr "Didinti RL:"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1883
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2253
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2527
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2748
-#: index.html:2270
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2270
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2544
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2765
+#: index.html:2270 tablet7in.html:2307
 msgid "Overview FOV:"
-msgstr ""
+msgstr "RL Apžvalga:"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1899
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2269
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2286
 msgid "Isolate Selected"
-msgstr ""
+msgstr "Atskirti pasirinktą"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1905
 msgid "Select Last Only"
-msgstr ""
+msgstr "Pasirinkti tik paskutinį"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1912
 msgid "ARTWORK"
-msgstr ""
+msgstr "ARTWORK"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1916
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1946
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2029
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2069
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2280
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2326
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2374
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2297
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2343
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2391
 msgid "Show"
-msgstr ""
+msgstr "Rodyti"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1919
 msgid "Intensity:"
-msgstr ""
+msgstr "Intensyvumas:"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1923
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1957
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1993
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2040
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2080
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2291
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2337
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2385
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2308
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2354
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2402
 msgid "Fade:"
-msgstr ""
+msgstr "Išblukimas:"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1942
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2276
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2293
 msgid "LINES"
-msgstr ""
+msgstr "LINES"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1949
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2032
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2072
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2283
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2300
 msgid "Thick:"
-msgstr ""
+msgstr "Storis:"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1966
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2300
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2583
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2317
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2600
 msgid "Lines Color"
-msgstr ""
+msgstr "Linijų spalva"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1982
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2322
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2339
 msgid "LABELS"
-msgstr ""
+msgstr "LABELS"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1985
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2329
-#: index.html:2380
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2346
+#: index.html:2380 tablet7in.html:2417
 msgid "Size:"
-msgstr ""
+msgstr "Dydis:"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2002
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2346
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2363
 msgid "Labels Color"
-msgstr ""
+msgstr "Etikečių spalva"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2025
 msgid "BOUNDARIES"
-msgstr ""
+msgstr "BOUNDARIES"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2049
 msgid "Boundaries Color"
-msgstr ""
+msgstr "Ribų spalva"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2065
 msgid "HULLS (Areas)"
-msgstr ""
+msgstr "HULLS (Areas)"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2089
 msgid "Hulls Color"
-msgstr ""
+msgstr "Kūno spalva"
 
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2129
-msgid "Error generating dynamic script"
-msgstr ""
-
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2197
-#: index.html:4755
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2214
+#: index.html:4755 tablet7in.html:4802
 msgid "Asterisms Tour Generator"
-msgstr ""
+msgstr "Asterizmų turų generatorius"
 
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2370
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2387
 msgid "RAY HELPERS"
-msgstr ""
-
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2377
-msgid "Ray Thick:"
-msgstr ""
+msgstr "RAY HELPERS"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2394
+msgid "Ray Thick:"
+msgstr "Spindulių storis:"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2411
 msgid "Ray Helpers Color"
-msgstr ""
+msgstr "Spindulių pagalbininkų spalva"
 
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2477
-#: index.html:4784
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2494
+#: index.html:4784 tablet7in.html:4831
 msgid "Lunar Mansions Tour Generator"
-msgstr ""
+msgstr "Mėnulio dvarų turų generatorius"
 
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2540
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2557
 msgid "SCREEN LABELS"
-msgstr ""
+msgstr "SCREEN LABELS"
 
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2544
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2561
 msgid "Show on Screen"
-msgstr ""
+msgstr "Rodyti ekrane"
 
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2547
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2845
-#: index.html:2276
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2564
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2862
+#: index.html:2276 tablet7in.html:2313
 msgid "Font Size:"
-msgstr ""
+msgstr "Šrifto dydis:"
 
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2554
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2580
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2852
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2571
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2597
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2869
 msgid "px"
-msgstr ""
+msgstr "tšk."
 
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2566
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2583
 msgid "LUNAR SYSTEM LINES"
-msgstr ""
+msgstr "LUNAR SYSTEM LINES"
 
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2570
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2587
 msgid "Show Lines"
-msgstr ""
+msgstr "Rodyti linijas"
 
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2605
-#: index.html:4790
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2622
+#: index.html:4790 tablet7in.html:4837
 msgid "About Lunar Mansions"
-msgstr ""
+msgstr "Apie mėnulio dvarus"
 
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2607
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2624
 msgid ""
 "Lunar mansions (also called lunar stations or lunar houses) are divisions of"
 " the Moon's path across the sky. Different cultures have different systems:"
 msgstr ""
+"Mėnulio dvarai (dar vadinami Mėnulio stotimis arba Mėnulio namais) yra "
+"Mėnulio kelio dangaus skliautų padalos . Skirtingos kultūros turi skirtingas"
+" sistemas:"
 
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2609
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2626
 msgid "Arabic: 28 mansions (Manazil al-Qamar)"
-msgstr ""
+msgstr "Arabų: 28 dvarai (Manazil al-Qamar)"
 
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2611
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2628
 msgid "Chinese: 28 mansions (Xiu)"
-msgstr ""
+msgstr "Kinų: 28 dvarai (Xiu)"
 
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2613
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2630
 msgid "Indian: 28 mansions (Nakshatras)"
-msgstr ""
+msgstr "Indų: 28 dvarai (Nakšatros)"
 
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2616
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2633
 msgid ""
 "Lines color can be customized above. Screen labels use a fixed color "
 "(#ffaa66) for readability."
 msgstr ""
+"Linijų spalvą galima pasirinkti aukščiau. Ekrano užrašams, siekiant "
+"užtikrinti geresnį įskaitomumą, naudojama fiksuota spalva (#ffaa66)."
 
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2692
-#: index.html:4813
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2709
+#: index.html:4813 tablet7in.html:4860
 msgid "Stars Tour Generator"
-msgstr ""
+msgstr "Žvaigždžių turo generatorius"
 
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2767
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2784
 msgid "STAR APPEARANCE"
-msgstr ""
+msgstr "STAR APPEARANCE"
 
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2772
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2789
 msgid "Absolute Scale:"
-msgstr ""
+msgstr "Absoliučioji skalė:"
 
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2781
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2798
 msgid "Relative Scale:"
-msgstr ""
+msgstr "Santykinė skalė:"
 
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2792
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2809
 msgid "Twinkle"
-msgstr ""
+msgstr "Mirksėjimas"
 
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2795
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2812
 msgid "Amount:"
-msgstr ""
+msgstr "Kiekis:"
 
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2806
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2823
 msgid "Spiky Stars"
-msgstr ""
+msgstr "Žvaigždės su spinduliais"
 
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2810
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2827
 msgid "Star Halos"
-msgstr ""
+msgstr "Žvaigždžių aureolės"
 
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2818
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2835
 msgid "Use Magnitude Limit"
-msgstr ""
-
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2821
-msgid "Limit:"
-msgstr ""
+msgstr "Naudoti ryškio ribą"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2838
+msgid "Limit:"
+msgstr "Riba:"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2855
 msgid "STAR LABELS"
-msgstr ""
+msgstr "STAR LABELS"
 
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2842
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2859
 msgid "Show Labels"
-msgstr ""
+msgstr "Rodyti etiketes"
 
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2856
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2873
 msgid "Labels Amount:"
-msgstr ""
+msgstr "Etikečių kiekis:"
 
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2865
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2882
 msgid "Additional Names"
-msgstr ""
+msgstr "Papildomi pavadinimai"
 
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2877
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2894
 msgid "HIP Numbers"
-msgstr ""
+msgstr "HIP Numeriai"
 
 #: index.html:7 tablet7in.html:7
 msgid "Stellarium remote control plugin"
 msgstr "Stellarium nuotolinio valdymo įskiepis"
 
-#: index.html:103 tablet7in.html:103
+#: index.html:103 tablet7in.html:104
 msgid "Please wait, loading"
 msgstr "Palaukite, kraunama"
 
-#: index.html:112 tablet7in.html:112
+#: index.html:112 tablet7in.html:113
 msgid "Stellarium remote control"
 msgstr "Stellarium nuotolinis valdymas"
 
-#: index.html:116 tablet7in.html:116
+#: index.html:116 tablet7in.html:117
 msgid "Main controls"
 msgstr "Pagrindiniai valdymo elementai"
 
-#: index.html:119 tablet7in.html:123
+#: index.html:119 tablet7in.html:124
 msgid "DSO"
 msgstr "DSO"
 
-#: index.html:122 tablet7in.html:126
+#: index.html:122 tablet7in.html:127
 msgid "Statistics & Analysis"
 msgstr "Statistika ir analizė"
 
@@ -1126,7 +1124,7 @@ msgstr "Statistika ir analizė"
 msgid "Actions and scripts"
 msgstr "Veiksmai ir scenarijai"
 
-#: index.html:127 tablet7in.html:132
+#: index.html:127 tablet7in.html:133
 msgid "Gamepad Controller"
 msgstr "Žaidimų pultas"
 
@@ -1134,35 +1132,35 @@ msgstr "Žaidimų pultas"
 msgid "Pause"
 msgstr "Pauzė"
 
-#: index.html:171 tablet7in.html:270
+#: index.html:171 tablet7in.html:271
 msgid "Time jumps"
 msgstr "Laiko šuoliai"
 
-#: index.html:175 tablet7in.html:274
+#: index.html:175 tablet7in.html:275
 msgid "Solar hour"
 msgstr "Saulės valanda"
 
-#: index.html:180 tablet7in.html:279
+#: index.html:180 tablet7in.html:280
 msgid "10 Calendar years"
 msgstr "10 Kalendorinių metų"
 
-#: index.html:181 tablet7in.html:280
+#: index.html:181 tablet7in.html:281
 msgid "100 Calendar years"
 msgstr "100 Kalendorinių metų"
 
-#: index.html:185 tablet7in.html:284
+#: index.html:185 tablet7in.html:285
 msgid "Sidereal century"
 msgstr "Žvaigždinis šimtmetis"
 
-#: index.html:194 tablet7in.html:293
+#: index.html:194 tablet7in.html:294
 msgid "Anomalistic century"
 msgstr "Anomalusis šimtmetis"
 
-#: index.html:198 tablet7in.html:297
+#: index.html:198 tablet7in.html:298
 msgid "Mean tropical century"
 msgstr "Vidutinis atogrąžinis šimtmetis"
 
-#: index.html:202 tablet7in.html:301
+#: index.html:202 tablet7in.html:302
 msgid "Julian century"
 msgstr "Šimtmetis pagal Julijų"
 
@@ -1170,136 +1168,138 @@ msgstr "Šimtmetis pagal Julijų"
 msgid ""
 "Mouse wheel over joystick then scroll up to zoom in scroll down to zoom out"
 msgstr ""
+"Nukreipkite pelės ratuką ant vairasvirtės, tada slinkite aukštyn, kad "
+"priartintumėte vaizdą, ir žemyn, kad jį nutolintumėte"
 
 #: index.html:216
 msgid "Zoom speed with mouse wheel"
-msgstr ""
+msgstr "Artinimo greitis pelės ratuku"
 
 #: index.html:218
 msgid "Speed:"
-msgstr ""
+msgstr "Greitis:"
 
-#: index.html:226 tablet7in.html:188
+#: index.html:226 tablet7in.html:189
 msgid "View towards horizon at Azimuth"
 msgstr "Vaizdas link horizonto Azimute"
 
-#: index.html:245 tablet7in.html:210
+#: index.html:245 tablet7in.html:211
 msgid "Vertical View offset"
 msgstr "Vertikalus rodinio poslinkis"
 
-#: index.html:313 tablet7in.html:321
+#: index.html:313 tablet7in.html:322
 msgid "Enter search term. Use TAB to navigate results."
 msgstr "Įveskite paieškos terminą. Naudokite TAB, kad naršytumėte rezultatus."
 
-#: index.html:314 tablet7in.html:322
+#: index.html:314 tablet7in.html:323
 msgid "Select and focus"
 msgstr "Pasirinkite ir pažymėkite"
 
-#: index.html:339 tablet7in.html:350
+#: index.html:339 tablet7in.html:351
 msgid "Select current item"
 msgstr "Pasirinkti esamą elementą"
 
-#: index.html:343 tablet7in.html:354
+#: index.html:343 tablet7in.html:355
 msgid "Selection mode"
 msgstr "Pasirinkimo režimas"
 
-#: index.html:343 tablet7in.html:354
+#: index.html:343 tablet7in.html:355
 msgid "Center on object"
 msgstr "Centruoti į objektą"
 
-#: index.html:343 tablet7in.html:354
+#: index.html:343 tablet7in.html:355
 msgid "Center and zoom to object"
 msgstr "Centruokite ir priartinkite objektą"
 
-#: index.html:343 tablet7in.html:354
+#: index.html:343 tablet7in.html:355
 msgid "Just mark the object"
 msgstr "Tiesiog pažymėk objektą"
 
-#: index.html:345 tablet7in.html:356
+#: index.html:345 tablet7in.html:357
 msgid "Quick select"
 msgstr "Greitasis pasirinkimas"
 
-#: index.html:349 tablet7in.html:360
+#: index.html:349 tablet7in.html:361
 msgid "Pluto"
 msgstr "Plutonas"
 
-#: index.html:355 tablet7in.html:389
+#: index.html:355 tablet7in.html:390
 msgid "Current selection"
 msgstr "Dabartinis pasirinkimas"
 
-#: index.html:373 tablet7in.html:417
+#: index.html:373 tablet7in.html:418
 msgid "Milky Way brightness:"
 msgstr "Paukščių tako ryškumas:"
 
-#: index.html:385 tablet7in.html:436
+#: index.html:385 tablet7in.html:437
 msgid "Dbl. stars"
 msgstr "Dvgb. žvaigždės"
 
-#: index.html:386 tablet7in.html:437
+#: index.html:386 tablet7in.html:438
 msgid "Var. stars"
 msgstr "Knt. žvaigždės"
 
-#: index.html:387 tablet7in.html:438
+#: index.html:387 tablet7in.html:439
 msgid "HIP"
 msgstr "HIP"
 
-#: index.html:391 tablet7in.html:442
+#: index.html:391 tablet7in.html:443
 msgid "Digitized Sky Survey"
 msgstr "Skaitmeninė dangaus apžvalga"
 
-#: index.html:392 tablet7in.html:443
+#: index.html:392 tablet7in.html:444
 msgid "HiPS Survey"
 msgstr "HiPS apklausa"
 
-#: index.html:395 tablet7in.html:454
+#: index.html:395 tablet7in.html:455
 msgid "Include nutation"
 msgstr "Įtraukti nutaciją"
 
-#: index.html:397 tablet7in.html:456
+#: index.html:397 tablet7in.html:457
 msgid "Include parallax"
 msgstr "Įtraukti paralaksą"
 
-#: index.html:402 tablet7in.html:461
+#: index.html:402 tablet7in.html:462
 msgid "Include aberration"
 msgstr "Įtraukti aberaciją"
 
-#: index.html:410 tablet7in.html:475
+#: index.html:410 tablet7in.html:476
 msgid "Show planet markers"
 msgstr "Rodyti planetų užuominas"
 
-#: index.html:411 tablet7in.html:476
+#: index.html:411 tablet7in.html:477
 msgid "Show planet orbits"
 msgstr "Rodyti planetų orbitas"
 
-#: index.html:412 tablet7in.html:477
+#: index.html:412 tablet7in.html:478
 msgid "Show planet orbits only"
 msgstr "Rodyti tik planetų orbitas"
 
-#: index.html:413 tablet7in.html:478
+#: index.html:413 tablet7in.html:479
 msgid "Show orbit for selected planet"
 msgstr "Rodyti  pasirinktos planetos orbitą"
 
-#: index.html:414 tablet7in.html:479
+#: index.html:414 tablet7in.html:480
 msgid "Show planet trails"
 msgstr "Rodyti planetų takus"
 
-#: index.html:415 tablet7in.html:480
+#: index.html:415 tablet7in.html:481
 msgid "Show trail only for selected planet"
 msgstr "Rodyti  tik pasirinktos planetos takelį"
 
-#: index.html:420 tablet7in.html:484
+#: index.html:420 tablet7in.html:485
 msgid "Scale Moon:"
 msgstr "Masteliuoti Mėnulį:"
 
-#: index.html:421 tablet7in.html:488
+#: index.html:421 tablet7in.html:489
 msgid "Scale Sun:"
 msgstr "Masteliuoti Saulę:"
 
-#: index.html:422 tablet7in.html:492
+#: index.html:422 tablet7in.html:493
 msgid "Scale Planets:"
 msgstr "Masteliuoti planetas:"
 
-#: index.html:423 tablet7in.html:496
+#: index.html:423 tablet7in.html:497
 msgid "Scale minor bodies:"
 msgstr "Mažesnių kūnų mastelis:"
 
@@ -1307,31 +1307,31 @@ msgstr "Mažesnių kūnų mastelis:"
 msgid "Mark minor bodies:"
 msgstr "Pažymėti mažuosius kūnus:"
 
-#: index.html:458 tablet7in.html:528
+#: index.html:458 tablet7in.html:529
 msgid "Bortle class:"
 msgstr "Bortle klasė:"
 
-#: index.html:475 tablet7in.html:545
+#: index.html:475 tablet7in.html:546
 msgid "Extinction Coefficient:"
 msgstr "Ekstinkcijos koeficientas:"
 
-#: index.html:476 tablet7in.html:546
+#: index.html:476 tablet7in.html:547
 msgid "Only extinction/refraction, no blue skylight"
 msgstr "Tik ekstinkcija/refrakcija, be mėlyno dangaus šviesų."
 
-#: index.html:476 tablet7in.html:547
+#: index.html:476 tablet7in.html:548
 msgid "Suppress scattering"
 msgstr "Slopinti sklaidą"
 
-#: index.html:480 tablet7in.html:552
+#: index.html:480 tablet7in.html:553
 msgid "Shooting Stars"
 msgstr "Krintančios žvaigždės"
 
-#: index.html:481 tablet7in.html:553
+#: index.html:481 tablet7in.html:554
 msgid "ZHR:"
 msgstr "ZHR:"
 
-#: index.html:526 tablet7in.html:605
+#: index.html:526 tablet7in.html:606
 msgid ""
 "Instantaneous circles of earth´s axis on its motion around ecliptical poles."
 " Displayed on Earth only."
@@ -1339,15 +1339,15 @@ msgstr ""
 "Žemės ašies judėjimo aplink ekliptikos polius momentiniai apskritimai  . "
 "Rodoma tik Žemėje."
 
-#: index.html:544 tablet7in.html:622
+#: index.html:544 tablet7in.html:623
 msgid "Center"
 msgstr "Centras"
 
-#: index.html:571 tablet7in.html:698
+#: index.html:571 tablet7in.html:651
 msgid "Catalogue of Reflection Nebulae (Van den Bergh, 1966)"
 msgstr " Atspindžio ūkų katalogas(Van den Bergh, 1966)"
 
-#: index.html:618 tablet7in.html:716
+#: index.html:618 tablet7in.html:669
 msgid ""
 "Catalogue of southern stars embedded in nebulosity (van den Bergh+, 1975)"
 msgstr "Pietinių žvaigždžių,  įterptų į ūkus katalogas (van den Bergh+, 1975)"
@@ -1360,189 +1360,191 @@ msgstr "Objektai be identifikatoriaus"
 msgid "Open Star clusters"
 msgstr "Padrikieji žvaigždžių spiečiai"
 
-#: index.html:675 tablet7in.html:784
+#: index.html:675 tablet7in.html:737
 msgid "Globular Star clusters"
 msgstr "Kamuoliniai žvaigždžių spiečiai"
 
-#: index.html:679 tablet7in.html:790
+#: index.html:679 tablet7in.html:743
 msgid "Bright Nebulae"
 msgstr "Ryškūs ūkai"
 
-#: index.html:680 tablet7in.html:791
+#: index.html:680 tablet7in.html:744
 msgid "Dark Nebulae"
 msgstr "Tamsieji ūkai"
 
-#: index.html:681 tablet7in.html:792
+#: index.html:681 tablet7in.html:745
 msgid "Planetary Nebulae"
 msgstr "Planetiškieji Ūkai"
 
-#: index.html:689 tablet7in.html:802
+#: index.html:689 tablet7in.html:755
 msgid "Labels and markers"
 msgstr "Pavadinimai ir žymos"
 
-#: index.html:707 tablet7in.html:821
+#: index.html:707 tablet7in.html:774
 msgid "Limit angular size (arcmin):"
 msgstr "Ribokite kampinį dydį (arcmin):"
 
-#: index.html:721 tablet7in.html:835
+#: index.html:721 tablet7in.html:788
 msgid "Use associated planet and position"
 msgstr "Naudoti susijusią planetą ir poziciją"
 
-#: index.html:727 tablet7in.html:843
+#: index.html:727 tablet7in.html:796
 msgid "Show landscape labels"
 msgstr "Rodyti kraštovaizdžio žymes"
 
-#: index.html:728 tablet7in.html:844
+#: index.html:728 tablet7in.html:797
 msgid "Show illumination"
 msgstr "Rodyti apšvietimą"
 
-#: index.html:738 tablet7in.html:850
+#: index.html:738 tablet7in.html:803
 msgid "Current landscape"
 msgstr "Dabartinis kraštovaizdis"
 
-#: index.html:755 tablet7in.html:866
+#: index.html:755 tablet7in.html:819
 msgid "Current sky culture"
 msgstr "Dabartinė dangaus kultūra"
 
-#: index.html:761 index.html:1195 tablet7in.html:872 tablet7in.html:1459
+#: index.html:761 index.html:1195 tablet7in.html:825 tablet7in.html:1259
 msgid "Loading sky cultures..."
 msgstr "Įkeliama Dangaus kultūros..."
 
-#: index.html:770 index.html:1213 index.html:1233 tablet7in.html:881
-#: tablet7in.html:1477 tablet7in.html:1497
+#: index.html:770 index.html:1213 index.html:1233 tablet7in.html:834
+#: tablet7in.html:1277 tablet7in.html:1297
 msgid "Zodiac Signs"
 msgstr "Zodiako ženklai"
 
-#: index.html:771 index.html:1217 index.html:1234 tablet7in.html:882
-#: tablet7in.html:1481 tablet7in.html:1498
+#: index.html:771 index.html:1217 index.html:1234 tablet7in.html:835
+#: tablet7in.html:1281 tablet7in.html:1298
 msgid "Lunar Mansions"
 msgstr "Mėnulio dvarai"
 
-#: index.html:772 tablet7in.html:883
+#: index.html:772 tablet7in.html:836
 msgid "Notable Stars"
 msgstr "Žymios žvaigždės"
 
-#: index.html:781 tablet7in.html:890
+#: index.html:781 tablet7in.html:845
 msgid "Click on any constellation to highlight and isolate it"
 msgstr ""
 "Spustelėkite bet kurį žvaigždyną, kad jį paryškintumėte ir išskirtumėte"
 
-#: index.html:784 tablet7in.html:922
+#: index.html:784 tablet7in.html:848
 msgid "Select a sky culture to view constellations"
 msgstr "Pasirinkite dangaus kultūrą, kad galėtumėte peržiūrėti žvaigždynus"
 
-#: index.html:790 tablet7in.html:929
+#: index.html:790 tablet7in.html:854
 msgid "Traditional star patterns within constellations"
 msgstr "Tradiciniai žvaigždžių raštai žvaigždynuose"
 
-#: index.html:792 tablet7in.html:947
+#: index.html:792 tablet7in.html:856
 msgid "No asterisms available"
 msgstr "Asterizmų nėra"
 
-#: index.html:798 tablet7in.html:953
+#: index.html:798 tablet7in.html:862
 msgid "The 12 signs of the zodiac"
 msgstr "12 zodiako ženklų"
 
-#: index.html:800 tablet7in.html:955
+#: index.html:800 tablet7in.html:864
 msgid "No zodiac data available"
 msgstr "Zodiako duomenų nėra"
 
-#: index.html:806 tablet7in.html:961
+#: index.html:806 tablet7in.html:870
 msgid "Traditional lunar stations (mansions)"
 msgstr "Tradicinės mėnulio stotys (dvarai)"
 
-#: index.html:809 tablet7in.html:979
+#: index.html:809 tablet7in.html:873
 msgid "No lunar mansions data available"
 msgstr "Mėnulio dvarų duomenų nėra"
 
-#: index.html:815 tablet7in.html:985
+#: index.html:815 tablet7in.html:879
 msgid "Named stars with cultural significance"
 msgstr "Pavadintos žvaigždės, turinčios kultūrinę reikšmę"
 
-#: index.html:818 tablet7in.html:1038
+#: index.html:818 tablet7in.html:882
 msgid "No star name data available"
 msgstr "Nėra duomenų apie žvaigždės pavadinimą"
 
-#: index.html:826 tablet7in.html:1046
+#: index.html:826 tablet7in.html:890
 msgid "Switch to RTL"
-msgstr ""
+msgstr "Perjungti į RTL"
 
-#: index.html:834 tablet7in.html:1054
+#: index.html:834 tablet7in.html:898
 msgid ""
 "Constellation illustrations from the current sky culture. Click an image to "
 "locate the constellation in the sky."
 msgstr ""
+"Žvaigždynų iliustracijos iš dabartinės dangaus kultūros. Spustelėkite "
+"paveikslėlį, kad surastumėte žvaigždyną danguje."
 
-#: index.html:859 tablet7in.html:1079
+#: index.html:859 tablet7in.html:923
 msgid "Label constellations with font size"
 msgstr "Žymėti žvaigždynus šrifto dydžiu"
 
 #: index.html:871 index.html:899 index.html:927 index.html:957 index.html:982
 #: index.html:1010 index.html:1038 index.html:1068 index.html:1096
-#: index.html:1124 tablet7in.html:1091 tablet7in.html:1124 tablet7in.html:1157
-#: tablet7in.html:1190 tablet7in.html:1215 tablet7in.html:1248
-#: tablet7in.html:1281 tablet7in.html:1317 tablet7in.html:1350
-#: tablet7in.html:1383
+#: index.html:1124 tablet7in.html:935 tablet7in.html:963 tablet7in.html:991
+#: tablet7in.html:1021 tablet7in.html:1046 tablet7in.html:1074
+#: tablet7in.html:1102 tablet7in.html:1132 tablet7in.html:1160
+#: tablet7in.html:1188
 msgid "Fade duration"
-msgstr ""
+msgstr "Blukimo trukmė"
 
-#: index.html:887 tablet7in.html:1112
+#: index.html:887 tablet7in.html:951
 msgid "Show lines with thickness"
 msgstr "Rodyti linijas su storio nustatymu"
 
-#: index.html:915 tablet7in.html:1145
+#: index.html:915 tablet7in.html:979
 msgid "Show boundaries with thickness"
 msgstr "Rodyti ribas su storio nustatymu"
 
-#: index.html:945 tablet7in.html:1178
+#: index.html:945 tablet7in.html:1009
 msgid "Show art in brightness"
 msgstr "Rodyti meną šviesume"
 
-#: index.html:970 tablet7in.html:1203
+#: index.html:970 tablet7in.html:1034
 msgid "Label asterisms with font size"
 msgstr "Žymėti asterizmus šrifto dydžiu"
 
-#: index.html:998 tablet7in.html:1236
+#: index.html:998 tablet7in.html:1062
 msgid "Show asterisms with thickness"
 msgstr "Rodyti asterizmus su storio nustatymu"
 
-#: index.html:1026 tablet7in.html:1269
+#: index.html:1026 tablet7in.html:1090
 msgid "Show ray helpers with thickness"
 msgstr "Rodyti spindulio pagalbininkus su storio nustatymu"
 
-#: index.html:1052 tablet7in.html:1301
+#: index.html:1052 tablet7in.html:1116
 msgid "Hulls"
-msgstr ""
+msgstr "Korpusai"
 
-#: index.html:1056 tablet7in.html:1305
+#: index.html:1056 tablet7in.html:1120
 msgid "Show zodiac with thickness"
 msgstr "Rodyti zodiaką su storiu"
 
-#: index.html:1084 tablet7in.html:1338
+#: index.html:1084 tablet7in.html:1148
 msgid "Show lunar stations/mansions with thickness"
 msgstr "Rodyti Mėnulio stotis / dvarus su storiu"
 
-#: index.html:1112 tablet7in.html:1371
+#: index.html:1112 tablet7in.html:1176
 msgid "Show hulls with thickness"
-msgstr ""
+msgstr "Rodyti korpusus su storiu"
 
-#: index.html:1142 tablet7in.html:1406
+#: index.html:1142 tablet7in.html:1206
 msgid "Short labels"
 msgstr "Trumpos žymos"
 
-#: index.html:1147 index.html:4486 tablet7in.html:1411
+#: index.html:1147 index.html:4486 tablet7in.html:1211 tablet7in.html:4533
 msgid "Constellation selection isolated"
 msgstr "Žvaigždyno pasirinkimas izoliuotas"
 
-#: index.html:1152 index.html:4490 tablet7in.html:1416
+#: index.html:1152 index.html:4490 tablet7in.html:1216 tablet7in.html:4537
 msgid "Only last selected"
 msgstr "Tik paskutinis pasirinktas"
 
-#: index.html:1169 tablet7in.html:1433
+#: index.html:1169 tablet7in.html:1233
 msgid "Culture Data Inspector"
 msgstr "Kultūros duomenų inspektorius"
 
-#: index.html:1171 tablet7in.html:1435
+#: index.html:1171 tablet7in.html:1235
 msgid ""
 "This inspector displays the complete, unfiltered dataset extracted directly "
 "from the culture's"
@@ -1550,37 +1552,37 @@ msgstr ""
 "Šis peržiūros įrankis rodo visą, nefiltruotą duomenų rinkinį, gautą "
 "tiesiogiai iš kultūros"
 
-#: index.html:1173 tablet7in.html:1437
+#: index.html:1173 tablet7in.html:1237
 msgid "file. Use this view to:"
 msgstr "failo. Šį rodinį naudokite:"
 
-#: index.html:1175 tablet7in.html:1439
+#: index.html:1175 tablet7in.html:1239
 msgid "Verify exact constellation and asterism counts (including ray helpers)"
 msgstr ""
 "Patikrinti tikslų žvaigždynų ir asterizmų skaičių (įskaitant spindulių "
 "pagalbininkus)"
 
-#: index.html:1176 tablet7in.html:1440
+#: index.html:1176 tablet7in.html:1240
 msgid "Inspect raw IDs, native names, pronunciations, and IPA values"
 msgstr ""
 "Peržiūrėti pirminius ID, vietinius pavadinimus, tarimą ir IPA reikšmes"
 
-#: index.html:1177 tablet7in.html:1441
+#: index.html:1177 tablet7in.html:1241
 msgid "Cross-reference star IDs (HIP, NGC, etc.) with their cultural names"
 msgstr ""
 "Susieti žvaigždžių identifikatorius (HIP, NGC ir pan.) su jų tradiciniais "
 "pavadinimais"
 
-#: index.html:1178 tablet7in.html:1442
+#: index.html:1178 tablet7in.html:1242
 msgid "Export complete datasets to CSV/JSON for external analysis"
 msgstr ""
 "Eksportuoti visus duomenų rinkinius į CSV/JSON formatą išorinei analizei"
 
-#: index.html:1179 tablet7in.html:1443
+#: index.html:1179 tablet7in.html:1243
 msgid "Search across all fields to quickly locate specific entries"
 msgstr "Paieška visuose laukeliuose, kad greitai rasti konkrečius įrašus"
 
-#: index.html:1182 tablet7in.html:1446
+#: index.html:1182 tablet7in.html:1246
 msgid ""
 "Each row is interactive — click to select and navigate to the object in "
 "Stellarium."
@@ -1588,30 +1590,30 @@ msgstr ""
 "Kiekviena eilutė yra interaktyvi – spustelėkite, kad pasirinktumėte ir "
 "pereitumėte prie objekto programoje „Stellarium“."
 
-#: index.html:1191 tablet7in.html:1455
+#: index.html:1191 tablet7in.html:1255
 msgid "Select Sky Culture"
 msgstr "Rinktis dangaus kultūrą"
 
-#: index.html:1209 index.html:4761 tablet7in.html:1473
+#: index.html:1209 index.html:4761 tablet7in.html:1273 tablet7in.html:4808
 msgid "Ray Helpers"
 msgstr " Spindulių pagalbininkai"
 
-#: index.html:1221 tablet7in.html:1485
+#: index.html:1221 tablet7in.html:1285
 msgid "Named Objects"
 msgstr "Pavadinti objektai"
 
-#: index.html:1235 tablet7in.html:1499
+#: index.html:1235 tablet7in.html:1299
 msgid "Notable Stars & Objects"
 msgstr "Žymiausios žvaigždės ir dangaus kūnai"
 
-#: index.html:1242 tablet7in.html:1506
+#: index.html:1242 tablet7in.html:1306
 msgid ""
 "Search constellations... (click row to isolate at 60° FOV) | ESC to reset"
 msgstr ""
 "Ieškoti žvaigždynų... (spustelėkite eilutę, kad išskirtumėte 60° matymo "
 "lauke) | Paspauskite „ESC“, kad atstatytumėte"
 
-#: index.html:1249 tablet7in.html:1513
+#: index.html:1249 tablet7in.html:1313
 msgid ""
 "Complete constellation definitions from index.json. Click any row to isolate"
 " and highlight in Stellarium."
@@ -1619,33 +1621,33 @@ msgstr ""
 "Išsamūs žvaigždynų apibrėžimai iš failo „index.json“. Spustelėkite bet kurią"
 " eilutę, kad ją išskirtumėte ir paryškintumėte programoje „Stellarium“."
 
-#: index.html:1256 index.html:1287 tablet7in.html:1520 tablet7in.html:1551
+#: index.html:1256 index.html:1287 tablet7in.html:1320 tablet7in.html:1351
 msgid "ID"
 msgstr "ID"
 
 #: index.html:1258 index.html:1289 index.html:1313 index.html:1335
-#: index.html:1365 tablet7in.html:1522 tablet7in.html:1553 tablet7in.html:1574
-#: tablet7in.html:1596 tablet7in.html:1629
+#: index.html:1365 tablet7in.html:1322 tablet7in.html:1353 tablet7in.html:1374
+#: tablet7in.html:1396 tablet7in.html:1429
 msgid "English Name"
 msgstr "Lietuviškas pavadinimas"
 
 #: index.html:1259 index.html:1290 index.html:1314 index.html:1336
-#: index.html:1366 tablet7in.html:1523 tablet7in.html:1554 tablet7in.html:1575
-#: tablet7in.html:1597 tablet7in.html:1630
+#: index.html:1366 tablet7in.html:1323 tablet7in.html:1354 tablet7in.html:1375
+#: tablet7in.html:1397 tablet7in.html:1430
 msgid "Translation"
 msgstr "vertimas"
 
-#: index.html:1262 index.html:1293 tablet7in.html:1526 tablet7in.html:1557
+#: index.html:1262 index.html:1293 tablet7in.html:1326 tablet7in.html:1357
 msgid "Star IDs"
 msgstr "Žvaigždžių ID"
 
-#: index.html:1273 tablet7in.html:1537
+#: index.html:1273 tablet7in.html:1337
 msgid "Search asterisms... (click row to center at 30° FOV) | ESC to reset"
 msgstr ""
 "Ieškoti asterizmų. . . (spustelėkite eilutę, kad vaizdas būtų centruotas 30°"
 " matymo lauke) | Paspauskite „ESC“, kad atstatytumėte"
 
-#: index.html:1280 tablet7in.html:1544
+#: index.html:1280 tablet7in.html:1344
 msgid ""
 "All asterisms from index.json (ray helpers are excluded from this list). "
 "Click any row to center view."
@@ -1653,28 +1655,28 @@ msgstr ""
 "Visi asterizmai iš index.json (šio sąrašo sudėtyje nėra spindulių "
 "pagalbininkų). Spustelėkite bet kurią eilutę, kad vaizdas būtų centruotas."
 
-#: index.html:1304 tablet7in.html:1583
+#: index.html:1304 tablet7in.html:1383
 msgid ""
 "Zodiac signs defined in this culture. Click to center on the constellation."
 msgstr ""
 "Šioje kultūroje apibrėžti zodiako ženklai. Spustelėkite, kad žvaigždynas "
 "būtų parodytas centre."
 
-#: index.html:1326 tablet7in.html:1605
+#: index.html:1326 tablet7in.html:1405
 msgid ""
 "Lunar mansions (stations) defined in this culture. Click to center view."
 msgstr ""
 "Šioje kultūroje apibrėžtos Mėnulio dvarai (stotys). Spustelėkite, kad "
 "vaizdas būtų centre."
 
-#: index.html:1348 tablet7in.html:1612
+#: index.html:1348 tablet7in.html:1412
 msgid ""
 "Search stars & objects... (click row to center at 15° FOV) | ESC to reset"
 msgstr ""
 "Ieškoti žvaigždžių ir objektų... (spustelėkite eilutę, kad vaizdas būtų "
 "centruotas 15° matymo lauke) | Paspauskite „ESC“, kad atstatytumėte"
 
-#: index.html:1355 tablet7in.html:1619
+#: index.html:1355 tablet7in.html:1419
 msgid ""
 "All named celestial objects (stars, planets, deep-sky) defined in this "
 "culture's common_names section."
@@ -1682,509 +1684,515 @@ msgstr ""
 "Visi pavadinti dangaus kūnai (žvaigždės, planetos, gilaus dangaus objektai),"
 " apibrėžti šios kultūros skyriuje „common_names“."
 
-#: index.html:1362 tablet7in.html:1626
+#: index.html:1362 tablet7in.html:1426
 msgid "Original ID"
 msgstr "Originalus ID"
 
-#: index.html:1391 index.html:1408 tablet7in.html:1655 tablet7in.html:1670
+#: index.html:1391 index.html:1408 tablet7in.html:1455 tablet7in.html:1471
 msgid "Script Editor"
-msgstr ""
+msgstr "Scenarijų redaktorius"
 
-#: index.html:1392 index.html:2179
+#: index.html:1392 index.html:2179 tablet7in.html:1456 tablet7in.html:2216
 msgid "Scripts Generator"
-msgstr ""
+msgstr "Scenarijų generatorius"
 
-#: index.html:1393 index.html:1718 index.html:1744 tablet7in.html:127
-#: tablet7in.html:1656 tablet7in.html:1979 tablet7in.html:2005
+#: index.html:1393 index.html:1718 index.html:1744 tablet7in.html:128
+#: tablet7in.html:1457 tablet7in.html:1781 tablet7in.html:1807
 msgid "Actions"
 msgstr "Veiksmai"
 
-#: index.html:1395 index.html:1788 tablet7in.html:1657 tablet7in.html:2022
+#: index.html:1395 index.html:1788 tablet7in.html:1458 tablet7in.html:1825
 msgid "Code Generator"
-msgstr ""
+msgstr "Kodo Generatorius"
 
-#: index.html:1396 index.html:1892 tablet7in.html:1658 tablet7in.html:2126
+#: index.html:1396 index.html:1892 tablet7in.html:1459 tablet7in.html:1929
 msgid "Button Generator"
-msgstr ""
+msgstr "Mygtukų Generatorius"
 
-#: index.html:1397 index.html:2011 tablet7in.html:1659 tablet7in.html:2244
+#: index.html:1397 index.html:2011 tablet7in.html:1460 tablet7in.html:2048
 msgid "API Explorer"
-msgstr ""
+msgstr "API naršyklė"
 
-#: index.html:1416
+#: index.html:1416 tablet7in.html:1479
 msgid "Open script from file (Ctrl+O)"
-msgstr ""
+msgstr "Atidaryti scenarijų iš failo (Ctrl+O)"
 
-#: index.html:1417 index.html:1645 tablet7in.html:1679 tablet7in.html:1906
+#: index.html:1417 index.html:1645 tablet7in.html:1480 tablet7in.html:1708
 msgid "Open"
-msgstr ""
+msgstr "Atverti"
 
-#: index.html:1419
+#: index.html:1419 tablet7in.html:1482
 msgid "Save script to file (Ctrl+S)"
-msgstr ""
+msgstr "Išsaugoti scenarijų į failą (Ctrl+S)"
 
-#: index.html:1422
+#: index.html:1422 tablet7in.html:1485
 msgid "Clear editor"
-msgstr ""
+msgstr "Išvalyti redaktorių"
 
-#: index.html:1425
+#: index.html:1425 tablet7in.html:1488
 msgid "Copy entire script to clipboard"
-msgstr ""
+msgstr "Kopijuoti visą scenarijų į iškarpinę"
 
 #: index.html:1426 index.html:1849 index.html:1948 index.html:2539
-#: index.html:4924 tablet7in.html:1688 tablet7in.html:2083 tablet7in.html:2181
+#: index.html:4924 tablet7in.html:1489 tablet7in.html:1886 tablet7in.html:1985
+#: tablet7in.html:2576 tablet7in.html:4971
 msgid "Copy"
-msgstr ""
+msgstr "Kopijuoti"
 
-#: index.html:1434
+#: index.html:1434 tablet7in.html:1497
 msgid "Run script (Ctrl+Enter)"
-msgstr ""
+msgstr "Paleisti scenarijų (Ctrl+Enter)"
 
-#: index.html:1435 index.html:1624 tablet7in.html:1697 tablet7in.html:1885
+#: index.html:1435 index.html:1624 tablet7in.html:1498 tablet7in.html:1687
 msgid "Run"
-msgstr ""
+msgstr "Vykdyti"
 
-#: index.html:1437
+#: index.html:1437 tablet7in.html:1500
 msgid "Run selected code (Ctrl+Shift+Enter)"
-msgstr ""
+msgstr "Vykdyti pasirinktą kodą (Ctrl+Shift+Enter)"
 
-#: index.html:1438 index.html:1625 tablet7in.html:1700 tablet7in.html:1886
+#: index.html:1438 index.html:1625 tablet7in.html:1501 tablet7in.html:1688
 msgid "Run Selection"
-msgstr ""
+msgstr "Paleisti pasirinkimą"
 
-#: index.html:1444 tablet7in.html:1706
+#: index.html:1444 tablet7in.html:1507
 msgid "No script running"
-msgstr ""
+msgstr "Nė vienas scenarijus nevykdomas"
 
-#: index.html:1446 index.html:1773 tablet7in.html:2422
+#: index.html:1446 index.html:1773 tablet7in.html:1509 tablet7in.html:2667
 msgid "Reset to natural sky appearance (South, 40°, FOV 90°)"
 msgstr "Atkurti natūralų dangaus vaizdą (pietūs, 40°, matymo kampas 90°)"
 
 #: index.html:1453 index.html:1454 index.html:1650 index.html:1651
-#: tablet7in.html:1715 tablet7in.html:1911 tablet7in.html:1912
+#: tablet7in.html:1516 tablet7in.html:1517 tablet7in.html:1713
+#: tablet7in.html:1714
 msgid "Go to Line"
-msgstr ""
+msgstr "Pereiti prie eilutės"
 
-#: index.html:1456
+#: index.html:1456 tablet7in.html:1519
 msgid "Add script header/metadata"
-msgstr ""
+msgstr "Pridėti scenarijaus antraštę / metaduomenis"
 
-#: index.html:1457 tablet7in.html:1718
+#: index.html:1457 tablet7in.html:1520
 msgid "Header"
-msgstr ""
+msgstr "Antraštė"
 
-#: index.html:1459
+#: index.html:1459 tablet7in.html:1522
 msgid "Load examples from module JSON files"
-msgstr ""
+msgstr "Įkelti pavyzdžius iš modulio JSON failų"
 
-#: index.html:1460 tablet7in.html:1721
+#: index.html:1460 tablet7in.html:1523
 msgid "Load Examples"
-msgstr ""
+msgstr "Pavyzdžių įkėlimas"
 
-#: index.html:1462
+#: index.html:1462 tablet7in.html:1525
 msgid "Show all keyboard shortcuts"
-msgstr ""
+msgstr "Rodyti visus klavišų trumpinius"
 
-#: index.html:1474 index.html:1475 tablet7in.html:1736
+#: index.html:1474 index.html:1475 tablet7in.html:1537 tablet7in.html:1538
 msgid "Redo"
-msgstr ""
+msgstr "Perdaryti"
 
-#: index.html:1477 index.html:1478 index.html:1648 tablet7in.html:1739
-#: tablet7in.html:1909
+#: index.html:1477 index.html:1478 index.html:1648 tablet7in.html:1540
+#: tablet7in.html:1541 tablet7in.html:1711
 msgid "Find"
-msgstr ""
+msgstr "Rasti"
 
-#: index.html:1480 index.html:1481 index.html:1649 tablet7in.html:1742
-#: tablet7in.html:1910
+#: index.html:1480 index.html:1481 index.html:1649 tablet7in.html:1543
+#: tablet7in.html:1544 tablet7in.html:1712
 msgid "Replace"
-msgstr ""
+msgstr "Pakeisti"
 
-#: index.html:1489 index.html:1629 tablet7in.html:1890
+#: index.html:1489 index.html:1629 tablet7in.html:1552 tablet7in.html:1692
 msgid "Toggle Comment"
-msgstr ""
+msgstr "Įjungti / išjungti komentarą"
 
-#: index.html:1490 tablet7in.html:1751
+#: index.html:1490 tablet7in.html:1553
 msgid "Comment"
-msgstr ""
+msgstr "Komentaras"
 
-#: index.html:1492 index.html:1493 index.html:1630 tablet7in.html:1754
-#: tablet7in.html:1891
+#: index.html:1492 index.html:1493 index.html:1630 tablet7in.html:1555
+#: tablet7in.html:1556 tablet7in.html:1693
 msgid "Indent"
-msgstr ""
+msgstr "Įtrauka"
 
-#: index.html:1495 index.html:1496 tablet7in.html:1757
+#: index.html:1495 index.html:1496 tablet7in.html:1558 tablet7in.html:1559
 msgid "Outdent"
-msgstr ""
+msgstr "Atitraukimas"
 
-#: index.html:1498
+#: index.html:1498 tablet7in.html:1561
 msgid "Auto Format"
-msgstr ""
+msgstr "Auto Formatas"
 
-#: index.html:1499 tablet7in.html:1760
+#: index.html:1499 tablet7in.html:1562
 msgid "Format"
-msgstr ""
+msgstr "Formatas"
 
-#: index.html:1507 index.html:1508 tablet7in.html:1769
+#: index.html:1507 index.html:1508 tablet7in.html:1570 tablet7in.html:1571
 msgid "Fold All"
-msgstr ""
+msgstr "Suskleisti viską"
 
-#: index.html:1510 index.html:1511 tablet7in.html:1772
+#: index.html:1510 index.html:1511 tablet7in.html:1573 tablet7in.html:1574
 msgid "Unfold All"
-msgstr ""
+msgstr "Išskleisti viską"
 
-#: index.html:1521 tablet7in.html:1782
+#: index.html:1521 tablet7in.html:1584
 msgid "Theme"
-msgstr ""
+msgstr "Tema"
 
-#: index.html:1598
+#: index.html:1598 tablet7in.html:1661
 msgid "Revalidate all functions (refresh colors)"
-msgstr ""
+msgstr "Iš naujo patikrinti visas funkcijas (atnaujinti spalvas)"
 
-#: index.html:1599 tablet7in.html:1860
+#: index.html:1599 tablet7in.html:1662
 msgid "Revalidate"
-msgstr ""
+msgstr "Iš naujo patikrinti"
 
-#: index.html:1601
+#: index.html:1601 tablet7in.html:1664
 msgid "Automatically validate functions while typing"
-msgstr ""
+msgstr "Funkcijų tikrinimas rašymo metu"
 
-#: index.html:1604 tablet7in.html:1865
+#: index.html:1604 tablet7in.html:1667
 msgid "Auto Validation"
-msgstr ""
+msgstr "Automatinis patvirtinimas"
 
-#: index.html:1606 tablet7in.html:1867
+#: index.html:1606 tablet7in.html:1669
 msgid "Total lines in editor"
-msgstr ""
+msgstr "Iš viso eilučių redaktoriuje"
 
-#: index.html:1608 tablet7in.html:1869
+#: index.html:1608 tablet7in.html:1671
 msgid "lines"
 msgstr "eilutės"
 
-#: index.html:1621 tablet7in.html:1882
+#: index.html:1621 tablet7in.html:1684
 msgid "Shortcuts:"
-msgstr ""
+msgstr "Spartieji klavišai:"
 
-#: index.html:1628 tablet7in.html:1889
+#: index.html:1628 tablet7in.html:1691
 msgid "Autocomplete"
-msgstr ""
+msgstr "Automatinis užbaigimas"
 
-#: index.html:1631 tablet7in.html:1892
+#: index.html:1631 tablet7in.html:1694
 msgid "Indent More"
-msgstr ""
+msgstr "Įtraukti daugiau"
 
-#: index.html:1632 tablet7in.html:1893
+#: index.html:1632 tablet7in.html:1695
 msgid "Indent Less"
-msgstr ""
+msgstr "Įtraukti mažiau"
 
-#: index.html:1635 tablet7in.html:1896
+#: index.html:1635 tablet7in.html:1698
 msgid "Delete Line"
-msgstr ""
+msgstr "Ištrinti eilutę"
 
-#: index.html:1636 tablet7in.html:1897
+#: index.html:1636 tablet7in.html:1699
 msgid "Kill to Line End"
-msgstr ""
+msgstr "Sunaikinti iki linijos pabaigos"
 
-#: index.html:1637 tablet7in.html:1898
+#: index.html:1637 tablet7in.html:1700
 msgid "Copy Current Line"
-msgstr ""
+msgstr "Kopijuoti dabartinę eilutę"
 
-#: index.html:1638 tablet7in.html:1899
+#: index.html:1638 tablet7in.html:1701
 msgid "Move Line Up"
-msgstr ""
+msgstr "Perkelti eilutę aukštyn"
 
-#: index.html:1639 tablet7in.html:1900
+#: index.html:1639 tablet7in.html:1702
 msgid "Move Line Down"
-msgstr ""
+msgstr "Perkelti eilutę žemyn"
 
-#: index.html:1640 tablet7in.html:1901
+#: index.html:1640 tablet7in.html:1703
 msgid "Copy Line Up"
-msgstr ""
+msgstr "Kopijuoti eilutę aukštyn"
 
-#: index.html:1641 tablet7in.html:1902
+#: index.html:1641 tablet7in.html:1704
 msgid "Copy Line Down"
-msgstr ""
+msgstr "Kopijuoti eilutę žemyn"
 
-#: index.html:1652 tablet7in.html:1913
+#: index.html:1652 tablet7in.html:1715
 msgid "Go to Start"
-msgstr ""
+msgstr "Eiti į pradžią"
 
-#: index.html:1653 tablet7in.html:1914
+#: index.html:1653 tablet7in.html:1716
 msgid "Go to End"
-msgstr ""
+msgstr "Eiti į pabaigą "
 
-#: index.html:1661 tablet7in.html:1922
+#: index.html:1661 tablet7in.html:1724
 msgid "Clear output"
-msgstr ""
+msgstr "Išvalyti išvestį"
 
-#: index.html:1664 tablet7in.html:1925
+#: index.html:1664 tablet7in.html:1727
 msgid "Output will appear here after running scripts..."
-msgstr ""
+msgstr "Vykdant scenarijus čia bus rodoma išvestis..."
 
-#: index.html:1674 tablet7in.html:1935
+#: index.html:1674 tablet7in.html:1737
 msgid "Quick Reference"
-msgstr ""
+msgstr "Trumpa atmintinė"
 
-#: index.html:1676 tablet7in.html:1937
+#: index.html:1676 tablet7in.html:1739
 msgid "Search functions..."
-msgstr ""
+msgstr "Ieškoti funkcijų..."
 
-#: index.html:1688 tablet7in.html:1949
+#: index.html:1688 tablet7in.html:1751
 msgid "Installed Scripts"
-msgstr ""
+msgstr "Įdiegti scenarijai"
 
-#: index.html:1691 tablet7in.html:1952
+#: index.html:1691 tablet7in.html:1754
 msgid "Filter scripts..."
-msgstr ""
+msgstr "Filtruoti scenarijus..."
 
-#: index.html:1693 tablet7in.html:1954
+#: index.html:1693 tablet7in.html:1756
 msgid "Loading scripts..."
-msgstr ""
+msgstr "Įkeliami scenarijai..."
 
-#: index.html:1701 tablet7in.html:1962
+#: index.html:1701 tablet7in.html:1764
 msgid "Execution History"
-msgstr ""
+msgstr "Vykdymo istorija"
 
-#: index.html:1704 tablet7in.html:1965
+#: index.html:1704 tablet7in.html:1767
 msgid "No execution history yet"
-msgstr ""
+msgstr "Vykdymo istorijos dar nėra"
 
-#: index.html:1732 tablet7in.html:1993
+#: index.html:1732 tablet7in.html:1795
 msgid "Search categorized actions... | Esc to reset"
-msgstr ""
+msgstr "Ieškoti pagal kategorijas suskirstytų veiksmų... | Esc – atstatyti"
 
-#: index.html:1747 tablet7in.html:2008
+#: index.html:1747 tablet7in.html:1810
 msgid "Run/toggle action"
 msgstr "Vykdyti/perjungti veiksmą"
 
-#: index.html:1767 tablet7in.html:2415
+#: index.html:1767 tablet7in.html:2660
 msgid "Active script:"
 msgstr "Aktyvus scenarijus:"
 
-#: index.html:1771 tablet7in.html:2420
+#: index.html:1771 tablet7in.html:2665
 msgid "Run selected script"
 msgstr "Vykdyti pasirinktą scenarijų"
 
-#: index.html:1772 tablet7in.html:2421
+#: index.html:1772 tablet7in.html:2666
 msgid "Stop current script"
 msgstr "Sustabdyti esamą scenarijų"
 
-#: index.html:1794 tablet7in.html:2028
+#: index.html:1794 tablet7in.html:1831
 msgid "Category"
-msgstr ""
+msgstr "Kategorija"
 
-#: index.html:1804 tablet7in.html:2038
+#: index.html:1804 tablet7in.html:1841
 msgid "Parameters"
-msgstr ""
+msgstr "Parametrai"
 
-#: index.html:1815 tablet7in.html:2049
+#: index.html:1815 tablet7in.html:1852
 msgid "What do you want to do?"
-msgstr ""
+msgstr "Ką norėtumete daryti?"
 
-#: index.html:1821 tablet7in.html:2055
+#: index.html:1821 tablet7in.html:1858
 msgid "Select action"
-msgstr ""
+msgstr "Pasirinkite veiksmą"
 
-#: index.html:1828 tablet7in.html:2062
+#: index.html:1828 tablet7in.html:1865
 msgid "Enter parameters"
-msgstr ""
+msgstr "Įvesti parametrus"
 
-#: index.html:1831 tablet7in.html:2065
+#: index.html:1831 tablet7in.html:1868
 msgid "Generate Code"
-msgstr ""
+msgstr "Sukurti kodą"
 
-#: index.html:1836 tablet7in.html:2070
+#: index.html:1836 tablet7in.html:1873
 msgid "Generated Code"
-msgstr ""
+msgstr "Sukurtas kodas"
 
-#: index.html:1850 tablet7in.html:2084
+#: index.html:1850 tablet7in.html:1887
 msgid "Send to Stellarium"
-msgstr ""
+msgstr "Siųsti į „Stellarium“"
 
-#: index.html:1851 tablet7in.html:2085
+#: index.html:1851 tablet7in.html:1888
 msgid "Insert in Editor"
-msgstr ""
+msgstr "Įterpti į redaktorių"
 
-#: index.html:1863 tablet7in.html:2097
+#: index.html:1863 tablet7in.html:1900
 msgid "Quick Examples"
-msgstr ""
+msgstr "Trumpi pavyzdžiai"
 
-#: index.html:1865 tablet7in.html:2099
+#: index.html:1865 tablet7in.html:1902
 msgid "View the Moon"
-msgstr ""
+msgstr "Stebėti Mėnulį"
 
-#: index.html:1866 tablet7in.html:2100
+#: index.html:1866 tablet7in.html:1903
 msgid "Observe from Cairo, Egypt"
-msgstr ""
+msgstr "Stebėkite iš Kairo, Egipto"
 
-#: index.html:1867 tablet7in.html:2101
+#: index.html:1867 tablet7in.html:1904
 msgid "Center View on Jupiter"
-msgstr ""
+msgstr "Vaizdas į Jupiterio centrą"
 
-#: index.html:1868 tablet7in.html:2102
+#: index.html:1868 tablet7in.html:1905
 msgid "Speed Up Time (1h/sec)"
-msgstr ""
+msgstr "Laiko pagreitinimas (1 val./sek.)"
 
-#: index.html:1869 tablet7in.html:2103
+#: index.html:1869 tablet7in.html:1906
 msgid "Toggle Equatorial Grid"
-msgstr ""
+msgstr "Įjungti / išjungti pusiaujo tinklelį"
 
-#: index.html:1870 tablet7in.html:2104
+#: index.html:1870 tablet7in.html:1907
 msgid "Capture Screenshot"
-msgstr ""
+msgstr "Padaryti ekrano kopiją"
 
-#: index.html:1871 tablet7in.html:2105
+#: index.html:1871 tablet7in.html:1908
 msgid "Toggle Atmosphere"
-msgstr ""
+msgstr "Įjungti / išjungti atmosferą"
 
-#: index.html:1872 tablet7in.html:2106
+#: index.html:1872 tablet7in.html:1909
 msgid "Toggle Constellation Lines"
-msgstr ""
+msgstr "Rodyti / paslėpti žvaigždynų linijas"
 
-#: index.html:1873 tablet7in.html:2107
+#: index.html:1873 tablet7in.html:1910
 msgid "Zoom to Andromeda Galaxy"
-msgstr ""
+msgstr "Priartinti prie Andromedos galaktikos"
 
-#: index.html:1878 tablet7in.html:2112
+#: index.html:1878 tablet7in.html:1915
 msgid "Recent Codes"
-msgstr ""
+msgstr "Naujausi kodai"
 
-#: index.html:1880 tablet7in.html:2114
+#: index.html:1880 tablet7in.html:1917
 msgid "No codes generated yet"
-msgstr ""
+msgstr "Kol kas kodų nesukurta"
 
-#: index.html:1902 tablet7in.html:2136
+#: index.html:1902 tablet7in.html:1939
 msgid "Select Type"
-msgstr ""
+msgstr "Pasirinkti tipą"
 
-#: index.html:1904 tablet7in.html:2138
+#: index.html:1904 tablet7in.html:1941
 msgid "Select type"
-msgstr ""
+msgstr "Pasirinkti tipą"
 
-#: index.html:1906 tablet7in.html:2140
+#: index.html:1906 tablet7in.html:1943
 msgid "Property"
-msgstr ""
+msgstr "Savybė"
 
-#: index.html:1916 tablet7in.html:2150
+#: index.html:1916 tablet7in.html:1953
 msgid "Select an Action"
-msgstr ""
+msgstr "Pasirinkite veiksmą"
 
-#: index.html:1922 tablet7in.html:2156
+#: index.html:1922 tablet7in.html:1959
 msgid "Select a Property"
-msgstr ""
+msgstr "Pasirinkite savybę"
 
-#: index.html:1933 tablet7in.html:2160
+#: index.html:1933 tablet7in.html:1970
 msgid "Custom Label"
-msgstr ""
+msgstr "Individualizuota etiketė"
 
-#: index.html:1934
+#: index.html:1934 tablet7in.html:1971
 msgid "Enter display name... Esc to clear"
-msgstr ""
+msgstr "Įveskite rodomąjį pavadinimą. Norėdami išvalyti, paspauskite „Esc“"
 
-#: index.html:1939 tablet7in.html:2172
+#: index.html:1939 tablet7in.html:1976
 msgid "Preview"
-msgstr ""
+msgstr "Peržiūra"
 
-#: index.html:1941 tablet7in.html:2174
+#: index.html:1941 tablet7in.html:1978
 msgid "Select a category and item to see preview"
-msgstr ""
+msgstr "Pasirinkite kategoriją ir elementą, kad pamatytumėte peržiūrą"
 
-#: index.html:1947 tablet7in.html:2180
+#: index.html:1947 tablet7in.html:1984
 msgid "Generated"
-msgstr ""
+msgstr "Sukurtas"
 
-#: index.html:1953 tablet7in.html:2186
+#: index.html:1953 tablet7in.html:1990
 msgid "Select an item to generate"
-msgstr ""
+msgstr "Pasirinkite elementą, kurį norite sugeneruoti"
 
-#: index.html:1962 tablet7in.html:2195
+#: index.html:1962 tablet7in.html:1999
 msgid "Add to My Buttons"
-msgstr ""
+msgstr "Pridėti prie „Mano mygtukų“"
 
-#: index.html:1963 tablet7in.html:2196
+#: index.html:1963 tablet7in.html:2000
 msgid "Add All Actions"
-msgstr ""
+msgstr "Pridėti visus veiksmus"
 
-#: index.html:1964 tablet7in.html:2197
+#: index.html:1964 tablet7in.html:2001
 msgid "Add All Properties"
-msgstr ""
+msgstr "Pridėti visas savybes"
 
-#: index.html:1970 tablet7in.html:2203
+#: index.html:1970 tablet7in.html:2007
 msgid "Add Category Actions"
-msgstr ""
+msgstr "Pridėti kategorijos veiksmus"
 
-#: index.html:1972 tablet7in.html:2205
+#: index.html:1972 tablet7in.html:2009
 msgid "Add Category Properties"
-msgstr ""
+msgstr "Pridėti kategorijos savybes"
 
-#: index.html:1977 tablet7in.html:2210
+#: index.html:1977 tablet7in.html:2014
 msgid "My Custom Buttons"
-msgstr ""
+msgstr "Mano pasirinktiniai mygtukai"
 
-#: index.html:1982 tablet7in.html:2215
+#: index.html:1982 tablet7in.html:2019
 msgid "No custom buttons yet. Add some from the generator above."
 msgstr ""
+"Dar nėra pasirinktinių mygtukų. Pridėkite keletą iš aukščiau esančio "
+"generatoriaus."
 
-#: index.html:1988 tablet7in.html:2221
+#: index.html:1988 tablet7in.html:2025
 msgid "Clear All"
-msgstr ""
+msgstr "Išvalyti viską"
 
-#: index.html:2001 tablet7in.html:2234
+#: index.html:2001 tablet7in.html:2038
 msgid "Services & Actions"
-msgstr ""
+msgstr "Paslaugos ir veiksmai"
 
-#: index.html:2002 tablet7in.html:2235
+#: index.html:2002 tablet7in.html:2039
 msgid "Filter..."
-msgstr ""
+msgstr "Filtruojama..."
 
-#: index.html:2005 tablet7in.html:2238
+#: index.html:2005 tablet7in.html:2042
 msgid "Loading services..."
-msgstr ""
+msgstr "Įkeliamos paslaugos..."
 
-#: index.html:2015 tablet7in.html:2248
+#: index.html:2015 tablet7in.html:2052
 msgid "Interactive Testing Environment for Stellarium Remote Control API"
-msgstr ""
+msgstr "Interaktyvi „Stellarium“ nuotolinio valdymo API testavimo aplinka"
 
-#: index.html:2019 tablet7in.html:2252
+#: index.html:2019 tablet7in.html:2056
 msgid "What is the API Explorer?"
-msgstr ""
+msgstr "Kas yra API naršyklė?"
 
-#: index.html:2181
+#: index.html:2181 tablet7in.html:2218
 msgid "Generate tour scripts for any object type loaded by Stellarium"
 msgstr ""
+"Sukurti turų scenarijus bet kokio tipo objektams, įkeltiems Stellarium "
+"programoje"
 
-#: index.html:2191
+#: index.html:2191 tablet7in.html:2228
 msgid "1. Select Object Type"
-msgstr ""
+msgstr "1. Pasirinkti objekto tipą"
 
-#: index.html:2198
+#: index.html:2198 tablet7in.html:2235
 msgid "Use translated names (i18n)"
-msgstr ""
+msgstr "Naudoti išverstus pavadinimus (i18n)"
 
-#: index.html:2200
+#: index.html:2200 tablet7in.html:2237
 msgid "uses current UI language"
-msgstr ""
+msgstr "naudoja dabartinę vartotojo sąsajos kalbą"
 
-#: index.html:2206
+#: index.html:2206 tablet7in.html:2243
 msgid "Loading object types from Stellarium..."
-msgstr ""
+msgstr "Įkeliami objektų tipai iš „Stellarium“..."
 
-#: index.html:2217
+#: index.html:2217 tablet7in.html:2254
 msgid "2. Select Objects"
-msgstr ""
+msgstr "2. Objekto pasirinkimas"
 
-#: index.html:2227
+#: index.html:2227 tablet7in.html:2264
 msgid "pick specific objects"
-msgstr ""
+msgstr "pasirinkti konkrečius objektus"
 
-#: index.html:2245
+#: index.html:2245 tablet7in.html:2282
 msgid "Select an object type above to load its objects"
-msgstr ""
+msgstr "Pasirinkite objekto tipą aukščiau, kad būtų įkelti jo objektai"
 
-#: index.html:2254
+#: index.html:2254 tablet7in.html:2291
 msgid "3. Script Options"
-msgstr ""
+msgstr "3. Scenarijų parinktys"
 
-#: index.html:2285
+#: index.html:2285 tablet7in.html:2322
 msgid ""
 "When checked, Stellarium automatically chooses the zoom level for each "
 "object based on its angular size. This uses StelMovementMgr.autoZoomIn() and"
@@ -2192,511 +2200,550 @@ msgid ""
 "Recommended for tours that mix very different object sizes (e.g. large "
 "nebulae and compact planetary nebulae)."
 msgstr ""
+"Kai ši parinktis pažymėta, „Stellarium“ automatiškai parenka kiekvieno "
+"objekto mastelio lygį pagal jo kampinį dydį. Tam naudojamos funkcijos "
+"StelMovementMgr.autoZoomIn() ir autoZoomOut(), o ne aukščiau nurodytos "
+"fiksuotos mastelio keitimo regėjimo lauko ir apžvalginio regėjimo lauko "
+"vertės. Rekomenduojama apžvalgoms, kuriose derinami labai skirtingo dydžio "
+"objektai (pvz., dideli ūkai ir kompaktiški planetiniai ūkai)."
 
-#: index.html:2288
+#: index.html:2288 tablet7in.html:2325
 msgid "Auto-zoom (use object angular size)"
-msgstr ""
+msgstr "Automatinis mastelio keitimas (pagal objekto kampinį dydį)"
 
-#: index.html:2291
+#: index.html:2291 tablet7in.html:2328
 msgid ""
 "Uses StelMovementMgr.autoZoomIn() and autoZoomOut() instead of zoomTo()"
 msgstr ""
+"Naudoja „StelMovementMgr.autoZoomIn()“ ir „autoZoomOut()“ vietoj „zoomTo()“"
 
-#: index.html:2292
+#: index.html:2292 tablet7in.html:2329
 msgid "uses StelMovementMgr.autoZoomIn/autoZoomOut"
-msgstr ""
+msgstr "naudoja StelMovementMgr.autoZoomIn/autoZoomOut"
 
-#: index.html:2299
+#: index.html:2299 tablet7in.html:2336
 msgid "Show object name labels on screen"
-msgstr ""
+msgstr "Ekrane rodyti objektų pavadinimų užrašus"
 
-#: index.html:2304
+#: index.html:2304 tablet7in.html:2341
 msgid "Show selection markers"
-msgstr ""
+msgstr "Rodyti pasirinkimo žymes"
 
-#: index.html:2311
+#: index.html:2311 tablet7in.html:2348
 msgid "save/restore full display state"
-msgstr ""
+msgstr "išsaugoti/atkurti visą ekrano būseną"
 
-#: index.html:2318
+#: index.html:2318 tablet7in.html:2355
 msgid "Lock current observer location and time"
-msgstr ""
+msgstr "Užfiksuoti dabartinę stebėtojo buvimo vietą ir laiką"
 
-#: index.html:2320
+#: index.html:2320 tablet7in.html:2357
 msgid "reproducible sky"
-msgstr ""
+msgstr "atkuriamas dangus"
 
-#: index.html:2328
+#: index.html:2328 tablet7in.html:2365
 msgid "Object Highlighting"
-msgstr ""
+msgstr "Objektų išskyrimas"
 
-#: index.html:2334
+#: index.html:2334 tablet7in.html:2371
 msgid "Draw marker on selected object"
-msgstr ""
+msgstr "Pridėti žymeklį prie pasirinkto objekto"
 
-#: index.html:2338
+#: index.html:2338 tablet7in.html:2375
 msgid "Shape:"
-msgstr ""
+msgstr "Forma:"
 
-#: index.html:2340
+#: index.html:2340 tablet7in.html:2377
 msgid "Cross"
 msgstr "Kryžius"
 
-#: index.html:2341
+#: index.html:2341 tablet7in.html:2378
 msgid "Circle"
-msgstr ""
+msgstr "Apskritimas"
 
-#: index.html:2342
+#: index.html:2342 tablet7in.html:2379
 msgid "Ellipse"
-msgstr ""
+msgstr "Elipsė"
 
-#: index.html:2343
+#: index.html:2343 tablet7in.html:2380
 msgid "Square"
-msgstr ""
+msgstr "Kvadratas"
 
-#: index.html:2344
+#: index.html:2344 tablet7in.html:2381
 msgid "Dotted Circle"
-msgstr ""
+msgstr "Taškinis apskritimas"
 
-#: index.html:2345
+#: index.html:2345 tablet7in.html:2382
 msgid "Circled Cross"
-msgstr ""
+msgstr "Apskritime patalpintas kryžius"
 
-#: index.html:2346
+#: index.html:2346 tablet7in.html:2383
 msgid "Dashed Square"
-msgstr ""
+msgstr "Brūkšniuotas kvadratas"
 
-#: index.html:2347
+#: index.html:2347 tablet7in.html:2384
 msgid "Squared Dotted Circle"
-msgstr ""
+msgstr "Kvadratinis taškuotas apskritimas"
 
-#: index.html:2348
+#: index.html:2348 tablet7in.html:2385
 msgid "Crossed Circle"
-msgstr ""
+msgstr "Kryžminis apskritimas"
 
-#: index.html:2349
+#: index.html:2349 tablet7in.html:2386
 msgid "Target"
-msgstr ""
+msgstr "Tikslas"
 
-#: index.html:2350
+#: index.html:2350 tablet7in.html:2387
 msgid "Gear"
-msgstr ""
+msgstr "Krumpliaratis"
 
-#: index.html:2351
+#: index.html:2351 tablet7in.html:2388
 msgid "Disk"
-msgstr ""
+msgstr "Diskas"
 
-#: index.html:2354
+#: index.html:2354 tablet7in.html:2391
 msgid "Color"
-msgstr ""
+msgstr "Spalva"
 
-#: index.html:2364
+#: index.html:2364 tablet7in.html:2401
 msgid "Keep marker after leaving object"
-msgstr ""
+msgstr "Paliekant objektą, išlaikyti žymeklį"
 
-#: index.html:2366
+#: index.html:2366 tablet7in.html:2403
 msgid "markers persist across the tour"
-msgstr ""
+msgstr "žymekliai išlieka viso turo metu"
 
-#: index.html:2373
+#: index.html:2373 tablet7in.html:2410
 msgid "Show label next to selected object"
-msgstr ""
+msgstr "Rodyti etiketę šalia pasirinkto objekto"
 
-#: index.html:2377
+#: index.html:2377 tablet7in.html:2414
 msgid "Color:"
-msgstr ""
+msgstr "Spalva:"
 
-#: index.html:2383
+#: index.html:2383 tablet7in.html:2420
 msgid "Position:"
-msgstr ""
+msgstr "Pozicija:"
 
-#: index.html:2385
+#: index.html:2385 tablet7in.html:2422
 msgid "North"
-msgstr ""
+msgstr "Šiaurė"
 
-#: index.html:2386
+#: index.html:2386 tablet7in.html:2423
 msgid "South"
-msgstr ""
+msgstr "Pietūs"
 
-#: index.html:2389
+#: index.html:2389 tablet7in.html:2426
 msgid "NE"
-msgstr ""
+msgstr "ŠR"
 
-#: index.html:2390
+#: index.html:2390 tablet7in.html:2427
 msgid "NW"
-msgstr ""
+msgstr "ŠV"
 
-#: index.html:2391
+#: index.html:2391 tablet7in.html:2428
 msgid "SE"
-msgstr ""
+msgstr "PR"
 
-#: index.html:2392
+#: index.html:2392 tablet7in.html:2429
 msgid "SW"
-msgstr ""
+msgstr "PV"
 
-#: index.html:2395
+#: index.html:2395 tablet7in.html:2432
 msgid "Connect:"
-msgstr ""
+msgstr "Prisijungti:"
 
-#: index.html:2399
+#: index.html:2399 tablet7in.html:2436
 msgid "Text only"
-msgstr ""
+msgstr "Tiktai tekstas"
 
-#: index.html:2406
+#: index.html:2406 tablet7in.html:2443
 msgid "Keep label after leaving object"
-msgstr ""
+msgstr "Palikti etiketę atitraukus žymeklį nuo objekto"
 
-#: index.html:2408
+#: index.html:2408 tablet7in.html:2445
 msgid "labels persist across the tour"
-msgstr ""
+msgstr "etiketės išlieka viso turo metu"
 
-#: index.html:2413
+#: index.html:2413 tablet7in.html:2450
 msgid "Cleanup at end of tour:"
-msgstr ""
+msgstr "Valymas turo pabaigoje:"
 
-#: index.html:2417
+#: index.html:2417 tablet7in.html:2454
 msgid "Delete all markers at end"
-msgstr ""
+msgstr "Pabaigoje ištrinti visus žymeklius"
 
-#: index.html:2422
+#: index.html:2422 tablet7in.html:2459
 msgid "Delete all labels at end"
-msgstr ""
+msgstr "Pabaigoje ištrinti visas etiketes"
 
-#: index.html:2434
+#: index.html:2434 tablet7in.html:2471
 msgid "Deep Sky Options"
-msgstr ""
+msgstr "Giliojo dangaus parinktys"
 
-#: index.html:2440
+#: index.html:2440 tablet7in.html:2477
 msgid "Show DSO hints (markers)"
-msgstr ""
+msgstr "Rodyti GDO užuominas (žymes)"
 
-#: index.html:2445
+#: index.html:2445 tablet7in.html:2482
 msgid "Hints amount:"
-msgstr ""
+msgstr "Užuominų kiekis:"
 
-#: index.html:2451
+#: index.html:2451 tablet7in.html:2488
 msgid "Labels amount:"
-msgstr ""
+msgstr "Etikečių kiekis:"
 
-#: index.html:2461
+#: index.html:2461 tablet7in.html:2498
 msgid "Enable DSS background survey"
-msgstr ""
+msgstr "Įjungti DSS foninę apklausą"
 
-#: index.html:2463
+#: index.html:2463 tablet7in.html:2500
 msgid "real photographic sky background via ToastMgr"
-msgstr ""
+msgstr "tikras fotografinis dangaus fonas iš „ToastMgr“"
 
-#: index.html:2466
+#: index.html:2466 tablet7in.html:2503
 msgid "DSS visibility time:"
-msgstr ""
+msgstr "DSS matomumo trukmė:"
 
-#: index.html:2476
+#: index.html:2476 tablet7in.html:2513
 msgid "Show outlines for large DSOs"
-msgstr ""
+msgstr "Rodyti didelių GDO kontūrus"
 
-#: index.html:2482
+#: index.html:2482 tablet7in.html:2519
 msgid "Proportional hints (size = real angular size)"
-msgstr ""
+msgstr "Proporcingos užuominos (dydis = tikrasis kampinis dydis)"
 
-#: index.html:2490
+#: index.html:2490 tablet7in.html:2527
 msgid ""
 "Filter which catalogs are visible. These options are mutually exclusive."
 msgstr ""
+"Filtruokite, kurie katalogai bus rodomi. Šios parinktys viena kitą išskiria."
 
-#: index.html:2491
+#: index.html:2491 tablet7in.html:2528
 msgid "Catalog filters:"
-msgstr ""
+msgstr "Katalogo filtrai:"
 
-#: index.html:2495
+#: index.html:2495 tablet7in.html:2532
 msgid ""
 "Show only Messier objects. Equivalent to NebulaMgr.setCatalogFilters(4). Use"
 " this if you want the tour to contain only M1..M110. For more details on "
 "setCatalogFilters, see the Quick Reference panel in the Script Editor tab."
 msgstr ""
+"Rodyti tik Mesjė objektus. Tai atitinka funkciją "
+"„NebulaMgr.setCatalogFilters(4)“. Naudokite šią funkciją, jei norite, kad "
+"ekskursijoje būtų rodomi tik objektai nuo M1 iki M110. Daugiau informacijos "
+"apie funkciją „setCatalogFilters“ rasite skydelyje „Greita nuoroda“ skirtuke"
+" „Scenarijų redaktorius“."
 
-#: index.html:2498
+#: index.html:2498 tablet7in.html:2535
 msgid "Show only Messier objects"
-msgstr ""
+msgstr "Rodyti tik Mesjė objektus"
 
-#: index.html:2501
+#: index.html:2501 tablet7in.html:2538
 msgid "NebulaMgr.setCatalogFilters(4)"
-msgstr ""
+msgstr "NebulaMgr.setCatalogFilters(4)"
 
-#: index.html:2506
+#: index.html:2506 tablet7in.html:2543
 msgid ""
 "Show only the three standard catalogs: Messier, NGC, and IC. Equivalent to "
 "NebulaMgr.selectStandardCatalogs(). Recommended for traditional observing "
 "tours. See the Quick Reference panel in the Script Editor tab for other "
 "catalog combinations."
 msgstr ""
+"Rodyti tik tris standartinius katalogus: „Messier“, „NGC“ ir „IC“. Atitinka "
+"funkciją „NebulaMgr.selectStandardCatalogs()“. Rekomenduojama tradiciniams "
+"stebėjimo maršrutams. Kitus katalogų derinius rasite skiltyje „Greitoji "
+"nuoroda“ skirtuke „Skriptų redaktorius“."
 
-#: index.html:2509
+#: index.html:2509 tablet7in.html:2546
 msgid "Standard catalogs only (M, NGC, IC)"
-msgstr ""
+msgstr "Tik standartiniai katalogai (M, NGC, IC)"
 
-#: index.html:2512
+#: index.html:2512 tablet7in.html:2549
 msgid "NebulaMgr.selectStandardCatalogs()"
-msgstr ""
+msgstr "NebulaMgr.selectStandardCatalogs()"
 
-#: index.html:2517
+#: index.html:2517 tablet7in.html:2554
 msgid ""
 "Show all deep-sky catalogs loaded by Stellarium (Messier, NGC, IC, and any "
 "other enabled catalogs). Equivalent to NebulaMgr.selectAllCatalogs(). Use "
 "this if you want the complete set of objects. For detailed information about"
 " selectAllCatalogs, see the Quick Reference panel in the Script Editor tab."
 msgstr ""
+"Rodyti visus „Stellarium“ įkeltus gilaus dangaus katalogus (Messier, NGC, IC"
+" ir kitus įjungtus katalogus). Atitinka „NebulaMgr.selectAllCatalogs()“. "
+"Naudokite šią funkciją, jei norite gauti visą objektų rinkinį. Išsamią "
+"informaciją apie „selectAllCatalogs“ rasite skiltyje „Greitoji nuoroda“ "
+"skirtuke „Skriptų redaktorius“."
 
-#: index.html:2520
+#: index.html:2520 tablet7in.html:2557
 msgid "Show all catalogs"
-msgstr ""
+msgstr "Rodyti visus katalogus"
 
-#: index.html:2523
+#: index.html:2523 tablet7in.html:2560
 msgid "NebulaMgr.selectAllCatalogs()"
-msgstr ""
+msgstr "NebulaMgr.selectAllCatalogs()"
 
-#: index.html:2536
+#: index.html:2536 tablet7in.html:2573
 msgid "Generate Script"
-msgstr ""
+msgstr "Sukurti scenarijų"
 
-#: index.html:2542 index.html:4925
+#: index.html:2542 index.html:4925 tablet7in.html:2579 tablet7in.html:4972
 msgid "Send to Script Editor"
-msgstr ""
+msgstr "Siųsti į scenarijų redaktorių"
 
-#: index.html:2545
+#: index.html:2545 tablet7in.html:2582
 msgid "How to use the Scripts Generator"
-msgstr ""
+msgstr "Kaip naudotis scenarijų generatoriumi"
 
-#: index.html:2553
+#: index.html:2553 tablet7in.html:2590
 msgid "Preview (read-only):"
-msgstr ""
+msgstr "Peržiūra (tik skaityti):"
 
-#: index.html:2554
+#: index.html:2554 tablet7in.html:2591
 msgid "Generated script will appear here."
-msgstr ""
+msgstr "Čia bus rodomas sukurtas scenarijus."
 
-#: index.html:2566
+#: index.html:2566 tablet7in.html:2603
 msgid "API Status"
-msgstr ""
+msgstr "API Statusas"
 
-#: index.html:2569
+#: index.html:2569 tablet7in.html:2606
 msgid "Checking connection..."
-msgstr ""
+msgstr "Tikrinamas ryšys..."
 
-#: index.html:2576
+#: index.html:2576 tablet7in.html:2613
 msgid "Current Selection"
-msgstr ""
+msgstr "Dabartinis pasirinkimas"
 
-#: index.html:2579
+#: index.html:2579 tablet7in.html:2616
 msgid "Nothing selected yet"
-msgstr ""
+msgstr "Dar nieko nepasirinkta"
 
-#: index.html:2586
+#: index.html:2586 tablet7in.html:2623
 msgid "Quick Help"
-msgstr ""
+msgstr "Greita pagalba"
 
-#: index.html:2588
+#: index.html:2588 tablet7in.html:2625
 msgid "How it works:"
-msgstr ""
+msgstr "Kaip tai veikia:"
 
-#: index.html:2590
+#: index.html:2590 tablet7in.html:2627
 msgid "Select an object type from panel 1 (e.g. Nebulae, Messier Catalogue)."
 msgstr ""
+"Pasirinkite objekto tipą iš 1-ojo skydelio (pvz., Ūkai, Mesjė katalogas)."
 
-#: index.html:2591
+#: index.html:2591 tablet7in.html:2628
 msgid "The objects of that type load automatically in panel 2."
-msgstr ""
+msgstr "Šio tipo objektai automatiškai įkeliami į 2-ąjį skydelį."
 
-#: index.html:2592
+#: index.html:2592 tablet7in.html:2629
 msgid ""
 "Either include ALL objects, or enable Multi-Select to pick specific ones."
 msgstr ""
+"Įtraukite VISUS objektus arba įjunkite kelių pasirinkimų funkciją, kad "
+"galėtumėte pasirinkti konkrečius objektus."
 
-#: index.html:2593
+#: index.html:2593 tablet7in.html:2630
 msgid "Adjust options in panel 3 (duration, FOV, labels...)."
 msgstr ""
+"Nustatykite parinktis 3-iajame skydelyje (trukmė, matymo laukas, "
+"pavadinimai...)."
 
-#: index.html:2594
+#: index.html:2594 tablet7in.html:2631
 msgid "Click Generate Script — the result appears in the preview."
 msgstr ""
+"Spustelėkite „Sukurti scenarijų“ — rezultatas pasirodys peržiūros lange."
 
-#: index.html:2595
+#: index.html:2595 tablet7in.html:2632
 msgid "Use 'Send to Script Editor' to open it in the editor and run it."
 msgstr ""
+"Naudokite „Siųsti į scenarijų redaktorių“, kad jį atidarytumėte redaktoriuje"
+" ir paleistumėte."
 
-#: index.html:2598
+#: index.html:2598 tablet7in.html:2635
 msgid "Tip:"
-msgstr ""
+msgstr "Patarimas:"
 
-#: index.html:2599
+#: index.html:2599 tablet7in.html:2636
 msgid ""
 "The i18n checkbox controls whether names appear in your UI language or in "
 "English. This affects both the generated script content and the preview."
 msgstr ""
+"Varnelė „i18n“ nustato, ar pavadinimai bus rodomi vartotojo sąsajos kalba, "
+"ar anglų kalba. Tai turi įtakos tiek sugeneruotam scenarijaus turiniui, tiek"
+" peržiūrai."
 
-#: index.html:2626 tablet7in.html:2449
+#: index.html:2626 tablet7in.html:2701
 msgid "Planet map pointer"
 msgstr "Planetos žemėlapio rodyklė"
 
-#: index.html:2631
+#: index.html:2631 tablet7in.html:2706
 msgid "Reset zoom"
-msgstr ""
+msgstr "Atstatyti mastelį"
 
-#: index.html:2638 tablet7in.html:2453
+#: index.html:2638 tablet7in.html:2713
 msgid "Type to search location"
 msgstr "Įveskite paieškos vietą"
 
-#: index.html:2640
+#: index.html:2640 tablet7in.html:2715
 msgid "Radius:"
-msgstr ""
+msgstr "Spindulys:"
 
-#: index.html:2690
+#: index.html:2690 tablet7in.html:2765
 msgid "Place"
-msgstr ""
+msgstr "Vieta"
 
-#: index.html:2766 tablet7in.html:131
+#: index.html:2766 tablet7in.html:2836
 msgid "Scenery3d"
 msgstr "Scenery3d"
 
-#: index.html:2784 tablet7in.html:2482
+#: index.html:2784 tablet7in.html:2854
 msgid "Interaction"
 msgstr "Sąveika"
 
-#: index.html:2785 tablet7in.html:2483
+#: index.html:2785 tablet7in.html:2855
 msgid "Current scene:"
 msgstr "Dabartinė scena:"
 
-#: index.html:2789 tablet7in.html:2486
+#: index.html:2789 tablet7in.html:2859
 msgid "View controls"
 msgstr "Peržiūrėti valdiklius"
 
-#: index.html:2795 tablet7in.html:2492
+#: index.html:2795 tablet7in.html:2865
 msgid "Movement controls"
 msgstr "Judesio valdymas"
 
-#: index.html:2870 index.html:2875 tablet7in.html:2504
+#: index.html:2870 index.html:2875 tablet7in.html:2916 tablet7in.html:2921
 msgid "Torchlight"
 msgstr "Žibintuvėlis"
 
-#: index.html:2923
+#: index.html:2923 tablet7in.html:2969
 msgid "Position on screen"
-msgstr ""
+msgstr "Padėtis ekrane"
 
-#: index.html:3083 tablet7in.html:2511
+#: index.html:3083 tablet7in.html:3129
 msgid "Scene selection"
 msgstr "Scenos pasirinkimas"
 
-#: index.html:3086 tablet7in.html:2515
+#: index.html:3086 tablet7in.html:3132
 msgid "Load selected scene"
 msgstr "Įkelti pasirinktą sceną"
 
 #: index.html:3254 index.html:3293 index.html:3335 index.html:3381
-#: index.html:3420 index.html:3459
+#: index.html:3420 index.html:3459 tablet7in.html:3300 tablet7in.html:3339
+#: tablet7in.html:3381 tablet7in.html:3427 tablet7in.html:3466
+#: tablet7in.html:3505
 msgid "Enable this line"
-msgstr ""
+msgstr "Įjungti šią eilutę"
 
-#: index.html:3265 index.html:3304
+#: index.html:3265 index.html:3304 tablet7in.html:3311 tablet7in.html:3350
 msgid "Azimuth (degrees)"
-msgstr ""
+msgstr "Azimutas (laipsniai)"
 
 #: index.html:3271 index.html:3310 index.html:3356 index.html:3398
-#: index.html:3437 index.html:3476 index.html:4937
+#: index.html:3437 index.html:3476 index.html:4937 tablet7in.html:3317
+#: tablet7in.html:3356 tablet7in.html:3402 tablet7in.html:3444
+#: tablet7in.html:3483 tablet7in.html:3522 tablet7in.html:4984
 msgid "Label"
-msgstr ""
+msgstr "Etiketė"
 
-#: index.html:3348 index.html:3392
+#: index.html:3348 index.html:3392 tablet7in.html:3394 tablet7in.html:3438
 msgid "Altitude (degrees)"
-msgstr ""
+msgstr "Altitudė (laipsniai)"
 
-#: index.html:3357
+#: index.html:3357 tablet7in.html:3403
 msgid "Custom label"
-msgstr ""
+msgstr "Individualizuota etiketė"
 
-#: index.html:3431 index.html:3470
+#: index.html:3431 index.html:3470 tablet7in.html:3477 tablet7in.html:3516
 msgid "Declination (J2000 degrees)"
-msgstr ""
+msgstr "Deklinacija (J2000 laipsniai)"
 
 #: index.html:3609 index.html:3610 index.html:3611 index.html:3612
-#: index.html:3613 index.html:3614 tablet7in.html:658
+#: index.html:3613 index.html:3614 tablet7in.html:3655 tablet7in.html:3656
+#: tablet7in.html:3657 tablet7in.html:3658 tablet7in.html:3659
+#: tablet7in.html:3660
 msgid "Current Planet:"
 msgstr "Dabartinė planeta:"
 
-#: index.html:3651 tablet7in.html:648
+#: index.html:3651 tablet7in.html:3697
 msgid "Line width:"
 msgstr "Linijos storis:"
 
-#: index.html:4134
+#: index.html:4134 tablet7in.html:4180
 msgid "normal"
-msgstr ""
+msgstr "normal."
 
-#: index.html:4190 tablet7in.html:2526
+#: index.html:4190 tablet7in.html:4237
 msgid "Scan"
 msgstr "Skenuoti"
 
-#: index.html:4197 tablet7in.html:2533
+#: index.html:4197 tablet7in.html:4244
 msgid "Controller Settings"
 msgstr "Valdiklio nustatymai"
 
-#: index.html:4200 tablet7in.html:2536
+#: index.html:4200 tablet7in.html:4247
 msgid "Active Device:"
 msgstr "Aktyvuotas įrenginys:"
 
-#: index.html:4208 tablet7in.html:2544
+#: index.html:4208 tablet7in.html:4255
 msgid "Device:"
 msgstr "Įrenginys:"
 
-#: index.html:4216 tablet7in.html:2552
+#: index.html:4216 tablet7in.html:4263
 msgid "Vendor:"
 msgstr "Pardavėjas:"
 
-#: index.html:4220 tablet7in.html:2556
+#: index.html:4220 tablet7in.html:4267
 msgid "Device ID:"
 msgstr "Įrenginio ID:"
 
-#: index.html:4224 tablet7in.html:2560
+#: index.html:4224 tablet7in.html:4271
 msgid "Buttons/Axes:"
 msgstr "Mygtukai/Ašys:"
 
-#: index.html:4230 tablet7in.html:2566
+#: index.html:4230 tablet7in.html:4277
 msgid "Joystick Preview"
 msgstr "Vairalazdės peržiūra"
 
-#: index.html:4236 tablet7in.html:2572
+#: index.html:4236 tablet7in.html:4283
 msgid "Left Stick"
 msgstr "Kairioji svirtis"
 
-#: index.html:4237 tablet7in.html:2573
+#: index.html:4237 tablet7in.html:4284
 msgid "View movement"
 msgstr "Peržiūrėti judesį"
 
-#: index.html:4240 tablet7in.html:2576
+#: index.html:4240 tablet7in.html:4287
 msgid "Direction:"
 msgstr "Kryptis:"
 
-#: index.html:4246 tablet7in.html:2582
+#: index.html:4246 tablet7in.html:4293
 msgid "Invert X"
 msgstr "Invertuoti X"
 
-#: index.html:4250 index.html:4269 tablet7in.html:2586 tablet7in.html:2605
+#: index.html:4250 index.html:4269 tablet7in.html:4297 tablet7in.html:4316
 msgid "Invert Y"
 msgstr "Invertuoti Y"
 
-#: index.html:4259 tablet7in.html:2595
+#: index.html:4259 tablet7in.html:4306
 msgid "Right Stick"
 msgstr "Dešinioji svirtis"
 
-#: index.html:4260 tablet7in.html:2596
+#: index.html:4260 tablet7in.html:4307
 msgid "Continuous zoom"
 msgstr "Nuolatinis priartinimas"
 
-#: index.html:4263 tablet7in.html:2599
+#: index.html:4263 tablet7in.html:4310
 msgid "Current FOV:"
 msgstr "Dabartinis RL:"
 
-#: index.html:4278 tablet7in.html:2614
+#: index.html:4278 tablet7in.html:4325
 msgid "Joystick Calibration"
 msgstr "Vairalazdės kalibravimas"
 
-#: index.html:4286 tablet7in.html:2622
+#: index.html:4286 tablet7in.html:4333
 msgid ""
 "Move joysticks in circles to calibrate center position. Press any button to "
 "finish."
@@ -2704,47 +2751,47 @@ msgstr ""
 "Judinkite vairasvirtę ratu, kad nustatytumėte centrinę padėtį. Norėdami "
 "baigti, paspauskite bet kurį mygtuką."
 
-#: index.html:4295 tablet7in.html:2631
+#: index.html:4295 tablet7in.html:4342
 msgid "Test Vibration"
 msgstr "Vibracijos Testas "
 
-#: index.html:4296 tablet7in.html:2632
+#: index.html:4296 tablet7in.html:4343
 msgid "Manual test (uses full intensity)"
 msgstr "Rankinis testas (naudojamas didžiausias intensyvumas)"
 
-#: index.html:4301 tablet7in.html:2637
+#: index.html:4301 tablet7in.html:4348
 msgid "Vibration Feedback"
 msgstr "Vibracijos grįžtamasis ryšys"
 
-#: index.html:4302 tablet7in.html:2638
+#: index.html:4302 tablet7in.html:4349
 msgid "works in Chrome/Edge"
 msgstr "veikia „Chrome“ ir „Edge“ naršyklėse"
 
-#: index.html:4308 tablet7in.html:2644
+#: index.html:4308 tablet7in.html:4355
 msgid "Vibration Intensity:"
 msgstr "Vibracijos intensyvumas:"
 
-#: index.html:4317 tablet7in.html:2653
+#: index.html:4317 tablet7in.html:4364
 msgid "Sensitivity:"
 msgstr "Jautrumas:"
 
-#: index.html:4326 tablet7in.html:2662
+#: index.html:4326 tablet7in.html:4373
 msgid "Deadzone:"
 msgstr "Nejautrumo zona:"
 
-#: index.html:4335 tablet7in.html:2671
+#: index.html:4335 tablet7in.html:4382
 msgid "Zoom Speed:"
 msgstr "Didinimo greitis:"
 
-#: index.html:4344 tablet7in.html:2680
+#: index.html:4344 tablet7in.html:4391
 msgid "Movement Speed:"
 msgstr "Judesio greitis:"
 
-#: index.html:4354 tablet7in.html:2690
+#: index.html:4354 tablet7in.html:4401
 msgid "Button Customization"
 msgstr "Mygtukų pritaikymas"
 
-#: index.html:4361 tablet7in.html:2697
+#: index.html:4361 tablet7in.html:4408
 msgid ""
 "Each connected controller has its own independent profile. Select a device "
 "from 'Active Device' to customize."
@@ -2752,23 +2799,23 @@ msgstr ""
 "Kiekvienas prijungtas valdiklis turi savo atskirą profilį. Norėdami "
 "pritaikyti nustatymus, pasirinkite įrenginį iš sąrašo „Aktyvūs įrenginiai“."
 
-#: index.html:4365 tablet7in.html:2701
+#: index.html:4365 tablet7in.html:4412
 msgid "Reset Mappings"
 msgstr "Atstatyti priskyrimus"
 
-#: index.html:4366 tablet7in.html:2702
+#: index.html:4366 tablet7in.html:4413
 msgid "Save Mappings"
 msgstr "Išsaugoti priskyrimus"
 
-#: index.html:4367 tablet7in.html:2703
+#: index.html:4367 tablet7in.html:4414
 msgid "Export Profile"
 msgstr "Eksportuoti profilį"
 
-#: index.html:4368 tablet7in.html:2704
+#: index.html:4368 tablet7in.html:4415
 msgid "Import Profile"
 msgstr "Importuoti profilį"
 
-#: index.html:4371 tablet7in.html:2707
+#: index.html:4371 tablet7in.html:4418
 msgid ""
 "Profiles are saved per device and can be exported/imported for backup or "
 "sharing"
@@ -2776,11 +2823,11 @@ msgstr ""
 "Profiliai išsaugomi atskirai kiekvienam įrenginiui ir juos galima "
 "eksportuoti arba importuoti atsarginės kopijos sukūrimui ar dalijimuisi"
 
-#: index.html:4378 tablet7in.html:2714
+#: index.html:4378 tablet7in.html:4425
 msgid "Live Input Monitor"
 msgstr "Realaus laiko įvesties monitorius"
 
-#: index.html:4379 tablet7in.html:2715
+#: index.html:4379 tablet7in.html:4426
 msgid ""
 "Real-time raw values from the browser's Gamepad API. Buttons show press "
 "state, Axes show visual meter. Use this panel to verify button and axis "
@@ -2790,34 +2837,34 @@ msgstr ""
 "paspaudimo būseną, o ašys – vizualų matuoklį. Naudokite šį skydelį, kad "
 "patikrintumėte mygtukų ir ašių priskyrimus."
 
-#: index.html:4385 tablet7in.html:2721
+#: index.html:4385 tablet7in.html:4432
 msgid "Buttons"
 msgstr "Mygtukai"
 
-#: index.html:4387 index.html:4394 index.html:4402 tablet7in.html:2723
-#: tablet7in.html:2730 tablet7in.html:2738
+#: index.html:4387 index.html:4394 index.html:4402 tablet7in.html:4434
+#: tablet7in.html:4441 tablet7in.html:4449
 msgid "Waiting for controller input..."
 msgstr "Laukiama valdiklio komandos..."
 
-#: index.html:4392 tablet7in.html:2728
+#: index.html:4392 tablet7in.html:4439
 msgid "Axes"
 msgstr "Ašys"
 
-#: index.html:4400 tablet7in.html:2736
+#: index.html:4400 tablet7in.html:4447
 msgid "Device Information"
 msgstr "Informacija apie įrenginį"
 
-#: index.html:4405 tablet7in.html:2741
+#: index.html:4405 tablet7in.html:4452
 msgid "Understanding Raw Values"
 msgstr "Neapdorotų reikšmių supratimas"
 
-#: index.html:4406 tablet7in.html:2742
+#: index.html:4406 tablet7in.html:4453
 msgid "Buttons: Range 0.0 (not pressed) to 1.0 (green = fully pressed)."
 msgstr ""
 "Mygtukai: diapazonas nuo 0,0 (nepaspaustas) iki 1,0 (žalias = visiškai "
 "paspaustas)."
 
-#: index.html:4407 tablet7in.html:2743
+#: index.html:4407 tablet7in.html:4454
 msgid ""
 "Axes: -1.0 to 1.0 with visual meter Center position is 0.0. Triggers (L2/R2)"
 " show gradual values."
@@ -2825,7 +2872,7 @@ msgstr ""
 "Ašys: nuo -1,0 iki 1,0 su vaizdiniu matuokliu. Vidurinė padėtis yra 0,0. "
 "Trigeriai (L2/R2) rodo laipsniškas reikšmes."
 
-#: index.html:4408 tablet7in.html:2744
+#: index.html:4408 tablet7in.html:4455
 msgid ""
 "Note: Different browsers may report the same physical button on different "
 "indices. Use this panel to identify the correct mapping for your setup."
@@ -2834,87 +2881,115 @@ msgstr ""
 "skirtingiems indeksams. Naudokite šį skydelį, kad nustatytumėte jūsų "
 "konfigūracijai tinkamą atitikmenį."
 
-#: index.html:4437 tablet7in.html:2773
+#: index.html:4437 tablet7in.html:4484
 msgid "No response from server"
 msgstr "Nėra atsakymo iš serverio"
 
-#: index.html:4438 tablet7in.html:2774
+#: index.html:4438 tablet7in.html:4485
 msgid "No response from server for %1 seconds. Is Stellarium still running?"
 msgstr "Nėra atsakymo iš serverio jau %1 sek.. Ar Stellarium vis dar veikia?"
 
-#: index.html:4450
+#: index.html:4450 tablet7in.html:4497
 msgid "Constellation Controls"
-msgstr ""
+msgstr "Žvaigždynų valdymas"
 
-#: index.html:4453
+#: index.html:4453 tablet7in.html:4500
 msgid ""
 "These controls filter, navigate, and select constellations. Settings are "
 "remembered while you work with the current culture."
 msgstr ""
+"Šie valdikliai skirti žvaigždynams filtruoti, naršyti ir rinktis. Nustatymai"
+" išsaugomi, kol dirbate su dabartine kultūra."
 
-#: index.html:4456
+#: index.html:4456 tablet7in.html:4503
 msgid "1. Filter Constellations"
-msgstr ""
+msgstr "1. Žvaigždynų filtravimas"
 
-#: index.html:4459
+#: index.html:4459 tablet7in.html:4506
 msgid ""
 "Shows only constellations currently above your horizon. When enabled, you "
 "will immediately see:"
 msgstr ""
+"Rodo tik tuos žvaigždynus, kurie šiuo metu yra virš jūsų horizonto. Įjungus "
+"šią funkciją, iš karto pamatysite:"
 
-#: index.html:4462
+#: index.html:4462 tablet7in.html:4509
 msgid "A counter in the tab header showing 'visible / total' (e.g. 48 / 88)."
 msgstr ""
+"Skirtuko antraštėje esantis skaitiklį, rodantį „matomi / iš viso“ (pvz., 48 "
+"/ 88)."
 
-#: index.html:4463
+#: index.html:4463 tablet7in.html:4510
 msgid ""
 "A snapshot below the controls showing the observer location, UTC time, and "
 "Julian Day at which the filter was applied."
 msgstr ""
+"Kadras po valdymo elementais, kuriame nurodyta stebėtojo buvimo vieta, UTC "
+"laikas ir Julijaus diena, kurią buvo pritaikytas filtras."
 
-#: index.html:4464
+#: index.html:4464 tablet7in.html:4511
 msgid ""
 "The counter and the snapshot are refreshed automatically on the selected "
 "interval, so they always match the sky you see now."
 msgstr ""
+"Skaitiklis ir momentinė nuotrauka atnaujinami automatiškai pasirinktu "
+"intervalu, todėl jie visada atitinka tai, ką matote danguje šiuo metu."
 
 #: index.html:4467 index.html:4530 index.html:4572 index.html:4625
+#: tablet7in.html:4514 tablet7in.html:4577 tablet7in.html:4619
+#: tablet7in.html:4672
 msgid "Refresh visibility"
-msgstr ""
+msgstr "Atnaujinti matomumą"
 
-#: index.html:4468
+#: index.html:4468 tablet7in.html:4515
 msgid ""
 "Controls how often the snapshot and the filtered list are updated: 60s, "
 "180s, 7min, or Manual. In Manual mode, click the Refresh button to fetch a "
 "new snapshot. The refresh interval is shared across all four tabs — changing"
 " it here affects Asterisms, Lunar Mansions, and Stars too."
 msgstr ""
+"Nustato, kaip dažnai atnaujinama momentinė kopija ir filtruotas sąrašas: kas"
+" 60 s, 180 s, 7 min arba rankiniu būdu. Rankinio atnaujinimo režimu "
+"spustelėkite mygtuką „Atnaujinti“, kad gautumėte naują momentinę kopiją. "
+"Atnaujinimo intervalas galioja visose keturiose kortelėse – jį pakeitus čia,"
+" tai turės įtakos ir žvaigždynams, Mėnulio dvarams bei žvaigždėms."
 
 #: index.html:4471 index.html:4534 index.html:4576 index.html:4629
+#: tablet7in.html:4518 tablet7in.html:4581 tablet7in.html:4623
+#: tablet7in.html:4676
 msgid "Show names as"
-msgstr ""
+msgstr "Rodyti pavadinimus kaip"
 
-#: index.html:4472
+#: index.html:4472 tablet7in.html:4519
 msgid ""
 "Default uses the name from index.json. Translated uses the name in your "
 "Stellarium language. Changing this is instant after the first fetch."
 msgstr ""
+"Pagal numatytuosius nustatymus naudojamas pavadinimas iš failo „index.json“."
+" Vertimo režime naudojamas pavadinimas, nurodytas jūsų „Stellarium“ kalboje."
+" Šis pakeitimas įsigalioja iškart po pirmojo duomenų atsisiuntimo."
 
-#: index.html:4475 index.html:4538 index.html:4580
+#: index.html:4475 index.html:4538 index.html:4580 tablet7in.html:4522
+#: tablet7in.html:4585 tablet7in.html:4627
 msgid "2. Navigate"
-msgstr ""
+msgstr "2. Navigacija"
 
 #: index.html:4477 index.html:4540 index.html:4582 index.html:4675
+#: tablet7in.html:4524 tablet7in.html:4587 tablet7in.html:4629
+#: tablet7in.html:4722
 msgid "Navigation FOV"
-msgstr ""
+msgstr "Navigacijos RL"
 
-#: index.html:4478
+#: index.html:4478 tablet7in.html:4525
 msgid ""
 "Zoom level applied when you click a constellation. Smaller values = more "
 "zoomed in. Useful for detailed views of small constellations."
 msgstr ""
+"Padidinimo lygis, taikomas paspaudus ant žvaigždyno. Mažesnės reikšmės "
+"reiškia didesnį didinimą. Tai naudinga norint išsamiai apžiūrėti mažus "
+"žvaigždynus."
 
-#: index.html:4482
+#: index.html:4482 tablet7in.html:4529
 msgid ""
 "Controls whether the constellation is isolated when you click it. When "
 "unchecked (default), the selected constellation is isolated: its own lines, "
@@ -2922,466 +2997,626 @@ msgid ""
 "The behavior of successive selections depends on two settings in the Options"
 " panel below:"
 msgstr ""
+"Nustato, ar žvaigždynas bus išskirtas, kai jį paspausite. Kai šis langelis "
+"nepažymėtas (numatyta reikšmė), pasirinktas žvaigždynas išskiriamas: rodomos"
+" jo linijos, ribos ir iliustracijos, o KITI žvaigždynai paslėpiami. "
+"Tolimesnių pasirinkimų veikimas priklauso nuo dviejų nustatymų, esančių "
+"žemiau esančiame „Parinktys“ skydelyje:"
 
-#: index.html:4487
+#: index.html:4487 tablet7in.html:4534
 msgid ""
 "Each newly selected constellation is added to the isolated set. Previously "
 "isolated ones remain visible. This lets you build a custom group of "
 "constellations on screen."
 msgstr ""
+"Kiekvienas naujai pasirinktas žvaigždynas įtraukiamas į atskirtą rinkinį. "
+"Anksčiau atskirti žvaigždynai lieka matomi. Tai leidžia ekrane sukurti "
+"pasirinktą žvaigždynų grupę."
 
-#: index.html:4491
+#: index.html:4491 tablet7in.html:4538
 msgid ""
 "Only the most recently selected constellation is isolated. Selecting another"
 " one automatically releases the previous, so isolation follows your current "
 "selection."
 msgstr ""
+"Izoliuojama tik paskutinis pasirinkta žvaigždynas. Pasirinkus kitą, "
+"ankstesnis automatiškai uždaromas, taigi izoliacija priklauso nuo jūsų "
+"dabartinio pasirinkimo."
 
-#: index.html:4495
+#: index.html:4495 tablet7in.html:4542
 msgid ""
 "When 'Navigate without Isolation' is checked, clicking merely moves the view"
 " to the constellation without changing which constellations are isolated. "
 "Use this when you want to explore the sky while keeping a fixed set of "
 "constellations visible."
 msgstr ""
+"Kai pažymėta parinktis „Naviguoti be izoliavimo“, spustelėjus pelę vaizdas "
+"tiesiog perkeliamas į atitinkamą žvaigždyną, tačiau izoliuotų žvaigždynų "
+"sąrašas nesikeičia. Šią funkciją naudokite, kai norite tyrinėti dangų, bet "
+"norite, kad visą laiką būtų matomas tas pats žvaigždynų rinkinys."
 
 #: index.html:4498 index.html:4544 index.html:4586 index.html:4654
+#: tablet7in.html:4545 tablet7in.html:4591 tablet7in.html:4633
+#: tablet7in.html:4701
 msgid "3. Multi-Select Workflow"
-msgstr ""
+msgstr "3. Daugkartinio pasirinkimo darbo eiga"
 
-#: index.html:4500
+#: index.html:4500 tablet7in.html:4547
 msgid ""
 "Multi-Select lets you build a custom list of constellations for a tour:"
 msgstr ""
+"Daugkartinis pasirinkimas leidžia sudaryti individualų žvaigždynų sąrašą "
+"turui:"
 
-#: index.html:4503 index.html:4901
+#: index.html:4503 index.html:4901 tablet7in.html:4550 tablet7in.html:4948
 msgid ""
 "(Optional) Enable 'Visible above horizon only' to narrow to tonight's sky."
 msgstr ""
+"(Pasirinktinai) Įjunkite parinktį „Rodyti tik virš horizonto“, kad vaizdas "
+"apsiribotų tik šios nakties dangumi."
 
-#: index.html:4504 index.html:4902
+#: index.html:4504 index.html:4902 tablet7in.html:4551 tablet7in.html:4949
 msgid ""
 "Enable Multi-Select. Navigation is temporarily disabled and buttons become "
 "toggleable."
 msgstr ""
+"Įjunkite daugkartinį pasirinkimą. Navigacija laikinai išjungiama, o mygtukai"
+" tampa perjungiami."
 
-#: index.html:4505
+#: index.html:4505 tablet7in.html:4552
 msgid ""
 "Click constellations to add/remove them. The counter shows how many are "
 "selected."
 msgstr ""
+"Spustelėkite žvaigždynus, kad juos pridėtumėte arba pašalintumėte. "
+"Skaitiklis rodo, kiek jų yra pažymėta."
 
-#: index.html:4506
+#: index.html:4506 tablet7in.html:4553
 msgid ""
 "Click 'Generate Static Array Constellation Tour Script'. Only the selected "
 "constellations will be included, in the order they currently appear on "
 "screen."
 msgstr ""
+"Spustelėkite „Sukurti statinio masyvo žvaigždynų turo scenarijų“. Bus "
+"įtraukti tik pasirinkti žvaigždynai, tokia tvarka, kokia jie šiuo metu "
+"rodomi ekrane."
 
-#: index.html:4509
+#: index.html:4509 tablet7in.html:4556
 msgid ""
 "Note: the Dynamic variant of the tour script (the other Generate button) "
 "ignores Multi-Select and always includes every constellation. It is "
 "automatically disabled while Multi-Select is active to avoid confusion."
 msgstr ""
+"Pastaba: dinaminis turų scenarijaus variantas (kitas mygtukas „Generuoti“) "
+"ignoruoja „Daugiakartinį pasirinkimą“ ir visada įtraukia visas žvaigždynų "
+"grupes. Kad nebūtų painiavos, jis automatiškai išjungiamas, kai aktyvuota "
+"funkcija „Daugiakartinis pasirinkimas“."
 
-#: index.html:4512
+#: index.html:4512 tablet7in.html:4559
 msgid ""
 "Example: Enable Multi-Select and click a handful of constellations. The "
 "generated script will contain exactly those, in the current sort order."
 msgstr ""
+"Pavyzdys: Įjunkite „Daugiakartinį pasirinkimą“ ir spustelėkite keletą "
+"žvaigždynų. Sukurtame scenarijuje bus nurodyti būtent tie žvaigždynai, "
+"laikantis dabartinės rūšiavimo tvarkos."
 
-#: index.html:4518
+#: index.html:4518 tablet7in.html:4565
 msgid "Asterism Controls"
-msgstr ""
+msgstr "Asterizmų valdymas"
 
-#: index.html:4521
+#: index.html:4521 tablet7in.html:4568
 msgid ""
 "These controls filter and navigate asterisms — informal star patterns within"
 " constellations (e.g. the Big Dipper, the Teapot)."
 msgstr ""
+"Šie valdikliai filtruoja ir leidžia naršyti po asterizmus – neoficialius "
+"žvaigždžių derinius žvaigždynuose (pvz., Didysis Samtis, Arbatinukas)."
 
-#: index.html:4524
+#: index.html:4524 tablet7in.html:4571
 msgid "1. Filter Asterisms"
-msgstr ""
+msgstr "1. Asterizmų filtravimas"
 
-#: index.html:4527
+#: index.html:4527 tablet7in.html:4574
 msgid ""
 "Shows only asterisms currently above your horizon. On first activation the "
 "list is fetched from Stellarium (may take a moment for large cultures). The "
 "counter and the location/time snapshot below the controls are refreshed "
 "automatically on the selected interval."
 msgstr ""
+"Rodo tik tuos asterizmus, kurie šiuo metu yra virš jūsų horizonto. Pirmą "
+"kartą įjungus programą, sąrašas atsisiunčiamas iš „Stellarium“ (didelėse "
+"kultūrose tai gali užtrukti šiek tiek laiko). Skaičiuoklė ir vietos bei "
+"laiko momentinė nuotrauka po valdymo elementais atnaujinamos automatiškai "
+"pasirinktu intervalu."
 
-#: index.html:4531 index.html:4573 index.html:4626
+#: index.html:4531 index.html:4573 index.html:4626 tablet7in.html:4578
+#: tablet7in.html:4620 tablet7in.html:4673
 msgid ""
 "60s / 180s / 7min / Manual. In Manual mode, click the Refresh button to "
 "fetch a new snapshot. The interval is shared across all four tabs."
 msgstr ""
+"60 s / 180 s / 7 min / Rankinis. Rankiniame režime spustelėkite mygtuką "
+"„Atnaujinti“, kad būtų atsisiųsta nauja momentinė kopija. Šis intervalas "
+"taikomas visose keturiuose skirtukuose."
 
-#: index.html:4535 index.html:4577
+#: index.html:4535 index.html:4577 tablet7in.html:4582 tablet7in.html:4624
 msgid ""
 "Default (from index.json) or Translated (from your Stellarium language)."
 msgstr ""
+"Numatytasis (iš „index.json“) arba Išverstas (iš jūsų „Stellarium“ kalbos)."
 
-#: index.html:4541
+#: index.html:4541 tablet7in.html:4588
 msgid ""
 "Zoom level applied when you click an asterism. Asterisms are usually smaller"
 " than constellations, so a smaller FOV may give a better view."
 msgstr ""
+"Padidinimo lygis, taikomas paspaudus ant žvaigždžių grupės. Žvaigždžių "
+"grupės paprastai yra mažesnės už žvaigždynus, todėl mažesnis regėjimo laukas"
+" gali užtikrinti geresnį vaizdą."
 
-#: index.html:4546
+#: index.html:4546 tablet7in.html:4593
 msgid "Multi-Select builds a custom list of asterisms for a tour:"
-msgstr ""
+msgstr "Daugybinis pasirinkimas sudaro individualų asterizmų sąrašą turui:"
 
-#: index.html:4549 index.html:4591
+#: index.html:4549 index.html:4591 tablet7in.html:4596 tablet7in.html:4638
 msgid "(Optional) Filter by visibility to see only what is up tonight."
 msgstr ""
+"(Pasirinktinai) Filtruokite pagal matomumą, kad matytumėte tik tai, kas "
+"vyksta šį vakarą."
 
-#: index.html:4550
+#: index.html:4550 tablet7in.html:4597
 msgid "Enable Multi-Select. The counter shows how many you have picked."
 msgstr ""
+"Įjunkite kelių pasirinkimų funkciją. Skaitiklis rodo, kiek elementų jau "
+"pasirinkote."
 
-#: index.html:4551
+#: index.html:4551 tablet7in.html:4598
 msgid ""
 "Click 'Generate Asterisms Tour Script'. Only the selected asterisms will be "
 "included, in the current display order."
 msgstr ""
+"Spustelėkite „Sukurti asterizmų turo scenarijų“. Bus įtraukti tik pasirinkti"
+" asterizmai, laikantis dabartinės rodymo tvarkos."
 
-#: index.html:4554
+#: index.html:4554 tablet7in.html:4601
 msgid ""
 "Example: Select only the asterisms of one season (e.g. the Summer Triangle, "
 "the Teapot) for a themed tour."
 msgstr ""
+"Pavyzdys: Teminio turo metu pasirinkite tik vieno sezono žvaigždynų grupes "
+"(pvz., „Vasaros trikampį“, „Arbatos puodelį“)."
 
-#: index.html:4560
+#: index.html:4560 tablet7in.html:4607
 msgid "Lunar Mansion Controls"
-msgstr ""
+msgstr "Mėnulio dvarų valdymas"
 
-#: index.html:4563
+#: index.html:4563 tablet7in.html:4610
 msgid ""
 "These controls filter and navigate lunar mansions — divisions of the Moon's "
 "path across the sky, used in many cultures (Arabic, Chinese, Indian)."
 msgstr ""
+"Šie valdikliai filtruoja ir leidžia naršyti po Mėnulio rezidencijas – "
+"Mėnulio kelio per dangų padalinius, naudojamus daugelyje kultūrų (arabų, "
+"kinų, indų)."
 
-#: index.html:4566
+#: index.html:4566 tablet7in.html:4613
 msgid "1. Filter Mansions"
-msgstr ""
+msgstr "1. Filtruoti dvarus"
 
-#: index.html:4569
+#: index.html:4569 tablet7in.html:4616
 msgid ""
 "Shows only mansions currently above your horizon. The counter and the "
 "location/time snapshot below the controls are refreshed automatically on the"
 " selected interval."
 msgstr ""
+"Rodo tik dvarus, kurie šiuo metu yra virš jūsų horizonto. Skaitiklis ir "
+"vietos bei laiko momentinė nuotrauka po valdymo elementais atnaujinami "
+"automatiškai pasirinktu intervalu."
 
-#: index.html:4583
+#: index.html:4583 tablet7in.html:4630
 msgid ""
 "Zoom level applied when you click a mansion. Mansions are often large, so a "
 "wider FOV may show the full station."
 msgstr ""
+"Mastelio lygis, taikomas paspaudus ant dvaro. Dvarai dažnai būna dideli, "
+"todėl platesnis matymo laukas gali leisti pamatyti visą stotį."
 
-#: index.html:4588
+#: index.html:4588 tablet7in.html:4635
 msgid "Multi-Select allows focusing on specific stations of the Moon:"
 msgstr ""
+"Daugkartinis pasirinkimas leidžia sutelkti dėmesį į konkrečias Mėnulio "
+"stotis:"
 
-#: index.html:4592
+#: index.html:4592 tablet7in.html:4639
 msgid "Enable Multi-Select. Click mansions to select."
 msgstr ""
+"Įjunkite daugkartinį pasirinkimą. Spustelėkite dvarus, kad juos "
+"pasirinktumėte."
 
-#: index.html:4593
+#: index.html:4593 tablet7in.html:4640
 msgid ""
 "Click 'Generate Lunar Mansions Tour Script'. Only the selected mansions will"
 " be included, in the current display order."
 msgstr ""
+"Spustelėkite „Sukurti Mėnulio dvarų turo scenarijų“. Bus įtraukti tik "
+"pasirinkti dvarai, laikantis dabartinės rodymo tvarkos."
 
-#: index.html:4596
+#: index.html:4596 tablet7in.html:4643
 msgid ""
 "Example: Tour only the mansions of one season, or the mansions along the "
 "Moon's path for a specific month."
 msgstr ""
+"Pavyzdys: Aplankykite tik vieno sezono dvarus arba tam tikro mėnesio metu "
+"Mėnulio kelyje esančius dvarus."
 
-#: index.html:4602
+#: index.html:4602 tablet7in.html:4649
 msgid "Star Controls"
-msgstr ""
+msgstr "Žvaigždžių valdikliai"
 
-#: index.html:4605
+#: index.html:4605 tablet7in.html:4652
 msgid ""
 "These controls filter, sort, and group stars. Combined with Multi-Select, "
 "they let you build precise star lists for custom tours."
 msgstr ""
+"Šie valdikliai filtruoja, rūšiuoja ir grupuoja žvaigždes. Kartu su "
+"daugkartinio pasirinkimo funkcija jie leidžia sudaryti tikslius žvaigždžių "
+"sąrašus individualiems turams."
 
-#: index.html:4608
+#: index.html:4608 tablet7in.html:4655
 msgid "1. Filter Stars"
-msgstr ""
+msgstr "1. Žvaigždžių filtras"
 
-#: index.html:4611
+#: index.html:4611 tablet7in.html:4658
 msgid ""
 "Shows only stars and celestial objects currently above your horizon. On "
 "first activation, data is fetched for every named object in the culture (may"
 " take a few seconds for large cultures such as Modern with ~660 entries). "
 "Once cached, subsequent toggles are instant."
 msgstr ""
+"Rodo tik žvaigždes ir dangaus kūnus, kurie šiuo metu yra virš jūsų "
+"horizonto. Pirmą kartą įjungus funkciją, surenkami duomenys apie kiekvieną "
+"kultūroje nurodytą objektą (tai gali užtrukti keletą sekundžių, jei kultūra "
+"didelė, pvz., Šiuolaikinė su ~660 įrašų). Kai duomenys įrašomi į talpyklą, "
+"tolesnis funkcijos įjungimas ir išjungimas vyksta akimirksniu."
 
-#: index.html:4614
+#: index.html:4614 tablet7in.html:4661
 msgid "While the filter is active, a snapshot below the controls displays:"
-msgstr ""
+msgstr "Kai filtras įjungtas, po valdymo elementais rodomas šis vaizdas:"
 
-#: index.html:4617
+#: index.html:4617 tablet7in.html:4664
 msgid "The observer location (name, latitude, longitude)."
-msgstr ""
+msgstr "Stebėtojo buvimo vieta (pavadinimas, platuma, ilguma)."
 
-#: index.html:4618
+#: index.html:4618 tablet7in.html:4665
 msgid "The UTC time and the Julian Day of the current snapshot."
-msgstr ""
+msgstr "Dabartinio momentinio vaizdo UTC laikas ir Julijaus diena."
 
-#: index.html:4619
+#: index.html:4619 tablet7in.html:4666
 msgid "The 'visible / total' counter (e.g. 408 / 660)."
-msgstr ""
+msgstr "„Matomų / iš viso“ skaitiklis (pvz., 408 / 660)."
 
-#: index.html:4622
+#: index.html:4622 tablet7in.html:4669
 msgid ""
 "These values are refreshed automatically on the selected interval, so the "
 "numbers and the snapshot always refer to the SAME moment."
 msgstr ""
+"Šie duomenys atnaujinami automatiškai pasirinktu intervalu, todėl skaičiai "
+"ir momentinė kopija visada atspindi TĄ PAČIĄ akimirką."
 
-#: index.html:4632
+#: index.html:4632 tablet7in.html:4679
 msgid "Primary name from index.json."
-msgstr ""
+msgstr "Pirminis pavadinimas iš failo „index.json“."
 
-#: index.html:4633
+#: index.html:4633 tablet7in.html:4680
 msgid ""
 "Cultural name from the API when available. Example: 'Matariki' instead of "
 "'HIP 25728'."
 msgstr ""
+"Kultūrinis pavadinimas iš API, jei toks yra. Pavyzdys: „Matariki“ vietoj "
+"„HIP 25728“."
 
-#: index.html:4634
+#: index.html:4634 tablet7in.html:4681
 msgid ""
 "Name translated into your Stellarium language. Example: 'الدبران' for "
 "Aldebaran in Arabic."
 msgstr ""
+"Pavadinimas, išverstas į jūsų „Stellarium“ kalbą. Pavyzdys: „الدبران“ – "
+"Aldebarano pavadinimas arabų kalba."
 
-#: index.html:4637
+#: index.html:4637 tablet7in.html:4684
 msgid "2. Sort and Group"
-msgstr ""
+msgstr "2. Rūšiavimas ir grupavimas"
 
-#: index.html:4639 index.html:4888
+#: index.html:4639 index.html:4888 tablet7in.html:4686 tablet7in.html:4935
 msgid "Sort by"
-msgstr ""
+msgstr "Rūšiuoti pagal"
 
-#: index.html:4642
+#: index.html:4642 tablet7in.html:4689
 msgid "Alphabetical order."
-msgstr ""
+msgstr "Abėcėlinė tvarka."
 
-#: index.html:4643
+#: index.html:4643 tablet7in.html:4690
 msgid ""
 "Groups stars by their parent IAU constellation. Useful for building tours of"
 " specific constellations."
 msgstr ""
+"Žvaigždės sugrupuojamos pagal jų priklausomumą TAS žvaigždynams. Tai "
+"naudinga kuriant konkrečių žvaigždynų turus."
 
-#: index.html:4644
+#: index.html:4644 tablet7in.html:4691
 msgid "Sorts by brightness. Ascending = brightest first."
-msgstr ""
+msgstr "Rūšiavimas pagal ryškumą. Didėjančia tvarka = ryškiausios pirmiausia."
 
-#: index.html:4645 tablet7in.html:995
+#: index.html:4645 tablet7in.html:4692
 msgid "Object Type"
-msgstr ""
+msgstr "Objekto tipas"
 
-#: index.html:4645
+#: index.html:4645 tablet7in.html:4692
 msgid "Groups by type: double stars, variable stars, planets, etc."
 msgstr ""
+"Grupės pagal tipą: dvigubos žvaigždės, kintamosios žvaigždės, planetos ir "
+"kt."
 
-#: index.html:4648 index.html:4892
+#: index.html:4648 index.html:4892 tablet7in.html:4695 tablet7in.html:4939
 msgid "Order"
-msgstr ""
+msgstr "Tvarka"
 
-#: index.html:4648
+#: index.html:4648 tablet7in.html:4695
 msgid ""
 "Ascending or Descending. Click Apply to re-render the list with the new "
 "sort. The current sort order is what Multi-Select uses when generating a "
 "tour script, so the script matches exactly what you see."
 msgstr ""
+"Didėjančia arba mažėjančia tvarka. Spustelėkite „Taikyti“, kad sąrašas būtų "
+"iš naujo atvaizduotas pagal naują rūšiavimo tvarką. Dabartinė rūšiavimo "
+"tvarka yra ta, kurią daugkartinis pasirinkimas naudoja kurdamas turo "
+"scenarijų, todėl scenarijus tiksliai atitinka tai, ką matote."
 
-#: index.html:4651
+#: index.html:4651 tablet7in.html:4698
 msgid "Star Type"
-msgstr ""
+msgstr "Žvaigždės tipas"
 
-#: index.html:4651
+#: index.html:4651 tablet7in.html:4698
 msgid ""
 "Filters by category: Regular stars, Double stars, or Variable stars (any "
 "variability type)."
 msgstr ""
+"Filtruoti pagal kategoriją: įprastos žvaigždės, dvigubos žvaigždės arba "
+"kintamosios žvaigždės (bet kokio kintamumo tipo)."
 
-#: index.html:4656
+#: index.html:4656 tablet7in.html:4703
 msgid "Combine filters + sorting + Multi-Select for precise star tours:"
 msgstr ""
+"Naudokite filtrus, rūšiavimą ir daugkartinį pasirinkimą, kad gautumėte "
+"tikslius žvaigždžių turus:"
 
-#: index.html:4659
+#: index.html:4659 tablet7in.html:4706
 msgid "Filter: enable 'Visible above horizon only' to limit to tonight's sky."
 msgstr ""
+"Filtras: įjunkite parinktį „Rodyti tik virš horizonto“, kad būtų rodomas tik"
+" šios nakties dangus."
 
-#: index.html:4660
+#: index.html:4660 tablet7in.html:4707
 msgid "Sort: choose a criterion (e.g. Magnitude ascending) and click Apply."
 msgstr ""
+"Rūšiuoti: pasirinkite kriterijų (pvz., „Ryškumas didėjančia tvarka“) ir "
+"spustelėkite „Taikyti“."
 
-#: index.html:4661
+#: index.html:4661 tablet7in.html:4708
 msgid ""
 "Enable Multi-Select. Group headers (when sorting by Constellation or Type) "
 "show a 'Select All' button for the whole group."
 msgstr ""
+"Įjunkite daugkartinį pasirinkimą. Grupės antraštėse (rūšiuojant pagal "
+"žvaigždyną arba tipą) rodomas mygtukas „Pasirinkti viską“, skirtas visai "
+"grupei."
 
-#: index.html:4662
+#: index.html:4662 tablet7in.html:4709
 msgid "Click individual stars, or 'Select All' to pick an entire group."
 msgstr ""
+"Spustelėkite atskiras žvaigždes arba „Pasirinkti viską“, kad pažymėtumėte "
+"visą grupę."
 
-#: index.html:4663
+#: index.html:4663 tablet7in.html:4710
 msgid ""
 "Click 'Generate Stars Tour Script'. The script contains exactly the selected"
 " stars, in the CURRENT on-screen order."
 msgstr ""
+"Spustelėkite „Sukurti Žvaigždžių Turo scenarijų“. Scenarijuje bus nurodytos "
+"būtent tos pačios pasirinktos žvaigždės, tokia tvarka, kokia jos šiuo metu "
+"rodomos ekrane."
 
-#: index.html:4666
+#: index.html:4666 tablet7in.html:4713
 msgid ""
 "Example 1: Sort by Constellation, find the 'Ori' group, click 'Select All' —"
 " the tour will cover all named stars in Orion."
 msgstr ""
+"1 pavyzdys: Rūšiuokite pagal žvaigždynus, suraskite grupę „Ori“, "
+"spustelėkite „Pasirinkti viską“ – ekskursija apims visas pavadintas Oriono "
+"žvaigždes."
 
-#: index.html:4668
+#: index.html:4668 tablet7in.html:4715
 msgid ""
 "Example 2: Sort by Magnitude ascending, select the first 20 — the tour will "
 "cover the brightest named objects."
 msgstr ""
+"2 pavyzdys: Rūšiuokite pagal ryškumą didėjančia tvarka, pasirinkite "
+"pirmuosius 20 – turas apims ryškiausius pavadintus objektus."
 
-#: index.html:4670
+#: index.html:4670 tablet7in.html:4717
 msgid ""
 "Example 3: Filter by visibility + Sort by magnitude — the tour covers "
 "tonight's brightest named objects, in brightness order."
 msgstr ""
+"3 pavyzdys: Filtruoti pagal matomumą + Rūšiuoti pagal ryškumą — turas apima "
+"ryškiausius šios nakties pavadintus objektus, išdėstytus pagal ryškumą."
 
-#: index.html:4673
+#: index.html:4673 tablet7in.html:4720
 msgid "4. Navigate"
-msgstr ""
+msgstr "4. Navigacija"
 
-#: index.html:4676
+#: index.html:4676 tablet7in.html:4723
 msgid ""
 "Zoom level applied when you click a star. Smaller values are better for "
 "close-up views of individual stars."
 msgstr ""
+"Mastelio lygis, taikomas paspaudus ant žvaigždės. Mažesnės reikšmės yra "
+"tinkamesnės, norint pamatyti atskiras žvaigždes iš arti."
 
-#: index.html:4679
+#: index.html:4679 tablet7in.html:4726
 msgid "5. Generated Script Metadata"
-msgstr ""
+msgstr "5. Sukurtų scenarijų metaduomenys"
 
-#: index.html:4681
+#: index.html:4681 tablet7in.html:4728
 msgid ""
 "When the visibility filter is active, the generated tour script includes "
 "extra documentation to make it self-explanatory:"
 msgstr ""
+"Kai matomumo filtras yra aktyvus, sukurtame turo scenarijuje pateikiama "
+"papildoma dokumentacija, kad jis būtų suprantamas iš pirmo žvilgsnio:"
 
-#: index.html:4684
+#: index.html:4684 tablet7in.html:4731
 msgid ""
 "A 'VISIBILITY FILTER ACTIVE' section listing the number of objects included "
 "(e.g. 408 / 660)."
 msgstr ""
+"Skyrius „VISIBILITY FILTER ACTIVE“, kuriame nurodytas įtrauktų objektų "
+"skaičius (pvz., 408 / 660)."
 
-#: index.html:4685
+#: index.html:4685 tablet7in.html:4732
 msgid ""
 "The observer location (name, latitude, longitude, planet) at generation "
 "time."
 msgstr ""
+"Stebėtojo buvimo vieta (pavadinimas, platuma, ilguma, planeta) generavimo "
+"metu."
 
-#: index.html:4686
+#: index.html:4686 tablet7in.html:4733
 msgid "The UTC time and Julian Day of the snapshot."
-msgstr ""
+msgstr "Momentinės kopijos UTC laikas ir Julijaus diena."
 
-#: index.html:4687
+#: index.html:4687 tablet7in.html:4734
 msgid ""
 "An optional 'LOCKED OBSERVER POSITION AND TIME' block that pins the script "
 "to that exact location and moment. This guarantees the same sky is "
 "reproduced when the script is run later or elsewhere. The block can be "
 "disabled by commenting out the two 'core.set…' calls."
 msgstr ""
+"Pasirenkamas blokas „LOCKED OBSERVER POSITION AND TIME“, kuris fiksuoja "
+"scenarijų būtent toje vietoje ir tuo momentu. Tai užtikrina, kad vėliau ar "
+"kitur paleidus scenarijų bus atkurtas tas pats dangus. Bloką galima "
+"išjungti, užkomentuojant du „core.set…“ iškvietimus."
 
-#: index.html:4688
+#: index.html:4688 tablet7in.html:4735
 msgid ""
 "An optional 'SAVE / RESTORE ORIGINAL POSITION' pair of commented blocks "
 "that, if uncommented, return Stellarium to your original location and time "
 "after the tour."
 msgstr ""
+"Pasirenkama komentuotų blokų pora „SAVE / RESTORE ORIGINAL POSITION“ "
+"(IŠSAUGOTI / ATKŪRTI PRADINĘ VIETĄ), kuri, jei komentarai bus pašalinti, po "
+"turo grąžins „Stellarium“ į jūsų pradinę vietą ir laiką."
 
-#: index.html:4691
+#: index.html:4691 tablet7in.html:4738
 msgid ""
 "If you intend to share the script or run it on another computer, keep the "
 "locking block enabled. If you prefer the script to use whatever location and"
 " time are current at run time, comment the locking block out."
 msgstr ""
+"Jei ketinate pasidalinti šiuo scenarijumi arba jį paleisti kitame "
+"kompiuteryje, palikite užrakinimo bloką įjungtą. Jei norite, kad scenarijus "
+"naudotų vykdymo metu esamą vietą ir laiką, užkomentuokite užrakinimo bloką."
 
-#: index.html:4700
+#: index.html:4700 tablet7in.html:4747
 msgid ""
 "Generate a Stellarium script that tours through constellations. Two variants"
 " are available."
 msgstr ""
+"Sukurkite „Stellarium“ scenarijų, kuris veda ekskursiją po žvaigždynus. "
+"Galima rinktis iš dviejų variantų."
 
-#: index.html:4703
+#: index.html:4703 tablet7in.html:4750
 msgid "Dynamic vs Static"
-msgstr ""
+msgstr "Dinaminis ir statinis"
 
-#: index.html:4706
+#: index.html:4706 tablet7in.html:4753
 msgid "Dynamic"
-msgstr ""
+msgstr "Dinaminis"
 
-#: index.html:4707
+#: index.html:4707 tablet7in.html:4754
 msgid ""
 "Uses ConstellationMgr.getConstellationsEnglishNames() at runtime. Works with"
 " any culture, is portable, and always reflects the current sky culture."
 msgstr ""
+"Vykdymo metu naudoja metodą "
+"„ConstellationMgr.getConstellationsEnglishNames()“. Veikia bet kurioje "
+"kultūroje, yra perkeliamas ir visada atspindi dabartinę dangaus kultūrą."
 
-#: index.html:4709
+#: index.html:4709 tablet7in.html:4756
 msgid ""
 "Note: This variant always includes ALL constellations of the current "
 "culture. It ignores Multi-Select."
 msgstr ""
+"Pastaba: Šis variantas visada apima VISUS dabartinės kultūros žvaigždynus. "
+"Jis neatsižvelgia į „Daugiakriterinį pasirinkimą“."
 
-#: index.html:4712
+#: index.html:4712 tablet7in.html:4759
 msgid "Static"
-msgstr ""
+msgstr "Statinis"
 
-#: index.html:4713
+#: index.html:4713 tablet7in.html:4760
 msgid ""
 "Embeds the constellation names as an array. Self-contained, useful for "
 "sharing or for large cultures where dynamic lookup is slow."
 msgstr ""
+"Įterpia žvaigždynų pavadinimus kaip masyvą. Savarankiškas sprendimas, "
+"naudingas dalijantis informacija arba didelėse kultūrose, kuriose dinaminė "
+"paieška vyksta lėtai."
 
-#: index.html:4715
+#: index.html:4715 tablet7in.html:4762
 msgid ""
 "Note: This variant respects Multi-Select. If Multi-Select is active, only "
 "the selected constellations are included, in the current display order."
 msgstr ""
+"Pastaba: Šis variantas palaiko daugkartinį pasirinkimą. Jei daugkartinis "
+"pasirinkimas įjungtas, įtraukiami tik pasirinkti žvaigždynai, laikantis "
+"dabartinės rodymo tvarkos."
 
-#: index.html:4721
+#: index.html:4721 tablet7in.html:4768
 msgid ""
 "When Multi-Select is active in the Constellations tab, the Dynamic button is"
 " disabled to avoid confusion — because the dynamic script would ignore your "
 "selection. Disable Multi-Select to use the dynamic variant, or keep it "
 "active and use the Static Array variant."
 msgstr ""
+"Kai skirtuke Žvaigždynai įjungta kelių pasirinkimų funkcija, mygtukas "
+"„Dinaminis“ tampa neaktyvus, siekiant išvengti painiavos – nes dinaminis "
+"scenarijus ignoruotų jūsų pasirinkimą. Norėdami naudoti dinaminį variantą, "
+"išjunkite kelių pasirinkimų funkciją, arba palikite ją įjungtą ir naudokite "
+"statinio masyvo variantą."
 
 #: index.html:4724 index.html:4771 index.html:4800 index.html:4849
+#: tablet7in.html:4771 tablet7in.html:4818 tablet7in.html:4847
+#: tablet7in.html:4896
 msgid "Save State"
-msgstr ""
+msgstr "Išsaugoti būseną"
 
-#: index.html:4726
+#: index.html:4726 tablet7in.html:4773
 msgid ""
 "'Use save_state.inc' changes HOW the script saves and restores your "
 "Stellarium display state (which constellations are shown, which grids are "
 "on, the view direction, etc.)."
 msgstr ""
+"Parinktis „Naudoti save_state.inc“ keičia, KAIP scenarijus išsaugo ir "
+"atkuria jūsų „Stellarium“ ekrano būseną (kurie žvaigždynai rodomi, kurie "
+"tinkleliai įjungti, žiūrėjimo kryptis ir pan.)."
 
-#: index.html:4730
+#: index.html:4730 tablet7in.html:4777
 msgid "Checked"
-msgstr ""
+msgstr "Pasirinktas"
 
-#: index.html:4731
+#: index.html:4731 tablet7in.html:4778
 msgid ""
 "The script includes the standard Stellarium file 'save_state.inc' and calls "
 "its saveState() / restoreState() helpers. This preserves a much larger set "
@@ -3390,12 +3625,19 @@ msgid ""
 "share the script or run it on a different machine, where you cannot predict "
 "the initial state."
 msgstr ""
+"Skripte yra įtrauktas standartinis „Stellarium“ failas „save_state.inc“ ir "
+"iškviečiamos jo pagalbinės funkcijos „saveState()“ bei „restoreState()“. Tai"
+" leidžia išsaugoti žymiai didesnį ekrano nustatymų rinkinį, įskaitant "
+"tinklelius, ūkus, kraštovaizdžius, projekciją, naktinį režimą ir stebėtojo "
+"buvimo vietą – viską vienu iškvietimu. Naudokite šią funkciją, jei ketinate "
+"dalytis skriptu arba jį paleisti kitame kompiuteryje, kur negalite numatyti "
+"pradinės būsenos."
 
-#: index.html:4734
+#: index.html:4734 tablet7in.html:4781
 msgid "Unchecked"
-msgstr ""
+msgstr "Nepasirinktas"
 
-#: index.html:4735
+#: index.html:4735 tablet7in.html:4782
 msgid ""
 "The script saves and restores only the options relevant to constellation "
 "lines, labels, boundaries, hulls, and artwork. It is self-contained (no "
@@ -3403,54 +3645,78 @@ msgid ""
 "Use this if you are running the script on your own machine and prefer "
 "minimal side effects."
 msgstr ""
+"Šis scenarijus išsaugo ir atkuria tik tas parinktis, kurios susijusios su "
+"žvaigždynų linijomis, pavadinimais, ribomis, kontūrais ir iliustracijomis. "
+"Jis yra savarankiškas (be išorinių įtraukiamųjų failų) ir mažai keičia jūsų "
+"„Stellarium“ konfigūraciją. Naudokite jį, jei scenarijų vykdote savo "
+"kompiuteryje ir norite, kad šalutinis poveikis būtų minimalus."
 
-#: index.html:4739
+#: index.html:4739 tablet7in.html:4786
 msgid ""
 "Note: 'save_state.inc' must be available in your Stellarium scripts folder. "
 "It ships with Stellarium, so this is normally not a problem."
 msgstr ""
+"Pastaba: failas „save_state.inc“ turi būti jūsų „Stellarium“ scenarijų "
+"aplanke. Jis pateikiamas kartu su „Stellarium“, todėl paprastai tai nekelia "
+"problemų."
 
-#: index.html:4742 index.html:4776 index.html:4805
+#: index.html:4742 index.html:4776 index.html:4805 tablet7in.html:4789
+#: tablet7in.html:4823 tablet7in.html:4852
 msgid "Additional Options"
-msgstr ""
+msgstr "Papildomos funkcijos"
 
-#: index.html:4744
+#: index.html:4744 tablet7in.html:4791
 msgid ""
 "Duration, FOV, line thickness, colors, artwork intensity, and fade effects "
 "are all customizable below. Changes are reflected in the generated script."
 msgstr ""
+"Toliau pateiktus parametrus – trukmę, matymo lauką, linijos storį, spalvas, "
+"vaizdo intensyvumą ir išblukimo efektus – galima pritaikyti pagal savo "
+"poreikius. Pakeitimai atsispindi sukurtame scenarijuje."
 
-#: index.html:4747
+#: index.html:4747 tablet7in.html:4794
 msgid "Visibility Filter Interaction"
-msgstr ""
+msgstr "Matomumo filtro sąveika"
 
-#: index.html:4749
+#: index.html:4749 tablet7in.html:4796
 msgid ""
 "If the 'Visible above horizon only' filter is active when you generate the "
 "script, the script locks the observer location and time to the current "
 "snapshot, so the same sky is reproduced. See 'Controls Help' for details, "
 "and 'Stars Tour Generator Help' for the full metadata description."
 msgstr ""
+"Jei kuriant scenarijų yra įjungtas filtras „Matomas tik virš horizonto“, "
+"scenarijus užfiksuoja stebėtojo vietą ir laiką pagal esamą momentinę "
+"nuotrauką, kad būtų atkurtas tas pats dangus. Daugiau informacijos rasite "
+"skyriuje „Valdymo elementų pagalba“, o išsamų metaduomenų aprašymą – "
+"skyriuje „Žvaigždžių turo generatoriaus pagalba“."
 
-#: index.html:4758
+#: index.html:4758 tablet7in.html:4805
 msgid ""
 "Generate a Stellarium script that tours through asterisms selected from the "
 "current culture."
 msgstr ""
+"Sukurti „Stellarium“ scenarijų, kuris veda turą po asterizmus, pasirinktus "
+"iš dabartinės kultūros."
 
-#: index.html:4763
+#: index.html:4763 tablet7in.html:4810
 msgid ""
 "Some asterisms include 'ray helpers' — auxiliary lines that radiate outward "
 "to indicate extent. The generated script can toggle these on or off."
 msgstr ""
+"Kai kuriuose asterizmuose yra „spindulių pagalbinės linijos“ — pagalbinės "
+"linijos, išsiskiriančios į išorę ir nurodančios apimtį. Sukurtas skriptas "
+"gali jas įjungti arba išjungti."
 
-#: index.html:4768
+#: index.html:4768 tablet7in.html:4815
 msgid ""
 "If Multi-Select is active, only selected asterisms are included. Otherwise "
 "all asterisms of the culture are used."
 msgstr ""
+"Jei įjungta galimybė pasirinkti kelis elementus, įtraukiami tik pasirinkti "
+"asterizmai. Kitais atvejais naudojamos visi kultūros asterizmai."
 
-#: index.html:4773 index.html:4802
+#: index.html:4773 index.html:4802 tablet7in.html:4820 tablet7in.html:4849
 msgid ""
 "'Use save_state.inc' uses Stellarium's standard include file to save and "
 "restore a broader set of display options (grids, nebulae, landscape, "
@@ -3458,272 +3724,359 @@ msgid ""
 "asterism-related options only. See the Constellations Tour Generator Help "
 "for a full comparison."
 msgstr ""
+"Funkcija „Naudoti save_state.inc“ naudoja standartinį „Stellarium“ "
+"įtraukiamąjį failą, kad būtų išsaugotas ir atkurtas platesnis ekrano "
+"nustatymų rinkinys (tinkleliai, ūkai, kraštovaizdis, projekcija, naktinis "
+"režimas, stebėtojo vieta). Jei šis langelis nepažymėtas, atkuriama tik su "
+"asterizmais susijusi informacija. Išsamų palyginimą rasite „Žvaigždynų turų "
+"generatoriaus“ pagalboje."
 
-#: index.html:4778
+#: index.html:4778 tablet7in.html:4825
 msgid ""
 "Duration, zoom FOV, colors, line thickness, and fade effects can be "
 "customized below."
 msgstr ""
+"Toliau galima pritaikyti trukmę, priartinimo matymo lauką, spalvas, linijų "
+"storį ir išblukimo efektus."
 
-#: index.html:4787
+#: index.html:4787 tablet7in.html:4834
 msgid ""
 "Generate a Stellarium script that tours through lunar mansions (stations) of"
 " the current culture."
 msgstr ""
+"Sukurti „Stellarium“ scenarijų, kuris veda turą po dabartinės kultūros "
+"Mėnulio dvarus (stotis)."
 
-#: index.html:4792
+#: index.html:4792 tablet7in.html:4839
 msgid ""
 "Lunar mansions are divisions of the Moon's path across the sky. Different "
 "cultures use different systems: Arabic (28 mansions), Chinese (28 Xiu), "
 "Indian (28 Nakshatras)."
 msgstr ""
+"Mėnulio dvarai – tai Mėnulio kelio per dangų dalys. Įvairios kultūros "
+"naudoja skirtingas sistemas: arabų (28 dvarai), kinų (28 Šiu) ir indų (28 "
+"Nakšatros)."
 
-#: index.html:4797
+#: index.html:4797 tablet7in.html:4844
 msgid ""
 "If Multi-Select is active, only selected mansions are included. Otherwise "
 "all mansions of the culture are used."
 msgstr ""
+"Jei yra aktyvuota daugkartinė atranka, įtraukiamos tik atrinkti dvarai. "
+"Priešingu atveju naudojamos visi kultūros dvarai."
 
-#: index.html:4807
+#: index.html:4807 tablet7in.html:4854
 msgid ""
 "Duration, zoom FOV, lines color, screen labels, and fade effects can be "
 "customized below."
 msgstr ""
+"Toliau galima pritaikyti trukmę, priartinimo matymo lauką, linijų spalvą, "
+"ekrano užrašus ir išblukimo efektus."
 
-#: index.html:4816
+#: index.html:4816 tablet7in.html:4863
 msgid ""
 "Generate a Stellarium script that tours through selected stars and celestial"
 " objects from the current culture."
 msgstr ""
+"Sukurti „Stellarium“ scenarijų, kuris veda turą po pasirinktas žvaigždes ir "
+"dangaus kūnus, susijusius su dabartine kultūra."
 
-#: index.html:4819
+#: index.html:4819 tablet7in.html:4866
 msgid "Object Types"
-msgstr ""
+msgstr "Objektų tipai"
 
-#: index.html:4821
+#: index.html:4821 tablet7in.html:4868
 msgid ""
 "The generated script can include: stars (HIP), double stars, variable stars,"
 " planets, and deep-sky objects (M, NGC, etc.) — whatever the current culture"
 " defines."
 msgstr ""
+"Sukurtame scenarijuje gali būti: žvaigždės (HIP), dvigubos žvaigždės, "
+"kintamosios žvaigždės, planetos ir gilaus dangaus objektai (M, NGC ir kt.) –"
+" viskas, ką apibrėžia dabartinė kultūra."
 
-#: index.html:4824
+#: index.html:4824 tablet7in.html:4871
 msgid "Visibility-Filtered Scripts"
-msgstr ""
+msgstr "Matomumą filtruojantys scenarijai"
 
-#: index.html:4826
+#: index.html:4826 tablet7in.html:4873
 msgid ""
 "When the 'Visible above horizon only' filter is active, the generated script"
 " includes:"
 msgstr ""
+"Kai įjungtas filtras „Matomas tik virš horizonto“, sukurtame scenarijuje "
+"yra:"
 
-#: index.html:4829
+#: index.html:4829 tablet7in.html:4876
 msgid "A header section listing 'Objects included: N / M'."
-msgstr ""
+msgstr "Antraštės skyrius, kuriame nurodyta: „Įtraukti objektai: N / M“."
 
-#: index.html:4830
+#: index.html:4830 tablet7in.html:4877
 msgid "The observer location, UTC time, and Julian Day at generation time."
 msgstr ""
+"Stebėtojo buvimo vieta, UTC laikas ir Julijaus diena duomenų generavimo "
+"metu."
 
-#: index.html:4831
+#: index.html:4831 tablet7in.html:4878
 msgid ""
 "A 'LOCKED OBSERVER POSITION AND TIME' block that pins the script to that "
 "snapshot."
 msgstr ""
+"Blokas „LOCKED OBSERVER POSITION AND TIME“, kuris susieja scenarijų su ta "
+"momentine kopija."
 
-#: index.html:4832
+#: index.html:4832 tablet7in.html:4879
 msgid ""
 "Optional commented blocks to save and restore your original location and "
 "time."
 msgstr ""
+"Pasirinktiniai komentuojami blokai , skirti išsaugoti ir atkurti pradinę "
+"buvimo vietą bei laiką."
 
-#: index.html:4835
+#: index.html:4835 tablet7in.html:4882
 msgid ""
 "This makes the script reproducible: running it later or on another computer "
 "produces the same sky. See 'Star Controls Help' section 5 for details."
 msgstr ""
+"Dėl to scenarijus yra atkartojamas: jį paleidus vėliau arba kitame "
+"kompiuteryje, bus sukurtas tas pats dangus. Daugiau informacijos rasite "
+"Žvaigždžių valdiklių pagalboje, 5 dalyje."
 
-#: index.html:4838
+#: index.html:4838 tablet7in.html:4885
 msgid "Multi-Select Integration"
-msgstr ""
+msgstr " Kelių pasirinkimų integracija"
 
-#: index.html:4840
+#: index.html:4840 tablet7in.html:4887
 msgid "Combine Multi-Select with filters and sorting for precise control:"
 msgstr ""
+"Derinkite daugkartinį pasirinkimą su filtrais ir rūšiavimu, kad galėtumėte "
+"tiksliai valdyti:"
 
-#: index.html:4843
+#: index.html:4843 tablet7in.html:4890
 msgid "Filter by visibility to limit to tonight's sky."
 msgstr ""
+"Filtruokite pagal matomumą, kad būtų rodomi tik šios nakties dangaus "
+"objektai."
 
-#: index.html:4844
+#: index.html:4844 tablet7in.html:4891
 msgid "Sort by constellation, then use 'Select All' on groups."
 msgstr ""
+"Rūšiuokite pagal žvaigždynus, tada grupėse pasirinkite „Pasirinkti viską“."
 
-#: index.html:4845
+#: index.html:4845 tablet7in.html:4892
 msgid "Or select stars individually after sorting by magnitude."
-msgstr ""
+msgstr "Arba atrinkite žvaigždes po vieną, jas surūšiavę pagal ryškumą."
 
-#: index.html:4847
+#: index.html:4847 tablet7in.html:4894
 msgid "See 'Controls Help' for the complete workflow."
-msgstr ""
+msgstr "Išsamų darbo eigos aprašymą rasite skyriuje „Valdiklių pagalba“."
 
-#: index.html:4851
+#: index.html:4851 tablet7in.html:4898
 msgid ""
 "'Use save_state.inc' saves and restores all display settings. Unchecked "
 "manages state manually within the script."
 msgstr ""
+"Pasirinkus „Naudoti save_state.inc“ išsaugomi ir atkuriami visi ekrano "
+"nustatymai. Jei šis langelis nepažymėtas, būsena valdoma rankiniu būdu "
+"pačiame scenarijuje."
 
-#: index.html:4857
+#: index.html:4857 tablet7in.html:4904
 msgid "Zodiac Controls"
-msgstr ""
+msgstr "Zodiako valdymas"
 
-#: index.html:4860
+#: index.html:4860 tablet7in.html:4907
 msgid ""
 "The zodiac signs are the twelve constellations along the ecliptic — the "
 "Sun's apparent path across the sky."
 msgstr ""
+"Zodiako ženklai – tai dvylika žvaigždynų, išsidėsčiusių palei ekliptiką – "
+"matomą Saulės kelią per dangų."
 
-#: index.html:4863
+#: index.html:4863 tablet7in.html:4910
 msgid "Navigate"
-msgstr ""
+msgstr "Navigacija"
 
-#: index.html:4865
+#: index.html:4865 tablet7in.html:4912
 msgid ""
 "Click any zodiac sign to center the view on its constellation. The FOV is "
 "fixed at 40° for a balanced view of the sign."
 msgstr ""
+"Spustelėkite bet kurį zodiako ženklą, kad vaizdas būtų sutelktas į "
+"atitinkamą žvaigždyną. Matymo laukas yra fiksuotas 40° kampu, kad ženklas "
+"būtų matomas subalansuotai."
 
-#: index.html:4868
+#: index.html:4868 tablet7in.html:4915
 msgid "Zodiac Data"
-msgstr ""
+msgstr "Zodiako Duomenys"
 
-#: index.html:4870
+#: index.html:4870 tablet7in.html:4917
 msgid ""
 "Zodiac signs are read directly from the culture's index.json file. Not all "
 "cultures define zodiac data — if this tab is empty, the current culture "
 "doesn't include it."
 msgstr ""
+"Zodiako ženklai nuskaitomi tiesiogiai iš kultūros failo „index.json“. Ne "
+"visos kultūros apibrėžia zodiako duomenis – jei šis skirtukas yra tuščias, "
+"tai reiškia, kad dabartinėje kultūroje jų nėra."
 
-#: index.html:4876
+#: index.html:4876 tablet7in.html:4923
 msgid "Scripts Generator Controls"
-msgstr ""
+msgstr "Skriptų generatoriaus valdikliai"
 
-#: index.html:4879
+#: index.html:4879 tablet7in.html:4926
 msgid ""
 "These controls filter and organize objects loaded from Stellarium for the "
 "selected object type."
 msgstr ""
+"Šie valdymo elementai filtruoja ir tvarko iš „Stellarium“ įkeltus objektus "
+"pagal pasirinktą objekto tipą."
 
-#: index.html:4882
+#: index.html:4882 tablet7in.html:4929
 msgid "1. Filter Objects"
-msgstr ""
+msgstr "1. Objektų filtravimas"
 
-#: index.html:4885
+#: index.html:4885 tablet7in.html:4932
 msgid ""
 "Shows only objects currently above your horizon. When enabled, you will "
 "immediately see a counter in the tab header showing 'visible / total'."
 msgstr ""
+"Rodo tik tuos objektus, kurie šiuo metu yra virš jūsų horizonto. Įjungus šią"
+" funkciją, skirtuko antraštėje iš karto pasirodys skaitiklis, rodantis "
+"„matomi / iš viso“."
 
-#: index.html:4889
+#: index.html:4889 tablet7in.html:4936
 msgid ""
 "Allows sorting the objects by Name, Constellation, Brightness (Magnitude), "
 "or Object Type. Click 'Apply' to re-render the list with the new sort order."
 msgstr ""
+"Leidžia rūšiuoti objektus pagal pavadinimą, žvaigždyną, ryškumą (magnitudę) "
+"arba objekto tipą. Spustelėkite „Taikyti“, kad sąrašas būtų atnaujintas "
+"pagal naują rūšiavimo tvarką."
 
-#: index.html:4893
+#: index.html:4893 tablet7in.html:4940
 msgid "Ascending or Descending order."
-msgstr ""
+msgstr "Kylančia arba mažėjančia tvarka."
 
-#: index.html:4896
+#: index.html:4896 tablet7in.html:4943
 msgid "2. Multi-Select Workflow"
-msgstr ""
+msgstr "2. Kelių pasirinkimų darbo eiga"
 
-#: index.html:4898
+#: index.html:4898 tablet7in.html:4945
 msgid "Multi-Select lets you build a custom list of objects for a tour:"
 msgstr ""
+"Naudodami daugkartinį pasirinkimą galite sudaryti individualų objektų sąrašą"
+" turui:"
 
-#: index.html:4903
+#: index.html:4903 tablet7in.html:4950
 msgid ""
 "Click objects to add/remove them. The counter shows how many are selected. "
 "Use 'Select All' or 'Clear' for quick actions."
 msgstr ""
+"Spustelėkite objektus, kad juos pridėtumėte arba pašalintumėte. Skaitiklis "
+"rodo, kiek jų yra pažymėta. Norėdami atlikti greitus veiksmus, naudokite "
+"„Pažymėti viską“ arba „Išvalyti“."
 
-#: index.html:4904
+#: index.html:4904 tablet7in.html:4951
 msgid ""
 "Click 'Generate Script'. Only the selected objects will be included, in the "
 "order they currently appear on screen."
 msgstr ""
+"Spustelėkite „Sukurti scenarijų“. Bus įtraukti tik pasirinkti objektai, "
+"tokia tvarka, kokia jie šiuo metu rodomi ekrane."
 
-#: index.html:4907
+#: index.html:4907 tablet7in.html:4954
 msgid ""
 "Note: If Multi-Select is OFF, all visible objects (after filters) are "
 "included in the generated script."
 msgstr ""
+"Pastaba: Jei funkcija daugkartinis pasirinkimas yra išjungta, į sukurtą "
+"scenarijų įtraukiami visi matomi objektai (po filtrų taikymo)."
 
-#: index.html:4913
+#: index.html:4913 tablet7in.html:4960
 msgid "Scripts Generator Tour Help"
-msgstr ""
+msgstr "Scenarijų generatoriaus turo pagalba"
 
-#: index.html:4916
+#: index.html:4916 tablet7in.html:4963
 msgid ""
 "The Scripts Generator creates a Stellarium Script (.ssc) that automates a "
 "guided tour through the objects of the selected type. The generated script "
 "is inserted into the Script Editor tab, where you can review, modify, and "
 "execute it."
 msgstr ""
+"Scenarijų generatorius sukuria „Stellarium“ skriptą (.ssc), kuris "
+"automatizuoja turą po pasirinktos rūšies objektus. Sukurtas skriptas "
+"įterpiamas į skirtuką „Scenarijų redaktorius“, kuriame jį galite peržiūrėti,"
+" redaguoti ir paleisti."
 
-#: index.html:4919
+#: index.html:4919 tablet7in.html:4966
 msgid "1. Where the Script Goes"
-msgstr ""
+msgstr "1. Kur eina scenarijus"
 
-#: index.html:4921
+#: index.html:4921 tablet7in.html:4968
 msgid ""
 "After clicking 'Generate Script', the SSC code is shown in the Preview area "
 "below the buttons. From there you can:"
 msgstr ""
+"Paspaudus mygtuką „Sukurti scenarijų“, SSC kodas rodomas peržiūros srityje "
+"po mygtukais. Ten galite:"
 
-#: index.html:4924
+#: index.html:4924 tablet7in.html:4971
 msgid "Copies the entire script to your clipboard."
-msgstr ""
+msgstr "Nukopijuoja visą scenarijų į jūsų iškarpinę."
 
-#: index.html:4925
+#: index.html:4925 tablet7in.html:4972
 msgid ""
 "Opens the script in the Script Editor tab. You can then run it by pressing "
 "the Run button, or continue editing it manually."
 msgstr ""
+"Atidaro scenarijų skirtuke „Scenarijų redaktorius“. Tada galite jį paleisti "
+"paspaudę mygtuką „Paleisti“ arba toliau redaguoti rankiniu būdu."
 
-#: index.html:4928
+#: index.html:4928 tablet7in.html:4975
 msgid ""
 "Note: the generated script uses Stellarium's standard scripting API (core.*,"
 " LabelMgr.*, MarkerMgr.*, StelMovementMgr.*, etc.). It can be saved, shared,"
 " or run on any Stellarium installation that supports the same API version."
 msgstr ""
+"Pastaba: Sukurtas scenarijus naudoja įprastą Stellarium scenarijų API "
+"(core.*, LabelMgr.*, MarkerMgr.*, StelMovementMgr.* ir kt.). Jį galima "
+"išsaugoti, dalytis arba paleisti bet kurioje „Stellarium“ versijoje, kuri "
+"palaiko tą pačią API versiją."
 
-#: index.html:4931
+#: index.html:4931 tablet7in.html:4978
 msgid "2. Highlighting Objects (Marker and Label)"
-msgstr ""
+msgstr "2. Objektų išskyrimas (žymeklis ir etiketė)"
 
-#: index.html:4933
+#: index.html:4933 tablet7in.html:4980
 msgid ""
 "In the 'Object Highlighting' section of Script Options you can enable two "
 "optional aids that appear on every object during the tour:"
 msgstr ""
+"Scenarijaus parinkčių skyriuje „Objektų išryškinimas“ galite įjungti dvi "
+"papildomas pagalbos funkcijas, kurios turo metu rodomos prie kiekvieno "
+"objekto:"
 
-#: index.html:4936
+#: index.html:4936 tablet7in.html:4983
 msgid ""
 "A shape drawn around the object. Choose from 12 shapes (circle, cross, "
 "target, gear, etc.), a color, and a size. The marker is drawn with "
 "MarkerMgr.markerObject()."
 msgstr ""
+"Aplink objektą nubrėžta figūra. Galite pasirinkti vieną iš 12 figūrų "
+"(apskritimas, kryžius, taikinys, krumpliaratis ir kt.), spalvą ir dydį. "
+"Žymeklis nubrėžiamas naudojant funkciją „MarkerMgr.markerObject()“."
 
-#: index.html:4937
+#: index.html:4937 tablet7in.html:4984
 msgid ""
 "A text label attached to the object. Choose color, size, position "
 "(N/S/E/W/...), and whether to draw a connecting line. The label is drawn "
 "with LabelMgr.labelObject()."
 msgstr ""
+"Objektui priskirta teksto etiketė. Pasirinkite spalvą, dydį, padėtį "
+"(Š/P/R/V/...) ir nurodykite, ar piešti jungiamąją liniją. Etiketė piešiama "
+"naudojant funkciją „LabelMgr.labelObject()“."
 
-#: index.html:4940
+#: index.html:4940 tablet7in.html:4987
 msgid ""
 "For each of them you can choose to keep it after the tour moves to the next "
 "object. If 'Keep ... after leaving object' is checked, the marker/label "
@@ -3731,322 +4084,319 @@ msgid ""
 " the next object is visited. This is controlled by the per-object cleanup "
 "flags in the generated script."
 msgstr ""
+"Kiekvieną iš jų galite nuspręsti palikti ekrane, kai ekskursija pereis prie "
+"kito objekto. Jei pažymėta parinktis „Palikti ... palikus objektą“, "
+"žymeklis/antraštė lieka ekrane iki turo pabaigos. Priešingu atveju ji "
+"pašalinama, vos tik apsilankoma prie kito objekto. Tai valdoma generuotame "
+"skripte nustatytomis kiekvienam objektui skirtomis valymo žymėmis."
 
-#: index.html:4943
+#: index.html:4943 tablet7in.html:4990
 msgid "3. Cleanup at End of Tour"
-msgstr ""
+msgstr "3. Valymas turo pabaigoje"
 
-#: index.html:4945
+#: index.html:4945 tablet7in.html:4992
 msgid ""
 "Two additional checkboxes control whether the script calls "
 "MarkerMgr.deleteAllMarkers() and LabelMgr.deleteAllLabels() at the very end "
 "of the tour. This is useful when you have chosen to keep the markers/labels "
 "during the tour but want to start the next presentation with a clean slate."
 msgstr ""
+"Dvi papildomos varnelės leidžia nustatyti, ar scenarijus ekskursijos "
+"pabaigoje turi iškviesti funkcijas „MarkerMgr.deleteAllMarkers()“ ir "
+"„LabelMgr.deleteAllLabels()“. Tai naudinga, jei nusprendėte turo metu "
+"išlaikyti žymes ir etiketes, tačiau norite kitą pristatymą pradėti „nuo "
+"nulio“."
 
-#: index.html:4948
+#: index.html:4948 tablet7in.html:4995
 msgid "4. Deep Sky Options (only for DSO types)"
-msgstr ""
+msgstr "4. Giliojo dangaus parinktys (tik GDO tipams)"
 
-#: index.html:4950
+#: index.html:4950 tablet7in.html:4997
 msgid ""
 "If the selected object type belongs to the deep-sky family (e.g. Messier "
 "Catalogue, Nebulae, Supernovae), an additional 'Deep Sky Options' section "
 "becomes visible. It controls:"
 msgstr ""
+"Jei pasirinktas objekto tipas priklauso gilaus dangaus objektų grupei (pvz.,"
+" Mesjė katalogas, ūkai, supernovos), atsiranda papildomas skyrius „Gilaus "
+"dangaus parinktys“. Jame galima nustatyti:"
 
-#: index.html:4953
+#: index.html:4953 tablet7in.html:5000
 msgid ""
 "Whether to show DSO hints (MarkerMgr-like markers drawn by "
 "NebulaMgr.setFlagHints)."
 msgstr ""
+"Ar rodyti GDO užuominas (žymekliai, panašūs į „MarkerMgr“, nubrėžti "
+"naudojant „NebulaMgr.setFlagHints“)."
 
-#: index.html:4954
+#: index.html:4954 tablet7in.html:5001
 msgid "The amount of hints and labels (0 to 10)."
-msgstr ""
+msgstr "Užuominų ir etikečių skaičius (nuo 0 iki 10)."
 
-#: index.html:4955
+#: index.html:4955 tablet7in.html:5002
 msgid "Whether to show outlines for large DSOs (NebulaMgr.setFlagOutlines)."
-msgstr ""
+msgstr "Ar rodyti didelių GDO kontūrus (NebulaMgr.setFlagOutlines)."
 
-#: index.html:4956
+#: index.html:4956 tablet7in.html:5003
 msgid ""
 "Whether to enable the Digitized Sky Survey background "
 "(ToastMgr.setFlagShow). The DSS visibility time controls how long the script"
 " waits for the survey image to load before moving on."
 msgstr ""
+"Ar įjungti „Digitized Sky Survey“ foną (ToastMgr.setFlagShow). DSS matomumo "
+"trukmė nustato, kiek laiko scenarijus laukia, kol bus įkelta apžvalgos "
+"nuotrauka, prieš pereidamas toliau."
 
-#: index.html:4957
+#: index.html:4957 tablet7in.html:5004
 msgid ""
 "Catalog filters: 'Show only Messier objects' "
 "(NebulaMgr.setCatalogFilters(4)) or 'Standard catalogs (M, NGC, IC)' "
 "(NebulaMgr.selectStandardCatalogs())."
 msgstr ""
+"Katalogo filtrai: „Rodyti tik Mesjė objektus“ "
+"(NebulaMgr.setCatalogFilters(4)) arba „Standartiniai katalogai (M, NGC, IC)“"
+" (NebulaMgr.selectStandardCatalogs())."
 
-#: index.html:4960
+#: index.html:4960 tablet7in.html:5007
 msgid ""
 "Tip: the DSO options are ignored for non-DSO types (stars, constellations, "
 "planets, etc.). They do not appear in the generated script."
 msgstr ""
+"Patarimas: GDO parametrai yra ignoruojami, kai kalbama apie ne GDO tipų "
+"objektus (žvaigždes, žvaigždynus, planetas ir pan.). Jie neatsiranda "
+"sukurtame scenarijuje."
 
-#: index.html:4963
+#: index.html:4963 tablet7in.html:5010
 msgid "5. Common Options"
-msgstr ""
+msgstr "5. Įprasti pasirinkimai"
 
-#: index.html:4965
+#: index.html:4965 tablet7in.html:5012
 msgid "The general Script Options control:"
-msgstr ""
+msgstr "Bendrasis Scenarijaus Parinkčių valdiklis:"
 
-#: index.html:4968
+#: index.html:4968 tablet7in.html:5015
 msgid "Duration per object, Zoom FOV, Overview FOV, Font size."
 msgstr ""
+"Trukmė vienam objektui, priartinimo matymo laukas, bendro vaizdo matymo "
+"laukas, šrifto dydis."
 
-#: index.html:4969
+#: index.html:4969 tablet7in.html:5016
 msgid ""
 "Whether to show on-screen labels and selection markers "
 "(core.selectObjectByName)."
 msgstr ""
+"Ar rodyti ekrane etiketes ir pasirinkimo žymes (core.selectObjectByName)."
 
-#: index.html:4970
+#: index.html:4970 tablet7in.html:5017
 msgid ""
 "Whether to lock the current observer location and time "
 "(core.setObserverLocation / core.setJDay)."
 msgstr ""
+"Ar užfiksuoti dabartinę stebėtojo buvimo vietą ir laiką "
+"(core.setObserverLocation / core.setJDay)."
 
-#: index.html:4971
+#: index.html:4971 tablet7in.html:5018
 msgid ""
 "Whether to save and restore the whole display state with save_state.inc."
 msgstr ""
+"Ar reikia išsaugoti ir atkurti visą ekrano būseną naudojant failą "
+"„save_state.inc“."
 
-#: index.html:4972
+#: index.html:4972 tablet7in.html:5019
 msgid ""
 "Whether to show the landscape/horizon at the beginning of the tour "
 "(LandscapeMgr.setFlagLandscape)."
 msgstr ""
+"Ar turo pradžioje rodyti kraštovaizdį/horizontą "
+"(LandscapeMgr.setFlagLandscape)."
 
-#: index.html:4975
+#: index.html:4975 tablet7in.html:5022
 msgid "6. Adaptive Behavior by Type Family"
-msgstr ""
+msgstr "6. Adaptyvus elgesys pagal tipų šeimą"
 
-#: index.html:4977
+#: index.html:4977 tablet7in.html:5024
 msgid "The script automatically adapts to the selected type:"
-msgstr ""
+msgstr "Scenarijus automatiškai prisitaiko prie pasirinktos rūšies:"
 
-#: index.html:4980
+#: index.html:4980 tablet7in.html:5027
 msgid ""
 "core.clear('deepspace'), NebulaMgr.setFlagShow(true), hints and labels."
 msgstr ""
+"core.clear(‚deepspace‘), NebulaMgr.setFlagShow(true), užuominos ir etiketės."
 
-#: index.html:4981
+#: index.html:4981 tablet7in.html:5028
 msgid "core.clear('deepspace')."
-msgstr ""
+msgstr "core.clear('deepspace')."
 
-#: index.html:4982 index.html:4984
+#: index.html:4982 index.html:4984 tablet7in.html:5029 tablet7in.html:5031
 msgid "core.clear('starchart')."
-msgstr ""
+msgstr "core.clear('starchart')."
 
-#: index.html:4983
+#: index.html:4983 tablet7in.html:5030
 msgid "core.clear('natural'), LandscapeMgr.setFlagLandscape(true)."
-msgstr ""
+msgstr "core.clear('natural'), LandscapeMgr.setFlagLandscape(true)."
 
-#: index.html:4987
+#: index.html:4987 tablet7in.html:5034
 msgid ""
 "This behavior mirrors the presets documented in StelMainScriptAPI.hpp and "
 "provides a natural starting point for each type of astronomical content."
 msgstr ""
+"Šis elgesys atitinka „StelMainScriptAPI.hpp“ aprašytus numatytuosius "
+"nustatymus ir suteikia natūralų atspirties tašką kiekvienam astronominio "
+"turinio tipui."
 
-#: tablet7in.html:117
+#: tablet7in.html:118
 msgid "Time Jump"
 msgstr "Laiko šuoliai"
 
-#: tablet7in.html:122
+#: tablet7in.html:123
 msgid "Grids"
 msgstr "Tinkleliai"
 
-#: tablet7in.html:184
+#: tablet7in.html:185
 msgid "Up/Left"
 msgstr "Aukštyn/Kairėn"
 
-#: tablet7in.html:184
+#: tablet7in.html:185
 msgid "Up"
 msgstr "Aukštyn"
 
-#: tablet7in.html:184
+#: tablet7in.html:185
 msgid "Up/Right"
 msgstr "Aukštyn/Dešinėn"
 
-#: tablet7in.html:184
+#: tablet7in.html:185
 msgid "Left"
 msgstr "Kairėn"
 
-#: tablet7in.html:184
+#: tablet7in.html:185
 msgid "Focus on selected object"
 msgstr "Susitelkite į pasirinktą objektą."
 
-#: tablet7in.html:184
+#: tablet7in.html:185
 msgid "Focus on selection"
 msgstr "Susikoncentruokite į pasirinkimą."
 
-#: tablet7in.html:184
+#: tablet7in.html:185
 msgid "Right"
 msgstr "Dešinėn"
 
-#: tablet7in.html:184
+#: tablet7in.html:185
 msgid "Down/Left"
 msgstr "Žemyn/Kairėn"
 
-#: tablet7in.html:184
+#: tablet7in.html:185
 msgid "Down"
 msgstr "Žemyn"
 
-#: tablet7in.html:184
+#: tablet7in.html:185
 msgid "Down/Right"
 msgstr "Žemyn/Dešinėn"
 
-#: tablet7in.html:361
+#: tablet7in.html:362
 msgid "Sirius"
 msgstr "Sirijus"
 
-#: tablet7in.html:362
+#: tablet7in.html:363
 msgid "Arcturus"
 msgstr "Arktūras"
 
-#: tablet7in.html:363
+#: tablet7in.html:364
 msgid "Capella"
 msgstr "Kapela"
 
-#: tablet7in.html:364
+#: tablet7in.html:365
 msgid "Vega"
 msgstr "Vega"
 
-#: tablet7in.html:365
+#: tablet7in.html:366
 msgid "Deneb"
 msgstr "Denebas"
 
-#: tablet7in.html:366
+#: tablet7in.html:367
 msgid "Altair"
 msgstr "Altayras"
 
-#: tablet7in.html:367
+#: tablet7in.html:368
 msgid "Andromeda Galaxy"
 msgstr "Andromedos galaktika"
 
-#: tablet7in.html:368
+#: tablet7in.html:369
 msgid "Hercules Cluster"
 msgstr "Heraklio spiečius"
 
-#: tablet7in.html:369
+#: tablet7in.html:370
 msgid "Orion Nebula"
 msgstr "Oriono ūkas"
 
-#: tablet7in.html:370
+#: tablet7in.html:371
 msgid "Eta Carinae Nebula"
 msgstr "Eta Carinae  ūkas"
 
-#: tablet7in.html:371
+#: tablet7in.html:372
 msgid "47 Tucanae Cluster"
 msgstr "47 Tucanae spiečius"
 
-#: tablet7in.html:372
+#: tablet7in.html:373
 msgid "Aries"
 msgstr "Avinas"
 
-#: tablet7in.html:373
+#: tablet7in.html:374
 msgid "Taurus"
 msgstr "Jautis"
 
-#: tablet7in.html:374
+#: tablet7in.html:375
 msgid "Gemini"
 msgstr "Dvyniai"
 
-#: tablet7in.html:375
+#: tablet7in.html:376
 msgid "Cancer"
 msgstr "Vėžys"
 
-#: tablet7in.html:376
+#: tablet7in.html:377
 msgid "Leo"
 msgstr "Liūtas"
 
-#: tablet7in.html:377
+#: tablet7in.html:378
 msgid "Virgo"
 msgstr "Mergelė"
 
-#: tablet7in.html:378
+#: tablet7in.html:379
 msgid "Libra"
 msgstr "Svarstyklės"
 
-#: tablet7in.html:379
+#: tablet7in.html:380
 msgid "Scorpius"
 msgstr "Skorpionas"
 
-#: tablet7in.html:380
+#: tablet7in.html:381
 msgid "Sagittarius"
 msgstr "Šaulys"
 
-#: tablet7in.html:381
+#: tablet7in.html:382
 msgid "Capricornus"
 msgstr "Ožiaragis"
 
-#: tablet7in.html:382
+#: tablet7in.html:383
 msgid "Aquarius"
 msgstr "Vandenis"
 
-#: tablet7in.html:383
+#: tablet7in.html:384
 msgid "Pisces"
 msgstr "Žuvys"
 
-#: tablet7in.html:640
-msgid "Solstices"
-msgstr "Saulėgrįžos"
-
-#: tablet7in.html:641
-msgid "Crossquarters"
-msgstr "Kryžminiai ketvirčiai"
-
-#: tablet7in.html:642
-msgid "Major Standstill"
-msgstr "Didysis sustojimas"
-
-#: tablet7in.html:643
-msgid "Minor Standstill"
-msgstr "Mažasis sustojimas"
-
-#: tablet7in.html:895
-msgid "Show only constellations currently above horizon"
-msgstr ""
-
-#: tablet7in.html:934
-msgid "Show only asterisms currently above horizon"
-msgstr ""
-
-#: tablet7in.html:966
-msgid "Show only lunar mansions currently above horizon"
-msgstr ""
-
-#: tablet7in.html:992
-msgid "Name (Alphabetical)"
-msgstr ""
-
-#: tablet7in.html:994
-msgid "Brightness (Magnitude)"
-msgstr ""
-
-#: tablet7in.html:2433
+#: tablet7in.html:2678
 msgid "Favorites"
 msgstr "Mėgstamiausi"
 
-#: tablet7in.html:2435
+#: tablet7in.html:2680
 msgid "Show 1"
 msgstr "Rodyti 1"
 
-#: tablet7in.html:2436
+#: tablet7in.html:2681
 msgid "Remove Labels and Images"
 msgstr "Pašalinkite etiketes ir paveikslėlius."
 
-#: tablet7in.html:2436
+#: tablet7in.html:2681
 msgid "Cleanup Screen"
 msgstr "Ekrano valymas "
-
-#: tablet7in.html:2448
-msgid "Planet map"
-msgstr "Planetų žemėlapis"
