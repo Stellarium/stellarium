@@ -20,6 +20,66 @@
 
 #include "GeomMath.hpp"
 
+#include <algorithm>
+
+int unoccludedUnitSphereSegments(const Vec3d& observer, const Vec3d& start, const Vec3d& end,
+                                 std::array<Vec2d, 5>& intervals)
+{
+	const Vec3d delta = end - start;
+	const Vec3d ray = start - observer;
+	const Vec3d crossStart = observer ^ start;
+	const Vec3d crossDelta = observer ^ delta;
+	std::array<double, 6> boundaries = {{0., 1., 0., 0., 0., 0.}};
+	int count = 2;
+	const auto addRoots = [&boundaries, &count](double a, double b, double c)
+	{
+		const auto add = [&boundaries, &count](double t)
+		{
+			if (t > 0. && t < 1.)
+				boundaries[count++] = t;
+		};
+		if (a == 0.)
+		{
+			if (b != 0.)
+				add(-c / b);
+			return;
+		}
+		const double discriminant = b*b - 4.*a*c;
+		if (discriminant <= 0.)
+			return;
+		const double q = -0.5 * (b + std::copysign(std::sqrt(discriminant), b));
+		add(q / a);
+		add(c / q);
+	};
+
+	// Boundaries occur where the observer's ray is tangent to the sphere or
+	// where the segment itself crosses the sphere.
+	addRoots(delta.normSquared() - crossDelta.normSquared(),
+	         2.*(ray.dot(delta) - crossStart.dot(crossDelta)),
+	         ray.normSquared() - crossStart.normSquared());
+	addRoots(delta.normSquared(), 2.*start.dot(delta), start.normSquared() - 1.);
+	std::sort(boundaries.begin(), boundaries.begin() + count);
+
+	int visibleCount = 0;
+	for (int i = 0; i + 1 < count; ++i)
+	{
+		const double lo = boundaries[i];
+		const double hi = boundaries[i+1];
+		if (hi <= lo)
+			continue;
+		const Vec3d direction = start + delta * ((lo + hi) * 0.5) - observer;
+		const double lengthSquared = direction.normSquared();
+		const double t = lengthSquared > 0. ? std::max(0., std::min(1., -observer.dot(direction) / lengthSquared)) : 0.;
+		if ((observer + direction * t).normSquared() >= 1.)
+		{
+			if (visibleCount > 0 && intervals[visibleCount-1][1] == lo)
+				intervals[visibleCount-1][1] = hi;
+			else
+				intervals[visibleCount++] = Vec2d(lo, hi);
+		}
+	}
+	return visibleCount;
+}
 
 AABBox::AABBox()
 {

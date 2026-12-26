@@ -26,6 +26,12 @@
 #define GEOMMATH_HPP
 
 #include "VecMath.hpp"
+#include <array>
+
+//! Find the visible intervals of a segment viewed past a unit sphere at the origin.
+//! Coordinates must already be transformed into the sphere's coordinate system.
+int unoccludedUnitSphereSegments(const Vec3d& observer, const Vec3d& start, const Vec3d& end,
+                                 std::array<Vec2d, 5>& intervals);
 
 //! Compute a wide line's miter offset in half-widths from two unit screen-space normals.
 //! Return false for a bevel when the miter would exceed four half-widths.

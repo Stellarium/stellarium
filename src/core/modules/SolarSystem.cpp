@@ -1993,6 +1993,9 @@ void SolarSystem::draw(StelCore* core)
 	for (const auto& p : std::as_const(systemPlanets))
 	{
 		p->computeDistance(obsHelioPos);
+		p->orbitDrawProcessed = false;
+		p->orbitDrawPending = false;
+		p->orbitOccluderVisible = false;
 	}
 
 	// And sort them from the farthest to the closest. std::sort can split this into parallel threads!
@@ -2020,8 +2023,12 @@ void SolarSystem::draw(StelCore* core)
 	// Draw the elements
 	for (const auto& p : std::as_const(systemPlanets))
 	{
-		if ( (p != sun) || (/* (p == sun) && */ !(core->getSkyDrawer()->getFlagDrawSunAfterAtmosphere())))
+		const bool drawSunLater = p == sun && core->getSkyDrawer()->getFlagDrawSunAfterAtmosphere();
+		if (!drawSunLater)
 			p->draw(core, maxMagLabel, font, eclipseFactor);
+		// LandscapeMgr does not draw the delayed Sun for a solar-system observer.
+		if (!drawSunLater || core->getCurrentPlanet()->getPlanetType() == Planet::isObserver)
+			drawPendingOrbits(core, p);
 	}
 	if (nbMarkers>0)
 	{
@@ -2031,6 +2038,21 @@ void SolarSystem::draw(StelCore* core)
 
 	if (sObjMgr->getFlagSelectedObjectPointer() && getFlagPointer())
 		drawPointer(core);
+}
+
+void SolarSystem::drawPendingOrbits(const StelCore* core, const PlanetP& parent)
+{
+	if (!flagShow || parent->orbitDrawProcessed)
+		return;
+	parent->orbitDrawProcessed = true;
+	for (const auto& satellite : std::as_const(parent->satellites))
+	{
+		if (satellite->orbitDrawPending)
+		{
+			satellite->orbitDrawPending = false;
+			satellite->drawOrbit(core);
+		}
+	}
 }
 
 // Finalize the drawing of asteroid markers (inspired from StelSkyDrawer)
