@@ -4957,12 +4957,20 @@ Planet::RenderData Planet::setCommonShaderUniforms(const StelPainter& painter, Q
 	if(shaderVars.orenNayarParameters>=0)
 	{
 		//calculate and set oren-nayar parameters. The 75 in the scaling computation is arbitrary, to make the terminator visible.
-		const float roughnessSq = roughness * roughness;
+		// Where we see clouds or haze instead of a solid surface, roughness 0 makes the shader use its Lambert branch.
+		const bool solidSurface = !atmosphere || englishName==L1S("Mars");
+		const float roughnessSq = solidSurface ? roughness * roughness : 0.f;
+		const float A = 1.0f - 0.5f * roughnessSq / (roughnessSq + 0.33f); // If interreflection term is removed from shader, use 0.57 instead of 0.33.
+		// The Moon and OBJ models use an albedo-dependent scale. On plain spheres this would burn out bright icy moons
+		// (their textures already include the albedo), so normalize to 1 where Sun and observer are both in the zenith, like Lambert.
+		const bool plainSphere = (shader==planetShaderProgram || shader==ringPlanetShaderProgram);
+		const float scale = plainSphere ? 1.0f / (A + 0.17f * roughnessSq / (roughnessSq + 0.13f))
+		                                : 50.0f * albedo/M_PIf;
 		QVector4D vec(
-		              1.0f - 0.5f * roughnessSq / (roughnessSq + 0.33f), // 0.57f), //x = A. If interreflection term is removed from shader, use 0.57 instead of 0.33.
-		              0.45f * roughnessSq / (roughnessSq + 0.09f),	//y = B
-		              50.0f * albedo/M_PIf, // was: 1.85f, but unclear why. //z = scale factor=rho/pi*Eo. rho=albedo=0.12, Eo~50? Higher Eo looks better!
-		              roughnessSq);
+				A,	//x = A
+				0.45f * roughnessSq / (roughnessSq + 0.09f),	//y = B
+				scale, // for Moon/OBJ was: 1.85f, but unclear why. //z = scale factor=rho/pi*Eo. rho=albedo=0.12, Eo~50? Higher Eo looks better!
+				roughnessSq);
 		GL(shader->setUniformValue(shaderVars.orenNayarParameters, vec));
 	}
 

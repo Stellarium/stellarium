@@ -826,7 +826,7 @@ protected:
 					 //!< This is the apparent visual magnitude when 1AU from sun and observer, with zero phase angle.
 	double massKg;                   //!< 23.1+: mass of the planet in kg
 	float albedo;                    //!< Planet albedo. Used for magnitude computation when no other formula in use. Also, when non-spherical (OBJ) model without texture is used, its color is derived from haloColour*albedo.
-	float roughness;                 //!< Oren-Nayar roughness for Moon and OBJ-based models
+	float roughness;                 //!< Oren-Nayar roughness, used for all objects with visible solid surface
 	float outgas_intensity;          //!< The intensity of a pseudo-outgas effect, based on an inverse exponential Lambert shading, with the light at the viewing position
 					 //!< Non-null only for Comets, but we use one shader for all Planets and derivatives, so we need a placeholder here.
 	float outgas_falloff;            //!< Exponent for falloff of outgas effect, should probably be < 1
