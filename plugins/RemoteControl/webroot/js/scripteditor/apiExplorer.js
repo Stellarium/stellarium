@@ -5511,7 +5511,9 @@ curl -X POST -d "position=[0.12,0.34,0.56]" http://localhost:8090/api/main/focus
      */
     function formatBytes(bytes) {
         if (bytes < 1024) return bytes + ' B';
-        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+        // Round before picking the unit, so 1,048,550 bytes reads "1.0 MB" and not "1024.0 KB"
+        var kb = Math.round(bytes / 1024 * 10) / 10;
+        if (kb < 1024) return kb.toFixed(1) + ' KB';
         return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
     }
 

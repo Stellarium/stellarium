@@ -215,8 +215,6 @@ SearchDialog::SearchDialog(QObject* parent)
 	, simbadReply(nullptr)
 	, listModel(nullptr)
 	, proxyModel(nullptr)
-	, flagHasSelectedText(false)
-	, shiftPressed(false)
 {
 	setObjectName("SearchDialog");
 	ui = new Ui_searchDialogForm;
@@ -421,12 +419,25 @@ void SearchDialog::createDialogContent()
 	connect(ui->titleBar, &TitleBar::closeClicked, this, &StelDialog::close);
 	connect(ui->titleBar, &TitleBar::movedTo, this, &SearchDialog::handleMovedTo);
 	connect(ui->lineEditSearchSkyObject, &QLineEdit::textChanged, this, &SearchDialog::onSearchTextChanged);
+	connect(ui->lineEditSearchSkyObject, &QLineEdit::selectionChanged, this, [this]()
+	{
+		QLineEdit* edit = ui->lineEditSearchSkyObject;
+		if (edit->hasSelectedText())
+		{
+			savedSelectionStart = edit->selectionStart();
+			savedSelectionLength = edit->selectedText().size();
+		}
+		else if (edit->hasFocus())
+		{
+			savedSelectionStart = -1;
+			savedSelectionLength = 0;
+		}
+	});
 	connect(ui->simbadCooQueryButton, &QPushButton::clicked, this, &SearchDialog::lookupCoordinates);
 	connect(GETSTELMODULE(StelObjectMgr), &StelObjectMgr::selectedObjectChanged, this, &SearchDialog::clearSimbadText);
 	connect(ui->pushButtonGotoSearchSkyObject, &QPushButton::clicked, this, qOverload<>(&SearchDialog::gotoObject));
 	onSearchTextChanged(ui->lineEditSearchSkyObject->text());
 	connect(ui->lineEditSearchSkyObject, &QLineEdit::returnPressed, this, qOverload<>(&SearchDialog::gotoObject));
-	connect(ui->lineEditSearchSkyObject, &QLineEdit::selectionChanged, this, &SearchDialog::setHasSelectedFlag);
 	connect(ui->lineEditSearchSkyObject, &QLineEdit::customContextMenuRequested, this, &SearchDialog::showContextMenu);
 
 	ui->lineEditSearchSkyObject->installEventFilter(this);	
@@ -587,11 +598,6 @@ void SearchDialog::changeTab(int index)
 		updateListTab();
 		ui->searchInListLineEdit->setFocus();
 	}
-}
-
-void SearchDialog::setHasSelectedFlag()
-{
-	flagHasSelectedText = true;
 }
 
 void SearchDialog::enableSimbadSearch(bool enable)
@@ -926,6 +932,8 @@ void SearchDialog::manualPositionChanged()
 
 void SearchDialog::onSearchTextChanged(const QString& text)
 {
+	savedSelectionStart = -1;
+	savedSelectionLength = 0;
 	clearSimbadText(StelModule::ReplaceSelection);
 	// This block needs to go before the trimmedText.isEmpty() or the SIMBAD result does not
 	// get properly cleared.
@@ -964,40 +972,44 @@ void SearchDialog::onSearchTextChanged(const QString& text)
 		QVector<ObjectFound> recentMatches;
 
 		QString greekText = StelUtils::substituteGreek(trimmedText);
+		QString latinText = StelUtils::substituteGreekReverse(trimmedText);
 
-		int trimmedTextMaxNbItem = 50;
-		int greekTextMaxMbItem = 0;
-
-		if(greekText != trimmedText)
+		// Collect normalized query variants so built-in designations are found
+		// regardless of common spelling differences:
+		//  - underscores instead of spaces ("rho_Lup" -> "rho Lup")
+		//  - Latin/abbreviated Bayer-letter names ("alf Lup" -> "α Lup", "rho Lup" -> "ρ Lup")
+		//  - zero-padded indices ("alf01 And" -> "α1 And", "b04 Hya" -> "b4 Hya")
+		//  - the original text and its Greek<->Latin transliteration
+		QStringList queryVariants;
+		auto addVariant = [&queryVariants](const QString& v)
 		{
-			trimmedTextMaxNbItem = 50;
-			greekTextMaxMbItem = 18;
+			if (!v.isEmpty() && !queryVariants.contains(v))
+				queryVariants.append(v);
+		};
+		addVariant(trimmedText);
+		if (trimmedText.contains('_'))
+			addVariant(QString(trimmedText).replace('_', ' '));
+		addVariant(greekText);
+		addVariant(latinText);
 
-			// Get recent matches
-			// trimmedText
-			recentMatches = listMatchingRecentObjects(trimmedText, trimmedTextMaxNbItem, useStartOfWords);
-			// greekText
-			recentMatches += listMatchingRecentObjects(greekText, (greekTextMaxMbItem - recentMatches.size()), useStartOfWords);
+		// Some catalogs zero-pad the star index ("alf01 And", "b04 Hya") while the
+		// built-in designations store it unpadded ("α1 And", "b4 Hya").
+		QString unpaddedText = QString(trimmedText).replace('_', ' ');
+		unpaddedText = StelUtils::unpadDesignationIndex(unpaddedText);
+		addVariant(unpaddedText);
+		addVariant(StelUtils::substituteGreek(unpaddedText));
+		addVariant(StelUtils::substituteGreekReverse(unpaddedText));
 
-			// Get rest of matches
-			// trimmedText
-			matchesWithPointers = objectMgr->listMatchingObjects(trimmedText, trimmedTextMaxNbItem, useStartOfWords);
-			// greekText
-			matchesWithPointers += objectMgr->listMatchingObjects(greekText, (greekTextMaxMbItem - matches.size()), useStartOfWords);
-		}
-		else
+		const int maxResultsPerVariant = 50;
+		for (const QString& q : std::as_const(queryVariants))
 		{
-			trimmedTextMaxNbItem = 50;
-
-			// Get recent matches
-			recentMatches = listMatchingRecentObjects(trimmedText, trimmedTextMaxNbItem, useStartOfWords);
-
-			// Get rest of matches
-			matchesWithPointers = objectMgr->listMatchingObjects(trimmedText, trimmedTextMaxNbItem, useStartOfWords);
+			recentMatches += listMatchingRecentObjects(q, maxResultsPerVariant, useStartOfWords);
+			matchesWithPointers += objectMgr->listMatchingObjects(q, maxResultsPerVariant, useStartOfWords);
 		}
+
 		// Check in case either number changes since they were
 		// hard coded
-		maxNbItem  = qMax(greekTextMaxMbItem, trimmedTextMaxNbItem);
+		maxNbItem = maxResultsPerVariant;
 
 		for (const auto& [name,obj] : std::as_const(matchesWithPointers))
 		{
@@ -1387,17 +1399,24 @@ void SearchDialog::greekLetterClicked()
 {
 	QPushButton *sender = qobject_cast<QPushButton *>(this->sender());
 	QLineEdit* sso = ui->lineEditSearchSkyObject;
-	QString text;
 	if (sender)
 	{
-		shiftPressed ? text = sender->text().toUpper() : text = sender->text();
-		if (flagHasSelectedText)
+		// Insert at the cursor position; if text is selected, only replace the
+		// selection. Read the Shift state at click time so it cannot get stuck.
+		const bool upper = QApplication::keyboardModifiers() & Qt::ShiftModifier;
+		const QString text = upper ? sender->text().toUpper() : sender->text();
+		// Clicking the button may move focus and clear the live selection (the
+		// cursor then stays at the end of the selected text and insert() would
+		// append there). Restore the range remembered on FocusOut in that case.
+		if (!sso->hasSelectedText() && savedSelectionLength > 0 &&
+		    savedSelectionStart >= 0 &&
+		    savedSelectionStart + savedSelectionLength <= sso->text().size())
 		{
-			sso->setText(text);
-			flagHasSelectedText = false;
+			sso->setSelection(savedSelectionStart, savedSelectionLength);
 		}
-		else
-			sso->setText(sso->text() + text);
+		sso->insert(text);
+		savedSelectionStart = -1;
+		savedSelectionLength = 0;
 	}
 	sso->setFocus();
 }
@@ -1543,16 +1562,18 @@ void SearchDialog::searchListClear()
 
 bool SearchDialog::eventFilter(QObject*, QEvent *event)
 {
-	if (event->type() == QEvent::KeyPress)
+	QLineEdit* searchEdit = ui->lineEditSearchSkyObject;
+	if (event->type() == QEvent::FocusOut && searchEdit && searchEdit->hasSelectedText())
 	{
-		QKeyEvent *keyEvent = static_cast<QKeyEvent *>(event);
-
-		if (keyEvent->key() == Qt::Key_Shift)
-		{
-			shiftPressed = true;
-			event->accept();
-			return true;
-		}
+		// Remember the selected range before Qt clears the selection on focus loss.
+		savedSelectionStart = searchEdit->selectionStart();
+		savedSelectionLength = searchEdit->selectedText().size();
+	}
+	else if (event->type() == QEvent::FocusIn)
+	{
+		// Returning to the box manually starts with a clean slate.
+		savedSelectionStart = -1;
+		savedSelectionLength = 0;
 	}
 	if (event->type() == QEvent::KeyRelease)
 	{
@@ -1573,12 +1594,6 @@ bool SearchDialog::eventFilter(QObject*, QEvent *event)
 			int row = searchListModel->getSelectedIdx();
 			ui->searchListView->scrollTo(searchListModel->index(row));
 			ui->searchListView->setCurrentIndex(searchListModel->index(row));
-			event->accept();
-			return true;
-		}
-		if (keyEvent->key() == Qt::Key_Shift)
-		{
-			shiftPressed = false;
 			event->accept();
 			return true;
 		}

@@ -998,6 +998,25 @@ QString julianDayToISO8601String(const double jd, bool addMS)
 	return res;
 }
 
+QString julianDayToExifString(const double jd)
+{
+	int year, month, day, hour, minute, second;
+	getDateTimeFromJulianDay(jd, &year, &month, &day, &hour, &minute, &second, Q_NULLPTR );
+
+	QString res = QString("%1:%2:%3 %4:%5:%6")
+				 .arg((year >= 0 ? year : -1* year),4,10,QLatin1Char('0'))
+				 .arg(month,2,10,QLatin1Char('0'))
+				 .arg(day,2,10,QLatin1Char('0'))
+				 .arg(hour,2,10,QLatin1Char('0'))
+				 .arg(minute,2,10,QLatin1Char('0'))
+				 .arg(second,2,10,QLatin1Char('0'));
+	if (year < 0)
+	{
+		res.prepend("-");
+	}
+	return res;
+}
+
 // Format the date per the fmt.
 QString localeDateString(const int year, const int month, const int day, const int dayOfWeek, const QString &fmt)
 {
@@ -3427,6 +3446,364 @@ QString getGreekLetterByName(const QString& potentialGreekLetterName)
 	}
 
 	return potentialGreekLetterName;
+}
+
+// Reverse of getGreekLetterByName: turn a Latin or abbreviated Bayer-letter name
+// (e.g. "alpha", "alf", "Beta", "bet") into the corresponding Greek character,
+// so that searches like "alf Lup" resolve to the built-in designation "α Lup".
+QString getGreekCharByName(const QString& potentialLatinLetterName)
+{
+	struct GreekLetterName
+	{
+		const char* name;
+		ushort codePoint;
+	};
+	// Full English names (lowercase Greek letters are contiguous except for the
+	// final sigma U+03C2, so the code points are spelled out).
+	static const GreekLetterName fullNames[] =
+	{
+		{"alpha", 0x03B1}, {"beta", 0x03B2}, {"gamma", 0x03B3}, {"delta", 0x03B4},
+		{"epsilon", 0x03B5}, {"zeta", 0x03B6}, {"eta", 0x03B7}, {"theta", 0x03B8},
+		{"iota", 0x03B9}, {"kappa", 0x03BA}, {"lambda", 0x03BB}, {"mu", 0x03BC},
+		{"nu", 0x03BD}, {"xi", 0x03BE}, {"omicron", 0x03BF}, {"pi", 0x03C0},
+		{"rho", 0x03C1}, {"sigma", 0x03C3}, {"tau", 0x03C4}, {"upsilon", 0x03C5},
+		{"phi", 0x03C6}, {"chi", 0x03C7}, {"psi", 0x03C8}, {"omega", 0x03C9}
+	};
+	// Abbreviations that are not a prefix of the full English name.
+	static const QHash<QString, QChar> aliases =
+	{
+		{"alf", QChar(0x03B1)}, // alpha
+		{"tet", QChar(0x03B8)}  // theta
+	};
+
+	const QString lower = potentialLatinLetterName.toLower();
+	QString core = lower;
+	QString suffix;
+	// Keep a possible trailing index, e.g. "alf1" -> "α1". Some catalogs zero-pad
+	// the index ("alf01 And"), so accept arbitrary digits and strip leading zeros
+	// to match the built-in designation "α1 And".
+	int digitStart = lower.size();
+	while (digitStart > 0 && lower.at(digitStart - 1).isDigit())
+		--digitStart;
+	if (digitStart > 0 && digitStart < lower.size())
+	{
+		core = lower.left(digitStart);
+		suffix = lower.mid(digitStart);
+		while (suffix.size() > 1 && suffix.startsWith(QLatin1Char('0')))
+			suffix.remove(0, 1);
+	}
+
+	for (const GreekLetterName& entry : fullNames)
+	{
+		if (core == QLatin1String(entry.name))
+			return QString(QChar(entry.codePoint)) + suffix;
+	}
+	if (aliases.contains(core))
+		return QString(aliases.value(core)) + suffix;
+
+	// Accept any prefix of at least 3 letters of a full English name as well as
+	// the explicit abbreviations ("omic" -> omicron, "alph" -> alpha). An
+	// ambiguous prefix stays unconverted.
+	if (core.size() >= 3)
+	{
+		int matchedCode = -1;
+		for (const GreekLetterName& entry : fullNames)
+		{
+			if (!QString::fromLatin1(entry.name).startsWith(core))
+				continue;
+			if (matchedCode >= 0)
+				return potentialLatinLetterName;
+			matchedCode = entry.codePoint;
+		}
+		if (matchedCode >= 0)
+			return QString(QChar(matchedCode)) + suffix;
+	}
+	return potentialLatinLetterName;
+}
+
+// Convert the leading Bayer-letter token of a designation from its Latin or
+// abbreviated spelling to the Greek character (e.g. "alf Lup" -> "α Lup").
+// A single-token input like "alf" is converted as well.
+QString substituteGreekReverse(const QString& keyString)
+{
+	if (!keyString.contains(' '))
+		return getGreekCharByName(keyString);
+
+	#if (QT_VERSION>=QT_VERSION_CHECK(5, 14, 0))
+	QStringList nameComponents = keyString.split(" ", Qt::SkipEmptyParts);
+	#else
+	QStringList nameComponents = keyString.split(" ", QString::SkipEmptyParts);
+	#endif
+	if (!nameComponents.isEmpty())
+		nameComponents[0] = getGreekCharByName(nameComponents[0]);
+	return nameComponents.join(" ");
+}
+
+// Some published catalogs zero-pad the star index ("alf01 And", "b04 Hya"),
+// while Stellarium's designations store it unpadded ("α1 And", "b4 Hya").
+// Strip the padding of the leading token so such input can match.
+QString unpadDesignationIndex(const QString& keyString)
+{
+	const QString trimmed = keyString.trimmed();
+	if (trimmed.isEmpty())
+		return keyString;
+
+	const int spacePos = trimmed.indexOf(' ');
+	const QString head = (spacePos >= 0) ? trimmed.left(spacePos) : trimmed;
+	const QString tail = (spacePos >= 0) ? trimmed.mid(spacePos) : QString();
+
+	int digitStart = head.size();
+	while (digitStart > 0 && head.at(digitStart-1).isDigit())
+		--digitStart;
+
+	// The token must keep a non-numeric part, otherwise it is a plain catalog
+	// number (e.g. "00323") which must not be modified.
+	if (digitStart == 0 || digitStart == head.size())
+		return keyString;
+
+	QString number = head.mid(digitStart);
+	if (number.size() < 2 || number.at(0) != '0')
+		return keyString;
+
+	while (number.size() > 1 && number.startsWith('0'))
+		number.remove(0, 1);
+
+	return head.left(digitStart) + number + tail;
+}
+
+
+bool isGreekLetterChar(QChar c)
+{
+	const ushort u = c.unicode();
+	return (u >= 0x0391 && u <= 0x03A9) || (u >= 0x03B1 && u <= 0x03C9);
+}
+
+namespace
+{
+bool isAsciiLetter(QChar c)
+{
+	const ushort u = c.unicode();
+	return (u >= 'A' && u <= 'Z') || (u >= 'a' && u <= 'z');
+}
+
+bool isAsciiDigit(QChar c)
+{
+	const ushort u = c.unicode();
+	return u >= '0' && u <= '9';
+}
+
+bool isDigitsOnly(const QString& text)
+{
+	for (const QChar c : text)
+	{
+		if (!isAsciiDigit(c))
+			return false;
+	}
+	return true;
+}
+
+bool isLatinDesignationToken(const QString& token)
+{
+	return !token.isEmpty() && isAsciiLetter(token.at(0)) && isDigitsOnly(token.mid(1));
+}
+
+bool isGreekDesignationToken(const QString& token)
+{
+	return !token.isEmpty() && isGreekLetterChar(token.at(0)) && isDigitsOnly(token.mid(1));
+}
+
+QString stripLeadingZeros(const QString& digits)
+{
+	int i = 0;
+	while (i + 1 < digits.size() && digits.at(i) == QLatin1Char('0'))
+		++i;
+	return digits.mid(i);
+}
+
+// An omitted index in the query matches every indexed variant ("θ Ori" matches
+// both "θ1 Ori" and "θ2 Ori"); an explicit one has to be equal, ignoring zero
+// padding the user may have typed ("alf01 And" == "α1 And").
+bool indexMatches(const QString& queryIndex, const QString& nameIndex)
+{
+	return queryIndex.isEmpty() || stripLeadingZeros(queryIndex) == stripLeadingZeros(nameIndex);
+}
+
+QStringList splitDesignationTokens(const QString& text)
+{
+	// Catalog files use '_' between the tokens; accept it in queries as well.
+	QString normalized = text;
+	normalized.replace(QLatin1Char('_'), QLatin1Char(' '));
+#if (QT_VERSION>=QT_VERSION_CHECK(5, 14, 0))
+	return normalized.simplified().split(QLatin1Char(' '), Qt::SkipEmptyParts);
+#else
+	return normalized.simplified().split(QLatin1Char(' '), QString::SkipEmptyParts);
+#endif
+}
+
+// Index of the constellation abbreviation in a designation such as "α CMa",
+// "θ1 Ori" or "γ And B". Component designations carry one extra trailing token
+// after the constellation abbreviation.
+int constellationTokenIndex(const QStringList& tokens)
+{
+	if (tokens.size() < 2)
+		return -1;
+	int idx = tokens.size() - 1;
+	if (tokens.at(idx).size() == 1)
+		--idx;
+	if (idx < 1)
+		return -1;
+	const QString& constellation = tokens.at(idx);
+	if (constellation.size() != 3)
+		return -1;
+	for (const QChar c : constellation)
+	{
+		if (!isAsciiLetter(c))
+			return -1;
+	}
+	return idx;
+}
+
+bool designationTokenMatches(const QString& nameToken, const QString& queryToken, const QString& queryGreekForm)
+{
+	// Greek-letter Bayer designation with an optional index ("α", "θ1").
+	// The query may spell the letter as the Greek character itself, as its
+	// full English name, as a 3+ letter prefix or as a common abbreviation
+	// ("alpha", "alf", "omic", "omicron").
+	if (isGreekDesignationToken(nameToken))
+	{
+		if (!isGreekDesignationToken(queryGreekForm))
+			return false;
+		if (queryGreekForm.at(0).toLower() != nameToken.at(0).toLower())
+			return false;
+		return indexMatches(queryGreekForm.mid(1), nameToken.mid(1));
+	}
+
+	// Latin-letter Bayer designation with an optional index ("b", "b4").
+	if (isLatinDesignationToken(nameToken))
+	{
+		if (!isLatinDesignationToken(queryToken))
+			return false;
+		if (queryToken.at(0).toLower() != nameToken.at(0).toLower())
+			return false;
+		return indexMatches(queryToken.mid(1), nameToken.mid(1));
+	}
+
+	// Flamsteed number.
+	if (isDigitsOnly(nameToken))
+	{
+		return isDigitsOnly(queryToken)
+			&& stripLeadingZeros(queryToken) == stripLeadingZeros(nameToken);
+	}
+
+	// Any other designation token that may be added to name.fab later (for
+	// example a Gould designation "82G" or "G.") is matched literally and
+	// completely, so an incomplete token such as "82 G" cannot match it.
+	return nameToken.compare(queryToken, Qt::CaseInsensitive) == 0;
+}
+
+// Shared core of designationMatchScore() and designationExactMatchScore().
+// With exactOnly, the final token must be complete and the token counts must
+// agree, so a component suffix ("γ And B") is only matched when typed.
+int designationScore(const QString& name, const DesignationQuery& query, bool exactOnly)
+{
+	if (!query.hasDesignationAndConstellation())
+		return -1;
+
+	const QStringList nameTokens = splitDesignationTokens(name);
+	const int constellationIdx = constellationTokenIndex(nameTokens);
+	if (constellationIdx < 1)
+		return -1;
+
+	const int lastQueryIdx = query.tokens.size() - 1;
+	// Every designation token before the constellation has to be supplied.
+	if (lastQueryIdx < constellationIdx)
+		return -1;
+	if (exactOnly && query.tokens.size() != nameTokens.size())
+		return -1;
+
+	for (int i = 0; i < constellationIdx; ++i)
+	{
+		if (!designationTokenMatches(nameTokens.at(i), query.tokens.at(i), query.greekForms.at(i)))
+			return -1;
+	}
+
+	// Tokens between the designation and the last token have to be complete
+	// (e.g. the "G." of "82 G. Eri"): an incomplete designation must not match.
+	for (int i = constellationIdx; i < lastQueryIdx; ++i)
+	{
+		if (i >= nameTokens.size()
+		    || nameTokens.at(i).compare(query.tokens.at(i), Qt::CaseInsensitive) != 0)
+			return -1;
+	}
+
+	if (lastQueryIdx >= nameTokens.size())
+		return -1;
+	// The final token is a prefix of the constellation (or component) token,
+	// or the complete token for an exact match.
+	const bool finalTokenComplete = nameTokens.at(lastQueryIdx).compare(query.tokens.at(lastQueryIdx), Qt::CaseInsensitive) == 0;
+	if (exactOnly)
+	{
+		if (!finalTokenComplete)
+			return -1;
+	}
+	else if (!nameTokens.at(lastQueryIdx).startsWith(query.tokens.at(lastQueryIdx), Qt::CaseInsensitive))
+		return -1;
+
+	int score = (finalTokenComplete && query.tokens.size() == nameTokens.size()) ? 100 : 10;
+
+	// Latin Bayer letters are case sensitive ("a Car" and "A Car" are
+	// different stars), and so is the Greek letter as typed: prefer the
+	// designation whose letter case the user actually typed.
+	const QString& nameDesignation = nameTokens.at(0);
+	const QString& queryDesignation = isGreekDesignationToken(nameDesignation)
+		? query.greekForms.at(0) : query.tokens.at(0);
+	if (!queryDesignation.isEmpty() && queryDesignation.at(0) == nameDesignation.at(0))
+		score += 5;
+	// An explicitly given index that matches is more specific than an
+	// omitted one matching every indexed variant.
+	if (queryDesignation.size() > 1 && isDigitsOnly(queryDesignation.mid(1)))
+		score += 3;
+	if (name == query.queryText)
+		score += 2;
+	else if (name.compare(query.queryText, Qt::CaseInsensitive) == 0)
+		score += 1;
+	return score;
+}
+} // namespace
+
+DesignationQuery::DesignationQuery(const QString& query)
+	: queryText(query.trimmed())
+	, tokens(splitDesignationTokens(query))
+{
+	greekForms.reserve(tokens.size());
+	for (const QString& token : tokens)
+		greekForms.append(getGreekCharByName(token));
+}
+
+bool designationMatchesQuery(const QString& name, const DesignationQuery& query)
+{
+	return designationScore(name, query, false) >= 0;
+}
+
+int designationMatchScore(const QString& name, const DesignationQuery& query)
+{
+	return designationScore(name, query, false);
+}
+
+int designationExactMatchScore(const QString& name, const DesignationQuery& query)
+{
+	return designationScore(name, query, true);
+}
+
+QString designationConstellationKey(const QString& text)
+{
+	// The token which constellationTokenIndex() points at. Whether it is an
+	// abbreviation is left to the matcher: this is only a key.
+	const QStringList tokens = splitDesignationTokens(text);
+	int idx = tokens.size() - 1;
+	if (idx >= 1 && tokens.at(idx).size() == 1)
+		--idx;
+	return (idx >= 1) ? tokens.at(idx).toCaseFolded() : QString();
 }
 
 double circlesIntersectionArea(double R1, double R2, double d)

@@ -28,6 +28,7 @@
 #include <QVariantMap>
 #include <QDateTime>
 #include <QString>
+#include <QStringList>
 
 // astronomical unit (km)
 #define AU 149597870.691
@@ -551,6 +552,10 @@ namespace StelUtils
 	//! Format the given Julian Day in (UTC) ISO8601 date string.
 	//! Also handles negative and distant years.
 	QString julianDayToISO8601String(const double jd, bool addMS = false);
+
+	//! Format the given Julian Day in (UTC) EXIF date string (for screenshots).
+	//! Also handles negative and distant years.
+	QString julianDayToExifString(const double jd);
 
 	//! Return the Julian Date matching the ISO8601 date string.
 	//! Also handles negative and distant years.
@@ -1223,6 +1228,61 @@ namespace StelUtils
 	QString substituteGreek(const QString& keyString);
 	//! Returns the Greek unicode character for the specified letter string (i.e. "alpha", "beta", ...)
 	QString getGreekLetterByName(const QString& potentialGreekLetterName);
+	//! Returns the Greek unicode character for a Latin or abbreviated Bayer letter name
+	//! (i.e. "alpha", "alf", "alf1" -> "α", "α1").
+	QString getGreekCharByName(const QString& potentialLatinLetterName);
+	//! Replaces the leading Latin or abbreviated Bayer letter token with the actual
+	//! Greek character (e.g. "alf Lup" -> "α Lup").
+	QString substituteGreekReverse(const QString& keyString);
+	//! Removes zero padding from the leading designation index (e.g. "alf01 And" -> "alf1 And",
+	//! "b04 Hya" -> "b4 Hya"), so that zero-padded catalog spellings can be matched.
+	QString unpadDesignationIndex(const QString& keyString);
+
+	//! Returns true for Greek letters (upper and lower case) as used in Bayer designations.
+	bool isGreekLetterChar(QChar c);
+
+	//! A parsed stellar designation query such as "α CMa", "alf Lup" or "22 And".
+	//! Built once per search so that matching many designations does not repeat
+	//! the tokenization and Greek-letter conversion for every entry.
+	struct DesignationQuery
+	{
+		explicit DesignationQuery(const QString& query);
+		bool hasDesignationAndConstellation() const { return tokens.size() >= 2; }
+		QString queryText;      //!< the query as typed, trimmed
+		QStringList tokens;     //!< whitespace-separated query tokens
+		QStringList greekForms; //!< tokens with Greek-letter names converted to Greek characters
+	};
+
+	//! Decide whether a scientific designation (name.fab or GCVS Bayer style)
+	//! matches the query. The designation and constellation are separate tokens:
+	//! a query only matches once it provides the complete designation token(s),
+	//! a whitespace separator and at least the start of the constellation
+	//! abbreviation ("α CMa", "alp Ori", "22 And", "82G Eri", "82 G. Eri").
+	//! Queries such as "α", "alp", "22" or "82 G" do not match designations.
+	bool designationMatchesQuery(const QString& name, const DesignationQuery& query);
+
+	//! Like designationMatchesQuery(), but returns a relevance score instead of
+	//! a boolean: -1 for no match, higher is better. A complete designation with
+	//! the full constellation scores far above a constellation-prefix match, and
+	//! exact letter case (Latin Bayer letters are case sensitive: "a Car" and
+	//! "A Car" are different stars) and an explicitly given index add bonuses.
+	//! Use it to order matches deterministically before truncating a result list.
+	int designationMatchScore(const QString& name, const DesignationQuery& query);
+
+	//! Score for an exact designation lookup: like designationMatchScore(), but
+	//! the query must be complete, including the full constellation abbreviation
+	//! and the component suffix if the designation has one. An omitted Bayer
+	//! index still matches the indexed variants ("α Cen" matches "α1 Cen"), so
+	//! callers resolving a single object should pick the highest score and break
+	//! ties by name. Returns -1 if the designation does not match exactly.
+	int designationExactMatchScore(const QString& name, const DesignationQuery& query);
+
+	//! The constellation abbreviation of a designation or of a query, case folded
+	//! ("α1 Cen" and "alf_cen" give "cen", "γ And B" gives "and"), or an empty string
+	//! if the text has none. A designation and a query which match in
+	//! designationExactMatchScore() have the same key, so a caller can score only
+	//! the designations which have the key of the query.
+	QString designationConstellationKey(const QString& text);
 
 	//! @brief Computes the area of intersection of two circles with given parameters
 	//!

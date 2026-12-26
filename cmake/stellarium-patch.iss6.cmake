@@ -57,9 +57,9 @@ UsePreviousAppDir=yes
 CreateUninstallRegKey=no
 UpdateUninstallLogAppName=no
 
-
 [Files]
 Source: "@CMAKE_INSTALL_PREFIX@\bin\stellarium.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "@CMAKE_INSTALL_PREFIX@\bin\exiv2.dll"; DestDir: "{app}"; Flags: ignoreversion skipifsourcedoesntexist
 
 ; Some of these may need to be updated
 ;Source: "@CMAKE_SOURCE_DIR@\*.md"; DestDir: "{app}"; Flags: ignoreversion

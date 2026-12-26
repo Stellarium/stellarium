@@ -21,6 +21,7 @@ max_jobs: 5
 environment:
   DL_CACHE: C:\dl-cache
   CPM_SOURCE_CACHE: C:\cpm-cache
+  #AQT_CACHE: C:\aqt-cache
   QT6_VERSION: 6.12.1
   matrix:
   - BUILD_NAME: Win64 Qt6.12
@@ -29,6 +30,7 @@ environment:
     QT_VERSION_MAJOR: 6
     QT_ARCH: win64_msvc2022_64
     QT_BASEDIR: C:\Qt\6.12.1\msvc2022_64
+    DEPS_PREFIX: C:\deps-cache\x64-vs2022
     CMAKE_GENERATOR: Visual Studio 17 2022
     CMAKE_ARGS: -A x64 -DENABLE_QTWEBENGINE=ON -DENABLE_PCH=ON -DENABLE_CCACHE=OFF
     exiv2url: https://github.com/Exiv2/exiv2/releases/download/v0.28.0/exiv2-0.28.0-2019msvc64.zip
@@ -38,12 +40,11 @@ environment:
     VSPATH: C:\Program Files (x86)\Microsoft Visual Studio\2017\Community\SDK\ScopeCppSDK\VC\bin
     QT_VERSION_MAJOR: 5
     QT_BASEDIR: C:\Qt\5.12\msvc2017_64
+    DEPS_PREFIX: C:\deps-cache\x64-vs2017
     CMAKE_GENERATOR: Visual Studio 15 2017
     CMAKE_ARGS: -A x64 -DENABLE_XLSX=Off
-    cmakeURL: https://github.com/Kitware/CMake/releases/download/v3.18.6/cmake-3.18.6-win64-x64.zip
-    cmakeBaseName: cmake-3.18.6-win64-x64
-    exiv2url: https://github.com/10110111/exiv2/releases/download/ver0.28.0-final/exiv2-0.28.0-2017msvc64.zip
-    exiv2baseName: exiv2-0.28.0-2017msvc64
+    cmakeURL: https://github.com/Kitware/CMake/releases/download/v3.26.4/cmake-3.26.4-windows-x86_64.zip
+    cmakeBaseName: cmake-3.26.4-windows-x86_64
     # The Qt5.15 CI has issues around memory use in translation tools. 
 #  - BUILD_NAME: Win64 Qt5.15
 #    APPVEYOR_BUILD_WORKER_IMAGE: Visual Studio 2022
@@ -52,8 +53,6 @@ environment:
 #    QT_BASEDIR: C:\Qt\5.15\msvc2019_64
 #    CMAKE_GENERATOR: Visual Studio 17 2022
 #    CMAKE_ARGS: -A x64
-#    exiv2url: https://github.com/Exiv2/exiv2/releases/download/v0.28.0/exiv2-0.28.0-2019msvc64.zip
-#    exiv2baseName: exiv2-0.28.0-2019msvc64
   - BUILD_NAME: Arm64 Qt6.12
     APPVEYOR_BUILD_WORKER_IMAGE: Visual Studio 2022
     VSPATH: C:\Program Files\Microsoft Visual Studio\2022\Community\SDK\ScopeCppSDK\vc15\VC\bin
@@ -61,11 +60,9 @@ environment:
     QT_ARCH: win64_msvc2022_arm64_cross_compiled
     QT_BASEDIR: C:\Qt\6.12.1\msvc2022_arm64
     QT_HOSTDIR: C:\Qt\6.12.1\msvc2022_64
+    DEPS_PREFIX: C:\deps-cache\arm64-vs2022
     CMAKE_GENERATOR: Visual Studio 17 2022
     CMAKE_ARGS: -A ARM64 -DSTELLARIUM_BUILD_ARM64=ON -DQt6_DIR=C:/Qt/6.12.1/msvc2022_arm64/lib/cmake/Qt6 -DQT_HOST_PATH=C:/Qt/6.12.1/msvc2022_64 -DQt6LinguistTools_DIR=C:/Qt/6.12.1/msvc2022_64/lib/cmake/Qt6LinguistTools -DENABLE_QTWEBENGINE=ON -DENABLE_PCH=ON -DENABLE_CCACHE=OFF -DQT_ENABLE_VERBOSE_DEPLOYMENT=ON
-    #exiv2url: https://github.com/Exiv2/exiv2/releases/download/v0.28.0/exiv2-0.28.0-2019msvc64.zip
-    #exiv2baseName: exiv2-0.28.0-2019msvc64
-    # No arm binaries of exiv2 available. If needed, CPM will be used to fetch&build it.
 
 before_build:
   # push a few Artifacts created by windeploy to the AppVeyor result page for inspection (log, err files)?
@@ -76,6 +73,7 @@ before_build:
   - set USE_EXT_LIBGLES=false
   - set SIGNING=false
   - set INNSPATH=C:\Program Files (x86)\Inno Setup 6
+  - set SKIP_TESTS=false
   - set PATH=%VSPATH%;%QT_BASEDIR%;%QT_BASEDIR%\bin;c:\%exiv2baseName%\bin;%INNSPATH%;%PATH%
   - ps: if($env:QT_HOSTDIR -ne $null) { $env:PATH="$env:QT_HOSTDIR\bin;$env:PATH" }
 
@@ -102,6 +100,11 @@ before_build:
   - ps: if($env:PUBLISH_BINARY -eq "true" -and $env:APPVEYOR_REPO_COMMIT_MESSAGE.contains('[signing]')) { $env:SIGNING = 'true' }
   - ps: if($env:SIGNING -eq "true") { $env:USE_EXTRA_EXE = 'false' }
 
+  # The [publish] trigger builds 2 installers, and current patch installer packs another huge qwebengine. Packing qwebengine two times takes too long. Prefer Publish1. 
+  - ps: if($env:APPVEYOR_REPO_COMMIT_MESSAGE -match '\[publish1\]') { $env:PUBLISH_BINARY = 'true'; $env:USE_EXTRA_EXE = 'false' }
+  - ps: if($env:APPVEYOR_REPO_COMMIT_MESSAGE -match '\[notest\]') { $env:SKIP_TESTS = 'true' }
+  - ps: if($env:SKIP_TESTS -eq 'true' -or $env:PUBLISH_BINARY -eq "true") { $env:CMAKE_ARGS += " -DENABLE_TESTING=Off" } else { $env:CMAKE_ARGS += " -DENABLE_TESTING=On" }
+
   # This is a "quick cache warmup" that just downloads qt6.12 and cpm stuff to save several minutes. Use it after appveyor fails to build in 90 minutes.
   - ps: | 
       if($env:APPVEYOR_REPO_COMMIT_MESSAGE -match '\[cache\]') { 
@@ -120,13 +123,6 @@ before_build:
       }
 
   - ps: |
-      if($env:exiv2url -ne $null) {
-        $zip = "$env:DL_CACHE\$env:exiv2baseName.zip"
-        if(!(Test-Path $zip)) { appveyor DownloadFile $env:exiv2url -FileName $zip }
-        7z e $zip -spf -oc:\
-      }
-
-  - ps: |
       if($env:cmakeURL -ne $null) {
         $zip = "$env:DL_CACHE\$env:cmakeBaseName.zip"
         if(!(Test-Path $zip)) { appveyor DownloadFile $env:cmakeURL -FileName $zip }
@@ -137,11 +133,31 @@ before_build:
 
   - if [%PUBLISH_BINARY%]==[true] appveyor DownloadFile https://github.com/Stellarium/stellarium-data/releases/download/guide/guide.pdf -FileName c:\stellarium\guide\guide.pdf
 
-
   - cd c:\stellarium
   - mkdir build && cd build
-  - if [%PUBLISH_BINARY%]==[true] cmake -DCMAKE_PREFIX_PATH=c:\%exiv2baseName% -DENABLE_MEDIA=On -DCMAKE_INSTALL_PREFIX=c:\stellarium-package -G "%CMAKE_GENERATOR%" %CMAKE_ARGS% ..
-  - if [%PUBLISH_BINARY%]==[false] cmake -DCMAKE_PREFIX_PATH=c:\%exiv2baseName% -DENABLE_MEDIA=On -DENABLE_TESTING=On -DENABLE_NLS=Off -DCMAKE_INSTALL_PREFIX=c:\stellarium-package -G "%CMAKE_GENERATOR%" %CMAKE_ARGS% ..
+  - if [%PUBLISH_BINARY%]==[true] cmake -DCMAKE_PREFIX_PATH=%DEPS_PREFIX% -DENABLE_MEDIA=On -DCMAKE_INSTALL_PREFIX=c:\stellarium-package -G "%CMAKE_GENERATOR%" %CMAKE_ARGS% ..
+  - if [%PUBLISH_BINARY%]==[false] cmake -DCMAKE_PREFIX_PATH=%DEPS_PREFIX% -DENABLE_MEDIA=On -DENABLE_NLS=Off -DCMAKE_INSTALL_PREFIX=c:\stellarium-package -G "%CMAKE_GENERATOR%" %CMAKE_ARGS% ..
+
+  # Build and cache expat/exiv2 into DEPS_PREFIX when not yet cached (especially useful during [cache] runs).
+  - ps: |
+      if((Test-Path "c:\stellarium\build\_deps\exiv2-build") -and !(Test-Path "$env:DEPS_PREFIX\lib\cmake\exiv2\exiv2Config.cmake")) {
+        Write-Host "Prebuilding expat + exiv2 for $env:BUILD_NAME into $env:DEPS_PREFIX..."
+        cmake --build c:\stellarium\build\_deps\expat-build --config Release -- /m:1
+        cmake --install c:\stellarium\build\_deps\expat-build --config Release --prefix "$env:DEPS_PREFIX"
+        cmake --build c:\stellarium\build\_deps\exiv2-build --config Release -- /m:1
+        cmake --install c:\stellarium\build\_deps\exiv2-build --config Release --prefix "$env:DEPS_PREFIX"
+      }
+
+  # Check size of cpm cache to test whether it will fit in 1GB allowed cache size.
+  - ps: |
+      Get-ChildItem C:\cpm-cache -Directory | ForEach-Object {
+        $bytes = (Get-ChildItem $_.FullName -Recurse -Force -ErrorAction SilentlyContinue | Measure-Object -Property Length -Sum).Sum
+        [PSCustomObject]@{
+          SizeMB = [math]::Round($bytes / 1MB, 2)
+          Folder = $_.Name
+        }
+      } | Sort-Object SizeMB -Descending | Format-Table -AutoSize
+
 
 # Superseded by build_script below
 #build:
@@ -149,14 +165,14 @@ before_build:
 #  parallel: true
 #  verbosity: minimal
 
-
 build_script:
   # .qm generation (lconvert) runs out of memory when it shares the machine with the parallel compile, so run it first, serially
   - if [%PUBLISH_BINARY%]==[true] cmake --build c:\stellarium\build --config %configuration% --target translations -- /m:1 /verbosity:minimal
   - if not [%CACHE_ONLY%]==[true] msbuild "c:\stellarium\build\Stellarium.sln" /m /verbosity:minimal /logger:"C:\Program Files\AppVeyor\BuildAgent\Appveyor.MSBuildLogger.dll"
 
 test_script:
-  - ps: if($env:CACHE_ONLY -ne "true" -and $env:PUBLISH_BINARY -eq "false" -and $env:BUILD_NAME.contains("Win")) { ctest --output-on-failure }
+  - ps: if($env:CACHE_ONLY -ne "true" -and $env:SKIP_TESTS -ne "true" -and $env:PUBLISH_BINARY -eq "false" -and $env:BUILD_NAME.contains("Win")) { ctest --output-on-failure }
+
 
 after_test:
   - if [%CACHE_ONLY%]==[true] exit 0
@@ -177,7 +193,7 @@ after_test:
   - ps: |
       if($env:USE_MESA -eq "true") {
         $mesaDll = "$env:DL_CACHE\opengl32sw-$env:PKGARCH.dll"
-        if(!(Test-Path $mesaDll)) { appveyor DownloadFile "https://github.com/Stellarium/stellarium-data/releases/download/mesa-win-20.1.8/opengl32sw-%PKGARCH%.dll" -FileName $mesaDll }
+        if(!(Test-Path $mesaDll)) { appveyor DownloadFile "https://github.com/Stellarium/stellarium-data/releases/download/mesa-win-20.1.8/opengl32sw-$env:PKGARCH.dll" -FileName $mesaDll }
         copy $mesaDll c:\stellarium-package\qtstuff\opengl32sw.dll
       }
   - ps: |
@@ -188,7 +204,6 @@ after_test:
       }
 #  - if [%PUBLISH_BINARY%]==[true] appveyor DownloadFile https://github.com/Stellarium/stellarium-data/releases/download/translations/translations.zip -FileName c:\translations.zip
 #  - if [%PUBLISH_BINARY%]==[true] 7z e c:\translations.zip -spf -oc:\stellarium-package\share\stellarium\
-  - if [%PUBLISH_BINARY%]==[true] if NOT [%exiv2url%] == [] copy c:\%exiv2baseName%\bin\exiv2.dll c:\stellarium-package\bin\
 
   # Ensure Qt6 DLLs and QtWebEngine resources are deployed into qtstuff for both Win64 and Arm64
   - if [%PUBLISH_BINARY%]==[true] if [%QT_ARCH%]==[win64_msvc2022_64] C:\Qt\6.12.1\msvc2022_64\bin\windeployqt.exe --compiler-runtime --verbose 2 --dir c:\stellarium-package\qtstuff\ c:\stellarium-package\bin\stellarium.exe
@@ -201,13 +216,16 @@ after_test:
 cache:
 # A full unpacked Qt6.12 is too large.
 #  - C:\Qt\6.12.1
-# This still saves several minutes of download. A dependency (cache invalidation) is marked with an arrow. Here CPM stuff is void when these CMakeLists are changed.
+# This still saves several minutes of download, and exiv/expat about 15 minutes of build time. A dependency (cache invalidation) is marked with an arrow. Here CPM stuff is void when these CMakeLists are changed.
 # Use a dedicated commit with appended [cache] trigger to 'warm up' (pre-load) the cache so that subsequent commits find it and save time. 
   - C:\Users\appveyor\AppData\Local\pip\cache
   - C:\dl-cache
   #- C:\cpm-cache -> CMakeLists.txt, src/external/CMakeLists.txt
   # Until things have settled, do not void the cache here!
   - C:\cpm-cache
+  #- C:\aqt-cache
+  - C:\deps-cache -> .appveyor.yml, CMakeLists.txt, cmake/patches/Exiv2Cctype.cmake, cmake/patches/Exiv2Utf8Paths.cmake
+
 
 # deployment
 deploy:

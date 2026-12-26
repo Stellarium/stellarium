@@ -140,7 +140,7 @@ QString StelSkyCultureMgr::getSkyCultureEnglishName(const QString& idFromJSON) c
 		return idFromJSON;
 	}
 
-	for (int lineNum = 1;; ++lineNum)
+	for (int lineNum = 1; !f.atEnd(); ++lineNum)
 	{
 		const auto line = QString::fromUtf8(f.readLine()).trimmed();
 		if (line.isEmpty()) continue;

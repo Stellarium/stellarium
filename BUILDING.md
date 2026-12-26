@@ -42,7 +42,7 @@ your distribution. Here's a list.
 
 - A C++ compiler able to compile C++17 code ([GCC](https://gcc.gnu.org/) 7 or later, 
   Clang 6 or later, MSVC 2017 (15.7) or later; MSVC2019 required for Qt6)
-- [CMake](https://www.cmake.org/) 3.16.0 or later - buildsystem used by many open source projects
+- [CMake](https://www.cmake.org/) 3.22.0 or later - buildsystem used by many open source projects
 - [Qt Framework](https://www.qt.io/) 5.12.0/6.2.0 or later. We recommend 5.15.2 or 6.5.1
 - [OpenGL](https://www.opengl.org/) - graphics library
 - [Zlib](https://www.zlib.net) - compression library
@@ -436,7 +436,7 @@ example and may not apply to your setup.
 
 {
   "version": 3,
-  "cmakeMinimumRequired": { "major": 3, "minor": 21, "patch": 0 },
+  "cmakeMinimumRequired": { "major": 3, "minor": 22, "patch": 0 },
   "configurePresets": [
     {
       "name": "vs2022-multi-config",
@@ -547,7 +547,7 @@ Use a slightly different CMakePresets.json file, and adapt it to your developmen
 <CMakePresets.json file example for VS 2026>
 {
   "version": 3,
-  "cmakeMinimumRequired": { "major": 3, "minor": 21, "patch": 0 },
+  "cmakeMinimumRequired": { "major": 3, "minor": 22, "patch": 0 },
   "configurePresets": [
     {
       "name": "vs2026-multi-config",

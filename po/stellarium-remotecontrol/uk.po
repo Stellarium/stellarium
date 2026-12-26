@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: stellarium-remotecontrol\n"
 "Report-Msgid-Bugs-To: stellarium@googlegroups.com\n"
-"POT-Creation-Date: 2026-12-11 21:46+0700\n"
+"POT-Creation-Date: 2026-12-23 18:54+0700\n"
 "PO-Revision-Date: 2022-10-05 14:25+0000\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>, 2026\n"
 "Language-Team: Ukrainian (https://app.transifex.com/stellarium/teams/80998/uk/)\n"
@@ -119,7 +119,7 @@ msgstr "Не вдалося видобути потрібну координат
 
 #: plugins/RemoteControl/webroot/js/plugins/scenery3d.js:22
 #: plugins/RemoteControl/webroot/js/ui/scripts.js:242 index.html:1767
-#: index.html:2786 tablet7in.html:2415 tablet7in.html:2484
+#: index.html:2786 tablet7in.html:2660 tablet7in.html:2856
 msgid "-none-"
 msgstr "-немає-"
 
@@ -132,7 +132,7 @@ msgid "Could not retrieve Scenery3d list"
 msgstr "Не вдалося отримати список Scenery3d"
 
 #: plugins/RemoteControl/webroot/js/ui/actions.js:170 index.html:1746
-#: tablet7in.html:2007
+#: tablet7in.html:1809
 msgid "Search actions..."
 msgstr "Пошук дії…"
 
@@ -160,13 +160,13 @@ msgid "No action"
 msgstr "Немає дії"
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:710
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2064
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2071
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2091
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2298
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2405
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2406
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2407
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2077
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2084
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2104
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2311
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2418
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2419
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2420
 msgid "No controller connected"
 msgstr "Немає з'єднаних контролерів"
 
@@ -184,7 +184,7 @@ msgid "Warning: This profile was created for a different controller type."
 msgstr "Попередження: профіль створено для іншого типу контролера."
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1251 index.html:4241
-#: tablet7in.html:2577
+#: tablet7in.html:4288
 msgid "centered"
 msgstr "центровано"
 
@@ -233,7 +233,7 @@ msgid "slow"
 msgstr "повільно"
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1578 index.html:4202
-#: tablet7in.html:2538
+#: tablet7in.html:4249
 msgid "No devices connected"
 msgstr "Немає з'єднаних пристроїв"
 
@@ -245,178 +245,178 @@ msgstr "Встановіть з'єднання з контролером, щоб
 msgid "Button %1 mapped to %2"
 msgstr "Кнопку %1 пов'язано із %2"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1878
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1891
 msgid "Please connect a controller first"
 msgstr "Будь ласка, спочатку встановіть з'єднання з контролером"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1892
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1905
 msgid "Calibrating..."
 msgstr "Калібруванння…"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1893
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1906
 msgid "Move both joysticks in circles, then press any button to finish"
 msgstr ""
 "Пересувайте стіки колами, потім натисніть будь-яку кнопку, щоб завершити."
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1942
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1948
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1974 index.html:4280
-#: tablet7in.html:2616
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1955
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1961
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1987 index.html:4280
+#: tablet7in.html:4327
 msgid "Calibrate"
 msgstr "Калібрувати"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1975
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1988
 msgid "Calibration complete! "
 msgstr "Калібрування завершено!"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1975
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1988
 msgid " samples collected."
 msgstr "зразки зібрано."
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1985
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1998
 msgid "Calibrating... Collected %1 samples"
 msgstr "Калібрування... Зібрано %1 зразків"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1987
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2000
 msgid "Move joysticks in circles, press any button to finish"
 msgstr "Пересувайте стіки колами, натисніть будь-яку кнопку, щоб завершити"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1993
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2006
 msgid "Left X offset:"
 msgstr "Зсув лівої X:"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1994
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2007
 msgid "Left Y offset:"
 msgstr "Зсув правої Y:"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1995
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2008
 msgid "Right X offset:"
 msgstr "Зсув правої X:"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1996
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2009
 msgid "Right Y offset:"
 msgstr "Зсув правої Y:"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2000
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2013
 msgid "Not calibrated"
 msgstr "Не калібровано"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2013
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2026
 msgid "Calibration reset for "
 msgstr "Калібрування скинуто для"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2062
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2075
 msgid "Button mappings reset to defaults for "
 msgstr "Відновлено типову прив'язку кнопк для"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2085
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2098
 msgid "Profile exported: "
 msgstr "Профіль експортовано:"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2102
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2115
 msgid "Profile imported successfully for "
 msgstr "Профіль успішно імпортовано для"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2104
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2117
 msgid "Failed to import profile"
 msgstr "Не вдалося імпортувати профіль"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2108
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2121
 msgid "Invalid profile file"
 msgstr "Некоректний файл профілю"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2182
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2276
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2195
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2289
 msgid "Vibration feedback enabled"
 msgstr "Увімкнено вібраційну реакцію"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2182
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2276
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2195
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2289
 msgid "Vibration feedback disabled"
 msgstr "Вібраційну реакцію вимкнено"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2296
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2309
 msgid "Button mappings saved for "
 msgstr "Прив'язку кнопок збережено для"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2320
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2333
 msgid "Scanning..."
 msgstr "Сканування…"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2350
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2355
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2363
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2368
 msgid "Found "
 msgstr "Знайдено"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2350
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2355
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2363
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2368
 msgid " controller(s)"
 msgstr "контролерів"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2357
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2370
 msgid "No controllers found. Please connect a controller and try again."
 msgstr ""
 "Контролерів не знайдено. Будь ласка, з'єднайте контролер і повторіть спробу."
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2413
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2414
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2415
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2426
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2427
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2428
 msgid "Controller data not available"
 msgstr "Дані контролера недоступні"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2433
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2446
 msgid "No button data available"
 msgstr "Дані кнопок недоступні"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2469
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2482
 msgid "No axis data available"
 msgstr "Дані осей недоступні"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2475
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2488
 msgid "Left X"
 msgstr "Ліва X"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2476
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2489
 msgid "Left Y"
 msgstr "Ліва Y"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2477
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2490
 msgid "Right X"
 msgstr "Права X"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2478
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2491
 msgid "Right Y"
 msgstr "Права Y"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2479
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2492
 msgid "L2 Trigger"
 msgstr "Перемикач L2"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2480
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2493
 msgid "R2 Trigger"
 msgstr "Перемикач R2"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2519
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2532
 msgid "Device Name"
 msgstr "Назва пристрою"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2520
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2533
 msgid "Vendor/Product ID"
 msgstr "Ідентифікатор виробника/продукту"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2521
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2534
 msgid "Button Count"
 msgstr "Кількість кнопок"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2522
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2535
 msgid "Axis Count"
 msgstr "Кількість осей"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2523
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2536
 msgid "Operating System"
 msgstr "Операційна система"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2524
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2537
 msgid "Browser"
 msgstr "Навігатор"
 
@@ -485,14 +485,13 @@ msgid "Switch to"
 msgstr "Перемкнутися на"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:264
-#: tablet7in.html:1009
 msgid "Show only objects currently above horizon"
 msgstr "Показувати лише ті об'єкти, які перебувають над горизонтом"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:265
 #: index.html:4458 index.html:4526 index.html:4568 index.html:4610
-#: index.html:4884 tablet7in.html:896 tablet7in.html:935 tablet7in.html:967
-#: tablet7in.html:1010
+#: index.html:4884 tablet7in.html:4505 tablet7in.html:4573 tablet7in.html:4615
+#: tablet7in.html:4657 tablet7in.html:4931
 msgid "Visible above horizon only"
 msgstr "Лише видимі над горизонтом"
 
@@ -541,52 +540,46 @@ msgid "Time:"
 msgstr "Час:"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:387
-#: tablet7in.html:902
 msgid "Navigate to constellation without isolation"
 msgstr "Перейти до сузір'я без ізоляції"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:388
-#: index.html:4481 tablet7in.html:903
+#: index.html:4481 tablet7in.html:4528
 msgid "Navigate without Isolation"
 msgstr "Перейти без ізоляції"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:404
-#: tablet7in.html:914 tablet7in.html:1015
 msgid "Show names as:"
 msgstr "Показувати назви як:"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:406
-#: index.html:4632 tablet7in.html:916 tablet7in.html:1017
+#: index.html:4632 tablet7in.html:4679
 msgid "Default"
 msgstr "Типовий"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:409
-#: index.html:4633 tablet7in.html:1018
+#: index.html:4633 tablet7in.html:4680
 msgid "Cultural Names"
 msgstr "Назви з картини неба"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:412
-#: index.html:4634 tablet7in.html:917 tablet7in.html:1019
+#: index.html:4634 tablet7in.html:4681
 msgid "Translated Names"
 msgstr "Перекладені назви"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:455
-#: tablet7in.html:990
 msgid "Sort by:"
 msgstr "Критерій упорядкування:"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:480
-#: tablet7in.html:1000
 msgid "Order:"
 msgstr "Порядок:"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:482
-#: tablet7in.html:1002
 msgid "Ascending"
 msgstr "За зростанням"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:483
-#: tablet7in.html:1003
 msgid "Descending"
 msgstr "За спаданням"
 
@@ -603,32 +596,29 @@ msgid "Regular Stars"
 msgstr "Звичайні зірки"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:514
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2869
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2886
 msgid "Double Stars"
 msgstr "Подвійні зірки"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:515
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2873
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2890
 msgid "Variable Stars"
 msgstr "Змінні зірки"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:535
-#: tablet7in.html:908 tablet7in.html:940 tablet7in.html:972
-#: tablet7in.html:1030
 msgid "Navigation FOV:"
 msgstr "Поле зору навігації:"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:541
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1879
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1890
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2249
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2260
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2523
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2534
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2744
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2755
-#: index.html:2266 index.html:2272 tablet7in.html:910 tablet7in.html:942
-#: tablet7in.html:974 tablet7in.html:1032
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2266
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2277
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2540
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2551
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2761
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2772
+#: index.html:2266 index.html:2272 tablet7in.html:2303 tablet7in.html:2309
 msgid "deg"
 msgstr "градусів"
 
@@ -638,6 +628,8 @@ msgstr "Увімкніть, щоб вибрати нетиповий масив 
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:560
 #: index.html:2226 index.html:4719 index.html:4766 index.html:4795
+#: tablet7in.html:2263 tablet7in.html:4766 tablet7in.html:4813
+#: tablet7in.html:4842
 msgid "Multi-Select"
 msgstr "Позначення декількох"
 
@@ -646,7 +638,7 @@ msgid "Pick multiple"
 msgstr "Вибрати декілька"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:564
-#: index.html:2230 index.html:4138
+#: index.html:2230 index.html:4138 tablet7in.html:2267 tablet7in.html:4184
 msgid "selected"
 msgstr "позначені"
 
@@ -683,7 +675,7 @@ msgid "objects"
 msgstr "об'єкти"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-render.js:489
-#: index.html:836 tablet7in.html:1056
+#: index.html:836 tablet7in.html:900
 msgid "No artwork available for this culture"
 msgstr "Немає доступних рисунків для цієї картини"
 
@@ -692,11 +684,11 @@ msgid "Image not found"
 msgstr "Зображення не знайдено"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-render.js:518
-#: index.html:2629
+#: index.html:2629 tablet7in.html:2704
 msgid "Zoom in"
 msgstr "Збільшити"
 
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-tours.js:2365
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-tours.js:2374
 msgid "How to use this section"
 msgstr "Як користуватися цим розділом"
 
@@ -761,32 +753,32 @@ msgid "Generates script with embedded constellation name array"
 msgstr "Створює скрипт із вбудованим масивом сузір'їв"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1753
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2217
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2234
 msgid "Generate Asterisms Tour Script"
 msgstr "Створити скрипт туру астеризмами"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1754
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2216
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2233
 msgid "Generates script with embedded asterism name array"
 msgstr "Створює скрипт із вбудованим масивом назв астеризмів"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1760
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2497
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2514
 msgid "Generate Lunar Mansions Tour Script"
 msgstr "Створити скрипт туру місячними станціями"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1761
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2496
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2513
 msgid "Generates script with embedded lunar mansion name array"
 msgstr "Створює скрипт із вбудованим масивом місячних станцій"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1767
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2712
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2729
 msgid "Generate Stars Tour Script"
 msgstr "Створити скрипт туру зірками"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1768
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2711
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2728
 msgid "Generates script with embedded star/object array"
 msgstr "Створює скрипт із вбудованим масивом зірок/об'єктів"
 
@@ -795,23 +787,24 @@ msgid "No data available for this tour"
 msgstr "Немає доступних для цього туру даних"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1794
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2168
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2451
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2664
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2923
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2146
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2185
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2468
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2681
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2940
 msgid "Error generating tour script"
 msgstr "Помилка під час створення скрипту туру"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1822
-#: index.html:4697
+#: index.html:4697 tablet7in.html:4744
 msgid "Constellations Tour Generator"
 msgstr "Засіб створення турів сузір'ями"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1824
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2199
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2479
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2694
-#: index.html:2546
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2216
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2496
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2711
+#: index.html:2546 tablet7in.html:2583
 msgid "Tour Generator Help"
 msgstr "Довідка із засобу створення турів"
 
@@ -838,38 +831,38 @@ msgid "Generate Static Array Constellations Tour Script"
 msgstr "Створити скрипт туру зі статичним масивом сузір'їв"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1852
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2222
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2717
-#: index.html:2309
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2239
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2734
+#: index.html:2309 tablet7in.html:2346
 msgid "Use save_state.inc"
 msgstr "Використати save_state.inc"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1868
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2238
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2512
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2733
-#: index.html:2260 index.html:2468
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2255
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2529
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2750
+#: index.html:2260 index.html:2468 tablet7in.html:2297 tablet7in.html:2505
 msgid "sec"
 msgstr "сек."
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1872
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2242
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2516
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2737
-#: index.html:2264
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2259
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2533
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2754
+#: index.html:2264 tablet7in.html:2301
 msgid "Zoom FOV:"
 msgstr "Масштаб поля зору:"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1883
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2253
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2527
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2748
-#: index.html:2270
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2270
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2544
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2765
+#: index.html:2270 tablet7in.html:2307
 msgid "Overview FOV:"
 msgstr "Поле зору огляду:"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1899
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2269
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2286
 msgid "Isolate Selected"
 msgstr "Ізолювати позначене"
 
@@ -885,9 +878,9 @@ msgstr "ГРАФІКА"
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1946
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2029
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2069
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2280
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2326
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2374
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2297
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2343
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2391
 msgid "Show"
 msgstr "Показати"
 
@@ -900,43 +893,43 @@ msgstr "Інтенсивність:"
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1993
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2040
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2080
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2291
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2337
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2385
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2308
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2354
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2402
 msgid "Fade:"
 msgstr "Згасання:"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1942
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2276
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2293
 msgid "LINES"
 msgstr "ЛІНІЇ"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1949
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2032
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2072
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2283
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2300
 msgid "Thick:"
 msgstr "Товщина:"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1966
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2300
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2583
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2317
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2600
 msgid "Lines Color"
 msgstr "Колір ліній"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1982
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2322
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2339
 msgid "LABELS"
 msgstr "МІТКИ"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1985
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2329
-#: index.html:2380
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2346
+#: index.html:2380 tablet7in.html:2417
 msgid "Size:"
 msgstr "Розмір:"
 
 #: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2002
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2346
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2363
 msgid "Labels Color"
 msgstr "Колір міток"
 
@@ -956,66 +949,62 @@ msgstr "ОБЛАСТІ"
 msgid "Hulls Color"
 msgstr "Колір областей"
 
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2129
-msgid "Error generating dynamic script"
-msgstr "Помилка під час спроби створити динамічний скрипт"
-
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2197
-#: index.html:4755
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2214
+#: index.html:4755 tablet7in.html:4802
 msgid "Asterisms Tour Generator"
 msgstr "Засіб створення турів астеризмами"
 
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2370
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2387
 msgid "RAY HELPERS"
 msgstr "НАПРЯМНІ"
 
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2377
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2394
 msgid "Ray Thick:"
 msgstr "Товщина напрямних:"
 
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2394
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2411
 msgid "Ray Helpers Color"
 msgstr "Колір допоміжних напрямних"
 
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2477
-#: index.html:4784
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2494
+#: index.html:4784 tablet7in.html:4831
 msgid "Lunar Mansions Tour Generator"
 msgstr "Засіб створення турів місячними станціями"
 
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2540
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2557
 msgid "SCREEN LABELS"
 msgstr "ЕКРАННІ МІТКИ"
 
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2544
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2561
 msgid "Show on Screen"
 msgstr "Показувати на екрані"
 
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2547
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2845
-#: index.html:2276
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2564
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2862
+#: index.html:2276 tablet7in.html:2313
 msgid "Font Size:"
 msgstr "Розмір шрифту:"
 
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2554
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2580
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2852
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2571
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2597
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2869
 msgid "px"
 msgstr "пк"
 
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2566
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2583
 msgid "LUNAR SYSTEM LINES"
 msgstr "ЛІНІЇ МІСЯЧНОЇ СИСТЕМИ"
 
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2570
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2587
 msgid "Show Lines"
 msgstr "Показувати лінії"
 
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2605
-#: index.html:4790
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2622
+#: index.html:4790 tablet7in.html:4837
 msgid "About Lunar Mansions"
 msgstr "Про місячні станції"
 
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2607
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2624
 msgid ""
 "Lunar mansions (also called lunar stations or lunar houses) are divisions of"
 " the Moon's path across the sky. Different cultures have different systems:"
@@ -1024,19 +1013,19 @@ msgstr ""
 "домами) — це поділи шляху Місяця по небу. У різних культурах існують різні "
 "системи:"
 
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2609
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2626
 msgid "Arabic: 28 mansions (Manazil al-Qamar)"
 msgstr "Арабська: 28 станцій (Маназіл аль-Камар)"
 
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2611
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2628
 msgid "Chinese: 28 mansions (Xiu)"
 msgstr "Китайська: 28 станцій (Сю)"
 
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2613
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2630
 msgid "Indian: 28 mansions (Nakshatras)"
 msgstr "Індійська: 28 станцій (Накшатри)"
 
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2616
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2633
 msgid ""
 "Lines color can be customized above. Screen labels use a fixed color "
 "(#ffaa66) for readability."
@@ -1044,64 +1033,64 @@ msgstr ""
 "Колір ліній можна налаштувати вище. Для екранних міток буде використано "
 "фіксований колір (#ffaa66) для зручності читання."
 
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2692
-#: index.html:4813
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2709
+#: index.html:4813 tablet7in.html:4860
 msgid "Stars Tour Generator"
 msgstr "Засіб створення турів зірками"
 
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2767
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2784
 msgid "STAR APPEARANCE"
 msgstr "ВИГЛЯД ЗІРОК"
 
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2772
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2789
 msgid "Absolute Scale:"
 msgstr "Абсолютна шкала:"
 
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2781
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2798
 msgid "Relative Scale:"
 msgstr "Відносна шкала:"
 
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2792
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2809
 msgid "Twinkle"
 msgstr "Мерехтіння"
 
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2795
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2812
 msgid "Amount:"
 msgstr "Величина:"
 
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2806
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2823
 msgid "Spiky Stars"
 msgstr "Зірки з променями"
 
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2810
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2827
 msgid "Star Halos"
 msgstr "Гало зірок"
 
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2818
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2835
 msgid "Use Magnitude Limit"
 msgstr "Використовувати обмеження на величину"
 
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2821
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2838
 msgid "Limit:"
 msgstr "Обмеження:"
 
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2838
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2855
 msgid "STAR LABELS"
 msgstr "МІТКИ ЗІРОК"
 
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2842
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2859
 msgid "Show Labels"
 msgstr "Показувати мітки"
 
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2856
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2873
 msgid "Labels Amount:"
 msgstr "Кількість міток:"
 
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2865
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2882
 msgid "Additional Names"
 msgstr "Додаткові імена"
 
-#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2877
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2894
 msgid "HIP Numbers"
 msgstr "Номери у HIP"
 
@@ -1109,23 +1098,23 @@ msgstr "Номери у HIP"
 msgid "Stellarium remote control plugin"
 msgstr "Додаток віддаленого керування Stellarium"
 
-#: index.html:103 tablet7in.html:103
+#: index.html:103 tablet7in.html:104
 msgid "Please wait, loading"
 msgstr "Будь ласка, зачекайте, завантажуємо"
 
-#: index.html:112 tablet7in.html:112
+#: index.html:112 tablet7in.html:113
 msgid "Stellarium remote control"
 msgstr "Віддалене керування Stellarium"
 
-#: index.html:116 tablet7in.html:116
+#: index.html:116 tablet7in.html:117
 msgid "Main controls"
 msgstr "Основні засоби керування"
 
-#: index.html:119 tablet7in.html:123
+#: index.html:119 tablet7in.html:124
 msgid "DSO"
 msgstr "Віддалений об’єкт"
 
-#: index.html:122 tablet7in.html:126
+#: index.html:122 tablet7in.html:127
 msgid "Statistics & Analysis"
 msgstr "Статистика і аналіз"
 
@@ -1133,7 +1122,7 @@ msgstr "Статистика і аналіз"
 msgid "Actions and scripts"
 msgstr "Дії і сценарії"
 
-#: index.html:127 tablet7in.html:132
+#: index.html:127 tablet7in.html:133
 msgid "Gamepad Controller"
 msgstr "Контролер — ігровий пульт"
 
@@ -1141,35 +1130,35 @@ msgstr "Контролер — ігровий пульт"
 msgid "Pause"
 msgstr "Пауза"
 
-#: index.html:171 tablet7in.html:270
+#: index.html:171 tablet7in.html:271
 msgid "Time jumps"
 msgstr "Переходи за часом"
 
-#: index.html:175 tablet7in.html:274
+#: index.html:175 tablet7in.html:275
 msgid "Solar hour"
 msgstr "Сонячна година"
 
-#: index.html:180 tablet7in.html:279
+#: index.html:180 tablet7in.html:280
 msgid "10 Calendar years"
 msgstr "10 календарних років"
 
-#: index.html:181 tablet7in.html:280
+#: index.html:181 tablet7in.html:281
 msgid "100 Calendar years"
 msgstr "100 календарних років"
 
-#: index.html:185 tablet7in.html:284
+#: index.html:185 tablet7in.html:285
 msgid "Sidereal century"
 msgstr "Сидеричне століття"
 
-#: index.html:194 tablet7in.html:293
+#: index.html:194 tablet7in.html:294
 msgid "Anomalistic century"
 msgstr "Аномалістичне століття"
 
-#: index.html:198 tablet7in.html:297
+#: index.html:198 tablet7in.html:298
 msgid "Mean tropical century"
 msgstr "Середнє тропічне століття"
 
-#: index.html:202 tablet7in.html:301
+#: index.html:202 tablet7in.html:302
 msgid "Julian century"
 msgstr "Юліанське століття"
 
@@ -1188,127 +1177,127 @@ msgstr "Швидкість масштабування за допомогою к
 msgid "Speed:"
 msgstr "Швидкість:"
 
-#: index.html:226 tablet7in.html:188
+#: index.html:226 tablet7in.html:189
 msgid "View towards horizon at Azimuth"
 msgstr "Погляд на горизонт за азимутом"
 
-#: index.html:245 tablet7in.html:210
+#: index.html:245 tablet7in.html:211
 msgid "Vertical View offset"
 msgstr "Зсув вертикального перегляду"
 
-#: index.html:313 tablet7in.html:321
+#: index.html:313 tablet7in.html:322
 msgid "Enter search term. Use TAB to navigate results."
 msgstr "Вкажіть ключ пошуку. Для навігації результатами використовуйте Tab."
 
-#: index.html:314 tablet7in.html:322
+#: index.html:314 tablet7in.html:323
 msgid "Select and focus"
 msgstr "Позначити і фокусувати"
 
-#: index.html:339 tablet7in.html:350
+#: index.html:339 tablet7in.html:351
 msgid "Select current item"
 msgstr "Позначити поточний пункт"
 
-#: index.html:343 tablet7in.html:354
+#: index.html:343 tablet7in.html:355
 msgid "Selection mode"
 msgstr "Режим вибору"
 
-#: index.html:343 tablet7in.html:354
+#: index.html:343 tablet7in.html:355
 msgid "Center on object"
 msgstr "Центрувати на об’єкті"
 
-#: index.html:343 tablet7in.html:354
+#: index.html:343 tablet7in.html:355
 msgid "Center and zoom to object"
 msgstr "Центрувати і збільшити об’єкт"
 
-#: index.html:343 tablet7in.html:354
+#: index.html:343 tablet7in.html:355
 msgid "Just mark the object"
 msgstr "Лише позначити об’єкт"
 
-#: index.html:345 tablet7in.html:356
+#: index.html:345 tablet7in.html:357
 msgid "Quick select"
 msgstr "Швидке позначення"
 
-#: index.html:349 tablet7in.html:360
+#: index.html:349 tablet7in.html:361
 msgid "Pluto"
 msgstr "Плутон"
 
-#: index.html:355 tablet7in.html:389
+#: index.html:355 tablet7in.html:390
 msgid "Current selection"
 msgstr "Поточне позначене"
 
-#: index.html:373 tablet7in.html:417
+#: index.html:373 tablet7in.html:418
 msgid "Milky Way brightness:"
 msgstr "Яскравість Чумацького Шляху:"
 
-#: index.html:385 tablet7in.html:436
+#: index.html:385 tablet7in.html:437
 msgid "Dbl. stars"
 msgstr "Подв. зірки"
 
-#: index.html:386 tablet7in.html:437
+#: index.html:386 tablet7in.html:438
 msgid "Var. stars"
 msgstr "Змін. зірки"
 
-#: index.html:387 tablet7in.html:438
+#: index.html:387 tablet7in.html:439
 msgid "HIP"
 msgstr "ГІП"
 
-#: index.html:391 tablet7in.html:442
+#: index.html:391 tablet7in.html:443
 msgid "Digitized Sky Survey"
 msgstr "Цифровий огляд неба (DSS)"
 
-#: index.html:392 tablet7in.html:443
+#: index.html:392 tablet7in.html:444
 msgid "HiPS Survey"
 msgstr "Огляд HiPS"
 
-#: index.html:395 tablet7in.html:454
+#: index.html:395 tablet7in.html:455
 msgid "Include nutation"
 msgstr "Включити нутацію"
 
-#: index.html:397 tablet7in.html:456
+#: index.html:397 tablet7in.html:457
 msgid "Include parallax"
 msgstr "Включити паралакс"
 
-#: index.html:402 tablet7in.html:461
+#: index.html:402 tablet7in.html:462
 msgid "Include aberration"
 msgstr "Включити аберацію"
 
-#: index.html:410 tablet7in.html:475
+#: index.html:410 tablet7in.html:476
 msgid "Show planet markers"
 msgstr "Показати позначки планет"
 
-#: index.html:411 tablet7in.html:476
+#: index.html:411 tablet7in.html:477
 msgid "Show planet orbits"
 msgstr "Показати орбіти планет"
 
-#: index.html:412 tablet7in.html:477
+#: index.html:412 tablet7in.html:478
 msgid "Show planet orbits only"
 msgstr "Показувати лише орбіти планет"
 
-#: index.html:413 tablet7in.html:478
+#: index.html:413 tablet7in.html:479
 msgid "Show orbit for selected planet"
 msgstr "Показати орбіту позначеної планети"
 
-#: index.html:414 tablet7in.html:479
+#: index.html:414 tablet7in.html:480
 msgid "Show planet trails"
 msgstr "Показувати траєкторії планет"
 
-#: index.html:415 tablet7in.html:480
+#: index.html:415 tablet7in.html:481
 msgid "Show trail only for selected planet"
 msgstr "Показати траєкторію лише для позначеної планети"
 
-#: index.html:420 tablet7in.html:484
+#: index.html:420 tablet7in.html:485
 msgid "Scale Moon:"
 msgstr "Масштаб Місяця:"
 
-#: index.html:421 tablet7in.html:488
+#: index.html:421 tablet7in.html:489
 msgid "Scale Sun:"
 msgstr "Масштаб Сонця:"
 
-#: index.html:422 tablet7in.html:492
+#: index.html:422 tablet7in.html:493
 msgid "Scale Planets:"
 msgstr "Масштаб планет:"
 
-#: index.html:423 tablet7in.html:496
+#: index.html:423 tablet7in.html:497
 msgid "Scale minor bodies:"
 msgstr "Масштабування малих тіл:"
 
@@ -1316,31 +1305,31 @@ msgstr "Масштабування малих тіл:"
 msgid "Mark minor bodies:"
 msgstr "Позначати малі тіла:"
 
-#: index.html:458 tablet7in.html:528
+#: index.html:458 tablet7in.html:529
 msgid "Bortle class:"
 msgstr "Клас за Бортлем:"
 
-#: index.html:475 tablet7in.html:545
+#: index.html:475 tablet7in.html:546
 msgid "Extinction Coefficient:"
 msgstr "Коефіцієнт поглинання:"
 
-#: index.html:476 tablet7in.html:546
+#: index.html:476 tablet7in.html:547
 msgid "Only extinction/refraction, no blue skylight"
 msgstr "Лише зникнення/рефракція, без небесної синяви"
 
-#: index.html:476 tablet7in.html:547
+#: index.html:476 tablet7in.html:548
 msgid "Suppress scattering"
 msgstr "Придушити розсіювання"
 
-#: index.html:480 tablet7in.html:552
+#: index.html:480 tablet7in.html:553
 msgid "Shooting Stars"
 msgstr "Метеори"
 
-#: index.html:481 tablet7in.html:553
+#: index.html:481 tablet7in.html:554
 msgid "ZHR:"
 msgstr "ЗГЧ:"
 
-#: index.html:526 tablet7in.html:605
+#: index.html:526 tablet7in.html:606
 msgid ""
 "Instantaneous circles of earth´s axis on its motion around ecliptical poles."
 " Displayed on Earth only."
@@ -1348,15 +1337,15 @@ msgstr ""
 "Кола на вісі Землі під час її руху навколо полюсів екліптики. Буде показано "
 "лише на Землі."
 
-#: index.html:544 tablet7in.html:622
+#: index.html:544 tablet7in.html:623
 msgid "Center"
 msgstr "Центр"
 
-#: index.html:571 tablet7in.html:698
+#: index.html:571 tablet7in.html:651
 msgid "Catalogue of Reflection Nebulae (Van den Bergh, 1966)"
 msgstr "Каталог відбивних туманностей (Ван ден Берг, 1966)"
 
-#: index.html:618 tablet7in.html:716
+#: index.html:618 tablet7in.html:669
 msgid ""
 "Catalogue of southern stars embedded in nebulosity (van den Bergh+, 1975)"
 msgstr ""
@@ -1371,113 +1360,113 @@ msgstr "Об'єкти без ідентифікатора"
 msgid "Open Star clusters"
 msgstr "Розсіяні скупчення"
 
-#: index.html:675 tablet7in.html:784
+#: index.html:675 tablet7in.html:737
 msgid "Globular Star clusters"
 msgstr "Кулясті скупчення"
 
-#: index.html:679 tablet7in.html:790
+#: index.html:679 tablet7in.html:743
 msgid "Bright Nebulae"
 msgstr "Яскраві туманності"
 
-#: index.html:680 tablet7in.html:791
+#: index.html:680 tablet7in.html:744
 msgid "Dark Nebulae"
 msgstr "Темні туманності"
 
-#: index.html:681 tablet7in.html:792
+#: index.html:681 tablet7in.html:745
 msgid "Planetary Nebulae"
 msgstr "Планетарні туманності"
 
-#: index.html:689 tablet7in.html:802
+#: index.html:689 tablet7in.html:755
 msgid "Labels and markers"
 msgstr "Мітки і позначки"
 
-#: index.html:707 tablet7in.html:821
+#: index.html:707 tablet7in.html:774
 msgid "Limit angular size (arcmin):"
 msgstr "Обмеження на кутовий розмір (кут. мін.):"
 
-#: index.html:721 tablet7in.html:835
+#: index.html:721 tablet7in.html:788
 msgid "Use associated planet and position"
 msgstr "Використовувати пов'язані планети та позиції"
 
-#: index.html:727 tablet7in.html:843
+#: index.html:727 tablet7in.html:796
 msgid "Show landscape labels"
 msgstr "Показувати мітки ландшафтів"
 
-#: index.html:728 tablet7in.html:844
+#: index.html:728 tablet7in.html:797
 msgid "Show illumination"
 msgstr "Показати освітлення"
 
-#: index.html:738 tablet7in.html:850
+#: index.html:738 tablet7in.html:803
 msgid "Current landscape"
 msgstr "Поточний ландшафт"
 
-#: index.html:755 tablet7in.html:866
+#: index.html:755 tablet7in.html:819
 msgid "Current sky culture"
 msgstr "Поточна картина неба"
 
-#: index.html:761 index.html:1195 tablet7in.html:872 tablet7in.html:1459
+#: index.html:761 index.html:1195 tablet7in.html:825 tablet7in.html:1259
 msgid "Loading sky cultures..."
 msgstr "Завантаження картин зоряного неба…"
 
-#: index.html:770 index.html:1213 index.html:1233 tablet7in.html:881
-#: tablet7in.html:1477 tablet7in.html:1497
+#: index.html:770 index.html:1213 index.html:1233 tablet7in.html:834
+#: tablet7in.html:1277 tablet7in.html:1297
 msgid "Zodiac Signs"
 msgstr "Знаки Зодіака"
 
-#: index.html:771 index.html:1217 index.html:1234 tablet7in.html:882
-#: tablet7in.html:1481 tablet7in.html:1498
+#: index.html:771 index.html:1217 index.html:1234 tablet7in.html:835
+#: tablet7in.html:1281 tablet7in.html:1298
 msgid "Lunar Mansions"
 msgstr "Місячні станції"
 
-#: index.html:772 tablet7in.html:883
+#: index.html:772 tablet7in.html:836
 msgid "Notable Stars"
 msgstr "Помітні зірки"
 
-#: index.html:781 tablet7in.html:890
+#: index.html:781 tablet7in.html:845
 msgid "Click on any constellation to highlight and isolate it"
 msgstr "Натисніть на будь-якому сузір'ї для підсвічування та ізоляції"
 
-#: index.html:784 tablet7in.html:922
+#: index.html:784 tablet7in.html:848
 msgid "Select a sky culture to view constellations"
 msgstr "Виберіть картину зоряного неба для перегляду сузір'їв"
 
-#: index.html:790 tablet7in.html:929
+#: index.html:790 tablet7in.html:854
 msgid "Traditional star patterns within constellations"
 msgstr "Традиційні зоряні візерунки у сузір'ях"
 
-#: index.html:792 tablet7in.html:947
+#: index.html:792 tablet7in.html:856
 msgid "No asterisms available"
 msgstr "Немає доступних астеризмів"
 
-#: index.html:798 tablet7in.html:953
+#: index.html:798 tablet7in.html:862
 msgid "The 12 signs of the zodiac"
 msgstr "12 знаків зодіака"
 
-#: index.html:800 tablet7in.html:955
+#: index.html:800 tablet7in.html:864
 msgid "No zodiac data available"
 msgstr "Немає доступних даних зодіака"
 
-#: index.html:806 tablet7in.html:961
+#: index.html:806 tablet7in.html:870
 msgid "Traditional lunar stations (mansions)"
 msgstr "Традиційні місячні станції"
 
-#: index.html:809 tablet7in.html:979
+#: index.html:809 tablet7in.html:873
 msgid "No lunar mansions data available"
 msgstr "Немає доступних даних місячних станцій"
 
-#: index.html:815 tablet7in.html:985
+#: index.html:815 tablet7in.html:879
 msgid "Named stars with cultural significance"
 msgstr "Іменовані зірки з культурною значимістю"
 
-#: index.html:818 tablet7in.html:1038
+#: index.html:818 tablet7in.html:882
 msgid "No star name data available"
 msgstr "Немає даних щодо назв зірок"
 
-#: index.html:826 tablet7in.html:1046
+#: index.html:826 tablet7in.html:890
 msgid "Switch to RTL"
 msgstr "Перемкнутися у режим «справа ліворуч»"
 
-#: index.html:834 tablet7in.html:1054
+#: index.html:834 tablet7in.html:898
 msgid ""
 "Constellation illustrations from the current sky culture. Click an image to "
 "locate the constellation in the sky."
@@ -1485,76 +1474,76 @@ msgstr ""
 "Ілюстрації сузір'їв з поточної картини зоряного неба. Натисніть на "
 "зображенні, щоб знайти сузір'я на небі."
 
-#: index.html:859 tablet7in.html:1079
+#: index.html:859 tablet7in.html:923
 msgid "Label constellations with font size"
 msgstr "Мітки сузір'їв із розміром шрифту"
 
 #: index.html:871 index.html:899 index.html:927 index.html:957 index.html:982
 #: index.html:1010 index.html:1038 index.html:1068 index.html:1096
-#: index.html:1124 tablet7in.html:1091 tablet7in.html:1124 tablet7in.html:1157
-#: tablet7in.html:1190 tablet7in.html:1215 tablet7in.html:1248
-#: tablet7in.html:1281 tablet7in.html:1317 tablet7in.html:1350
-#: tablet7in.html:1383
+#: index.html:1124 tablet7in.html:935 tablet7in.html:963 tablet7in.html:991
+#: tablet7in.html:1021 tablet7in.html:1046 tablet7in.html:1074
+#: tablet7in.html:1102 tablet7in.html:1132 tablet7in.html:1160
+#: tablet7in.html:1188
 msgid "Fade duration"
 msgstr "Тривалість переходу"
 
-#: index.html:887 tablet7in.html:1112
+#: index.html:887 tablet7in.html:951
 msgid "Show lines with thickness"
 msgstr "Показувати лінії із товщиною"
 
-#: index.html:915 tablet7in.html:1145
+#: index.html:915 tablet7in.html:979
 msgid "Show boundaries with thickness"
 msgstr "Показувати межі із товщиною"
 
-#: index.html:945 tablet7in.html:1178
+#: index.html:945 tablet7in.html:1009
 msgid "Show art in brightness"
 msgstr "Показувати малюнки яскравими"
 
-#: index.html:970 tablet7in.html:1203
+#: index.html:970 tablet7in.html:1034
 msgid "Label asterisms with font size"
 msgstr "Мітки астеризмів із розміром шрифту"
 
-#: index.html:998 tablet7in.html:1236
+#: index.html:998 tablet7in.html:1062
 msgid "Show asterisms with thickness"
 msgstr "Показувати астеризми із товщиною"
 
-#: index.html:1026 tablet7in.html:1269
+#: index.html:1026 tablet7in.html:1090
 msgid "Show ray helpers with thickness"
 msgstr "Показувати лінії променів із товщиною"
 
-#: index.html:1052 tablet7in.html:1301
+#: index.html:1052 tablet7in.html:1116
 msgid "Hulls"
 msgstr "Області"
 
-#: index.html:1056 tablet7in.html:1305
+#: index.html:1056 tablet7in.html:1120
 msgid "Show zodiac with thickness"
 msgstr "Показувати зодіак із товщиною"
 
-#: index.html:1084 tablet7in.html:1338
+#: index.html:1084 tablet7in.html:1148
 msgid "Show lunar stations/mansions with thickness"
 msgstr "Показувати місячні станції із товщиною"
 
-#: index.html:1112 tablet7in.html:1371
+#: index.html:1112 tablet7in.html:1176
 msgid "Show hulls with thickness"
 msgstr "Показувати області з товщиною"
 
-#: index.html:1142 tablet7in.html:1406
+#: index.html:1142 tablet7in.html:1206
 msgid "Short labels"
 msgstr "Короткі мітки"
 
-#: index.html:1147 index.html:4486 tablet7in.html:1411
+#: index.html:1147 index.html:4486 tablet7in.html:1211 tablet7in.html:4533
 msgid "Constellation selection isolated"
 msgstr "Окремий вибір сузір’їв"
 
-#: index.html:1152 index.html:4490 tablet7in.html:1416
+#: index.html:1152 index.html:4490 tablet7in.html:1216 tablet7in.html:4537
 msgid "Only last selected"
 msgstr "Лише останнє позначене"
 
-#: index.html:1169 tablet7in.html:1433
+#: index.html:1169 tablet7in.html:1233
 msgid "Culture Data Inspector"
 msgstr "Інспектор даних картини неба"
 
-#: index.html:1171 tablet7in.html:1435
+#: index.html:1171 tablet7in.html:1235
 msgid ""
 "This inspector displays the complete, unfiltered dataset extracted directly "
 "from the culture's"
@@ -1562,34 +1551,34 @@ msgstr ""
 "Цей інспектор показує повний, нефільтрований набір даних, які видобуто "
 "безпосередньо з файла"
 
-#: index.html:1173 tablet7in.html:1437
+#: index.html:1173 tablet7in.html:1237
 msgid "file. Use this view to:"
 msgstr "файла картини. Скористайтеся ним для перегляду:"
 
-#: index.html:1175 tablet7in.html:1439
+#: index.html:1175 tablet7in.html:1239
 msgid "Verify exact constellation and asterism counts (including ray helpers)"
 msgstr ""
 "Перевірити точні кількості сузір'їв і астеризмів (з променевими помічниками)"
 
-#: index.html:1176 tablet7in.html:1440
+#: index.html:1176 tablet7in.html:1240
 msgid "Inspect raw IDs, native names, pronunciations, and IPA values"
 msgstr "Інспекція необроблених ідентифікаторів, вимов та значень IPA"
 
-#: index.html:1177 tablet7in.html:1441
+#: index.html:1177 tablet7in.html:1241
 msgid "Cross-reference star IDs (HIP, NGC, etc.) with their cultural names"
 msgstr ""
 "Ідентифікатори перехресних посилань (HIP, NGC тощо) з назвами у картині "
 "зоряного неба"
 
-#: index.html:1178 tablet7in.html:1442
+#: index.html:1178 tablet7in.html:1242
 msgid "Export complete datasets to CSV/JSON for external analysis"
 msgstr "Експортувати повні набори даних до CSV/JSON для зовнішнього аналізу"
 
-#: index.html:1179 tablet7in.html:1443
+#: index.html:1179 tablet7in.html:1243
 msgid "Search across all fields to quickly locate specific entries"
 msgstr "Шукати в усіх полях для швидкого виявлення певних записів"
 
-#: index.html:1182 tablet7in.html:1446
+#: index.html:1182 tablet7in.html:1246
 msgid ""
 "Each row is interactive — click to select and navigate to the object in "
 "Stellarium."
@@ -1597,30 +1586,30 @@ msgstr ""
 "Усі рядки є інтерактивними — натисніть, щоб позначити об'єкт у Stellarium і "
 "перейти до нього."
 
-#: index.html:1191 tablet7in.html:1455
+#: index.html:1191 tablet7in.html:1255
 msgid "Select Sky Culture"
 msgstr "Виберіть картину зоряного неба"
 
-#: index.html:1209 index.html:4761 tablet7in.html:1473
+#: index.html:1209 index.html:4761 tablet7in.html:1273 tablet7in.html:4808
 msgid "Ray Helpers"
 msgstr "Напрямні"
 
-#: index.html:1221 tablet7in.html:1485
+#: index.html:1221 tablet7in.html:1285
 msgid "Named Objects"
 msgstr "Іменовані об'єкти"
 
-#: index.html:1235 tablet7in.html:1499
+#: index.html:1235 tablet7in.html:1299
 msgid "Notable Stars & Objects"
 msgstr "Помітні зірки і об'єкти"
 
-#: index.html:1242 tablet7in.html:1506
+#: index.html:1242 tablet7in.html:1306
 msgid ""
 "Search constellations... (click row to isolate at 60° FOV) | ESC to reset"
 msgstr ""
 "Шукати сузір'я... (клацніть на рядку, щоб ізолювати поле зору у 60°) | ESC —"
 " скинути"
 
-#: index.html:1249 tablet7in.html:1513
+#: index.html:1249 tablet7in.html:1313
 msgid ""
 "Complete constellation definitions from index.json. Click any row to isolate"
 " and highlight in Stellarium."
@@ -1628,33 +1617,33 @@ msgstr ""
 "Повні визначення сузір'їв з index.json. Натисніть на будь-якому рядку, щоб "
 "ізолювати і підсвітити об'єкт у Stellarium."
 
-#: index.html:1256 index.html:1287 tablet7in.html:1520 tablet7in.html:1551
+#: index.html:1256 index.html:1287 tablet7in.html:1320 tablet7in.html:1351
 msgid "ID"
 msgstr "Ідентифікатор"
 
 #: index.html:1258 index.html:1289 index.html:1313 index.html:1335
-#: index.html:1365 tablet7in.html:1522 tablet7in.html:1553 tablet7in.html:1574
-#: tablet7in.html:1596 tablet7in.html:1629
+#: index.html:1365 tablet7in.html:1322 tablet7in.html:1353 tablet7in.html:1374
+#: tablet7in.html:1396 tablet7in.html:1429
 msgid "English Name"
 msgstr "Назва українською або англійською"
 
 #: index.html:1259 index.html:1290 index.html:1314 index.html:1336
-#: index.html:1366 tablet7in.html:1523 tablet7in.html:1554 tablet7in.html:1575
-#: tablet7in.html:1597 tablet7in.html:1630
+#: index.html:1366 tablet7in.html:1323 tablet7in.html:1354 tablet7in.html:1375
+#: tablet7in.html:1397 tablet7in.html:1430
 msgid "Translation"
 msgstr "Переклад"
 
-#: index.html:1262 index.html:1293 tablet7in.html:1526 tablet7in.html:1557
+#: index.html:1262 index.html:1293 tablet7in.html:1326 tablet7in.html:1357
 msgid "Star IDs"
 msgstr "Ідентифікатори зірок"
 
-#: index.html:1273 tablet7in.html:1537
+#: index.html:1273 tablet7in.html:1337
 msgid "Search asterisms... (click row to center at 30° FOV) | ESC to reset"
 msgstr ""
 "Шукати астеризми... (клацніть на рядку, щоб центрувати поле зору на 30°) | "
 "ESC — скинути"
 
-#: index.html:1280 tablet7in.html:1544
+#: index.html:1280 tablet7in.html:1344
 msgid ""
 "All asterisms from index.json (ray helpers are excluded from this list). "
 "Click any row to center view."
@@ -1662,28 +1651,28 @@ msgstr ""
 "Усі астеризми з index.json (з цього списку виключено променеві помічники). "
 "Натисніть на будь-якому рядку, щоб центрувати панель перегляду за об'єктом."
 
-#: index.html:1304 tablet7in.html:1583
+#: index.html:1304 tablet7in.html:1383
 msgid ""
 "Zodiac signs defined in this culture. Click to center on the constellation."
 msgstr ""
 "Визначені у цій картині неба знаки зодіака. Натисніть, щоб виконати "
 "центрування за об'єктом."
 
-#: index.html:1326 tablet7in.html:1605
+#: index.html:1326 tablet7in.html:1405
 msgid ""
 "Lunar mansions (stations) defined in this culture. Click to center view."
 msgstr ""
 "Визначені у цій картині неба місячні станції. Натисніть, щоб центрувати "
 "перегляд з об'єктом."
 
-#: index.html:1348 tablet7in.html:1612
+#: index.html:1348 tablet7in.html:1412
 msgid ""
 "Search stars & objects... (click row to center at 15° FOV) | ESC to reset"
 msgstr ""
 "Шукати зірки і об'єкти... (клацніть на рядку, щоб центрувати поле зору на "
 "15°) | ESC — скинути"
 
-#: index.html:1355 tablet7in.html:1619
+#: index.html:1355 tablet7in.html:1419
 msgid ""
 "All named celestial objects (stars, planets, deep-sky) defined in this "
 "culture's common_names section."
@@ -1691,513 +1680,515 @@ msgstr ""
 "Усі іменовані небесні об'єкти (зірки, планети, віддалені об'єкти), які "
 "визначено у розділі common_names цієї картини зоряного неба."
 
-#: index.html:1362 tablet7in.html:1626
+#: index.html:1362 tablet7in.html:1426
 msgid "Original ID"
 msgstr "Початковий ідентифікатор"
 
-#: index.html:1391 index.html:1408 tablet7in.html:1655 tablet7in.html:1670
+#: index.html:1391 index.html:1408 tablet7in.html:1455 tablet7in.html:1471
 msgid "Script Editor"
 msgstr "Редактор скриптів"
 
-#: index.html:1392 index.html:2179
+#: index.html:1392 index.html:2179 tablet7in.html:1456 tablet7in.html:2216
 msgid "Scripts Generator"
 msgstr "Породжувач скриптів"
 
-#: index.html:1393 index.html:1718 index.html:1744 tablet7in.html:127
-#: tablet7in.html:1656 tablet7in.html:1979 tablet7in.html:2005
+#: index.html:1393 index.html:1718 index.html:1744 tablet7in.html:128
+#: tablet7in.html:1457 tablet7in.html:1781 tablet7in.html:1807
 msgid "Actions"
 msgstr "Дії"
 
-#: index.html:1395 index.html:1788 tablet7in.html:1657 tablet7in.html:2022
+#: index.html:1395 index.html:1788 tablet7in.html:1458 tablet7in.html:1825
 msgid "Code Generator"
 msgstr "Породжувач коду"
 
-#: index.html:1396 index.html:1892 tablet7in.html:1658 tablet7in.html:2126
+#: index.html:1396 index.html:1892 tablet7in.html:1459 tablet7in.html:1929
 msgid "Button Generator"
 msgstr "Породжувач кнопок"
 
-#: index.html:1397 index.html:2011 tablet7in.html:1659 tablet7in.html:2244
+#: index.html:1397 index.html:2011 tablet7in.html:1460 tablet7in.html:2048
 msgid "API Explorer"
 msgstr "Навігатор програмним інтерфейсом"
 
-#: index.html:1416
+#: index.html:1416 tablet7in.html:1479
 msgid "Open script from file (Ctrl+O)"
 msgstr "Відкрити скрипт з файла (Ctrl+O)"
 
-#: index.html:1417 index.html:1645 tablet7in.html:1679 tablet7in.html:1906
+#: index.html:1417 index.html:1645 tablet7in.html:1480 tablet7in.html:1708
 msgid "Open"
 msgstr "Відкрити"
 
-#: index.html:1419
+#: index.html:1419 tablet7in.html:1482
 msgid "Save script to file (Ctrl+S)"
 msgstr "Зберегти скрипт до файла (Ctrl+S)"
 
-#: index.html:1422
+#: index.html:1422 tablet7in.html:1485
 msgid "Clear editor"
 msgstr "Спорожнити вікно редактора"
 
-#: index.html:1425
+#: index.html:1425 tablet7in.html:1488
 msgid "Copy entire script to clipboard"
 msgstr "Копіювати увесь скрипт до буфера обміну даними"
 
 #: index.html:1426 index.html:1849 index.html:1948 index.html:2539
-#: index.html:4924 tablet7in.html:1688 tablet7in.html:2083 tablet7in.html:2181
+#: index.html:4924 tablet7in.html:1489 tablet7in.html:1886 tablet7in.html:1985
+#: tablet7in.html:2576 tablet7in.html:4971
 msgid "Copy"
 msgstr "Копіювати"
 
-#: index.html:1434
+#: index.html:1434 tablet7in.html:1497
 msgid "Run script (Ctrl+Enter)"
 msgstr "Запустити скрипт (Ctrl+Enter)"
 
-#: index.html:1435 index.html:1624 tablet7in.html:1697 tablet7in.html:1885
+#: index.html:1435 index.html:1624 tablet7in.html:1498 tablet7in.html:1687
 msgid "Run"
 msgstr "Запустити"
 
-#: index.html:1437
+#: index.html:1437 tablet7in.html:1500
 msgid "Run selected code (Ctrl+Shift+Enter)"
 msgstr "Виконати позначений фрагмент коду (Ctrl+Shift+Enter)"
 
-#: index.html:1438 index.html:1625 tablet7in.html:1700 tablet7in.html:1886
+#: index.html:1438 index.html:1625 tablet7in.html:1501 tablet7in.html:1688
 msgid "Run Selection"
 msgstr "Виконати позначений фрагмент"
 
-#: index.html:1444 tablet7in.html:1706
+#: index.html:1444 tablet7in.html:1507
 msgid "No script running"
 msgstr "Не запущено жоден скрипт"
 
-#: index.html:1446 index.html:1773 tablet7in.html:2422
+#: index.html:1446 index.html:1773 tablet7in.html:1509 tablet7in.html:2667
 msgid "Reset to natural sky appearance (South, 40°, FOV 90°)"
 msgstr "Скинути до природного вигляду неба (Південь, 40°, поле зору 90°)"
 
 #: index.html:1453 index.html:1454 index.html:1650 index.html:1651
-#: tablet7in.html:1715 tablet7in.html:1911 tablet7in.html:1912
+#: tablet7in.html:1516 tablet7in.html:1517 tablet7in.html:1713
+#: tablet7in.html:1714
 msgid "Go to Line"
 msgstr "Перейти до рядка"
 
-#: index.html:1456
+#: index.html:1456 tablet7in.html:1519
 msgid "Add script header/metadata"
 msgstr "Додати заголовок/метадані скрипту"
 
-#: index.html:1457 tablet7in.html:1718
+#: index.html:1457 tablet7in.html:1520
 msgid "Header"
 msgstr "Заголовок"
 
-#: index.html:1459
+#: index.html:1459 tablet7in.html:1522
 msgid "Load examples from module JSON files"
 msgstr "Завантажити приклади з файлів модулів JSON"
 
-#: index.html:1460 tablet7in.html:1721
+#: index.html:1460 tablet7in.html:1523
 msgid "Load Examples"
 msgstr "Завантажити приклади"
 
-#: index.html:1462
+#: index.html:1462 tablet7in.html:1525
 msgid "Show all keyboard shortcuts"
 msgstr "Показати усі клавіатурні скорочення"
 
-#: index.html:1474 index.html:1475 tablet7in.html:1736
+#: index.html:1474 index.html:1475 tablet7in.html:1537 tablet7in.html:1538
 msgid "Redo"
 msgstr "Повторити"
 
-#: index.html:1477 index.html:1478 index.html:1648 tablet7in.html:1739
-#: tablet7in.html:1909
+#: index.html:1477 index.html:1478 index.html:1648 tablet7in.html:1540
+#: tablet7in.html:1541 tablet7in.html:1711
 msgid "Find"
 msgstr "Знайти"
 
-#: index.html:1480 index.html:1481 index.html:1649 tablet7in.html:1742
-#: tablet7in.html:1910
+#: index.html:1480 index.html:1481 index.html:1649 tablet7in.html:1543
+#: tablet7in.html:1544 tablet7in.html:1712
 msgid "Replace"
 msgstr "Замінити"
 
-#: index.html:1489 index.html:1629 tablet7in.html:1890
+#: index.html:1489 index.html:1629 tablet7in.html:1552 tablet7in.html:1692
 msgid "Toggle Comment"
 msgstr "Додати або вилучити коментування"
 
-#: index.html:1490 tablet7in.html:1751
+#: index.html:1490 tablet7in.html:1553
 msgid "Comment"
 msgstr "Коментар"
 
-#: index.html:1492 index.html:1493 index.html:1630 tablet7in.html:1754
-#: tablet7in.html:1891
+#: index.html:1492 index.html:1493 index.html:1630 tablet7in.html:1555
+#: tablet7in.html:1556 tablet7in.html:1693
 msgid "Indent"
 msgstr "Відступ"
 
-#: index.html:1495 index.html:1496 tablet7in.html:1757
+#: index.html:1495 index.html:1496 tablet7in.html:1558 tablet7in.html:1559
 msgid "Outdent"
 msgstr "Зменшити відступ"
 
-#: index.html:1498
+#: index.html:1498 tablet7in.html:1561
 msgid "Auto Format"
 msgstr "Автоформатування"
 
-#: index.html:1499 tablet7in.html:1760
+#: index.html:1499 tablet7in.html:1562
 msgid "Format"
 msgstr "Формат"
 
-#: index.html:1507 index.html:1508 tablet7in.html:1769
+#: index.html:1507 index.html:1508 tablet7in.html:1570 tablet7in.html:1571
 msgid "Fold All"
 msgstr "Згорнути усе"
 
-#: index.html:1510 index.html:1511 tablet7in.html:1772
+#: index.html:1510 index.html:1511 tablet7in.html:1573 tablet7in.html:1574
 msgid "Unfold All"
 msgstr "Розгорнути усе"
 
-#: index.html:1521 tablet7in.html:1782
+#: index.html:1521 tablet7in.html:1584
 msgid "Theme"
 msgstr "Тема"
 
-#: index.html:1598
+#: index.html:1598 tablet7in.html:1661
 msgid "Revalidate all functions (refresh colors)"
 msgstr "Повторно перевірити усі функції (освіжити кольори)"
 
-#: index.html:1599 tablet7in.html:1860
+#: index.html:1599 tablet7in.html:1662
 msgid "Revalidate"
 msgstr "Повторно перевірити"
 
-#: index.html:1601
+#: index.html:1601 tablet7in.html:1664
 msgid "Automatically validate functions while typing"
 msgstr "Автоматично перевіряти функції під час введення"
 
-#: index.html:1604 tablet7in.html:1865
+#: index.html:1604 tablet7in.html:1667
 msgid "Auto Validation"
 msgstr "Автоматична перевірка"
 
-#: index.html:1606 tablet7in.html:1867
+#: index.html:1606 tablet7in.html:1669
 msgid "Total lines in editor"
 msgstr "Загалом рядків у редакторі"
 
-#: index.html:1608 tablet7in.html:1869
+#: index.html:1608 tablet7in.html:1671
 msgid "lines"
 msgstr "рядки"
 
-#: index.html:1621 tablet7in.html:1882
+#: index.html:1621 tablet7in.html:1684
 msgid "Shortcuts:"
 msgstr "Скорочення:"
 
-#: index.html:1628 tablet7in.html:1889
+#: index.html:1628 tablet7in.html:1691
 msgid "Autocomplete"
 msgstr "Автодоповнення"
 
-#: index.html:1631 tablet7in.html:1892
+#: index.html:1631 tablet7in.html:1694
 msgid "Indent More"
 msgstr "Збільшити відступ"
 
-#: index.html:1632 tablet7in.html:1893
+#: index.html:1632 tablet7in.html:1695
 msgid "Indent Less"
 msgstr "Зменшити відступ"
 
-#: index.html:1635 tablet7in.html:1896
+#: index.html:1635 tablet7in.html:1698
 msgid "Delete Line"
 msgstr "Вилучити рядок"
 
-#: index.html:1636 tablet7in.html:1897
+#: index.html:1636 tablet7in.html:1699
 msgid "Kill to Line End"
 msgstr "Витерти до кінця рядка"
 
-#: index.html:1637 tablet7in.html:1898
+#: index.html:1637 tablet7in.html:1700
 msgid "Copy Current Line"
 msgstr "Копіювати поточний рядок"
 
-#: index.html:1638 tablet7in.html:1899
+#: index.html:1638 tablet7in.html:1701
 msgid "Move Line Up"
 msgstr "Пересунути рядок вище"
 
-#: index.html:1639 tablet7in.html:1900
+#: index.html:1639 tablet7in.html:1702
 msgid "Move Line Down"
 msgstr "Пересунути рядок нижче"
 
-#: index.html:1640 tablet7in.html:1901
+#: index.html:1640 tablet7in.html:1703
 msgid "Copy Line Up"
 msgstr "Скопіювати рядок вище"
 
-#: index.html:1641 tablet7in.html:1902
+#: index.html:1641 tablet7in.html:1704
 msgid "Copy Line Down"
 msgstr "Скопіювати рядок нижче"
 
-#: index.html:1652 tablet7in.html:1913
+#: index.html:1652 tablet7in.html:1715
 msgid "Go to Start"
 msgstr "Перейти на початок"
 
-#: index.html:1653 tablet7in.html:1914
+#: index.html:1653 tablet7in.html:1716
 msgid "Go to End"
 msgstr "Перейти до End"
 
-#: index.html:1661 tablet7in.html:1922
+#: index.html:1661 tablet7in.html:1724
 msgid "Clear output"
 msgstr "Витерти виведене"
 
-#: index.html:1664 tablet7in.html:1925
+#: index.html:1664 tablet7in.html:1727
 msgid "Output will appear here after running scripts..."
 msgstr "Тут буде показано виведені результати після запуску скриптів…"
 
-#: index.html:1674 tablet7in.html:1935
+#: index.html:1674 tablet7in.html:1737
 msgid "Quick Reference"
 msgstr "Короткий довідник"
 
-#: index.html:1676 tablet7in.html:1937
+#: index.html:1676 tablet7in.html:1739
 msgid "Search functions..."
 msgstr "Шукати функції…"
 
-#: index.html:1688 tablet7in.html:1949
+#: index.html:1688 tablet7in.html:1751
 msgid "Installed Scripts"
 msgstr "Встановлені скрипти"
 
-#: index.html:1691 tablet7in.html:1952
+#: index.html:1691 tablet7in.html:1754
 msgid "Filter scripts..."
 msgstr "Фільтрувати скрипти…"
 
-#: index.html:1693 tablet7in.html:1954
+#: index.html:1693 tablet7in.html:1756
 msgid "Loading scripts..."
 msgstr "Завантаження скриптів…"
 
-#: index.html:1701 tablet7in.html:1962
+#: index.html:1701 tablet7in.html:1764
 msgid "Execution History"
 msgstr "Журнал виконання"
 
-#: index.html:1704 tablet7in.html:1965
+#: index.html:1704 tablet7in.html:1767
 msgid "No execution history yet"
 msgstr "Журналу виконання ще немає"
 
-#: index.html:1732 tablet7in.html:1993
+#: index.html:1732 tablet7in.html:1795
 msgid "Search categorized actions... | Esc to reset"
 msgstr "Шукати категоризовані дії... | Esc для скидання"
 
-#: index.html:1747 tablet7in.html:2008
+#: index.html:1747 tablet7in.html:1810
 msgid "Run/toggle action"
 msgstr "Виконати/Перемкнути дію"
 
-#: index.html:1767 tablet7in.html:2415
+#: index.html:1767 tablet7in.html:2660
 msgid "Active script:"
 msgstr "Поточний сценарій:"
 
-#: index.html:1771 tablet7in.html:2420
+#: index.html:1771 tablet7in.html:2665
 msgid "Run selected script"
 msgstr "Виконати позначений сценарій"
 
-#: index.html:1772 tablet7in.html:2421
+#: index.html:1772 tablet7in.html:2666
 msgid "Stop current script"
 msgstr "Припинити виконання поточного сценарію"
 
-#: index.html:1794 tablet7in.html:2028
+#: index.html:1794 tablet7in.html:1831
 msgid "Category"
 msgstr "Категорія"
 
-#: index.html:1804 tablet7in.html:2038
+#: index.html:1804 tablet7in.html:1841
 msgid "Parameters"
 msgstr "Параметри"
 
-#: index.html:1815 tablet7in.html:2049
+#: index.html:1815 tablet7in.html:1852
 msgid "What do you want to do?"
 msgstr "Що ви хочете зробити?"
 
-#: index.html:1821 tablet7in.html:2055
+#: index.html:1821 tablet7in.html:1858
 msgid "Select action"
 msgstr "Вибрати дію"
 
-#: index.html:1828 tablet7in.html:2062
+#: index.html:1828 tablet7in.html:1865
 msgid "Enter parameters"
 msgstr "Введіть параметри"
 
-#: index.html:1831 tablet7in.html:2065
+#: index.html:1831 tablet7in.html:1868
 msgid "Generate Code"
 msgstr "Створити код"
 
-#: index.html:1836 tablet7in.html:2070
+#: index.html:1836 tablet7in.html:1873
 msgid "Generated Code"
 msgstr "Створений код"
 
-#: index.html:1850 tablet7in.html:2084
+#: index.html:1850 tablet7in.html:1887
 msgid "Send to Stellarium"
 msgstr "Надіслати у Stellarium"
 
-#: index.html:1851 tablet7in.html:2085
+#: index.html:1851 tablet7in.html:1888
 msgid "Insert in Editor"
 msgstr "Вставити в редактор"
 
-#: index.html:1863 tablet7in.html:2097
+#: index.html:1863 tablet7in.html:1900
 msgid "Quick Examples"
 msgstr "Швидкі приклади"
 
-#: index.html:1865 tablet7in.html:2099
+#: index.html:1865 tablet7in.html:1902
 msgid "View the Moon"
 msgstr "Переглянути Місяць"
 
-#: index.html:1866 tablet7in.html:2100
+#: index.html:1866 tablet7in.html:1903
 msgid "Observe from Cairo, Egypt"
 msgstr "Спостереження з Каїру, Єгипет"
 
-#: index.html:1867 tablet7in.html:2101
+#: index.html:1867 tablet7in.html:1904
 msgid "Center View on Jupiter"
 msgstr "Центрувати перегляд за Юпітером"
 
-#: index.html:1868 tablet7in.html:2102
+#: index.html:1868 tablet7in.html:1905
 msgid "Speed Up Time (1h/sec)"
 msgstr "Пришвидшити плин часу (1год/с)"
 
-#: index.html:1869 tablet7in.html:2103
+#: index.html:1869 tablet7in.html:1906
 msgid "Toggle Equatorial Grid"
 msgstr "Увімкнути або вимкнути екваторіальну сітку"
 
-#: index.html:1870 tablet7in.html:2104
+#: index.html:1870 tablet7in.html:1907
 msgid "Capture Screenshot"
 msgstr "Захопити знімок екрана"
 
-#: index.html:1871 tablet7in.html:2105
+#: index.html:1871 tablet7in.html:1908
 msgid "Toggle Atmosphere"
 msgstr "Увімкнути або вимкнути атмосферу"
 
-#: index.html:1872 tablet7in.html:2106
+#: index.html:1872 tablet7in.html:1909
 msgid "Toggle Constellation Lines"
 msgstr "Увімкнути або вимкнути лінії сузір'їв"
 
-#: index.html:1873 tablet7in.html:2107
+#: index.html:1873 tablet7in.html:1910
 msgid "Zoom to Andromeda Galaxy"
 msgstr "Збільшити до Туманності Андромеди"
 
-#: index.html:1878 tablet7in.html:2112
+#: index.html:1878 tablet7in.html:1915
 msgid "Recent Codes"
 msgstr "Нещодавній код"
 
-#: index.html:1880 tablet7in.html:2114
+#: index.html:1880 tablet7in.html:1917
 msgid "No codes generated yet"
 msgstr "Ще немає створено коду"
 
-#: index.html:1902 tablet7in.html:2136
+#: index.html:1902 tablet7in.html:1939
 msgid "Select Type"
 msgstr "Виберіть тип"
 
-#: index.html:1904 tablet7in.html:2138
+#: index.html:1904 tablet7in.html:1941
 msgid "Select type"
 msgstr "Вибрати тип"
 
-#: index.html:1906 tablet7in.html:2140
+#: index.html:1906 tablet7in.html:1943
 msgid "Property"
 msgstr "Властивість"
 
-#: index.html:1916 tablet7in.html:2150
+#: index.html:1916 tablet7in.html:1953
 msgid "Select an Action"
 msgstr "Виберіть дію"
 
-#: index.html:1922 tablet7in.html:2156
+#: index.html:1922 tablet7in.html:1959
 msgid "Select a Property"
 msgstr "Виберіть властивість"
 
-#: index.html:1933 tablet7in.html:2160
+#: index.html:1933 tablet7in.html:1970
 msgid "Custom Label"
 msgstr "Нетипова мітка"
 
-#: index.html:1934
+#: index.html:1934 tablet7in.html:1971
 msgid "Enter display name... Esc to clear"
 msgstr "Введіть показу назву... Esc для очищення"
 
-#: index.html:1939 tablet7in.html:2172
+#: index.html:1939 tablet7in.html:1976
 msgid "Preview"
 msgstr "Перегляд"
 
-#: index.html:1941 tablet7in.html:2174
+#: index.html:1941 tablet7in.html:1978
 msgid "Select a category and item to see preview"
 msgstr "Виберіть категорію і запис, щоб побачити попередній перегляд"
 
-#: index.html:1947 tablet7in.html:2180
+#: index.html:1947 tablet7in.html:1984
 msgid "Generated"
 msgstr "Створено"
 
-#: index.html:1953 tablet7in.html:2186
+#: index.html:1953 tablet7in.html:1990
 msgid "Select an item to generate"
 msgstr "Виберіть запис для створення"
 
-#: index.html:1962 tablet7in.html:2195
+#: index.html:1962 tablet7in.html:1999
 msgid "Add to My Buttons"
 msgstr "Додати до «Моїх кнопок»"
 
-#: index.html:1963 tablet7in.html:2196
+#: index.html:1963 tablet7in.html:2000
 msgid "Add All Actions"
 msgstr "Додати до «Усіх дій»"
 
-#: index.html:1964 tablet7in.html:2197
+#: index.html:1964 tablet7in.html:2001
 msgid "Add All Properties"
 msgstr "Додати до «Усіх властивостей»"
 
-#: index.html:1970 tablet7in.html:2203
+#: index.html:1970 tablet7in.html:2007
 msgid "Add Category Actions"
 msgstr "Додати до «Дій з категоріями»"
 
-#: index.html:1972 tablet7in.html:2205
+#: index.html:1972 tablet7in.html:2009
 msgid "Add Category Properties"
 msgstr "Додати до «Властивостей категорій»"
 
-#: index.html:1977 tablet7in.html:2210
+#: index.html:1977 tablet7in.html:2014
 msgid "My Custom Buttons"
 msgstr "Мої нетипові кнопки"
 
-#: index.html:1982 tablet7in.html:2215
+#: index.html:1982 tablet7in.html:2019
 msgid "No custom buttons yet. Add some from the generator above."
 msgstr "Ще немає нетипових кнопок. Додайте якісь із засобу створення вище."
 
-#: index.html:1988 tablet7in.html:2221
+#: index.html:1988 tablet7in.html:2025
 msgid "Clear All"
 msgstr "Вилучити все"
 
-#: index.html:2001 tablet7in.html:2234
+#: index.html:2001 tablet7in.html:2038
 msgid "Services & Actions"
 msgstr "Служби і дії"
 
-#: index.html:2002 tablet7in.html:2235
+#: index.html:2002 tablet7in.html:2039
 msgid "Filter..."
 msgstr "Фільтрувати…"
 
-#: index.html:2005 tablet7in.html:2238
+#: index.html:2005 tablet7in.html:2042
 msgid "Loading services..."
 msgstr "Завантаження служб..."
 
-#: index.html:2015 tablet7in.html:2248
+#: index.html:2015 tablet7in.html:2052
 msgid "Interactive Testing Environment for Stellarium Remote Control API"
 msgstr ""
 "Інтерактивне середовище тестування для програмного інтерфейсу керування "
 "Stellarium Remote"
 
-#: index.html:2019 tablet7in.html:2252
+#: index.html:2019 tablet7in.html:2056
 msgid "What is the API Explorer?"
 msgstr "Для чого призначено Навігатор програмним інтерфейсом?"
 
-#: index.html:2181
+#: index.html:2181 tablet7in.html:2218
 msgid "Generate tour scripts for any object type loaded by Stellarium"
 msgstr ""
 "Створення скриптів турів для об'єктів будь-якого типу, завантаженого "
 "Stellarium"
 
-#: index.html:2191
+#: index.html:2191 tablet7in.html:2228
 msgid "1. Select Object Type"
 msgstr "1. Виберіть тип об'єктів"
 
-#: index.html:2198
+#: index.html:2198 tablet7in.html:2235
 msgid "Use translated names (i18n)"
 msgstr "Перекладені назви (i18n)"
 
-#: index.html:2200
+#: index.html:2200 tablet7in.html:2237
 msgid "uses current UI language"
 msgstr "використовує поточну мову інтерфейсу"
 
-#: index.html:2206
+#: index.html:2206 tablet7in.html:2243
 msgid "Loading object types from Stellarium..."
 msgstr "Завантаження типів об'єктів зі Stellarium..."
 
-#: index.html:2217
+#: index.html:2217 tablet7in.html:2254
 msgid "2. Select Objects"
 msgstr "2. Виберіть об'єкти"
 
-#: index.html:2227
+#: index.html:2227 tablet7in.html:2264
 msgid "pick specific objects"
 msgstr "вибрати специфічні об'єкти"
 
-#: index.html:2245
+#: index.html:2245 tablet7in.html:2282
 msgid "Select an object type above to load its objects"
 msgstr "Виберіть тип об'єктів вище для завантаження його об'єктів"
 
-#: index.html:2254
+#: index.html:2254 tablet7in.html:2291
 msgid "3. Script Options"
 msgstr "3. Параметри скрипту"
 
-#: index.html:2285
+#: index.html:2285 tablet7in.html:2322
 msgid ""
 "When checked, Stellarium automatically chooses the zoom level for each "
 "object based on its angular size. This uses StelMovementMgr.autoZoomIn() and"
@@ -2212,222 +2203,222 @@ msgstr ""
 "Цей режим рекомендовано для турів, що охоплюють об’єкти з суттєво різними "
 "розмірами (наприклад, великі туманності та компактні планетарні туманності)."
 
-#: index.html:2288
+#: index.html:2288 tablet7in.html:2325
 msgid "Auto-zoom (use object angular size)"
 msgstr "Автомасштабування (використати кутовий розмір об'єктів)"
 
-#: index.html:2291
+#: index.html:2291 tablet7in.html:2328
 msgid ""
 "Uses StelMovementMgr.autoZoomIn() and autoZoomOut() instead of zoomTo()"
 msgstr ""
 "Використовує StelMovementMgr.autoZoomIn() і autoZoomOut() замість zoomTo()"
 
-#: index.html:2292
+#: index.html:2292 tablet7in.html:2329
 msgid "uses StelMovementMgr.autoZoomIn/autoZoomOut"
 msgstr "використовує StelMovementMgr.autoZoomIn/autoZoomOut"
 
-#: index.html:2299
+#: index.html:2299 tablet7in.html:2336
 msgid "Show object name labels on screen"
 msgstr "Показувати мітки назв об'єктів на екрані"
 
-#: index.html:2304
+#: index.html:2304 tablet7in.html:2341
 msgid "Show selection markers"
 msgstr "Показувати маркери позначення"
 
-#: index.html:2311
+#: index.html:2311 tablet7in.html:2348
 msgid "save/restore full display state"
 msgstr "зберегти/відновити стан показу на увесь екран"
 
-#: index.html:2318
+#: index.html:2318 tablet7in.html:2355
 msgid "Lock current observer location and time"
 msgstr "Зафіксувати місце і час поточного спостерігача"
 
-#: index.html:2320
+#: index.html:2320 tablet7in.html:2357
 msgid "reproducible sky"
 msgstr "відтворюване небо"
 
-#: index.html:2328
+#: index.html:2328 tablet7in.html:2365
 msgid "Object Highlighting"
 msgstr "Підсвічування об'єктів"
 
-#: index.html:2334
+#: index.html:2334 tablet7in.html:2371
 msgid "Draw marker on selected object"
 msgstr "Малювати позначку для позначеного об'єкта"
 
-#: index.html:2338
+#: index.html:2338 tablet7in.html:2375
 msgid "Shape:"
 msgstr "Форма:"
 
-#: index.html:2340
+#: index.html:2340 tablet7in.html:2377
 msgid "Cross"
 msgstr "Хрест"
 
-#: index.html:2341
+#: index.html:2341 tablet7in.html:2378
 msgid "Circle"
 msgstr "Коло"
 
-#: index.html:2342
+#: index.html:2342 tablet7in.html:2379
 msgid "Ellipse"
 msgstr "Еліпс"
 
-#: index.html:2343
+#: index.html:2343 tablet7in.html:2380
 msgid "Square"
 msgstr "Квадрат"
 
-#: index.html:2344
+#: index.html:2344 tablet7in.html:2381
 msgid "Dotted Circle"
 msgstr "Коло з крапок"
 
-#: index.html:2345
+#: index.html:2345 tablet7in.html:2382
 msgid "Circled Cross"
 msgstr "Хрестик у колі"
 
-#: index.html:2346
+#: index.html:2346 tablet7in.html:2383
 msgid "Dashed Square"
 msgstr "Квадрат з штрихів"
 
-#: index.html:2347
+#: index.html:2347 tablet7in.html:2384
 msgid "Squared Dotted Circle"
 msgstr "Пунктирне коло у квадраті"
 
-#: index.html:2348
+#: index.html:2348 tablet7in.html:2385
 msgid "Crossed Circle"
 msgstr "Перекреслене коло"
 
-#: index.html:2349
+#: index.html:2349 tablet7in.html:2386
 msgid "Target"
 msgstr "Ціль"
 
-#: index.html:2350
+#: index.html:2350 tablet7in.html:2387
 msgid "Gear"
 msgstr "Шестерня"
 
-#: index.html:2351
+#: index.html:2351 tablet7in.html:2388
 msgid "Disk"
 msgstr "Диск"
 
-#: index.html:2354
+#: index.html:2354 tablet7in.html:2391
 msgid "Color"
 msgstr "Колір"
 
-#: index.html:2364
+#: index.html:2364 tablet7in.html:2401
 msgid "Keep marker after leaving object"
 msgstr "Зберігати позначку після відходу від об'єкта"
 
-#: index.html:2366
+#: index.html:2366 tablet7in.html:2403
 msgid "markers persist across the tour"
 msgstr "позначки зберігаються протягом туру"
 
-#: index.html:2373
+#: index.html:2373 tablet7in.html:2410
 msgid "Show label next to selected object"
 msgstr "Показувати мітку поряд із позначеним об'єктом"
 
-#: index.html:2377
+#: index.html:2377 tablet7in.html:2414
 msgid "Color:"
 msgstr "Колір:"
 
-#: index.html:2383
+#: index.html:2383 tablet7in.html:2420
 msgid "Position:"
 msgstr "Розташування:"
 
-#: index.html:2385
+#: index.html:2385 tablet7in.html:2422
 msgid "North"
 msgstr "Північ"
 
-#: index.html:2386
+#: index.html:2386 tablet7in.html:2423
 msgid "South"
 msgstr "Південь"
 
-#: index.html:2389
+#: index.html:2389 tablet7in.html:2426
 msgid "NE"
 msgstr "ПнС"
 
-#: index.html:2390
+#: index.html:2390 tablet7in.html:2427
 msgid "NW"
 msgstr "ПнЗ"
 
-#: index.html:2391
+#: index.html:2391 tablet7in.html:2428
 msgid "SE"
 msgstr "ПдС"
 
-#: index.html:2392
+#: index.html:2392 tablet7in.html:2429
 msgid "SW"
 msgstr "ПдЗ"
 
-#: index.html:2395
+#: index.html:2395 tablet7in.html:2432
 msgid "Connect:"
 msgstr "З'єднати:"
 
-#: index.html:2399
+#: index.html:2399 tablet7in.html:2436
 msgid "Text only"
 msgstr "Лише текст"
 
-#: index.html:2406
+#: index.html:2406 tablet7in.html:2443
 msgid "Keep label after leaving object"
 msgstr "Зберігати мітку після відходу від об'єкта"
 
-#: index.html:2408
+#: index.html:2408 tablet7in.html:2445
 msgid "labels persist across the tour"
 msgstr "мітки зберігаються протягом туру"
 
-#: index.html:2413
+#: index.html:2413 tablet7in.html:2450
 msgid "Cleanup at end of tour:"
 msgstr "Очищувати наприкінці туру:"
 
-#: index.html:2417
+#: index.html:2417 tablet7in.html:2454
 msgid "Delete all markers at end"
 msgstr "Вилучити усі позначки наприкінці"
 
-#: index.html:2422
+#: index.html:2422 tablet7in.html:2459
 msgid "Delete all labels at end"
 msgstr "Вилучити усі мітки наприкінці"
 
-#: index.html:2434
+#: index.html:2434 tablet7in.html:2471
 msgid "Deep Sky Options"
 msgstr "Параметри віддалених об'єктів"
 
-#: index.html:2440
+#: index.html:2440 tablet7in.html:2477
 msgid "Show DSO hints (markers)"
 msgstr "Показувати підказки щодо віддалених об'єктів (позначки)"
 
-#: index.html:2445
+#: index.html:2445 tablet7in.html:2482
 msgid "Hints amount:"
 msgstr "Кількість підказок:"
 
-#: index.html:2451
+#: index.html:2451 tablet7in.html:2488
 msgid "Labels amount:"
 msgstr "Кількість міток:"
 
-#: index.html:2461
+#: index.html:2461 tablet7in.html:2498
 msgid "Enable DSS background survey"
 msgstr "Увімкнути фоновий огляд DSS"
 
-#: index.html:2463
+#: index.html:2463 tablet7in.html:2500
 msgid "real photographic sky background via ToastMgr"
 msgstr "реальне фотографічне тло неба з ToastMgr"
 
-#: index.html:2466
+#: index.html:2466 tablet7in.html:2503
 msgid "DSS visibility time:"
 msgstr "Час видимості DSS:"
 
-#: index.html:2476
+#: index.html:2476 tablet7in.html:2513
 msgid "Show outlines for large DSOs"
 msgstr "Показувати контури для великих віддалених об'єктів"
 
-#: index.html:2482
+#: index.html:2482 tablet7in.html:2519
 msgid "Proportional hints (size = real angular size)"
 msgstr "Підказки щодо пропорцій (розмір = справжній кутовий розмір)"
 
-#: index.html:2490
+#: index.html:2490 tablet7in.html:2527
 msgid ""
 "Filter which catalogs are visible. These options are mutually exclusive."
 msgstr "Фільтрувати видимість каталогів. Ці параметри є взаємно виключними."
 
-#: index.html:2491
+#: index.html:2491 tablet7in.html:2528
 msgid "Catalog filters:"
 msgstr "Фільтри каталогів:"
 
-#: index.html:2495
+#: index.html:2495 tablet7in.html:2532
 msgid ""
 "Show only Messier objects. Equivalent to NebulaMgr.setCatalogFilters(4). Use"
 " this if you want the tour to contain only M1..M110. For more details on "
@@ -2439,15 +2430,15 @@ msgstr ""
 "setCatalogFilters можна знайти на панелі швидких довідок на вкладці "
 "редактора скриптів."
 
-#: index.html:2498
+#: index.html:2498 tablet7in.html:2535
 msgid "Show only Messier objects"
 msgstr "Показувати лише об'єкти Месьє"
 
-#: index.html:2501
+#: index.html:2501 tablet7in.html:2538
 msgid "NebulaMgr.setCatalogFilters(4)"
 msgstr "NebulaMgr.setCatalogFilters(4)"
 
-#: index.html:2506
+#: index.html:2506 tablet7in.html:2543
 msgid ""
 "Show only the three standard catalogs: Messier, NGC, and IC. Equivalent to "
 "NebulaMgr.selectStandardCatalogs(). Recommended for traditional observing "
@@ -2459,15 +2450,15 @@ msgstr ""
 "оглядових турів. Інші варіанти комбінацій каталогів див. на панелі «Короткий"
 " довідник» на вкладці редактора скриптів."
 
-#: index.html:2509
+#: index.html:2509 tablet7in.html:2546
 msgid "Standard catalogs only (M, NGC, IC)"
 msgstr "Лише стандартні каталоги (M, NGC, IC)"
 
-#: index.html:2512
+#: index.html:2512 tablet7in.html:2549
 msgid "NebulaMgr.selectStandardCatalogs()"
 msgstr "NebulaMgr.selectStandardCatalogs()"
 
-#: index.html:2517
+#: index.html:2517 tablet7in.html:2554
 msgid ""
 "Show all deep-sky catalogs loaded by Stellarium (Messier, NGC, IC, and any "
 "other enabled catalogs). Equivalent to NebulaMgr.selectAllCatalogs(). Use "
@@ -2480,95 +2471,95 @@ msgstr ""
 "повний набір об'єктів. Докладні відомості про selectAllCatalogs можна знайти"
 " на панелі коротких довідок на вкладці редактора скриптів."
 
-#: index.html:2520
+#: index.html:2520 tablet7in.html:2557
 msgid "Show all catalogs"
 msgstr "Показувати усі каталоги"
 
-#: index.html:2523
+#: index.html:2523 tablet7in.html:2560
 msgid "NebulaMgr.selectAllCatalogs()"
 msgstr "NebulaMgr.selectAllCatalogs()"
 
-#: index.html:2536
+#: index.html:2536 tablet7in.html:2573
 msgid "Generate Script"
 msgstr "Створити скрипт"
 
-#: index.html:2542 index.html:4925
+#: index.html:2542 index.html:4925 tablet7in.html:2579 tablet7in.html:4972
 msgid "Send to Script Editor"
 msgstr "Надіслати у редактор скриптів"
 
-#: index.html:2545
+#: index.html:2545 tablet7in.html:2582
 msgid "How to use the Scripts Generator"
 msgstr "Як користуватися засобом створення скриптів"
 
-#: index.html:2553
+#: index.html:2553 tablet7in.html:2590
 msgid "Preview (read-only):"
 msgstr "Попередній перегляд (лише читання):"
 
-#: index.html:2554
+#: index.html:2554 tablet7in.html:2591
 msgid "Generated script will appear here."
 msgstr "Тут буде показано створений скрипт."
 
-#: index.html:2566
+#: index.html:2566 tablet7in.html:2603
 msgid "API Status"
 msgstr "Стан програмного інтерфейсу"
 
-#: index.html:2569
+#: index.html:2569 tablet7in.html:2606
 msgid "Checking connection..."
 msgstr "Перевірка з'єднання…"
 
-#: index.html:2576
+#: index.html:2576 tablet7in.html:2613
 msgid "Current Selection"
 msgstr "Поточне позначене"
 
-#: index.html:2579
+#: index.html:2579 tablet7in.html:2616
 msgid "Nothing selected yet"
 msgstr "Нічого ще не позначено"
 
-#: index.html:2586
+#: index.html:2586 tablet7in.html:2623
 msgid "Quick Help"
 msgstr "Швидка довідка"
 
-#: index.html:2588
+#: index.html:2588 tablet7in.html:2625
 msgid "How it works:"
 msgstr "Як це працює:"
 
-#: index.html:2590
+#: index.html:2590 tablet7in.html:2627
 msgid "Select an object type from panel 1 (e.g. Nebulae, Messier Catalogue)."
 msgstr ""
 "Виберіть тип об'єктів на панелі 1 (приклади: туманності, каталог Месьє)."
 
-#: index.html:2591
+#: index.html:2591 tablet7in.html:2628
 msgid "The objects of that type load automatically in panel 2."
 msgstr "Об'єкти цього типу буде автоматично завантажено на панель 2."
 
-#: index.html:2592
+#: index.html:2592 tablet7in.html:2629
 msgid ""
 "Either include ALL objects, or enable Multi-Select to pick specific ones."
 msgstr ""
 "Або включіть УСІ об’єкти, або увімкніть режим множинного вибору, щоб вибрати"
 " конкретні з них."
 
-#: index.html:2593
+#: index.html:2593 tablet7in.html:2630
 msgid "Adjust options in panel 3 (duration, FOV, labels...)."
 msgstr "Скоригуйте параметри на панелі 3 (тривалість, поле зору, мітки тощо)."
 
-#: index.html:2594
+#: index.html:2594 tablet7in.html:2631
 msgid "Click Generate Script — the result appears in the preview."
 msgstr ""
 "Натисніть «Створити скрипт» — результат з’явиться на панелі попереднього "
 "перегляду."
 
-#: index.html:2595
+#: index.html:2595 tablet7in.html:2632
 msgid "Use 'Send to Script Editor' to open it in the editor and run it."
 msgstr ""
 "Скористайтеся пунктом «Надіслати до редактора скриптів», щоб відкрити його в"
 " редакторі та запустити."
 
-#: index.html:2598
+#: index.html:2598 tablet7in.html:2635
 msgid "Tip:"
 msgstr "Підказка:"
 
-#: index.html:2599
+#: index.html:2599 tablet7in.html:2636
 msgid ""
 "The i18n checkbox controls whether names appear in your UI language or in "
 "English. This affects both the generated script content and the preview."
@@ -2577,170 +2568,176 @@ msgstr ""
 "англійською мовою. Це стосується як вмісту згенерованого скрипту, так і "
 "попереднього перегляду."
 
-#: index.html:2626 tablet7in.html:2449
+#: index.html:2626 tablet7in.html:2701
 msgid "Planet map pointer"
 msgstr "Вказівник на карті планети"
 
-#: index.html:2631
+#: index.html:2631 tablet7in.html:2706
 msgid "Reset zoom"
 msgstr "Відновити масштаб"
 
-#: index.html:2638 tablet7in.html:2453
+#: index.html:2638 tablet7in.html:2713
 msgid "Type to search location"
 msgstr "Введіть щось, щоб знайти місце"
 
-#: index.html:2640
+#: index.html:2640 tablet7in.html:2715
 msgid "Radius:"
 msgstr "Радіус:"
 
-#: index.html:2690
+#: index.html:2690 tablet7in.html:2765
 msgid "Place"
 msgstr "Розташування"
 
-#: index.html:2766 tablet7in.html:131
+#: index.html:2766 tablet7in.html:2836
 msgid "Scenery3d"
 msgstr "Scenery3d"
 
-#: index.html:2784 tablet7in.html:2482
+#: index.html:2784 tablet7in.html:2854
 msgid "Interaction"
 msgstr "Взаємодія"
 
-#: index.html:2785 tablet7in.html:2483
+#: index.html:2785 tablet7in.html:2855
 msgid "Current scene:"
 msgstr "Поточна сцена:"
 
-#: index.html:2789 tablet7in.html:2486
+#: index.html:2789 tablet7in.html:2859
 msgid "View controls"
 msgstr "Керування переглядом"
 
-#: index.html:2795 tablet7in.html:2492
+#: index.html:2795 tablet7in.html:2865
 msgid "Movement controls"
 msgstr "Керування рухом"
 
-#: index.html:2870 index.html:2875 tablet7in.html:2504
+#: index.html:2870 index.html:2875 tablet7in.html:2916 tablet7in.html:2921
 msgid "Torchlight"
 msgstr "Місцеве освітлення"
 
-#: index.html:2923
+#: index.html:2923 tablet7in.html:2969
 msgid "Position on screen"
 msgstr "Розташування на екрані"
 
-#: index.html:3083 tablet7in.html:2511
+#: index.html:3083 tablet7in.html:3129
 msgid "Scene selection"
 msgstr "Вибір сцени"
 
-#: index.html:3086 tablet7in.html:2515
+#: index.html:3086 tablet7in.html:3132
 msgid "Load selected scene"
 msgstr "Завантажити позначену сцену"
 
 #: index.html:3254 index.html:3293 index.html:3335 index.html:3381
-#: index.html:3420 index.html:3459
+#: index.html:3420 index.html:3459 tablet7in.html:3300 tablet7in.html:3339
+#: tablet7in.html:3381 tablet7in.html:3427 tablet7in.html:3466
+#: tablet7in.html:3505
 msgid "Enable this line"
 msgstr "Увімкнути цей рядок"
 
-#: index.html:3265 index.html:3304
+#: index.html:3265 index.html:3304 tablet7in.html:3311 tablet7in.html:3350
 msgid "Azimuth (degrees)"
 msgstr "Азимут (у градусах)"
 
 #: index.html:3271 index.html:3310 index.html:3356 index.html:3398
-#: index.html:3437 index.html:3476 index.html:4937
+#: index.html:3437 index.html:3476 index.html:4937 tablet7in.html:3317
+#: tablet7in.html:3356 tablet7in.html:3402 tablet7in.html:3444
+#: tablet7in.html:3483 tablet7in.html:3522 tablet7in.html:4984
 msgid "Label"
 msgstr "Мітка"
 
-#: index.html:3348 index.html:3392
+#: index.html:3348 index.html:3392 tablet7in.html:3394 tablet7in.html:3438
 msgid "Altitude (degrees)"
 msgstr "Висота (у градусах)"
 
-#: index.html:3357
+#: index.html:3357 tablet7in.html:3403
 msgid "Custom label"
 msgstr "Нетипова мітка"
 
-#: index.html:3431 index.html:3470
+#: index.html:3431 index.html:3470 tablet7in.html:3477 tablet7in.html:3516
 msgid "Declination (J2000 degrees)"
 msgstr "Схилення (у градусах J2000)"
 
 #: index.html:3609 index.html:3610 index.html:3611 index.html:3612
-#: index.html:3613 index.html:3614 tablet7in.html:658
+#: index.html:3613 index.html:3614 tablet7in.html:3655 tablet7in.html:3656
+#: tablet7in.html:3657 tablet7in.html:3658 tablet7in.html:3659
+#: tablet7in.html:3660
 msgid "Current Planet:"
 msgstr "Поточна планета:"
 
-#: index.html:3651 tablet7in.html:648
+#: index.html:3651 tablet7in.html:3697
 msgid "Line width:"
 msgstr "Товщина лінії:"
 
-#: index.html:4134
+#: index.html:4134 tablet7in.html:4180
 msgid "normal"
 msgstr "звичайні"
 
-#: index.html:4190 tablet7in.html:2526
+#: index.html:4190 tablet7in.html:4237
 msgid "Scan"
 msgstr "Сканувати"
 
-#: index.html:4197 tablet7in.html:2533
+#: index.html:4197 tablet7in.html:4244
 msgid "Controller Settings"
 msgstr "Параметри контролера"
 
-#: index.html:4200 tablet7in.html:2536
+#: index.html:4200 tablet7in.html:4247
 msgid "Active Device:"
 msgstr "Активний пристрій:"
 
-#: index.html:4208 tablet7in.html:2544
+#: index.html:4208 tablet7in.html:4255
 msgid "Device:"
 msgstr "Пристрій:"
 
-#: index.html:4216 tablet7in.html:2552
+#: index.html:4216 tablet7in.html:4263
 msgid "Vendor:"
 msgstr "Виробник:"
 
-#: index.html:4220 tablet7in.html:2556
+#: index.html:4220 tablet7in.html:4267
 msgid "Device ID:"
 msgstr "Ідентифікатор пристрою:"
 
-#: index.html:4224 tablet7in.html:2560
+#: index.html:4224 tablet7in.html:4271
 msgid "Buttons/Axes:"
 msgstr "Кнопки/Вісі:"
 
-#: index.html:4230 tablet7in.html:2566
+#: index.html:4230 tablet7in.html:4277
 msgid "Joystick Preview"
 msgstr "Попередній перегляд джойстика"
 
-#: index.html:4236 tablet7in.html:2572
+#: index.html:4236 tablet7in.html:4283
 msgid "Left Stick"
 msgstr "Лівий стік"
 
-#: index.html:4237 tablet7in.html:2573
+#: index.html:4237 tablet7in.html:4284
 msgid "View movement"
 msgstr "Пересування перегляду"
 
-#: index.html:4240 tablet7in.html:2576
+#: index.html:4240 tablet7in.html:4287
 msgid "Direction:"
 msgstr "Напрямок:"
 
-#: index.html:4246 tablet7in.html:2582
+#: index.html:4246 tablet7in.html:4293
 msgid "Invert X"
 msgstr "Інверсія X"
 
-#: index.html:4250 index.html:4269 tablet7in.html:2586 tablet7in.html:2605
+#: index.html:4250 index.html:4269 tablet7in.html:4297 tablet7in.html:4316
 msgid "Invert Y"
 msgstr "Інверсія Y"
 
-#: index.html:4259 tablet7in.html:2595
+#: index.html:4259 tablet7in.html:4306
 msgid "Right Stick"
 msgstr "Правий стік"
 
-#: index.html:4260 tablet7in.html:2596
+#: index.html:4260 tablet7in.html:4307
 msgid "Continuous zoom"
 msgstr "Неперервне масштабування"
 
-#: index.html:4263 tablet7in.html:2599
+#: index.html:4263 tablet7in.html:4310
 msgid "Current FOV:"
 msgstr "Поточне поле зору:"
 
-#: index.html:4278 tablet7in.html:2614
+#: index.html:4278 tablet7in.html:4325
 msgid "Joystick Calibration"
 msgstr "Калібрування джойстика"
 
-#: index.html:4286 tablet7in.html:2622
+#: index.html:4286 tablet7in.html:4333
 msgid ""
 "Move joysticks in circles to calibrate center position. Press any button to "
 "finish."
@@ -2748,47 +2745,47 @@ msgstr ""
 "Пересувайте стіки колами для калібрування центральної позиції. Натисніть "
 "будь-яку кнопку, щоб завершити."
 
-#: index.html:4295 tablet7in.html:2631
+#: index.html:4295 tablet7in.html:4342
 msgid "Test Vibration"
 msgstr "Тестування вібрації"
 
-#: index.html:4296 tablet7in.html:2632
+#: index.html:4296 tablet7in.html:4343
 msgid "Manual test (uses full intensity)"
 msgstr "Перевірка вручну (з використанням повної інтенсивності)"
 
-#: index.html:4301 tablet7in.html:2637
+#: index.html:4301 tablet7in.html:4348
 msgid "Vibration Feedback"
 msgstr "Вібраційна реакція"
 
-#: index.html:4302 tablet7in.html:2638
+#: index.html:4302 tablet7in.html:4349
 msgid "works in Chrome/Edge"
 msgstr "працює у Chrome/Edge"
 
-#: index.html:4308 tablet7in.html:2644
+#: index.html:4308 tablet7in.html:4355
 msgid "Vibration Intensity:"
 msgstr "Інтенсивність вібрації:"
 
-#: index.html:4317 tablet7in.html:2653
+#: index.html:4317 tablet7in.html:4364
 msgid "Sensitivity:"
 msgstr "Чутливість:"
 
-#: index.html:4326 tablet7in.html:2662
+#: index.html:4326 tablet7in.html:4373
 msgid "Deadzone:"
 msgstr "Мертва зона:"
 
-#: index.html:4335 tablet7in.html:2671
+#: index.html:4335 tablet7in.html:4382
 msgid "Zoom Speed:"
 msgstr "Швидкість масштабування:"
 
-#: index.html:4344 tablet7in.html:2680
+#: index.html:4344 tablet7in.html:4391
 msgid "Movement Speed:"
 msgstr "Швидкість пересування:"
 
-#: index.html:4354 tablet7in.html:2690
+#: index.html:4354 tablet7in.html:4401
 msgid "Button Customization"
 msgstr "Налаштовування кнопок"
 
-#: index.html:4361 tablet7in.html:2697
+#: index.html:4361 tablet7in.html:4408
 msgid ""
 "Each connected controller has its own independent profile. Select a device "
 "from 'Active Device' to customize."
@@ -2796,23 +2793,23 @@ msgstr ""
 "У кожного з'єднаного контролера буде власний незалежний профіль. Виберіть "
 "пристрій зі списку «Активний пристрій», щоб його налаштувати."
 
-#: index.html:4365 tablet7in.html:2701
+#: index.html:4365 tablet7in.html:4412
 msgid "Reset Mappings"
 msgstr "Скинути прив'язки"
 
-#: index.html:4366 tablet7in.html:2702
+#: index.html:4366 tablet7in.html:4413
 msgid "Save Mappings"
 msgstr "Зберегти прив'язки"
 
-#: index.html:4367 tablet7in.html:2703
+#: index.html:4367 tablet7in.html:4414
 msgid "Export Profile"
 msgstr "Експортувати профіль"
 
-#: index.html:4368 tablet7in.html:2704
+#: index.html:4368 tablet7in.html:4415
 msgid "Import Profile"
 msgstr "Імпортувати профіль"
 
-#: index.html:4371 tablet7in.html:2707
+#: index.html:4371 tablet7in.html:4418
 msgid ""
 "Profiles are saved per device and can be exported/imported for backup or "
 "sharing"
@@ -2820,11 +2817,11 @@ msgstr ""
 "Профілі зберігаються окремо для кожного з пристроїв; їх можна експортувати "
 "або імпортувати з метою резервного копіювання або поширення"
 
-#: index.html:4378 tablet7in.html:2714
+#: index.html:4378 tablet7in.html:4425
 msgid "Live Input Monitor"
 msgstr "Інтерактивний монітор введення"
 
-#: index.html:4379 tablet7in.html:2715
+#: index.html:4379 tablet7in.html:4426
 msgid ""
 "Real-time raw values from the browser's Gamepad API. Buttons show press "
 "state, Axes show visual meter. Use this panel to verify button and axis "
@@ -2835,34 +2832,34 @@ msgstr ""
 "індикатор. Скористайтеся цією панеллю для перевірки відповідності кнопок та "
 "осей."
 
-#: index.html:4385 tablet7in.html:2721
+#: index.html:4385 tablet7in.html:4432
 msgid "Buttons"
 msgstr "Кнопки"
 
-#: index.html:4387 index.html:4394 index.html:4402 tablet7in.html:2723
-#: tablet7in.html:2730 tablet7in.html:2738
+#: index.html:4387 index.html:4394 index.html:4402 tablet7in.html:4434
+#: tablet7in.html:4441 tablet7in.html:4449
 msgid "Waiting for controller input..."
 msgstr "Очікування введення з контролера…"
 
-#: index.html:4392 tablet7in.html:2728
+#: index.html:4392 tablet7in.html:4439
 msgid "Axes"
 msgstr "Осі"
 
-#: index.html:4400 tablet7in.html:2736
+#: index.html:4400 tablet7in.html:4447
 msgid "Device Information"
 msgstr "Дані щодо пристрою"
 
-#: index.html:4405 tablet7in.html:2741
+#: index.html:4405 tablet7in.html:4452
 msgid "Understanding Raw Values"
 msgstr "Опис необроблених значень"
 
-#: index.html:4406 tablet7in.html:2742
+#: index.html:4406 tablet7in.html:4453
 msgid "Buttons: Range 0.0 (not pressed) to 1.0 (green = fully pressed)."
 msgstr ""
 "Кнопки: діапазон від 0.0 (не натиснуто) до 1.0 (зелений = повністю "
 "натиснуто)."
 
-#: index.html:4407 tablet7in.html:2743
+#: index.html:4407 tablet7in.html:4454
 msgid ""
 "Axes: -1.0 to 1.0 with visual meter Center position is 0.0. Triggers (L2/R2)"
 " show gradual values."
@@ -2870,7 +2867,7 @@ msgstr ""
 "Осі: від -1.0 до 1.0 з центральною позицією візуального індикатора у 0.0. "
 "Для перемикачів (L2/R2) показано проміжні значення."
 
-#: index.html:4408 tablet7in.html:2744
+#: index.html:4408 tablet7in.html:4455
 msgid ""
 "Note: Different browsers may report the same physical button on different "
 "indices. Use this panel to identify the correct mapping for your setup."
@@ -2879,19 +2876,19 @@ msgstr ""
 "даними з різними індексами. Скористайтеся цією панеллю, щоб визначити "
 "правильну прив'язку для вашої конфігурації."
 
-#: index.html:4437 tablet7in.html:2773
+#: index.html:4437 tablet7in.html:4484
 msgid "No response from server"
 msgstr "Немає відповіді від сервера"
 
-#: index.html:4438 tablet7in.html:2774
+#: index.html:4438 tablet7in.html:4485
 msgid "No response from server for %1 seconds. Is Stellarium still running?"
 msgstr "Сервер не відповідає уже протягом %1 секунд. Stellarium ще працює?"
 
-#: index.html:4450
+#: index.html:4450 tablet7in.html:4497
 msgid "Constellation Controls"
 msgstr "Керування сузір'ями"
 
-#: index.html:4453
+#: index.html:4453 tablet7in.html:4500
 msgid ""
 "These controls filter, navigate, and select constellations. Settings are "
 "remembered while you work with the current culture."
@@ -2900,11 +2897,11 @@ msgstr ""
 "сузір’я. Параметри зберігаються, доки ви працюєте з поточною картиною "
 "зоряного неба."
 
-#: index.html:4456
+#: index.html:4456 tablet7in.html:4503
 msgid "1. Filter Constellations"
 msgstr "1. Фільтрування сузір'їв"
 
-#: index.html:4459
+#: index.html:4459 tablet7in.html:4506
 msgid ""
 "Shows only constellations currently above your horizon. When enabled, you "
 "will immediately see:"
@@ -2912,13 +2909,13 @@ msgstr ""
 "Буде показано лише ті сузір’я, що зараз перебувають над вашим горизонтом. "
 "Якщо цей пункт позначено, ви одразу побачите:"
 
-#: index.html:4462
+#: index.html:4462 tablet7in.html:4509
 msgid "A counter in the tab header showing 'visible / total' (e.g. 48 / 88)."
 msgstr ""
 "Лічильник у заголовку вкладки, який показуватиме значення «видимі / всього» "
 "(наприклад, 48 / 88)."
 
-#: index.html:4463
+#: index.html:4463 tablet7in.html:4510
 msgid ""
 "A snapshot below the controls showing the observer location, UTC time, and "
 "Julian Day at which the filter was applied."
@@ -2927,7 +2924,7 @@ msgstr ""
 "спостерігача, всесвітній час та юліанську дату, для якої було застосовано "
 "фільтр."
 
-#: index.html:4464
+#: index.html:4464 tablet7in.html:4511
 msgid ""
 "The counter and the snapshot are refreshed automatically on the selected "
 "interval, so they always match the sky you see now."
@@ -2936,10 +2933,12 @@ msgstr ""
 "тому вони завжди відповідають тому небу, яке ви бачите зараз."
 
 #: index.html:4467 index.html:4530 index.html:4572 index.html:4625
+#: tablet7in.html:4514 tablet7in.html:4577 tablet7in.html:4619
+#: tablet7in.html:4672
 msgid "Refresh visibility"
 msgstr "Освіжити видимість"
 
-#: index.html:4468
+#: index.html:4468 tablet7in.html:4515
 msgid ""
 "Controls how often the snapshot and the filtered list are updated: 60s, "
 "180s, 7min, or Manual. In Manual mode, click the Refresh button to fetch a "
@@ -2953,10 +2952,12 @@ msgstr ""
 "«Астеризми», «Місячні станції» та «Зірки»."
 
 #: index.html:4471 index.html:4534 index.html:4576 index.html:4629
+#: tablet7in.html:4518 tablet7in.html:4581 tablet7in.html:4623
+#: tablet7in.html:4676
 msgid "Show names as"
 msgstr "Показувати назви як"
 
-#: index.html:4472
+#: index.html:4472 tablet7in.html:4519
 msgid ""
 "Default uses the name from index.json. Translated uses the name in your "
 "Stellarium language. Changing this is instant after the first fetch."
@@ -2965,15 +2966,18 @@ msgstr ""
 "відповідає вибраній вами мові в Stellarium. Зміна набуває чинності миттєво "
 "після першого завантаження даних."
 
-#: index.html:4475 index.html:4538 index.html:4580
+#: index.html:4475 index.html:4538 index.html:4580 tablet7in.html:4522
+#: tablet7in.html:4585 tablet7in.html:4627
 msgid "2. Navigate"
 msgstr "2. Навігація"
 
 #: index.html:4477 index.html:4540 index.html:4582 index.html:4675
+#: tablet7in.html:4524 tablet7in.html:4587 tablet7in.html:4629
+#: tablet7in.html:4722
 msgid "Navigation FOV"
 msgstr "Поле зору навігації"
 
-#: index.html:4478
+#: index.html:4478 tablet7in.html:4525
 msgid ""
 "Zoom level applied when you click a constellation. Smaller values = more "
 "zoomed in. Useful for detailed views of small constellations."
@@ -2982,7 +2986,7 @@ msgstr ""
 "значення відповідають більшому наближенню. Корисно для детального перегляду "
 "невеликих сузір’їв."
 
-#: index.html:4482
+#: index.html:4482 tablet7in.html:4529
 msgid ""
 "Controls whether the constellation is isolated when you click it. When "
 "unchecked (default), the selected constellation is isolated: its own lines, "
@@ -2996,7 +3000,7 @@ msgstr ""
 " приховано. Поведінка системи під час подальшого вибору залежить від двох "
 "параметрів на панелі «Параметри», розташованій нижче:"
 
-#: index.html:4487
+#: index.html:4487 tablet7in.html:4534
 msgid ""
 "Each newly selected constellation is added to the isolated set. Previously "
 "isolated ones remain visible. This lets you build a custom group of "
@@ -3006,7 +3010,7 @@ msgstr ""
 "ізольовані сузір’я залишаються видимими. Це надає змогу сформувати на екрані"
 " власну групу сузір’їв."
 
-#: index.html:4491
+#: index.html:4491 tablet7in.html:4538
 msgid ""
 "Only the most recently selected constellation is isolated. Selecting another"
 " one automatically releases the previous, so isolation follows your current "
@@ -3016,7 +3020,7 @@ msgstr ""
 "автоматично скасовує ізоляцію попереднього, тож ізоляція завжди відповідає "
 "вашому поточному позначенню."
 
-#: index.html:4495
+#: index.html:4495 tablet7in.html:4542
 msgid ""
 "When 'Navigate without Isolation' is checked, clicking merely moves the view"
 " to the constellation without changing which constellations are isolated. "
@@ -3029,24 +3033,26 @@ msgstr ""
 " фіксований набір сузір’їв."
 
 #: index.html:4498 index.html:4544 index.html:4586 index.html:4654
+#: tablet7in.html:4545 tablet7in.html:4591 tablet7in.html:4633
+#: tablet7in.html:4701
 msgid "3. Multi-Select Workflow"
 msgstr "3. Робота з множинним позначенням"
 
-#: index.html:4500
+#: index.html:4500 tablet7in.html:4547
 msgid ""
 "Multi-Select lets you build a custom list of constellations for a tour:"
 msgstr ""
 "Мультипозначення надає вам змогу побудувати нетиповий список сузір'їв для "
 "туру:"
 
-#: index.html:4503 index.html:4901
+#: index.html:4503 index.html:4901 tablet7in.html:4550 tablet7in.html:4948
 msgid ""
 "(Optional) Enable 'Visible above horizon only' to narrow to tonight's sky."
 msgstr ""
 "(Необов'язкове) Позначте пункт «Лише видимі над горизонтом», щоб обмежити "
 "список лише тим, що є на вечірньому небі."
 
-#: index.html:4504 index.html:4902
+#: index.html:4504 index.html:4902 tablet7in.html:4551 tablet7in.html:4949
 msgid ""
 "Enable Multi-Select. Navigation is temporarily disabled and buttons become "
 "toggleable."
@@ -3054,7 +3060,7 @@ msgstr ""
 "Увімкніть мультипозначення. Навігацію буде тимчасово вимкнено, а кнопки "
 "можна буде перемикати."
 
-#: index.html:4505
+#: index.html:4505 tablet7in.html:4552
 msgid ""
 "Click constellations to add/remove them. The counter shows how many are "
 "selected."
@@ -3062,7 +3068,7 @@ msgstr ""
 "Натисніть потрібні сузір'я, щоб додати або вилучити їх. На лічильнику буде "
 "показано кількість позначених записів."
 
-#: index.html:4506
+#: index.html:4506 tablet7in.html:4553
 msgid ""
 "Click 'Generate Static Array Constellation Tour Script'. Only the selected "
 "constellations will be included, in the order they currently appear on "
@@ -3072,7 +3078,7 @@ msgstr ""
 "увійдуть лише позначені сузір’я — у тому порядку, в якому їх буде показано "
 "на екрані."
 
-#: index.html:4509
+#: index.html:4509 tablet7in.html:4556
 msgid ""
 "Note: the Dynamic variant of the tour script (the other Generate button) "
 "ignores Multi-Select and always includes every constellation. It is "
@@ -3083,7 +3089,7 @@ msgstr ""
 " режим мультипозначення, цей пункт буде автоматично вимкнено, щоб уникнути "
 "плутанини."
 
-#: index.html:4512
+#: index.html:4512 tablet7in.html:4559
 msgid ""
 "Example: Enable Multi-Select and click a handful of constellations. The "
 "generated script will contain exactly those, in the current sort order."
@@ -3092,11 +3098,11 @@ msgstr ""
 "сузір’їв. Створений скрипт міститиме саме їх — у поточному порядку "
 "сортування."
 
-#: index.html:4518
+#: index.html:4518 tablet7in.html:4565
 msgid "Asterism Controls"
 msgstr "Елементи керування астеризмами"
 
-#: index.html:4521
+#: index.html:4521 tablet7in.html:4568
 msgid ""
 "These controls filter and navigate asterisms — informal star patterns within"
 " constellations (e.g. the Big Dipper, the Teapot)."
@@ -3105,11 +3111,11 @@ msgstr ""
 "астеризми — неофіційні візерунки зірок у сузір'ях (приклади: Великий Ківш, "
 "Чайник)."
 
-#: index.html:4524
+#: index.html:4524 tablet7in.html:4571
 msgid "1. Filter Asterisms"
 msgstr "1. Фільтрування астеризмів"
 
-#: index.html:4527
+#: index.html:4527 tablet7in.html:4574
 msgid ""
 "Shows only asterisms currently above your horizon. On first activation the "
 "list is fetched from Stellarium (may take a moment for large cultures). The "
@@ -3122,7 +3128,8 @@ msgstr ""
 "місце перебування та час, які розташовано під елементами керування, "
 "оновлюються автоматично із заданим інтервалом оновлення."
 
-#: index.html:4531 index.html:4573 index.html:4626
+#: index.html:4531 index.html:4573 index.html:4626 tablet7in.html:4578
+#: tablet7in.html:4620 tablet7in.html:4673
 msgid ""
 "60s / 180s / 7min / Manual. In Manual mode, click the Refresh button to "
 "fetch a new snapshot. The interval is shared across all four tabs."
@@ -3131,13 +3138,13 @@ msgstr ""
 "щоб отримати новий знімок. Цей інтервал застосовується до всіх чотирьох "
 "вкладок."
 
-#: index.html:4535 index.html:4577
+#: index.html:4535 index.html:4577 tablet7in.html:4582 tablet7in.html:4624
 msgid ""
 "Default (from index.json) or Translated (from your Stellarium language)."
 msgstr ""
 "Типова (з index.json) або перекладена (з вашої мови інтерфейсу Stellarium)."
 
-#: index.html:4541
+#: index.html:4541 tablet7in.html:4588
 msgid ""
 "Zoom level applied when you click an asterism. Asterisms are usually smaller"
 " than constellations, so a smaller FOV may give a better view."
@@ -3146,23 +3153,23 @@ msgstr ""
 " Астеризми зазвичай менші за сузір’я, тому менше поле зору може забезпечити "
 "кращий перегляд."
 
-#: index.html:4546
+#: index.html:4546 tablet7in.html:4593
 msgid "Multi-Select builds a custom list of asterisms for a tour:"
 msgstr "Мультипозначення будує нетиповий список для туру:"
 
-#: index.html:4549 index.html:4591
+#: index.html:4549 index.html:4591 tablet7in.html:4596 tablet7in.html:4638
 msgid "(Optional) Filter by visibility to see only what is up tonight."
 msgstr ""
 "(Необов’язково) Відфільтруйте за видимістю, щоб побачити лише те, що "
 "доступне для спостереження сьогодні ввечері."
 
-#: index.html:4550
+#: index.html:4550 tablet7in.html:4597
 msgid "Enable Multi-Select. The counter shows how many you have picked."
 msgstr ""
 "Увімкніть мультипозначення. Лічильник показуватиме кількість позначених вами"
 " об'єктів."
 
-#: index.html:4551
+#: index.html:4551 tablet7in.html:4598
 msgid ""
 "Click 'Generate Asterisms Tour Script'. Only the selected asterisms will be "
 "included, in the current display order."
@@ -3170,7 +3177,7 @@ msgstr ""
 "Натисніть «Створити сценарій туру астеризмами». До нього увійдуть лише "
 "позначені астеризми — у порядку поточного показу."
 
-#: index.html:4554
+#: index.html:4554 tablet7in.html:4601
 msgid ""
 "Example: Select only the asterisms of one season (e.g. the Summer Triangle, "
 "the Teapot) for a themed tour."
@@ -3178,11 +3185,11 @@ msgstr ""
 "Приклад: для тематичного туру позначте лише ті астеризми, що належать до "
 "однієї пори року (наприклад, «Літній Трикутник», «Чайник»)."
 
-#: index.html:4560
+#: index.html:4560 tablet7in.html:4607
 msgid "Lunar Mansion Controls"
 msgstr "Керування місячними станціями"
 
-#: index.html:4563
+#: index.html:4563 tablet7in.html:4610
 msgid ""
 "These controls filter and navigate lunar mansions — divisions of the Moon's "
 "path across the sky, used in many cultures (Arabic, Chinese, Indian)."
@@ -3191,11 +3198,11 @@ msgstr ""
 "станції — частини шляху Місяця по небу, які використовуються в багатьох "
 "культурах (арабській, китайській, індійській)."
 
-#: index.html:4566
+#: index.html:4566 tablet7in.html:4613
 msgid "1. Filter Mansions"
 msgstr "1. Фільтрування станцій"
 
-#: index.html:4569
+#: index.html:4569 tablet7in.html:4616
 msgid ""
 "Shows only mansions currently above your horizon. The counter and the "
 "location/time snapshot below the controls are refreshed automatically on the"
@@ -3206,7 +3213,7 @@ msgstr ""
 "під елементами керування, оновлюються автоматично із заданим інтервалом "
 "оновлення."
 
-#: index.html:4583
+#: index.html:4583 tablet7in.html:4630
 msgid ""
 "Zoom level applied when you click a mansion. Mansions are often large, so a "
 "wider FOV may show the full station."
@@ -3215,16 +3222,16 @@ msgstr ""
 "Станції часто бувають великими, тому ширший кут огляду дозволяє побачити всю"
 " станцію цілком."
 
-#: index.html:4588
+#: index.html:4588 tablet7in.html:4635
 msgid "Multi-Select allows focusing on specific stations of the Moon:"
 msgstr "Мультипозначення надає змогу фокусуватися на певних станція Місяця:"
 
-#: index.html:4592
+#: index.html:4592 tablet7in.html:4639
 msgid "Enable Multi-Select. Click mansions to select."
 msgstr ""
 "Увімкніть мультипозначення. Натискайте на пунктах станцій, щоб позначити їх."
 
-#: index.html:4593
+#: index.html:4593 tablet7in.html:4640
 msgid ""
 "Click 'Generate Lunar Mansions Tour Script'. Only the selected mansions will"
 " be included, in the current display order."
@@ -3232,7 +3239,7 @@ msgstr ""
 "Натисніть «Створити сценарій туру місячними станціями». До нього увійдуть "
 "лише позначені станції — у порядку поточного показу."
 
-#: index.html:4596
+#: index.html:4596 tablet7in.html:4643
 msgid ""
 "Example: Tour only the mansions of one season, or the mansions along the "
 "Moon's path for a specific month."
@@ -3240,11 +3247,11 @@ msgstr ""
 "Приклад: Огляд лише тих станцій, які належать до однієї пори року, або ж "
 "станцій, розташованих вздовж шляху Місяця протягом конкретного місяця."
 
-#: index.html:4602
+#: index.html:4602 tablet7in.html:4649
 msgid "Star Controls"
 msgstr "Елементи керування зірками"
 
-#: index.html:4605
+#: index.html:4605 tablet7in.html:4652
 msgid ""
 "These controls filter, sort, and group stars. Combined with Multi-Select, "
 "they let you build precise star lists for custom tours."
@@ -3253,11 +3260,11 @@ msgstr ""
 "зірки. У поєднанні з можливістю мультипозначення вони дають змогу створювати"
 " точні списки зірок для індивідуальних турів."
 
-#: index.html:4608
+#: index.html:4608 tablet7in.html:4655
 msgid "1. Filter Stars"
 msgstr "1. Фільтрування зірок"
 
-#: index.html:4611
+#: index.html:4611 tablet7in.html:4658
 msgid ""
 "Shows only stars and celestial objects currently above your horizon. On "
 "first activation, data is fetched for every named object in the culture (may"
@@ -3270,23 +3277,23 @@ msgstr ""
 "культур, таких як «Сучасна», з приблизно 660 записами). Після кешування "
 "наступні перемикання миттєві."
 
-#: index.html:4614
+#: index.html:4614 tablet7in.html:4661
 msgid "While the filter is active, a snapshot below the controls displays:"
 msgstr "Доки фільтр активний, під елементами керування буде показано знімок:"
 
-#: index.html:4617
+#: index.html:4617 tablet7in.html:4664
 msgid "The observer location (name, latitude, longitude)."
 msgstr "Місце перебування спостерігача (назва, широта, довгота)."
 
-#: index.html:4618
+#: index.html:4618 tablet7in.html:4665
 msgid "The UTC time and the Julian Day of the current snapshot."
 msgstr "Всесвітній час і юліанський день поточного знімка."
 
-#: index.html:4619
+#: index.html:4619 tablet7in.html:4666
 msgid "The 'visible / total' counter (e.g. 408 / 660)."
 msgstr "Лічильник «Видимих / Загалом» (приклад: 408 / 660)."
 
-#: index.html:4622
+#: index.html:4622 tablet7in.html:4669
 msgid ""
 "These values are refreshed automatically on the selected interval, so the "
 "numbers and the snapshot always refer to the SAME moment."
@@ -3294,11 +3301,11 @@ msgstr ""
 "Ці значення оновлюються автоматично з вибраним інтервалом, тому цифри і "
 "знімок даних завжди стосуються ОДНОГО Й ТОГО САМОГО моменту."
 
-#: index.html:4632
+#: index.html:4632 tablet7in.html:4679
 msgid "Primary name from index.json."
 msgstr "Основна назва з index.json."
 
-#: index.html:4633
+#: index.html:4633 tablet7in.html:4680
 msgid ""
 "Cultural name from the API when available. Example: 'Matariki' instead of "
 "'HIP 25728'."
@@ -3306,7 +3313,7 @@ msgstr ""
 "Назва у картині з програмного інтерфейсу, якщо доступна. Приклад: «Матарікі»"
 " замість «HIP 25728»."
 
-#: index.html:4634
+#: index.html:4634 tablet7in.html:4681
 msgid ""
 "Name translated into your Stellarium language. Example: 'الدبران' for "
 "Aldebaran in Arabic."
@@ -3314,19 +3321,19 @@ msgstr ""
 "Перекладена назва мовою інтерфейсу Stellarium. Приклад: 'الدبران' для "
 "Альдебарана арабською."
 
-#: index.html:4637
+#: index.html:4637 tablet7in.html:4684
 msgid "2. Sort and Group"
 msgstr "2. Упорядкування і групування"
 
-#: index.html:4639 index.html:4888
+#: index.html:4639 index.html:4888 tablet7in.html:4686 tablet7in.html:4935
 msgid "Sort by"
 msgstr "Критерій упорядковування"
 
-#: index.html:4642
+#: index.html:4642 tablet7in.html:4689
 msgid "Alphabetical order."
 msgstr "За абеткою."
 
-#: index.html:4643
+#: index.html:4643 tablet7in.html:4690
 msgid ""
 "Groups stars by their parent IAU constellation. Useful for building tours of"
 " specific constellations."
@@ -3334,23 +3341,23 @@ msgstr ""
 "Групує зорі за сузір’ями (за класифікацією МАС), до яких вони належать. "
 "Корисно для створення турів певними сузір’ями."
 
-#: index.html:4644
+#: index.html:4644 tablet7in.html:4691
 msgid "Sorts by brightness. Ascending = brightest first."
 msgstr "Упорядковує за яскравістю. За зростанням = найяскравіші першими."
 
-#: index.html:4645 tablet7in.html:995
+#: index.html:4645 tablet7in.html:4692
 msgid "Object Type"
 msgstr "Тип об'єкта"
 
-#: index.html:4645
+#: index.html:4645 tablet7in.html:4692
 msgid "Groups by type: double stars, variable stars, planets, etc."
 msgstr "Групування за типом: подвійні зірки, змінні зірки, планети тощо."
 
-#: index.html:4648 index.html:4892
+#: index.html:4648 index.html:4892 tablet7in.html:4695 tablet7in.html:4939
 msgid "Order"
 msgstr "Порядок"
 
-#: index.html:4648
+#: index.html:4648 tablet7in.html:4695
 msgid ""
 "Ascending or Descending. Click Apply to re-render the list with the new "
 "sort. The current sort order is what Multi-Select uses when generating a "
@@ -3361,11 +3368,11 @@ msgstr ""
 "використовується можливістю мультипозначення під час створення сценарію "
 "туру, тому сценарій точно відповідатиме тому, що ви бачите на екрані."
 
-#: index.html:4651
+#: index.html:4651 tablet7in.html:4698
 msgid "Star Type"
 msgstr "Тип зірки"
 
-#: index.html:4651
+#: index.html:4651 tablet7in.html:4698
 msgid ""
 "Filters by category: Regular stars, Double stars, or Variable stars (any "
 "variability type)."
@@ -3373,24 +3380,24 @@ msgstr ""
 "Фільтрування за категорією: звичайні зірки, подвійні зірки або змінні зірки "
 "(будь-який тип змінності)."
 
-#: index.html:4656
+#: index.html:4656 tablet7in.html:4703
 msgid "Combine filters + sorting + Multi-Select for precise star tours:"
 msgstr ""
 "Поєднайте фільтри, упорядкування, мультипозначення для точних турів зірками:"
 
-#: index.html:4659
+#: index.html:4659 tablet7in.html:4706
 msgid "Filter: enable 'Visible above horizon only' to limit to tonight's sky."
 msgstr ""
 "Фільтр: увімкніть пункт «Лише видимі над горизонтом», щоб обмежити показ "
 "об’єктами, доступними на нічному небі сьогодні."
 
-#: index.html:4660
+#: index.html:4660 tablet7in.html:4707
 msgid "Sort: choose a criterion (e.g. Magnitude ascending) and click Apply."
 msgstr ""
 "Упорядкування: виберіть критерій (наприклад, «Величина — за зростанням») і "
 "натисніть «Застосувати»."
 
-#: index.html:4661
+#: index.html:4661 tablet7in.html:4708
 msgid ""
 "Enable Multi-Select. Group headers (when sorting by Constellation or Type) "
 "show a 'Select All' button for the whole group."
@@ -3398,13 +3405,13 @@ msgstr ""
 "Увімкніть мультипозначення. У заголовках груп (за умови сортування за "
 "сузір’ям або типом) буде показано кнопку «Позначити все» для всієї групи."
 
-#: index.html:4662
+#: index.html:4662 tablet7in.html:4709
 msgid "Click individual stars, or 'Select All' to pick an entire group."
 msgstr ""
 "Натисніть пункти окремих зірок або натисніть кнопку «Позначити все», щоб "
 "позначити всю групу."
 
-#: index.html:4663
+#: index.html:4663 tablet7in.html:4710
 msgid ""
 "Click 'Generate Stars Tour Script'. The script contains exactly the selected"
 " stars, in the CURRENT on-screen order."
@@ -3412,7 +3419,7 @@ msgstr ""
 "Натисніть «Створити сценарій туру зірками». Сценарій містить саме ті зірки, "
 "які ви позначили, у тому порядку, в якому їх зараз показано на екрані."
 
-#: index.html:4666
+#: index.html:4666 tablet7in.html:4713
 msgid ""
 "Example 1: Sort by Constellation, find the 'Ori' group, click 'Select All' —"
 " the tour will cover all named stars in Orion."
@@ -3420,7 +3427,7 @@ msgstr ""
 "Приклад 1: Упорядкування за сузір’ями, знайдіть групу «Ori», натисніть "
 "«Позначити все» — тур охопить усі зірки з назвами у сузір’ї Оріона."
 
-#: index.html:4668
+#: index.html:4668 tablet7in.html:4715
 msgid ""
 "Example 2: Sort by Magnitude ascending, select the first 20 — the tour will "
 "cover the brightest named objects."
@@ -3428,7 +3435,7 @@ msgstr ""
 "Приклад 2: Упорядкування за яскравістю (за зростанням), позначення перших 20"
 " об’єктів — тур охопить найяскравіші об’єкти, які мають власні назви."
 
-#: index.html:4670
+#: index.html:4670 tablet7in.html:4717
 msgid ""
 "Example 3: Filter by visibility + Sort by magnitude — the tour covers "
 "tonight's brightest named objects, in brightness order."
@@ -3437,11 +3444,11 @@ msgstr ""
 "тур охоплює найяскравіші об’єкти, які мають власні назви, видимі сьогодні "
 "ввечері; вони розташовані у порядку зменшення яскравості."
 
-#: index.html:4673
+#: index.html:4673 tablet7in.html:4720
 msgid "4. Navigate"
 msgstr "4. Навігація"
 
-#: index.html:4676
+#: index.html:4676 tablet7in.html:4723
 msgid ""
 "Zoom level applied when you click a star. Smaller values are better for "
 "close-up views of individual stars."
@@ -3449,11 +3456,11 @@ msgstr ""
 "Рівень масштабування, що застосовується при клацанні на зірці. Менші "
 "значення краще пасують докладному перегляду окремих зірок."
 
-#: index.html:4679
+#: index.html:4679 tablet7in.html:4726
 msgid "5. Generated Script Metadata"
 msgstr "5. Метадані створеного скрипту"
 
-#: index.html:4681
+#: index.html:4681 tablet7in.html:4728
 msgid ""
 "When the visibility filter is active, the generated tour script includes "
 "extra documentation to make it self-explanatory:"
@@ -3461,7 +3468,7 @@ msgstr ""
 "Якщо активний фільтр видимості, створений скрипт туру міститиме додаткову "
 "документацію, завдяки якій він стане зрозумілим сам по собі:"
 
-#: index.html:4684
+#: index.html:4684 tablet7in.html:4731
 msgid ""
 "A 'VISIBILITY FILTER ACTIVE' section listing the number of objects included "
 "(e.g. 408 / 660)."
@@ -3469,7 +3476,7 @@ msgstr ""
 "Розділ «АКТИВОВАНИЙ ФІЛЬТР ВИДИМОСТІ», у якому вказано кількість включених "
 "об'єктів (наприклад, 408 / 660)."
 
-#: index.html:4685
+#: index.html:4685 tablet7in.html:4732
 msgid ""
 "The observer location (name, latitude, longitude, planet) at generation "
 "time."
@@ -3477,11 +3484,11 @@ msgstr ""
 "Місце перебування спостерігача (назва, широта, довгота, планета) на час "
 "створення."
 
-#: index.html:4686
+#: index.html:4686 tablet7in.html:4733
 msgid "The UTC time and Julian Day of the snapshot."
 msgstr "Всесвітній час і юліанський день знімка."
 
-#: index.html:4687
+#: index.html:4687 tablet7in.html:4734
 msgid ""
 "An optional 'LOCKED OBSERVER POSITION AND TIME' block that pins the script "
 "to that exact location and moment. This guarantees the same sky is "
@@ -3493,7 +3500,7 @@ msgstr ""
 "вигляду неба, якщо скрипт буде запущено пізніше або в іншому місці. Цей блок"
 " можна вимкнути, закоментувавши два виклики «core.set…»."
 
-#: index.html:4688
+#: index.html:4688 tablet7in.html:4735
 msgid ""
 "An optional 'SAVE / RESTORE ORIGINAL POSITION' pair of commented blocks "
 "that, if uncommented, return Stellarium to your original location and time "
@@ -3503,7 +3510,7 @@ msgstr ""
 "ПОЗИЦІЮ»; якщо прибрати з них коментарі, то після завершення туру Stellarium"
 " повернеться до вашого початкового місця та часу."
 
-#: index.html:4691
+#: index.html:4691 tablet7in.html:4738
 msgid ""
 "If you intend to share the script or run it on another computer, keep the "
 "locking block enabled. If you prefer the script to use whatever location and"
@@ -3514,7 +3521,7 @@ msgstr ""
 "скрипт використовував поточні на той момент місце та час, закоментуйте цей "
 "блок."
 
-#: index.html:4700
+#: index.html:4700 tablet7in.html:4747
 msgid ""
 "Generate a Stellarium script that tours through constellations. Two variants"
 " are available."
@@ -3522,15 +3529,15 @@ msgstr ""
 "Створіть скрипт для Stellarium, який виконує тур сузір’ями. Доступні два "
 "варіанти."
 
-#: index.html:4703
+#: index.html:4703 tablet7in.html:4750
 msgid "Dynamic vs Static"
 msgstr "Динамічний і статичний"
 
-#: index.html:4706
+#: index.html:4706 tablet7in.html:4753
 msgid "Dynamic"
 msgstr "Динамічний"
 
-#: index.html:4707
+#: index.html:4707 tablet7in.html:4754
 msgid ""
 "Uses ConstellationMgr.getConstellationsEnglishNames() at runtime. Works with"
 " any culture, is portable, and always reflects the current sky culture."
@@ -3539,7 +3546,7 @@ msgstr ""
 "ConstellationMgr.getConstellationsEnglishNames(). Працює з будь-якою "
 "картиною неба, є портативним і завжди показує поточну картину зоряного неба."
 
-#: index.html:4709
+#: index.html:4709 tablet7in.html:4756
 msgid ""
 "Note: This variant always includes ALL constellations of the current "
 "culture. It ignores Multi-Select."
@@ -3547,11 +3554,11 @@ msgstr ""
 "Зауваження: Цей варіант завжди включає ВСІ сузір’я поточної картини. Він "
 "ігнорує можливість мультипозначення."
 
-#: index.html:4712
+#: index.html:4712 tablet7in.html:4759
 msgid "Static"
 msgstr "Статичний"
 
-#: index.html:4713
+#: index.html:4713 tablet7in.html:4760
 msgid ""
 "Embeds the constellation names as an array. Self-contained, useful for "
 "sharing or for large cultures where dynamic lookup is slow."
@@ -3560,7 +3567,7 @@ msgstr ""
 "зручний для обміну між користувачами або для масштабних картин, де "
 "динамічний пошук працює повільно."
 
-#: index.html:4715
+#: index.html:4715 tablet7in.html:4762
 msgid ""
 "Note: This variant respects Multi-Select. If Multi-Select is active, only "
 "the selected constellations are included, in the current display order."
@@ -3569,7 +3576,7 @@ msgstr ""
 "мультипозначення, до переліку включаються лише позначені сузір’я — у "
 "поточному порядку їх показу."
 
-#: index.html:4721
+#: index.html:4721 tablet7in.html:4768
 msgid ""
 "When Multi-Select is active in the Constellations tab, the Dynamic button is"
 " disabled to avoid confusion — because the dynamic script would ignore your "
@@ -3583,10 +3590,12 @@ msgstr ""
 "скористайтеся варіантом «Статичний масив»."
 
 #: index.html:4724 index.html:4771 index.html:4800 index.html:4849
+#: tablet7in.html:4771 tablet7in.html:4818 tablet7in.html:4847
+#: tablet7in.html:4896
 msgid "Save State"
 msgstr "Зберегти стан"
 
-#: index.html:4726
+#: index.html:4726 tablet7in.html:4773
 msgid ""
 "'Use save_state.inc' changes HOW the script saves and restores your "
 "Stellarium display state (which constellations are shown, which grids are "
@@ -3596,11 +3605,11 @@ msgstr ""
 "відновлює ваш стан показу Stellarium (які сузір’я показано, які сітки "
 "увімкнено, напрямок перегляду тощо)."
 
-#: index.html:4730
+#: index.html:4730 tablet7in.html:4777
 msgid "Checked"
 msgstr "Позначено"
 
-#: index.html:4731
+#: index.html:4731 tablet7in.html:4778
 msgid ""
 "The script includes the standard Stellarium file 'save_state.inc' and calls "
 "its saveState() / restoreState() helpers. This preserves a much larger set "
@@ -3616,11 +3625,11 @@ msgstr ""
 "Скористайтеся цим, якщо ви плануєте поділитися сценарієм або запустити його "
 "на іншій машині, де ви не можете передбачити початковий стан."
 
-#: index.html:4734
+#: index.html:4734 tablet7in.html:4781
 msgid "Unchecked"
 msgstr "Не позначено"
 
-#: index.html:4735
+#: index.html:4735 tablet7in.html:4782
 msgid ""
 "The script saves and restores only the options relevant to constellation "
 "lines, labels, boundaries, hulls, and artwork. It is self-contained (no "
@@ -3634,7 +3643,7 @@ msgstr ""
 "якщо ви запускаєте сценарій на власному комп’ютері та віддаєте перевагу "
 "мінімальним побічним ефектам."
 
-#: index.html:4739
+#: index.html:4739 tablet7in.html:4786
 msgid ""
 "Note: 'save_state.inc' must be available in your Stellarium scripts folder. "
 "It ships with Stellarium, so this is normally not a problem."
@@ -3642,11 +3651,12 @@ msgstr ""
 "Зауваження: «save_state.inc» має бути доступним у вашій теці зі сценаріями "
 "Stellarium. Він постачається зі Stellarium, тому зазвичай це не проблема."
 
-#: index.html:4742 index.html:4776 index.html:4805
+#: index.html:4742 index.html:4776 index.html:4805 tablet7in.html:4789
+#: tablet7in.html:4823 tablet7in.html:4852
 msgid "Additional Options"
 msgstr "Додаткові параметри"
 
-#: index.html:4744
+#: index.html:4744 tablet7in.html:4791
 msgid ""
 "Duration, FOV, line thickness, colors, artwork intensity, and fade effects "
 "are all customizable below. Changes are reflected in the generated script."
@@ -3655,11 +3665,11 @@ msgstr ""
 "інтенсивність графіки та ефекти згасання. Зміни буде показано у створеному "
 "сценарії. "
 
-#: index.html:4747
+#: index.html:4747 tablet7in.html:4794
 msgid "Visibility Filter Interaction"
 msgstr "Взаємодія із фільтром видимості"
 
-#: index.html:4749
+#: index.html:4749 tablet7in.html:4796
 msgid ""
 "If the 'Visible above horizon only' filter is active when you generate the "
 "script, the script locks the observer location and time to the current "
@@ -3672,7 +3682,7 @@ msgstr ""
 " елементів керування», щоб отримати докладніші відомості, і «Довідку щодо "
 "створення туру зірками», щоб ознайомитися із повним описом метаданих."
 
-#: index.html:4758
+#: index.html:4758 tablet7in.html:4805
 msgid ""
 "Generate a Stellarium script that tours through asterisms selected from the "
 "current culture."
@@ -3680,7 +3690,7 @@ msgstr ""
 "Створити сценарій Stellarium з туром астеризмами, які позначено у поточній "
 "картині зоряного неба."
 
-#: index.html:4763
+#: index.html:4763 tablet7in.html:4810
 msgid ""
 "Some asterisms include 'ray helpers' — auxiliary lines that radiate outward "
 "to indicate extent. The generated script can toggle these on or off."
@@ -3689,7 +3699,7 @@ msgstr ""
 "розходяться назовні, щоб вказати протяжність. Створений сценарій може "
 "вмикати або вимикати їх."
 
-#: index.html:4768
+#: index.html:4768 tablet7in.html:4815
 msgid ""
 "If Multi-Select is active, only selected asterisms are included. Otherwise "
 "all asterisms of the culture are used."
@@ -3698,7 +3708,7 @@ msgstr ""
 "астеризми. Якщо режим неактивний, буде використано усі астеризми картини "
 "зоряного неба."
 
-#: index.html:4773 index.html:4802
+#: index.html:4773 index.html:4802 tablet7in.html:4820 tablet7in.html:4849
 msgid ""
 "'Use save_state.inc' uses Stellarium's standard include file to save and "
 "restore a broader set of display options (grids, nebulae, landscape, "
@@ -3713,7 +3723,7 @@ msgstr ""
 "пов’язаними із астеризмами. Перегляньте довідку щодо засобу створення турів "
 "сузір'ями, щоб ознайомитися із повним порівнянням."
 
-#: index.html:4778
+#: index.html:4778 tablet7in.html:4825
 msgid ""
 "Duration, zoom FOV, colors, line thickness, and fade effects can be "
 "customized below."
@@ -3721,7 +3731,7 @@ msgstr ""
 "Нижче можна налаштувати тривалість, кут огляду масштабування, кольори, "
 "товщину ліній та ефекти згасання."
 
-#: index.html:4787
+#: index.html:4787 tablet7in.html:4834
 msgid ""
 "Generate a Stellarium script that tours through lunar mansions (stations) of"
 " the current culture."
@@ -3729,7 +3739,7 @@ msgstr ""
 "Створити сценарій Stellarium з туром місячними станціями (стоянками) у "
 "поточній картині зоряного неба."
 
-#: index.html:4792
+#: index.html:4792 tablet7in.html:4839
 msgid ""
 "Lunar mansions are divisions of the Moon's path across the sky. Different "
 "cultures use different systems: Arabic (28 mansions), Chinese (28 Xiu), "
@@ -3739,7 +3749,7 @@ msgstr ""
 "використовують різні системи: арабська (28 станцій), китайська (28 сю), "
 "індійська (28 накшатр)."
 
-#: index.html:4797
+#: index.html:4797 tablet7in.html:4844
 msgid ""
 "If Multi-Select is active, only selected mansions are included. Otherwise "
 "all mansions of the culture are used."
@@ -3747,7 +3757,7 @@ msgstr ""
 "Якщо активний режим мультипозначення, буде включено лише позначені станції. "
 "Якщо режим неактивний, буде використано усі станції картини зоряного неба."
 
-#: index.html:4807
+#: index.html:4807 tablet7in.html:4854
 msgid ""
 "Duration, zoom FOV, lines color, screen labels, and fade effects can be "
 "customized below."
@@ -3755,7 +3765,7 @@ msgstr ""
 "Тривалість, поле зору при масштабуванні, колір ліній, написи на екрані та "
 "ефекти поступової появи чи зникнення можна налаштувати нижче."
 
-#: index.html:4816
+#: index.html:4816 tablet7in.html:4863
 msgid ""
 "Generate a Stellarium script that tours through selected stars and celestial"
 " objects from the current culture."
@@ -3763,11 +3773,11 @@ msgstr ""
 "Створити сценарій Stellarium з туром зірками і небесними об'єктами, які "
 "позначено у поточній картині зоряного неба."
 
-#: index.html:4819
+#: index.html:4819 tablet7in.html:4866
 msgid "Object Types"
 msgstr "Типи об'єктів"
 
-#: index.html:4821
+#: index.html:4821 tablet7in.html:4868
 msgid ""
 "The generated script can include: stars (HIP), double stars, variable stars,"
 " planets, and deep-sky objects (M, NGC, etc.) — whatever the current culture"
@@ -3777,11 +3787,11 @@ msgstr ""
 "планети та віддалені об'єкти (M, NGC тощо) — усе те, що визначає поточна "
 "картина неба."
 
-#: index.html:4824
+#: index.html:4824 tablet7in.html:4871
 msgid "Visibility-Filtered Scripts"
 msgstr "Сценарії із фільтруванням за видимістю"
 
-#: index.html:4826
+#: index.html:4826 tablet7in.html:4873
 msgid ""
 "When the 'Visible above horizon only' filter is active, the generated script"
 " includes:"
@@ -3789,17 +3799,17 @@ msgstr ""
 "Якщо активним є фільтр «Лише видимі над горизонтом», до створеного сценарію "
 "буде включено:"
 
-#: index.html:4829
+#: index.html:4829 tablet7in.html:4876
 msgid "A header section listing 'Objects included: N / M'."
 msgstr "Розділ заголовка зі списком «Включені об'єкти: N / M»."
 
-#: index.html:4830
+#: index.html:4830 tablet7in.html:4877
 msgid "The observer location, UTC time, and Julian Day at generation time."
 msgstr ""
 "Місце перебування спостерігача, всесвітній час і юліанський день на час "
 "створення."
 
-#: index.html:4831
+#: index.html:4831 tablet7in.html:4878
 msgid ""
 "A 'LOCKED OBSERVER POSITION AND TIME' block that pins the script to that "
 "snapshot."
@@ -3807,7 +3817,7 @@ msgstr ""
 "Блок «ФІКСОВАНА ПОЗИЦІЯ СПОСТЕРІГАЧА І ЧАС», який прив’язує сценарії до "
 "цього знімка."
 
-#: index.html:4832
+#: index.html:4832 tablet7in.html:4879
 msgid ""
 "Optional commented blocks to save and restore your original location and "
 "time."
@@ -3815,7 +3825,7 @@ msgstr ""
 "Додаткові закоментовані блоки для збереження та відновлення вашого "
 "початкового місця перебування і часу."
 
-#: index.html:4835
+#: index.html:4835 tablet7in.html:4882
 msgid ""
 "This makes the script reproducible: running it later or on another computer "
 "produces the same sky. See 'Star Controls Help' section 5 for details."
@@ -3824,38 +3834,38 @@ msgstr ""
 "комп’ютері дає той самий вигляд неба. Докладнішу інформацію див. у розділі 5"
 " довідки з елементів керування зірками."
 
-#: index.html:4838
+#: index.html:4838 tablet7in.html:4885
 msgid "Multi-Select Integration"
 msgstr "Інтеграція мультипозначення"
 
-#: index.html:4840
+#: index.html:4840 tablet7in.html:4887
 msgid "Combine Multi-Select with filters and sorting for precise control:"
 msgstr ""
 "Поєднуйте мультипозначення з фільтрами і упорядкуванням для точнішого "
 "керування:"
 
-#: index.html:4843
+#: index.html:4843 tablet7in.html:4890
 msgid "Filter by visibility to limit to tonight's sky."
 msgstr ""
 "Фільтруйте за видимістю для обмеження переліку вмістом вечірнього неба."
 
-#: index.html:4844
+#: index.html:4844 tablet7in.html:4891
 msgid "Sort by constellation, then use 'Select All' on groups."
 msgstr ""
 "Упорядкуйте за сузір'ями, потім скористайтеся пунктом «Позначити все» для "
 "груп."
 
-#: index.html:4845
+#: index.html:4845 tablet7in.html:4892
 msgid "Or select stars individually after sorting by magnitude."
 msgstr "Або виберіть зірки окремо після упорядковування за величиною."
 
-#: index.html:4847
+#: index.html:4847 tablet7in.html:4894
 msgid "See 'Controls Help' for the complete workflow."
 msgstr ""
 "Див. «Довідку з елементів керування», щоб ознайомитися із повною структурою "
 "робочого процесу."
 
-#: index.html:4851
+#: index.html:4851 tablet7in.html:4898
 msgid ""
 "'Use save_state.inc' saves and restores all display settings. Unchecked "
 "manages state manually within the script."
@@ -3864,11 +3874,11 @@ msgstr ""
 "параметрів показу. Якщо цей пункт не позначено, керування станом "
 "здійснюється вручну у межах сценарію."
 
-#: index.html:4857
+#: index.html:4857 tablet7in.html:4904
 msgid "Zodiac Controls"
 msgstr "Елементи керування зодіаком"
 
-#: index.html:4860
+#: index.html:4860 tablet7in.html:4907
 msgid ""
 "The zodiac signs are the twelve constellations along the ecliptic — the "
 "Sun's apparent path across the sky."
@@ -3876,11 +3886,11 @@ msgstr ""
 "Знаки зодіаку — це дванадцять сузір'їв, розташованих уздовж екліптики — "
 "видимого шляху Сонця на небі."
 
-#: index.html:4863
+#: index.html:4863 tablet7in.html:4910
 msgid "Navigate"
 msgstr "Навігація"
 
-#: index.html:4865
+#: index.html:4865 tablet7in.html:4912
 msgid ""
 "Click any zodiac sign to center the view on its constellation. The FOV is "
 "fixed at 40° for a balanced view of the sign."
@@ -3888,11 +3898,11 @@ msgstr ""
 "Натисніть будь-який знак зодіаку, щоб відцентрувати огляд на відповідному "
 "сузір’ї. Поле зору зафіксовано на рівні 40° для збалансованого показу знака."
 
-#: index.html:4868
+#: index.html:4868 tablet7in.html:4915
 msgid "Zodiac Data"
 msgstr "Дані зодіаку"
 
-#: index.html:4870
+#: index.html:4870 tablet7in.html:4917
 msgid ""
 "Zodiac signs are read directly from the culture's index.json file. Not all "
 "cultures define zodiac data — if this tab is empty, the current culture "
@@ -3902,11 +3912,11 @@ msgstr ""
 "картини неба. Не всі картини містять дані про знаки зодіаку — якщо ця "
 "вкладка порожня, отже, у поточній картині такі дані відсутні."
 
-#: index.html:4876
+#: index.html:4876 tablet7in.html:4923
 msgid "Scripts Generator Controls"
 msgstr "Елементи керування створенням сценаріїв"
 
-#: index.html:4879
+#: index.html:4879 tablet7in.html:4926
 msgid ""
 "These controls filter and organize objects loaded from Stellarium for the "
 "selected object type."
@@ -3914,11 +3924,11 @@ msgstr ""
 "Ці елементи керування фільтрують і впорядковують об’єкти, завантажені зі "
 "Stellarium, для вибраного типу об’єктів."
 
-#: index.html:4882
+#: index.html:4882 tablet7in.html:4929
 msgid "1. Filter Objects"
 msgstr "1. Фільтрування об'єктів"
 
-#: index.html:4885
+#: index.html:4885 tablet7in.html:4932
 msgid ""
 "Shows only objects currently above your horizon. When enabled, you will "
 "immediately see a counter in the tab header showing 'visible / total'."
@@ -3927,7 +3937,7 @@ msgstr ""
 "пункт не позначено, у заголовку вкладки одразу з’явиться лічильник, який "
 "показує співвідношення «видимі / всього»."
 
-#: index.html:4889
+#: index.html:4889 tablet7in.html:4936
 msgid ""
 "Allows sorting the objects by Name, Constellation, Brightness (Magnitude), "
 "or Object Type. Click 'Apply' to re-render the list with the new sort order."
@@ -3936,21 +3946,21 @@ msgstr ""
 "величиною) або типом об'єкта. Натисніть «Застосувати», щоб оновити список "
 "відповідно до нового порядку сортування."
 
-#: index.html:4893
+#: index.html:4893 tablet7in.html:4940
 msgid "Ascending or Descending order."
 msgstr "Упорядкування за зростанням і спаданням."
 
-#: index.html:4896
+#: index.html:4896 tablet7in.html:4943
 msgid "2. Multi-Select Workflow"
 msgstr "2. Робота з множинним позначенням"
 
-#: index.html:4898
+#: index.html:4898 tablet7in.html:4945
 msgid "Multi-Select lets you build a custom list of objects for a tour:"
 msgstr ""
 "Мультипозначення надає вам змогу побудувати нетиповий список об'єктів для "
 "туру:"
 
-#: index.html:4903
+#: index.html:4903 tablet7in.html:4950
 msgid ""
 "Click objects to add/remove them. The counter shows how many are selected. "
 "Use 'Select All' or 'Clear' for quick actions."
@@ -3959,7 +3969,7 @@ msgstr ""
 " об'єктів позначено. Скористайтеся пунктами «Позначити все» або «Зняти "
 "позначення», щоб пришвидшити отримання бажаних результатів."
 
-#: index.html:4904
+#: index.html:4904 tablet7in.html:4951
 msgid ""
 "Click 'Generate Script'. Only the selected objects will be included, in the "
 "order they currently appear on screen."
@@ -3967,7 +3977,7 @@ msgstr ""
 "Натисніть кнопку «Створити сценарій». До сценарію увійдуть лише позначені "
 "об'єкти — у тому порядку, в якому їх буде показано на екрані."
 
-#: index.html:4907
+#: index.html:4907 tablet7in.html:4954
 msgid ""
 "Note: If Multi-Select is OFF, all visible objects (after filters) are "
 "included in the generated script."
@@ -3975,11 +3985,11 @@ msgstr ""
 "Зауваження: якщо ВИМКНЕНО мультипозначення, усі видимі об’єкти (після "
 "фільтрів) включено до створеного сценарію. "
 
-#: index.html:4913
+#: index.html:4913 tablet7in.html:4960
 msgid "Scripts Generator Tour Help"
 msgstr "Довідка із сценаріїв засобу створення турів"
 
-#: index.html:4916
+#: index.html:4916 tablet7in.html:4963
 msgid ""
 "The Scripts Generator creates a Stellarium Script (.ssc) that automates a "
 "guided tour through the objects of the selected type. The generated script "
@@ -3991,11 +4001,11 @@ msgstr ""
 "розміщено на вкладці «Редактор сценаріїв», де його можна переглянути, "
 "змінити та виконати. "
 
-#: index.html:4919
+#: index.html:4919 tablet7in.html:4966
 msgid "1. Where the Script Goes"
 msgstr "1. Де зберігатиметься сценарій"
 
-#: index.html:4921
+#: index.html:4921 tablet7in.html:4968
 msgid ""
 "After clicking 'Generate Script', the SSC code is shown in the Preview area "
 "below the buttons. From there you can:"
@@ -4003,11 +4013,11 @@ msgstr ""
 "Після натискання кнопки «Створити сценарій» код SSC буде показано в області "
 "попереднього перегляду під кнопками. Звідти ви можете:"
 
-#: index.html:4924
+#: index.html:4924 tablet7in.html:4971
 msgid "Copies the entire script to your clipboard."
 msgstr "Скопіювати увесь сценарій до буфера обміну даними."
 
-#: index.html:4925
+#: index.html:4925 tablet7in.html:4972
 msgid ""
 "Opens the script in the Script Editor tab. You can then run it by pressing "
 "the Run button, or continue editing it manually."
@@ -4016,7 +4026,7 @@ msgstr ""
 "запустити його, натиснувши кнопку «Запустити», або продовжити редагувати "
 "його вручну."
 
-#: index.html:4928
+#: index.html:4928 tablet7in.html:4975
 msgid ""
 "Note: the generated script uses Stellarium's standard scripting API (core.*,"
 " LabelMgr.*, MarkerMgr.*, StelMovementMgr.*, etc.). It can be saved, shared,"
@@ -4028,11 +4038,11 @@ msgstr ""
 "якому встановленому Stellarium, де передбачено підтримку тієї самої версії "
 "програмного інтерфейсу."
 
-#: index.html:4931
+#: index.html:4931 tablet7in.html:4978
 msgid "2. Highlighting Objects (Marker and Label)"
 msgstr "2. Підсвічування об'єктів (позначка і мітка)"
 
-#: index.html:4933
+#: index.html:4933 tablet7in.html:4980
 msgid ""
 "In the 'Object Highlighting' section of Script Options you can enable two "
 "optional aids that appear on every object during the tour:"
@@ -4041,7 +4051,7 @@ msgstr ""
 " додаткові допоміжні елементи, які буде показано на кожному об'єкті під час "
 "туру:"
 
-#: index.html:4936
+#: index.html:4936 tablet7in.html:4983
 msgid ""
 "A shape drawn around the object. Choose from 12 shapes (circle, cross, "
 "target, gear, etc.), a color, and a size. The marker is drawn with "
@@ -4051,7 +4061,7 @@ msgstr ""
 " шестерня тощо), а також колір і розмір. Позначка створюється за допомогою "
 "MarkerMgr.markerObject()."
 
-#: index.html:4937
+#: index.html:4937 tablet7in.html:4984
 msgid ""
 "A text label attached to the object. Choose color, size, position "
 "(N/S/E/W/...), and whether to draw a connecting line. The label is drawn "
@@ -4061,7 +4071,7 @@ msgstr ""
 " (пн/пд/сх/зх/...) і чи потрібно малювати сполучну лінію. Мітку буде "
 "намальовано за допомогою LabelMgr.labelObject()."
 
-#: index.html:4940
+#: index.html:4940 tablet7in.html:4987
 msgid ""
 "For each of them you can choose to keep it after the tour moves to the next "
 "object. If 'Keep ... after leaving object' is checked, the marker/label "
@@ -4076,11 +4086,11 @@ msgstr ""
 "наступного об'єкта. Цим керують пункти очищення для кожного об’єкта у "
 "створеному сценарії."
 
-#: index.html:4943
+#: index.html:4943 tablet7in.html:4990
 msgid "3. Cleanup at End of Tour"
 msgstr "3. Очищення наприкінці туру"
 
-#: index.html:4945
+#: index.html:4945 tablet7in.html:4992
 msgid ""
 "Two additional checkboxes control whether the script calls "
 "MarkerMgr.deleteAllMarkers() and LabelMgr.deleteAllLabels() at the very end "
@@ -4093,11 +4103,11 @@ msgstr ""
 "позначки або мітки під час туру, але хочете розпочати наступну презентацію "
 "«з чистого аркуша»."
 
-#: index.html:4948
+#: index.html:4948 tablet7in.html:4995
 msgid "4. Deep Sky Options (only for DSO types)"
 msgstr "4. Параметри віддалених об'єктів (лише для типів віддалених об'єктів)"
 
-#: index.html:4950
+#: index.html:4950 tablet7in.html:4997
 msgid ""
 "If the selected object type belongs to the deep-sky family (e.g. Messier "
 "Catalogue, Nebulae, Supernovae), an additional 'Deep Sky Options' section "
@@ -4108,7 +4118,7 @@ msgstr ""
 "видимим додатковий розділ — «Параметри віддалених об'єктів». Він надає змогу"
 " керувати такими параметрами:"
 
-#: index.html:4953
+#: index.html:4953 tablet7in.html:5000
 msgid ""
 "Whether to show DSO hints (MarkerMgr-like markers drawn by "
 "NebulaMgr.setFlagHints)."
@@ -4117,17 +4127,17 @@ msgstr ""
 "подібні до тих, що створюються через MarkerMgr, які буде намальовано за "
 "допомогою NebulaMgr.setFlagHints."
 
-#: index.html:4954
+#: index.html:4954 tablet7in.html:5001
 msgid "The amount of hints and labels (0 to 10)."
 msgstr "Кількість підказок і міток (від 0 до10)."
 
-#: index.html:4955
+#: index.html:4955 tablet7in.html:5002
 msgid "Whether to show outlines for large DSOs (NebulaMgr.setFlagOutlines)."
 msgstr ""
 "Визначає, чи слід показувати контури для великих віддалених об'єктів "
 "(NebulaMgr.setFlagOutlines)."
 
-#: index.html:4956
+#: index.html:4956 tablet7in.html:5003
 msgid ""
 "Whether to enable the Digitized Sky Survey background "
 "(ToastMgr.setFlagShow). The DSS visibility time controls how long the script"
@@ -4138,7 +4148,7 @@ msgstr ""
 "сценарій чекатиме на завантаження зображення огляду, перш ніж продовжити "
 "виконання."
 
-#: index.html:4957
+#: index.html:4957 tablet7in.html:5004
 msgid ""
 "Catalog filters: 'Show only Messier objects' "
 "(NebulaMgr.setCatalogFilters(4)) or 'Standard catalogs (M, NGC, IC)' "
@@ -4148,7 +4158,7 @@ msgstr ""
 "(NebulaMgr.setCatalogFilters(4)) або «Стандартні каталоги (M, NGC, IC)» "
 "(NebulaMgr.selectStandardCatalogs())."
 
-#: index.html:4960
+#: index.html:4960 tablet7in.html:5007
 msgid ""
 "Tip: the DSO options are ignored for non-DSO types (stars, constellations, "
 "planets, etc.). They do not appear in the generated script."
@@ -4157,21 +4167,21 @@ msgstr ""
 "об'єктів інших типів (зірок, сузір'їв, планет тощо). Їх не буде показано у "
 "створеному сценарії."
 
-#: index.html:4963
+#: index.html:4963 tablet7in.html:5010
 msgid "5. Common Options"
 msgstr "5. Загальні параметри"
 
-#: index.html:4965
+#: index.html:4965 tablet7in.html:5012
 msgid "The general Script Options control:"
 msgstr "Загальні елементи керування параметрами сценаріїв:"
 
-#: index.html:4968
+#: index.html:4968 tablet7in.html:5015
 msgid "Duration per object, Zoom FOV, Overview FOV, Font size."
 msgstr ""
 "Тривалість для об'єкта, поле зору при масштабуванні, поле зору в оглядовому "
 "режимі, розмір шрифту."
 
-#: index.html:4969
+#: index.html:4969 tablet7in.html:5016
 msgid ""
 "Whether to show on-screen labels and selection markers "
 "(core.selectObjectByName)."
@@ -4179,7 +4189,7 @@ msgstr ""
 "Визначає, чи слід показувати на екрані підписи та позначки вибору "
 "(core.selectObjectByName)."
 
-#: index.html:4970
+#: index.html:4970 tablet7in.html:5017
 msgid ""
 "Whether to lock the current observer location and time "
 "(core.setObserverLocation / core.setJDay)."
@@ -4187,14 +4197,14 @@ msgstr ""
 "Визначає, чи слід фіксувати поточне місце перебування спостерігача і час "
 "(core.setObserverLocation / core.setJDay)."
 
-#: index.html:4971
+#: index.html:4971 tablet7in.html:5018
 msgid ""
 "Whether to save and restore the whole display state with save_state.inc."
 msgstr ""
 "Визначає, чи слід зберігати та відновлювати весь стан показу за допомогою "
 "save_state.inc."
 
-#: index.html:4972
+#: index.html:4972 tablet7in.html:5019
 msgid ""
 "Whether to show the landscape/horizon at the beginning of the tour "
 "(LandscapeMgr.setFlagLandscape)."
@@ -4202,33 +4212,33 @@ msgstr ""
 "Визначає, чи слід показувати ландшафт/горизонт на початку туру "
 "(LandscapeMgr.setFlagLandscape)."
 
-#: index.html:4975
+#: index.html:4975 tablet7in.html:5022
 msgid "6. Adaptive Behavior by Type Family"
 msgstr "6. Адаптивна поведінка за сімейством типів"
 
-#: index.html:4977
+#: index.html:4977 tablet7in.html:5024
 msgid "The script automatically adapts to the selected type:"
 msgstr "Сценарій автоматично адаптується до вибраного типу:"
 
-#: index.html:4980
+#: index.html:4980 tablet7in.html:5027
 msgid ""
 "core.clear('deepspace'), NebulaMgr.setFlagShow(true), hints and labels."
 msgstr ""
 "core.clear('deepspace'), NebulaMgr.setFlagShow(true), підказки і мітки."
 
-#: index.html:4981
+#: index.html:4981 tablet7in.html:5028
 msgid "core.clear('deepspace')."
 msgstr "core.clear('deepspace')."
 
-#: index.html:4982 index.html:4984
+#: index.html:4982 index.html:4984 tablet7in.html:5029 tablet7in.html:5031
 msgid "core.clear('starchart')."
 msgstr "core.clear('starchart')."
 
-#: index.html:4983
+#: index.html:4983 tablet7in.html:5030
 msgid "core.clear('natural'), LandscapeMgr.setFlagLandscape(true)."
 msgstr "core.clear('natural'), LandscapeMgr.setFlagLandscape(true)."
 
-#: index.html:4987
+#: index.html:4987 tablet7in.html:5034
 msgid ""
 "This behavior mirrors the presets documented in StelMainScriptAPI.hpp and "
 "provides a natural starting point for each type of astronomical content."
@@ -4236,198 +4246,158 @@ msgstr ""
 "Така поведінка відповідає налаштуванням, описаним у StelMainScriptAPI.hpp, і"
 " слугує природною відправною точкою для кожного типу астрономічних даних."
 
-#: tablet7in.html:117
+#: tablet7in.html:118
 msgid "Time Jump"
 msgstr "Часовий перехід"
 
-#: tablet7in.html:122
+#: tablet7in.html:123
 msgid "Grids"
 msgstr "Сітки"
 
-#: tablet7in.html:184
+#: tablet7in.html:185
 msgid "Up/Left"
 msgstr "Вгору/Ліворуч"
 
-#: tablet7in.html:184
+#: tablet7in.html:185
 msgid "Up"
 msgstr "Вгору"
 
-#: tablet7in.html:184
+#: tablet7in.html:185
 msgid "Up/Right"
 msgstr "Вгору/Праворуч"
 
-#: tablet7in.html:184
+#: tablet7in.html:185
 msgid "Left"
 msgstr "Ліворуч"
 
-#: tablet7in.html:184
+#: tablet7in.html:185
 msgid "Focus on selected object"
 msgstr "Фокусувати на позначеному об’єкті"
 
-#: tablet7in.html:184
+#: tablet7in.html:185
 msgid "Focus on selection"
 msgstr "Фокусувати на позначеному"
 
-#: tablet7in.html:184
+#: tablet7in.html:185
 msgid "Right"
 msgstr "Праворуч"
 
-#: tablet7in.html:184
+#: tablet7in.html:185
 msgid "Down/Left"
 msgstr "Вниз/Ліворуч"
 
-#: tablet7in.html:184
+#: tablet7in.html:185
 msgid "Down"
 msgstr "Вниз"
 
-#: tablet7in.html:184
+#: tablet7in.html:185
 msgid "Down/Right"
 msgstr "Вниз/Праворуч"
 
-#: tablet7in.html:361
+#: tablet7in.html:362
 msgid "Sirius"
 msgstr "Сіріус"
 
-#: tablet7in.html:362
+#: tablet7in.html:363
 msgid "Arcturus"
 msgstr "Арктур"
 
-#: tablet7in.html:363
+#: tablet7in.html:364
 msgid "Capella"
 msgstr "Капелла"
 
-#: tablet7in.html:364
+#: tablet7in.html:365
 msgid "Vega"
 msgstr "Вега"
 
-#: tablet7in.html:365
+#: tablet7in.html:366
 msgid "Deneb"
 msgstr "Денеб"
 
-#: tablet7in.html:366
+#: tablet7in.html:367
 msgid "Altair"
 msgstr "Альтаїр"
 
-#: tablet7in.html:367
+#: tablet7in.html:368
 msgid "Andromeda Galaxy"
 msgstr "Туманність Андромеди"
 
-#: tablet7in.html:368
+#: tablet7in.html:369
 msgid "Hercules Cluster"
 msgstr "Скупчення у Геркулесі"
 
-#: tablet7in.html:369
+#: tablet7in.html:370
 msgid "Orion Nebula"
 msgstr "Туманність Оріона"
 
-#: tablet7in.html:370
+#: tablet7in.html:371
 msgid "Eta Carinae Nebula"
 msgstr "Туманність Киля"
 
-#: tablet7in.html:371
+#: tablet7in.html:372
 msgid "47 Tucanae Cluster"
 msgstr "Скупчення 47 Тукана"
 
-#: tablet7in.html:372
+#: tablet7in.html:373
 msgid "Aries"
 msgstr "Овен"
 
-#: tablet7in.html:373
+#: tablet7in.html:374
 msgid "Taurus"
 msgstr "Телець"
 
-#: tablet7in.html:374
+#: tablet7in.html:375
 msgid "Gemini"
 msgstr "Близнюки"
 
-#: tablet7in.html:375
+#: tablet7in.html:376
 msgid "Cancer"
 msgstr "Рак"
 
-#: tablet7in.html:376
+#: tablet7in.html:377
 msgid "Leo"
 msgstr "Лев"
 
-#: tablet7in.html:377
+#: tablet7in.html:378
 msgid "Virgo"
 msgstr "Діва"
 
-#: tablet7in.html:378
+#: tablet7in.html:379
 msgid "Libra"
 msgstr "Терези"
 
-#: tablet7in.html:379
+#: tablet7in.html:380
 msgid "Scorpius"
 msgstr "Скорпіон"
 
-#: tablet7in.html:380
+#: tablet7in.html:381
 msgid "Sagittarius"
 msgstr "Стрілець"
 
-#: tablet7in.html:381
+#: tablet7in.html:382
 msgid "Capricornus"
 msgstr "Козоріг"
 
-#: tablet7in.html:382
+#: tablet7in.html:383
 msgid "Aquarius"
 msgstr "Водолій"
 
-#: tablet7in.html:383
+#: tablet7in.html:384
 msgid "Pisces"
 msgstr "Риби"
 
-#: tablet7in.html:640
-msgid "Solstices"
-msgstr "Солнцестояння"
-
-#: tablet7in.html:641
-msgid "Crossquarters"
-msgstr "Квартальні дні"
-
-#: tablet7in.html:642
-msgid "Major Standstill"
-msgstr "Основна зупинка"
-
-#: tablet7in.html:643
-msgid "Minor Standstill"
-msgstr "Мінорна зупинка"
-
-#: tablet7in.html:895
-msgid "Show only constellations currently above horizon"
-msgstr "Показувати лише сузір'я, які перебувають над горизонтом"
-
-#: tablet7in.html:934
-msgid "Show only asterisms currently above horizon"
-msgstr "Показувати лише астеризми, які перебувають над горизонтом"
-
-#: tablet7in.html:966
-msgid "Show only lunar mansions currently above horizon"
-msgstr "Показувати лише місячі станції, які перебувають над горизонтом"
-
-#: tablet7in.html:992
-msgid "Name (Alphabetical)"
-msgstr "Назва (за абеткою)"
-
-#: tablet7in.html:994
-msgid "Brightness (Magnitude)"
-msgstr "Яскравість (величина)"
-
-#: tablet7in.html:2433
+#: tablet7in.html:2678
 msgid "Favorites"
 msgstr "Вибране"
 
-#: tablet7in.html:2435
+#: tablet7in.html:2680
 msgid "Show 1"
 msgstr "Перший показ"
 
-#: tablet7in.html:2436
+#: tablet7in.html:2681
 msgid "Remove Labels and Images"
 msgstr "Вилучити мітки і зображення"
 
-#: tablet7in.html:2436
+#: tablet7in.html:2681
 msgid "Cleanup Screen"
 msgstr "Очистити екран"
-
-#: tablet7in.html:2448
-msgid "Planet map"
-msgstr "Карта планети"
