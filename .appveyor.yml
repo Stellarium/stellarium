@@ -43,8 +43,8 @@ environment:
     DEPS_PREFIX: C:\deps-cache\x64-vs2017
     CMAKE_GENERATOR: Visual Studio 15 2017
     CMAKE_ARGS: -A x64
-    cmakeURL: https://github.com/Kitware/CMake/releases/download/v3.26.4/cmake-3.26.4-windows-x86_64.zip
-    cmakeBaseName: cmake-3.26.4-windows-x86_64
+    cmakeURL: https://github.com/Kitware/CMake/releases/download/v3.28.6/cmake-3.28.6-windows-x86_64.zip
+    cmakeBaseName: cmake-3.28.6-windows-x86_64
     # The Qt5.15 CI has issues around memory use in translation tools. 
 #  - BUILD_NAME: Win64 Qt5.15
 #    APPVEYOR_BUILD_WORKER_IMAGE: Visual Studio 2022
