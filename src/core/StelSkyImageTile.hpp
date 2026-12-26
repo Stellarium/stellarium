@@ -162,7 +162,7 @@ private:
 
 	//! Of the @p tiles selected by getTilesToDraw(), return in drawing order those that the painter may draw:
 	//! the tiles without polygons, and those with a polygon for which StelPainter::mayDrawSphericalRegion() is true.
-	//! @param viewportCap the bounding cap of the painter's projector, which is in the frame of the layer
+	//! @param viewportCap the painter's bounding cap, enlarged for aberration, in the frame of the layer
 	//! (see getFrameType()), like the tile polygons.
 	static QList<StelSkyImageTile*> tilesInView(const QMultiMap<double, StelSkyImageTile*>& tiles, const SphericalCap& viewportCap);
 

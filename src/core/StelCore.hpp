@@ -565,7 +565,7 @@ public slots:
 	//! Set aberration factor. Values are clamped to 0...5. (Values above 5 cause graphical problems.)
 	void setAberrationFactor(double factor);
 
-	QByteArray getAberrationShader() const;
+	static QByteArray getAberrationShader();
 	void setAberrationUniforms(QOpenGLShaderProgram& program) const;
 
 	//! @return whether parallax effect is currently used.

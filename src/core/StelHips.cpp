@@ -484,30 +484,28 @@ void HipsSurvey::draw(StelPainter* sPainter, double angle, HipsSurvey::DrawCallb
 		frame = StelCore::FrameGalactic;
 	else if (hipsFrame == "equatorial")
 		frame = StelCore::FrameJ2000;
+	else if (hipsFrame == "ecliptic" && !planetarySurvey)
+		frame = StelCore::FrameObservercentricEclipticJ2000;
 	if (frame)
 		sPainter->setProjector(core->getProjection(frame));
 
 	Vec3d obsVelocity(0.);
-	// Aberration: retrieve observer velocity to apply, and transform it to frametype-dependent orientation
-	if (core->getUseAberration())
+	// Use the same barycentric aberration as other sky objects, in the survey's frame.
+	if (!planetarySurvey && core->getUseAberration() && core->getCurrentPlanet())
 	{
-		static const Mat4d matVsop87ToGalactic=StelCore::matJ2000ToGalactic*StelCore::matVsop87ToJ2000;
-		obsVelocity=core->getCurrentPlanet()->getHeliocentricEclipticVelocity(); // in VSOP87 frame...
+		obsVelocity = core->getAberrationVec(core->getJDE());
 		switch (frame){
 			case StelCore::FrameJ2000:
-				StelCore::matVsop87ToJ2000.transfo(obsVelocity);
 				break;
 			case StelCore::FrameGalactic:
-				matVsop87ToGalactic.transfo(obsVelocity);
+				StelCore::matJ2000ToGalactic.transfo(obsVelocity);
 				break;
-			case StelCore::FrameHeliocentricEclipticJ2000:
-				// do nothing. Assume this frame is equal to VSOP87 (which is slightly incorrect!)
+			case StelCore::FrameObservercentricEclipticJ2000:
+				StelCore::matJ2000ToVsop87.transfo(obsVelocity);
 				break;
 			default:
-				if (!planetarySurvey)
-					qDebug() << "HiPS: Unexpected Frame: " << hipsFrame;
+				qDebug() << "HiPS: Unexpected Frame: " << hipsFrame;
 		}
-		obsVelocity *= core->getAberrationFactor() * (AU/(86400.0*SPEED_OF_LIGHT));
 	}
 
 	// Compute the maximum visible level for the tiles according to the view resolution.
@@ -575,6 +573,11 @@ void HipsSurvey::draw(StelPainter* sPainter, double angle, HipsSurvey::DrawCallb
 
 	dropUnfinishedInvisibleTiles();
 	visibleTiles.clear();
+}
+
+SphericalCap HipsSurvey::tileBoundingCap(const Vec3d& center, double radiusCos, const Vec3d& observerVelocity)
+{
+	return SphericalCap(center, radiusCos).aberratedBoundingCap(observerVelocity);
 }
 
 void HipsSurvey::updateProgressBar(int nb, int total)
@@ -774,9 +777,7 @@ void HipsSurvey::drawTile(int order, int pix, int drawOrder, int splitOrder, boo
 	// use bounding cap, otherwise we use proper tile clipping test.
 	if (outside)
 	{
-		SphericalCap boundingCap;
-		boundingCap.n = pos;
-		boundingCap.d = cos(M_PI / 2.0 / (1 << order));
+		const SphericalCap boundingCap = tileBoundingCap(pos, cos(M_PI / 2.0 / (1 << order)), observerVelocity);
 		if (!viewportShape.intersects(boundingCap)) return;
 	}
 	else
@@ -788,6 +789,11 @@ void HipsSurvey::drawTile(int order, int pix, int drawOrder, int splitOrder, boo
 		{
 			pos = mat3 * Vec3d(1 - uv[i][1], uv[i][0], 1.0);
 			healpix_xy2vec(pos.v, pos.v);
+			if (!planetarySurvey)
+			{
+				pos += observerVelocity;
+				pos.normalize();
+			}
 			proj->projectInPlace(pos);
 			pos[0] = (pos[0] - proj->getViewportCenter()[0]) / proj->getViewportWidth() * 2.0;
 			pos[1] = (pos[1] - proj->getViewportCenter()[1]) / proj->getViewportHeight() * 2.0;
