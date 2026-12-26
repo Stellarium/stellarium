@@ -67,25 +67,25 @@ Exoplanet::Exoplanet(const QVariantMap& map)
 	, hasHabitableExoplanets(false)
 {
 	// return semi-initialized if the mandatory fields are not present
-	if (!map.contains("designation"))
+	if (!map.contains(QStringLiteral("designation")))
 		return;
 
 	const StelTranslator& trans = StelApp::getInstance().getLocaleMgr().getSkyTranslator();
 		
-	designation  = map.value("designation").toString();
-	starProperName = map.value("starProperName").toString();
-	starAltNames = map.value("starAltNames").toString();
-	RA = StelUtils::getDecAngle(map.value("RA").toString());
-	DE = StelUtils::getDecAngle(map.value("DE").toString());
+	designation  = map.value(QStringLiteral("designation")).toString();
+	starProperName = map.value(QStringLiteral("starProperName")).toString();
+	starAltNames = map.value(QStringLiteral("starAltNames")).toString();
+	RA = StelUtils::getDecAngle(map.value(QStringLiteral("RA")).toString());
+	DE = StelUtils::getDecAngle(map.value(QStringLiteral("DE")).toString());
 	StelUtils::spheToRect(RA, DE, XYZ);
-	distance = map.value("distance").toDouble();
-	stype = map.value("stype").toString();
-	smass = map.value("smass").toDouble();
-	smetal = map.value("smetal").toDouble();
-	Vmag = map.value("Vmag", 99.).toDouble();
-	sradius = map.value("sradius").toDouble();
-	effectiveTemp = map.value("effectiveTemp").toInt();
-	hasHabitableExoplanets = map.value("hasHP", false).toBool();
+	distance = map.value(QStringLiteral("distance")).toDouble();
+	stype = map.value(QStringLiteral("stype")).toString();
+	smass = map.value(QStringLiteral("smass")).toDouble();
+	smetal = map.value(QStringLiteral("smetal")).toDouble();
+	Vmag = map.value(QStringLiteral("Vmag"), 99.).toDouble();
+	sradius = map.value(QStringLiteral("sradius")).toDouble();
+	effectiveTemp = map.value(QStringLiteral("effectiveTemp")).toInt();
+	hasHabitableExoplanets = map.value(QStringLiteral("hasHP"), false).toBool();
 
 	eccentricityList.clear();
 	semiAxisList.clear();
@@ -105,41 +105,41 @@ Exoplanet::Exoplanet(const QVariantMap& map)
 	distanceHostStarList.clear();
 	massHostStarList.clear();
 	radiusHostStarList.clear();
-	if (map.contains("exoplanets"))
+	if (map.contains(QStringLiteral("exoplanets")))
 	{
-		for (const auto& expl : map.value("exoplanets").toList())
+		for (const auto& expl : map.value(QStringLiteral("exoplanets")).toList())
 		{
 			QVariantMap exoplanetMap = expl.toMap();
 			exoplanetData p;
 			EPCount++;
-			if (exoplanetMap.contains("planetName"))
+			if (exoplanetMap.contains(QStringLiteral("planetName")))
 			{
-				p.planetName = exoplanetMap.value("planetName").toString();
+				p.planetName = exoplanetMap.value(QStringLiteral("planetName")).toString();
 				QString epd = QString("%1 %2").arg(designation, p.planetName);
 				exoplanetDesignations.append(epd);
 			}
-			if (exoplanetMap.contains("planetProperName"))
+			if (exoplanetMap.contains(QStringLiteral("planetProperName")))
 			{
-				p.planetProperName = exoplanetMap.value("planetProperName").toString();
+				p.planetProperName = exoplanetMap.value(QStringLiteral("planetProperName")).toString();
 				englishNames.append(p.planetProperName);
 				translatedNames.append(trans.qtranslate(p.planetProperName));
 			}
-			p.period = exoplanetMap.value("period", -1.f).toDouble();
-			p.mass = exoplanetMap.value("mass", -1.f).toDouble();
-			p.radius = exoplanetMap.value("radius", -1.f).toDouble();
-			p.semiAxis = exoplanetMap.value("semiAxis", -1.f).toDouble();
-			p.eccentricity = exoplanetMap.value("eccentricity", -1.f).toDouble();
-			p.inclination = exoplanetMap.value("inclination", -1.f).toDouble();
-			p.angleDistance = exoplanetMap.value("angleDistance", -1.f).toDouble();
-			p.discovered = exoplanetMap.value("discovered", 0).toInt();
-			p.pclass = exoplanetMap.value("pclass", "").toString();			
+			p.period = exoplanetMap.value(QStringLiteral("period"), -1.f).toDouble();
+			p.mass = exoplanetMap.value(QStringLiteral("mass"), -1.f).toDouble();
+			p.radius = exoplanetMap.value(QStringLiteral("radius"), -1.f).toDouble();
+			p.semiAxis = exoplanetMap.value(QStringLiteral("semiAxis"), -1.f).toDouble();
+			p.eccentricity = exoplanetMap.value(QStringLiteral("eccentricity"), -1.f).toDouble();
+			p.inclination = exoplanetMap.value(QStringLiteral("inclination"), -1.f).toDouble();
+			p.angleDistance = exoplanetMap.value(QStringLiteral("angleDistance"), -1.f).toDouble();
+			p.discovered = exoplanetMap.value(QStringLiteral("discovered"), 0).toInt();
+			p.pclass = exoplanetMap.value(QStringLiteral("pclass"), "").toString();			
 			if (!p.pclass.isEmpty())
 				PHEPCount++;			
-			p.SurfTemp = exoplanetMap.value("SurfTemp", -1).toInt();
-			p.flux = exoplanetMap.value("flux", -1).toInt();
-			p.ESI = exoplanetMap.value("ESI", -1).toInt();
-			p.detectionMethod = exoplanetMap.value("detectionMethod", "").toString();
-			p.conservative = exoplanetMap.value("conservative", false).toBool();
+			p.SurfTemp = exoplanetMap.value(QStringLiteral("SurfTemp"), -1).toInt();
+			p.flux = exoplanetMap.value(QStringLiteral("flux"), -1).toInt();
+			p.ESI = exoplanetMap.value(QStringLiteral("ESI"), -1).toInt();
+			p.detectionMethod = exoplanetMap.value(QStringLiteral("detectionMethod"), "").toString();
+			p.conservative = exoplanetMap.value(QStringLiteral("conservative"), false).toBool();
 
 			exoplanets.append(p);
 
