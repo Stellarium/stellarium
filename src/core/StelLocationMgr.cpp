@@ -32,6 +32,7 @@
 #include <QDebug>
 #include <QFile>
 #include <QDir>
+#include <QSet>
 #include <QNetworkInterface>
 #include <QNetworkAccessManager>
 #include <QNetworkRequest>
@@ -568,29 +569,35 @@ LocationMap StelLocationMgr::loadCitiesBin(const QString& fileName)
 		return res;
 	}
 
-	if (fileName.endsWith(".gz"))
+	const QByteArray data = sourcefile.readAll();
+	StelUtils::DataReader in(fileName.endsWith(".gz") ? StelUtils::uncompress(data) : data);
+	// The file contains a QMap, which is stored as the number of entries followed by the sorted keys and values.
+	QSet<QString> texts; // Many locations have the same region etc.: let them share the memory
+	quint32 count;
+	in >> count;
+	for (quint32 i=0; i<count && !in.atEnd(); ++i)
 	{
-		QDataStream in(StelUtils::uncompress(sourcefile.readAll()));
-		in.setVersion(QDataStream::Qt_5_2);
-		in >> res;
-	}
-	else
-	{
-		QDataStream in(&sourcefile);
-		in.setVersion(QDataStream::Qt_5_2);
-		in >> res;
+		QString id;
+		in >> id;
+		StelLocation& loc = *res.insert(res.cend(), id, StelLocation());
+		in >> loc;
+		for (QString* text : {&loc.state, &loc.region, &loc.ianaTimeZone, &loc.planetName})
+			*text = *texts.insert(*text);
 	}
 	// Now res has all location data. However, some timezone names are not available in various versions of Qt.
 	// Sanity checks: It seems we must translate timezone names. Quite a number on Windows, but also still some on Linux.
-	QList<QByteArray> availableTimeZoneList=QTimeZone::availableTimeZoneIds();
+	QSet<QString> availableTimeZones;
+	const QList<QByteArray> availableTimeZoneList=QTimeZone::availableTimeZoneIds();
+	for (const auto& tz : availableTimeZoneList)
+		availableTimeZones.insert(QString::fromUtf8(tz));
 	QStringList unknownTZlist;
 	for (auto& loc : res)
 	{
-		if ((loc.ianaTimeZone!="LMST") && (loc.ianaTimeZone!="LTST") && ( ! availableTimeZoneList.contains(loc.ianaTimeZone.toUtf8())) )
+		if ((loc.ianaTimeZone!="LMST") && (loc.ianaTimeZone!="LTST") && ( ! availableTimeZones.contains(loc.ianaTimeZone)) )
 		{
 			// TZ name which is currently unknown to Qt detected. See if we can translate it, if not: complain to qDebug().
 			QString fixTZname=sanitizeTimezoneStringFromLocationDB(loc.ianaTimeZone);
-			if (availableTimeZoneList.contains(fixTZname.toUtf8()))
+			if (availableTimeZones.contains(fixTZname))
 			{
 				loc.ianaTimeZone=fixTZname;
 			}
@@ -1698,31 +1705,19 @@ QString StelLocationMgr::sanitizeTimezoneStringFromLocationDB(QString dbString)
 
 QStringList StelLocationMgr::getAllTimezoneNames() const
 {
-	QStringList ret;
-
-	QMapIterator<QString, StelLocation> iter(locations);
-	while (iter.hasNext())
-	{
-		iter.next();
-		const StelLocation *loc=&iter.value();
-		QString tz(loc->ianaTimeZone);
-		if (!ret.contains(tz))
-			ret.append(tz);
-	}
+	QSet<QString> names;
+	for (const auto& loc : locations)
+		names.insert(loc.ianaTimeZone);
 	// 0.19: So far, this includes the existing names, but QTimeZone also has a few other names.
 	// Accept others after testing against sanitized names, and especially all UT+/- names!
 
 	auto tzList = QTimeZone::availableTimeZoneIds(); // System dependent set of IANA timezone names.
 	for (const auto& tz : std::as_const(tzList))
 	{
-		QString tzcand=sanitizeTimezoneStringFromLocationDB(tz); // try to find name as we use it in the program.
-		if (!ret.contains(tzcand))
-		{
-			//qDebug() << "Extra insert Qt/IANA TZ entry from QTimeZone::availableTimeZoneIds(): " << tz << "as" << tzcand;
-			ret.append(QString(tzcand));
-		}
+		names.insert(sanitizeTimezoneStringFromLocationDB(tz)); // try to find name as we use it in the program.
 	}
 
+	QStringList ret = names.values();
 	// Special cases!
 	ret.append("LMST");
 	ret.append("LTST");

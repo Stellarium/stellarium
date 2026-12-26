@@ -127,7 +127,7 @@ QDataStream& operator<<(QDataStream& out, const StelLocation& loc)
 	return out;
 }
 
-QDataStream& operator>>(QDataStream& in, StelLocation& loc)
+template<class Stream> static Stream& readLocation(Stream& in, StelLocation& loc)
 {
 	int bortleScaleIndex;
 	float lng, lat;
@@ -137,6 +137,16 @@ QDataStream& operator>>(QDataStream& in, StelLocation& loc)
 	if(bortleScaleIndex > 0)
 		loc.lightPollutionLuminance = StelCore::bortleScaleIndexToLuminance(bortleScaleIndex);
 	return in;
+}
+
+QDataStream& operator>>(QDataStream& in, StelLocation& loc)
+{
+	return readLocation(in, loc);
+}
+
+StelUtils::DataReader& operator>>(StelUtils::DataReader& in, StelLocation& loc)
+{
+	return readLocation(in, loc);
 }
 
 QString StelLocation::getRegionFromCode(const QString &code)

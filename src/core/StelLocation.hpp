@@ -25,6 +25,7 @@
 #include "VecMath.hpp"
 
 class Planet;
+namespace StelUtils { class DataReader; }
 
 //! @class StelLocation
 //! Store the information for a location on a planet
@@ -157,5 +158,6 @@ Q_DECLARE_METATYPE(StelLocation)
 QDataStream& operator<<(QDataStream& out, const StelLocation& loc);
 //! Load the StelLocation from a binary blob.
 QDataStream& operator>>(QDataStream& in, StelLocation& loc);
+StelUtils::DataReader& operator>>(StelUtils::DataReader& in, StelLocation& loc);
 
 #endif // STELLOCATION_HPP
