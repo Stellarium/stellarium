@@ -3309,36 +3309,6 @@ curl -X POST -d "position=[0.12,0.34,0.56]" http://localhost:8090/api/main/focus
         $('#copy-response-btn').off('click').on('click', function() { copyResponse(); });
     }
 
-    /**
-     * Format a JSON response for display with syntax highlighting.
-     * Handles both objects and arrays, with proper indentation.
-     * 
-     * @param {string} responseText - The raw response text from the server
-     * @returns {string} Formatted HTML string with syntax highlighting
-     */
-    function formatResponse(responseText) {
-        if (!responseText || responseText.trim() === '') {
-            return '<span style="color: rgb(150,150,150);">(empty response)</span>';
-        }
-        
-        var trimmed = responseText.trim();
-        var formattedHtml = '';
-        
-        // Try to parse as JSON
-        try {
-            var parsed = JSON.parse(trimmed);
-            formattedHtml = formatJsonValue(parsed, 0);
-            return '<div class="json-viewer">' + formattedHtml + '</div>';
-        } catch(e) {
-            // Not valid JSON, check if it's an HTML response
-            if (trimmed.startsWith('<') && trimmed.includes('>')) {
-                return '<div class="html-response">' + trimmed + '</div>';
-            }
-            // Plain text response
-            return '<pre style="white-space: pre-wrap; margin: 0;">' + escapeHtml(trimmed) + '</pre>';
-        }
-    }
-
 		/**
 		 * Recursively format a JSON value with syntax highlighting.
 		 * FIXED: All string values are escaped before HTML insertion.
@@ -4856,20 +4826,6 @@ curl -X POST -d "position=[0.12,0.34,0.56]" http://localhost:8090/api/main/focus
 				}
 		}
 
-		/**
-		 * Create a suggestion button with consistent styling.
-		 */
-		function createExplorerSuggestionButton(text, symbol, onClick, title) {
-				var $btn = $('<button type="button" class="suggestion-btn jquerybutton"></button>');
-				$btn.html('<span class="suggestion-btn-icon">' + (symbol || '') + '</span> ' + text);
-				if (title) $btn.attr('title', title);
-				$btn.on('click', function(e) {
-						e.preventDefault();
-						onClick();
-				});
-				return $btn;
-		}
-
     // =====================================================================
     // REQUEST EXECUTION
     // =====================================================================
@@ -5577,10 +5533,6 @@ curl -X POST -d "position=[0.12,0.34,0.56]" http://localhost:8090/api/main/focus
 						}
 						if (filePath) {
 								fullPath += encodeURIComponent(filePath);
-						}
-						// If no sceneId is provided, we still need the trailing slash
-						if (!sceneId && !filePath) {
-								fullPath += '/';
 						}
 						
 						// Remove from params (they are in the path)
