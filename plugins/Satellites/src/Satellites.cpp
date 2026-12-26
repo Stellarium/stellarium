@@ -483,25 +483,29 @@ void Satellites::init()
 		qWarning() << "[Satellites] init error: " << e.what();
 		return;
 	}
+	QVariantMap catalog;
 	// If the json file does not already exist, create it from the resource in the Qt resource
 	if(QFileInfo::exists(catalogPath))
 	{
-		if (!checkJsonFileFormat() || readCatalogVersion() != SatellitesCatalogVersion)
+		catalog = loadDataMap();
+		if (getCatalogVersion(catalog) != SatellitesCatalogVersion) // also if the file cannot be parsed
 		{
 			displayMessage(q_("The old satellites.json file is no longer compatible - using default file"), "#bb0000");
 			restoreDefaultCatalog();
+			catalog = loadDataMap();
 		}
 	}
 	else
 	{
 		qInfo().noquote() << "[Satellites] satellites.json does not exist - copying default file to " << QDir::toNativeSeparators(catalogPath);
 		restoreDefaultCatalog();
+		catalog = loadDataMap();
 	}
 
 	qInfo().noquote() << "[Satellites] loading catalogue file:" << QDir::toNativeSeparators(catalogPath);
 
 	// create satellites according to content of satellites.json file
-	loadCatalog();
+	setDataMap(catalog);
 	// create list of "supergroups" for satellites
 	createSuperGroupsList();
 
@@ -1407,28 +1411,9 @@ void Satellites::loadCatalog()
 	setDataMap(loadDataMap());
 }
 
-const QString Satellites::readCatalogVersion()
+QString Satellites::getCatalogVersion(const QVariantMap& map)
 {
 	QString jsonVersion("unknown");
-	QFile satelliteJsonFile(catalogPath);
-	if (!satelliteJsonFile.open(QIODevice::ReadOnly))
-	{
-		qWarning() << "[Satellites] cannot open " << QDir::toNativeSeparators(catalogPath);
-		return jsonVersion;
-	}
-
-	QVariantMap map;
-	try
-	{
-		map = StelJsonParser::parse(&satelliteJsonFile).toMap();
-		satelliteJsonFile.close();
-	}
-	catch (std::runtime_error &e)
-	{
-		qDebug() << "[Satellites] File format is wrong! Error: " << e.what();
-		return jsonVersion;
-	}
-
 	if (map.contains("version"))
 	{
 		QString version = map.value("version").toString();
@@ -3626,30 +3611,6 @@ void Satellites::drawCircles(StelCore* core, StelPainter &painter)
 		painter.drawStelVertexArray(penumbra, true);
 	}
 	painter.setProjector(saveProj);
-}
-
-bool Satellites::checkJsonFileFormat()
-{
-	QFile jsonFile(catalogPath);
-	if (!jsonFile.open(QIODevice::ReadOnly))
-	{
-		qWarning() << "[Satellites] cannot open " << QDir::toNativeSeparators(catalogPath);
-		return false;
-	}
-
-	QVariantMap map;
-	try
-	{
-		map = StelJsonParser::parse(&jsonFile).toMap();
-		jsonFile.close();
-	}
-	catch (std::runtime_error& e)
-	{
-		qDebug() << "[Satellites] File format is wrong! Error:" << e.what();
-		return false;
-	}
-
-	return true;
 }
 
 bool Satellites::isValidRangeDates(const StelCore *core) const
