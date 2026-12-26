@@ -4739,7 +4739,7 @@ msgstr "Inicializando levantamento HiPS..."
 
 #: src/core/StelApp.cpp:551
 msgid "Initializing Solar System objects..."
-msgstr "Inicializando objetos do sistema solar..."
+msgstr "Inicializando objetos do Sistema Solar..."
 
 #: src/core/StelApp.cpp:557
 msgid "Initializing stars..."
@@ -6126,14 +6126,14 @@ msgstr "O objeto não se põe neste dia."
 msgctxt "celestial event"
 msgid "Morning twilight for a Solar altitude of %1 degrees begins at %2. "
 msgstr ""
-"O crepúsculo matutino para uma altitude Solar de %1 graus começa às %2."
+"O crepúsculo matutino para uma altitude solar de %1 graus começa às %2."
 
 #: src/core/StelObject.cpp:1506
 #, qt-format
 msgctxt "celestial event"
 msgid "Evening twilight for a Solar altitude of %1 degrees ends at %2. "
 msgstr ""
-"O crepúsculo vespertino para uma altitude Solar de %1 graus termina às %2."
+"O crepúsculo vespertino para uma altitude solar de %1 graus termina às %2."
 
 #: src/core/StelObject.cpp:1517
 msgctxt "object narration"
@@ -6174,23 +6174,23 @@ msgstr "O ângulo paralático é:"
 #: src/core/StelObject.cpp:2026
 msgctxt "celestial coordinate system"
 msgid "Solar A/a"
-msgstr " A/a Solar"
+msgstr " A/a solar"
 
 #: src/core/StelObject.cpp:2026
 msgctxt "celestial coordinate system"
 msgid "Solar Az./Alt."
-msgstr " Az./Alt. Solar"
+msgstr " Az./Alt. solar"
 
 #. TRANSLATORS: Azimuth/Altitude
 #: src/core/StelObject.cpp:2044
 msgctxt "celestial coordinate system"
 msgid "Lunar A/a"
-msgstr " A/a Lunar"
+msgstr " A/a lunar"
 
 #: src/core/StelObject.cpp:2044
 msgctxt "celestial coordinate system"
 msgid "Lunar Az./Alt."
-msgstr "Az./Alt. Lunar "
+msgstr "Az./Alt. lunar "
 
 #: src/core/StelObject.cpp:2084
 #, qt-format
@@ -6252,7 +6252,7 @@ msgstr "Zodíaco"
 
 #: src/core/StelSkyCultureSkyPartition.cpp:524
 msgid "Lunar Station"
-msgstr "Estação Lunar"
+msgstr "Estação lunar"
 
 #: src/core/StelSkyCultureSkyPartition.cpp:531 src/core/StelUtils.cpp:368
 #: src/core/StelUtils.cpp:562 src/core/StelUtils.cpp:610
@@ -7533,8 +7533,8 @@ msgstr "Não Disponível"
 #: src/gui/ConfigurationDialog.cpp:2200
 msgid "Annual proper motion (stars) or hourly motion (solar system objects)"
 msgstr ""
-"Movimento próprio anual (estrelas) ou movimento horário (objetos do sistema "
-"solar)"
+"Movimento próprio anual (estrelas) ou movimento horário (objetos do Sistema "
+"Solar)"
 
 #: src/gui/ConfigurationDialog.cpp:2201
 msgid ""
@@ -8311,11 +8311,11 @@ msgstr "Fuso horário"
 
 #: src/gui/StelGuiItems.cpp:907 src/gui/LocationDialog.cpp:546
 msgid "Local Mean Solar Time"
-msgstr "Tempo Solar Médio Local"
+msgstr "Hora solar média local"
 
 #: src/gui/StelGuiItems.cpp:910 src/gui/LocationDialog.cpp:547
 msgid "Local True Solar Time"
-msgstr "Hora Solar Local Verdadeira"
+msgstr "Hora solar verdadeira local"
 
 #. TRANSLATORS: unit of measurement: minutes per second
 #: src/gui/StelGuiItems.cpp:913
@@ -9142,15 +9142,15 @@ msgstr "Objetos do Sistema Solar"
 
 #: src/gui/AstroCalcDialog.cpp:1071
 msgid "Solar system objects: comets"
-msgstr "Objetos do sistema solar: cometas"
+msgstr "Objetos do Sistema Solar: cometas"
 
 #: src/gui/AstroCalcDialog.cpp:1072 src/gui/AstroCalcDialog.cpp:5602
 msgid "Solar system objects: minor bodies"
-msgstr "Objetos do sistema solar: corpos menores"
+msgstr "Objetos do Sistema Solar: corpos menores"
 
 #: src/gui/AstroCalcDialog.cpp:1073
 msgid "Solar system objects: planets"
-msgstr "Objetos do sistema solar: planetas"
+msgstr "Objetos do Sistema Solar: planetas"
 
 #: src/gui/AstroCalcDialog.cpp:1074
 msgid "Almanac: Sun, Moon and naked-eye planets"
@@ -9257,7 +9257,7 @@ msgstr "Elongação Solar"
 #: src/gui/AstroCalcDialog.cpp:2487 src/gui/AstroCalcDialog.cpp:6273
 #: src/gui/AstroCalcChart.cpp:113 src/ui_astroCalcDialog.h:2678
 msgid "Lunar Elongation"
-msgstr "Elongação Lunar"
+msgstr "Elongação lunar"
 
 #: src/gui/AstroCalcDialog.cpp:2629
 msgid "Altitude of celestial object at transit"
@@ -9488,7 +9488,7 @@ msgstr "Salve as circunstâncias do eclipse lunar como..."
 
 #: src/gui/AstroCalcDialog.cpp:3338
 msgid "Circumstances of Lunar Eclipse"
-msgstr "Circunstâncias do Eclipse Lunar"
+msgstr "Circunstâncias do eclipse lunar"
 
 #. TRANSLATORS: The name of column in AstroCalc/Eclipses tool
 #: src/gui/AstroCalcDialog.cpp:3349
@@ -10024,7 +10024,7 @@ msgstr "Último objeto selecionado"
 
 #: src/gui/AstroCalcDialog.cpp:5590
 msgid "Solar system"
-msgstr "Sistema solar"
+msgstr "Sistema Solar"
 
 #. TRANSLATORS: Type of objects (for "Lists" in the search tool)
 #: src/gui/AstroCalcDialog.cpp:5591 src/gui/AstroCalcDialog.cpp:7946
@@ -12190,7 +12190,7 @@ msgstr "3 Trânsitos e 2 Eclipses vistos de Deimos em 2027"
 #. TRANSLATORS: Name of script
 #: src/translations.h:502
 msgid "Solar System Screensaver"
-msgstr "Protetor de tela do sistema solar"
+msgstr "Protetor de tela do Sistema Solar"
 
 #. TRANSLATORS: Name of script
 #: src/translations.h:504
@@ -15862,7 +15862,7 @@ msgstr "Limitação personalizada adicional (ex.: para uso em planetário)"
 
 #: src/ui_viewDialog.h:4478
 msgid "Solar System objects"
-msgstr "Objetos do sistema solar"
+msgstr "Objetos do Sistema Solar"
 
 #: src/ui_viewDialog.h:4481
 msgid "Color of planet labels"
@@ -15907,7 +15907,7 @@ msgstr "Ampliação da sombra da Terra após Danjon"
 
 #: src/ui_viewDialog.h:4500
 msgid "Limit the magnitude of solar system objects"
-msgstr "Limitar a magnitude dos objetos do sistema solar"
+msgstr "Limitar a magnitude dos objetos do Sistema Solar"
 
 #: src/ui_viewDialog.h:4503
 msgid "Show orbits"
@@ -15950,8 +15950,8 @@ msgid ""
 "Deactivate this option if you want to see the trails for all Solar system "
 "bodies."
 msgstr ""
-"Desative esta opção se você quiser ver os rastros de todos os corpos do "
-"sistema solar."
+"Desative esta opção se quiser ver os rastros de todos os corpos do Sistema "
+"Solar."
 
 #: src/ui_viewDialog.h:4529
 msgid "Only for N latest selected objects:"
@@ -16001,7 +16001,7 @@ msgstr "Alternar desenho de halo ao redor da Lua"
 
 #: src/ui_viewDialog.h:4551
 msgid "Moon's halo"
-msgstr "Halo Lunar"
+msgstr "Halo lunar"
 
 #: src/ui_viewDialog.h:4552 src/ui_astroCalcDialog.h:2508
 msgid "Show:"
@@ -16051,7 +16051,7 @@ msgstr "Detalhes da GMV..."
 
 #: src/ui_viewDialog.h:4576
 msgid "Solar System Editor..."
-msgstr "Editor do sistema solar"
+msgstr "Editor do Sistema Solar..."
 
 #: src/ui_viewDialog.h:4577
 msgctxt "scale"
@@ -17790,7 +17790,7 @@ msgstr "Saída de voz das posições solar e lunar se observadas da Terra"
 
 #: src/ui_configurationDialog.h:2588
 msgid "Solar and Lunar position"
-msgstr "Posição Solar e Lunar"
+msgstr "Posição solar e lunar"
 
 #: src/ui_configurationDialog.h:2590 src/ui_configurationDialog.h:2594
 msgid "Spectral class, nebula type, etc."
@@ -18271,15 +18271,16 @@ msgstr "Sobrescrever a cor do texto"
 
 #: src/ui_configurationDialog.h:2827
 msgid "Additional threads for solar system"
-msgstr "Threads adicionais para o sistema solar"
+msgstr "Threads adicionais para o Sistema Solar"
 
 #: src/ui_configurationDialog.h:2829
 msgid ""
 "A few additional threads may improve speed with many solar system objects. "
 "Observe what works best on your multicore system."
 msgstr ""
-"Algumas threads adicionais podem melhorar a velocidade com muitos objetos do"
-" sistema solar. Observe o que funciona melhor no seu sistema multinúcleo."
+"Algumas threads adicionais podem melhorar a velocidade quando há muitos "
+"objetos do Sistema Solar. Observe o que funciona melhor no seu sistema "
+"multicore."
 
 #: src/ui_configurationDialog.h:2831
 msgid "Font size: Screen"
@@ -21359,7 +21360,7 @@ msgid ""
 "avoid a movement of more than 1 pixel width."
 msgstr ""
 "A visualização do sensor também possui um recurso para mostrar o tempo "
-"máximo de exposição para objetos selecionados do sistema solar (com a "
+"máximo de exposição para objetos selecionados do Sistema Solar (com a "
 "montagem em velocidade sideral ativada), evitando um movimento maior do que "
 "a largura de 1 pixel."
 
@@ -21569,8 +21570,8 @@ msgstr "Exibir sobreposição do focalizador"
 msgid ""
 "Show maximum exposure time for Solar system objects to avoid movement streak"
 msgstr ""
-"Exibir o tempo máximo de exposição para objetos do sistema solar para evitar"
-" rastro de movimento"
+"Exibir o tempo máximo de exposição para evitar rastros de movimento dos "
+"objetos do Sistema Solar"
 
 #: plugins/Oculars/src/ui_ocularDialog.h:1535
 msgid "Show max exposure time for moving objects"
@@ -25789,7 +25790,7 @@ msgstr "Altura:"
 
 #: plugins/TextUserInterface/src/TextUserInterface.cpp:163
 msgid "Solar System body"
-msgstr "Corpo do sistema solar"
+msgstr "Corpo do Sistema Solar"
 
 #: plugins/TextUserInterface/src/TextUserInterface.cpp:178
 msgid "Current date/time"
@@ -25991,7 +25992,7 @@ msgstr " [Pressione Enter para ativar]"
 #: plugins/SolarSystemEditor/src/SolarSystemEditor.cpp:151
 #: plugins/SolarSystemEditor/src/gui/SolarSystemManagerWindow.cpp:254
 msgid "Solar System Editor"
-msgstr "Editor do sistema solar"
+msgstr "Editor do Sistema Solar"
 
 #: plugins/SolarSystemEditor/src/SolarSystemEditor.cpp:64
 #: plugins/SolarSystemEditor/src/gui/SolarSystemManagerWindow.cpp:262
@@ -33898,7 +33899,7 @@ msgstr ""
 
 #: plugins/SkyCultureMaker/src/ui_scmSkyCultureDialog.h:1048
 msgid "Zodiac / Lunar System:"
-msgstr "Zodíaco / Sistema Lunar:"
+msgstr "Zodíaco/Sistema lunar:"
 
 #: plugins/SkyCultureMaker/src/ui_scmSkyCultureDialog.h:1049
 msgid ""
@@ -34769,7 +34770,7 @@ msgstr "Bahá’í (Astron.)"
 #: plugins/Calendars/src/ui_calendarsDialog.h:1007
 msgctxt "calendar"
 msgid "Old Hindu Solar"
-msgstr "Hindu Solar Antigo"
+msgstr "Hindu solar antigo"
 
 #: plugins/Calendars/src/Calendars.cpp:461
 msgctxt "calendar"
@@ -34780,7 +34781,7 @@ msgstr "Hindu Lunissolar Antigo"
 #: plugins/Calendars/src/ui_calendarsDialog.h:1010
 msgctxt "calendar"
 msgid "New Hindu Solar"
-msgstr "Hindu Solar Novo"
+msgstr "Hindu solar novo"
 
 #: plugins/Calendars/src/Calendars.cpp:463
 msgctxt "calendar"
@@ -34796,7 +34797,7 @@ msgstr "Hindu Panchang Novo"
 #: plugins/Calendars/src/ui_calendarsDialog.h:1016
 msgctxt "calendar"
 msgid "Hindu Astro Solar"
-msgstr "Hindu Astro Solar"
+msgstr "Hindu astro solar"
 
 #: plugins/Calendars/src/Calendars.cpp:467
 #: plugins/Calendars/src/ui_calendarsDialog.h:1021
@@ -40004,15 +40005,15 @@ msgstr "Calendário Bahá'í (versão astronômica)"
 
 #: plugins/Calendars/src/gui/CalendarsDialog.cpp:225
 msgid "Old Hindu Solar and Lunar calendars"
-msgstr "Calendários Hindus Solar e Lunar Antigos"
+msgstr "Calendários hindus solar e lunar antigos"
 
 #: plugins/Calendars/src/gui/CalendarsDialog.cpp:226
 msgid "New Hindu Solar and Lunar calendars"
-msgstr "Calendários Hindus Solar e Lunar Modernos"
+msgstr "Calendários hindus solar e lunar modernos"
 
 #: plugins/Calendars/src/gui/CalendarsDialog.cpp:227
 msgid "Astronomically 'accurate' Hindu Solar and Lunar calendars"
-msgstr "Calendários Hindus Solar e Lunar Astronomicamente Precisos"
+msgstr "Calendários hindus solar e lunar astronomicamente precisos"
 
 #: plugins/Calendars/src/gui/CalendarsDialog.cpp:228
 msgid "Tibetan (Phuglugs, Phug-pa, K&#x101;lacakra) calendar"
@@ -41849,11 +41850,11 @@ msgstr "Dias"
 
 #: plugins/TimeNavigator/src/ui_timeNavigatorDialog.h:1034
 msgid "Solar day"
-msgstr "Dia Solar"
+msgstr "Dia solar"
 
 #: plugins/TimeNavigator/src/ui_timeNavigatorDialog.h:1041
 msgid "Solar week"
-msgstr "Semana Solar"
+msgstr "Semana solar"
 
 #: plugins/TimeNavigator/src/ui_timeNavigatorDialog.h:1055
 msgid "Sidereal week"

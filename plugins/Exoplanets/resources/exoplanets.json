@@ -7693,6 +7693,25 @@
 			"RA": "16h11m34s",
 			"DE": "+63d8m32s"
 		},
+		"Gaia-15 B":
+		{
+			"exoplanets":
+			[
+				{
+					"mass": 51.1,
+					"radius": 0.96,
+					"period": 74.15995,
+					"semiAxis": 0.3136,
+					"eccentricity": 0.12,
+					"inclination": 89.8,
+					"discovered": 2026,
+					"detectionMethod": "Primary Transit",
+					"planetName": "b"
+				}
+			],
+			"RA": "13h56m22.7s",
+			"DE": "+11d47m36.4s"
+		},
 		"Gaia 19cwm":
 		{
 			"exoplanets":
@@ -7969,6 +7988,23 @@
 			"starAltNames": "Gaia-ASOI-047, Gaia DR3 1457486023639239296",
 			"RA": "13h58m1.5s",
 			"DE": "+31d41m43.7s"
+		},
+		"TIC 172308570":
+		{
+			"exoplanets":
+			[
+				{
+					"mass": 12.4,
+					"period": 3200.0,
+					"eccentricity": 0.7,
+					"inclination": 95.3,
+					"discovered": 2026,
+					"detectionMethod": "Astrometry",
+					"planetName": "a"
+				}
+			],
+			"RA": "6h37m59.2s",
+			"DE": "-28d29m43.3s"
 		},
 		"Gaia DR3 1745837139910836096":
 		{
@@ -18869,11 +18905,11 @@
 			"exoplanets":
 			[
 				{
-					"mass": 2.5,
-					"period": 263.6,
-					"semiAxis": 0.843,
-					"eccentricity": 0.3598,
-					"inclination": 86.0,
+					"mass": 4.6,
+					"period": 262.36,
+					"semiAxis": 0.86,
+					"eccentricity": 0.36,
+					"inclination": 32.0,
 					"angleDistance": 0.022336,
 					"discovered": 2000,
 					"detectionMethod": "Radial Velocity, Astrometry",
@@ -37693,7 +37729,8 @@
 				{
 					"mass": 0.3,
 					"radius": 0.955,
-					"period": 8.83,
+					"period": 8.834978,
+					"semiAxis": 0.0792,
 					"discovered": 2024,
 					"detectionMethod": "Primary Transit",
 					"planetName": "a"
@@ -80739,7 +80776,7 @@
 				},
 				{
 					"mass": 0.0547,
-					"radius": 3.204,
+					"radius": 0.28584,
 					"period": 330.0716,
 					"discovered": 2025,
 					"detectionMethod": "Primary Transit",
@@ -84716,7 +84753,7 @@
 			"exoplanets":
 			[
 				{
-					"radius": 0.02543,
+					"radius": 0.285,
 					"period": 7.416755,
 					"semiAxis": 0.082,
 					"eccentricity": 0.46,
@@ -86795,7 +86832,7 @@
 					"planetName": "a"
 				},
 				{
-					"radius": 2.59,
+					"radius": 0.2311,
 					"period": 15.4130812,
 					"semiAxis": 0.1324,
 					"eccentricity": 0.02,
@@ -107860,7 +107897,7 @@
 			"RA": "14h59m32s",
 			"DE": "+8d51m25.8s"
 		},
-		"LSPM J2043+0445":
+		"LSPM J1534+1800":
 		{
 			"exoplanets":
 			[
@@ -107875,8 +107912,8 @@
 					"planetName": "b"
 				}
 			],
-			"RA": "20h43m23.8s",
-			"DE": "+4d45m55.2s"
+			"RA": "15h34m50.8s",
+			"DE": "+18d0m12.4s"
 		},
 		"LSPM J1627+3328":
 		{
@@ -112587,7 +112624,7 @@
 			"exoplanets":
 			[
 				{
-					"mass": 9.08,
+					"mass": 0.02816,
 					"semiAxis": 3.75,
 					"discovered": 2017,
 					"detectionMethod": "Microlensing",
@@ -112844,7 +112881,7 @@
 			"exoplanets":
 			[
 				{
-					"mass": 0.014,
+					"mass": 0.02479,
 					"semiAxis": 1.18,
 					"discovered": 2018,
 					"detectionMethod": "Microlensing",
@@ -119449,6 +119486,25 @@
 			"RA": "13h19m17.4s",
 			"DE": "-31d27m55.8s"
 		},
+		"TIC 393229954":
+		{
+			"exoplanets":
+			[
+				{
+					"mass": 59.0,
+					"radius": 0.8,
+					"period": 108.25051,
+					"semiAxis": 0.43,
+					"eccentricity": 0.68,
+					"inclination": 88.5,
+					"discovered": 2026,
+					"detectionMethod": "Astrometry",
+					"planetName": "b"
+				}
+			],
+			"RA": "5h46m58.7s",
+			"DE": "-46d42m42.7s"
+		},
 		"TIC 423703298":
 		{
 			"exoplanets":
@@ -120447,7 +120503,7 @@
 			"RA": "12h48m44s",
 			"DE": "+64d51m19s"
 		},
-		"TOI-1154":
+		"TOI-1154 A":
 		{
 			"exoplanets":
 			[
@@ -120456,7 +120512,7 @@
 					"period": 21.74549,
 					"discovered": 2026,
 					"detectionMethod": "Primary Transit",
-					"planetName": "b"
+					"planetName": "a"
 				}
 			],
 			"distance": 93.882,
@@ -130479,7 +130535,7 @@
 			[
 				{
 					"mass": 0.98,
-					"radius": 0.10411,
+					"radius": 1.167,
 					"period": 3.246075,
 					"semiAxis": 0.0456,
 					"eccentricity": 0.0,

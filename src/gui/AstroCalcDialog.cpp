@@ -3503,7 +3503,7 @@ void AstroCalcDialog::enableLocalCoordinatesButton()
 	if ((isSolarEclipsesComputed || isLunarEclipsesComputed || isTransitsComputed) && !isReturned)
 	{
 		ui->localCoordinates->setEnabled(true);
-		ui->localCoordinates->setToolTip(q_("Location is changed! Go to back..."));
+		ui->localCoordinates->setToolTip(q_("Location was changed! Go back..."));
 		ui->localCoordinates->setStyleSheet(QString("QPushButton{ background: red; }"));
 		isLocationChanged = true;
 	}
