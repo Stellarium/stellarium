@@ -1528,7 +1528,7 @@ bool SolarSystem::loadPlanets(const QString& filePath)
 	{
 		auto& texMan = StelApp::getInstance().getTextureManager();
 		const auto path = StelFileMgr::getInstallationDir()+"/textures/earth-shadow.png";
-		Planet::texEarthShadow = texMan.createTexture(path, StelTexture::Params().useLinearSRGB());
+		Planet::texEarthShadow = texMan.createTexture(path, StelTexture::Params().useLinearSRGB().keepFullColorDepth());
 	}
 
 	// Also comets just have static textures.

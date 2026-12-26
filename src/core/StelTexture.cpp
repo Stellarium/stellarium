@@ -39,6 +39,18 @@
 #ifndef GL_TEXTURE_MAX_ANISOTROPY
 # define GL_TEXTURE_MAX_ANISOTROPY 0x84FE
 #endif
+#ifndef GL_UNSIGNED_SHORT_5_6_5
+# define GL_UNSIGNED_SHORT_5_6_5 0x8363
+#endif
+#ifndef GL_UNSIGNED_SHORT_4_4_4_4
+# define GL_UNSIGNED_SHORT_4_4_4_4 0x8033
+#endif
+#ifndef GL_RGB5
+# define GL_RGB5 0x8050
+#endif
+#ifndef GL_RGBA4
+# define GL_RGBA4 0x8056
+#endif
 
 #if QT_VERSION < QT_VERSION_CHECK(5, 15, 0)
 # define Http2AllowedAttribute HTTP2AllowedAttribute
@@ -51,6 +63,34 @@ Q_LOGGING_CATEGORY(Tex,"stel.Texture", QtInfoMsg)
 constexpr double MAX_LOAD_NANOSEC_PER_FRAME = 1e9 / 120;
 
 QPointer<StelTextureMgr> StelTexture::textureMgr;
+StelTexture::ReducedDepth StelTexture::reducedDepth = StelTexture::ReducedDepth::Off;
+
+namespace
+{
+// 4x4 Bayer matrix for ordered dithering when reducing to 4-6 bits per channel
+constexpr int bayer4[4][4] = {
+	{ 0,  8,  2, 10},
+	{12,  4, 14,  6},
+	{ 3, 11,  1,  9},
+	{15,  7, 13,  5}};
+
+// Reduce an 8-bit value v to 0..maxOut. d (8..248) is the dither offset in 1/256 of an output step.
+inline int quantize(int v, int maxOut, int d)
+{
+	return (v * maxOut + d) / 255;
+}
+}
+
+StelTexture::ReducedDepth StelTexture::reducedDepthForThis() const
+{
+	if (!loadParams.allowReducedDepth)
+		return ReducedDepth::Off;
+	// In High Graphics Mode most textures use sRGB internal formats, which have no 16-bit variants,
+	// and the linear ones are mostly data (normal maps, HiPS with linear colors) where 16 bits would hurt.
+	if (StelMainView::getInstance().getGLInformation().isHighGraphicsMode)
+		return ReducedDepth::Off;
+	return reducedDepth;
+}
 
 StelTexture::StelTexture()
 {
@@ -137,19 +177,19 @@ void StelTexture::reportError(const QString& aerrorMessage)
 	emit loadingProcessFinished(true);
 }
 
-StelTexture::GLData StelTexture::imageToGLData(const QImage &image, const int decimateBy)
+StelTexture::GLData StelTexture::imageToGLData(const QImage &image, const int decimateBy, const ReducedDepth depth)
 {
 	GLData ret = GLData();
 	if (image.isNull())
 		return ret;
-	ret.data = convertToGLFormat(image, ret.format, ret.type, decimateBy, ret.width, ret.height);
+	ret.data = convertToGLFormat(image, ret.format, ret.type, decimateBy, ret.width, ret.height, depth);
 	return ret;
 }
 
 /*************************************************************************
  Run in a loader thread (see StelTextureMgr::dispatchDecodes())
  *************************************************************************/
-StelTexture::GLData StelTexture::loadFromPath(const QString &path, const int decimateBy)
+StelTexture::GLData StelTexture::loadFromPath(const QString &path, const int decimateBy, const ReducedDepth depth)
 {
 	try
 	{
@@ -164,7 +204,7 @@ StelTexture::GLData StelTexture::loadFromPath(const QString &path, const int dec
 			if (error==QImageReader::InvalidDataError)
 				qCritical() << "This may also indicate an out-of-memory error.";
 		}
-		return imageToGLData(img, decimateBy);
+		return imageToGLData(img, decimateBy, depth);
 	}
 	catch(std::bad_alloc& ex) //this catches out-of-memory errors from file conversion
 	{
@@ -183,7 +223,7 @@ StelTexture::GLData StelTexture::loadFromPath(const QString &path, const int dec
 	}
 }
 
-StelTexture::GLData StelTexture::loadFromData(const QByteArray& data, const QString& path, const int decimateBy)
+StelTexture::GLData StelTexture::loadFromData(const QByteArray& data, const QString& path, const int decimateBy, const ReducedDepth depth)
 {
 	try
 	{
@@ -196,7 +236,7 @@ StelTexture::GLData StelTexture::loadFromData(const QByteArray& data, const QStr
 			qCritical().noquote().nospace() << "Failed to read texture image "
 			                                << path << ": " << reader.errorString();
 		}
-		return imageToGLData(img, decimateBy);
+		return imageToGLData(img, decimateBy, depth);
 	}
 	catch(std::exception& ex)  //this catches out-of-memory errors from file conversion
 	{
@@ -334,8 +374,8 @@ bool StelTexture::load()
 	// Not a remote file, start a loader from local file.
 	if (loader == Q_NULLPTR)
 	{
-		startAsyncLoader(static_cast<GLData(*)(const QString&, const int)>(loadFromPath),
-		                 fullPath, loadParams.decimation);
+		startAsyncLoader(static_cast<GLData(*)(const QString&, const int, const ReducedDepth)>(loadFromPath),
+		                 fullPath, loadParams.decimation, reducedDepthForThis());
 		return false;
 	}
 	// Wait until the loader finish.
@@ -351,7 +391,7 @@ void StelTexture::onNetworkReply()
 		if(data.isEmpty()) //prevent starting the loader when there is nothing to load
 			reportError(QString("Empty result received for URL: %1").arg(networkReply->url().toString()));
 		else
-			startAsyncLoader(&StelTexture::loadFromData, data, fullPath, loadParams.decimation);
+			startAsyncLoader(&StelTexture::loadFromData, data, fullPath, loadParams.decimation, reducedDepthForThis());
 	}
 	else
 		reportError(networkReply->errorString());
@@ -382,7 +422,7 @@ bool StelTexture::getDimensions(int &awidth, int &aheight)
 	return true;
 }
 
-QByteArray StelTexture::convertToGLFormat(QImage image, GLint& format, GLint& type, int decimate, int& width, int& height)
+QByteArray StelTexture::convertToGLFormat(QImage image, GLint& format, GLint& type, int decimate, int& width, int& height, ReducedDepth depth)
 {
 	QByteArray ret;
 	const auto glInfo = StelMainView::getInstance().getGLInformation();
@@ -414,13 +454,47 @@ QByteArray StelTexture::convertToGLFormat(QImage image, GLint& format, GLint& ty
 	else
 		format = GL_RGB;
 	type = GL_UNSIGNED_BYTE;
+
+	QImage tmp = image.convertToFormat(QImage::Format_ARGB32);
+
+	// 16 bits per pixel: RGB565 for opaque images, optionally RGBA4444 for images with alpha
+	const bool pack16 = (format == GL_RGB  && depth != ReducedDepth::Off) ||
+	                    (format == GL_RGBA && depth == ReducedDepth::All);
+	if (pack16)
+	{
+		type = format == GL_RGB ? GL_UNSIGNED_SHORT_5_6_5 : GL_UNSIGNED_SHORT_4_4_4_4;
+		ret.resize(width * height * 2);
+		// GL reads these as unsigned shorts in native byte order
+		quint16* out = reinterpret_cast<quint16*>(ret.data());
+		for (int row = 0; row < height; ++row)
+		{
+			// the image should be flipped over y: the first row for GL is the last image row
+			const QRgb* p = reinterpret_cast<const QRgb*>(tmp.constScanLine(height - 1 - row));
+			const int* bayerRow = bayer4[row & 3];
+			for (int x = 0; x < width; ++x)
+			{
+				const int d = bayerRow[x & 3] * 16 + 8;
+				const QRgb c = p[x];
+				if (format == GL_RGB)
+					*out++ = static_cast<quint16>((quantize(qRed(c),   31, d) << 11) |
+					                              (quantize(qGreen(c), 63, d) <<  5) |
+					                               quantize(qBlue(c),  31, d));
+				else // alpha is rounded, not dithered, to keep edges clean
+					*out++ = static_cast<quint16>((quantize(qRed(c),   15, d) << 12) |
+					                              (quantize(qGreen(c), 15, d) <<  8) |
+					                              (quantize(qBlue(c),  15, d) <<  4) |
+					                              ((qAlpha(c) * 15 + 127) / 255));
+			}
+		}
+		return ret;
+	}
+
 	int bpp = format == GL_LUMINANCE_ALPHA ? 2 :
 	          format == GL_LUMINANCE ? 1 :
 	          format == GL_RGBA ? 4 :
 	                          3;
 
 	ret.reserve(static_cast<long>(width) * height * bpp);
-	QImage tmp = image.convertToFormat(QImage::Format_ARGB32);
 
 	// convert data
 	// we always use a tightly packed format, with 1-4 bpp
@@ -517,6 +591,11 @@ bool StelTexture::glLoad(const GLData& data)
 			alphaChannel = false;
 	}
 
+	// 16-bit packed pixels (see convertToGLFormat()) are in 2 byte aligned rows
+	const bool packed16 = data.type == GL_UNSIGNED_SHORT_5_6_5 || data.type == GL_UNSIGNED_SHORT_4_4_4_4;
+	if (packed16)
+		gl->glPixelStorei(GL_UNPACK_ALIGNMENT, 2);
+
 	//do pixel transfer
 
 	GLenum format = data.format;
@@ -539,7 +618,12 @@ bool StelTexture::glLoad(const GLData& data)
 			qCritical() << "Bad data format for sRGB color space:" << format;
 			assert(!"sRGB data format must be either RGB or RGBA");
 		}
+		Q_ASSERT(!packed16); // reducedDepthForThis() never asks for 16 bits in High Graphics Mode
 	}
+	// GLES (2 and 3) derives the 16-bit storage from the unsized format and the type.
+	// Desktop GL needs a sized internal format; the driver may still choose more bits.
+	if (packed16 && !StelMainView::getInstance().getGLInformation().isGLES)
+		internalFormat = data.format == GL_RGB ? GL_RGB5 : GL_RGBA4;
 	StelOpenGL::checkGLErrors(__FILE__, __LINE__);
 	gl->glTexImage2D(GL_TEXTURE_2D, 0, internalFormat, width, height, 0, format,
 	                 static_cast<GLenum>(data.type), data.data.constData());
@@ -629,5 +713,5 @@ bool StelTexture::glLoad(const GLData& data)
 // Actually load the texture to openGL memory
 bool StelTexture::glLoad(const QImage& image)
 {
-	return glLoad(imageToGLData(image, loadParams.decimation));
+	return glLoad(imageToGLData(image, loadParams.decimation, reducedDepthForThis()));
 }
