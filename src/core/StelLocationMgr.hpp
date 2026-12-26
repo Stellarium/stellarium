@@ -24,7 +24,10 @@
 #include <QObject>
 #include <QMetaType>
 #include <QMap>
+#include <QColor>
 #include <QImage>
+#include <QPoint>
+#include <QSize>
 #include <QtPositioning/QGeoPositionInfoSource>
 #include <QLoggingCategory>
 #include "VecMath.hpp"
@@ -137,6 +140,9 @@ public:
 	//! This works for the whole globe, even for polar zones, and observes the adjusted zones of Svalbard and Norway.
 	static QPair<int, QChar>utmZone(const double longitude, const double latitude);
 
+	//! Pixel sampled for a ground color on a non-empty equirectangular map.
+	static QPoint mapPixelForCoordinates(double longitude, double latitude, const QSize& mapSize);
+
 public slots:
 	//! Return the StelLocation for a given string
 	//! Can match location name, or coordinates
@@ -148,8 +154,9 @@ public slots:
 	//! return a QStringList of valid timezone names in Stellarium's location database.
 	QStringList getAllTimezoneNames() const;
 
-	//! Retrieve a color from coordinate lookup into the current planet texture (or specialized earth map)
-	QColor getColorForCoordinates(const double lng, const double lat) const;
+	//! Retrieve a color from coordinate lookup into the texture of @p planet (or specialized earth map).
+	//! Only a small neighborhood of the last sample is kept.
+	QColor getColorForCoordinates(const double lng, const double lat, const QString& planet) const;
 
 #ifdef ENABLE_GPS
 	//! Try to get a location from GPS lookup.
@@ -186,8 +193,6 @@ signals:
 private slots:
 	//! Process answer from online lookup of IP address
 	void changeLocationFromNetworkLookup();
-	//! To be connected from StelCore::locationChanged(loc)
-	void changePlanetMapForLocation(StelLocation loc);
 #ifdef ENABLE_GPS
 	void changeLocationFromGPSQuery(const StelLocation& loc);
 	void gpsQueryError(const QString& err);
@@ -231,11 +236,10 @@ private:
 	
 	StelLocation lastResortLocation;
 
-	//! Used to sample a color from our current planet's surface map.
-	//! This must be kept in-sync with the map shown in the LocationDialog.
-	QImage planetSurfaceMap;
-	//! Auxiliary to the surface map. This tracks whether we actually have to load a new image.
-	QString planetName;
+	//! Up to 3x3 pixels around the last lookup, in full-resolution map coordinates.
+	mutable QString sampledMapPath;
+	mutable QPoint sampleOrigin;
+	mutable QImage sampledPixels;
 
 	GPSLookupHelper *nmeaHelper,*libGpsHelper;
 	// Used in the Location from Network query

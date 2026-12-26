@@ -24,6 +24,7 @@
 
 #include <QRect>
 #include <QWidget>
+#include <QImage>
 #include <QPixmap>
 #include <QPainterPath>
 
@@ -49,14 +50,16 @@ public:
 	void setLocationFilter(double longitude, double latitude, double searchRadius);
 
 	void setMap(const QPixmap &map);
+	//! Full-resolution image for sampling the color of a clicked location.
+	QImage mapImage() const { return map.toImage(); }
 
 	void getMapView(double& centerLongitude, double& centerLatitude,
 	                double& zoom) const;
 	void setMapView(double centerLongitude, double centerLatitude, double zoom);
 	
 signals:
-	//! Signal emitted when we click on the map. It also delivers the color value at the clicked point.
-	void positionChanged(double longitude, double latitude, const QColor &color);
+	//! Signal emitted when we click on the map.
+	void positionChanged(double longitude, double latitude);
 	void mapViewChanged(double centerLongitude, double centerLatitude, double zoom);
 
 protected:
