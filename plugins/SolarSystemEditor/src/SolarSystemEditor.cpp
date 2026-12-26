@@ -92,27 +92,7 @@ SolarSystemEditor::~SolarSystemEditor()
 
 void SolarSystemEditor::init()
 {
-	//Get a list of the "default" minor Solar System objects' names:
-	//TODO: Use it as validation for the loading of the plug-in
-	// GZ TBD: Maybe only load the names from ssystem_major.ini, so that even default minor bodies can be reduced by the user.
-	// The current solution loads the default major objects and thus prevents Pluto from deletion.
-//	if (QFile::exists(defaultSolarSystemFilePath))
-//	{
-//		// GZ We no longer prevent users from deleting minor bodies even when they came in the default file!
-//		//defaultSsoIdentifiers = listAllLoadedObjectsInFile(defaultSolarSystemFilePath);
-//	}
-//	else
-//	{
-//		//TODO: Better error message
-//		qDebug() << "SolarSystemEditor: Something is horribly wrong with installdir (minor)" << QDir::toNativeSeparators(StelFileMgr::getInstallationDir());
-//		return;
-//	}
-	if (QFile::exists(majorSolarSystemFilePath))
-	{
-		//defaultSsoIdentifiers.unite(listAllLoadedObjectsInFile(majorSolarSystemFilePath));
-		defaultSsoIdentifiers = listAllLoadedObjectsInFile(majorSolarSystemFilePath);
-	}
-	else
+	if (!QFile::exists(majorSolarSystemFilePath))
 	{
 		qDebug() << "SolarSystemEditor: Something is horribly wrong with installdir (major)" << QDir::toNativeSeparators(StelFileMgr::getInstallationDir());
 		return;
@@ -630,12 +610,6 @@ bool SolarSystemEditor::removeSsoWithName(const QString &name)
 		return false;
 
 	//qDebug() << name;
-//	if (defaultSsoIdentifiers.keys().contains(name))
-//	{
-//		qWarning() << "You can't delete the default Solar System objects like" << name << "for the moment.";
-//		qCritical() << "As of 0.16, this line should be impossible to reach!";
-//		return false;
-//	}
 
 	//Make sure that the file exists
 	if (!QFile::exists(customSolarSystemFilePath))

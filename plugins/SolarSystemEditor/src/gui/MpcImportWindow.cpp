@@ -361,12 +361,10 @@ void MpcImportWindow::populateCandidateObjects(QList<SsoElements> objects)
 	candidatesForUpdate.clear();	// existing objects
 
 	//Get a list of the current objects
-	//QHash<QString,QString> defaultSsoIdentifiers = ssoManager->getDefaultSsoIdentifiers();
 	QHash<QString,QString> loadedSsoIdentifiers = ssoManager->listAllLoadedSsoIdentifiers();
 
 	//Separate the objects into visual (internally unsorted, anyone?) groups in the list
 
-	//int newDefaultSsoIndex = 0;
 	int newLoadedSsoIndex = 0; // existing objects
 	int newNovelSsoIndex = 0; // new objects
 
@@ -402,22 +400,6 @@ void MpcImportWindow::populateCandidateObjects(QList<SsoElements> objects)
 		item->setText(name);
 		item->setFlags(Qt::ItemIsUserCheckable | Qt::ItemIsEnabled);
 		item->setCheckState(Qt::Unchecked);
-
-//		if (defaultSsoIdentifiers.contains(name))
-//		{
-//			//Duplicate of a default solar system object
-//			QFont itemFont(item->font());
-//			itemFont.setBold(true);
-//			item->setFont(itemFont);
-
-//			candidatesForUpdate.append(object);
-
-//			insertionIndex = newDefaultSsoIndex;
-//			newDefaultSsoIndex++;
-//			newLoadedSsoIndex++;
-//			newNovelSsoIndex++;
-//		}
-//		else
 
 		// identify existing (in italic) and new objects
 		if (loadedSsoIdentifiers.contains(name))

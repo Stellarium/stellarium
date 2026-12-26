@@ -181,11 +181,6 @@ public:
 	//! \returns false if the operation has failed for some reason.
 	bool updateSolarSystemConfigurationFile(const QList<SsoElements> &objects, UpdateFlags flags);
 
-	//! Returns the names of the objects listed in the default ssystem_major.ini.
-	//! The default solar system configuration file is assumed to be the one
-	//! in the installation directory.
-	QHash<QString,QString> getDefaultSsoIdentifiers() const {return defaultSsoIdentifiers;}
-
 	//! Lists the objects listed in the current user ssystem.ini.
 	//! As the name suggests, the list is compiled when the function is run.
 	QHash<QString,QString> listAllLoadedSsoIdentifiers() const;
@@ -255,13 +250,6 @@ private:
 	QString defaultSolarSystemFilePath;
 	QString majorSolarSystemFilePath; // install dir's ssystem_major.ini
 
-	//! A hash matching SSO names with the group names used to identify them
-	//! in the configuration file.
-
-	//! The names and group names of all objects in the default ssystem_major.ini.
-	//! The keys are the names, the values are the group names.	
-	QHash<QString, QString> defaultSsoIdentifiers;
-
 	//! Extensive hash of comet cross-reference data.
 	//! When importing MPC data, some extra info can be added from this.
 	QHash<QString, CometDiscoveryData> cometCrossref;
@@ -279,8 +267,7 @@ private:
 	QHash<int, QString> cometLikeAsteroids;
 
 	//! Gets the names of the minor planet objects listed in a ssystem.ini-formatted file.
-	//! Used internally in readAllCurrentSsoNames() and in init() to initialize
-	//! defaultSsoNames.
+	//! Used internally in listAllLoadedSsoIdentifiers().
 	QHash<QString,QString> listAllLoadedObjectsInFile(const QString &filePath) const;
 
 	//! Creates a copy of the default ssystem.ini file in the user data directory.
