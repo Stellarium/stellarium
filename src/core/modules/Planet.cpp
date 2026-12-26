@@ -55,6 +55,7 @@
 
 #include <limits>
 #include <vector>
+#include <QDir>
 #include <QByteArray>
 #include <QFile>
 #include <QTextStream>
@@ -312,15 +313,29 @@ Planet::Planet(const QString& englishName,
 	Q_ASSERT_X(oneMinusOblateness<=1., "Planet.cpp", QString("1-oblateness too large: %1").arg(QString::number(oneMinusOblateness, 'f', 10)).toLatin1() );
 }
 
-void Planet::loadTextures(QHash<QString, QString>& knownPaths)
+QHash<QString, QString> Planet::listTextures()
 {
-	const auto findTexture = [&knownPaths](const QString& name)
+	QHash<QString, QString> files;
+	for (const auto& location : StelFileMgr::getSearchPaths())
+	{
+		const QString folder = location + "/textures/";
+		for (const auto& file : QDir(folder).entryList(QDir::Files))
+			if (!files.contains(file.toLower())) // the first location wins
+				files.insert(file.toLower(), folder + file);
+	}
+	return files;
+}
+
+void Planet::loadTextures(const QHash<QString, QString>& files)
+{
+	const auto findTexture = [&files](const QString& name)
 	{
 		// TODO: use StelFileMgr::findFileInAllPaths() after introducing an Add-On Manager
-		auto it = knownPaths.constFind(name);
-		if (it == knownPaths.constEnd())
-			it = knownPaths.insert(name, StelFileMgr::findFile("textures/"+name, StelFileMgr::File));
-		return *it;
+		const QString path = files.value(name.toLower());
+		if (path.endsWith('/'+name) || (path.isEmpty() && !name.contains('/')))
+			return path;
+		// In a subfolder, or upper and lower case differ: only the system knows if that matters
+		return StelFileMgr::findFile("textures/"+name, StelFileMgr::File);
 	};
 
 	auto& texMan = StelApp::getInstance().getTextureManager();

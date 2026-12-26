@@ -182,9 +182,12 @@ public:
 	// Currently ensured by SolarSystem::init()
 	static void init();
 
+	//! Find all texture files at once. Most bodies have no normal or horizon map, and searching for each is slow.
+	//! @return the paths, by file name in lower case
+	static QHash<QString, QString> listTextures();
 	//! Load the textures named in the constructor.
-	//! @param knownPaths files found so far, or empty strings for missing ones.
-	void loadTextures(QHash<QString, QString>& knownPaths);
+	//! @param files the result of listTextures()
+	void loadTextures(const QHash<QString, QString>& files);
 
 	///////////////////////////////////////////////////////////////////////////
 	// Methods inherited from StelObject
