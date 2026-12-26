@@ -2,125 +2,130 @@
     {
         "name": "setFlagShow",
         "category": "Zodiacal Light - Core",
-        "signature": "void setFlagShow(bool visible)",
-        "description": "Shows or hides the Zodiacal Light rendering. The Zodiacal Light is a faint, diffuse glow along the ecliptic plane, caused by sunlight scattering off interplanetary dust. It is best visible after sunset or before sunrise in very dark skies.",
+        "signature": "setFlagShow(bool b)",
+        "description": "Shows or hides the Zodiacal Light rendering. The Zodiacal Light is a faint, diffuse glow along the ecliptic plane, caused by sunlight scattering off interplanetary dust. It is best visible after sunset or before sunrise in very dark skies.\n\nImplementation: uses LinearFader (*fader = b) — the transition is ANIMATED (fade in/out), not instantaneous. Emits zodiacalLightDisplayedChanged(b). Saved to settings via StelApp::immediateSave(\"astro/flag_zodiacal_light\", b).\n\nIf *fader already equals b, nothing happens (no save, no signal).\n\nThis is the WRITE function for Q_PROPERTY 'flagZodiacalLightDisplayed' (READ: getFlagShow, NOTIFY: zodiacalLightDisplayedChanged). Linked to StelAction 'actionShow_ZodiacalLight' (default shortcut: Ctrl+Shift+Z).",
         "parameters": [
             {
-                "name": "visible",
+                "name": "b",
                 "type": "bool",
-                "description": "`true` to show the Zodiacal Light, `false` to hide it.",
+                "description": "true to show the Zodiacal Light, false to hide it.",
                 "required": true
             }
         ],
         "returnType": "void",
-        "returnDescription": "None.",
         "type": "slot",
-        "alternative": "Use `core.getStelProperty('ZodiacalLight.flagZodiacalLightDisplayed')` to read the current state.",
+        "alternative": "core.setStelProperty('ZodiacalLight.flagZodiacalLightDisplayed', true)",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.14.0",
-            "notes": "This is a `public slot` and is safe to use. The Zodiacal Light feature was introduced in Stellarium 0.14.0."
+            "notes": "Uses LinearFader — transition is animated (not instantaneous). Emits zodiacalLightDisplayedChanged(b). Saved to settings via immediateSave('astro/flag_zodiacal_light'). If *fader already equals b, nothing happens. WRITE for Q_PROPERTY 'flagZodiacalLightDisplayed' (READ: getFlagShow, NOTIFY: zodiacalLightDisplayedChanged). Linked to StelAction 'actionShow_ZodiacalLight' (Ctrl+Shift+Z)."
         },
-        "example": "// Enable Zodiacal Light rendering\nZodiacalLight.setFlagShow(true);\n\n// Disable Zodiacal Light rendering\nZodiacalLight.setFlagShow(false);\n\n// Read current state (alternative method)\nvar visible = core.getStelProperty('ZodiacalLight.flagZodiacalLightDisplayed');"
+        "example": "// Enable Zodiacal Light rendering (fade-in animation)\nZodiacalLight.setFlagShow(true);\n\n// Disable Zodiacal Light rendering (fade-out animation)\nZodiacalLight.setFlagShow(false);\n\n// Read current state (may be mid-fade if just changed)\nvar visible = ZodiacalLight.getFlagShow();\ncore.debug('Zodiacal Light visible: ' + visible);\n\n// Alternative via Q_PROPERTY\ncore.setStelProperty('ZodiacalLight.flagZodiacalLightDisplayed', true);\nvar propVisible = core.getStelProperty('ZodiacalLight.flagZodiacalLightDisplayed');\ncore.debug('Via property: ' + propVisible);"
     },
     {
         "name": "getFlagShow",
         "category": "Zodiacal Light - Core",
-        "signature": "bool getFlagShow()",
-        "description": "Returns whether the Zodiacal Light is currently displayed.",
+        "signature": "getFlagShow()",
+        "description": "Returns whether the Zodiacal Light is currently displayed. Returns *fader — the current fader value, which may be mid-transition if setFlagShow() was just called (the transition is animated via LinearFader).\n\nThis is the READ function for Q_PROPERTY 'flagZodiacalLightDisplayed' (WRITE: setFlagShow, NOTIFY: zodiacalLightDisplayedChanged).",
         "parameters": [],
         "returnType": "bool",
-        "returnDescription": "`true` if the Zodiacal Light is visible, `false` otherwise.",
+        "returnDescription": "true if the Zodiacal Light is visible (fader value), false otherwise.",
         "type": "slot",
+        "readOnly": true,
+        "alternative": "core.getStelProperty('ZodiacalLight.flagZodiacalLightDisplayed')",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.14.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "notes": "const method (readOnly). Returns *fader — may be mid-transition if setFlagShow() was just called (LinearFader animation). READ for Q_PROPERTY 'flagZodiacalLightDisplayed' (WRITE: setFlagShow, NOTIFY: zodiacalLightDisplayedChanged)."
         },
-        "example": "if (ZodiacalLight.getFlagShow()) {\n    core.debug(\"Zodiacal Light is visible\");\n}"
+        "example": "// Read current state\nif (ZodiacalLight.getFlagShow()) {\n    core.debug('Zodiacal Light is visible');\n}\n\n// Toggle pattern\nvar current = ZodiacalLight.getFlagShow();\nZodiacalLight.setFlagShow(!current);\ncore.debug('Toggled to: ' + !current);\n\n// Alternative via Q_PROPERTY\nvar propVisible = core.getStelProperty('ZodiacalLight.flagZodiacalLightDisplayed');\ncore.debug('Via property: ' + propVisible);"
     },
     {
         "name": "setIntensity",
         "category": "Zodiacal Light - Appearance",
-        "signature": "void setIntensity(double intensity)",
-        "description": "Sets the intensity (brightness) of the Zodiacal Light rendering. Values above 1.0 make it appear brighter, below 1.0 dimmer.",
+        "signature": "setIntensity(double aintensity)",
+        "description": "Sets the intensity (brightness) of the Zodiacal Light rendering. Values above 1.0 make it appear brighter, below 1.0 dimmer.\n\nImplementation: uses qFuzzyCompare(aintensity, intensity) — if the new value is approximately equal to the current one, nothing happens (no save, no signal). Emits intensityChanged(intensity). Saved to settings via StelApp::immediateSave(\"astro/zodiacal_light_intensity\", aintensity).\n\nNO clamping — values are stored as-is. Recommended range: 0.0 to 2.0.\n\nThis is the WRITE function for Q_PROPERTY 'intensity' (READ: getIntensity, NOTIFY: intensityChanged).",
         "parameters": [
             {
-                "name": "intensity",
+                "name": "aintensity",
                 "type": "double",
-                "description": "Intensity value (recommended: 0.0 to 2.0, default: 1.0).",
+                "description": "Intensity value (recommended range: 0.0 to 2.0, default: 1.0).",
                 "required": true
             }
         ],
         "returnType": "void",
-        "returnDescription": "None.",
         "type": "slot",
+        "alternative": "core.setStelProperty('ZodiacalLight.intensity', 1.5)",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.14.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "notes": "NO clamping (no qMax/qMin in .cpp). Emits intensityChanged(intensity). Saved to settings via immediateSave('astro/zodiacal_light_intensity'). Uses qFuzzyCompare — if new value is approximately equal to current, nothing happens. WRITE for Q_PROPERTY 'intensity' (READ: getIntensity, NOTIFY: intensityChanged)."
         },
-        "example": "// Make the Zodiacal Light brighter\nZodiacalLight.setIntensity(1.5);\n\n// Make the Zodiacal Light dimmer\nZodiacalLight.setIntensity(0.5);\n\n// Reset to default\nZodiacalLight.setIntensity(1.0);"
+        "example": "// Make the Zodiacal Light brighter\nZodiacalLight.setIntensity(1.5);\n\n// Read back\nvar current = ZodiacalLight.getIntensity();\ncore.debug('Current intensity: ' + current);\n\n// Make the Zodiacal Light dimmer\nZodiacalLight.setIntensity(0.5);\ncore.debug('Dimmed to: ' + ZodiacalLight.getIntensity());\n\n// Reset to default\nZodiacalLight.setIntensity(1.0);\ncore.debug('Reset to default: ' + ZodiacalLight.getIntensity());\n\n// Alternative via Q_PROPERTY\ncore.setStelProperty('ZodiacalLight.intensity', 1.5);"
     },
     {
         "name": "getIntensity",
         "category": "Zodiacal Light - Appearance",
-        "signature": "double getIntensity()",
-        "description": "Returns the current intensity (brightness) of the Zodiacal Light rendering.",
+        "signature": "getIntensity()",
+        "description": "Returns the current intensity (brightness) of the Zodiacal Light rendering.\n\nThis is the READ function for Q_PROPERTY 'intensity' (WRITE: setIntensity, NOTIFY: intensityChanged).",
         "parameters": [],
         "returnType": "double",
         "returnDescription": "Intensity value (default: 1.0).",
         "type": "slot",
+        "readOnly": true,
+        "alternative": "core.getStelProperty('ZodiacalLight.intensity')",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.14.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "notes": "const method (readOnly). READ for Q_PROPERTY 'intensity' (WRITE: setIntensity, NOTIFY: intensityChanged)."
         },
-        "example": "var intensity = ZodiacalLight.getIntensity();\ncore.debug(\"Zodiacal Light intensity: \" + intensity);"
+        "example": "var intensity = ZodiacalLight.getIntensity();\ncore.debug('Zodiacal Light intensity: ' + intensity);\n\nif (intensity > 1.0) {\n    core.debug('Intensity is above default');\n} else if (intensity < 1.0) {\n    core.debug('Intensity is below default');\n}\n\n// Alternative via Q_PROPERTY\nvar propIntensity = core.getStelProperty('ZodiacalLight.intensity');\ncore.debug('Via property: ' + propIntensity);"
     },
     {
         "name": "setColor",
         "category": "Zodiacal Light - Appearance",
-        "signature": "void setColor(Vec3f color)",
-        "description": "Sets the color tint for the Zodiacal Light rendering. White `(1, 1, 1)` gives natural colors (sunlight); other values create color casts.",
+        "signature": "setColor(Vec3f color)",
+        "description": "Sets the color tint for the Zodiacal Light rendering. White (1, 1, 1) gives natural colors (sunlight); other values create color casts.\n\nImplementation: if (c != color) { color = c; emit colorChanged(c); } — if the new color equals the current one, nothing happens (no signal). Emits colorChanged(c).\n\nNOTE: This setter does NOT call StelApp::immediateSave — the change is NOT saved to settings (unlike setIntensity and setFlagShow). This may be a bug in Stellarium; the value is read from 'astro/zodiacal_light_color' at init() but not written back by this setter.\n\nThis is the WRITE function for Q_PROPERTY 'color' (READ: getColor, NOTIFY: colorChanged).",
         "parameters": [
             {
                 "name": "color",
                 "type": "Vec3f",
-                "description": "RGB color vector with values between 0.0 and 1.0.",
+                "description": "RGB color created with core.vec3f(r, g, b) or new Color(r, g, b).toVec3f(), where r,g,b range 0.0-1.0.",
                 "required": true
             }
         ],
         "returnType": "void",
-        "returnDescription": "None.",
         "type": "slot",
+        "alternative": "core.setStelProperty('ZodiacalLight.color', core.vec3f(1.0, 0.95, 0.9))",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.14.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "notes": "Setter accepts const Vec3f&. Both core.vec3f(...) and new Color(...).toVec3f() are valid. Emits colorChanged(c) if c != color. Does NOT call immediateSave — NOT saved to settings (may be a bug). WRITE for Q_PROPERTY 'color' (READ: getColor, NOTIFY: colorChanged). Default color: '1.0,1.0,1.0' (white)."
         },
-        "example": "// Set Zodiacal Light to natural white\nvar white = core.vec3f(1.0, 1.0, 1.0);\nZodiacalLight.setColor(white);\n\n// Set a subtle warm tint (sunlight-like)\nvar warm = core.vec3f(1.0, 0.95, 0.9);\nZodiacalLight.setColor(warm);\n\n// Set a reddish tint\nvar reddish = core.vec3f(1.0, 0.85, 0.8);\nZodiacalLight.setColor(reddish);"
+        "example": "// Method 1: simple literal via core.vec3f (both Qt5 and Qt6)\nZodiacalLight.setColor(core.vec3f(1.0, 0.95, 0.9));\ncore.debug('Set warm tint');\n\n// Method 2: Color wrapper (recommended when computing/modifying)\nvar reddish = new Color(1.0, 0.85, 0.8);\nZodiacalLight.setColor(reddish.toVec3f());\ncore.debug('Set reddish tint');\n\n// Read back safely\nvar current = new Color(ZodiacalLight.getColor());\ncore.debug('Current color: ' + current.toRGBString());\ncore.debug('Hex: ' + current.toHex());\n\n// Reset to natural white\nZodiacalLight.setColor(core.vec3f(1.0, 1.0, 1.0));\ncore.debug('Reset to white');"
     },
     {
         "name": "getColor",
         "category": "Zodiacal Light - Appearance",
-        "signature": "Vec3f getColor()",
-        "description": "Returns the current color tint applied to the Zodiacal Light rendering.",
+        "signature": "getColor()",
+        "description": "Returns the current color tint applied to the Zodiacal Light rendering as a Vec3f. IMPORTANT: On Qt6, Vec3f is opaque — wrap the result in new Color(...) before reading components with getR()/getG()/getB(). Do NOT read .r/.g/.b or [0]/[1]/[2] directly.\n\nThis is the READ function for Q_PROPERTY 'color' (WRITE: setColor, NOTIFY: colorChanged).",
         "parameters": [],
         "returnType": "Vec3f",
-        "returnDescription": "RGB color vector.",
+        "returnDescription": "RGB color as Vec3f. Wrap in new Color(...) to inspect components on Qt6.",
         "type": "slot",
+        "readOnly": true,
+        "alternative": "core.getStelProperty('ZodiacalLight.color')",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.14.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "notes": "const method (readOnly). Getter returns Vec3f. MUST wrap in new Color(...) before reading components on Qt6. READ for Q_PROPERTY 'color' (WRITE: setColor, NOTIFY: colorChanged). Default color: '1.0,1.0,1.0' (white)."
         },
-        "example": "var color = ZodiacalLight.getColor();\ncore.debug(\"Zodiacal Light color: RGB(\" + color[0] + \", \" + color[1] + \", \" + color[2] + \")\");"
+        "example": "// Correct: wrap the returned Vec3f in a Color\nvar color = new Color(ZodiacalLight.getColor());\ncore.debug('Zodiacal Light color: ' + color.toRGBString());\ncore.debug('Hex: ' + color.toHex());\n\nvar r = color.getR();\nvar g = color.getG();\nvar b = color.getB();\ncore.debug('R=' + r + ' G=' + g + ' B=' + b);\n\n// WRONG on Qt6 (do not use):\n// var c = ZodiacalLight.getColor();\n// var r = c[0];   // undefined on Qt6\n// var r = c.r;    // undefined on Qt6\n\n// Alternative via Q_PROPERTY (wrap in Color!)\nvar propColor = new Color(core.getStelProperty('ZodiacalLight.color'));\ncore.debug('Via property: ' + propColor.toRGBString());"
     }
 ]

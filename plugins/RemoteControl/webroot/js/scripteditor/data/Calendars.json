@@ -1,684 +1,1824 @@
 [
     {
-        "name": "enabled",
-        "category": "Calendars - Core",
-        "signature": "bool enabled",
-        "type": "property",
-        "access": "read-write",
-        "description": "Enable or disable the Calendars plugin display overlay.",
-        "example": "// Enable calendars overlay\ncore.setStelProperty(\"Calendars.enabled\", true);\n\n// Check if enabled\nvar isEnabled = core.getStelProperty(\"Calendars.enabled\");\ncore.debug(\"Calendars enabled: \" + isEnabled);"
-    },
-    {
-        "name": "flagTextColorOverride",
-        "category": "Calendars - Appearance",
-        "signature": "bool flagTextColorOverride",
-        "type": "property",
-        "access": "read-write",
-        "description": "Override the default text color with a custom color set by textColor property.",
-        "example": "// Enable custom text color\ncore.setStelProperty(\"Calendars.flagTextColorOverride\", true);\n\n// Set custom color\ncore.setStelProperty(\"Calendars.textColor\", core.vec3f(1.0, 0.8, 0.5));"
-    },
-    {
-        "name": "textColor",
-        "category": "Calendars - Appearance",
-        "signature": "Vec3f textColor",
-        "type": "property",
-        "access": "read-write",
-        "description": "Custom text color for calendars overlay (used when flagTextColorOverride is true).",
-        "example": "// Set text color to gold\ncore.setStelProperty(\"Calendars.textColor\", core.vec3f(1.0, 0.84, 0.0));"
-    },
-    {
-        "name": "flagShowGregorian",
-        "category": "Calendars - Display",
-        "signature": "bool flagShowGregorian",
-        "type": "property",
-        "access": "read-write",
-        "description": "Show or hide Gregorian calendar in the overlay display.",
-        "example": "// Show Gregorian calendar\ncore.setStelProperty(\"Calendars.flagShowGregorian\", true);"
-    },
-    {
-        "name": "flagShowJulian",
-        "category": "Calendars - Display",
-        "signature": "bool flagShowJulian",
-        "type": "property",
-        "access": "read-write",
-        "description": "Show or hide Julian calendar in the overlay display.",
-        "example": "// Show Julian calendar\ncore.setStelProperty(\"Calendars.flagShowJulian\", true);"
-    },
-    {
-        "name": "flagShowIslamic",
-        "category": "Calendars - Display",
-        "signature": "bool flagShowIslamic",
-        "type": "property",
-        "access": "read-write",
-        "description": "Show or hide Islamic (Hijri) calendar in the overlay display.",
-        "example": "// Show Islamic calendar\ncore.setStelProperty(\"Calendars.flagShowIslamic\", true);"
-    },
-    {
-        "name": "flagShowHebrew",
-        "category": "Calendars - Display",
-        "signature": "bool flagShowHebrew",
-        "type": "property",
-        "access": "read-write",
-        "description": "Show or hide Hebrew calendar in the overlay display.",
-        "example": "// Show Hebrew calendar\ncore.setStelProperty(\"Calendars.flagShowHebrew\", true);"
-    },
-    {
-        "name": "flagShowChinese",
-        "category": "Calendars - Display",
-        "signature": "bool flagShowChinese",
-        "type": "property",
-        "access": "read-write",
-        "description": "Show or hide Chinese calendar in the overlay display.",
-        "example": "// Show Chinese calendar\ncore.setStelProperty(\"Calendars.flagShowChinese\", true);"
-    },
-    {
-        "name": "flagShowJapanese",
-        "category": "Calendars - Display",
-        "signature": "bool flagShowJapanese",
-        "type": "property",
-        "access": "read-write",
-        "description": "Show or hide Japanese calendar in the overlay display.",
-        "example": "// Show Japanese calendar\ncore.setStelProperty(\"Calendars.flagShowJapanese\", true);"
-    },
-    {
-        "name": "flagShowKorean",
-        "category": "Calendars - Display",
-        "signature": "bool flagShowKorean",
-        "type": "property",
-        "access": "read-write",
-        "description": "Show or hide Korean calendar in the overlay display.",
-        "example": "// Show Korean calendar\ncore.setStelProperty(\"Calendars.flagShowKorean\", true);"
-    },
-    {
-        "name": "flagShowVietnamese",
-        "category": "Calendars - Display",
-        "signature": "bool flagShowVietnamese",
-        "type": "property",
-        "access": "read-write",
-        "description": "Show or hide Vietnamese calendar in the overlay display.",
-        "example": "// Show Vietnamese calendar\ncore.setStelProperty(\"Calendars.flagShowVietnamese\", true);"
-    },
-    {
-        "name": "flagShowMayaLongCount",
-        "category": "Calendars - Display",
-        "signature": "bool flagShowMayaLongCount",
-        "type": "property",
-        "access": "read-write",
-        "description": "Show or hide Maya Long Count calendar in the overlay display.",
-        "example": "// Show Maya Long Count\ncore.setStelProperty(\"Calendars.flagShowMayaLongCount\", true);"
-    },
-    {
-        "name": "flagShowNewHinduSolar",
-        "category": "Calendars - Display",
-        "signature": "bool flagShowNewHinduSolar",
-        "type": "property",
-        "access": "read-write",
-        "description": "Show or hide New Hindu Solar calendar in the overlay display.",
-        "example": "// Show New Hindu Solar calendar\ncore.setStelProperty(\"Calendars.flagShowNewHinduSolar\", true);"
-    },
-    {
-        "name": "flagShowNewHinduLunar",
-        "category": "Calendars - Display",
-        "signature": "bool flagShowNewHinduLunar",
-        "type": "property",
-        "access": "read-write",
-        "description": "Show or hide New Hindu Lunar (Panchang) calendar in the overlay display.",
-        "example": "// Show New Hindu Lunar calendar\ncore.setStelProperty(\"Calendars.flagShowNewHinduLunar\", true);"
-    },
-    {
-        "name": "flagShowTibetan",
-        "category": "Calendars - Display",
-        "signature": "bool flagShowTibetan",
-        "type": "property",
-        "access": "read-write",
-        "description": "Show or hide Tibetan (Phuglugs) calendar in the overlay display.",
-        "example": "// Show Tibetan calendar\ncore.setStelProperty(\"Calendars.flagShowTibetan\", true);"
-    },
-    {
-        "name": "enable",
-        "category": "Calendars - Core",
-        "signature": "void enable(bool b)",
-        "type": "slot",
-        "description": "Enable or disable the Calendars plugin display. Equivalent to setting the 'enabled' property.",
-        "parameters": [
-            {
-                "name": "b",
-                "type": "bool",
-                "description": "true to enable, false to disable",
-                "required": true
-            }
-        ],
-        "returnType": "void",
-        "example": "// Enable calendars overlay\nCalendars.enable(true);"
-    },
-    {
         "name": "isEnabled",
         "category": "Calendars - Core",
-        "signature": "bool isEnabled()",
-        "type": "slot",
-        "description": "Returns whether the Calendars plugin overlay is enabled.",
+        "signature": "isEnabled()",
+        "description": "Returns whether the Calendars plugin overlay is currently enabled (displayed).\n\nThis is the READ function for Q_PROPERTY 'enabled' (WRITE: enable, NOTIFY: enabledChanged).",
         "parameters": [],
         "returnType": "bool",
-        "example": "if (Calendars.isEnabled()) {\n    core.debug(\"Calendars overlay is visible\");\n}"
-    },
-    {
-        "name": "exportCalendars",
-        "category": "Calendars - Export",
-        "signature": "void exportCalendars()",
+        "returnDescription": "true if the Calendars overlay is visible, false otherwise.",
         "type": "slot",
-        "description": "Exports the currently displayed calendar data to an HTML file saved as 'Calendars.html' in Stellarium's user data directory.",
-        "parameters": [],
-        "returnType": "void",
-        "example": "// Export current calendar data to HTML\nCalendars.exportCalendars();\ncore.debug(\"Calendar data exported to Calendars.html\");"
-    },
-    {
-        "name": "showGregorian",
-        "category": "Calendars - Control",
-        "signature": "void showGregorian(bool b)",
-        "type": "slot",
-        "description": "Shows or hides the Gregorian calendar in the overlay.",
-        "parameters": [
-            {
-                "name": "b",
-                "type": "bool",
-                "description": "true to show, false to hide",
-                "required": true
-            }
-        ],
-        "returnType": "void",
-        "example": "// Show Gregorian calendar\nCalendars.showGregorian(true);"
-    },
-    {
-        "name": "isGregorianDisplayed",
-        "category": "Calendars - Control",
-        "signature": "bool isGregorianDisplayed()",
-        "type": "slot",
-        "description": "Returns whether the Gregorian calendar is currently displayed.",
-        "parameters": [],
-        "returnType": "bool",
-        "example": "if (Calendars.isGregorianDisplayed()) {\n    core.debug(\"Gregorian calendar is visible\");\n}"
-    },
-    {
-        "name": "showJulian",
-        "category": "Calendars - Control",
-        "signature": "void showJulian(bool b)",
-        "type": "slot",
-        "description": "Shows or hides the Julian calendar in the overlay.",
-        "parameters": [
-            {
-                "name": "b",
-                "type": "bool",
-                "description": "true to show, false to hide",
-                "required": true
-            }
-        ],
-        "returnType": "void",
-        "example": "// Show Julian calendar\nCalendars.showJulian(true);"
-    },
-    {
-        "name": "showIslamic",
-        "category": "Calendars - Control",
-        "signature": "void showIslamic(bool b)",
-        "type": "slot",
-        "description": "Shows or hides the Islamic (Hijri) calendar in the overlay.",
-        "parameters": [
-            {
-                "name": "b",
-                "type": "bool",
-                "description": "true to show, false to hide",
-                "required": true
-            }
-        ],
-        "returnType": "void",
-        "example": "// Show Islamic calendar\nCalendars.showIslamic(true);"
-    },
-    {
-        "name": "showHebrew",
-        "category": "Calendars - Control",
-        "signature": "void showHebrew(bool b)",
-        "type": "slot",
-        "description": "Shows or hides the Hebrew calendar in the overlay.",
-        "parameters": [
-            {
-                "name": "b",
-                "type": "bool",
-                "description": "true to show, false to hide",
-                "required": true
-            }
-        ],
-        "returnType": "void",
-        "example": "// Show Hebrew calendar\nCalendars.showHebrew(true);"
-    },
-    {
-        "name": "showChinese",
-        "category": "Calendars - Control",
-        "signature": "void showChinese(bool b)",
-        "type": "slot",
-        "description": "Shows or hides the Chinese calendar in the overlay.",
-        "parameters": [
-            {
-                "name": "b",
-                "type": "bool",
-                "description": "true to show, false to hide",
-                "required": true
-            }
-        ],
-        "returnType": "void",
-        "example": "// Show Chinese calendar with solar terms\nCalendars.showChinese(true);"
-    },
-    {
-        "name": "showJapanese",
-        "category": "Calendars - Control",
-        "signature": "void showJapanese(bool b)",
-        "type": "slot",
-        "description": "Shows or hides the Japanese calendar in the overlay (based on Chinese calendar with Tokyo location).",
-        "parameters": [
-            {
-                "name": "b",
-                "type": "bool",
-                "description": "true to show, false to hide",
-                "required": true
-            }
-        ],
-        "returnType": "void",
-        "example": "// Show Japanese calendar\nCalendars.showJapanese(true);"
-    },
-    {
-        "name": "showKorean",
-        "category": "Calendars - Control",
-        "signature": "void showKorean(bool b)",
-        "type": "slot",
-        "description": "Shows or hides the Korean calendar in the overlay (based on Chinese calendar with Seoul location).",
-        "parameters": [
-            {
-                "name": "b",
-                "type": "bool",
-                "description": "true to show, false to hide",
-                "required": true
-            }
-        ],
-        "returnType": "void",
-        "example": "// Show Korean calendar\nCalendars.showKorean(true);"
-    },
-    {
-        "name": "showVietnamese",
-        "category": "Calendars - Control",
-        "signature": "void showVietnamese(bool b)",
-        "type": "slot",
-        "description": "Shows or hides the Vietnamese calendar in the overlay (based on Chinese calendar with Saigon location).",
-        "parameters": [
-            {
-                "name": "b",
-                "type": "bool",
-                "description": "true to show, false to hide",
-                "required": true
-            }
-        ],
-        "returnType": "void",
-        "example": "// Show Vietnamese calendar\nCalendars.showVietnamese(true);"
-    },
-    {
-        "name": "showMayaLongCount",
-        "category": "Calendars - Control",
-        "signature": "void showMayaLongCount(bool b)",
-        "type": "slot",
-        "description": "Shows or hides the Maya Long Count calendar in the overlay (baktun, katun, tun, uinal, kin).",
-        "parameters": [
-            {
-                "name": "b",
-                "type": "bool",
-                "description": "true to show, false to hide",
-                "required": true
-            }
-        ],
-        "returnType": "void",
-        "example": "// Show Maya Long Count\nCalendars.showMayaLongCount(true);"
-    },
-    {
-        "name": "showMayaHaab",
-        "category": "Calendars - Control",
-        "signature": "void showMayaHaab(bool b)",
-        "type": "slot",
-        "description": "Shows or hides the Maya Haab (solar) calendar in the overlay.",
-        "parameters": [
-            {
-                "name": "b",
-                "type": "bool",
-                "description": "true to show, false to hide",
-                "required": true
-            }
-        ],
-        "returnType": "void",
-        "example": "// Show Maya Haab calendar\nCalendars.showMayaHaab(true);"
-    },
-    {
-        "name": "showMayaTzolkin",
-        "category": "Calendars - Control",
-        "signature": "void showMayaTzolkin(bool b)",
-        "type": "slot",
-        "description": "Shows or hides the Maya Tzolkin (sacred) calendar in the overlay.",
-        "parameters": [
-            {
-                "name": "b",
-                "type": "bool",
-                "description": "true to show, false to hide",
-                "required": true
-            }
-        ],
-        "returnType": "void",
-        "example": "// Show Maya Tzolkin calendar\nCalendars.showMayaTzolkin(true);"
-    },
-    {
-        "name": "showNewHinduSolar",
-        "category": "Calendars - Control",
-        "signature": "void showNewHinduSolar(bool b)",
-        "type": "slot",
-        "description": "Shows or hides the New Hindu Solar calendar in the overlay.",
-        "parameters": [
-            {
-                "name": "b",
-                "type": "bool",
-                "description": "true to show, false to hide",
-                "required": true
-            }
-        ],
-        "returnType": "void",
-        "example": "// Show New Hindu Solar calendar\nCalendars.showNewHinduSolar(true);"
-    },
-    {
-        "name": "showNewHinduLunar",
-        "category": "Calendars - Control",
-        "signature": "void showNewHinduLunar(bool b)",
-        "type": "slot",
-        "description": "Shows or hides the New Hindu Lunar calendar (Panchang) in the overlay.",
-        "parameters": [
-            {
-                "name": "b",
-                "type": "bool",
-                "description": "true to show, false to hide",
-                "required": true
-            }
-        ],
-        "returnType": "void",
-        "example": "// Show New Hindu Lunar calendar with Panchang\nCalendars.showNewHinduLunar(true);"
-    },
-    {
-        "name": "showTibetan",
-        "category": "Calendars - Control",
-        "signature": "void showTibetan(bool b)",
-        "type": "slot",
-        "description": "Shows or hides the Tibetan (Phuglugs) calendar in the overlay.",
-        "parameters": [
-            {
-                "name": "b",
-                "type": "bool",
-                "description": "true to show, false to hide",
-                "required": true
-            }
-        ],
-        "returnType": "void",
-        "example": "// Show Tibetan calendar\nCalendars.showTibetan(true);"
-    },
-    {
-        "name": "setTextColor",
-        "category": "Calendars - Appearance",
-        "signature": "void setTextColor(const Vec3f& newColor)",
-        "type": "slot",
-        "description": "Sets the custom text color for the calendars overlay.",
-        "parameters": [
-            {
-                "name": "newColor",
-                "type": "Vec3f",
-                "description": "RGB color vector (values 0.0 to 1.0)",
-                "required": true
-            }
-        ],
-        "returnType": "void",
-        "example": "// Set text color to bright white\nvar white = core.vec3f(1.0, 1.0, 1.0);\nCalendars.setTextColor(white);\nCalendars.setFlagTextColorOverride(true);"
-    },
-    {
-        "name": "getTextColor",
-        "category": "Calendars - Appearance",
-        "signature": "Vec3f getTextColor()",
-        "type": "slot",
-        "description": "Returns the current custom text color.",
-        "parameters": [],
-        "returnType": "Vec3f",
-        "example": "var colorStr = core.getStelProperty(\"Calendars.textColor\");\ncore.debug(\"Text color:\", colorStr);"
-    },
-    {
-        "name": "setFlagTextColorOverride",
-        "category": "Calendars - Appearance",
-        "signature": "void setFlagTextColorOverride(bool b)",
-        "type": "slot",
-        "description": "Enables or disables custom text color override.",
-        "parameters": [
-            {
-                "name": "b",
-                "type": "bool",
-                "description": "true to use custom color, false to use default",
-                "required": true
-            }
-        ],
-        "returnType": "void",
-        "example": "// Use custom text color\nCalendars.setFlagTextColorOverride(true);"
+        "readOnly": true,
+        "alternative": "core.getStelProperty('Calendars.enabled')",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "const method (readOnly). READ for Q_PROPERTY 'enabled' (WRITE: enable, NOTIFY: enabledChanged). Default: true (constructor)."
+        },
+        "example": "if (Calendars.isEnabled()) {\n    core.debug('Calendars overlay is visible');\n} else {\n    core.debug('Calendars overlay is hidden');\n}\n\n// Alternative via Q_PROPERTY\nvar propEnabled = core.getStelProperty('Calendars.enabled');\ncore.debug('Via property: ' + propEnabled);"
     },
     {
         "name": "getFlagTextColorOverride",
         "category": "Calendars - Appearance",
-        "signature": "bool getFlagTextColorOverride()",
-        "type": "slot",
-        "description": "Returns whether custom text color override is enabled.",
+        "signature": "getFlagTextColorOverride()",
+        "description": "Returns whether the custom text color override is enabled. When true, the color set by setTextColor() is used for the Calendars overlay. When false, the default/info color is used.\n\nThis is the READ function for Q_PROPERTY 'flagTextColorOverride' (WRITE: setFlagTextColorOverride, NOTIFY: flagTextColorOverrideChanged).",
         "parameters": [],
         "returnType": "bool",
-        "example": "if (Calendars.getFlagTextColorOverride()) {\n    core.debug(\"Using custom text color\");\n}"
+        "returnDescription": "true if custom text color override is active, false otherwise.",
+        "type": "slot",
+        "readOnly": true,
+        "alternative": "core.getStelProperty('Calendars.flagTextColorOverride')",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "const method (readOnly). READ for Q_PROPERTY 'flagTextColorOverride' (WRITE: setFlagTextColorOverride, NOTIFY: flagTextColorOverrideChanged). Default: false (constructor)."
+        },
+        "example": "if (Calendars.getFlagTextColorOverride()) {\n    core.debug('Using custom text color');\n} else {\n    core.debug('Using default text color');\n}\n\n// Alternative via Q_PROPERTY\nvar propOverride = core.getStelProperty('Calendars.flagTextColorOverride');\ncore.debug('Via property: ' + propOverride);"
     },
     {
-        "name": "GregorianCalendar",
-        "category": "Calendars - Calendar Objects",
-        "signature": "GregorianCalendar",
-        "type": "calendar",
-        "description": "Functions for the Gregorian calendar (proleptic, with year zero).",
-        "example": "// Get current Gregorian date as array\nvar date = GregorianCalendar.getDate();\ncore.debug(\"Year:\", date[0], \"Month:\", date[1], \"Day:\", date[2]);\n\n// Check if year 2000 is leap\nvar isLeap = GregorianCalendar.isLeap(2000);\ncore.debug(\"2000 is leap:\", isLeap);\n\n// Get Easter date for a year\nvar easterRD = GregorianCalendar.easter(2024);\nvar easterDate = GregorianCalendar.getFormattedDateString();\n\n// Set Stellarium date from Gregorian date\nGregorianCalendar.setDate([2024, 12, 25]);\n\n// Convert Gregorian to RD (Rata Die) number\nvar rd = GregorianCalendar.fixedFromGregorian([2024, 3, 14]);\ncore.debug(\"RD number:\", rd);\n\n// Convert RD back to Gregorian\nvar greg = GregorianCalendar.gregorianFromFixed(rd);\ncore.debug(\"Date:\", greg[0], greg[1], greg[2]);"
+        "name": "setFlagTextColorOverride",
+        "category": "Calendars - Appearance",
+        "signature": "setFlagTextColorOverride(bool b)",
+        "description": "Enables or disables custom text color override. When true, the color set by setTextColor() is used for the Calendars overlay. When false, the default/info color is used.\n\nImplementation: if (b != flagTextColorOverride) { flagTextColorOverride = b; conf->setValue(\"Calendars/flag_text_color_override\", b); emit flagTextColorOverrideChanged(b); }\n\nIf b already equals flagTextColorOverride, nothing happens (no save, no signal). Saved to settings via conf->setValue(). Emits flagTextColorOverrideChanged(b).\n\nThis is the WRITE function for Q_PROPERTY 'flagTextColorOverride' (READ: getFlagTextColorOverride, NOTIFY: flagTextColorOverrideChanged).",
+        "parameters": [
+            {
+                "name": "b",
+                "type": "bool",
+                "description": "true to use custom color, false to use default/info color",
+                "required": true
+            }
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "alternative": "core.setStelProperty('Calendars.flagTextColorOverride', true)",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "Saved to settings via conf->setValue('Calendars/flag_text_color_override'). Emits flagTextColorOverrideChanged(b). If b already equals flagTextColorOverride, nothing happens. WRITE for Q_PROPERTY 'flagTextColorOverride' (READ: getFlagTextColorOverride, NOTIFY: flagTextColorOverrideChanged). Default: false."
+        },
+        "example": "// Enable custom text color override\nCalendars.setFlagTextColorOverride(true);\n\n// Read back\nvar current = Calendars.getFlagTextColorOverride();\ncore.debug('Override enabled: ' + current);\n\n// Disable\nCalendars.setFlagTextColorOverride(false);\ncore.debug('Override disabled: ' + Calendars.getFlagTextColorOverride());\n\n// Alternative via Q_PROPERTY\ncore.setStelProperty('Calendars.flagTextColorOverride', true);"
     },
     {
-        "name": "JulianCalendar",
-        "category": "Calendars - Calendar Objects",
-        "signature": "JulianCalendar",
-        "type": "calendar",
-        "description": "Functions for the Julian calendar (no year zero).",
-        "example": "// Get current Julian date\nvar julian = JulianCalendar.getDate();\ncore.debug(\"Julian:\", julian[0], julian[1], julian[2]);\n\n// Check if Julian year is leap\nvar isLeap = JulianCalendar.isLeap(1700);\ncore.debug(\"Julian 1700 is leap:\", isLeap); // true (different from Gregorian)\n\n// Convert Gregorian to Julian date\nvar rd = GregorianCalendar.fixedFromGregorian([1582, 10, 4]);\nvar julianDate = JulianCalendar.julianFromFixed(rd);\ncore.debug(\"Last Julian date:\", julianDate);\n\n// Set Stellarium date using Julian calendar\nJulianCalendar.setDate([1582, 10, 4]);"
+        "name": "getTextColor",
+        "category": "Calendars - Appearance",
+        "signature": "getTextColor()",
+        "description": "Returns the current custom text color for the Calendars overlay as a Vec3f. IMPORTANT: On Qt6, Vec3f is opaque — wrap the result in new Color(...) before reading components with getR()/getG()/getB(). Do NOT read .r/.g/.b or [0]/[1]/[2] directly.\n\nThis is the READ function for Q_PROPERTY 'textColor' (WRITE: setTextColor, NOTIFY: textColorChanged).",
+        "parameters": [],
+        "returnType": "Vec3f",
+        "returnDescription": "RGB color as Vec3f. Wrap in new Color(...) to inspect components on Qt6.",
+        "type": "slot",
+        "readOnly": true,
+        "alternative": "core.getStelProperty('Calendars.textColor')",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "const method (readOnly). Getter returns Vec3f. MUST wrap in new Color(...) before reading components on Qt6. READ for Q_PROPERTY 'textColor' (WRITE: setTextColor, NOTIFY: textColorChanged). Default: from 'color/default_color' (0.5,0.5,0.7)."
+        },
+        "example": "// Correct: wrap the returned Vec3f in a Color\nvar color = new Color(Calendars.getTextColor());\ncore.debug('Text color: ' + color.toRGBString());\ncore.debug('Hex: ' + color.toHex());\n\nvar r = color.getR();\nvar g = color.getG();\nvar b = color.getB();\ncore.debug('R=' + r + ' G=' + g + ' B=' + b);\n\n// WRONG on Qt6 (do not use):\n// var c = Calendars.getTextColor();\n// var r = c[0];   // undefined on Qt6\n// var r = c.r;    // undefined on Qt6\n\n// Alternative via Q_PROPERTY (wrap in Color!)\nvar propColor = new Color(core.getStelProperty('Calendars.textColor'));\ncore.debug('Via property: ' + propColor.toRGBString());"
     },
     {
-        "name": "IslamicCalendar",
-        "category": "Calendars - Calendar Objects",
-        "signature": "IslamicCalendar",
-        "type": "calendar",
-        "description": "Functions for the Islamic (Hijri) calendar.",
-        "example": "// Get current Islamic date\nvar islamic = IslamicCalendar.getDate();\ncore.debug(\"Islamic year:\", islamic[0], \"month:\", islamic[1], \"day:\", islamic[2]);\n\n// Get formatted Islamic date string\nvar dateStr = IslamicCalendar.getFormattedDateString();\ncore.debug(\"Islamic date:\", dateStr);\n\n// Set Stellarium date using Islamic calendar\nIslamicCalendar.setDate([1445, 9, 1]); // First day of Ramadan"
+        "name": "setTextColor",
+        "category": "Calendars - Appearance",
+        "signature": "setTextColor(Vec3f newColor)",
+        "description": "Sets the custom text color for the Calendars overlay. Accepts a Vec3f RGB color. Pass core.vec3f(r, g, b) for simple literals, or new Color(...).toVec3f() for computed/modified colors.\n\nImplementation: if (newColor != textColor) { textColor = newColor; emit textColorChanged(textColor); }\n\nIf newColor equals textColor, nothing happens (no signal). Emits textColorChanged(textColor).\n\nNOTE: This setter does NOT call conf->setValue — the change is NOT saved to settings (unlike enable, showX, setFlagTextColorOverride). This may be a bug in Stellarium; the value is read from 'Calendars/text_color' at loadSettings() but not written back by this setter.\n\nThis is the WRITE function for Q_PROPERTY 'textColor' (READ: getTextColor, NOTIFY: textColorChanged).",
+        "parameters": [
+            {
+                "name": "newColor",
+                "type": "Vec3f",
+                "description": "RGB color created with core.vec3f(r, g, b) or new Color(r, g, b).toVec3f(), where r,g,b range 0.0-1.0.",
+                "required": true
+            }
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "alternative": "core.setStelProperty('Calendars.textColor', core.vec3f(1.0, 0.84, 0.0))",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "Setter accepts const Vec3f&. Both core.vec3f(...) and new Color(...).toVec3f() are valid. Emits textColorChanged(textColor) if newColor != textColor. Does NOT call conf->setValue — NOT saved to settings (may be a bug). WRITE for Q_PROPERTY 'textColor' (READ: getTextColor, NOTIFY: textColorChanged)."
+        },
+        "example": "// Method 1: simple literal via core.vec3f (both Qt5 and Qt6)\nCalendars.setTextColor(core.vec3f(1.0, 0.84, 0.0));\ncore.debug('Set text color to gold');\n\n// Method 2: Color wrapper (recommended when computing/modifying)\nvar white = new Color(1.0, 1.0, 1.0);\nCalendars.setTextColor(white.toVec3f());\ncore.debug('Set text color to white');\n\n// Read back safely\nvar current = new Color(Calendars.getTextColor());\ncore.debug('Current text color: ' + current.toRGBString());\ncore.debug('Hex: ' + current.toHex());\n\n// Enable override to actually use the custom color\nCalendars.setFlagTextColorOverride(true);"
     },
     {
-        "name": "HebrewCalendar",
-        "category": "Calendars - Calendar Objects",
-        "signature": "HebrewCalendar",
-        "type": "calendar",
-        "description": "Functions for the Hebrew calendar.",
-        "example": "// Get current Hebrew date\nvar hebrew = HebrewCalendar.getDate();\ncore.debug(\"Hebrew year:\", hebrew[0], \"month:\", hebrew[1], \"day:\", hebrew[2]);\n\n// Check if Hebrew year is leap (has Adar I)\n// Set date for Passover\nHebrewCalendar.setDate([5784, 7, 15]);\nvar passoverStr = HebrewCalendar.getFormattedDateString();"
+        "name": "exportCalendars",
+        "category": "Calendars - Export",
+        "signature": "exportCalendars()",
+        "description": "Exports the currently displayed calendar data to an HTML file saved as 'Calendar.html' (singular!) in Stellarium's user data directory.\n\nNOTE: The .hpp comment says 'Calendars.html' (plural), but the actual implementation in .cpp writes 'Calendar.html' (singular). This is a discrepancy between documentation and implementation.\n\nThe file is written with QIODevice::WriteOnly | QIODevice::Truncate | QIODevice::Text | QIODevice::Unbuffered. The HTML table contains the same data as displayed on screen (createTableToDraw()).\n\nLinked to StelAction 'actionShow_Calendars_export' (no default hotkey — users can define their own).",
+        "parameters": [],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "Writes 'Calendar.html' (singular) — NOT 'Calendars.html' as the .hpp comment says. File path: StelFileMgr::getUserDir() + '/Calendar.html'. Linked to StelAction 'actionShow_Calendars_export' (no default hotkey)."
+        },
+        "example": "// Export current calendar data to HTML\nCalendars.exportCalendars();\ncore.debug('Calendar data exported to Calendar.html (singular)');\n\n// Note: the file is written to Stellarium's user data directory\n// Check the exact path with core.getUserDataDir() if available"
     },
     {
-        "name": "ChineseCalendar",
-        "category": "Calendars - Calendar Objects",
-        "signature": "ChineseCalendar",
-        "type": "calendar",
-        "description": "Functions for the Chinese calendar (1645 Qing dynasty version). Returns {cycle, year, month, leap, day}.",
-        "example": "// Get current Chinese date\nvar chinese = ChineseCalendar.getDate();\ncore.debug(\"Cycle:\", chinese[0], \"Year:\", chinese[1], \"Month:\", chinese[2], \"Leap:\", chinese[3], \"Day:\", chinese[4]);\n\n// Get Chinese year name (e.g., \"Dragon\")\nvar yearName = ChineseCalendar.yearName(chinese[1]);\ncore.debug(\"Year animal:\", yearName.second);\n\n// Get Chinese day name\nvar dayName = ChineseCalendar.dayName(ChineseCalendar.getRD());\ncore.debug(\"Day name:\", dayName.second);\n\n// Get solar terms for current date\nvar solarTerms = ChineseCalendar.getSolarTermStrings();\ncore.debug(\"Major term:\", solarTerms.first, \"Minor term:\", solarTerms.second);\n\n// Set Stellarium date to Chinese New Year\nChineseCalendar.setDate([78, 1, 1, 0, 1]); // cycle 78, year 1, month 1, not leap, day 1\n\n// Get Chinese New Year in Gregorian year\nvar newYearRD = ChineseCalendar.newYearOnOrBefore(GregorianCalendar.fixedFromGregorian([2024, 1, 1]));"
+        "name": "enable",
+        "category": "Calendars - Core",
+        "signature": "enable(bool b)",
+        "description": "Enables or disables the Calendars plugin overlay display.\n\nImplementation: if (b != enabled) { enabled = b; conf->setValue(\"Calendars/show\", b); emit enabledChanged(b); }\n\nIf b already equals enabled, nothing happens (no save, no signal). Saved to settings via conf->setValue(). Emits enabledChanged(b).\n\nThis is the WRITE function for Q_PROPERTY 'enabled' (READ: isEnabled, NOTIFY: enabledChanged). Linked to StelAction 'actionShow_Calendars' (default shortcut: Alt+K).",
+        "parameters": [
+            {
+                "name": "b",
+                "type": "bool",
+                "description": "true to enable the overlay, false to disable it",
+                "required": true
+            }
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "alternative": "core.setStelProperty('Calendars.enabled', true)",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "Saved to settings via conf->setValue('Calendars/show'). Emits enabledChanged(b). If b already equals enabled, nothing happens. WRITE for Q_PROPERTY 'enabled' (READ: isEnabled, NOTIFY: enabledChanged). Linked to StelAction 'actionShow_Calendars' (Alt+K). Default: true (constructor)."
+        },
+        "example": "// Enable the Calendars overlay\nCalendars.enable(true);\n\n// Read back\nvar current = Calendars.isEnabled();\ncore.debug('Calendars enabled: ' + current);\n\n// Disable\nCalendars.enable(false);\ncore.debug('Calendars disabled: ' + Calendars.isEnabled());\n\n// Alternative via Q_PROPERTY\ncore.setStelProperty('Calendars.enabled', true);"
     },
     {
-        "name": "JapaneseCalendar",
-        "category": "Calendars - Calendar Objects",
-        "signature": "JapaneseCalendar",
-        "type": "calendar",
-        "description": "Functions for the Japanese calendar (based on Chinese calendar with Tokyo location).",
-        "example": "// Get current Japanese date\nvar japanese = JapaneseCalendar.getDate();\ncore.debug(\"Japanese:\", japanese[0], japanese[1], japanese[2], japanese[3], japanese[4]);\n\n// Get Japanese year (Era system)\nvar yearNum = JapaneseCalendar.japaneseYear(japanese[0], japanese[1]);\ncore.debug(\"Japanese year number:\", yearNum);\n\n// Get solar terms\nvar terms = JapaneseCalendar.getSolarTermStrings();"
+        "name": "isJulianDisplayed",
+        "category": "Calendars - Display Flags",
+        "signature": "isJulianDisplayed()",
+        "description": "Returns whether the Julian calendar is currently displayed in the overlay.\n\nThis is the READ function for Q_PROPERTY 'flagShowJulian' (WRITE: showJulian, NOTIFY: showJulianChanged).",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if the Julian calendar is shown, false otherwise.",
+        "type": "slot",
+        "readOnly": true,
+        "alternative": "core.getStelProperty('Calendars.flagShowJulian')",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "const method (readOnly). READ for Q_PROPERTY 'flagShowJulian' (WRITE: showJulian, NOTIFY: showJulianChanged). Default: true (constructor)."
+        },
+        "example": "if (Calendars.isJulianDisplayed()) {\n    core.debug('Julian calendar is visible');\n}\n\n// Alternative via Q_PROPERTY\nvar prop = core.getStelProperty('Calendars.flagShowJulian');\ncore.debug('Via property: ' + prop);"
     },
     {
-        "name": "KoreanCalendar",
-        "category": "Calendars - Calendar Objects",
-        "signature": "KoreanCalendar",
-        "type": "calendar",
-        "description": "Functions for the Korean calendar (based on Chinese calendar with Seoul location).",
-        "example": "// Get current Korean date\nvar korean = KoreanCalendar.getDate();\ncore.debug(\"Korean:\", korean[0], korean[1], korean[2], korean[3], korean[4]);\n\n// Get Korean year in Danki system (2333 BCE +)\nvar dankiYear = KoreanCalendar.koreanYear(korean[0], korean[1]);\n\n// Calculate Korean age (different from Western age)\nvar birthdate = KoreanCalendar.koreanFromFixed(GregorianCalendar.fixedFromGregorian([2000, 1, 1]));\nvar age = KoreanCalendar.koreanAge(birthdate, GregorianCalendar.fixedFromGregorian([2024, 1, 1]));\ncore.debug(\"Korean age:\", age);"
+        "name": "showJulian",
+        "category": "Calendars - Display Flags",
+        "signature": "showJulian(bool b)",
+        "description": "Shows or hides the Julian calendar in the overlay.\n\nImplementation: if (b != flagShowJulian) { flagShowJulian = b; conf->setValue(\"Calendars/show_julian\", b); emit showJulianChanged(b); }\n\nIf b already equals flagShowJulian, nothing happens (no save, no signal). Saved to settings via conf->setValue(). Emits showJulianChanged(b).\n\nThis is the WRITE function for Q_PROPERTY 'flagShowJulian' (READ: isJulianDisplayed, NOTIFY: showJulianChanged).",
+        "parameters": [
+            {
+                "name": "b",
+                "type": "bool",
+                "description": "true to show, false to hide",
+                "required": true
+            }
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "alternative": "core.setStelProperty('Calendars.flagShowJulian', true)",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "Saved to settings via conf->setValue('Calendars/show_julian'). Emits showJulianChanged(b). If b already equals flagShowJulian, nothing happens. WRITE for Q_PROPERTY 'flagShowJulian' (READ: isJulianDisplayed, NOTIFY: showJulianChanged). Default: true."
+        },
+        "example": "// Show Julian calendar\nCalendars.showJulian(true);\n\n// Read back\nvar current = Calendars.isJulianDisplayed();\ncore.debug('Julian displayed: ' + current);\n\n// Hide\nCalendars.showJulian(false);\ncore.debug('Julian hidden: ' + Calendars.isJulianDisplayed());"
     },
     {
-        "name": "VietnameseCalendar",
-        "category": "Calendars - Calendar Objects",
-        "signature": "VietnameseCalendar",
-        "type": "calendar",
-        "description": "Functions for the Vietnamese calendar (based on Chinese calendar with Saigon location).",
-        "example": "// Get current Vietnamese date\nvar viet = VietnameseCalendar.getDate();\ncore.debug(\"Vietnamese:\", viet[0], viet[1], viet[2], viet[3], viet[4]);\n\n// Get year name in 60-year cycle\nvar yearName = VietnameseCalendar.yearName(viet[1]);\ncore.debug(\"Year name:\", yearName.second);\n\n// Get solar terms\nvar terms = VietnameseCalendar.getSolarTermStrings();"
+        "name": "isRevisedJulianDisplayed",
+        "category": "Calendars - Display Flags",
+        "signature": "isRevisedJulianDisplayed()",
+        "description": "Returns whether the Revised Julian calendar is currently displayed in the overlay.\n\nThis is the READ function for Q_PROPERTY 'flagShowRevisedJulian' (WRITE: showRevisedJulian, NOTIFY: showRevisedJulianChanged).",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if the Revised Julian calendar is shown, false otherwise.",
+        "type": "slot",
+        "readOnly": true,
+        "alternative": "core.getStelProperty('Calendars.flagShowRevisedJulian')",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "const method (readOnly). READ for Q_PROPERTY 'flagShowRevisedJulian' (WRITE: showRevisedJulian, NOTIFY: showRevisedJulianChanged). Default: false."
+        },
+        "example": "if (Calendars.isRevisedJulianDisplayed()) {\n    core.debug('Revised Julian calendar is visible');\n}\n\n// Alternative via Q_PROPERTY\nvar prop = core.getStelProperty('Calendars.flagShowRevisedJulian');\ncore.debug('Via property: ' + prop);"
     },
     {
-        "name": "MayaLongCountCalendar",
-        "category": "Calendars - Calendar Objects",
-        "signature": "MayaLongCountCalendar",
-        "type": "calendar",
-        "description": "Functions for the Maya Long Count calendar (baktun, katun, tun, uinal, kin).",
-        "example": "// Get current Maya Long Count\nvar maya = MayaLongCountCalendar.getDate();\ncore.debug(\"Baktun:\", maya[0], \"Katun:\", maya[1], \"Tun:\", maya[2], \"Uinal:\", maya[3], \"Kin:\", maya[4]);\n\n// Get formatted Long Count string\nvar longCount = MayaLongCountCalendar.getFormattedDateString();\ncore.debug(\"Maya Long Count:\", longCount);\n\n// Set date to 13.0.0.0.0 (December 21, 2012)\nMayaLongCountCalendar.setDate([13, 0, 0, 0, 0]);"
+        "name": "showRevisedJulian",
+        "category": "Calendars - Display Flags",
+        "signature": "showRevisedJulian(bool b)",
+        "description": "Shows or hides the Revised Julian calendar in the overlay.\n\nImplementation: if (b != flagShowRevisedJulian) { flagShowRevisedJulian = b; conf->setValue(\"Calendars/show_revised_julian\", b); emit showJulianChanged(b); }\n\nNOTE: Emits showJulianChanged(b) — NOT showRevisedJulianChanged(b)! This appears to be a bug in Stellarium's Calendars.cpp (copy-paste error). The signal emitted is the Julian one, not the Revised Julian one.\n\nIf b already equals flagShowRevisedJulian, nothing happens. Saved to settings via conf->setValue().\n\nThis is the WRITE function for Q_PROPERTY 'flagShowRevisedJulian' (READ: isRevisedJulianDisplayed, NOTIFY: showRevisedJulianChanged — but the actual emit is showJulianChanged).",
+        "parameters": [
+            {
+                "name": "b",
+                "type": "bool",
+                "description": "true to show, false to hide",
+                "required": true
+            }
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "alternative": "core.setStelProperty('Calendars.flagShowRevisedJulian', true)",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "Saved to settings via conf->setValue('Calendars/show_revised_julian'). BUG: emits showJulianChanged(b) instead of showRevisedJulianChanged(b) — copy-paste error in .cpp. If b already equals flagShowRevisedJulian, nothing happens. WRITE for Q_PROPERTY 'flagShowRevisedJulian' (READ: isRevisedJulianDisplayed, NOTIFY: showRevisedJulianChanged — but actual emit is showJulianChanged). Default: false."
+        },
+        "example": "// Show Revised Julian calendar\nCalendars.showRevisedJulian(true);\n\n// Read back\nvar current = Calendars.isRevisedJulianDisplayed();\ncore.debug('Revised Julian displayed: ' + current);\n\n// Hide\nCalendars.showRevisedJulian(false);\ncore.debug('Revised Julian hidden: ' + Calendars.isRevisedJulianDisplayed());"
     },
     {
-        "name": "MayaHaabCalendar",
-        "category": "Calendars - Calendar Objects",
-        "signature": "MayaHaabCalendar",
-        "type": "calendar",
-        "description": "Functions for the Maya Haab (solar) calendar.",
-        "example": "// Get current Maya Haab date\nvar haab = MayaHaabCalendar.getDate();\ncore.debug(\"Haab month:\", haab[0], \"Day:\", haab[1]);\nvar haabStr = MayaHaabCalendar.getFormattedDateString();"
+        "name": "isGregorianDisplayed",
+        "category": "Calendars - Display Flags",
+        "signature": "isGregorianDisplayed()",
+        "description": "Returns whether the Gregorian calendar is currently displayed in the overlay.\n\nThis is the READ function for Q_PROPERTY 'flagShowGregorian' (WRITE: showGregorian, NOTIFY: showGregorianChanged).",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if the Gregorian calendar is shown, false otherwise.",
+        "type": "slot",
+        "readOnly": true,
+        "alternative": "core.getStelProperty('Calendars.flagShowGregorian')",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "const method (readOnly). READ for Q_PROPERTY 'flagShowGregorian' (WRITE: showGregorian, NOTIFY: showGregorianChanged). Default: true."
+        },
+        "example": "if (Calendars.isGregorianDisplayed()) {\n    core.debug('Gregorian calendar is visible');\n}\n\n// Alternative via Q_PROPERTY\nvar prop = core.getStelProperty('Calendars.flagShowGregorian');\ncore.debug('Via property: ' + prop);"
     },
     {
-        "name": "MayaTzolkinCalendar",
-        "category": "Calendars - Calendar Objects",
-        "signature": "MayaTzolkinCalendar",
-        "type": "calendar",
-        "description": "Functions for the Maya Tzolkin (sacred) calendar.",
-        "example": "// Get current Maya Tzolkin date\nvar tzolkin = MayaTzolkinCalendar.getDate();\ncore.debug(\"Tzolkin number:\", tzolkin[0], \"Name:\", tzolkin[1]);\nvar tzolkinStr = MayaTzolkinCalendar.getFormattedDateString();"
+        "name": "showGregorian",
+        "category": "Calendars - Display Flags",
+        "signature": "showGregorian(bool b)",
+        "description": "Shows or hides the Gregorian calendar in the overlay.\n\nImplementation: if (b != flagShowGregorian) { flagShowGregorian = b; conf->setValue(\"Calendars/show_gregorian\", b); emit showGregorianChanged(b); }\n\nIf b already equals flagShowGregorian, nothing happens (no save, no signal). Saved to settings via conf->setValue(). Emits showGregorianChanged(b).\n\nThis is the WRITE function for Q_PROPERTY 'flagShowGregorian' (READ: isGregorianDisplayed, NOTIFY: showGregorianChanged).",
+        "parameters": [
+            {
+                "name": "b",
+                "type": "bool",
+                "description": "true to show, false to hide",
+                "required": true
+            }
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "alternative": "core.setStelProperty('Calendars.flagShowGregorian', true)",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "Saved to settings via conf->setValue('Calendars/show_gregorian'). Emits showGregorianChanged(b). If b already equals flagShowGregorian, nothing happens. WRITE for Q_PROPERTY 'flagShowGregorian' (READ: isGregorianDisplayed, NOTIFY: showGregorianChanged). Default: true."
+        },
+        "example": "// Show Gregorian calendar\nCalendars.showGregorian(true);\n\n// Read back\nvar current = Calendars.isGregorianDisplayed();\ncore.debug('Gregorian displayed: ' + current);\n\n// Hide\nCalendars.showGregorian(false);\ncore.debug('Gregorian hidden: ' + Calendars.isGregorianDisplayed());"
     },
     {
-        "name": "NewHinduSolarCalendar",
-        "category": "Calendars - Calendar Objects",
-        "signature": "NewHinduSolarCalendar",
-        "type": "calendar",
-        "description": "Functions for the New Hindu Solar calendar.",
-        "example": "// Get current New Hindu Solar date\nvar hinduSolar = NewHinduSolarCalendar.getDate();\ncore.debug(\"Hindu year:\", hinduSolar[0], \"Month:\", hinduSolar[1], \"Day:\", hinduSolar[2]);\n\n// Get zodiac sign (rasi)\nvar zodiac = NewHinduSolarCalendar.hinduZodiac(NewHinduSolarCalendar.getRD());"
+        "name": "isISODisplayed",
+        "category": "Calendars - Display Flags",
+        "signature": "isISODisplayed()",
+        "description": "Returns whether the ISO week calendar is currently displayed in the overlay.\n\nThis is the READ function for Q_PROPERTY 'flagShowISO' (WRITE: showISO, NOTIFY: showISOChanged).",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if the ISO week calendar is shown, false otherwise.",
+        "type": "slot",
+        "readOnly": true,
+        "alternative": "core.getStelProperty('Calendars.flagShowISO')",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "const method (readOnly). READ for Q_PROPERTY 'flagShowISO' (WRITE: showISO, NOTIFY: showISOChanged). Default: true."
+        },
+        "example": "if (Calendars.isISODisplayed()) {\n    core.debug('ISO week calendar is visible');\n}\n\n// Alternative via Q_PROPERTY\nvar prop = core.getStelProperty('Calendars.flagShowISO');\ncore.debug('Via property: ' + prop);"
     },
     {
-        "name": "NewHinduLunarCalendar",
-        "category": "Calendars - Calendar Objects",
-        "signature": "NewHinduLunarCalendar",
-        "type": "calendar",
-        "description": "Functions for the New Hindu Lunar calendar (Panchang - tithi, nakshatra, yoga, karana).",
-        "example": "// Get current New Hindu Lunar date\nvar hinduLunar = NewHinduLunarCalendar.getDate();\ncore.debug(\"Year:\", hinduLunar[0], \"Month:\", hinduLunar[1], \"Day:\", hinduLunar[3]);\n\n// Get Panchang string (tithi, nakshatra, yoga, karana)\nvar panchang = NewHinduLunarCalendar.getFormattedPanchangString();\ncore.debug(\"Panchang:\", panchang);\n\n// Get nakshatra (lunar mansion) for today\nvar nakshatra = NewHinduLunarCalendar.hinduLunarStation(NewHinduLunarCalendar.getRD());"
+        "name": "showISO",
+        "category": "Calendars - Display Flags",
+        "signature": "showISO(bool b)",
+        "description": "Shows or hides the ISO week calendar in the overlay.\n\nImplementation: if (b != flagShowISO) { flagShowISO = b; conf->setValue(\"Calendars/show_iso\", b); emit showISOChanged(b); }\n\nIf b already equals flagShowISO, nothing happens (no save, no signal). Saved to settings via conf->setValue(). Emits showISOChanged(b).\n\nThis is the WRITE function for Q_PROPERTY 'flagShowISO' (READ: isISODisplayed, NOTIFY: showISOChanged).",
+        "parameters": [
+            {
+                "name": "b",
+                "type": "bool",
+                "description": "true to show, false to hide",
+                "required": true
+            }
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "alternative": "core.setStelProperty('Calendars.flagShowISO', true)",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "Saved to settings via conf->setValue('Calendars/show_iso'). Emits showISOChanged(b). If b already equals flagShowISO, nothing happens. WRITE for Q_PROPERTY 'flagShowISO' (READ: isISODisplayed, NOTIFY: showISOChanged). Default: true."
+        },
+        "example": "// Show ISO week calendar\nCalendars.showISO(true);\n\n// Read back\nvar current = Calendars.isISODisplayed();\ncore.debug('ISO displayed: ' + current);\n\n// Hide\nCalendars.showISO(false);\ncore.debug('ISO hidden: ' + Calendars.isISODisplayed());"
     },
     {
-        "name": "TibetanCalendar",
-        "category": "Calendars - Calendar Objects",
-        "signature": "TibetanCalendar",
-        "type": "calendar",
-        "description": "Functions for the Tibetan (Phuglugs) calendar.",
-        "example": "// Get current Tibetan date\nvar tibetan = TibetanCalendar.getDate();\ncore.debug(\"Year:\", tibetan[0], \"Month:\", tibetan[1], \"Day:\", tibetan[3]);\n\n// Get Tibetan sexagesimal year name\nvar yearName = TibetanCalendar.tibetanSexagesimalYear(tibetan[0]);\ncore.debug(\"Tibetan year:\", yearName);\n\n// Get Losar (New Year) date for a Tibetan year\nvar losarRD = TibetanCalendar.losar(tibetan[0]);"
+        "name": "isIcelandicDisplayed",
+        "category": "Calendars - Display Flags",
+        "signature": "isIcelandicDisplayed()",
+        "description": "Returns whether the Icelandic calendar is currently displayed in the overlay.\n\nThis is the READ function for Q_PROPERTY 'flagShowIcelandic' (WRITE: showIcelandic, NOTIFY: showIcelandicChanged).",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if the Icelandic calendar is shown, false otherwise.",
+        "type": "slot",
+        "readOnly": true,
+        "alternative": "core.getStelProperty('Calendars.flagShowIcelandic')",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "const method (readOnly). READ for Q_PROPERTY 'flagShowIcelandic' (WRITE: showIcelandic, NOTIFY: showIcelandicChanged). Default: false."
+        },
+        "example": "if (Calendars.isIcelandicDisplayed()) {\n    core.debug('Icelandic calendar is visible');\n}\n\n// Alternative via Q_PROPERTY\nvar prop = core.getStelProperty('Calendars.flagShowIcelandic');\ncore.debug('Via property: ' + prop);"
     },
     {
-        "name": "OldHinduSolarCalendar",
-        "category": "Calendars - Calendar Objects",
-        "signature": "OldHinduSolarCalendar",
-        "type": "calendar",
-        "description": "Functions for the Old Hindu Solar calendar (Arya Siddhanta).",
-        "example": "// Get current Old Hindu Solar date\nvar oldHindu = OldHinduSolarCalendar.getDate();\n\n// Set output style (0=Vedic, 1=Sanskrit, 2=Zodiacal)\nOldHinduSolarCalendar.setMonthStyle(2);\n\n// Get Jovian year (60-year cycle)\nvar jovian = OldHinduSolarCalendar.jovianYear(OldHinduSolarCalendar.getRD());"
+        "name": "showIcelandic",
+        "category": "Calendars - Display Flags",
+        "signature": "showIcelandic(bool b)",
+        "description": "Shows or hides the Icelandic calendar in the overlay.\n\nImplementation: if (b != flagShowIcelandic) { flagShowIcelandic = b; conf->setValue(\"Calendars/show_icelandic\", b); emit showIcelandicChanged(b); }\n\nIf b already equals flagShowIcelandic, nothing happens (no save, no signal). Saved to settings via conf->setValue(). Emits showIcelandicChanged(b).\n\nThis is the WRITE function for Q_PROPERTY 'flagShowIcelandic' (READ: isIcelandicDisplayed, NOTIFY: showIcelandicChanged).",
+        "parameters": [
+            {
+                "name": "b",
+                "type": "bool",
+                "description": "true to show, false to hide",
+                "required": true
+            }
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "alternative": "core.setStelProperty('Calendars.flagShowIcelandic', true)",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "Saved to settings via conf->setValue('Calendars/show_icelandic'). Emits showIcelandicChanged(b). If b already equals flagShowIcelandic, nothing happens. WRITE for Q_PROPERTY 'flagShowIcelandic' (READ: isIcelandicDisplayed, NOTIFY: showIcelandicChanged). Default: false."
+        },
+        "example": "// Show Icelandic calendar\nCalendars.showIcelandic(true);\n\n// Read back\nvar current = Calendars.isIcelandicDisplayed();\ncore.debug('Icelandic displayed: ' + current);\n\n// Hide\nCalendars.showIcelandic(false);\ncore.debug('Icelandic hidden: ' + Calendars.isIcelandicDisplayed());"
     },
     {
-        "name": "Calendar",
-        "category": "Calendars - Calendar Objects",
-        "signature": "Calendar",
-        "type": "calendar",
-        "description": "Base class for all calendars providing astronomical calculation functions. All calendars inherit these static methods.",
-        "example": "// Get current RD (Rata Die) number\nvar rd = Calendar.rdNow();\ncore.debug(\"Current RD:\", rd);\n\n// Convert between JD and RD\nvar jd = Calendar.jdFromFixed(rd, true);\nvar rd2 = Calendar.fixedFromJD(jd, true);\n\n// Get day of week (0=Sunday to 6=Saturday)\nvar dow = Calendar.dayOfWeekFromFixed(rd);\nvar weekdays = [\"Sunday\", \"Monday\", \"Tuesday\", \"Wednesday\", \"Thursday\", \"Friday\", \"Saturday\"];\ncore.debug(\"Today is:\", weekdays[dow]);\n\n// Get sunrise/sunset times\nvar rdInt = Math.floor(rd);\nvar sunrise = Calendar.sunrise(rdInt);\nvar sunset = Calendar.sunset(rdInt);\ncore.debug(\"Sunrise fraction:\", sunrise, \"Sunset fraction:\", sunset);\n\n// Get moon phase (0=new, 90=first quarter, 180=full, 270=last quarter)\nvar moonPhase = Calendar.lunarPhase(rd);\ncore.debug(\"Moon phase degrees:\", moonPhase);\n\n// Get next new moon\nvar newMoon = Calendar.newMoonAtOrAfter(rd);\n\n// Get solar longitude (0=vernal equinox, 90=summer solstice, etc.)\nvar sunLng = Calendar.solarLongitude(rd);\ncore.debug(\"Solar longitude:\", sunLng);\n\n// Get equation of time (in days)\nvar eot = Calendar.equationOfTime(rd);\ncore.debug(\"Equation of time (days):\", eot);\n\n// Check if crescent moon is visible (Islamic criterion)\nvar visible = Calendar.visibleCrescent(rdInt);\n\n// Get Italian hour (from sunset)\nvar italianHour = Calendar.italianFromLocal(rd);\n\n// Convert between time systems\nvar localTime = Calendar.localFromUniversal(rd);\nvar universalTime = Calendar.universalFromLocal(rd);"
+        "name": "isRomanDisplayed",
+        "category": "Calendars - Display Flags",
+        "signature": "isRomanDisplayed()",
+        "description": "Returns whether the Roman calendar is currently displayed in the overlay.\n\nThis is the READ function for Q_PROPERTY 'flagShowRoman' (WRITE: showRoman, NOTIFY: showRomanChanged).",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if the Roman calendar is shown, false otherwise.",
+        "type": "slot",
+        "readOnly": true,
+        "alternative": "core.getStelProperty('Calendars.flagShowRoman')",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "const method (readOnly). READ for Q_PROPERTY 'flagShowRoman' (WRITE: showRoman, NOTIFY: showRomanChanged). Default: false."
+        },
+        "example": "if (Calendars.isRomanDisplayed()) {\n    core.debug('Roman calendar is visible');\n}\n\n// Alternative via Q_PROPERTY\nvar prop = core.getStelProperty('Calendars.flagShowRoman');\ncore.debug('Via property: ' + prop);"
     },
     {
-        "name": "ISOCalendar",
-        "category": "Calendars - Calendar Objects",
-        "signature": "ISOCalendar",
-        "type": "calendar",
-        "description": "Functions for the ISO week calendar (year, week number, day of week).",
-        "example": "// Get current ISO week date\nvar iso = ISOCalendar.getDate();\ncore.debug(\"ISO year:\", iso[0], \"Week:\", iso[1], \"Day:\", iso[2]);\nvar isoStr = ISOCalendar.getFormattedDateString();\ncore.debug(\"ISO week date:\", isoStr);"
+        "name": "showRoman",
+        "category": "Calendars - Display Flags",
+        "signature": "showRoman(bool b)",
+        "description": "Shows or hides the Roman calendar in the overlay.\n\nImplementation: if (b != flagShowRoman) { flagShowRoman = b; conf->setValue(\"Calendars/show_roman\", b); emit showRomanChanged(b); }\n\nIf b already equals flagShowRoman, nothing happens (no save, no signal). Saved to settings via conf->setValue(). Emits showRomanChanged(b).\n\nThis is the WRITE function for Q_PROPERTY 'flagShowRoman' (READ: isRomanDisplayed, NOTIFY: showRomanChanged).",
+        "parameters": [
+            {
+                "name": "b",
+                "type": "bool",
+                "description": "true to show, false to hide",
+                "required": true
+            }
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "alternative": "core.setStelProperty('Calendars.flagShowRoman', true)",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "Saved to settings via conf->setValue('Calendars/show_roman'). Emits showRomanChanged(b). If b already equals flagShowRoman, nothing happens. WRITE for Q_PROPERTY 'flagShowRoman' (READ: isRomanDisplayed, NOTIFY: showRomanChanged). Default: false."
+        },
+        "example": "// Show Roman calendar\nCalendars.showRoman(true);\n\n// Read back\nvar current = Calendars.isRomanDisplayed();\ncore.debug('Roman displayed: ' + current);\n\n// Hide\nCalendars.showRoman(false);\ncore.debug('Roman hidden: ' + Calendars.isRomanDisplayed());"
     },
     {
-        "name": "RevisedJulianCalendar",
-        "category": "Calendars - Calendar Objects",
-        "signature": "RevisedJulianCalendar",
-        "type": "calendar",
-        "description": "Functions for the Revised Julian calendar (used by some Orthodox churches).",
-        "example": "// Get current Revised Julian date\nvar revJulian = RevisedJulianCalendar.getDate();\ncore.debug(\"Revised Julian:\", revJulian[0], revJulian[1], revJulian[2]);"
+        "name": "isByzantineDisplayed",
+        "category": "Calendars - Display Flags",
+        "signature": "isByzantineDisplayed()",
+        "description": "Returns whether the Byzantine calendar is currently displayed in the overlay.\n\nThis is the READ function for Q_PROPERTY 'flagShowByzantine' (WRITE: showByzantine, NOTIFY: showByzantineChanged).",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if the Byzantine calendar is shown, false otherwise.",
+        "type": "slot",
+        "readOnly": true,
+        "alternative": "core.getStelProperty('Calendars.flagShowByzantine')",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "const method (readOnly). READ for Q_PROPERTY 'flagShowByzantine' (WRITE: showByzantine, NOTIFY: showByzantineChanged). Default: false."
+        },
+        "example": "if (Calendars.isByzantineDisplayed()) {\n    core.debug('Byzantine calendar is visible');\n}\n\n// Alternative via Q_PROPERTY\nvar prop = core.getStelProperty('Calendars.flagShowByzantine');\ncore.debug('Via property: ' + prop);"
     },
     {
-        "name": "EgyptianCalendar",
-        "category": "Calendars - Calendar Objects",
-        "signature": "EgyptianCalendar",
-        "type": "calendar",
-        "description": "Functions for the ancient Egyptian calendar (365 days, 3 seasons of 4 months of 30 days + 5 epagomenal days).",
-        "example": "// Get current Egyptian date\nvar egyptian = EgyptianCalendar.getDate();\ncore.debug(\"Egyptian year:\", egyptian[0], \"Month:\", egyptian[1], \"Day:\", egyptian[2]);"
+        "name": "showByzantine",
+        "category": "Calendars - Display Flags",
+        "signature": "showByzantine(bool b)",
+        "description": "Shows or hides the Byzantine calendar in the overlay.\n\nImplementation: if (b != flagShowByzantine) { flagShowByzantine = b; conf->setValue(\"Calendars/show_byzantine\", b); emit showByzantineChanged(b); }\n\nIf b already equals flagShowByzantine, nothing happens (no save, no signal). Saved to settings via conf->setValue(). Emits showByzantineChanged(b).\n\nThis is the WRITE function for Q_PROPERTY 'flagShowByzantine' (READ: isByzantineDisplayed, NOTIFY: showByzantineChanged).",
+        "parameters": [
+            {
+                "name": "b",
+                "type": "bool",
+                "description": "true to show, false to hide",
+                "required": true
+            }
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "alternative": "core.setStelProperty('Calendars.flagShowByzantine', true)",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "Saved to settings via conf->setValue('Calendars/show_byzantine'). Emits showByzantineChanged(b). If b already equals flagShowByzantine, nothing happens. WRITE for Q_PROPERTY 'flagShowByzantine' (READ: isByzantineDisplayed, NOTIFY: showByzantineChanged). Default: false."
+        },
+        "example": "// Show Byzantine calendar\nCalendars.showByzantine(true);\n\n// Read back\nvar current = Calendars.isByzantineDisplayed();\ncore.debug('Byzantine displayed: ' + current);\n\n// Hide\nCalendars.showByzantine(false);\ncore.debug('Byzantine hidden: ' + Calendars.isByzantineDisplayed());"
     },
     {
-        "name": "RomanCalendar",
-        "category": "Calendars - Calendar Objects",
-        "signature": "RomanCalendar",
-        "type": "calendar",
-        "description": "Functions for the Roman calendar (pre-Julian, with Kalends, Nones, Ides).",
-        "example": "// Get current Roman date\nvar roman = RomanCalendar.getDate();\nvar romanStr = RomanCalendar.getFormattedDateString();\ncore.debug(\"Roman date:\", romanStr);"
+        "name": "isOlympicDisplayed",
+        "category": "Calendars - Display Flags",
+        "signature": "isOlympicDisplayed()",
+        "description": "Returns whether the Olympic calendar is currently displayed in the overlay.\n\nThis is the READ function for Q_PROPERTY 'flagShowOlympic' (WRITE: showOlympic, NOTIFY: showOlympicChanged).",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if the Olympic calendar is shown, false otherwise.",
+        "type": "slot",
+        "readOnly": true,
+        "alternative": "core.getStelProperty('Calendars.flagShowOlympic')",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "const method (readOnly). READ for Q_PROPERTY 'flagShowOlympic' (WRITE: showOlympic, NOTIFY: showOlympicChanged). Default: false."
+        },
+        "example": "if (Calendars.isOlympicDisplayed()) {\n    core.debug('Olympic calendar is visible');\n}\n\n// Alternative via Q_PROPERTY\nvar prop = core.getStelProperty('Calendars.flagShowOlympic');\ncore.debug('Via property: ' + prop);"
     },
     {
-        "name": "AztecXihuitlCalendar",
-        "category": "Calendars - Calendar Objects",
-        "signature": "AztecXihuitlCalendar",
-        "type": "calendar",
-        "description": "Functions for the Aztec Xihuitl (solar) calendar.",
-        "example": "// Get current Aztec Xihuitl date\nvar aztec = AztecXihuitlCalendar.getDate();\ncore.debug(\"Aztec year:\", aztec[0], \"Month:\", aztec[1], \"Day:\", aztec[2]);"
+        "name": "showOlympic",
+        "category": "Calendars - Display Flags",
+        "signature": "showOlympic(bool b)",
+        "description": "Shows or hides the Olympic calendar in the overlay.\n\nImplementation: if (b != flagShowOlympic) { flagShowOlympic = b; conf->setValue(\"Calendars/show_olympic\", b); emit showOlympicChanged(b); }\n\nIf b already equals flagShowOlympic, nothing happens (no save, no signal). Saved to settings via conf->setValue(). Emits showOlympicChanged(b).\n\nThis is the WRITE function for Q_PROPERTY 'flagShowOlympic' (READ: isOlympicDisplayed, NOTIFY: showOlympicChanged).",
+        "parameters": [
+            {
+                "name": "b",
+                "type": "bool",
+                "description": "true to show, false to hide",
+                "required": true
+            }
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "alternative": "core.setStelProperty('Calendars.flagShowOlympic', true)",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "Saved to settings via conf->setValue('Calendars/show_olympic'). Emits showOlympicChanged(b). If b already equals flagShowOlympic, nothing happens. WRITE for Q_PROPERTY 'flagShowOlympic' (READ: isOlympicDisplayed, NOTIFY: showOlympicChanged). Default: false."
+        },
+        "example": "// Show Olympic calendar\nCalendars.showOlympic(true);\n\n// Read back\nvar current = Calendars.isOlympicDisplayed();\ncore.debug('Olympic displayed: ' + current);\n\n// Hide\nCalendars.showOlympic(false);\ncore.debug('Olympic hidden: ' + Calendars.isOlympicDisplayed());"
     },
     {
-        "name": "AztecTonalpohualliCalendar",
-        "category": "Calendars - Calendar Objects",
-        "signature": "AztecTonalpohualliCalendar",
-        "type": "calendar",
-        "description": "Functions for the Aztec Tonalpohualli (260-day sacred) calendar.",
-        "example": "// Get current Aztec Tonalpohualli date\nvar tonal = AztecTonalpohualliCalendar.getDate();\ncore.debug(\"Tonalpohualli number:\", tonal[0], \"Day sign:\", tonal[1]);"
+        "name": "isEgyptianDisplayed",
+        "category": "Calendars - Display Flags",
+        "signature": "isEgyptianDisplayed()",
+        "description": "Returns whether the ancient Egyptian calendar is currently displayed in the overlay.\n\nThis is the READ function for Q_PROPERTY 'flagShowEgyptian' (WRITE: showEgyptian, NOTIFY: showEgyptianChanged).",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if the Egyptian calendar is shown, false otherwise.",
+        "type": "slot",
+        "readOnly": true,
+        "alternative": "core.getStelProperty('Calendars.flagShowEgyptian')",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "const method (readOnly). READ for Q_PROPERTY 'flagShowEgyptian' (WRITE: showEgyptian, NOTIFY: showEgyptianChanged). Default: false."
+        },
+        "example": "if (Calendars.isEgyptianDisplayed()) {\n    core.debug('Egyptian calendar is visible');\n}\n\n// Alternative via Q_PROPERTY\nvar prop = core.getStelProperty('Calendars.flagShowEgyptian');\ncore.debug('Via property: ' + prop);"
     },
     {
-        "name": "BalinesePawukonCalendar",
-        "category": "Calendars - Calendar Objects",
-        "signature": "BalinesePawukonCalendar",
-        "type": "calendar",
-        "description": "Functions for the Balinese Pawukon (210-day) calendar.",
-        "example": "// Get current Balinese Pawukon date\nvar balinese = BalinesePawukonCalendar.getDate();\nvar balineseStr = BalinesePawukonCalendar.getFormattedDateString();"
+        "name": "showEgyptian",
+        "category": "Calendars - Display Flags",
+        "signature": "showEgyptian(bool b)",
+        "description": "Shows or hides the ancient Egyptian calendar in the overlay.\n\nImplementation: if (b != flagShowEgyptian) { flagShowEgyptian = b; conf->setValue(\"Calendars/show_egyptian\", b); emit showEgyptianChanged(b); }\n\nIf b already equals flagShowEgyptian, nothing happens (no save, no signal). Saved to settings via conf->setValue(). Emits showEgyptianChanged(b).\n\nThis is the WRITE function for Q_PROPERTY 'flagShowEgyptian' (READ: isEgyptianDisplayed, NOTIFY: showEgyptianChanged).",
+        "parameters": [
+            {
+                "name": "b",
+                "type": "bool",
+                "description": "true to show, false to hide",
+                "required": true
+            }
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "alternative": "core.setStelProperty('Calendars.flagShowEgyptian', true)",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "Saved to settings via conf->setValue('Calendars/show_egyptian'). Emits showEgyptianChanged(b). If b already equals flagShowEgyptian, nothing happens. WRITE for Q_PROPERTY 'flagShowEgyptian' (READ: isEgyptianDisplayed, NOTIFY: showEgyptianChanged). Default: false."
+        },
+        "example": "// Show Egyptian calendar\nCalendars.showEgyptian(true);\n\n// Read back\nvar current = Calendars.isEgyptianDisplayed();\ncore.debug('Egyptian displayed: ' + current);\n\n// Hide\nCalendars.showEgyptian(false);\ncore.debug('Egyptian hidden: ' + Calendars.isEgyptianDisplayed());"
     },
     {
-        "name": "FrenchArithmeticCalendar",
-        "category": "Calendars - Calendar Objects",
-        "signature": "FrenchArithmeticCalendar",
-        "type": "calendar",
-        "description": "Functions for the French Revolutionary calendar (arithmetic version).",
-        "example": "// Get current French Revolutionary date\nvar french = FrenchArithmeticCalendar.getDate();\ncore.debug(\"French year:\", french[0], \"Month:\", french[1], \"Day:\", french[2]);"
+        "name": "isArmenianDisplayed",
+        "category": "Calendars - Display Flags",
+        "signature": "isArmenianDisplayed()",
+        "description": "Returns whether the Armenian calendar is currently displayed in the overlay.\n\nThis is the READ function for Q_PROPERTY 'flagShowArmenian' (WRITE: showArmenian, NOTIFY: showArmenianChanged).",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if the Armenian calendar is shown, false otherwise.",
+        "type": "slot",
+        "readOnly": true,
+        "alternative": "core.getStelProperty('Calendars.flagShowArmenian')",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "const method (readOnly). READ for Q_PROPERTY 'flagShowArmenian' (WRITE: showArmenian, NOTIFY: showArmenianChanged). Default: false."
+        },
+        "example": "if (Calendars.isArmenianDisplayed()) {\n    core.debug('Armenian calendar is visible');\n}\n\n// Alternative via Q_PROPERTY\nvar prop = core.getStelProperty('Calendars.flagShowArmenian');\ncore.debug('Via property: ' + prop);"
     },
     {
-        "name": "PersianArithmeticCalendar",
-        "category": "Calendars - Calendar Objects",
-        "signature": "PersianArithmeticCalendar",
-        "type": "calendar",
-        "description": "Functions for the Persian (Jalali) calendar (arithmetic version).",
-        "example": "// Get current Persian date\nvar persian = PersianArithmeticCalendar.getDate();\ncore.debug(\"Persian year:\", persian[0], \"Month:\", persian[1], \"Day:\", persian[2]);\nvar nowruz = PersianArithmeticCalendar.persianNewYear(persian[0]);"
+        "name": "showArmenian",
+        "category": "Calendars - Display Flags",
+        "signature": "showArmenian(bool b)",
+        "description": "Shows or hides the Armenian calendar in the overlay.\n\nImplementation: if (b != flagShowArmenian) { flagShowArmenian = b; conf->setValue(\"Calendars/show_armenian\", b); emit showArmenianChanged(b); }\n\nIf b already equals flagShowArmenian, nothing happens (no save, no signal). Saved to settings via conf->setValue(). Emits showArmenianChanged(b).\n\nThis is the WRITE function for Q_PROPERTY 'flagShowArmenian' (READ: isArmenianDisplayed, NOTIFY: showArmenianChanged).",
+        "parameters": [
+            {
+                "name": "b",
+                "type": "bool",
+                "description": "true to show, false to hide",
+                "required": true
+            }
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "alternative": "core.setStelProperty('Calendars.flagShowArmenian', true)",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "Saved to settings via conf->setValue('Calendars/show_armenian'). Emits showArmenianChanged(b). If b already equals flagShowArmenian, nothing happens. WRITE for Q_PROPERTY 'flagShowArmenian' (READ: isArmenianDisplayed, NOTIFY: showArmenianChanged). Default: false."
+        },
+        "example": "// Show Armenian calendar\nCalendars.showArmenian(true);\n\n// Read back\nvar current = Calendars.isArmenianDisplayed();\ncore.debug('Armenian displayed: ' + current);\n\n// Hide\nCalendars.showArmenian(false);\ncore.debug('Armenian hidden: ' + Calendars.isArmenianDisplayed());"
     },
     {
-        "name": "BahaiArithmeticCalendar",
-        "category": "Calendars - Calendar Objects",
-        "signature": "BahaiArithmeticCalendar",
-        "type": "calendar",
-        "description": "Functions for the Baháʼí calendar (arithmetic version).",
-        "example": "// Get current Baháʼí date\nvar bahai = BahaiArithmeticCalendar.getDate();\ncore.debug(\"Baháʼí year:\", bahai[0], \"Month:\", bahai[1], \"Day:\", bahai[2]);"
+        "name": "isZoroastrianDisplayed",
+        "category": "Calendars - Display Flags",
+        "signature": "isZoroastrianDisplayed()",
+        "description": "Returns whether the Zoroastrian calendar is currently displayed in the overlay.\n\nThis is the READ function for Q_PROPERTY 'flagShowZoroastrian' (WRITE: showZoroastrian, NOTIFY: showZoroastrianChanged).",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if the Zoroastrian calendar is shown, false otherwise.",
+        "type": "slot",
+        "readOnly": true,
+        "alternative": "core.getStelProperty('Calendars.flagShowZoroastrian')",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "const method (readOnly). READ for Q_PROPERTY 'flagShowZoroastrian' (WRITE: showZoroastrian, NOTIFY: showZoroastrianChanged). Default: false."
+        },
+        "example": "if (Calendars.isZoroastrianDisplayed()) {\n    core.debug('Zoroastrian calendar is visible');\n}\n\n// Alternative via Q_PROPERTY\nvar prop = core.getStelProperty('Calendars.flagShowZoroastrian');\ncore.debug('Via property: ' + prop);"
+    },
+    {
+        "name": "showZoroastrian",
+        "category": "Calendars - Display Flags",
+        "signature": "showZoroastrian(bool b)",
+        "description": "Shows or hides the Zoroastrian calendar in the overlay.\n\nImplementation: if (b != flagShowZoroastrian) { flagShowZoroastrian = b; conf->setValue(\"Calendars/show_zoroastrian\", b); emit showZoroastrianChanged(b); }\n\nIf b already equals flagShowZoroastrian, nothing happens (no save, no signal). Saved to settings via conf->setValue(). Emits showZoroastrianChanged(b).\n\nThis is the WRITE function for Q_PROPERTY 'flagShowZoroastrian' (READ: isZoroastrianDisplayed, NOTIFY: showZoroastrianChanged).",
+        "parameters": [
+            {
+                "name": "b",
+                "type": "bool",
+                "description": "true to show, false to hide",
+                "required": true
+            }
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "alternative": "core.setStelProperty('Calendars.flagShowZoroastrian', true)",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "Saved to settings via conf->setValue('Calendars/show_zoroastrian'). Emits showZoroastrianChanged(b). If b already equals flagShowZoroastrian, nothing happens. WRITE for Q_PROPERTY 'flagShowZoroastrian' (READ: isZoroastrianDisplayed, NOTIFY: showZoroastrianChanged). Default: false."
+        },
+        "example": "// Show Zoroastrian calendar\nCalendars.showZoroastrian(true);\n\n// Read back\nvar current = Calendars.isZoroastrianDisplayed();\ncore.debug('Zoroastrian displayed: ' + current);\n\n// Hide\nCalendars.showZoroastrian(false);\ncore.debug('Zoroastrian hidden: ' + Calendars.isZoroastrianDisplayed());"
+    },
+    {
+        "name": "isCopticDisplayed",
+        "category": "Calendars - Display Flags",
+        "signature": "isCopticDisplayed()",
+        "description": "Returns whether the Coptic calendar is currently displayed in the overlay.\n\nThis is the READ function for Q_PROPERTY 'flagShowCoptic' (WRITE: showCoptic, NOTIFY: showCopticChanged).",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if the Coptic calendar is shown, false otherwise.",
+        "type": "slot",
+        "readOnly": true,
+        "alternative": "core.getStelProperty('Calendars.flagShowCoptic')",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "const method (readOnly). READ for Q_PROPERTY 'flagShowCoptic' (WRITE: showCoptic, NOTIFY: showCopticChanged). Default: false."
+        },
+        "example": "if (Calendars.isCopticDisplayed()) {\n    core.debug('Coptic calendar is visible');\n}\n\n// Alternative via Q_PROPERTY\nvar prop = core.getStelProperty('Calendars.flagShowCoptic');\ncore.debug('Via property: ' + prop);"
+    },
+    {
+        "name": "showCoptic",
+        "category": "Calendars - Display Flags",
+        "signature": "showCoptic(bool b)",
+        "description": "Shows or hides the Coptic calendar in the overlay.\n\nImplementation: if (b != flagShowCoptic) { flagShowCoptic = b; conf->setValue(\"Calendars/show_coptic\", b); emit showCopticChanged(b); }\n\nIf b already equals flagShowCoptic, nothing happens (no save, no signal). Saved to settings via conf->setValue(). Emits showCopticChanged(b).\n\nThis is the WRITE function for Q_PROPERTY 'flagShowCoptic' (READ: isCopticDisplayed, NOTIFY: showCopticChanged).",
+        "parameters": [
+            {
+                "name": "b",
+                "type": "bool",
+                "description": "true to show, false to hide",
+                "required": true
+            }
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "alternative": "core.setStelProperty('Calendars.flagShowCoptic', true)",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "Saved to settings via conf->setValue('Calendars/show_coptic'). Emits showCopticChanged(b). If b already equals flagShowCoptic, nothing happens. WRITE for Q_PROPERTY 'flagShowCoptic' (READ: isCopticDisplayed, NOTIFY: showCopticChanged). Default: false."
+        },
+        "example": "// Show Coptic calendar\nCalendars.showCoptic(true);\n\n// Read back\nvar current = Calendars.isCopticDisplayed();\ncore.debug('Coptic displayed: ' + current);\n\n// Hide\nCalendars.showCoptic(false);\ncore.debug('Coptic hidden: ' + Calendars.isCopticDisplayed());"
+    },
+    {
+        "name": "isEthiopicDisplayed",
+        "category": "Calendars - Display Flags",
+        "signature": "isEthiopicDisplayed()",
+        "description": "Returns whether the Ethiopic calendar is currently displayed in the overlay.\n\nThis is the READ function for Q_PROPERTY 'flagShowEthiopic' (WRITE: showEthiopic, NOTIFY: showEthiopicChanged).",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if the Ethiopic calendar is shown, false otherwise.",
+        "type": "slot",
+        "readOnly": true,
+        "alternative": "core.getStelProperty('Calendars.flagShowEthiopic')",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "const method (readOnly). READ for Q_PROPERTY 'flagShowEthiopic' (WRITE: showEthiopic, NOTIFY: showEthiopicChanged). Default: false."
+        },
+        "example": "if (Calendars.isEthiopicDisplayed()) {\n    core.debug('Ethiopic calendar is visible');\n}\n\n// Alternative via Q_PROPERTY\nvar prop = core.getStelProperty('Calendars.flagShowEthiopic');\ncore.debug('Via property: ' + prop);"
+    },
+    {
+        "name": "showEthiopic",
+        "category": "Calendars - Display Flags",
+        "signature": "showEthiopic(bool b)",
+        "description": "Shows or hides the Ethiopic calendar in the overlay.\n\nImplementation: if (b != flagShowEthiopic) { flagShowEthiopic = b; conf->setValue(\"Calendars/show_ethiopic\", b); emit showEthiopicChanged(b); }\n\nIf b already equals flagShowEthiopic, nothing happens (no save, no signal). Saved to settings via conf->setValue(). Emits showEthiopicChanged(b).\n\nThis is the WRITE function for Q_PROPERTY 'flagShowEthiopic' (READ: isEthiopicDisplayed, NOTIFY: showEthiopicChanged).",
+        "parameters": [
+            {
+                "name": "b",
+                "type": "bool",
+                "description": "true to show, false to hide",
+                "required": true
+            }
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "alternative": "core.setStelProperty('Calendars.flagShowEthiopic', true)",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "Saved to settings via conf->setValue('Calendars/show_ethiopic'). Emits showEthiopicChanged(b). If b already equals flagShowEthiopic, nothing happens. WRITE for Q_PROPERTY 'flagShowEthiopic' (READ: isEthiopicDisplayed, NOTIFY: showEthiopicChanged). Default: false."
+        },
+        "example": "// Show Ethiopic calendar\nCalendars.showEthiopic(true);\n\n// Read back\nvar current = Calendars.isEthiopicDisplayed();\ncore.debug('Ethiopic displayed: ' + current);\n\n// Hide\nCalendars.showEthiopic(false);\ncore.debug('Ethiopic hidden: ' + Calendars.isEthiopicDisplayed());"
+    },
+    {
+        "name": "isChineseDisplayed",
+        "category": "Calendars - Display Flags",
+        "signature": "isChineseDisplayed()",
+        "description": "Returns whether the Chinese calendar is currently displayed in the overlay.\n\nThis is the READ function for Q_PROPERTY 'flagShowChinese' (WRITE: showChinese, NOTIFY: showChineseChanged).",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if the Chinese calendar is shown, false otherwise.",
+        "type": "slot",
+        "readOnly": true,
+        "alternative": "core.getStelProperty('Calendars.flagShowChinese')",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "const method (readOnly). READ for Q_PROPERTY 'flagShowChinese' (WRITE: showChinese, NOTIFY: showChineseChanged). Default: true (constructor) but false (config fallback)."
+        },
+        "example": "if (Calendars.isChineseDisplayed()) {\n    core.debug('Chinese calendar is visible');\n}\n\n// Alternative via Q_PROPERTY\nvar prop = core.getStelProperty('Calendars.flagShowChinese');\ncore.debug('Via property: ' + prop);"
+    },
+    {
+        "name": "showChinese",
+        "category": "Calendars - Display Flags",
+        "signature": "showChinese(bool b)",
+        "description": "Shows or hides the Chinese calendar in the overlay. When shown, also displays Chinese Solar Terms (two rows: Chinese calendar + Chinese Solar Terms).\n\nImplementation: if (b != flagShowChinese) { flagShowChinese = b; conf->setValue(\"Calendars/show_chinese\", b); emit showChineseChanged(b); }\n\nIf b already equals flagShowChinese, nothing happens (no save, no signal). Saved to settings via conf->setValue(). Emits showChineseChanged(b).\n\nThis is the WRITE function for Q_PROPERTY 'flagShowChinese' (READ: isChineseDisplayed, NOTIFY: showChineseChanged).",
+        "parameters": [
+            {
+                "name": "b",
+                "type": "bool",
+                "description": "true to show, false to hide",
+                "required": true
+            }
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "alternative": "core.setStelProperty('Calendars.flagShowChinese', true)",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "Saved to settings via conf->setValue('Calendars/show_chinese'). Emits showChineseChanged(b). If b already equals flagShowChinese, nothing happens. WRITE for Q_PROPERTY 'flagShowChinese' (READ: isChineseDisplayed, NOTIFY: showChineseChanged). Default: true (constructor) but false (config fallback). When shown, also displays Chinese Solar Terms."
+        },
+        "example": "// Show Chinese calendar with solar terms\nCalendars.showChinese(true);\n\n// Read back\nvar current = Calendars.isChineseDisplayed();\ncore.debug('Chinese displayed: ' + current);\n\n// Hide\nCalendars.showChinese(false);\ncore.debug('Chinese hidden: ' + Calendars.isChineseDisplayed());"
+    },
+    {
+        "name": "isJapaneseDisplayed",
+        "category": "Calendars - Display Flags",
+        "signature": "isJapaneseDisplayed()",
+        "description": "Returns whether the Japanese calendar is currently displayed in the overlay.\n\nThis is the READ function for Q_PROPERTY 'flagShowJapanese' (WRITE: showJapanese, NOTIFY: showJapaneseChanged).",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if the Japanese calendar is shown, false otherwise.",
+        "type": "slot",
+        "readOnly": true,
+        "alternative": "core.getStelProperty('Calendars.flagShowJapanese')",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "const method (readOnly). READ for Q_PROPERTY 'flagShowJapanese' (WRITE: showJapanese, NOTIFY: showJapaneseChanged). Default: true (constructor) but false (config fallback)."
+        },
+        "example": "if (Calendars.isJapaneseDisplayed()) {\n    core.debug('Japanese calendar is visible');\n}\n\n// Alternative via Q_PROPERTY\nvar prop = core.getStelProperty('Calendars.flagShowJapanese');\ncore.debug('Via property: ' + prop);"
+    },
+    {
+        "name": "showJapanese",
+        "category": "Calendars - Display Flags",
+        "signature": "showJapanese(bool b)",
+        "description": "Shows or hides the Japanese calendar in the overlay. When shown, also displays Japanese Solar Terms (two rows: Japanese calendar + Japanese Solar Terms).\n\nImplementation: if (b != flagShowJapanese) { flagShowJapanese = b; conf->setValue(\"Calendars/show_japanese\", b); emit showJapaneseChanged(b); }\n\nIf b already equals flagShowJapanese, nothing happens (no save, no signal). Saved to settings via conf->setValue(). Emits showJapaneseChanged(b).\n\nThis is the WRITE function for Q_PROPERTY 'flagShowJapanese' (READ: isJapaneseDisplayed, NOTIFY: showJapaneseChanged).",
+        "parameters": [
+            {
+                "name": "b",
+                "type": "bool",
+                "description": "true to show, false to hide",
+                "required": true
+            }
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "alternative": "core.setStelProperty('Calendars.flagShowJapanese', true)",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "Saved to settings via conf->setValue('Calendars/show_japanese'). Emits showJapaneseChanged(b). If b already equals flagShowJapanese, nothing happens. WRITE for Q_PROPERTY 'flagShowJapanese' (READ: isJapaneseDisplayed, NOTIFY: showJapaneseChanged). Default: true (constructor) but false (config fallback). When shown, also displays Japanese Solar Terms."
+        },
+        "example": "// Show Japanese calendar with solar terms\nCalendars.showJapanese(true);\n\n// Read back\nvar current = Calendars.isJapaneseDisplayed();\ncore.debug('Japanese displayed: ' + current);\n\n// Hide\nCalendars.showJapanese(false);\ncore.debug('Japanese hidden: ' + Calendars.isJapaneseDisplayed());"
+    },
+    {
+        "name": "isKoreanDisplayed",
+        "category": "Calendars - Display Flags",
+        "signature": "isKoreanDisplayed()",
+        "description": "Returns whether the Korean calendar is currently displayed in the overlay.\n\nThis is the READ function for Q_PROPERTY 'flagShowKorean' (WRITE: showKorean, NOTIFY: showKoreanChanged).",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if the Korean calendar is shown, false otherwise.",
+        "type": "slot",
+        "readOnly": true,
+        "alternative": "core.getStelProperty('Calendars.flagShowKorean')",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "const method (readOnly). READ for Q_PROPERTY 'flagShowKorean' (WRITE: showKorean, NOTIFY: showKoreanChanged). Default: true (constructor) but false (config fallback)."
+        },
+        "example": "if (Calendars.isKoreanDisplayed()) {\n    core.debug('Korean calendar is visible');\n}\n\n// Alternative via Q_PROPERTY\nvar prop = core.getStelProperty('Calendars.flagShowKorean');\ncore.debug('Via property: ' + prop);"
+    },
+    {
+        "name": "showKorean",
+        "category": "Calendars - Display Flags",
+        "signature": "showKorean(bool b)",
+        "description": "Shows or hides the Korean calendar in the overlay. When shown, also displays Korean Solar Terms (two rows: Korean calendar + Korean Solar Terms).\n\nImplementation: if (b != flagShowKorean) { flagShowKorean = b; conf->setValue(\"Calendars/show_korean\", b); emit showKoreanChanged(b); }\n\nIf b already equals flagShowKorean, nothing happens (no save, no signal). Saved to settings via conf->setValue(). Emits showKoreanChanged(b).\n\nThis is the WRITE function for Q_PROPERTY 'flagShowKorean' (READ: isKoreanDisplayed, NOTIFY: showKoreanChanged).",
+        "parameters": [
+            {
+                "name": "b",
+                "type": "bool",
+                "description": "true to show, false to hide",
+                "required": true
+            }
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "alternative": "core.setStelProperty('Calendars.flagShowKorean', true)",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "Saved to settings via conf->setValue('Calendars/show_korean'). Emits showKoreanChanged(b). If b already equals flagShowKorean, nothing happens. WRITE for Q_PROPERTY 'flagShowKorean' (READ: isKoreanDisplayed, NOTIFY: showKoreanChanged). Default: true (constructor) but false (config fallback). When shown, also displays Korean Solar Terms."
+        },
+        "example": "// Show Korean calendar with solar terms\nCalendars.showKorean(true);\n\n// Read back\nvar current = Calendars.isKoreanDisplayed();\ncore.debug('Korean displayed: ' + current);\n\n// Hide\nCalendars.showKorean(false);\ncore.debug('Korean hidden: ' + Calendars.isKoreanDisplayed());"
+    },
+    {
+        "name": "isVietnameseDisplayed",
+        "category": "Calendars - Display Flags",
+        "signature": "isVietnameseDisplayed()",
+        "description": "Returns whether the Vietnamese calendar is currently displayed in the overlay.\n\nThis is the READ function for Q_PROPERTY 'flagShowVietnamese' (WRITE: showVietnamese, NOTIFY: showVietnameseChanged).",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if the Vietnamese calendar is shown, false otherwise.",
+        "type": "slot",
+        "readOnly": true,
+        "alternative": "core.getStelProperty('Calendars.flagShowVietnamese')",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "const method (readOnly). READ for Q_PROPERTY 'flagShowVietnamese' (WRITE: showVietnamese, NOTIFY: showVietnameseChanged). Default: true (constructor) but false (config fallback)."
+        },
+        "example": "if (Calendars.isVietnameseDisplayed()) {\n    core.debug('Vietnamese calendar is visible');\n}\n\n// Alternative via Q_PROPERTY\nvar prop = core.getStelProperty('Calendars.flagShowVietnamese');\ncore.debug('Via property: ' + prop);"
+    },
+    {
+        "name": "showVietnamese",
+        "category": "Calendars - Display Flags",
+        "signature": "showVietnamese(bool b)",
+        "description": "Shows or hides the Vietnamese calendar in the overlay. When shown, also displays Vietnamese Solar Terms (two rows: Vietnamese calendar + Vietnamese Solar Terms).\n\nImplementation: if (b != flagShowVietnamese) { flagShowVietnamese = b; conf->setValue(\"Calendars/show_vietnamese\", b); emit showVietnameseChanged(b); }\n\nIf b already equals flagShowVietnamese, nothing happens (no save, no signal). Saved to settings via conf->setValue(). Emits showVietnameseChanged(b).\n\nThis is the WRITE function for Q_PROPERTY 'flagShowVietnamese' (READ: isVietnameseDisplayed, NOTIFY: showVietnameseChanged).",
+        "parameters": [
+            {
+                "name": "b",
+                "type": "bool",
+                "description": "true to show, false to hide",
+                "required": true
+            }
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "alternative": "core.setStelProperty('Calendars.flagShowVietnamese', true)",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "Saved to settings via conf->setValue('Calendars/show_vietnamese'). Emits showVietnameseChanged(b). If b already equals flagShowVietnamese, nothing happens. WRITE for Q_PROPERTY 'flagShowVietnamese' (READ: isVietnameseDisplayed, NOTIFY: showVietnameseChanged). Default: true (constructor) but false (config fallback). When shown, also displays Vietnamese Solar Terms."
+        },
+        "example": "// Show Vietnamese calendar with solar terms\nCalendars.showVietnamese(true);\n\n// Read back\nvar current = Calendars.isVietnameseDisplayed();\ncore.debug('Vietnamese displayed: ' + current);\n\n// Hide\nCalendars.showVietnamese(false);\ncore.debug('Vietnamese hidden: ' + Calendars.isVietnameseDisplayed());"
+    },
+    {
+        "name": "isIslamicDisplayed",
+        "category": "Calendars - Display Flags",
+        "signature": "isIslamicDisplayed()",
+        "description": "Returns whether the Islamic (Hijri) calendar is currently displayed in the overlay.\n\nThis is the READ function for Q_PROPERTY 'flagShowIslamic' (WRITE: showIslamic, NOTIFY: showIslamicChanged).",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if the Islamic calendar is shown, false otherwise.",
+        "type": "slot",
+        "readOnly": true,
+        "alternative": "core.getStelProperty('Calendars.flagShowIslamic')",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "const method (readOnly). READ for Q_PROPERTY 'flagShowIslamic' (WRITE: showIslamic, NOTIFY: showIslamicChanged). Default: true."
+        },
+        "example": "if (Calendars.isIslamicDisplayed()) {\n    core.debug('Islamic calendar is visible');\n}\n\n// Alternative via Q_PROPERTY\nvar prop = core.getStelProperty('Calendars.flagShowIslamic');\ncore.debug('Via property: ' + prop);"
+    },
+    {
+        "name": "showIslamic",
+        "category": "Calendars - Display Flags",
+        "signature": "showIslamic(bool b)",
+        "description": "Shows or hides the Islamic (Hijri) calendar in the overlay.\n\nImplementation: if (b != flagShowIslamic) { flagShowIslamic = b; conf->setValue(\"Calendars/show_islamic\", b); emit showIslamicChanged(b); }\n\nIf b already equals flagShowIslamic, nothing happens (no save, no signal). Saved to settings via conf->setValue(). Emits showIslamicChanged(b).\n\nThis is the WRITE function for Q_PROPERTY 'flagShowIslamic' (READ: isIslamicDisplayed, NOTIFY: showIslamicChanged).",
+        "parameters": [
+            {
+                "name": "b",
+                "type": "bool",
+                "description": "true to show, false to hide",
+                "required": true
+            }
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "alternative": "core.setStelProperty('Calendars.flagShowIslamic', true)",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "Saved to settings via conf->setValue('Calendars/show_islamic'). Emits showIslamicChanged(b). If b already equals flagShowIslamic, nothing happens. WRITE for Q_PROPERTY 'flagShowIslamic' (READ: isIslamicDisplayed, NOTIFY: showIslamicChanged). Default: true."
+        },
+        "example": "// Show Islamic calendar\nCalendars.showIslamic(true);\n\n// Read back\nvar current = Calendars.isIslamicDisplayed();\ncore.debug('Islamic displayed: ' + current);\n\n// Hide\nCalendars.showIslamic(false);\ncore.debug('Islamic hidden: ' + Calendars.isIslamicDisplayed());"
+    },
+    {
+        "name": "isHebrewDisplayed",
+        "category": "Calendars - Display Flags",
+        "signature": "isHebrewDisplayed()",
+        "description": "Returns whether the Hebrew calendar is currently displayed in the overlay.\n\nThis is the READ function for Q_PROPERTY 'flagShowHebrew' (WRITE: showHebrew, NOTIFY: showHebrewChanged).",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if the Hebrew calendar is shown, false otherwise.",
+        "type": "slot",
+        "readOnly": true,
+        "alternative": "core.getStelProperty('Calendars.flagShowHebrew')",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "const method (readOnly). READ for Q_PROPERTY 'flagShowHebrew' (WRITE: showHebrew, NOTIFY: showHebrewChanged). Default: true."
+        },
+        "example": "if (Calendars.isHebrewDisplayed()) {\n    core.debug('Hebrew calendar is visible');\n}\n\n// Alternative via Q_PROPERTY\nvar prop = core.getStelProperty('Calendars.flagShowHebrew');\ncore.debug('Via property: ' + prop);"
+    },
+    {
+        "name": "showHebrew",
+        "category": "Calendars - Display Flags",
+        "signature": "showHebrew(bool b)",
+        "description": "Shows or hides the Hebrew calendar in the overlay.\n\nImplementation: if (b != flagShowHebrew) { flagShowHebrew = b; conf->setValue(\"Calendars/show_hebrew\", b); emit showHebrewChanged(b); }\n\nIf b already equals flagShowHebrew, nothing happens (no save, no signal). Saved to settings via conf->setValue(). Emits showHebrewChanged(b).\n\nThis is the WRITE function for Q_PROPERTY 'flagShowHebrew' (READ: isHebrewDisplayed, NOTIFY: showHebrewChanged).",
+        "parameters": [
+            {
+                "name": "b",
+                "type": "bool",
+                "description": "true to show, false to hide",
+                "required": true
+            }
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "alternative": "core.setStelProperty('Calendars.flagShowHebrew', true)",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "Saved to settings via conf->setValue('Calendars/show_hebrew'). Emits showHebrewChanged(b). If b already equals flagShowHebrew, nothing happens. WRITE for Q_PROPERTY 'flagShowHebrew' (READ: isHebrewDisplayed, NOTIFY: showHebrewChanged). Default: true."
+        },
+        "example": "// Show Hebrew calendar\nCalendars.showHebrew(true);\n\n// Read back\nvar current = Calendars.isHebrewDisplayed();\ncore.debug('Hebrew displayed: ' + current);\n\n// Hide\nCalendars.showHebrew(false);\ncore.debug('Hebrew hidden: ' + Calendars.isHebrewDisplayed());"
+    },
+    {
+        "name": "isOldHinduSolarDisplayed",
+        "category": "Calendars - Display Flags",
+        "signature": "isOldHinduSolarDisplayed()",
+        "description": "Returns whether the Old Hindu Solar calendar is currently displayed in the overlay.\n\nThis is the READ function for Q_PROPERTY 'flagShowOldHinduSolar' (WRITE: showOldHinduSolar, NOTIFY: showOldHinduSolarChanged).",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if the Old Hindu Solar calendar is shown, false otherwise.",
+        "type": "slot",
+        "readOnly": true,
+        "alternative": "core.getStelProperty('Calendars.flagShowOldHinduSolar')",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "const method (readOnly). READ for Q_PROPERTY 'flagShowOldHinduSolar' (WRITE: showOldHinduSolar, NOTIFY: showOldHinduSolarChanged). Default: false."
+        },
+        "example": "if (Calendars.isOldHinduSolarDisplayed()) {\n    core.debug('Old Hindu Solar calendar is visible');\n}\n\n// Alternative via Q_PROPERTY\nvar prop = core.getStelProperty('Calendars.flagShowOldHinduSolar');\ncore.debug('Via property: ' + prop);"
+    },
+    {
+        "name": "showOldHinduSolar",
+        "category": "Calendars - Display Flags",
+        "signature": "showOldHinduSolar(bool b)",
+        "description": "Shows or hides the Old Hindu Solar calendar in the overlay.\n\nImplementation: if (b != flagShowOldHinduSolar) { flagShowOldHinduSolar = b; conf->setValue(\"Calendars/show_old_hindu_solar\", b); emit showOldHinduSolarChanged(b); }\n\nIf b already equals flagShowOldHinduSolar, nothing happens (no save, no signal). Saved to settings via conf->setValue(). Emits showOldHinduSolarChanged(b).\n\nThis is the WRITE function for Q_PROPERTY 'flagShowOldHinduSolar' (READ: isOldHinduSolarDisplayed, NOTIFY: showOldHinduSolarChanged).",
+        "parameters": [
+            {
+                "name": "b",
+                "type": "bool",
+                "description": "true to show, false to hide",
+                "required": true
+            }
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "alternative": "core.setStelProperty('Calendars.flagShowOldHinduSolar', true)",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "Saved to settings via conf->setValue('Calendars/show_old_hindu_solar'). Emits showOldHinduSolarChanged(b). If b already equals flagShowOldHinduSolar, nothing happens. WRITE for Q_PROPERTY 'flagShowOldHinduSolar' (READ: isOldHinduSolarDisplayed, NOTIFY: showOldHinduSolarChanged). Default: false."
+        },
+        "example": "// Show Old Hindu Solar calendar\nCalendars.showOldHinduSolar(true);\n\n// Read back\nvar current = Calendars.isOldHinduSolarDisplayed();\ncore.debug('Old Hindu Solar displayed: ' + current);\n\n// Hide\nCalendars.showOldHinduSolar(false);\ncore.debug('Old Hindu Solar hidden: ' + Calendars.isOldHinduSolarDisplayed());"
+    },
+    {
+        "name": "isOldHinduLunarDisplayed",
+        "category": "Calendars - Display Flags",
+        "signature": "isOldHinduLunarDisplayed()",
+        "description": "Returns whether the Old Hindu Lunisolar calendar is currently displayed in the overlay.\n\nThis is the READ function for Q_PROPERTY 'flagShowOldHinduLunar' (WRITE: showOldHinduLunar, NOTIFY: showOldHinduLunarChanged).",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if the Old Hindu Lunisolar calendar is shown, false otherwise.",
+        "type": "slot",
+        "readOnly": true,
+        "alternative": "core.getStelProperty('Calendars.flagShowOldHinduLunar')",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "const method (readOnly). READ for Q_PROPERTY 'flagShowOldHinduLunar' (WRITE: showOldHinduLunar, NOTIFY: showOldHinduLunarChanged). Default: false."
+        },
+        "example": "if (Calendars.isOldHinduLunarDisplayed()) {\n    core.debug('Old Hindu Lunisolar calendar is visible');\n}\n\n// Alternative via Q_PROPERTY\nvar prop = core.getStelProperty('Calendars.flagShowOldHinduLunar');\ncore.debug('Via property: ' + prop);"
+    },
+    {
+        "name": "showOldHinduLunar",
+        "category": "Calendars - Display Flags",
+        "signature": "showOldHinduLunar(bool b)",
+        "description": "Shows or hides the Old Hindu Lunisolar calendar in the overlay.\n\nImplementation: if (b != flagShowOldHinduLunar) { flagShowOldHinduLunar = b; conf->setValue(\"Calendars/show_old_hindu_lunar\", b); emit showOldHinduLunarChanged(b); }\n\nIf b already equals flagShowOldHinduLunar, nothing happens (no save, no signal). Saved to settings via conf->setValue(). Emits showOldHinduLunarChanged(b).\n\nThis is the WRITE function for Q_PROPERTY 'flagShowOldHinduLunar' (READ: isOldHinduLunarDisplayed, NOTIFY: showOldHinduLunarChanged).",
+        "parameters": [
+            {
+                "name": "b",
+                "type": "bool",
+                "description": "true to show, false to hide",
+                "required": true
+            }
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "alternative": "core.setStelProperty('Calendars.flagShowOldHinduLunar', true)",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "Saved to settings via conf->setValue('Calendars/show_old_hindu_lunar'). Emits showOldHinduLunarChanged(b). If b already equals flagShowOldHinduLunar, nothing happens. WRITE for Q_PROPERTY 'flagShowOldHinduLunar' (READ: isOldHinduLunarDisplayed, NOTIFY: showOldHinduLunarChanged). Default: false."
+        },
+        "example": "// Show Old Hindu Lunisolar calendar\nCalendars.showOldHinduLunar(true);\n\n// Read back\nvar current = Calendars.isOldHinduLunarDisplayed();\ncore.debug('Old Hindu Lunisolar displayed: ' + current);\n\n// Hide\nCalendars.showOldHinduLunar(false);\ncore.debug('Old Hindu Lunisolar hidden: ' + Calendars.isOldHinduLunarDisplayed());"
+    },
+    {
+        "name": "isNewHinduSolarDisplayed",
+        "category": "Calendars - Display Flags",
+        "signature": "isNewHinduSolarDisplayed()",
+        "description": "Returns whether the New Hindu Solar calendar is currently displayed in the overlay.\n\nThis is the READ function for Q_PROPERTY 'flagShowNewHinduSolar' (WRITE: showNewHinduSolar, NOTIFY: showNewHinduSolarChanged).",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if the New Hindu Solar calendar is shown, false otherwise.",
+        "type": "slot",
+        "readOnly": true,
+        "alternative": "core.getStelProperty('Calendars.flagShowNewHinduSolar')",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "const method (readOnly). READ for Q_PROPERTY 'flagShowNewHinduSolar' (WRITE: showNewHinduSolar, NOTIFY: showNewHinduSolarChanged). Default: true."
+        },
+        "example": "if (Calendars.isNewHinduSolarDisplayed()) {\n    core.debug('New Hindu Solar calendar is visible');\n}\n\n// Alternative via Q_PROPERTY\nvar prop = core.getStelProperty('Calendars.flagShowNewHinduSolar');\ncore.debug('Via property: ' + prop);"
+    },
+    {
+        "name": "showNewHinduSolar",
+        "category": "Calendars - Display Flags",
+        "signature": "showNewHinduSolar(bool b)",
+        "description": "Shows or hides the New Hindu Solar calendar in the overlay.\n\nImplementation: if (b != flagShowNewHinduSolar) { flagShowNewHinduSolar = b; conf->setValue(\"Calendars/show_new_hindu_solar\", b); emit showNewHinduSolarChanged(b); }\n\nIf b already equals flagShowNewHinduSolar, nothing happens (no save, no signal). Saved to settings via conf->setValue(). Emits showNewHinduSolarChanged(b).\n\nThis is the WRITE function for Q_PROPERTY 'flagShowNewHinduSolar' (READ: isNewHinduSolarDisplayed, NOTIFY: showNewHinduSolarChanged).",
+        "parameters": [
+            {
+                "name": "b",
+                "type": "bool",
+                "description": "true to show, false to hide",
+                "required": true
+            }
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "alternative": "core.setStelProperty('Calendars.flagShowNewHinduSolar', true)",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "Saved to settings via conf->setValue('Calendars/show_new_hindu_solar'). Emits showNewHinduSolarChanged(b). If b already equals flagShowNewHinduSolar, nothing happens. WRITE for Q_PROPERTY 'flagShowNewHinduSolar' (READ: isNewHinduSolarDisplayed, NOTIFY: showNewHinduSolarChanged). Default: true."
+        },
+        "example": "// Show New Hindu Solar calendar\nCalendars.showNewHinduSolar(true);\n\n// Read back\nvar current = Calendars.isNewHinduSolarDisplayed();\ncore.debug('New Hindu Solar displayed: ' + current);\n\n// Hide\nCalendars.showNewHinduSolar(false);\ncore.debug('New Hindu Solar hidden: ' + Calendars.isNewHinduSolarDisplayed());"
+    },
+    {
+        "name": "isNewHinduLunarDisplayed",
+        "category": "Calendars - Display Flags",
+        "signature": "isNewHinduLunarDisplayed()",
+        "description": "Returns whether the New Hindu Lunisolar (Panchang) calendar is currently displayed in the overlay.\n\nThis is the READ function for Q_PROPERTY 'flagShowNewHinduLunar' (WRITE: showNewHinduLunar, NOTIFY: showNewHinduLunarChanged).",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if the New Hindu Lunisolar calendar is shown, false otherwise.",
+        "type": "slot",
+        "readOnly": true,
+        "alternative": "core.getStelProperty('Calendars.flagShowNewHinduLunar')",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "const method (readOnly). READ for Q_PROPERTY 'flagShowNewHinduLunar' (WRITE: showNewHinduLunar, NOTIFY: showNewHinduLunarChanged). Default: true."
+        },
+        "example": "if (Calendars.isNewHinduLunarDisplayed()) {\n    core.debug('New Hindu Lunisolar calendar is visible');\n}\n\n// Alternative via Q_PROPERTY\nvar prop = core.getStelProperty('Calendars.flagShowNewHinduLunar');\ncore.debug('Via property: ' + prop);"
+    },
+    {
+        "name": "showNewHinduLunar",
+        "category": "Calendars - Display Flags",
+        "signature": "showNewHinduLunar(bool b)",
+        "description": "Shows or hides the New Hindu Lunisolar (Panchang) calendar in the overlay. When shown, also displays New Hindu Panchang (tithi, nakshatra, yoga, karana) — two rows: New Hindu Lunisolar + New Hindu Panchang.\n\nImplementation: if (b != flagShowNewHinduLunar) { flagShowNewHinduLunar = b; conf->setValue(\"Calendars/show_new_hindu_lunar\", b); emit showNewHinduLunarChanged(b); }\n\nIf b already equals flagShowNewHinduLunar, nothing happens (no save, no signal). Saved to settings via conf->setValue(). Emits showNewHinduLunarChanged(b).\n\nThis is the WRITE function for Q_PROPERTY 'flagShowNewHinduLunar' (READ: isNewHinduLunarDisplayed, NOTIFY: showNewHinduLunarChanged).",
+        "parameters": [
+            {
+                "name": "b",
+                "type": "bool",
+                "description": "true to show, false to hide",
+                "required": true
+            }
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "alternative": "core.setStelProperty('Calendars.flagShowNewHinduLunar', true)",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "Saved to settings via conf->setValue('Calendars/show_new_hindu_lunar'). Emits showNewHinduLunarChanged(b). If b already equals flagShowNewHinduLunar, nothing happens. WRITE for Q_PROPERTY 'flagShowNewHinduLunar' (READ: isNewHinduLunarDisplayed, NOTIFY: showNewHinduLunarChanged). Default: true. When shown, also displays New Hindu Panchang (tithi, nakshatra, yoga, karana)."
+        },
+        "example": "// Show New Hindu Lunisolar calendar with Panchang\nCalendars.showNewHinduLunar(true);\n\n// Read back\nvar current = Calendars.isNewHinduLunarDisplayed();\ncore.debug('New Hindu Lunisolar displayed: ' + current);\n\n// Hide\nCalendars.showNewHinduLunar(false);\ncore.debug('New Hindu Lunisolar hidden: ' + Calendars.isNewHinduLunarDisplayed());"
+    },
+    {
+        "name": "isAstroHinduSolarDisplayed",
+        "category": "Calendars - Display Flags",
+        "signature": "isAstroHinduSolarDisplayed()",
+        "description": "Returns whether the Astro Hindu Solar calendar is currently displayed in the overlay.\n\nThis is the READ function for Q_PROPERTY 'flagShowAstroHinduSolar' (WRITE: showAstroHinduSolar, NOTIFY: showAstroHinduSolarChanged).",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if the Astro Hindu Solar calendar is shown, false otherwise.",
+        "type": "slot",
+        "readOnly": true,
+        "alternative": "core.getStelProperty('Calendars.flagShowAstroHinduSolar')",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "const method (readOnly). READ for Q_PROPERTY 'flagShowAstroHinduSolar' (WRITE: showAstroHinduSolar, NOTIFY: showAstroHinduSolarChanged). Default: false."
+        },
+        "example": "if (Calendars.isAstroHinduSolarDisplayed()) {\n    core.debug('Astro Hindu Solar calendar is visible');\n}\n\n// Alternative via Q_PROPERTY\nvar prop = core.getStelProperty('Calendars.flagShowAstroHinduSolar');\ncore.debug('Via property: ' + prop);"
+    },
+    {
+        "name": "showAstroHinduSolar",
+        "category": "Calendars - Display Flags",
+        "signature": "showAstroHinduSolar(bool b)",
+        "description": "Shows or hides the Astro Hindu Solar calendar in the overlay.\n\nImplementation: if (b != flagShowAstroHinduSolar) { flagShowAstroHinduSolar = b; conf->setValue(\"Calendars/show_astro_hindu_solar\", b); emit showAstroHinduSolarChanged(b); }\n\nIf b already equals flagShowAstroHinduSolar, nothing happens (no save, no signal). Saved to settings via conf->setValue(). Emits showAstroHinduSolarChanged(b).\n\nThis is the WRITE function for Q_PROPERTY 'flagShowAstroHinduSolar' (READ: isAstroHinduSolarDisplayed, NOTIFY: showAstroHinduSolarChanged).",
+        "parameters": [
+            {
+                "name": "b",
+                "type": "bool",
+                "description": "true to show, false to hide",
+                "required": true
+            }
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "alternative": "core.setStelProperty('Calendars.flagShowAstroHinduSolar', true)",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "Saved to settings via conf->setValue('Calendars/show_astro_hindu_solar'). Emits showAstroHinduSolarChanged(b). If b already equals flagShowAstroHinduSolar, nothing happens. WRITE for Q_PROPERTY 'flagShowAstroHinduSolar' (READ: isAstroHinduSolarDisplayed, NOTIFY: showAstroHinduSolarChanged). Default: false."
+        },
+        "example": "// Show Astro Hindu Solar calendar\nCalendars.showAstroHinduSolar(true);\n\n// Read back\nvar current = Calendars.isAstroHinduSolarDisplayed();\ncore.debug('Astro Hindu Solar displayed: ' + current);\n\n// Hide\nCalendars.showAstroHinduSolar(false);\ncore.debug('Astro Hindu Solar hidden: ' + Calendars.isAstroHinduSolarDisplayed());"
+    },
+    {
+        "name": "isAstroHinduLunarDisplayed",
+        "category": "Calendars - Display Flags",
+        "signature": "isAstroHinduLunarDisplayed()",
+        "description": "Returns whether the Astro Hindu Lunisolar calendar is currently displayed in the overlay.\n\nThis is the READ function for Q_PROPERTY 'flagShowAstroHinduLunar' (WRITE: showAstroHinduLunar, NOTIFY: showAstroHinduLunarChanged).",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if the Astro Hindu Lunisolar calendar is shown, false otherwise.",
+        "type": "slot",
+        "readOnly": true,
+        "alternative": "core.getStelProperty('Calendars.flagShowAstroHinduLunar')",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "const method (readOnly). READ for Q_PROPERTY 'flagShowAstroHinduLunar' (WRITE: showAstroHinduLunar, NOTIFY: showAstroHinduLunarChanged). Default: false."
+        },
+        "example": "if (Calendars.isAstroHinduLunarDisplayed()) {\n    core.debug('Astro Hindu Lunisolar calendar is visible');\n}\n\n// Alternative via Q_PROPERTY\nvar prop = core.getStelProperty('Calendars.flagShowAstroHinduLunar');\ncore.debug('Via property: ' + prop);"
+    },
+    {
+        "name": "showAstroHinduLunar",
+        "category": "Calendars - Display Flags",
+        "signature": "showAstroHinduLunar(bool b)",
+        "description": "Shows or hides the Astro Hindu Lunisolar calendar in the overlay.\n\nImplementation: if (b != flagShowAstroHinduLunar) { flagShowAstroHinduLunar = b; conf->setValue(\"Calendars/show_astro_hindu_lunar\", b); emit showAstroHinduLunarChanged(b); }\n\nIf b already equals flagShowAstroHinduLunar, nothing happens (no save, no signal). Saved to settings via conf->setValue(). Emits showAstroHinduLunarChanged(b).\n\nThis is the WRITE function for Q_PROPERTY 'flagShowAstroHinduLunar' (READ: isAstroHinduLunarDisplayed, NOTIFY: showAstroHinduLunarChanged).",
+        "parameters": [
+            {
+                "name": "b",
+                "type": "bool",
+                "description": "true to show, false to hide",
+                "required": true
+            }
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "alternative": "core.setStelProperty('Calendars.flagShowAstroHinduLunar', true)",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "Saved to settings via conf->setValue('Calendars/show_astro_hindu_lunar'). Emits showAstroHinduLunarChanged(b). If b already equals flagShowAstroHinduLunar, nothing happens. WRITE for Q_PROPERTY 'flagShowAstroHinduLunar' (READ: isAstroHinduLunarDisplayed, NOTIFY: showAstroHinduLunarChanged). Default: false."
+        },
+        "example": "// Show Astro Hindu Lunisolar calendar\nCalendars.showAstroHinduLunar(true);\n\n// Read back\nvar current = Calendars.isAstroHinduLunarDisplayed();\ncore.debug('Astro Hindu Lunisolar displayed: ' + current);\n\n// Hide\nCalendars.showAstroHinduLunar(false);\ncore.debug('Astro Hindu Lunisolar hidden: ' + Calendars.isAstroHinduLunarDisplayed());"
+    },
+    {
+        "name": "isMayaLongCountDisplayed",
+        "category": "Calendars - Display Flags",
+        "signature": "isMayaLongCountDisplayed()",
+        "description": "Returns whether the Maya Long Count calendar is currently displayed in the overlay.\n\nThis is the READ function for Q_PROPERTY 'flagShowMayaLongCount' (WRITE: showMayaLongCount, NOTIFY: showMayaLongCountChanged).",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if the Maya Long Count calendar is shown, false otherwise.",
+        "type": "slot",
+        "readOnly": true,
+        "alternative": "core.getStelProperty('Calendars.flagShowMayaLongCount')",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "const method (readOnly). READ for Q_PROPERTY 'flagShowMayaLongCount' (WRITE: showMayaLongCount, NOTIFY: showMayaLongCountChanged). Default: true."
+        },
+        "example": "if (Calendars.isMayaLongCountDisplayed()) {\n    core.debug('Maya Long Count calendar is visible');\n}\n\n// Alternative via Q_PROPERTY\nvar prop = core.getStelProperty('Calendars.flagShowMayaLongCount');\ncore.debug('Via property: ' + prop);"
+    },
+    {
+        "name": "showMayaLongCount",
+        "category": "Calendars - Display Flags",
+        "signature": "showMayaLongCount(bool b)",
+        "description": "Shows or hides the Maya Long Count calendar in the overlay (baktun, katun, tun, uinal, kin).\n\nImplementation: if (b != flagShowMayaLongCount) { flagShowMayaLongCount = b; conf->setValue(\"Calendars/show_maya_long_count\", b); emit showMayaLongCountChanged(b); }\n\nIf b already equals flagShowMayaLongCount, nothing happens (no save, no signal). Saved to settings via conf->setValue(). Emits showMayaLongCountChanged(b).\n\nThis is the WRITE function for Q_PROPERTY 'flagShowMayaLongCount' (READ: isMayaLongCountDisplayed, NOTIFY: showMayaLongCountChanged).",
+        "parameters": [
+            {
+                "name": "b",
+                "type": "bool",
+                "description": "true to show, false to hide",
+                "required": true
+            }
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "alternative": "core.setStelProperty('Calendars.flagShowMayaLongCount', true)",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "Saved to settings via conf->setValue('Calendars/show_maya_long_count'). Emits showMayaLongCountChanged(b). If b already equals flagShowMayaLongCount, nothing happens. WRITE for Q_PROPERTY 'flagShowMayaLongCount' (READ: isMayaLongCountDisplayed, NOTIFY: showMayaLongCountChanged). Default: true."
+        },
+        "example": "// Show Maya Long Count calendar\nCalendars.showMayaLongCount(true);\n\n// Read back\nvar current = Calendars.isMayaLongCountDisplayed();\ncore.debug('Maya Long Count displayed: ' + current);\n\n// Hide\nCalendars.showMayaLongCount(false);\ncore.debug('Maya Long Count hidden: ' + Calendars.isMayaLongCountDisplayed());"
+    },
+    {
+        "name": "isMayaHaabDisplayed",
+        "category": "Calendars - Display Flags",
+        "signature": "isMayaHaabDisplayed()",
+        "description": "Returns whether the Maya Haab (solar) calendar is currently displayed in the overlay.\n\nThis is the READ function for Q_PROPERTY 'flagShowMayaHaab' (WRITE: showMayaHaab, NOTIFY: showMayaHaabChanged).",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if the Maya Haab calendar is shown, false otherwise.",
+        "type": "slot",
+        "readOnly": true,
+        "alternative": "core.getStelProperty('Calendars.flagShowMayaHaab')",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "const method (readOnly). READ for Q_PROPERTY 'flagShowMayaHaab' (WRITE: showMayaHaab, NOTIFY: showMayaHaabChanged). Default: false."
+        },
+        "example": "if (Calendars.isMayaHaabDisplayed()) {\n    core.debug('Maya Haab calendar is visible');\n}\n\n// Alternative via Q_PROPERTY\nvar prop = core.getStelProperty('Calendars.flagShowMayaHaab');\ncore.debug('Via property: ' + prop);"
+    },
+    {
+        "name": "showMayaHaab",
+        "category": "Calendars - Display Flags",
+        "signature": "showMayaHaab(bool b)",
+        "description": "Shows or hides the Maya Haab (solar) calendar in the overlay.\n\nImplementation: if (b != flagShowMayaHaab) { flagShowMayaHaab = b; conf->setValue(\"Calendars/show_maya_haab\", b); emit showMayaHaabChanged(b); }\n\nIf b already equals flagShowMayaHaab, nothing happens (no save, no signal). Saved to settings via conf->setValue(). Emits showMayaHaabChanged(b).\n\nThis is the WRITE function for Q_PROPERTY 'flagShowMayaHaab' (READ: isMayaHaabDisplayed, NOTIFY: showMayaHaabChanged).",
+        "parameters": [
+            {
+                "name": "b",
+                "type": "bool",
+                "description": "true to show, false to hide",
+                "required": true
+            }
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "alternative": "core.setStelProperty('Calendars.flagShowMayaHaab', true)",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "Saved to settings via conf->setValue('Calendars/show_maya_haab'). Emits showMayaHaabChanged(b). If b already equals flagShowMayaHaab, nothing happens. WRITE for Q_PROPERTY 'flagShowMayaHaab' (READ: isMayaHaabDisplayed, NOTIFY: showMayaHaabChanged). Default: false."
+        },
+        "example": "// Show Maya Haab calendar\nCalendars.showMayaHaab(true);\n\n// Read back\nvar current = Calendars.isMayaHaabDisplayed();\ncore.debug('Maya Haab displayed: ' + current);\n\n// Hide\nCalendars.showMayaHaab(false);\ncore.debug('Maya Haab hidden: ' + Calendars.isMayaHaabDisplayed());"
+    },
+    {
+        "name": "isMayaTzolkinDisplayed",
+        "category": "Calendars - Display Flags",
+        "signature": "isMayaTzolkinDisplayed()",
+        "description": "Returns whether the Maya Tzolkin (sacred) calendar is currently displayed in the overlay.\n\nThis is the READ function for Q_PROPERTY 'flagShowMayaTzolkin' (WRITE: showMayaTzolkin, NOTIFY: showMayaTzolkinChanged).",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if the Maya Tzolkin calendar is shown, false otherwise.",
+        "type": "slot",
+        "readOnly": true,
+        "alternative": "core.getStelProperty('Calendars.flagShowMayaTzolkin')",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "const method (readOnly). READ for Q_PROPERTY 'flagShowMayaTzolkin' (WRITE: showMayaTzolkin, NOTIFY: showMayaTzolkinChanged). Default: false."
+        },
+        "example": "if (Calendars.isMayaTzolkinDisplayed()) {\n    core.debug('Maya Tzolkin calendar is visible');\n}\n\n// Alternative via Q_PROPERTY\nvar prop = core.getStelProperty('Calendars.flagShowMayaTzolkin');\ncore.debug('Via property: ' + prop);"
+    },
+    {
+        "name": "showMayaTzolkin",
+        "category": "Calendars - Display Flags",
+        "signature": "showMayaTzolkin(bool b)",
+        "description": "Shows or hides the Maya Tzolkin (sacred) calendar in the overlay.\n\nImplementation: if (b != flagShowMayaTzolkin) { flagShowMayaTzolkin = b; conf->setValue(\"Calendars/show_maya_tzolkin\", b); emit showMayaTzolkinChanged(b); }\n\nIf b already equals flagShowMayaTzolkin, nothing happens (no save, no signal). Saved to settings via conf->setValue(). Emits showMayaTzolkinChanged(b).\n\nThis is the WRITE function for Q_PROPERTY 'flagShowMayaTzolkin' (READ: isMayaTzolkinDisplayed, NOTIFY: showMayaTzolkinChanged).",
+        "parameters": [
+            {
+                "name": "b",
+                "type": "bool",
+                "description": "true to show, false to hide",
+                "required": true
+            }
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "alternative": "core.setStelProperty('Calendars.flagShowMayaTzolkin', true)",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "Saved to settings via conf->setValue('Calendars/show_maya_tzolkin'). Emits showMayaTzolkinChanged(b). If b already equals flagShowMayaTzolkin, nothing happens. WRITE for Q_PROPERTY 'flagShowMayaTzolkin' (READ: isMayaTzolkinDisplayed, NOTIFY: showMayaTzolkinChanged). Default: false."
+        },
+        "example": "// Show Maya Tzolkin calendar\nCalendars.showMayaTzolkin(true);\n\n// Read back\nvar current = Calendars.isMayaTzolkinDisplayed();\ncore.debug('Maya Tzolkin displayed: ' + current);\n\n// Hide\nCalendars.showMayaTzolkin(false);\ncore.debug('Maya Tzolkin hidden: ' + Calendars.isMayaTzolkinDisplayed());"
+    },
+    {
+        "name": "isAztecXihuitlDisplayed",
+        "category": "Calendars - Display Flags",
+        "signature": "isAztecXihuitlDisplayed()",
+        "description": "Returns whether the Aztec Xihuitl (solar) calendar is currently displayed in the overlay.\n\nThis is the READ function for Q_PROPERTY 'flagShowAztecXihuitl' (WRITE: showAztecXihuitl, NOTIFY: showAztecXihuitlChanged).",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if the Aztec Xihuitl calendar is shown, false otherwise.",
+        "type": "slot",
+        "readOnly": true,
+        "alternative": "core.getStelProperty('Calendars.flagShowAztecXihuitl')",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "const method (readOnly). READ for Q_PROPERTY 'flagShowAztecXihuitl' (WRITE: showAztecXihuitl, NOTIFY: showAztecXihuitlChanged). Default: false."
+        },
+        "example": "if (Calendars.isAztecXihuitlDisplayed()) {\n    core.debug('Aztec Xihuitl calendar is visible');\n}\n\n// Alternative via Q_PROPERTY\nvar prop = core.getStelProperty('Calendars.flagShowAztecXihuitl');\ncore.debug('Via property: ' + prop);"
+    },
+    {
+        "name": "showAztecXihuitl",
+        "category": "Calendars - Display Flags",
+        "signature": "showAztecXihuitl(bool b)",
+        "description": "Shows or hides the Aztec Xihuitl (solar) calendar in the overlay.\n\nImplementation: if (b != flagShowAztecXihuitl) { flagShowAztecXihuitl = b; conf->setValue(\"Calendars/show_aztec_xihuitl\", b); emit showAztecXihuitlChanged(b); }\n\nIf b already equals flagShowAztecXihuitl, nothing happens (no save, no signal). Saved to settings via conf->setValue(). Emits showAztecXihuitlChanged(b).\n\nThis is the WRITE function for Q_PROPERTY 'flagShowAztecXihuitl' (READ: isAztecXihuitlDisplayed, NOTIFY: showAztecXihuitlChanged).",
+        "parameters": [
+            {
+                "name": "b",
+                "type": "bool",
+                "description": "true to show, false to hide",
+                "required": true
+            }
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "alternative": "core.setStelProperty('Calendars.flagShowAztecXihuitl', true)",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "Saved to settings via conf->setValue('Calendars/show_aztec_xihuitl'). Emits showAztecXihuitlChanged(b). If b already equals flagShowAztecXihuitl, nothing happens. WRITE for Q_PROPERTY 'flagShowAztecXihuitl' (READ: isAztecXihuitlDisplayed, NOTIFY: showAztecXihuitlChanged). Default: false."
+        },
+        "example": "// Show Aztec Xihuitl calendar\nCalendars.showAztecXihuitl(true);\n\n// Read back\nvar current = Calendars.isAztecXihuitlDisplayed();\ncore.debug('Aztec Xihuitl displayed: ' + current);\n\n// Hide\nCalendars.showAztecXihuitl(false);\ncore.debug('Aztec Xihuitl hidden: ' + Calendars.isAztecXihuitlDisplayed());"
+    },
+    {
+        "name": "isAztecTonalpohualliDisplayed",
+        "category": "Calendars - Display Flags",
+        "signature": "isAztecTonalpohualliDisplayed()",
+        "description": "Returns whether the Aztec Tonalpohualli (260-day sacred) calendar is currently displayed in the overlay.\n\nThis is the READ function for Q_PROPERTY 'flagShowAztecTonalpohualli' (WRITE: showAztecTonalpohualli, NOTIFY: showAztecTonalpohualliChanged).",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if the Aztec Tonalpohualli calendar is shown, false otherwise.",
+        "type": "slot",
+        "readOnly": true,
+        "alternative": "core.getStelProperty('Calendars.flagShowAztecTonalpohualli')",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "const method (readOnly). READ for Q_PROPERTY 'flagShowAztecTonalpohualli' (WRITE: showAztecTonalpohualli, NOTIFY: showAztecTonalpohualliChanged). Default: false."
+        },
+        "example": "if (Calendars.isAztecTonalpohualliDisplayed()) {\n    core.debug('Aztec Tonalpohualli calendar is visible');\n}\n\n// Alternative via Q_PROPERTY\nvar prop = core.getStelProperty('Calendars.flagShowAztecTonalpohualli');\ncore.debug('Via property: ' + prop);"
+    },
+    {
+        "name": "showAztecTonalpohualli",
+        "category": "Calendars - Display Flags",
+        "signature": "showAztecTonalpohualli(bool b)",
+        "description": "Shows or hides the Aztec Tonalpohualli (260-day sacred) calendar in the overlay.\n\nImplementation: if (b != flagShowAztecTonalpohualli) { flagShowAztecTonalpohualli = b; conf->setValue(\"Calendars/show_aztec_tonalpohualli\", b); emit showAztecTonalpohualliChanged(b); }\n\nIf b already equals flagShowAztecTonalpohualli, nothing happens (no save, no signal). Saved to settings via conf->setValue(). Emits showAztecTonalpohualliChanged(b).\n\nThis is the WRITE function for Q_PROPERTY 'flagShowAztecTonalpohualli' (READ: isAztecTonalpohualliDisplayed, NOTIFY: showAztecTonalpohualliChanged).",
+        "parameters": [
+            {
+                "name": "b",
+                "type": "bool",
+                "description": "true to show, false to hide",
+                "required": true
+            }
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "alternative": "core.setStelProperty('Calendars.flagShowAztecTonalpohualli', true)",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "Saved to settings via conf->setValue('Calendars/show_aztec_tonalpohualli'). Emits showAztecTonalpohualliChanged(b). If b already equals flagShowAztecTonalpohualli, nothing happens. WRITE for Q_PROPERTY 'flagShowAztecTonalpohualli' (READ: isAztecTonalpohualliDisplayed, NOTIFY: showAztecTonalpohualliChanged). Default: false."
+        },
+        "example": "// Show Aztec Tonalpohualli calendar\nCalendars.showAztecTonalpohualli(true);\n\n// Read back\nvar current = Calendars.isAztecTonalpohualliDisplayed();\ncore.debug('Aztec Tonalpohualli displayed: ' + current);\n\n// Hide\nCalendars.showAztecTonalpohualli(false);\ncore.debug('Aztec Tonalpohualli hidden: ' + Calendars.isAztecTonalpohualliDisplayed());"
+    },
+    {
+        "name": "isBalineseDisplayed",
+        "category": "Calendars - Display Flags",
+        "signature": "isBalineseDisplayed()",
+        "description": "Returns whether the Balinese Pawukon (210-day) calendar is currently displayed in the overlay.\n\nThis is the READ function for Q_PROPERTY 'flagShowBalinese' (WRITE: showBalinese, NOTIFY: showBalineseChanged).",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if the Balinese Pawukon calendar is shown, false otherwise.",
+        "type": "slot",
+        "readOnly": true,
+        "alternative": "core.getStelProperty('Calendars.flagShowBalinese')",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "const method (readOnly). READ for Q_PROPERTY 'flagShowBalinese' (WRITE: showBalinese, NOTIFY: showBalineseChanged). Default: false."
+        },
+        "example": "if (Calendars.isBalineseDisplayed()) {\n    core.debug('Balinese Pawukon calendar is visible');\n}\n\n// Alternative via Q_PROPERTY\nvar prop = core.getStelProperty('Calendars.flagShowBalinese');\ncore.debug('Via property: ' + prop);"
+    },
+    {
+        "name": "showBalinese",
+        "category": "Calendars - Display Flags",
+        "signature": "showBalinese(bool b)",
+        "description": "Shows or hides the Balinese Pawukon (210-day) calendar in the overlay.\n\nImplementation: if (b != flagShowBalinese) { flagShowBalinese = b; conf->setValue(\"Calendars/show_balinese_pawukon\", b); emit showBalineseChanged(b); }\n\nIf b already equals flagShowBalinese, nothing happens (no save, no signal). Saved to settings via conf->setValue(). Emits showBalineseChanged(b).\n\nThis is the WRITE function for Q_PROPERTY 'flagShowBalinese' (READ: isBalineseDisplayed, NOTIFY: showBalineseChanged).",
+        "parameters": [
+            {
+                "name": "b",
+                "type": "bool",
+                "description": "true to show, false to hide",
+                "required": true
+            }
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "alternative": "core.setStelProperty('Calendars.flagShowBalinese', true)",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "Saved to settings via conf->setValue('Calendars/show_balinese_pawukon'). Emits showBalineseChanged(b). If b already equals flagShowBalinese, nothing happens. WRITE for Q_PROPERTY 'flagShowBalinese' (READ: isBalineseDisplayed, NOTIFY: showBalineseChanged). Default: false."
+        },
+        "example": "// Show Balinese Pawukon calendar\nCalendars.showBalinese(true);\n\n// Read back\nvar current = Calendars.isBalineseDisplayed();\ncore.debug('Balinese Pawukon displayed: ' + current);\n\n// Hide\nCalendars.showBalinese(false);\ncore.debug('Balinese Pawukon hidden: ' + Calendars.isBalineseDisplayed());"
+    },
+    {
+        "name": "isFrenchAstronomicalDisplayed",
+        "category": "Calendars - Display Flags",
+        "signature": "isFrenchAstronomicalDisplayed()",
+        "description": "Returns whether the French Revolutionary (Astronomical) calendar is currently displayed in the overlay.\n\nThis is the READ function for Q_PROPERTY 'flagShowFrenchAstronomical' (WRITE: showFrenchAstronomical, NOTIFY: showFrenchAstronomicalChanged).",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if the French Astronomical calendar is shown, false otherwise.",
+        "type": "slot",
+        "readOnly": true,
+        "alternative": "core.getStelProperty('Calendars.flagShowFrenchAstronomical')",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "const method (readOnly). READ for Q_PROPERTY 'flagShowFrenchAstronomical' (WRITE: showFrenchAstronomical, NOTIFY: showFrenchAstronomicalChanged). Default: false."
+        },
+        "example": "if (Calendars.isFrenchAstronomicalDisplayed()) {\n    core.debug('French Astronomical calendar is visible');\n}\n\n// Alternative via Q_PROPERTY\nvar prop = core.getStelProperty('Calendars.flagShowFrenchAstronomical');\ncore.debug('Via property: ' + prop);"
+    },
+    {
+        "name": "showFrenchAstronomical",
+        "category": "Calendars - Display Flags",
+        "signature": "showFrenchAstronomical(bool b)",
+        "description": "Shows or hides the French Revolutionary (Astronomical) calendar in the overlay.\n\nImplementation: if (b != flagShowFrenchAstronomical) { flagShowFrenchAstronomical = b; conf->setValue(\"Calendars/show_french_astronomical\", b); emit showFrenchAstronomicalChanged(b); }\n\nIf b already equals flagShowFrenchAstronomical, nothing happens (no save, no signal). Saved to settings via conf->setValue(). Emits showFrenchAstronomicalChanged(b).\n\nThis is the WRITE function for Q_PROPERTY 'flagShowFrenchAstronomical' (READ: isFrenchAstronomicalDisplayed, NOTIFY: showFrenchAstronomicalChanged).",
+        "parameters": [
+            {
+                "name": "b",
+                "type": "bool",
+                "description": "true to show, false to hide",
+                "required": true
+            }
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "alternative": "core.setStelProperty('Calendars.flagShowFrenchAstronomical', true)",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "Saved to settings via conf->setValue('Calendars/show_french_astronomical'). Emits showFrenchAstronomicalChanged(b). If b already equals flagShowFrenchAstronomical, nothing happens. WRITE for Q_PROPERTY 'flagShowFrenchAstronomical' (READ: isFrenchAstronomicalDisplayed, NOTIFY: showFrenchAstronomicalChanged). Default: false."
+        },
+        "example": "// Show French Astronomical calendar\nCalendars.showFrenchAstronomical(true);\n\n// Read back\nvar current = Calendars.isFrenchAstronomicalDisplayed();\ncore.debug('French Astronomical displayed: ' + current);\n\n// Hide\nCalendars.showFrenchAstronomical(false);\ncore.debug('French Astronomical hidden: ' + Calendars.isFrenchAstronomicalDisplayed());"
+    },
+    {
+        "name": "isFrenchArithmeticDisplayed",
+        "category": "Calendars - Display Flags",
+        "signature": "isFrenchArithmeticDisplayed()",
+        "description": "Returns whether the French Revolutionary (Arithmetic) calendar is currently displayed in the overlay.\n\nThis is the READ function for Q_PROPERTY 'flagShowFrenchArithmetic' (WRITE: showFrenchArithmetic, NOTIFY: showFrenchArithmeticChanged).",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if the French Arithmetic calendar is shown, false otherwise.",
+        "type": "slot",
+        "readOnly": true,
+        "alternative": "core.getStelProperty('Calendars.flagShowFrenchArithmetic')",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "const method (readOnly). READ for Q_PROPERTY 'flagShowFrenchArithmetic' (WRITE: showFrenchArithmetic, NOTIFY: showFrenchArithmeticChanged). Default: false."
+        },
+        "example": "if (Calendars.isFrenchArithmeticDisplayed()) {\n    core.debug('French Arithmetic calendar is visible');\n}\n\n// Alternative via Q_PROPERTY\nvar prop = core.getStelProperty('Calendars.flagShowFrenchArithmetic');\ncore.debug('Via property: ' + prop);"
+    },
+    {
+        "name": "showFrenchArithmetic",
+        "category": "Calendars - Display Flags",
+        "signature": "showFrenchArithmetic(bool b)",
+        "description": "Shows or hides the French Revolutionary (Arithmetic) calendar in the overlay.\n\nImplementation: if (b != flagShowFrenchArithmetic) { flagShowFrenchArithmetic = b; conf->setValue(\"Calendars/show_french_arithmetic\", b); emit showFrenchArithmeticChanged(b); }\n\nIf b already equals flagShowFrenchArithmetic, nothing happens (no save, no signal). Saved to settings via conf->setValue(). Emits showFrenchArithmeticChanged(b).\n\nThis is the WRITE function for Q_PROPERTY 'flagShowFrenchArithmetic' (READ: isFrenchArithmeticDisplayed, NOTIFY: showFrenchArithmeticChanged).",
+        "parameters": [
+            {
+                "name": "b",
+                "type": "bool",
+                "description": "true to show, false to hide",
+                "required": true
+            }
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "alternative": "core.setStelProperty('Calendars.flagShowFrenchArithmetic', true)",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "Saved to settings via conf->setValue('Calendars/show_french_arithmetic'). Emits showFrenchArithmeticChanged(b). If b already equals flagShowFrenchArithmetic, nothing happens. WRITE for Q_PROPERTY 'flagShowFrenchArithmetic' (READ: isFrenchArithmeticDisplayed, NOTIFY: showFrenchArithmeticChanged). Default: false."
+        },
+        "example": "// Show French Arithmetic calendar\nCalendars.showFrenchArithmetic(true);\n\n// Read back\nvar current = Calendars.isFrenchArithmeticDisplayed();\ncore.debug('French Arithmetic displayed: ' + current);\n\n// Hide\nCalendars.showFrenchArithmetic(false);\ncore.debug('French Arithmetic hidden: ' + Calendars.isFrenchArithmeticDisplayed());"
+    },
+    {
+        "name": "isPersianArithmeticDisplayed",
+        "category": "Calendars - Display Flags",
+        "signature": "isPersianArithmeticDisplayed()",
+        "description": "Returns whether the Persian (Jalali) Arithmetic calendar is currently displayed in the overlay.\n\nThis is the READ function for Q_PROPERTY 'flagShowPersianArithmetic' (WRITE: showPersianArithmetic, NOTIFY: showPersianArithmeticChanged).",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if the Persian Arithmetic calendar is shown, false otherwise.",
+        "type": "slot",
+        "readOnly": true,
+        "alternative": "core.getStelProperty('Calendars.flagShowPersianArithmetic')",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "const method (readOnly). READ for Q_PROPERTY 'flagShowPersianArithmetic' (WRITE: showPersianArithmetic, NOTIFY: showPersianArithmeticChanged). Default: false."
+        },
+        "example": "if (Calendars.isPersianArithmeticDisplayed()) {\n    core.debug('Persian Arithmetic calendar is visible');\n}\n\n// Alternative via Q_PROPERTY\nvar prop = core.getStelProperty('Calendars.flagShowPersianArithmetic');\ncore.debug('Via property: ' + prop);"
+    },
+    {
+        "name": "showPersianArithmetic",
+        "category": "Calendars - Display Flags",
+        "signature": "showPersianArithmetic(bool b)",
+        "description": "Shows or hides the Persian (Jalali) Arithmetic calendar in the overlay.\n\nImplementation: if (b != flagShowPersianArithmetic) { flagShowPersianArithmetic = b; conf->setValue(\"Calendars/show_persian_arithmetic\", b); emit showPersianArithmeticChanged(b); }\n\nIf b already equals flagShowPersianArithmetic, nothing happens (no save, no signal). Saved to settings via conf->setValue(). Emits showPersianArithmeticChanged(b).\n\nThis is the WRITE function for Q_PROPERTY 'flagShowPersianArithmetic' (READ: isPersianArithmeticDisplayed, NOTIFY: showPersianArithmeticChanged).",
+        "parameters": [
+            {
+                "name": "b",
+                "type": "bool",
+                "description": "true to show, false to hide",
+                "required": true
+            }
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "alternative": "core.setStelProperty('Calendars.flagShowPersianArithmetic', true)",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "Saved to settings via conf->setValue('Calendars/show_persian_arithmetic'). Emits showPersianArithmeticChanged(b). If b already equals flagShowPersianArithmetic, nothing happens. WRITE for Q_PROPERTY 'flagShowPersianArithmetic' (READ: isPersianArithmeticDisplayed, NOTIFY: showPersianArithmeticChanged). Default: false."
+        },
+        "example": "// Show Persian Arithmetic calendar\nCalendars.showPersianArithmetic(true);\n\n// Read back\nvar current = Calendars.isPersianArithmeticDisplayed();\ncore.debug('Persian Arithmetic displayed: ' + current);\n\n// Hide\nCalendars.showPersianArithmetic(false);\ncore.debug('Persian Arithmetic hidden: ' + Calendars.isPersianArithmeticDisplayed());"
+    },
+    {
+        "name": "isPersianAstronomicalDisplayed",
+        "category": "Calendars - Display Flags",
+        "signature": "isPersianAstronomicalDisplayed()",
+        "description": "Returns whether the Persian (Jalali) Astronomical calendar is currently displayed in the overlay.\n\nThis is the READ function for Q_PROPERTY 'flagShowPersianAstronomical' (WRITE: showPersianAstronomical, NOTIFY: showPersianAstronomicalChanged).",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if the Persian Astronomical calendar is shown, false otherwise.",
+        "type": "slot",
+        "readOnly": true,
+        "alternative": "core.getStelProperty('Calendars.flagShowPersianAstronomical')",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "const method (readOnly). READ for Q_PROPERTY 'flagShowPersianAstronomical' (WRITE: showPersianAstronomical, NOTIFY: showPersianAstronomicalChanged). Default: false."
+        },
+        "example": "if (Calendars.isPersianAstronomicalDisplayed()) {\n    core.debug('Persian Astronomical calendar is visible');\n}\n\n// Alternative via Q_PROPERTY\nvar prop = core.getStelProperty('Calendars.flagShowPersianAstronomical');\ncore.debug('Via property: ' + prop);"
+    },
+    {
+        "name": "showPersianAstronomical",
+        "category": "Calendars - Display Flags",
+        "signature": "showPersianAstronomical(bool b)",
+        "description": "Shows or hides the Persian (Jalali) Astronomical calendar in the overlay.\n\nImplementation: if (b != flagShowPersianAstronomical) { flagShowPersianAstronomical = b; conf->setValue(\"Calendars/show_persian_astronomical\", b); emit showPersianAstronomicalChanged(b); }\n\nIf b already equals flagShowPersianAstronomical, nothing happens (no save, no signal). Saved to settings via conf->setValue(). Emits showPersianAstronomicalChanged(b).\n\nThis is the WRITE function for Q_PROPERTY 'flagShowPersianAstronomical' (READ: isPersianAstronomicalDisplayed, NOTIFY: showPersianAstronomicalChanged).",
+        "parameters": [
+            {
+                "name": "b",
+                "type": "bool",
+                "description": "true to show, false to hide",
+                "required": true
+            }
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "alternative": "core.setStelProperty('Calendars.flagShowPersianAstronomical', true)",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "Saved to settings via conf->setValue('Calendars/show_persian_astronomical'). Emits showPersianAstronomicalChanged(b). If b already equals flagShowPersianAstronomical, nothing happens. WRITE for Q_PROPERTY 'flagShowPersianAstronomical' (READ: isPersianAstronomicalDisplayed, NOTIFY: showPersianAstronomicalChanged). Default: false."
+        },
+        "example": "// Show Persian Astronomical calendar\nCalendars.showPersianAstronomical(true);\n\n// Read back\nvar current = Calendars.isPersianAstronomicalDisplayed();\ncore.debug('Persian Astronomical displayed: ' + current);\n\n// Hide\nCalendars.showPersianAstronomical(false);\ncore.debug('Persian Astronomical hidden: ' + Calendars.isPersianAstronomicalDisplayed());"
+    },
+    {
+        "name": "isBahaiArithmeticDisplayed",
+        "category": "Calendars - Display Flags",
+        "signature": "isBahaiArithmeticDisplayed()",
+        "description": "Returns whether the Baháʼí Arithmetic calendar is currently displayed in the overlay.\n\nThis is the READ function for Q_PROPERTY 'flagShowBahaiArithmetic' (WRITE: showBahaiArithmetic, NOTIFY: showBahaiArithmeticChanged).",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if the Baháʼí Arithmetic calendar is shown, false otherwise.",
+        "type": "slot",
+        "readOnly": true,
+        "alternative": "core.getStelProperty('Calendars.flagShowBahaiArithmetic')",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "const method (readOnly). READ for Q_PROPERTY 'flagShowBahaiArithmetic' (WRITE: showBahaiArithmetic, NOTIFY: showBahaiArithmeticChanged). Default: false."
+        },
+        "example": "if (Calendars.isBahaiArithmeticDisplayed()) {\n    core.debug('Baháʼí Arithmetic calendar is visible');\n}\n\n// Alternative via Q_PROPERTY\nvar prop = core.getStelProperty('Calendars.flagShowBahaiArithmetic');\ncore.debug('Via property: ' + prop);"
+    },
+    {
+        "name": "showBahaiArithmetic",
+        "category": "Calendars - Display Flags",
+        "signature": "showBahaiArithmetic(bool b)",
+        "description": "Shows or hides the Baháʼí Arithmetic calendar in the overlay.\n\nImplementation: if (b != flagShowBahaiArithmetic) { flagShowBahaiArithmetic = b; conf->setValue(\"Calendars/show_bahai_arithmetic\", b); emit showBahaiArithmeticChanged(b); }\n\nIf b already equals flagShowBahaiArithmetic, nothing happens (no save, no signal). Saved to settings via conf->setValue(). Emits showBahaiArithmeticChanged(b).\n\nThis is the WRITE function for Q_PROPERTY 'flagShowBahaiArithmetic' (READ: isBahaiArithmeticDisplayed, NOTIFY: showBahaiArithmeticChanged).",
+        "parameters": [
+            {
+                "name": "b",
+                "type": "bool",
+                "description": "true to show, false to hide",
+                "required": true
+            }
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "alternative": "core.setStelProperty('Calendars.flagShowBahaiArithmetic', true)",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "Saved to settings via conf->setValue('Calendars/show_bahai_arithmetic'). Emits showBahaiArithmeticChanged(b). If b already equals flagShowBahaiArithmetic, nothing happens. WRITE for Q_PROPERTY 'flagShowBahaiArithmetic' (READ: isBahaiArithmeticDisplayed, NOTIFY: showBahaiArithmeticChanged). Default: false."
+        },
+        "example": "// Show Baháʼí Arithmetic calendar\nCalendars.showBahaiArithmetic(true);\n\n// Read back\nvar current = Calendars.isBahaiArithmeticDisplayed();\ncore.debug('Baháʼí Arithmetic displayed: ' + current);\n\n// Hide\nCalendars.showBahaiArithmetic(false);\ncore.debug('Baháʼí Arithmetic hidden: ' + Calendars.isBahaiArithmeticDisplayed());"
+    },
+    {
+        "name": "isBahaiAstronomicalDisplayed",
+        "category": "Calendars - Display Flags",
+        "signature": "isBahaiAstronomicalDisplayed()",
+        "description": "Returns whether the Baháʼí Astronomical calendar is currently displayed in the overlay.\n\nThis is the READ function for Q_PROPERTY 'flagShowBahaiAstronomical' (WRITE: showBahaiAstronomical, NOTIFY: showBahaiAstronomicalChanged).",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if the Baháʼí Astronomical calendar is shown, false otherwise.",
+        "type": "slot",
+        "readOnly": true,
+        "alternative": "core.getStelProperty('Calendars.flagShowBahaiAstronomical')",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "const method (readOnly). READ for Q_PROPERTY 'flagShowBahaiAstronomical' (WRITE: showBahaiAstronomical, NOTIFY: showBahaiAstronomicalChanged). Default: false."
+        },
+        "example": "if (Calendars.isBahaiAstronomicalDisplayed()) {\n    core.debug('Baháʼí Astronomical calendar is visible');\n}\n\n// Alternative via Q_PROPERTY\nvar prop = core.getStelProperty('Calendars.flagShowBahaiAstronomical');\ncore.debug('Via property: ' + prop);"
+    },
+    {
+        "name": "showBahaiAstronomical",
+        "category": "Calendars - Display Flags",
+        "signature": "showBahaiAstronomical(bool b)",
+        "description": "Shows or hides the Baháʼí Astronomical calendar in the overlay.\n\nImplementation: if (b != flagShowBahaiAstronomical) { flagShowBahaiAstronomical = b; conf->setValue(\"Calendars/show_bahai_astronomical\", b); emit showBahaiAstronomicalChanged(b); }\n\nIf b already equals flagShowBahaiAstronomical, nothing happens (no save, no signal). Saved to settings via conf->setValue(). Emits showBahaiAstronomicalChanged(b).\n\nThis is the WRITE function for Q_PROPERTY 'flagShowBahaiAstronomical' (READ: isBahaiAstronomicalDisplayed, NOTIFY: showBahaiAstronomicalChanged).",
+        "parameters": [
+            {
+                "name": "b",
+                "type": "bool",
+                "description": "true to show, false to hide",
+                "required": true
+            }
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "alternative": "core.setStelProperty('Calendars.flagShowBahaiAstronomical', true)",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "Saved to settings via conf->setValue('Calendars/show_bahai_astronomical'). Emits showBahaiAstronomicalChanged(b). If b already equals flagShowBahaiAstronomical, nothing happens. WRITE for Q_PROPERTY 'flagShowBahaiAstronomical' (READ: isBahaiAstronomicalDisplayed, NOTIFY: showBahaiAstronomicalChanged). Default: false."
+        },
+        "example": "// Show Baháʼí Astronomical calendar\nCalendars.showBahaiAstronomical(true);\n\n// Read back\nvar current = Calendars.isBahaiAstronomicalDisplayed();\ncore.debug('Baháʼí Astronomical displayed: ' + current);\n\n// Hide\nCalendars.showBahaiAstronomical(false);\ncore.debug('Baháʼí Astronomical hidden: ' + Calendars.isBahaiAstronomicalDisplayed());"
+    },
+    {
+        "name": "isTibetanDisplayed",
+        "category": "Calendars - Display Flags",
+        "signature": "isTibetanDisplayed()",
+        "description": "Returns whether the Tibetan (Phuglugs) calendar is currently displayed in the overlay.\n\nThis is the READ function for Q_PROPERTY 'flagShowTibetan' (WRITE: showTibetan, NOTIFY: showTibetanChanged).",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if the Tibetan calendar is shown, false otherwise.",
+        "type": "slot",
+        "readOnly": true,
+        "alternative": "core.getStelProperty('Calendars.flagShowTibetan')",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "const method (readOnly). READ for Q_PROPERTY 'flagShowTibetan' (WRITE: showTibetan, NOTIFY: showTibetanChanged). Default: false."
+        },
+        "example": "if (Calendars.isTibetanDisplayed()) {\n    core.debug('Tibetan calendar is visible');\n}\n\n// Alternative via Q_PROPERTY\nvar prop = core.getStelProperty('Calendars.flagShowTibetan');\ncore.debug('Via property: ' + prop);"
+    },
+    {
+        "name": "showTibetan",
+        "category": "Calendars - Display Flags",
+        "signature": "showTibetan(bool b)",
+        "description": "Shows or hides the Tibetan (Phuglugs) calendar in the overlay.\n\nImplementation: if (b != flagShowTibetan) { flagShowTibetan = b; conf->setValue(\"Calendars/show_tibetan\", b); emit showTibetanChanged(b); }\n\nIf b already equals flagShowTibetan, nothing happens (no save, no signal). Saved to settings via conf->setValue(). Emits showTibetanChanged(b).\n\nThis is the WRITE function for Q_PROPERTY 'flagShowTibetan' (READ: isTibetanDisplayed, NOTIFY: showTibetanChanged).",
+        "parameters": [
+            {
+                "name": "b",
+                "type": "bool",
+                "description": "true to show, false to hide",
+                "required": true
+            }
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "alternative": "core.setStelProperty('Calendars.flagShowTibetan', true)",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "Saved to settings via conf->setValue('Calendars/show_tibetan'). Emits showTibetanChanged(b). If b already equals flagShowTibetan, nothing happens. WRITE for Q_PROPERTY 'flagShowTibetan' (READ: isTibetanDisplayed, NOTIFY: showTibetanChanged). Default: false."
+        },
+        "example": "// Show Tibetan calendar\nCalendars.showTibetan(true);\n\n// Read back\nvar current = Calendars.isTibetanDisplayed();\ncore.debug('Tibetan displayed: ' + current);\n\n// Hide\nCalendars.showTibetan(false);\ncore.debug('Tibetan hidden: ' + Calendars.isTibetanDisplayed());"
+    },
+    {
+        "name": "getMayaCorrelationJD",
+        "category": "Calendars - Maya Configuration",
+        "signature": "getMayaCorrelationJD()",
+        "description": "Returns the current Maya correlation constant (Julian Day number). Reingold-Dershowitz default is 584283, but other correlations exist (e.g., 584285 for the GMT correlation).\n\nNOTE: This method is NOT const (it lacks the const qualifier), but it does not modify state. readOnly: true is set for documentation purposes.\n\nThis is the READ function for Q_PROPERTY 'mayaCorrelationJD' (WRITE: setMayaCorrelationJD, NOTIFY: mayaCorrelationJDChanged).",
+        "parameters": [],
+        "returnType": "int",
+        "returnDescription": "The Maya correlation Julian Day number (default: 584283).",
+        "type": "slot",
+        "readOnly": true,
+        "alternative": "core.getStelProperty('Calendars.mayaCorrelationJD')",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "NOT const (no const qualifier in .hpp) — readOnly set for documentation. READ for Q_PROPERTY 'mayaCorrelationJD' (WRITE: setMayaCorrelationJD, NOTIFY: mayaCorrelationJDChanged). Default: 584283 (from 'Calendars/maya_correlation_jd')."
+        },
+        "example": "// Read the current Maya correlation constant\nvar corr = Calendars.getMayaCorrelationJD();\ncore.debug('Maya correlation JD: ' + corr);\n\nif (corr === 584283) {\n    core.debug('Using Reingold-Dershowitz default correlation');\n} else if (corr === 584285) {\n    core.debug('Using GMT correlation');\n}\n\n// Alternative via Q_PROPERTY\nvar propCorr = core.getStelProperty('Calendars.mayaCorrelationJD');\ncore.debug('Via property: ' + propCorr);"
+    },
+    {
+        "name": "setMayaCorrelationJD",
+        "category": "Calendars - Maya Configuration",
+        "signature": "setMayaCorrelationJD(int jd)",
+        "description": "Sets the Maya correlation constant (Julian Day number). Reingold-Dershowitz default is 584283, but other correlations exist (e.g., 584285 for the GMT correlation).\n\nImplementation: mayaCorrelationJD = jd; MayaLongCountCalendar::mayanEpoch = Calendar::fixedFromJD(jd, false); conf->setValue(\"Calendars/maya_correlation_jd\", jd); emit mayaCorrelationJDChanged(jd);\n\nIMPORTANT: This modifies the STATIC member MayaLongCountCalendar::mayanEpoch — affecting ALL MayaLongCountCalendar instances. The Maya calendars are then updated via the mayaCorrelationJDChanged signal connection.\n\nSaved to settings via conf->setValue(). Emits mayaCorrelationJDChanged(jd). No 'if' guard — the value is always stored (even if unchanged).\n\nThis is the WRITE function for Q_PROPERTY 'mayaCorrelationJD' (READ: getMayaCorrelationJD, NOTIFY: mayaCorrelationJDChanged).",
+        "parameters": [
+            {
+                "name": "jd",
+                "type": "int",
+                "description": "The Maya correlation Julian Day number (default: 584283; GMT correlation: 584285).",
+                "required": true
+            }
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "alternative": "core.setStelProperty('Calendars.mayaCorrelationJD', 584285)",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "Modifies STATIC member MayaLongCountCalendar::mayanEpoch — affects ALL instances. Saved to settings via conf->setValue('Calendars/maya_correlation_jd'). Emits mayaCorrelationJDChanged(jd). No 'if' guard — always stored. WRITE for Q_PROPERTY 'mayaCorrelationJD' (READ: getMayaCorrelationJD, NOTIFY: mayaCorrelationJDChanged). Default: 584283."
+        },
+        "example": "// Read current correlation\nvar current = Calendars.getMayaCorrelationJD();\ncore.debug('Current Maya correlation JD: ' + current);\n\n// Set to GMT correlation (584285)\nCalendars.setMayaCorrelationJD(584285);\ncore.debug('Set to GMT correlation: ' + Calendars.getMayaCorrelationJD());\n\n// Reset to Reingold-Dershowitz default (584283)\nCalendars.setMayaCorrelationJD(584283);\ncore.debug('Reset to default: ' + Calendars.getMayaCorrelationJD());\n\n// Note: this affects ALL MayaLongCountCalendar instances (static member)\n// The Maya calendars are re-updated via the mayaCorrelationJDChanged signal\n\n// Alternative via Q_PROPERTY\ncore.setStelProperty('Calendars.mayaCorrelationJD', 584285);"
     }
 ]

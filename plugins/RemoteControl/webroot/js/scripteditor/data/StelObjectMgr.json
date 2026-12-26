@@ -2,22 +2,28 @@
     {
         "name": "getFlagSelectedObjectPointer",
         "category": "StelObjectMgr - Display",
-        "signature": "bool getFlagSelectedObjectPointer()",
-        "description": "Returns whether a pointer (crosshair/marker) is drawn over the currently selected object. When enabled, a visual indicator appears around the selected celestial object to highlight it on screen.\n\nThis setting persists across Stellarium sessions and is saved in the configuration file.",
+        "signature": "getFlagSelectedObjectPointer()",
+        "description": "Returns whether a pointer (crosshair/marker) is drawn over the currently selected object. When enabled, a visual indicator appears around the selected celestial object to highlight it on screen.\n\nNote: This method is NOT const (it does not modify state, but lacks the const qualifier).\n\nAlso accessible via Q_PROPERTY 'StelObjectMgr.objectPointerVisibility' using core.getStelProperty().",
         "parameters": [],
         "returnType": "bool",
         "returnDescription": "true if the selected object pointer is visible, false otherwise",
         "type": "slot",
-        "example": "var isVisible = StelObjectMgr.getFlagSelectedObjectPointer();\ncore.debug('Selected object pointer visible: ' + isVisible);\n\nif(!isVisible) {\n    StelObjectMgr.setFlagSelectedObjectPointer(true);\n    core.debug('Selection pointer enabled');\n}"
+        "alternative": "core.getStelProperty('StelObjectMgr.objectPointerVisibility')",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "notes": "NOT const (no readOnly flag). Inline method in .hpp. Reads objectPointerVisibility member. Also exposed as Q_PROPERTY 'objectPointerVisibility' (READ)."
+        },
+        "example": "var isVisible = StelObjectMgr.getFlagSelectedObjectPointer();\ncore.debug('Selected object pointer visible: ' + isVisible);\n\nif (!isVisible) {\n    StelObjectMgr.setFlagSelectedObjectPointer(true);\n    core.debug('Selection pointer enabled');\n}\n\n// Alternative via Q_PROPERTY\nvar propVisible = core.getStelProperty('StelObjectMgr.objectPointerVisibility');\ncore.debug('Via property: ' + propVisible);"
     },
     {
         "name": "setFlagSelectedObjectPointer",
         "category": "StelObjectMgr - Display",
-        "signature": "void setFlagSelectedObjectPointer(bool enabled)",
-        "description": "Sets whether a pointer (crosshair/marker) is drawn over the currently selected object. This controls the visibility of the visual selection indicator that highlights the selected celestial object on screen.\n\nWhen enabled, a crosshair or circle marker appears around the selected object. This is useful for presentations, tutorials, or when you need to clearly identify which object is currently selected.\n\nThis setting persists across Stellarium sessions and is saved in the configuration file.",
+        "signature": "setFlagSelectedObjectPointer(bool b)",
+        "description": "Sets whether a pointer (crosshair/marker) is drawn over the currently selected object. This controls the visibility of the visual selection indicator that highlights the selected celestial object on screen.\n\nWhen enabled, a crosshair or circle marker appears around the selected object. This is useful for presentations, tutorials, or when you need to clearly identify which object is currently selected.\n\nEmits flagSelectedObjectPointerChanged(b). The value is read from 'viewing/flag_show_selection_marker' at init(). Whether the setter itself persists the change to settings depends on the StelAction/Q_PROPERTY mechanism — verify if persistence is required.",
         "parameters": [
             {
-                "name": "enabled",
+                "name": "b",
                 "type": "bool",
                 "description": "true to show the selection pointer, false to hide it",
                 "required": true
@@ -25,22 +31,27 @@
         ],
         "returnType": "void",
         "type": "slot",
-        "example": "// Enable the selection pointer\nStelObjectMgr.setFlagSelectedObjectPointer(true);\n\n// Disable the selection pointer\nStelObjectMgr.setFlagSelectedObjectPointer(false);\n\n// Toggle the pointer visibility\nvar current = StelObjectMgr.getFlagSelectedObjectPointer();\nStelObjectMgr.setFlagSelectedObjectPointer(!current);"
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "notes": "Inline method in .hpp. Emits flagSelectedObjectPointerChanged(b). NOT saved via immediateSave — persistence depends on the StelAction 'actionToggle_Selected_Object_Pointer' / Q_PROPERTY mechanism (verify). Also exposed as Q_PROPERTY 'objectPointerVisibility' (WRITE)."
+        },
+        "example": "// Enable the selection pointer\nStelObjectMgr.setFlagSelectedObjectPointer(true);\n\n// Disable the selection pointer\nStelObjectMgr.setFlagSelectedObjectPointer(false);\n\n// Toggle the pointer visibility\nvar current = StelObjectMgr.getFlagSelectedObjectPointer();\nStelObjectMgr.setFlagSelectedObjectPointer(!current);\n\n// Alternative via Q_PROPERTY\ncore.setStelProperty('StelObjectMgr.objectPointerVisibility', true);"
     },
     {
         "name": "addToExtraInfoString",
         "category": "StelObjectMgr - Extra Info",
-        "signature": "void addToExtraInfoString(int flags, QString text)",
-        "description": "Appends additional text to the information panel for the currently selected object. This is useful for plugins or scripts that want to display custom information (debug data, astronomical calculations, cultural notes, etc.) without modifying Stellarium's core code.\n\n**Important - InfoStringGroup Flags (use these numeric values):**\n\n| Flag | Value | Description |\n|------|-------|-------------|\n| Name | 1 | Object name |\n| CatalogNumber | 2 | Catalog numbers |\n| Magnitude | 4 | Magnitude data |\n| RaDecJ2000 | 8 | J2000 equatorial position |\n| RaDecOfDate | 16 | Equatorial position of date |\n| AltAzi | 32 | Altitude/Azimuth position |\n| Distance | 64 | Distance information |\n| Elongation | 128 | Elongation, phase angle |\n| Size | 256 | Angular size |\n| Velocity | 512 | Velocity information |\n| ProperMotion | 1024 | Annual proper motion |\n| Extra | 2048 | General extra fields |\n| HourAngle | 4096 | Hour angle + Declination |\n| AbsoluteMagnitude | 8192 | Absolute magnitude |\n| GalacticCoord | 16384 | Galactic coordinates |\n| SupergalacticCoord | 32768 | Supergalactic coordinates |\n| OtherCoord | 65536 | Additional coordinates |\n| ObjectType | 131072 | Type of object |\n| EclipticCoordJ2000 | 262144 | Ecliptic J2000 position |\n| EclipticCoordOfDate | 524288 | Ecliptic position of date |\n| IAUConstellation | 1048576 | IAU constellation code |\n| CulturalConstellation | 2097152 | Culture-specific constellation |\n| SiderealTime | 4194304 | Sidereal time |\n| RTSTime | 8388608 | Rise/Transit/Set times |\n| SolarLunarPosition | 16777216 | Sun/Moon horizontal positions |\n| **Script** | **33554432** | **For script-generated info** |\n| **DebugAid** | **67108864** | **For debugging information** |\n| NoFont | 134217728 | Disable font formatting |\n| PlainText | 268435456 | Strip HTML tags |\n\n**Common flag combinations:**\n- Script + DebugAid = 100663296\n- Name + Magnitude = 5\n- Extra + Script = 33556480\n\n**Note:** The text supports HTML formatting. Use `<br/>` for line breaks.",
+        "signature": "addToExtraInfoString(InfoStringGroup flags, QString str)",
+        "description": "Appends additional text to the information panel for the currently selected object. This is useful for plugins or scripts that want to display custom information (debug data, astronomical calculations, cultural notes, etc.) without modifying Stellarium's core code.\n\nDuplicates are avoided: if the exact same (flags, str) pair already exists, it is NOT inserted again (uses QMultiMap::contains(flags, str)).\n\nThe text supports HTML formatting. Use `<br/>` for line breaks. The line ending must be given explicitly, usually just end a line with `<br/>`, except when it may end up in a Table or appended to a line.\n\n**Important - InfoStringGroup Flags (use these numeric values, verified against StelObject.hpp):**\n\n| Flag | Value (hex) | Value (decimal) | Description |\n|------|-------------|-----------------|-------------|\n| None | 0x00000000 | 0 | Show nothing |\n| Name | 0x00000001 | 1 | Object name |\n| CatalogNumber | 0x00000002 | 2 | Catalog numbers |\n| Magnitude | 0x00000004 | 4 | Magnitude data |\n| RaDecJ2000 | 0x00000008 | 8 | J2000 equatorial position |\n| RaDecOfDate | 0x00000010 | 16 | Equatorial position of date |\n| AltAzi | 0x00000020 | 32 | Altitude/Azimuth position |\n| Distance | 0x00000040 | 64 | Distance information |\n| Elongation | 0x00000080 | 128 | Elongation, phase angle |\n| Size | 0x00000100 | 256 | Angular size |\n| Velocity | 0x00000200 | 512 | Velocity information |\n| ProperMotion | 0x00000400 | 1024 | Annual proper motion |\n| Extra | 0x00000800 | 2048 | Derived class-specific extra fields |\n| HourAngle | 0x00001000 | 4096 | Hour angle + Declination |\n| AbsoluteMagnitude | 0x00002000 | 8192 | Absolute magnitude |\n| GalacticCoord | 0x00004000 | 16384 | Galactic coordinates |\n| SupergalacticCoord | 0x00008000 | 32768 | Supergalactic coordinates |\n| OtherCoord | 0x00010000 | 65536 | Additional coordinates |\n| ObjectType | 0x00020000 | 131072 | Type of object |\n| EclipticCoordJ2000 | 0x00040000 | 262144 | Ecliptic J2000 position |\n| EclipticCoordOfDate | 0x00080000 | 524288 | Ecliptic position of date |\n| IAUConstellation | 0x00100000 | 1048576 | IAU constellation code |\n| CulturalConstellation | 0x00200000 | 2097152 | Culture-specific constellation |\n| SiderealTime | 0x00400000 | 4194304 | Sidereal time |\n| RTSTime | 0x00800000 | 8388608 | Rise/Transit/Set times |\n| SolarLunarPosition | 0x01000000 | 16777216 | Sun/Moon horizontal positions |\n| **Script** | **0x02000000** | **33554432** | **For script-generated info** |\n| **DebugAid** | **0x04000000** | **67108864** | **For debugging information** |\n| PlainText | 0x10000000 | 268435456 | Strip HTML tags from output |\n\n**Note:** `NoFont` (0x08000000) is commented out in StelObject.hpp — NOT a valid flag. Do not use 134217728.\n\n**Common flag combinations:**\n- Script + DebugAid = 100663296\n- Name + Magnitude = 5\n- Extra + Script = 33556480\n- AllInfo = 33554431 (0x01FFFFFF) — does NOT include Script, DebugAid, or PlainText\n\n**Note:** The flag values are from StelObject::InfoStringGroup enum (Q_DECLARE_FLAGS).",
         "parameters": [
             {
                 "name": "flags",
-                "type": "int",
-                "description": "InfoStringGroup flag(s) determining where the text appears",
+                "type": "InfoStringGroup",
+                "description": "InfoStringGroup flag(s) determining where the text appears. Pass the numeric value (e.g., 33554432 for Script). Combine with | for multiple flags.",
                 "required": true
             },
             {
-                "name": "text",
+                "name": "str",
                 "type": "QString",
                 "description": "The text to append (supports HTML formatting and line breaks)",
                 "required": true
@@ -48,22 +59,27 @@
         ],
         "returnType": "void",
         "type": "slot",
-        "example": "var Script = 33554432;\nvar DebugAid = 67108864;\n\n// Add a simple script message\nStelObjectMgr.addToExtraInfoString(Script, \"My script is running successfully<br/>\");\n\n// Add debugging information with HTML formatting\nStelObjectMgr.addToExtraInfoString(DebugAid, \"<span style='color:#ffaa00;'>DEBUG: Custom calculation</span><br/>\");\n\n// Add to multiple flag groups\nStelObjectMgr.addToExtraInfoString(Script | DebugAid, \"This appears in both sections<br/>\");\n\n// Add astronomical calculation results\nvar altitude = 45.5;\nStelObjectMgr.addToExtraInfoString(2048, \"Custom altitude: \" + altitude + \"°<br/>\");\n\n// Clear messages later\nStelObjectMgr.removeExtraInfoStrings(Script);"
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "notes": "virtual method. Accepts InfoStringGroup flags (Q_DECLARE_FLAGS — pass numeric value from script). Duplicates are avoided via QMultiMap::contains(flags, str). Uses extraInfoStrings QMultiMap. DebugAid texts get 'DEBUG: ' prefix in getExtraInfoStrings(). NoFont (0x08000000) is commented out in StelObject.hpp — NOT valid."
+        },
+        "example": "var Script = 33554432;\nvar DebugAid = 67108864;\n\n// Add a simple script message\nStelObjectMgr.addToExtraInfoString(Script, \"My script is running successfully<br/>\");\n\n// Add debugging information with HTML formatting\nStelObjectMgr.addToExtraInfoString(DebugAid, \"<span style='color:#ffaa00;'>DEBUG: Custom calculation</span><br/>\");\n\n// Add to multiple flag groups\nStelObjectMgr.addToExtraInfoString(Script | DebugAid, \"This appears in both sections<br/>\");\n\n// Add astronomical calculation results\nvar altitude = 45.5;\nStelObjectMgr.addToExtraInfoString(2048, \"Custom altitude: \" + altitude + \"°<br/>\");\n\n// Duplicate avoidance: adding the same (flags, str) twice has no effect\nStelObjectMgr.addToExtraInfoString(Script, \"Duplicate test<br/>\");\nStelObjectMgr.addToExtraInfoString(Script, \"Duplicate test<br/>\"); // ignored\n\n// Clear messages later\nStelObjectMgr.removeExtraInfoStrings(Script);"
     },
     {
         "name": "setExtraInfoString",
         "category": "StelObjectMgr - Extra Info",
-        "signature": "void setExtraInfoString(int flags, QString text)",
-        "description": "Replaces (overwrites) any existing extra information text for the specified flag group. Unlike addToExtraInfoString() which appends, this function replaces all existing text for the given flags.\n\nIf an empty string is provided, it removes all text for the specified flag group.\n\n**Important flag values:**\n- Script = 33554432 (for script-generated info)\n- DebugAid = 67108864 (for debugging information)\n- Extra = 2048 (for general extra fields)\n\nSee addToExtraInfoString() for complete list of flag values.",
+        "signature": "setExtraInfoString(InfoStringGroup flags, QString str)",
+        "description": "Replaces (overwrites) any existing extra information text for the specified flag group. Unlike addToExtraInfoString() which appends, this function replaces all existing text for the given flags.\n\nImplementation: extraInfoStrings.remove(flags) removes ALL entries with exactly these flags, then inserts the new str if non-empty. If an empty string is provided, it removes all text for the specified flag group.\n\n**Important flag values:**\n- Script = 33554432 (0x02000000)\n- DebugAid = 67108864 (0x04000000)\n- Extra = 2048 (0x00000800)\n\nSee addToExtraInfoString() for complete list of flag values.",
         "parameters": [
             {
                 "name": "flags",
-                "type": "int",
-                "description": "InfoStringGroup flag(s) determining where the text appears",
+                "type": "InfoStringGroup",
+                "description": "InfoStringGroup flag(s) determining where the text appears. Pass the numeric value (e.g., 33554432 for Script).",
                 "required": true
             },
             {
-                "name": "text",
+                "name": "str",
                 "type": "QString",
                 "description": "The text to set (supports HTML formatting). Use empty string to clear.",
                 "required": true
@@ -71,23 +87,48 @@
         ],
         "returnType": "void",
         "type": "slot",
-        "example": "var Script = 33554432;\nvar DebugAid = 67108864;\n\n// Set a debug message (replaces any existing debug messages)\nStelObjectMgr.setExtraInfoString(DebugAid, \"<span style='color:#ff0000;'>[ERROR] Calculation failed</span><br/>\");\n\n// Set script info\nStelObjectMgr.setExtraInfoString(Script, \"<b>Custom Data:</b> Temperature: 25°C<br/>\");\n\n// Clear all script messages\nStelObjectMgr.setExtraInfoString(Script, \"\");\n\n// Update a status message\nStelObjectMgr.setExtraInfoString(Script, \"Processing... \" + step + \" of \" + total);"
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "notes": "virtual method. Accepts InfoStringGroup flags (Q_DECLARE_FLAGS — pass numeric value from script). Uses extraInfoStrings.remove(flags) then insert(flags, str). Empty str clears. Use with caution — addToExtraInfoString() is usually preferable."
+        },
+        "example": "var Script = 33554432;\nvar DebugAid = 67108864;\n\n// Set a debug message (replaces any existing debug messages)\nStelObjectMgr.setExtraInfoString(DebugAid, \"<span style='color:#ff0000;'>[ERROR] Calculation failed</span><br/>\");\n\n// Set script info\nStelObjectMgr.setExtraInfoString(Script, \"<b>Custom Data:</b> Temperature: 25°C<br/>\");\n\n// Clear all script messages\nStelObjectMgr.setExtraInfoString(Script, \"\");\n\n// Update a status message (define step and total first)\nvar step = 3;\nvar total = 10;\nStelObjectMgr.setExtraInfoString(Script, \"Processing... \" + step + \" of \" + total);"
     },
     {
         "name": "removeExtraInfoStrings",
         "category": "StelObjectMgr - Extra Info",
-        "signature": "void removeExtraInfoStrings(int flags)",
-        "description": "Removes all extra information strings that match the specified flag group(s). This is useful for cleaning up temporary debug messages or script output when they are no longer needed.\n\n**Important flag values:**\n- Script = 33554432 (for script-generated info)\n- DebugAid = 67108864 (for debugging information)\n- Extra = 2048 (for general extra fields)\n\nYou can combine multiple flags using the | operator to remove from multiple categories at once.\n\nSee addToExtraInfoString() for complete list of flag values.",
+        "signature": "removeExtraInfoStrings(InfoStringGroup flags)",
+        "description": "Removes all extra information strings that match the specified flag group(s). This is useful for cleaning up temporary debug messages or script output when they are no longer needed.\n\nImplementation uses bitwise AND: `if (i.key() & flags) i.remove()` — removes any entry whose key has ANY bit in common with flags. This is broader than QMultiMap::remove(flags) which matches exactly.\n\n**Important flag values:**\n- Script = 33554432 (0x02000000)\n- DebugAid = 67108864 (0x04000000)\n- Extra = 2048 (0x00000800)\n\nYou can combine multiple flags using the | operator to remove from multiple categories at once.\n\n**AllInfo constant:** 33554431 (0x01FFFFFF) — does NOT include Script, DebugAid, or PlainText. To remove everything including Script/DebugAid, use 0x1FFFFFFF = 536870911 (all bits up to PlainText).\n\nSee addToExtraInfoString() for complete list of flag values.",
         "parameters": [
             {
                 "name": "flags",
-                "type": "int",
-                "description": "InfoStringGroup flag(s) indicating which messages to remove",
+                "type": "InfoStringGroup",
+                "description": "InfoStringGroup flag(s) indicating which messages to remove. Pass the numeric value (e.g., 33554432 for Script). Combine with | for multiple flags.",
                 "required": true
             }
         ],
         "returnType": "void",
         "type": "slot",
-        "example": "var Script = 33554432;\nvar DebugAid = 67108864;\n\n// Remove all script messages only\nStelObjectMgr.removeExtraInfoStrings(Script);\n\n// Remove all debug messages only\nStelObjectMgr.removeExtraInfoStrings(DebugAid);\n\n// Remove both script AND debug messages\nStelObjectMgr.removeExtraInfoStrings(Script | DebugAid);\n\n// Remove everything (all flag types)\nvar AllFlags = 536870911;\nStelObjectMgr.removeExtraInfoStrings(AllFlags);"
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "notes": "Accepts InfoStringGroup flags (Q_DECLARE_FLAGS — pass numeric value from script). Uses bitwise AND (i.key() & flags) — broader than exact match. After display, InfoPanel::setTextFromObjects() auto-clears strings using AllInfo (33554431). Script and DebugAid texts must be removed separately."
+        },
+        "example": "var Script = 33554432;\nvar DebugAid = 67108864;\n\n// Remove all script messages only\nStelObjectMgr.removeExtraInfoStrings(Script);\n\n// Remove all debug messages only\nStelObjectMgr.removeExtraInfoStrings(DebugAid);\n\n// Remove both script AND debug messages\nStelObjectMgr.removeExtraInfoStrings(Script | DebugAid);\n\n// AllInfo constant (verified from StelObject.hpp): 33554431\nvar AllInfo = 33554431;\nStelObjectMgr.removeExtraInfoStrings(AllInfo);\n\n// Remove EVERYTHING including Script/DebugAid/PlainText (all bits up to 0x10000000)\nvar AllBits = 536870911; // 0x1FFFFFFF\nStelObjectMgr.removeExtraInfoStrings(AllBits);"
+    },
+    {
+        "name": "narrate",
+        "category": "StelObjectMgr - Narration",
+        "signature": "narrate()",
+        "description": "Plays a narration (speech synthesis) for the currently selected object. This is linked to a StelAction that can be assigned to a keyboard shortcut (default: Shift+R).\n\nBehavior:\n- If speech output is currently active (state == Speaking), this STOPS the speech instead (toggle behavior).\n- Otherwise, it generates narration text via lastSelectedObject->getNarration(core, speechMgr->getNarrationTextFilters()) and speaks it.\n- Only works if a lastSelectedObject exists AND speechMgr->enabled() is true.\n- Compiled only if ENABLE_SPEECH is defined at build time — otherwise this function does nothing.\n\nThis is linked to StelAction 'actionShow_Narration' (default shortcut: Shift+R).",
+        "parameters": [],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "notes": "Guarded by #ifdef ENABLE_SPEECH — no-op if Stellarium was built without speech support. Toggle behavior: stops speech if already speaking. Requires a selected object and speechMgr->enabled(). Linked to StelAction 'actionShow_Narration' (Shift+R). Uses StelSpeechMgr::getState() (guarded by ENABLE_SPEECH), say(), stop(), enabled(), getNarrationTextFilters()."
+        },
+        "example": "// Play narration for the currently selected object\nStelObjectMgr.narrate();\n\n// Toggle behavior: calling again while speaking stops the speech\nStelObjectMgr.narrate();\n\n// Note: does nothing if:\n// - Stellarium was built without ENABLE_SPEECH\n// - No object is selected\n// - Speech output is disabled in settings"
     }
 ]
