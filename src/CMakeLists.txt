@@ -831,6 +831,12 @@ IF(ENABLE_TESTING)
      ADD_TEST(testStelSphereGeometry testStelSphereGeometry)
      SET_TARGET_PROPERTIES(testStelSphereGeometry PROPERTIES FOLDER "src/tests")
 
+     ADD_EXECUTABLE(testStelAberrationShader tests/testStelAberrationShader.cpp)
+     TARGET_LINK_LIBRARIES(testStelAberrationShader ${TESTS_LIBRARIES})
+     ADD_DEPENDENCIES(buildTests testStelAberrationShader)
+     ADD_TEST(testStelAberrationShader testStelAberrationShader)
+     SET_TARGET_PROPERTIES(testStelAberrationShader PROPERTIES FOLDER "src/tests")
+
      SET(tests_testStelSphericalIndex_SRCS
           tests/testStelSphericalIndex.hpp
           tests/testStelSphericalIndex.cpp
