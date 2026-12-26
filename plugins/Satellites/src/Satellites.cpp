@@ -62,7 +62,6 @@
 #include <QDir>
 #include <QTemporaryFile>
 #include <QRegularExpression>
-#include <QBuffer>
 #if (QT_VERSION>=QT_VERSION_CHECK(6,0,0))
 #include <QtConcurrent>
 #endif
@@ -3362,9 +3361,6 @@ QString Satellites::getSatIdFromLine2(const QString& line)
 
 void Satellites::loadExtraData()
 {
-	// regular expression to find the comments and empty lines
-	static const QRegularExpression commentRx("^(\\s*#.*|\\s*)$");
-
 	// Details: https://github.com/Stellarium/stellarium-data/tree/master/satellites
 	QFile satFile(":/satellites/satellites.dat");
 	qsMagList.clear();
@@ -3372,26 +3368,22 @@ void Satellites::loadExtraData()
 
 	if (satFile.open(QIODevice::ReadOnly))
 	{
-		QByteArray data = StelUtils::uncompress(satFile);
+		const QList<QByteArray> lines = StelUtils::uncompress(satFile).split('\n');
 		satFile.close();
 
-		QBuffer buf(&data);
-		buf.open(QIODevice::ReadOnly);
-		while (!buf.atEnd())
+		for (const auto& line : lines)
 		{
-			QString line = QString::fromUtf8(buf.readLine());
-
-			// Skip comments
-			if (commentRx.match(line).hasMatch())
+			const QList<QByteArray> list = line.split('\t');
+			// Skip comments and empty lines
+			if (line.startsWith('#') || list.size()<3)
 				continue;
 
-			QStringList list = line.split("\t");
 			int noradID = list.at(0).trimmed().toInt();
-			QString smag = list.at(1).trimmed();
+			const QByteArray smag = list.at(1).trimmed();
 			if (!smag.isEmpty())
 				qsMagList.insert(noradID, smag.toDouble());
 
-			QString srcs = list.at(2).trimmed();
+			const QByteArray srcs = list.at(2).trimmed();
 			if (!srcs.isEmpty())
 				rcsList.insert(noradID, srcs.toDouble());
 		}
