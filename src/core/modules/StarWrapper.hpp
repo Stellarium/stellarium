@@ -113,10 +113,16 @@ protected:
 	{
 		return StelSkyDrawer::indexToColor(s->getBVIndex());
 	}
+	//! Apparent V magnitude at the current date, including the change caused by
+	//! the star's changing distance (for stars with precise astrometry).
+	//! Without a core (e.g. Constellation::getBrightestStarInConstellation()), returns the catalog magnitude.
 	float getVMagnitude(const StelCore* core) const override
 	{
-		Q_UNUSED(core)
-		return s->getMag() / 1000.f;
+		const float catalogMag = s->getMag() / 1000.f;
+		if (!core)
+			return catalogMag;
+		const double dyrs = (core->getJDE() - STAR_CATALOG_JDEPOCH) / 365.25;
+		return catalogMag + s->getMagOffset(dyrs);
 	}
 	float getBV(void) const override final {return s->getBV();}
 	//QString getEnglishName(void) const override {return QString();}
@@ -465,7 +471,7 @@ protected:
 		if (s->getPlx())
 		{
 			map.insert("parallax", 0.001*s->getPlx());
-			map.insert("absolute-mag", getVMagnitude(core)+5.f*(std::log10(0.001*s->getPlx())));
+			map.insert("absolute-mag", s->getMag()/1000.f+5.f*(std::log10(0.001*s->getPlx())));
 			map.insert("distance-ly", (AU/(SPEED_OF_LIGHT*86400*365.25)) / (s->getPlx()*((0.001/3600)*(M_PI/180))));
 		}
 
