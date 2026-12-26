@@ -111,10 +111,10 @@ define([], function() {
         "Laomedeia":        { type: "triaxial", r_mean: 42 },
         "Psamathe":         { type: "triaxial", r_mean: 40 },
         "Neso":             { type: "triaxial", r_mean: 60 },
-        "Styx":             { type: "triaxial", r_mean: 16 },
-        "Nix":              { type: "triaxial", r_mean: 92 },
-        "Kerberos":         { type: "triaxial", r_mean: 19 },
-        "Hydra":            { type: "triaxial", r_mean: 114 },
+        "Styx":             { type: "triaxial", r_mean: 5.2 },
+        "Nix":              { type: "triaxial", r_mean: 18.0 },
+        "Kerberos":         { type: "triaxial", r_mean: 6.0 },
+        "Hydra":            { type: "triaxial", r_mean: 18.5 },
 
         // --- Dwarf planets & TNOs (mean radius, ssystem_minor.ini) ---
         "(1) Ceres":        { type: "triaxial", r_mean: 469.7 },
