@@ -436,6 +436,8 @@ private:
 	StelButton* btShowCompass;
 
 	bool initDone;
+	//! Write a flag to the settings, except during init()
+	void saveFlag(const QString& key, bool b);
 
 	QSizeF savedProgressBarSize;
 
