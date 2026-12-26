@@ -789,6 +789,9 @@ void StelMainScriptAPI::pauseScript()
 {
 #ifdef ENABLE_SCRIPT_QML
 	StelScriptMgr& scriptMgr = StelApp::getInstance().getScriptMgr();
+	// Resume ends the wait with code 0. On Stop, stopScript() first exits
+	// the nested loop with code 1. Call it again to interrupt the script
+	// before it executes the next statement (see StelScriptMgr::stopScript).
 	if (scriptMgr.getWaitEventLoop()->execPaused() != 0)
 		scriptMgr.stopScript();
 #else
