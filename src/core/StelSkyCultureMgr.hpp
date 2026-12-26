@@ -107,10 +107,6 @@ public:
 	static constexpr int unknownBeginTime = -100000;
 	//! Sentinel end year meaning "up to the present", rendered as "∞" in the GUI.
 	static constexpr int presentEndTime = 9146;
-	//! Earliest available year
-	int beginTime;
-	//! Latest available year
-	int endTime;
 	//! Type of the boundaries
 	BoundariesType boundariesType;
 	//! JSON data describing the constellations (names, lines, artwork)
@@ -262,6 +258,7 @@ public slots:
 	QMultiMap<QString, QString> getSkyCultureRegionMapI18(void) const;
 
 	//! Get a map of sky culture names in the current language and the corresponding time limits.
+	//! This reads the territory file of each sky culture, so do not call it at startup.
 	//! @return A map of translated sky culture names and the corresponding time limits.
 	QMap<QString, QPair<int, int> > getSkyCultureTimeLimitMapI18(void) const;
 

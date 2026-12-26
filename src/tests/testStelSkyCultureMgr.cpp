@@ -32,6 +32,7 @@ void TestStelSkyCultureMgr::testStelSkyCultureMgr()
 	StelFileMgr::init();
 
 	StelSkyCultureMgr scMgr;
+	scMgr.reloadSkyCulture(); // Load the list, because StelSkyCultureMgr::init() isn't called
 
 	QVERIFY(scMgr.getDefaultSkyCultureID().isEmpty()); // Should be true, because sky culture is not set! (StelSkyCultureMgr::init() isn't called)
 	QVERIFY(scMgr.setCurrentSkyCultureID("arabic_al-sufi"));
