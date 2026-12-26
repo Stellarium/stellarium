@@ -18,7 +18,6 @@
  * Foundation, Inc., 51 Franklin Street, Suite 500, Boston, MA  02110-1335, USA.
  */
 
-#include <QDebug>
 #include <QKeyEvent>
 
 #include "ShortcutLineEdit.hpp"
@@ -86,7 +85,11 @@ void ShortcutLineEdit::keyPressEvent(QKeyEvent *e)
 	     nextKey == Qt::Key_Shift ||
 	     nextKey == Qt::Key_Meta ||
 	     nextKey == Qt::Key_Alt )
+	{
+		// Consume ignored keys too, so they cannot propagate and trigger application shortcuts.
+		e->accept();
 		return;
+	}
 	
 	// applying current modifiers to key
 	nextKey |= getModifiers(e->modifiers(), e->text());
@@ -104,6 +107,17 @@ void ShortcutLineEdit::keyPressEvent(QKeyEvent *e)
 	
 	// not call QLineEdit's event because we already changed contents
 	e->accept();
+}
+
+bool ShortcutLineEdit::event(QEvent *e)
+{
+	// Claim the shortcut before Qt can activate a matching QAction.
+	if (e->type() == QEvent::ShortcutOverride)
+	{
+		e->accept();
+		return true;
+	}
+	return QLineEdit::event(e);
 }
 
 void ShortcutLineEdit::focusInEvent(QFocusEvent *e)
