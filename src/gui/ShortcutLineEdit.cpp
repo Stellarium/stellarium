@@ -86,7 +86,10 @@ void ShortcutLineEdit::keyPressEvent(QKeyEvent *e)
 	     nextKey == Qt::Key_Shift ||
 	     nextKey == Qt::Key_Meta ||
 	     nextKey == Qt::Key_Alt )
+	{
+		e->accept();
 		return;
+	}
 	
 	// applying current modifiers to key
 	nextKey |= getModifiers(e->modifiers(), e->text());
@@ -104,6 +107,16 @@ void ShortcutLineEdit::keyPressEvent(QKeyEvent *e)
 	
 	// not call QLineEdit's event because we already changed contents
 	e->accept();
+}
+
+bool ShortcutLineEdit::event(QEvent *e)
+{
+	if (e->type() == QEvent::ShortcutOverride)
+	{
+		e->accept();
+		return true;
+	}
+	return QLineEdit::event(e);
 }
 
 void ShortcutLineEdit::focusInEvent(QFocusEvent *e)

@@ -58,6 +58,7 @@ signals:
 	void contentsChanged();
 
 protected:
+	bool event(QEvent *e) override;
 	void keyPressEvent(QKeyEvent *e) override;
 	void focusInEvent(QFocusEvent *e) override;
 	void focusOutEvent(QFocusEvent *e) override;
