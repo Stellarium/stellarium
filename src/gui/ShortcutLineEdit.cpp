@@ -17,8 +17,6 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 51 Franklin Street, Suite 500, Boston, MA  02110-1335, USA.
  */
-
-#include <QDebug>
 #include <QKeyEvent>
 
 #include "ShortcutLineEdit.hpp"
