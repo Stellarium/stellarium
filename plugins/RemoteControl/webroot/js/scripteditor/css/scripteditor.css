@@ -279,15 +279,19 @@
 /* ========================================================================
  * SCRIPT EDITOR CONTAINER (CodeMirror Area)
  * ======================================================================== */
+
 .script-editor-container {
-    flex: 1 1 auto;
-    min-height: 450px;
+    height: 100%;
+    display: flex;
     border: 1px solid var(--stel-border);
     border-radius: var(--stel-radius-md);
-    overflow: hidden;
-    position: relative;
-    display: flex;
     flex-direction: column;
+    min-height: 0;  /* important for flex children */
+}
+
+.CodeMirror {
+    height: 100%;  /* or a fixed px value */
+    min-height: 550px;  /* fallback */
 }
 
 .script-editor-container .CodeMirror {
@@ -1874,6 +1878,49 @@
     color: #DCDBDA;
     border-bottom: 1px solid #2A2C2E;
 }
+
 .cm-status-panel span {
     white-space: nowrap;
+}
+
+/* ========================================================================
+ * CODEMIRROR ACTION PANEL (icon-only buttons, above status panel)
+ * ======================================================================== */
+
+.cm-action-panel {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    border-bottom: 1px solid #2A2C2E;
+}
+
+.cm-action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: 1px solid #2A2C2E;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.cm-action-btn .ui-icon {
+    margin: 0;
+    transform: scale(0.9);
+}
+
+.cm-action-separator {
+    width: 1px;
+    height: 18px;
+    background: #2A2C2E;
+    margin: 0 4px;
+}
+
+/* Push the "hide" button to the far right */
+.cm-action-spacer {
+    flex: 1 1 auto;
 }

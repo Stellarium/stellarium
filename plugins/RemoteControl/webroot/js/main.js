@@ -66,6 +66,7 @@ requirejs.config({
 			
 			// Display addons
 			"cm-addon-placeholder":   "/js/scripteditor/codemirror/addon/display/placeholder",
+			"cm-addon-rulers":        "/js/scripteditor/codemirror/addon/display/rulers",
 			"cm-addon-fullscreen": "/js/scripteditor/codemirror/addon/display/fullscreen",
 			"cm-addon-panel": "/js/scripteditor/codemirror/addon/display/panel"
 	},
