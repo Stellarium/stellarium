@@ -1093,6 +1093,16 @@ IF(ENABLE_XLSX)
                URL_HASH SHA256=5358ec4605e0084ab99e79c993e83364c94cf42cce079db579ac29a6e5e07d5f
                EXCLUDE_FROM_ALL ON
                SOURCE_SUBDIR QXlsx)
+          # Discovered pre 26.4: Exactly this version has a bug and redefines stdext when on MSVC. We can quickly patch it, and later update the version above.
+          if(MSVC AND QXlsxQt${QT_VERSION_MAJOR}_ADDED)
+               set(_qxglobal "${QXlsxQt${QT_VERSION_MAJOR}_SOURCE_DIR}/QXlsx/header/xlsxglobal.h")
+               file(READ "${_qxglobal}" _qxtxt)
+               string(FIND "${_qxtxt}" "define stdext ::std" _qxpos)
+               if(NOT _qxpos EQUAL -1)   # only write once, so QXlsx isn't rebuilt on every configure
+                    string(REPLACE "#    define stdext ::std" "" _qxtxt "${_qxtxt}")
+                    file(WRITE "${_qxglobal}" "${_qxtxt}")
+               endif()
+          endif(MSVC AND QXlsxQt${QT_VERSION_MAJOR}_ADDED)
      ENDIF()
 ENDIF()
 
