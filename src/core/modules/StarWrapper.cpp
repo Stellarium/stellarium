@@ -143,25 +143,19 @@ QString StarWrapper1::getInfoString(const StelCore *core, const InfoStringGroup&
 	if (!varSciName.isEmpty() && !sciName.contains(varSciName, Qt::CaseInsensitive))
 		designations.append(varSciName);
 
-	QString hip, hipq;
+	int componentId = 0;
 	if (s->getHip())
 	{
+		QString hip = QString("HIP %1").arg(s->getHip());
 		if (s->hasComponentID())
 		{
-			hip = QString("HIP %1 %2").arg(s->getHip()).arg(StarMgr::convertToComponentIds(s->getComponentIds()));
-			hipq = QString("%1%2").arg(s->getHip()).arg(StarMgr::convertToComponentIds(s->getComponentIds()));
-		}
-		else
-		{
-			hip = QString("HIP %1").arg(s->getHip());
-			hipq = QString::number(s->getHip());
+			componentId = s->getComponentIds();
+			hip += " " + StarMgr::convertToComponentIds(componentId);
 		}
 		designations.append(hip);
 	}
-	else
-		hipq = QString::number(s->getGaia());  // need to look up with Gaia number
 
-	const QString crossIndexData = StarMgr::getCrossIdentificationDesignations(hipq);
+	const QString crossIndexData = StarMgr::getCrossIdentificationDesignations(star_id, componentId);
 	if (!crossIndexData.isEmpty())
 		designations.append(crossIndexData);
 
@@ -361,25 +355,19 @@ QString StarWrapper1::getNarration(const StelCore *core, const InfoStringGroup& 
 	if (!varSciName.isEmpty() && !sciName.contains(varSciName, Qt::CaseInsensitive))
 		designations.append(varSciName);
 
-	QString hip, hipq;
+	int componentId = 0;
 	if (s->getHip())
 	{
+		QString hip = QString("HIP %1").arg(s->getHip());
 		if (s->hasComponentID())
 		{
-			hip = QString("HIP %1 %2").arg(s->getHip()).arg(StarMgr::convertToComponentIds(s->getComponentIds()));
-			hipq = QString("%1%2").arg(s->getHip()).arg(StarMgr::convertToComponentIds(s->getComponentIds()));
-		}
-		else
-		{
-			hip = QString("HIP %1").arg(s->getHip());
-			hipq = QString::number(s->getHip());
+			componentId = s->getComponentIds();
+			hip += " " + StarMgr::convertToComponentIds(componentId);
 		}
 		designations.append(hip);
 	}
-	else
-		hipq = QString::number(s->getGaia());  // need to look up with Gaia number
 
-	const QString crossIndexData = StarMgr::getCrossIdentificationDesignations(hipq);
+	const QString crossIndexData = StarMgr::getCrossIdentificationDesignations(star_id, componentId);
 	if (!crossIndexData.isEmpty())
 		designations.append(crossIndexData.split(" - "));
 
@@ -525,7 +513,7 @@ QString StarWrapper2::getInfoString(const StelCore *core, const InfoStringGroup&
 	if (!varSciName.isEmpty() && !sciName.contains(varSciName, Qt::CaseInsensitive))
 		designations.append(varSciName);
 
-	const QString crossIndexData = StarMgr::getCrossIdentificationDesignations(QString::number(s->getGaia()));
+	const QString crossIndexData = StarMgr::getCrossIdentificationDesignations(s->getGaia());
 	if (!crossIndexData.isEmpty())
 		designations.append(crossIndexData);
 
@@ -640,7 +628,7 @@ QString StarWrapper2::getNarration(const StelCore *core, const InfoStringGroup& 
 	if (!varSciName.isEmpty() && !sciName.contains(varSciName, Qt::CaseInsensitive))
 		designations.append(varSciName);
 
-	const QString crossIndexData = StarMgr::getCrossIdentificationDesignations(QString::number(s->getGaia()));
+	const QString crossIndexData = StarMgr::getCrossIdentificationDesignations(s->getGaia());
 	if (!crossIndexData.isEmpty())
 		designations.append(crossIndexData.split(" - "));
 

@@ -379,9 +379,10 @@ public:
 
 	//! Get the cross-identification designations for a star with a specified
 	//! Hipparcos or Gaia catalogue number.
-	//! @param hip The Hipparcos/Gaia number of star, including HIP component letters
+	//! @param hip The Hipparcos/Gaia number of star
+	//! @param componentId 0 for none, 1 for A, 2 for B...
 	//! @return cross-identification data
-	static QString getCrossIdentificationDesignations(const QString &hip);
+	static QString getCrossIdentificationDesignations(StarId hip, int componentId = 0);
 
 	//! Get the type of variability for a variable star with a specified
 	//! Hipparcos or Gaia catalogue number.
@@ -638,8 +639,8 @@ private:
 	static QHash<StarId, wds> wdsStarsMap;
 	static QHash<QString, StarId> wdsStarsIndex;
 
-	//! Cross index HIP/SAO/HD/HR
-	static QMap<QString, crossid> crossIdMap;
+	//! Cross index HIP/SAO/HD/HR. Key: Hipparcos or Gaia number, component ID
+	static QHash<QPair<StarId, int>, crossid> crossIdMap;
 	static QHash<int, StarId> saoStarsIndex;
 	static QHash<int, StarId> hdStarsIndex;
 	static QHash<int, StarId> hrStarsIndex;
