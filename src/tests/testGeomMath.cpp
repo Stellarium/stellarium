@@ -103,3 +103,48 @@ void TestGeomMath::testLineMiter()
 	QVERIFY(miter.norm() <= 4.f);
 	QVERIFY(!computeLineMiter(up, Vec2f(0.28f, -0.96f), miter));
 }
+
+void TestGeomMath::testSphereOcclusion()
+{
+	const Vec3d observer(0., 0., 10.);
+	std::array<Vec2d, 5> visible;
+	const auto checkFull = [&](const Vec3d& start, const Vec3d& end)
+	{
+		QCOMPARE(unoccludedUnitSphereSegments(observer, start, end, visible), 1);
+		QCOMPARE(visible[0][0], 0.);
+		QCOMPARE(visible[0][1], 1.);
+	};
+	checkFull(Vec3d(-0.2, 0., 2.), Vec3d(0.2, 0., 2.));
+	checkFull(Vec3d(2., 0., -2.), Vec3d(3., 0., -2.));
+	QCOMPARE(unoccludedUnitSphereSegments(observer, Vec3d(-0.2, 0., -2.), Vec3d(0.2, 0., -2.), visible), 0);
+
+	QCOMPARE(unoccludedUnitSphereSegments(observer, Vec3d(-2., 0., -2.), Vec3d(2., 0., -2.), visible), 2);
+	const double tangent = 12. / std::sqrt(99.);
+	QVERIFY(std::abs(visible[0][1] - (2. - tangent) / 4.) < 1e-12);
+	QVERIFY(std::abs(visible[1][0] - (2. + tangent) / 4.) < 1e-12);
+	QCOMPARE(visible[0][0], 0.);
+	QCOMPARE(visible[1][1], 1.);
+
+	QCOMPARE(unoccludedUnitSphereSegments(observer, Vec3d(0., 0., 3.), Vec3d(0., 0., -3.), visible), 1);
+	QCOMPARE(visible[0][0], 0.);
+	QVERIFY(std::abs(visible[0][1] - 1./3.) < 1e-12);
+
+	// Adjacent orbit segments meeting at the body's center must stop at its limb.
+	const double limb = 10. / std::sqrt(99.);
+	QCOMPARE(unoccludedUnitSphereSegments(observer, Vec3d(-2., 0., 0.), Vec3d(0., 0., 0.), visible), 1);
+	QCOMPARE(visible[0][0], 0.);
+	QVERIFY(std::abs(visible[0][1] - (2. - limb) / 2.) < 1e-12);
+	QCOMPARE(unoccludedUnitSphereSegments(observer, Vec3d(0., 0., 0.), Vec3d(2., 0., 0.), visible), 1);
+	QVERIFY(std::abs(visible[0][0] - limb / 2.) < 1e-12);
+	QCOMPARE(visible[0][1], 1.);
+
+	// A planet's orbit can cross the Sun's entire apparent disk in one segment.
+	const Vec3d earthObserver(0., 0., 215.);
+	QCOMPARE(unoccludedUnitSphereSegments(earthObserver, Vec3d(-2., 0., -80.), Vec3d(2., 0., -80.), visible), 2);
+	const double solarTangent = 295. / std::sqrt(215.*215. - 1.);
+	QVERIFY(std::abs(visible[0][1] - (2. - solarTangent) / 4.) < 1e-12);
+	QVERIFY(std::abs(visible[1][0] - (2. + solarTangent) / 4.) < 1e-12);
+	QCOMPARE(unoccludedUnitSphereSegments(earthObserver, Vec3d(-2., 0., 80.), Vec3d(2., 0., 80.), visible), 1);
+	QCOMPARE(visible[0][0], 0.);
+	QCOMPARE(visible[0][1], 1.);
+}

@@ -864,6 +864,9 @@ protected:
 					 //!< it is used for sorting while drawing
 	double sphereScale;              //!< Artificial scaling for better viewing.
 	double lastJDE;                  //!< caches JDE of last positional computation
+	bool orbitDrawProcessed = false;
+	bool orbitDrawPending = false;
+	bool orbitOccluderVisible = false;
 
 	posFuncType coordFunc;           //!< callback for the calculation of the equatorial rectangular heliocentric position at time JDE.
 	Orbit* orbitPtr;                 //!< Usually a KeplerOrbit for positional computations of Minor Planets, Comets and Moons.

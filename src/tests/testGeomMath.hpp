@@ -31,6 +31,7 @@ private slots:
 	void initTestCase();
 	void testAABBox();
 	void testLineMiter();
+	void testSphereOcclusion();
 
 private:
 	QVariantList data;
