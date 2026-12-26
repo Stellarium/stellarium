@@ -41,6 +41,8 @@ private slots:
 	void testContains();
 	void testPlaneIntersect2();
 	void testGreatCircleIntersection();
+	void testPointUnion();
+	void testCapPolygonIntersection();
 	void testSphericalPolygon();
 	void testConsistency();
 	void testLoading();
