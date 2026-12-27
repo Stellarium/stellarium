@@ -808,9 +808,14 @@ StringTexture* StelPainter::getTextTexture(const QString& str, int pixelSize) co
 	tex->create();
 	tex->bind(0);
 	tex->setSize(strImage.width(), strImage.height());
-	const_cast<StelPainter*>(this)->glTexImage2D(GL_TEXTURE_2D, 0, GL_SRGB8_ALPHA8,
+
+	// GLES 2 has no sized sRGB internal formats (GL_SRGB8_ALPHA8 needs desktop GL 2.1+ or GLES 3)
+	const auto& glInfo = StelMainView::getInstance().getGLInformation();
+	const GLint internalFormat = (glInfo.isGLES && glInfo.majorVersion < 3) ? GL_RGBA : GL_SRGB8_ALPHA8;
+	const_cast<StelPainter*>(this)->glTexImage2D(GL_TEXTURE_2D, 0, internalFormat,
 	                                             strImage.width(), strImage.height(), 0,
 	                                             GL_RGBA, GL_UNSIGNED_BYTE, strImage.bits());
+
 	tex->setMinMagFilters(QOpenGLTexture::Linear, QOpenGLTexture::Linear);
 	tex->release();
 	StringTexture* newTex = new StringTexture(tex, QSize(w, h), QPoint(strRect.x(), -(strRect.y()+h)));
