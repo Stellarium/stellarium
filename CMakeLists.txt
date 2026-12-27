@@ -755,11 +755,15 @@ SET(CMAKE_INCLUDE_CURRENT_DIR ON)
 IF(ENABLE_SHOWMYSKY)
      ADD_DEFINITIONS(-DENABLE_SHOWMYSKY)
      CPMFindPackage(NAME ShowMySky-Qt${QT_VERSION_MAJOR}
-          URL https://github.com/10110111/CalcMySky/archive/refs/tags/v0.4.0.tar.gz
+          URL https://github.com/10110111/CalcMySky/archive/refs/tags/v0.4.0.tar.gz # Don't forget to remove the version workaround when updating!
           URL_HASH SHA256=1096f3c6067e05dd8c4df601b745cca5e88b843ad1328938e5dba69c1fcfb84f
           EXCLUDE_FROM_ALL yes
           OPTIONS "QT_VERSION ${QT_VERSION_MAJOR}")
      IF(ShowMySky-Qt${QT_VERSION_MAJOR}_ADDED)
+          # A workaround to https://gitlab.kitware.com/cmake/cmake/-/issues/26544
+          # Remove when updating CalcMySky to a newer release
+          SET_TARGET_PROPERTIES(version PROPERTIES AUTOMOC OFF AUTOUIC OFF)
+
           # Don't want to link to ShowMySky::ShowMySky directly, so find out its
           # include dir and lib location manually.
           GET_TARGET_PROPERTY(ShowMySky_INCLUDE_DIRECTORIES
