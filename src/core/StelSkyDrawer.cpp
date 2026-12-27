@@ -759,7 +759,7 @@ void StelSkyDrawer::reportLuminanceInFov(float lum, bool fastAdaptation)
 {
 	if (lum > maxLum)
 	{
-		if (oldLum<0)
+		if (oldLum<=0)
 			oldLum=lum;
 		// Use a log law for smooth transitions
 		if (fastAdaptation==true && lum>oldLum)
@@ -776,6 +776,10 @@ void StelSkyDrawer::reportLuminanceInFov(float lum, bool fastAdaptation)
 
 void StelSkyDrawer::preDraw()
 {
+	// Hunt for error on RPi3 GLES
+	if (!std::isfinite(maxLum) || !std::isfinite(oldLum))
+		qWarning() << "StelSkyDrawer: non-finite eye adaptation: maxLum" << maxLum << "oldLum" << oldLum;
+
 	eye->setWorldAdaptationLuminance(maxLum);
 	// Re-initialize for next stage
 	oldLum = maxLum;
