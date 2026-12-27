@@ -488,6 +488,10 @@ void main()
 
 float AtmosphereLightweight::computeAverageLuminance(const StelCore* core)
 {
+	// Silence a glMatrixMode warning on GLES systems
+	static const bool isGLES=(QOpenGLContext::openGLModuleType() == QOpenGLContext::LibGLES);
+	if (isGLES)
+		StelOpenGL::clearGLErrors();
 	StelOpenGL::checkGLErrors(__FILE__,__LINE__);
 	auto& gl = *StelOpenGL::mainContext->functions();
 
