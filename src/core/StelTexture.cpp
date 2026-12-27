@@ -463,7 +463,7 @@ QByteArray StelTexture::convertToGLFormat(QImage image, GLint& format, GLint& ty
 	if (pack16)
 	{
 		type = format == GL_RGB ? GL_UNSIGNED_SHORT_5_6_5 : GL_UNSIGNED_SHORT_4_4_4_4;
-		ret.resize(width * height * 2);
+		ret.resize(static_cast<qsizetype>(width) * height * 2);
 		// GL reads these as unsigned shorts in native byte order
 		quint16* out = reinterpret_cast<quint16*>(ret.data());
 		for (int row = 0; row < height; ++row)
