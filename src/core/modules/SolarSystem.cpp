@@ -2047,6 +2047,10 @@ void SolarSystem::postDrawAsteroidMarkers(StelPainter *sPainter)
 	const QMatrix4x4 qMat=sPainter->getProjector()->getProjectionMatrix().toQMatrix();
 
 	vbo->bind();
+	// Orphan the old storage first: on tile-based GPUs (e.g. VideoCore on the Raspberry Pi) earlier batches
+	// of this frame may not be rendered yet. glBufferData gives the driver new storage, so we neither
+	// overwrite data still in use nor force the driver to stall.
+	vbo->allocate(static_cast<int>(maxMarkers*6*sizeof(MarkerVertex) + maxMarkers*6*2));
 	vbo->write(0, markerArray, nbMarkers*6*sizeof(MarkerVertex));
 	vbo->write(maxMarkers*6*sizeof(MarkerVertex), textureCoordArray, nbMarkers*6*2);
 	vbo->release();
