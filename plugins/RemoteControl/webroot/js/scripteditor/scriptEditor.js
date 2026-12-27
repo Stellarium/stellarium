@@ -263,7 +263,8 @@ define([
     // ----------------------------------------------------------------
     "codemirror", "cm-mode-javascript", "cm-addon-continuelist", "cm-addon-foldcode", "cm-addon-foldgutter", "cm-addon-brace-fold",
 		"cm-addon-indent-fold", "cm-addon-active-line", "cm-addon-matchbrackets", "cm-addon-closebrackets", "cm-addon-show-hint",
-		"cm-addon-javascript-hint", "cm-addon-comment", "cm-addon-searchcursor", "cm-addon-search", "cm-addon-dialog", "cm-addon-placeholder"], 
+		"cm-addon-javascript-hint", "cm-addon-comment", "cm-addon-searchcursor", "cm-addon-search", "cm-addon-dialog",
+		"cm-addon-placeholder", "cm-addon-fullscreen", "cm-addon-panel", "cm-addon-rulers"], 
 		function(
     $, scriptApi, rc, propApi, scriptReference, stelUtils, CodeMirror)
 		{
@@ -1286,8 +1287,79 @@ define([
 				
 				bindQuickReferenceEvents();
 				setupQuickReferenceSearch();
-				
+				// Update counters (functions + modules)
+				updateQuickReferenceCounters(moduleIds, snippets);
+
 				console.log('[QuickRef] Built with ' + moduleIds.length + ' categories and ' + snippets.length + ' snippets');
+		}
+
+		// =====================================================================
+		// QUICK REFERENCE COUNTERS
+		// =====================================================================
+		// Updates the two badges in the Quick Reference header:
+		//   - #ref-function-count : total valid Stellarium functions
+		//   - #ref-module-count   : total Stellarium modules
+		//
+		// Sources:
+		//   - moduleIds      : array of module IDs (from getCategorizedReference)
+		//   - scriptReference.getAutocompleteItems() : flat list of all functions
+		//
+		// Why compute functions from autocomplete items and not from
+		// categorizedData? Because categorizedData is grouped by module, and
+		// some modules may have zero items (we skip them in buildQuickReference).
+		// autocomplete items are the canonical flat list.
+		// ---------------------------------------------------------------------
+		function updateQuickReferenceCounters(moduleIds, snippets) {
+				var $fnBadge  = $('#ref-function-count-badge');
+				var $modBadge = $('#ref-module-count-badge');
+				var $fnCount  = $('#ref-function-count');
+				var $modCount = $('#ref-module-count');
+
+				if (!$fnCount.length && !$modCount.length) {
+						return; // counters not present in this build of the UI
+				}
+
+				// --- Functions count ---
+				var functionCount = 0;
+				try {
+						if (scriptReference && scriptReference.isLoaded() &&
+								typeof scriptReference.getAutocompleteItems === 'function') {
+								var items = scriptReference.getAutocompleteItems();
+								functionCount = (items && items.length) ? items.length : 0;
+						}
+				} catch (e) {
+						console.warn('[QuickRef] Could not read autocomplete items for counter:', e);
+				}
+
+				// --- Modules count ---
+				var moduleCount = (moduleIds && moduleIds.length) ? moduleIds.length : 0;
+
+				// --- Update DOM ---
+				if ($fnCount.length) {
+						$fnCount.text(functionCount);
+						$fnBadge.toggleClass('empty', functionCount === 0);
+				}
+				if ($modCount.length) {
+						$modCount.text(moduleCount);
+						$modBadge.toggleClass('empty', moduleCount === 0);
+				}
+
+				// --- Optional: update tooltips with more detail ---
+				if ($fnBadge.length) {
+						$fnBadge.attr('title',
+								tr('Total valid Stellarium functions') +
+								' (' + functionCount + ')');
+				}
+				if ($modBadge.length) {
+						$modBadge.attr('title',
+								tr('Total Stellarium modules') +
+								' (' + moduleCount + ')');
+				}
+
+				console.log('[QuickRef] Counters updated: ' +
+						functionCount + ' functions, ' +
+						moduleCount + ' modules, ' +
+						(snippets ? snippets.length : 0) + ' snippets');
 		}
 
 		/**
@@ -1771,6 +1843,13 @@ define([
                     { keys: ["Ctrl", "Shift", "Z"], desc: "Redo (alternative)" }
                 ]
             },
+						{
+								name: "View",
+								shortcuts: [
+										{ keys: ["F11"], desc: "Toggle fullscreen" },
+										{ keys: ["Esc"], desc: "Exit fullscreen (when active)" }
+								]
+						},
             {
                 name: "Line Operations",
                 shortcuts: [
@@ -2812,7 +2891,16 @@ define([
 				// STEP 4: Create CodeMirror instance
 				// =====================================================================
 				console.log('[CodeMirror] Creating CodeMirror instance...');
-				
+
+				// Default rulers for the script editor. Shared between fromTextArea
+				// initialization and the Ruler toggle button in the action panel.
+				var DEFAULT_RULERS = [
+												{ column: 20, color: '#5D5F62', lineStyle: 'dashed' },
+												{ column: 40, color: '#5D5F62', lineStyle: 'dashed' },
+												{ column: 60, color: '#5D5F62', lineStyle: 'dashed' },
+												{ column: 80, color: '#5D5F62', lineStyle: 'dashed' }
+										];
+										
 				codeMirrorInstance = CodeMirror.fromTextArea(ta, {
 						mode: 'stellarium',
 						//mode: 'javascript',
@@ -2824,7 +2912,7 @@ define([
 						autofocus: false,
 						spellcheck: false,
 						styleActiveLine: true,
-						
+						rulers: DEFAULT_RULERS,						
 						// Code Folding Settings
 						foldGutter: true,
 						gutters: ["CodeMirror-linenumbers", "CodeMirror-foldgutter"],
@@ -2899,7 +2987,15 @@ define([
 										}
 								},
 								'Tab': function(cm) { cm.replaceSelection('    ', 'end'); },
-								'Ctrl-/': function(cm) { cm.execCommand('toggleComment'); }
+								'Ctrl-/': function(cm) { cm.execCommand('toggleComment'); },
+								'F11': function(cm) {	cm.setOption('fullScreen', !cm.getOption('fullScreen')); },
+								'Esc': function(cm) {
+										if (cm.getOption('fullScreen')) {
+												cm.setOption('fullScreen', false);
+										} else {
+												return CodeMirror.Pass;
+										}
+								}
 						},
 						
 						hintOptions: {
@@ -2908,6 +3004,295 @@ define([
 								alignWithWord: false
 						}
 				});
+
+		// =====================================================================
+		// ACTION PANEL CREATOR
+		// =====================================================================
+		// Builds the icon-only action panel placed ABOVE the status panel.
+		// Returns the panel DOM node so the caller can add it with addPanel().
+		//
+		// Layout (left to right):
+		//   [Fold All] [Unfold All]  │  [Undo] [Redo]  │  [Find] [Replace]  │
+		//   [Indent] [Outdent]  │  [Comment] [Format]  │  [Ruler] [Fullscreen]  │
+		//   (spacer)  [Hide Status]
+		//
+		// Each button:
+		//   - Uses a jQuery UI icon (no text).
+		//   - Has a title tooltip (translated).
+		//   - Stops propagation to avoid CodeMirror swallowing the click.
+		//
+		// Dependencies (must be loaded via AMD before this runs):
+		//   - cm-addon-foldcode, cm-addon-foldgutter (for foldAll/unfoldAll)
+		//   - cm-addon-comment (for toggleComment)
+		//   - cm-addon-search, cm-addon-dialog (for find/replace)
+		//   - cm-addon-rulers (for rulers)
+		//
+		// @param {CodeMirror} cm - The CodeMirror editor instance.
+		// @param {Object} refs  - Optional references:
+		//                         { statusPanelNode, statusPanel }
+		//                         Used by the "Hide Status" button.
+		// @returns {HTMLElement} The action panel DOM node.
+		// ---------------------------------------------------------------------
+		function createActionPanel(cm, refs) {
+				refs = refs || {};
+
+				// ----------------------------------------------------------------
+				// Helper: create a single icon button
+				// ----------------------------------------------------------------
+				function makeActionButton(iconClass, title, onClick) {
+						var btn = document.createElement('button');
+						btn.type = 'button';
+						btn.className = 'cm-action-btn pattern-btn';
+						btn.title = title;
+						var icon = document.createElement('span');
+						icon.className = 'ui-icon ' + iconClass;
+						btn.appendChild(icon);
+						btn.addEventListener('click', function(e) {
+								e.preventDefault();
+								e.stopPropagation();
+								try {
+										onClick();
+								} catch (err) {
+										console.error('[ActionPanel] Button error:', title, err);
+								}
+						});
+						return btn;
+				}
+
+				// ----------------------------------------------------------------
+				// Helper: create a vertical separator
+				// ----------------------------------------------------------------
+				function makeSeparator() {
+						var sep = document.createElement('div');
+						sep.className = 'cm-action-separator';
+						return sep;
+				}
+
+				// ----------------------------------------------------------------
+				// Build the panel
+				// ----------------------------------------------------------------
+				var panel = document.createElement('div');
+				panel.className = 'cm-action-panel';
+
+				// ================================================================
+				// GROUP 1: Folding
+				// ================================================================
+				panel.appendChild(makeActionButton(
+						'ui-icon-minus',
+						tr('Fold All (alternative to Ctrl+Shift+Q)'),
+						function() { CodeMirror.commands.foldAll(cm); }
+				));
+
+				panel.appendChild(makeActionButton(
+						'ui-icon-plus',
+						tr('Unfold All (Ctrl+Alt+Q)'),
+						function() { CodeMirror.commands.unfoldAll(cm); }
+				));
+
+				panel.appendChild(makeSeparator());
+
+				// ================================================================
+				// GROUP 2: Undo / Redo
+				// ================================================================
+				panel.appendChild(makeActionButton(
+						'ui-icon-arrowreturnthick-1-w',
+						tr('Undo (Ctrl+Z)'),
+						function() { cm.undo(); }
+				));
+
+				panel.appendChild(makeActionButton(
+						'ui-icon-arrowreturnthick-1-e',
+						tr('Redo (Ctrl+Y)'),
+						function() { cm.redo(); }
+				));
+
+				panel.appendChild(makeSeparator());
+
+				// ================================================================
+				// GROUP 3: Find / Replace
+				// ================================================================
+				panel.appendChild(makeActionButton(
+						'ui-icon-search',
+						tr('Find (Ctrl+F)'),
+						function() { cm.execCommand('find'); }
+				));
+
+				panel.appendChild(makeActionButton(
+						'ui-icon-transfer-e-w',
+						tr('Replace (Ctrl+H)'),
+						function() { cm.execCommand('replace'); }
+				));
+
+				panel.appendChild(makeSeparator());
+
+				// ================================================================
+				// GROUP 4: Indent / Outdent
+				// ================================================================
+				panel.appendChild(makeActionButton(
+						'ui-icon-arrowthick-1-e',
+						tr('Indent (Tab)'),
+						function() { cm.execCommand('indentMore'); }
+				));
+
+				panel.appendChild(makeActionButton(
+						'ui-icon-arrowthick-1-w',
+						tr('Outdent (Shift+Tab)'),
+						function() { cm.execCommand('indentLess'); }
+				));
+
+				panel.appendChild(makeSeparator());
+
+				// ================================================================
+				// GROUP 5: Comment / Format
+				// ================================================================
+				panel.appendChild(makeActionButton(
+						'ui-icon-comment',
+						tr('Toggle Comment (Ctrl+/)'),
+						function() { cm.execCommand('toggleComment'); }
+				));
+
+				panel.appendChild(makeSeparator());
+
+				// ================================================================
+				// GROUP 6: View (Ruler / Fullscreen)
+				// ================================================================
+				// Ruler toggle: uses the same DEFAULT_RULERS array defined in
+				// initCodeMirror. We reference it via the shared global to avoid
+				// duplicating the array.
+				var rulerEnabled = !!(cm.getOption('rulers') && cm.getOption('rulers').length);
+				var rulerButton = makeActionButton(
+						'ui-icon-grip-dotted-vertical',
+						tr('Toggle Ruler'),
+						function() {
+								rulerEnabled = !rulerEnabled;
+								cm.setOption('rulers', rulerEnabled ? DEFAULT_RULERS : []);
+								rulerButton.classList.toggle('active', rulerEnabled);
+						}
+				);
+				rulerButton.classList.toggle('active', rulerEnabled);
+				panel.appendChild(rulerButton);
+
+				var fsButton = makeActionButton(
+						'ui-icon-arrow-4-diag',
+						tr('Toggle Fullscreen (F11)'),
+						function() {
+								cm.setOption('fullScreen', !cm.getOption('fullScreen'));
+						}
+				);
+				// Sync with the current fullscreen state
+				fsButton.classList.toggle('active', !!cm.getOption('fullScreen'));
+				panel.appendChild(fsButton);
+
+				// Keep fsButton in sync when fullScreen changes (F11, Esc, toolbar)
+				cm.on('optionChange', function(cmInstance, option) {
+						if (option === 'fullScreen') {
+								var isFullscreen = !!cmInstance.getOption('fullScreen');
+								fsButton.classList.toggle('active', isFullscreen);
+								// Also update the toolbar button if it exists
+								var $toolbarBtn = $('#btn-editor-fullscreen');
+								if ($toolbarBtn.length) {
+										$toolbarBtn.toggleClass('active', isFullscreen);
+										$toolbarBtn.attr('title', isFullscreen
+												? tr('Exit fullscreen (F11)')
+												: tr('Toggle fullscreen (F11)'));
+								}
+						}
+				});
+
+				// ================================================================
+				// SPACER (pushes the next button to the far right)
+				// ================================================================
+				var spacer = document.createElement('div');
+				spacer.className = 'cm-action-spacer';
+				panel.appendChild(spacer);
+
+				// ================================================================
+				// GROUP 7: Hide Status Panel
+				// ================================================================
+				if (refs.statusPanelNode) {
+						var statusHidden = false;
+						var hideStatusButton = makeActionButton(
+								'ui-icon-triangle-1-n',
+								tr('Hide Status Panel'),
+								function() {
+						// Inside the onClick handler, after toggling statusHidden:
+								var iconSpan = hideStatusButton.querySelector('.ui-icon');
+								iconSpan.className = 'ui-icon ' + (statusHidden ? 'ui-icon-triangle-1-n' : 'ui-icon-triangle-1-s');
+										statusHidden = !statusHidden;
+										refs.statusPanelNode.style.display = statusHidden ? 'none' : '';
+										if (refs.statusPanel && typeof refs.statusPanel.changed === 'function') {
+												refs.statusPanel.changed();
+										}
+										hideStatusButton.classList.toggle('active', statusHidden);
+										hideStatusButton.title = statusHidden
+												? tr('Show Status Panel')
+												: tr('Hide Status Panel');
+								}
+						);
+						panel.appendChild(hideStatusButton);
+				}
+
+				return panel;
+		}
+
+				// =====================================================================
+				// STEP 5: STATUS PANEL (Ln, Col, Length, Lines) - Correct DOM Node Approach
+				// =====================================================================
+				// The panel addon requires a DOM node as the first argument,
+				// not an HTML string. We create the node with document.createElement.
+				// ---------------------------------------------------------------------
+				var statusPanelNode = document.createElement('div');
+				statusPanelNode.className = 'cm-status-panel';
+				statusPanelNode.innerHTML =
+						'<span id="cm-status-ln">Ln 1</span>' +
+						'<span id="cm-status-col">Col 1</span>' +
+						'<span id="cm-status-length">Length 0</span>' +
+						'<span id="cm-status-lines">Lines 0</span>';
+
+				var statusPanel = codeMirrorInstance.addPanel(statusPanelNode, {
+						position: 'top' // or 'bottom', 'after-top', 'before-bottom'
+				});
+
+				function updateStatusPanel(cm) {
+						var cursor = cm.getCursor();
+						var totalLines = cm.lineCount();
+						var totalLength = cm.getValue().length;
+
+						// Cache the DOM references to avoid repeated queries
+						var lnEl = statusPanelNode.querySelector('#cm-status-ln');
+						var colEl = statusPanelNode.querySelector('#cm-status-col');
+						var lenEl = statusPanelNode.querySelector('#cm-status-length');
+						var linesEl = statusPanelNode.querySelector('#cm-status-lines');
+
+						if (lnEl) lnEl.textContent = 'Ln ' + (cursor.line + 1);
+						if (colEl) colEl.textContent = 'Col ' + (cursor.ch + 1);
+						if (lenEl) lenEl.textContent = 'Length ' + totalLength;
+						if (linesEl) linesEl.textContent = 'Lines ' + totalLines;
+				}
+
+				// Update on cursor move and on any change
+				codeMirrorInstance.on('cursorActivity', function(cm) {
+						updateStatusPanel(cm);
+				});
+				codeMirrorInstance.on('change', function(cm) {
+						updateStatusPanel(cm);
+				});
+
+				// Initial update
+				updateStatusPanel(codeMirrorInstance);
+
+				// =====================================================================
+				// ACTION PANEL (above the status panel)
+				// =====================================================================
+				// Built by createActionPanel(); added with position:'top' AFTER
+				// statusPanel, so it appears ABOVE it (CodeMirror puts each new 'top'
+				// panel above the previous ones).
+				// ---------------------------------------------------------------------
+				var actionPanelNode = createActionPanel(codeMirrorInstance, {
+						statusPanelNode: statusPanelNode,
+						statusPanel: statusPanel
+				}, DEFAULT_RULERS);
+				codeMirrorInstance.addPanel(actionPanelNode, { position: 'top' });
 
 				// =====================================================================
 				// STEP 6: SMART BRACKET COMPLETION
@@ -2990,7 +3375,6 @@ define([
 				
 				codeMirrorInstance.on('cursorActivity', function(cm) {
 						clearBracketMarks();
-						
 						var cursor = cm.getCursor();
 						var lineText = cm.getLine(cursor.line);
 						if (!lineText) return;
@@ -4014,6 +4398,12 @@ define([
 				$('#btn-editor-replace').off('click').on('click', function(e) {
 						e.preventDefault();
 						if (codeMirrorInstance) codeMirrorInstance.execCommand('replace');
+				});
+
+				$('#btn-editor-fullscreen').off('click').on('click', function(e) {
+						e.preventDefault();
+						if (codeMirrorInstance) {	codeMirrorInstance.setOption('fullScreen', !codeMirrorInstance.getOption('fullScreen'));
+						}
 				});
 				
 				// ================================================================

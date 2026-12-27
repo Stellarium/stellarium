@@ -91,6 +91,7 @@
 	<link rel="stylesheet" href="/js/scripteditor/codemirror/addon/fold/foldgutter.css">
 	<link rel="stylesheet" href="/js/scripteditor/codemirror/addon/hint/show-hint.css">
 	<link rel="stylesheet" href="/js/scripteditor/codemirror/addon/dialog/dialog.css">
+	<link rel="stylesheet" href="/js/scripteditor/codemirror/addon/display/fullscreen.css">
 
   <!-- Stellarium uses require.js to provide a controlled module environment -->
   <script data-main="js/main" src="js/require.js" type="text/javascript"></script>
@@ -1525,6 +1526,9 @@
 																<button id="btn-show-all-shortcuts" class="pattern-btn" title="<?= tr("Show all keyboard shortcuts")?>">
 																		<span class="ui-icon ui-icon-help"></span>
 																</button>
+																<button id="btn-editor-fullscreen" class="pattern-btn" title="<?= tr("Toggle fullscreen (F11)")?>">
+																		<span class="ui-icon ui-icon-arrow-4-diag"></span> <?= tr("Fullscreen")?>
+																</button>
 														</div>
 														
 														<!-- ============================================================ -->
@@ -1733,9 +1737,20 @@
 										<aside id="script-editor-sidebar" class="script-editor-sidebar">											
 												<!-- Quick Reference -->
 												<div class="sidebar-section">
-														<header>
-																<h3><?= tr("Quick Reference")?></h3>
-														</header>
+													<header>
+															<h3><?= tr("Quick Reference")?></h3>
+													</header>
+														<!-- Counters: populated by buildQuickReference() once scriptReference loads -->
+														<div class="ref-counter-group" id="ref-counters">
+																<div class="ref-counter-badge" id="ref-function-count-badge" title="<?= tr('Total valid Stellarium functions')?>">
+																		<span class="ref-counter-number" id="ref-function-count">0</span>
+																		<span class="ref-counter-label"><?= tr("functions")?></span>
+																</div>
+																<div class="ref-counter-badge" id="ref-module-count-badge" title="<?= tr('Total Stellarium modules')?>">
+																		<span class="ref-counter-number" id="ref-module-count">0</span>
+																		<span class="ref-counter-label"><?= tr("modules")?></span>
+																</div>
+														</div>
 														<input type="text" id="quick-reference-search" class="script-filter-input" placeholder="<?= tr("Search functions...")?>">
 														<div id="quick-reference" class="quick-reference">
 																<div class="ref-category">

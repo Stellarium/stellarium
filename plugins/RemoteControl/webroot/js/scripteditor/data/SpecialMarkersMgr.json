@@ -1,495 +1,458 @@
 [
     {
         "name": "setFlagFOVCenterMarker",
-        "category": "Special Markers - FOV Center",
-        "signature": "void setFlagFOVCenterMarker(bool displayed)",
-        "description": "Shows or hides the Field of View center marker (crosshair) at the center of the screen. Useful for precise pointing and astrophotography framing.",
+        "category": "Special Markers - FOV Center Marker",
+        "signature": "setFlagFOVCenterMarker(bool displayed)",
+        "description": "Shows or hides the FOV center marker (a small circle with a crosshair at the center of the screen).\n\nDefault: false. Saved to settings.",
         "parameters": [
-            {
-                "name": "displayed",
-                "type": "bool",
-                "description": "`true` to show the FOV center marker, `false` to hide it.",
-                "required": true
-            }
+            {"name": "displayed", "type": "bool", "description": "true to show the FOV center marker, false to hide", "required": true}
         ],
         "returnType": "void",
-        "returnDescription": "None.",
         "type": "slot",
-        "alternative": "Use `core.getStelProperty('SpecialMarkersMgr.fovCenterMarkerDisplayed')` to read the current state.",
+        "alternative": "core.setStelProperty('SpecialMarkersMgr.fovCenterMarkerDisplayed', true)",
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.19.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "minVersion": "0.20.0",
+            "notes": "Default: false. Saved to settings via immediateSave. If displayed already equals current state, nothing happens. Also available as the property SpecialMarkersMgr.fovCenterMarkerDisplayed."
         },
-        "example": "// Show center marker for precise centering\nSpecialMarkersMgr.setFlagFOVCenterMarker(true);\n\n// Hide center marker\nSpecialMarkersMgr.setFlagFOVCenterMarker(false);\n\n// Read current state (alternative method)\nvar visible = core.getStelProperty('SpecialMarkersMgr.fovCenterMarkerDisplayed');"
+        "example": "// Show the FOV center marker\nSpecialMarkersMgr.setFlagFOVCenterMarker(true);\n\n// Read back\nvar visible = SpecialMarkersMgr.getFlagFOVCenterMarker();\ncore.debug('FOV center marker: ' + visible);\n\n// Hide it\nSpecialMarkersMgr.setFlagFOVCenterMarker(false);"
     },
     {
         "name": "getFlagFOVCenterMarker",
-        "category": "Special Markers - FOV Center",
-        "signature": "bool getFlagFOVCenterMarker()",
-        "description": "Returns whether the Field of View center marker (crosshair) is displayed at the center of the screen.",
+        "category": "Special Markers - FOV Center Marker",
+        "signature": "getFlagFOVCenterMarker()",
+        "description": "Returns whether the FOV center marker is currently shown.",
         "parameters": [],
         "returnType": "bool",
-        "returnDescription": "`true` if the FOV center marker is visible.",
+        "returnDescription": "true if the FOV center marker is visible, false otherwise.",
         "type": "slot",
+        "readOnly": true,
+        "alternative": "core.getStelProperty('SpecialMarkersMgr.fovCenterMarkerDisplayed')",
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.19.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "minVersion": "0.20.0",
+            "notes": "const method (readOnly). Default: false."
         },
-        "example": "if (SpecialMarkersMgr.getFlagFOVCenterMarker()) {\n    core.debug(\"FOV center crosshair is visible\");\n}"
-    },
-    {
-        "name": "setColorFOVCenterMarker",
-        "category": "Special Markers - FOV Center",
-        "signature": "void setColorFOVCenterMarker(Vec3f color)",
-        "description": "Sets the color of the Field of View center marker (crosshair).",
-        "parameters": [
-            {
-                "name": "color",
-                "type": "Vec3f",
-                "description": "RGB color vector with values between 0.0 and 1.0.",
-                "required": true
-            }
-        ],
-        "returnType": "void",
-        "returnDescription": "None.",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.19.0",
-            "notes": "This is a `public slot` and is safe to use."
-        },
-        "example": "// Set FOV center marker to red\nvar red = core.vec3f(1.0, 0.0, 0.0);\nSpecialMarkersMgr.setColorFOVCenterMarker(red);\n\n// Set to cyan\nvar cyan = core.vec3f(0.0, 0.8, 0.9);\nSpecialMarkersMgr.setColorFOVCenterMarker(cyan);"
+        "example": "if (SpecialMarkersMgr.getFlagFOVCenterMarker()) {\n    core.debug('FOV center marker is visible');\n} else {\n    core.debug('FOV center marker is hidden');\n}"
     },
     {
         "name": "getColorFOVCenterMarker",
-        "category": "Special Markers - FOV Center",
-        "signature": "Vec3f getColorFOVCenterMarker()",
-        "description": "Returns the current color of the Field of View center marker.",
+        "category": "Special Markers - FOV Center Marker",
+        "signature": "getColorFOVCenterMarker()",
+        "description": "Returns the current color of the FOV center marker as a color object. Wrap the result in new Color(...) before reading its components.\n\nDefault: from color/default_color (0.5, 0.5, 0.7).",
         "parameters": [],
         "returnType": "Vec3f",
-        "returnDescription": "RGB color vector.",
+        "returnDescription": "RGB color as a color object. Wrap in new Color(...) to read components.",
         "type": "slot",
+        "readOnly": true,
+        "alternative": "core.getStelProperty('SpecialMarkersMgr.fovCenterMarkerColor')",
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.19.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "minVersion": "0.20.0",
+            "notes": "const method (readOnly). Default: from 'color/default_color' (0.5,0.5,0.7). Wrap the result in new Color(...) before reading components on Qt6."
         },
-        "example": "var color = SpecialMarkersMgr.getColorFOVCenterMarker();\ncore.debug(\"FOV center color: RGB(\" + color[0] + \", \" + color[1] + \", \" + color[2] + \")\");"
+        "example": "// Correct: wrap the returned color in a Color object\nvar color = new Color(SpecialMarkersMgr.getColorFOVCenterMarker());\ncore.debug('FOV center marker color: ' + color.toRGBString());\ncore.debug('Hex: ' + color.toHex());\n\nvar r = color.getR();\nvar g = color.getG();\nvar b = color.getB();\ncore.debug('R=' + r + ' G=' + g + ' B=' + b);"
+    },
+    {
+        "name": "setColorFOVCenterMarker",
+        "category": "Special Markers - FOV Center Marker",
+        "signature": "setColorFOVCenterMarker(Vec3f newColor)",
+        "description": "Sets the color of the FOV center marker.\n\nPass a color created with core.vec3f(r, g, b) or new Color(r, g, b).toVec3f().\n\nDefault: from color/default_color (0.5, 0.5, 0.7).",
+        "parameters": [
+            {"name": "newColor", "type": "Vec3f", "description": "RGB color created with core.vec3f(r, g, b) or new Color(r, g, b).toVec3f(), where r,g,b range 0.0-1.0.", "required": true}
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "alternative": "core.setStelProperty('SpecialMarkersMgr.fovCenterMarkerColor', core.vec3f(1.0, 0.0, 0.0))",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "Default: from 'color/default_color' (0.5,0.5,0.7). If newColor equals current color, nothing happens. Also available as the property SpecialMarkersMgr.fovCenterMarkerColor."
+        },
+        "example": "// Method 1: simple color with core.vec3f\nSpecialMarkersMgr.setColorFOVCenterMarker(core.vec3f(1.0, 0.0, 0.0));\ncore.debug('FOV center marker color set to red');\n\n// Method 2: Color object (recommended when computing/modifying)\nvar c = new Color(1.0, 0.0, 0.0);\nSpecialMarkersMgr.setColorFOVCenterMarker(c.toVec3f());\n\n// Read back the current color\nvar current = new Color(SpecialMarkersMgr.getColorFOVCenterMarker());\ncore.debug('Current color: ' + current.toRGBString());"
     },
     {
         "name": "setFlagFOVCircularMarker",
-        "category": "Special Markers - Circular FOV",
-        "signature": "void setFlagFOVCircularMarker(bool displayed)",
-        "description": "Shows or hides the circular Field of View marker. Useful for visualizing eyepiece fields, camera fields, or telescope FOVs.",
+        "category": "Special Markers - FOV Circular Marker",
+        "signature": "setFlagFOVCircularMarker(bool displayed)",
+        "description": "Shows or hides the circular FOV marker (a circle around the center of the screen representing the field of view).\n\nDefault: false. Saved to settings.",
         "parameters": [
-            {
-                "name": "displayed",
-                "type": "bool",
-                "description": "`true` to show the circular FOV marker, `false` to hide it.",
-                "required": true
-            }
+            {"name": "displayed", "type": "bool", "description": "true to show the circular FOV marker, false to hide", "required": true}
         ],
         "returnType": "void",
-        "returnDescription": "None.",
         "type": "slot",
+        "alternative": "core.setStelProperty('SpecialMarkersMgr.fovCircularMarkerDisplayed', true)",
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.19.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "minVersion": "0.20.0",
+            "notes": "Default: false. Saved to settings via immediateSave. If displayed already equals current state, nothing happens. Also available as the property SpecialMarkersMgr.fovCircularMarkerDisplayed."
         },
-        "example": "// Show circular FOV marker for eyepiece simulation\nSpecialMarkersMgr.setFlagFOVCircularMarker(true);\nSpecialMarkersMgr.setFOVCircularMarkerSize(1.0);\n\n// Hide circular marker\nSpecialMarkersMgr.setFlagFOVCircularMarker(false);"
+        "example": "// Show the circular FOV marker\nSpecialMarkersMgr.setFlagFOVCircularMarker(true);\n\n// Read back\nvar visible = SpecialMarkersMgr.getFlagFOVCircularMarker();\ncore.debug('Circular FOV marker: ' + visible);\n\n// Hide it\nSpecialMarkersMgr.setFlagFOVCircularMarker(false);"
     },
     {
         "name": "getFlagFOVCircularMarker",
-        "category": "Special Markers - Circular FOV",
-        "signature": "bool getFlagFOVCircularMarker()",
-        "description": "Returns whether the circular Field of View marker is displayed. This shows a circle representing a specific angular size on the sky.",
+        "category": "Special Markers - FOV Circular Marker",
+        "signature": "getFlagFOVCircularMarker()",
+        "description": "Returns whether the circular FOV marker is currently shown.",
         "parameters": [],
         "returnType": "bool",
-        "returnDescription": "`true` if the circular FOV marker is visible.",
+        "returnDescription": "true if the circular FOV marker is visible, false otherwise.",
         "type": "slot",
+        "readOnly": true,
+        "alternative": "core.getStelProperty('SpecialMarkersMgr.fovCircularMarkerDisplayed')",
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.19.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "minVersion": "0.20.0",
+            "notes": "const method (readOnly). Default: false."
         },
-        "example": "if (SpecialMarkersMgr.getFlagFOVCircularMarker()) {\n    core.debug(\"Circular FOV marker is visible\");\n}"
+        "example": "if (SpecialMarkersMgr.getFlagFOVCircularMarker()) {\n    core.debug('Circular FOV marker is visible');\n} else {\n    core.debug('Circular FOV marker is hidden');\n}"
     },
     {
         "name": "setFOVCircularMarkerSize",
-        "category": "Special Markers - Circular FOV",
-        "signature": "void setFOVCircularMarkerSize(double size)",
-        "description": "Sets the angular size of the circular Field of View marker in degrees.",
+        "category": "Special Markers - FOV Circular Marker",
+        "signature": "setFOVCircularMarkerSize(double size)",
+        "description": "Sets the size of the circular FOV marker in degrees (angular diameter).\n\nDefault: 1.0°.",
         "parameters": [
-            {
-                "name": "size",
-                "type": "double",
-                "description": "Angular size in degrees (e.g., 0.5°, 1.0°, 2.0°).",
-                "required": true
-            }
+            {"name": "size", "type": "double", "description": "Angular size (diameter) of the circular FOV marker in degrees (default: 1.0)", "required": true}
         ],
         "returnType": "void",
-        "returnDescription": "None.",
         "type": "slot",
+        "alternative": "core.setStelProperty('SpecialMarkersMgr.fovCircularMarkerSize', 5.0)",
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.19.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "minVersion": "0.20.0",
+            "notes": "Default: 1.0°. Saved to settings via immediateSave. Also available as the property SpecialMarkersMgr.fovCircularMarkerSize."
         },
-        "example": "// Set circular marker to 1 degree (typical eyepiece)\nSpecialMarkersMgr.setFOVCircularMarkerSize(1.0);\n\n// Set to 30 arcminutes for a finder scope\nSpecialMarkersMgr.setFOVCircularMarkerSize(0.5);\n\n// Enable the marker\nSpecialMarkersMgr.setFlagFOVCircularMarker(true);"
+        "example": "// Set circular marker size to 5 degrees\nSpecialMarkersMgr.setFOVCircularMarkerSize(5.0);\n\n// Read back\nvar size = SpecialMarkersMgr.getFOVCircularMarkerSize();\ncore.debug('Circular marker size: ' + size + '°');\n\n// Reset to default\nSpecialMarkersMgr.setFOVCircularMarkerSize(1.0);"
     },
     {
         "name": "getFOVCircularMarkerSize",
-        "category": "Special Markers - Circular FOV",
-        "signature": "double getFOVCircularMarkerSize()",
-        "description": "Returns the angular size of the circular Field of View marker in degrees.",
+        "category": "Special Markers - FOV Circular Marker",
+        "signature": "getFOVCircularMarkerSize()",
+        "description": "Returns the current size of the circular FOV marker in degrees (angular diameter).",
         "parameters": [],
         "returnType": "double",
-        "returnDescription": "Circular marker size in degrees.",
+        "returnDescription": "Angular size (diameter) in degrees (default: 1.0).",
         "type": "slot",
+        "readOnly": true,
+        "alternative": "core.getStelProperty('SpecialMarkersMgr.fovCircularMarkerSize')",
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.19.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "minVersion": "0.20.0",
+            "notes": "const method (readOnly). Default: 1.0°."
         },
-        "example": "var size = SpecialMarkersMgr.getFOVCircularMarkerSize();\ncore.debug(\"Circular FOV marker size: \" + size + \"°\");"
-    },
-    {
-        "name": "setColorFOVCircularMarker",
-        "category": "Special Markers - Circular FOV",
-        "signature": "void setColorFOVCircularMarker(Vec3f color)",
-        "description": "Sets the color of the circular Field of View marker.",
-        "parameters": [
-            {
-                "name": "color",
-                "type": "Vec3f",
-                "description": "RGB color vector.",
-                "required": true
-            }
-        ],
-        "returnType": "void",
-        "returnDescription": "None.",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.19.0",
-            "notes": "This is a `public slot` and is safe to use."
-        },
-        "example": "// Set circular FOV marker to green\nvar green = core.vec3f(0.2, 0.8, 0.2);\nSpecialMarkersMgr.setColorFOVCircularMarker(green);"
+        "example": "var size = SpecialMarkersMgr.getFOVCircularMarkerSize();\ncore.debug('Circular marker size: ' + size + '°');"
     },
     {
         "name": "getColorFOVCircularMarker",
-        "category": "Special Markers - Circular FOV",
-        "signature": "Vec3f getColorFOVCircularMarker()",
-        "description": "Returns the current color of the circular Field of View marker.",
+        "category": "Special Markers - FOV Circular Marker",
+        "signature": "getColorFOVCircularMarker()",
+        "description": "Returns the current color of the circular FOV marker as a color object. Wrap the result in new Color(...) before reading its components.\n\nDefault: from color/default_color (0.5, 0.5, 0.7).",
         "parameters": [],
         "returnType": "Vec3f",
-        "returnDescription": "RGB color vector.",
+        "returnDescription": "RGB color as a color object. Wrap in new Color(...) to read components.",
         "type": "slot",
+        "readOnly": true,
+        "alternative": "core.getStelProperty('SpecialMarkersMgr.fovCircularMarkerColor')",
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.19.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "minVersion": "0.20.0",
+            "notes": "const method (readOnly). Default: from 'color/default_color' (0.5,0.5,0.7). Wrap the result in new Color(...) before reading components on Qt6."
         },
-        "example": "var color = SpecialMarkersMgr.getColorFOVCircularMarker();\ncore.debug(\"Circular FOV color: RGB(\" + color[0] + \", \" + color[1] + \", \" + color[2] + \")\");"
+        "example": "// Correct: wrap the returned color in a Color object\nvar color = new Color(SpecialMarkersMgr.getColorFOVCircularMarker());\ncore.debug('Circular FOV marker color: ' + color.toRGBString());\ncore.debug('Hex: ' + color.toHex());\n\nvar r = color.getR();\nvar g = color.getG();\nvar b = color.getB();\ncore.debug('R=' + r + ' G=' + g + ' B=' + b);"
+    },
+    {
+        "name": "setColorFOVCircularMarker",
+        "category": "Special Markers - FOV Circular Marker",
+        "signature": "setColorFOVCircularMarker(Vec3f newColor)",
+        "description": "Sets the color of the circular FOV marker.\n\nPass a color created with core.vec3f(r, g, b) or new Color(r, g, b).toVec3f().\n\nDefault: from color/default_color (0.5, 0.5, 0.7).",
+        "parameters": [
+            {"name": "newColor", "type": "Vec3f", "description": "RGB color created with core.vec3f(r, g, b) or new Color(r, g, b).toVec3f(), where r,g,b range 0.0-1.0.", "required": true}
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "alternative": "core.setStelProperty('SpecialMarkersMgr.fovCircularMarkerColor', core.vec3f(1.0, 0.0, 0.0))",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "Default: from 'color/default_color' (0.5,0.5,0.7). If newColor equals current color, nothing happens. Also available as the property SpecialMarkersMgr.fovCircularMarkerColor."
+        },
+        "example": "// Method 1: simple color with core.vec3f\nSpecialMarkersMgr.setColorFOVCircularMarker(core.vec3f(1.0, 0.0, 0.0));\ncore.debug('Circular FOV marker color set to red');\n\n// Method 2: Color object (recommended when computing/modifying)\nvar c = new Color(1.0, 0.0, 0.0);\nSpecialMarkersMgr.setColorFOVCircularMarker(c.toVec3f());\n\n// Read back the current color\nvar current = new Color(SpecialMarkersMgr.getColorFOVCircularMarker());\ncore.debug('Current color: ' + current.toRGBString());"
     },
     {
         "name": "setFlagFOVRectangularMarker",
-        "category": "Special Markers - Rectangular FOV",
-        "signature": "void setFlagFOVRectangularMarker(bool displayed)",
-        "description": "Shows or hides the rectangular Field of View marker. Useful for camera framing, sensor size simulation, or rectangular eyepieces.",
+        "category": "Special Markers - FOV Rectangular Marker",
+        "signature": "setFlagFOVRectangularMarker(bool displayed)",
+        "description": "Shows or hides the rectangular FOV marker (a rectangle representing a camera sensor or CCD frame).\n\nDefault: false. Saved to settings.",
         "parameters": [
-            {
-                "name": "displayed",
-                "type": "bool",
-                "description": "`true` to show the rectangular FOV marker, `false` to hide it.",
-                "required": true
-            }
+            {"name": "displayed", "type": "bool", "description": "true to show the rectangular FOV marker, false to hide", "required": true}
         ],
         "returnType": "void",
-        "returnDescription": "None.",
         "type": "slot",
+        "alternative": "core.setStelProperty('SpecialMarkersMgr.fovRectangularMarkerDisplayed', true)",
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.19.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "minVersion": "0.20.0",
+            "notes": "Default: false. Saved to settings via immediateSave. If displayed already equals current state, nothing happens. Also available as the property SpecialMarkersMgr.fovRectangularMarkerDisplayed."
         },
-        "example": "// Show rectangular FOV marker for camera framing\nSpecialMarkersMgr.setFlagFOVRectangularMarker(true);\nSpecialMarkersMgr.setFOVRectangularMarkerWidth(2.0);\nSpecialMarkersMgr.setFOVRectangularMarkerHeight(1.5);"
+        "example": "// Show the rectangular FOV marker\nSpecialMarkersMgr.setFlagFOVRectangularMarker(true);\n\n// Read back\nvar visible = SpecialMarkersMgr.getFlagFOVRectangularMarker();\ncore.debug('Rectangular FOV marker: ' + visible);\n\n// Hide it\nSpecialMarkersMgr.setFlagFOVRectangularMarker(false);"
     },
     {
         "name": "getFlagFOVRectangularMarker",
-        "category": "Special Markers - Rectangular FOV",
-        "signature": "bool getFlagFOVRectangularMarker()",
-        "description": "Returns whether the rectangular Field of View marker is displayed.",
+        "category": "Special Markers - FOV Rectangular Marker",
+        "signature": "getFlagFOVRectangularMarker()",
+        "description": "Returns whether the rectangular FOV marker is currently shown.",
         "parameters": [],
         "returnType": "bool",
-        "returnDescription": "`true` if the rectangular FOV marker is visible.",
+        "returnDescription": "true if the rectangular FOV marker is visible, false otherwise.",
         "type": "slot",
+        "readOnly": true,
+        "alternative": "core.getStelProperty('SpecialMarkersMgr.fovRectangularMarkerDisplayed')",
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.19.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "minVersion": "0.20.0",
+            "notes": "const method (readOnly). Default: false."
         },
-        "example": "if (SpecialMarkersMgr.getFlagFOVRectangularMarker()) {\n    core.debug(\"Rectangular FOV marker is visible\");\n}"
+        "example": "if (SpecialMarkersMgr.getFlagFOVRectangularMarker()) {\n    core.debug('Rectangular FOV marker is visible');\n} else {\n    core.debug('Rectangular FOV marker is hidden');\n}"
     },
     {
         "name": "setFOVRectangularMarkerWidth",
-        "category": "Special Markers - Rectangular FOV",
-        "signature": "void setFOVRectangularMarkerWidth(double width)",
-        "description": "Sets the width (horizontal angular size) of the rectangular Field of View marker in degrees.",
+        "category": "Special Markers - FOV Rectangular Marker",
+        "signature": "setFOVRectangularMarkerWidth(double size)",
+        "description": "Sets the width of the rectangular FOV marker in degrees (angular width).\n\nDefault: 4.0°.",
         "parameters": [
-            {
-                "name": "width",
-                "type": "double",
-                "description": "Width in degrees (e.g., 2.0 for 2° horizontal).",
-                "required": true
-            }
+            {"name": "size", "type": "double", "description": "Angular width of the rectangular FOV marker in degrees (default: 4.0)", "required": true}
         ],
         "returnType": "void",
-        "returnDescription": "None.",
         "type": "slot",
+        "alternative": "core.setStelProperty('SpecialMarkersMgr.fovRectangularMarkerWidth', 6.0)",
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.19.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "minVersion": "0.20.0",
+            "notes": "Default: 4.0°. Saved to settings via immediateSave. Also available as the property SpecialMarkersMgr.fovRectangularMarkerWidth."
         },
-        "example": "// Set rectangular marker to 2° x 1.5°\nSpecialMarkersMgr.setFOVRectangularMarkerWidth(2.0);\nSpecialMarkersMgr.setFOVRectangularMarkerHeight(1.5);\nSpecialMarkersMgr.setFlagFOVRectangularMarker(true);"
+        "example": "// Set rectangular marker width to 6 degrees\nSpecialMarkersMgr.setFOVRectangularMarkerWidth(6.0);\n\n// Read back\nvar width = SpecialMarkersMgr.getFOVRectangularMarkerWidth();\ncore.debug('Rectangular marker width: ' + width + '°');\n\n// Reset to default\nSpecialMarkersMgr.setFOVRectangularMarkerWidth(4.0);"
     },
     {
         "name": "getFOVRectangularMarkerWidth",
-        "category": "Special Markers - Rectangular FOV",
-        "signature": "double getFOVRectangularMarkerWidth()",
-        "description": "Returns the width (horizontal angular size) of the rectangular Field of View marker in degrees.",
+        "category": "Special Markers - FOV Rectangular Marker",
+        "signature": "getFOVRectangularMarkerWidth()",
+        "description": "Returns the current width of the rectangular FOV marker in degrees (angular width).",
         "parameters": [],
         "returnType": "double",
-        "returnDescription": "Rectangular marker width in degrees.",
+        "returnDescription": "Angular width in degrees (default: 4.0).",
         "type": "slot",
+        "readOnly": true,
+        "alternative": "core.getStelProperty('SpecialMarkersMgr.fovRectangularMarkerWidth')",
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.19.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "minVersion": "0.20.0",
+            "notes": "const method (readOnly). Default: 4.0°."
         },
-        "example": "var width = SpecialMarkersMgr.getFOVRectangularMarkerWidth();\ncore.debug(\"Rectangular FOV width: \" + width + \"°\");"
+        "example": "var width = SpecialMarkersMgr.getFOVRectangularMarkerWidth();\ncore.debug('Rectangular marker width: ' + width + '°');"
     },
     {
         "name": "setFOVRectangularMarkerHeight",
-        "category": "Special Markers - Rectangular FOV",
-        "signature": "void setFOVRectangularMarkerHeight(double height)",
-        "description": "Sets the height (vertical angular size) of the rectangular Field of View marker in degrees.",
+        "category": "Special Markers - FOV Rectangular Marker",
+        "signature": "setFOVRectangularMarkerHeight(double size)",
+        "description": "Sets the height of the rectangular FOV marker in degrees (angular height).\n\nDefault: 3.0°.",
         "parameters": [
-            {
-                "name": "height",
-                "type": "double",
-                "description": "Height in degrees (e.g., 1.5 for 1.5° vertical).",
-                "required": true
-            }
+            {"name": "size", "type": "double", "description": "Angular height of the rectangular FOV marker in degrees (default: 3.0)", "required": true}
         ],
         "returnType": "void",
-        "returnDescription": "None.",
         "type": "slot",
+        "alternative": "core.setStelProperty('SpecialMarkersMgr.fovRectangularMarkerHeight', 4.0)",
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.19.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "minVersion": "0.20.0",
+            "notes": "Default: 3.0°. Saved to settings via immediateSave. Also available as the property SpecialMarkersMgr.fovRectangularMarkerHeight."
         },
-        "example": "SpecialMarkersMgr.setFOVRectangularMarkerHeight(1.5);"
+        "example": "// Set rectangular marker height to 4 degrees\nSpecialMarkersMgr.setFOVRectangularMarkerHeight(4.0);\n\n// Read back\nvar height = SpecialMarkersMgr.getFOVRectangularMarkerHeight();\ncore.debug('Rectangular marker height: ' + height + '°');\n\n// Reset to default\nSpecialMarkersMgr.setFOVRectangularMarkerHeight(3.0);"
     },
     {
         "name": "getFOVRectangularMarkerHeight",
-        "category": "Special Markers - Rectangular FOV",
-        "signature": "double getFOVRectangularMarkerHeight()",
-        "description": "Returns the height (vertical angular size) of the rectangular Field of View marker in degrees.",
+        "category": "Special Markers - FOV Rectangular Marker",
+        "signature": "getFOVRectangularMarkerHeight()",
+        "description": "Returns the current height of the rectangular FOV marker in degrees (angular height).",
         "parameters": [],
         "returnType": "double",
-        "returnDescription": "Rectangular marker height in degrees.",
+        "returnDescription": "Angular height in degrees (default: 3.0).",
         "type": "slot",
+        "readOnly": true,
+        "alternative": "core.getStelProperty('SpecialMarkersMgr.fovRectangularMarkerHeight')",
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.19.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "minVersion": "0.20.0",
+            "notes": "const method (readOnly). Default: 3.0°."
         },
-        "example": "var height = SpecialMarkersMgr.getFOVRectangularMarkerHeight();\ncore.debug(\"Rectangular FOV height: \" + height + \"°\");"
+        "example": "var height = SpecialMarkersMgr.getFOVRectangularMarkerHeight();\ncore.debug('Rectangular marker height: ' + height + '°');"
     },
     {
         "name": "setFOVRectangularMarkerRotationAngle",
-        "category": "Special Markers - Rectangular FOV",
-        "signature": "void setFOVRectangularMarkerRotationAngle(double angle)",
-        "description": "Sets the rotation angle of the rectangular Field of View marker in degrees. Rotates the rectangle clockwise.",
+        "category": "Special Markers - FOV Rectangular Marker",
+        "signature": "setFOVRectangularMarkerRotationAngle(double pa)",
+        "description": "Sets the rotation angle of the rectangular FOV marker in degrees. Useful for camera framing when the camera has a position angle.\n\nDefault: 0.0°.",
         "parameters": [
-            {
-                "name": "angle",
-                "type": "double",
-                "description": "Rotation angle in degrees (0 = no rotation).",
-                "required": true
-            }
+            {"name": "pa", "type": "double", "description": "Rotation angle in degrees (default: 0.0)", "required": true}
         ],
         "returnType": "void",
-        "returnDescription": "None.",
         "type": "slot",
+        "alternative": "core.setStelProperty('SpecialMarkersMgr.fovRectangularMarkerRotationAngle', 30.0)",
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.19.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "minVersion": "0.20.0",
+            "notes": "Default: 0.0°. Saved to settings via immediateSave. Also available as the property SpecialMarkersMgr.fovRectangularMarkerRotationAngle."
         },
-        "example": "// Rotate the marker 45 degrees\nSpecialMarkersMgr.setFOVRectangularMarkerRotationAngle(45.0);\n\n// Reset rotation\nSpecialMarkersMgr.setFOVRectangularMarkerRotationAngle(0.0);"
+        "example": "// Rotate the rectangular marker 30 degrees\nSpecialMarkersMgr.setFOVRectangularMarkerRotationAngle(30.0);\n\n// Read back\nvar angle = SpecialMarkersMgr.getFOVRectangularMarkerRotationAngle();\ncore.debug('Rectangular marker rotation: ' + angle + '°');\n\n// Reset to default\nSpecialMarkersMgr.setFOVRectangularMarkerRotationAngle(0.0);"
     },
     {
         "name": "getFOVRectangularMarkerRotationAngle",
-        "category": "Special Markers - Rectangular FOV",
-        "signature": "double getFOVRectangularMarkerRotationAngle()",
-        "description": "Returns the rotation angle of the rectangular Field of View marker in degrees.",
+        "category": "Special Markers - FOV Rectangular Marker",
+        "signature": "getFOVRectangularMarkerRotationAngle()",
+        "description": "Returns the current rotation angle of the rectangular FOV marker in degrees.",
         "parameters": [],
         "returnType": "double",
-        "returnDescription": "Rotation angle in degrees.",
+        "returnDescription": "Rotation angle in degrees (default: 0.0).",
         "type": "slot",
+        "readOnly": true,
+        "alternative": "core.getStelProperty('SpecialMarkersMgr.fovRectangularMarkerRotationAngle')",
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.19.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "minVersion": "0.20.0",
+            "notes": "const method (readOnly). Default: 0.0°."
         },
-        "example": "var angle = SpecialMarkersMgr.getFOVRectangularMarkerRotationAngle();\ncore.debug(\"Rectangular FOV rotation: \" + angle + \"°\");"
-    },
-    {
-        "name": "setColorFOVRectangularMarker",
-        "category": "Special Markers - Rectangular FOV",
-        "signature": "void setColorFOVRectangularMarker(Vec3f color)",
-        "description": "Sets the color of the rectangular Field of View marker.",
-        "parameters": [
-            {
-                "name": "color",
-                "type": "Vec3f",
-                "description": "RGB color vector.",
-                "required": true
-            }
-        ],
-        "returnType": "void",
-        "returnDescription": "None.",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.19.0",
-            "notes": "This is a `public slot` and is safe to use."
-        },
-        "example": "// Set rectangular FOV marker to yellow\nvar yellow = core.vec3f(1.0, 1.0, 0.2);\nSpecialMarkersMgr.setColorFOVRectangularMarker(yellow);"
+        "example": "var angle = SpecialMarkersMgr.getFOVRectangularMarkerRotationAngle();\ncore.debug('Rectangular marker rotation: ' + angle + '°');"
     },
     {
         "name": "getColorFOVRectangularMarker",
-        "category": "Special Markers - Rectangular FOV",
-        "signature": "Vec3f getColorFOVRectangularMarker()",
-        "description": "Returns the current color of the rectangular Field of View marker.",
+        "category": "Special Markers - FOV Rectangular Marker",
+        "signature": "getColorFOVRectangularMarker()",
+        "description": "Returns the current color of the rectangular FOV marker as a color object. Wrap the result in new Color(...) before reading its components.\n\nDefault: from color/default_color (0.5, 0.5, 0.7).",
         "parameters": [],
         "returnType": "Vec3f",
-        "returnDescription": "RGB color vector.",
+        "returnDescription": "RGB color as a color object. Wrap in new Color(...) to read components.",
         "type": "slot",
+        "readOnly": true,
+        "alternative": "core.getStelProperty('SpecialMarkersMgr.fovRectangularMarkerColor')",
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.19.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "minVersion": "0.20.0",
+            "notes": "const method (readOnly). Default: from 'color/default_color' (0.5,0.5,0.7). Wrap the result in new Color(...) before reading components on Qt6."
         },
-        "example": "var color = SpecialMarkersMgr.getColorFOVRectangularMarker();\ncore.debug(\"Rectangular FOV color: RGB(\" + color[0] + \", \" + color[1] + \", \" + color[2] + \")\");"
+        "example": "// Correct: wrap the returned color in a Color object\nvar color = new Color(SpecialMarkersMgr.getColorFOVRectangularMarker());\ncore.debug('Rectangular FOV marker color: ' + color.toRGBString());\ncore.debug('Hex: ' + color.toHex());\n\nvar r = color.getR();\nvar g = color.getG();\nvar b = color.getB();\ncore.debug('R=' + r + ' G=' + g + ' B=' + b);"
+    },
+    {
+        "name": "setColorFOVRectangularMarker",
+        "category": "Special Markers - FOV Rectangular Marker",
+        "signature": "setColorFOVRectangularMarker(Vec3f newColor)",
+        "description": "Sets the color of the rectangular FOV marker.\n\nPass a color created with core.vec3f(r, g, b) or new Color(r, g, b).toVec3f().\n\nDefault: from color/default_color (0.5, 0.5, 0.7).",
+        "parameters": [
+            {"name": "newColor", "type": "Vec3f", "description": "RGB color created with core.vec3f(r, g, b) or new Color(r, g, b).toVec3f(), where r,g,b range 0.0-1.0.", "required": true}
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "alternative": "core.setStelProperty('SpecialMarkersMgr.fovRectangularMarkerColor', core.vec3f(1.0, 0.0, 0.0))",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "Default: from 'color/default_color' (0.5,0.5,0.7). If newColor equals current color, nothing happens. Also available as the property SpecialMarkersMgr.fovRectangularMarkerColor."
+        },
+        "example": "// Method 1: simple color with core.vec3f\nSpecialMarkersMgr.setColorFOVRectangularMarker(core.vec3f(1.0, 0.0, 0.0));\ncore.debug('Rectangular FOV marker color set to red');\n\n// Method 2: Color object (recommended when computing/modifying)\nvar c = new Color(1.0, 0.0, 0.0);\nSpecialMarkersMgr.setColorFOVRectangularMarker(c.toVec3f());\n\n// Read back the current color\nvar current = new Color(SpecialMarkersMgr.getColorFOVRectangularMarker());\ncore.debug('Current color: ' + current.toRGBString());"
     },
     {
         "name": "setFlagCompassMarks",
         "category": "Special Markers - Compass Marks",
-        "signature": "void setFlagCompassMarks(bool displayed)",
-        "description": "Shows or hides compass marks (azimuth tick marks) around the horizon. Includes degree labels every 15 degrees.",
+        "signature": "setFlagCompassMarks(bool displayed)",
+        "description": "Shows or hides the compass marks around the horizon (labeled tick marks every 15°, smaller marks every 5°).\n\nDefault: false. Saved to settings.\n\nNote: Compass marks are not drawn when the current planet is the observer's planet (e.g., Earth).",
         "parameters": [
-            {
-                "name": "displayed",
-                "type": "bool",
-                "description": "`true` to show compass marks, `false` to hide them.",
-                "required": true
-            }
+            {"name": "displayed", "type": "bool", "description": "true to show compass marks, false to hide", "required": true}
         ],
         "returnType": "void",
-        "returnDescription": "None.",
         "type": "slot",
+        "alternative": "core.setStelProperty('SpecialMarkersMgr.compassMarksDisplayed', true)",
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.19.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "minVersion": "0.20.0",
+            "notes": "Default: false. Saved to settings via immediateSave. If displayed already equals current state, nothing happens. Compass marks are not drawn on the observer's planet. Also available as the property SpecialMarkersMgr.compassMarksDisplayed."
         },
-        "example": "// Show compass marks for orientation\nSpecialMarkersMgr.setFlagCompassMarks(true);\n\n// Hide compass marks\nSpecialMarkersMgr.setFlagCompassMarks(false);"
+        "example": "// Show compass marks around the horizon\nSpecialMarkersMgr.setFlagCompassMarks(true);\n\n// Read back\nvar visible = SpecialMarkersMgr.getFlagCompassMarks();\ncore.debug('Compass marks: ' + visible);\n\n// Hide them\nSpecialMarkersMgr.setFlagCompassMarks(false);"
     },
     {
         "name": "getFlagCompassMarks",
         "category": "Special Markers - Compass Marks",
-        "signature": "bool getFlagCompassMarks()",
-        "description": "Returns whether compass marks (azimuth tick marks around the horizon) are displayed.",
+        "signature": "getFlagCompassMarks()",
+        "description": "Returns whether compass marks are currently shown.",
         "parameters": [],
         "returnType": "bool",
-        "returnDescription": "`true` if compass marks are visible.",
+        "returnDescription": "true if compass marks are visible, false otherwise.",
         "type": "slot",
+        "readOnly": true,
+        "alternative": "core.getStelProperty('SpecialMarkersMgr.compassMarksDisplayed')",
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.19.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "minVersion": "0.20.0",
+            "notes": "const method (readOnly). Default: false."
         },
-        "example": "if (SpecialMarkersMgr.getFlagCompassMarks()) {\n    core.debug(\"Compass marks are visible\");\n}"
-    },
-    {
-        "name": "setColorCompassMarks",
-        "category": "Special Markers - Compass Marks",
-        "signature": "void setColorCompassMarks(Vec3f color)",
-        "description": "Sets the color of the compass marks.",
-        "parameters": [
-            {
-                "name": "color",
-                "type": "Vec3f",
-                "description": "RGB color vector.",
-                "required": true
-            }
-        ],
-        "returnType": "void",
-        "returnDescription": "None.",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.19.0",
-            "notes": "This is a `public slot` and is safe to use."
-        },
-        "example": "// Set compass marks to light blue\nvar lightBlue = core.vec3f(0.5, 0.7, 1.0);\nSpecialMarkersMgr.setColorCompassMarks(lightBlue);"
+        "example": "if (SpecialMarkersMgr.getFlagCompassMarks()) {\n    core.debug('Compass marks are visible');\n} else {\n    core.debug('Compass marks are hidden');\n}"
     },
     {
         "name": "getColorCompassMarks",
         "category": "Special Markers - Compass Marks",
-        "signature": "Vec3f getColorCompassMarks()",
-        "description": "Returns the current color of the compass marks.",
+        "signature": "getColorCompassMarks()",
+        "description": "Returns the current color of the compass marks as a color object. Wrap the result in new Color(...) before reading its components.\n\nDefault: from color/default_color (0.5, 0.5, 0.7).",
         "parameters": [],
         "returnType": "Vec3f",
-        "returnDescription": "RGB color vector.",
+        "returnDescription": "RGB color as a color object. Wrap in new Color(...) to read components.",
         "type": "slot",
+        "readOnly": true,
+        "alternative": "core.getStelProperty('SpecialMarkersMgr.compassMarksColor')",
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.19.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "minVersion": "0.20.0",
+            "notes": "const method (readOnly). Default: from 'color/default_color' (0.5,0.5,0.7). Wrap the result in new Color(...) before reading components on Qt6."
         },
-        "example": "var color = SpecialMarkersMgr.getColorCompassMarks();\ncore.debug(\"Compass marks color: RGB(\" + color[0] + \", \" + color[1] + \", \" + color[2] + \")\");"
+        "example": "// Correct: wrap the returned color in a Color object\nvar color = new Color(SpecialMarkersMgr.getColorCompassMarks());\ncore.debug('Compass marks color: ' + color.toRGBString());\ncore.debug('Hex: ' + color.toHex());\n\nvar r = color.getR();\nvar g = color.getG();\nvar b = color.getB();\ncore.debug('R=' + r + ' G=' + g + ' B=' + b);"
+    },
+    {
+        "name": "setColorCompassMarks",
+        "category": "Special Markers - Compass Marks",
+        "signature": "setColorCompassMarks(Vec3f newColor)",
+        "description": "Sets the color of the compass marks.\n\nPass a color created with core.vec3f(r, g, b) or new Color(r, g, b).toVec3f().\n\nDefault: from color/default_color (0.5, 0.5, 0.7).",
+        "parameters": [
+            {"name": "newColor", "type": "Vec3f", "description": "RGB color created with core.vec3f(r, g, b) or new Color(r, g, b).toVec3f(), where r,g,b range 0.0-1.0.", "required": true}
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "alternative": "core.setStelProperty('SpecialMarkersMgr.compassMarksColor', core.vec3f(1.0, 0.0, 0.0))",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.20.0",
+            "notes": "Default: from 'color/default_color' (0.5,0.5,0.7). If newColor equals current color, nothing happens. Also available as the property SpecialMarkersMgr.compassMarksColor."
+        },
+        "example": "// Method 1: simple color with core.vec3f\nSpecialMarkersMgr.setColorCompassMarks(core.vec3f(1.0, 0.0, 0.0));\ncore.debug('Compass marks color set to red');\n\n// Method 2: Color object (recommended when computing/modifying)\nvar c = new Color(1.0, 0.0, 0.0);\nSpecialMarkersMgr.setColorCompassMarks(c.toVec3f());\n\n// Read back the current color\nvar current = new Color(SpecialMarkersMgr.getColorCompassMarks());\ncore.debug('Current color: ' + current.toRGBString());"
     }
 ]

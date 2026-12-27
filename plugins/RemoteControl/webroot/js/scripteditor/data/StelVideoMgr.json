@@ -1,636 +1,437 @@
 [
     {
-        "name": "loadVideo",
-        "category": "Video Manager - Loading",
-        "signature": "loadVideo(QString filename, QString id, float x, float y, bool show, float alpha)",
-        "description": "Loads a video file from disk and associates it with a unique identifier. Supported formats depend on the system's multimedia backend and installed codecs (MP4, WMV, MOV, AVI, etc.).",
-        "parameters": [
-            {
-                "name": "filename",
-                "type": "QString",
-                "description": "Path to the video file. An absolute path is recommended.",
-                "required": true
-            },
-            {
-                "name": "id",
-                "type": "QString",
-                "description": "Unique identifier for the video (e.g., 'intro', 'presentation').",
-                "required": true
-            },
-            {
-                "name": "x",
-                "type": "float",
-                "description": "X-coordinate from the left edge of the screen. If >1, it's absolute pixels; if between 0 and 1, it's relative to screen width.",
-                "required": true
-            },
-            {
-                "name": "y",
-                "type": "float",
-                "description": "Y-coordinate from the top edge of the screen. If >1, it's absolute pixels; if between 0 and 1, it's relative to screen height.",
-                "required": true
-            },
-            {
-                "name": "show",
-                "type": "bool",
-                "description": "If `true`, the video starts playing immediately. If `false`, it loads but does not play.",
-                "required": true
-            },
-            {
-                "name": "alpha",
-                "type": "float",
-                "description": "Opacity of the video (0.0 = fully transparent, 1.0 = fully opaque).",
-                "required": true
-            }
-        ],
+        "name": "init",
+        "category": "Video - Lifecycle",
+        "signature": "init()",
+        "description": "Empty override of StelModule::init(). Does nothing — the video manager does not need initialization.\n\n**Note:** This is a `slot` but does nothing useful. It is included for completeness of the StelModule interface.",
+        "parameters": [],
         "returnType": "void",
-        "returnDescription": "None.",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.14.0",
-            "notes": "⚠️ Requires Qt Multimedia module (`ENABLE_MEDIA`). If Stellarium was built without media support, these functions will have no effect. Video format support varies by platform."
+            "notes": "Empty override — does nothing. Requires ENABLE_MEDIA for actual video support."
         },
-        "example": "// Load a video at the top-left corner, start playing immediately\nStelVideoMgr.loadVideo(\"/path/to/video.mp4\", \"intro\", 0, 0, true, 1.0);\n\n// Load a video centered on screen (relative positioning), but don't play yet\nStelVideoMgr.loadVideo(\"/path/to/video.mp4\", \"centered\", 0.5, 0.5, false, 1.0);\n\n// Load a video at absolute pixel coordinates\nStelVideoMgr.loadVideo(\"/path/to/video.mp4\", \"topRight\", 1280, 0, false, 0.8);"
+        "example": "// init() is called automatically by StelModule — no need to call it from scripts\n// StelVideoMgr.init(); // does nothing"
+    },
+    {
+        "name": "update",
+        "category": "Video - Lifecycle",
+        "signature": "update(double deltaTime)",
+        "description": "Updates the module with respect to time. This allows the special effects in `playVideoPopout()` and evaluates things like video resolution when they become available.\n\nCalled automatically by the StelModule framework — **should NOT be called from scripts**.",
+        "parameters": [
+            {"name": "deltaTime", "type": "double", "description": "Time increment in seconds since last call", "required": true}
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Called automatically by the StelModule framework. Should NOT be called from scripts."
+        },
+        "example": "// update() is called automatically by StelModule — no need to call it from scripts\n// StelVideoMgr.update(0.016); // does nothing useful when called manually"
+    },
+    {
+        "name": "loadVideo",
+        "category": "Video - Loading",
+        "signature": "loadVideo(QString filename, QString id, float x, float y, bool show, float alpha)",
+        "description": "Loads a video from a filename and assigns an ID for later reference. If the ID is already in use, the old video is dropped first.\n\nPrepares replay at the upper-left corner (x, y) in native resolution, decides whether to show (play) the video immediately, and sets opacity alpha.\n\n**Note:** On Qt5, alpha = 0 makes the video invisible, but other values make it fully opaque — there is no semi-transparency. On Qt6, alpha mixing works properly.\n\n**Requires ENABLE_MEDIA.** If the build does not support media, a warning is logged and nothing happens.",
+        "parameters": [
+            {"name": "filename", "type": "QString", "description": "Path to the video file", "required": true},
+            {"name": "id", "type": "QString", "description": "Identifier for the video (used in subsequent calls)", "required": true},
+            {"name": "x", "type": "float", "description": "X position of upper-left corner (pixels from left, or relative if <1)", "required": true},
+            {"name": "y", "type": "float", "description": "Y position of upper-left corner (pixels from top, or relative if <1)", "required": true},
+            {"name": "show", "type": "bool", "description": "true to show/play the video immediately, false to load it hidden", "required": true},
+            {"name": "alpha", "type": "float", "description": "Opacity (0.0 = transparent, 1.0 = fully opaque). On Qt5, only 0 makes it invisible; other values are fully opaque.", "required": true}
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Requires ENABLE_MEDIA. If ID already exists, the old video is dropped first. On Qt5, alpha is binary (0 or 1); on Qt6, alpha mixing works properly. To use non-native resolution, load with show=false and use resizeVideo() and showVideo()."
+        },
+        "example": "// Load a video at position (100, 100) and show it immediately\nStelVideoMgr.loadVideo('video.mp4', 'my_video', 100, 100, true, 1.0);\ncore.debug('Video loaded and playing');\n\n// Load a hidden video (for later resize)\nStelVideoMgr.loadVideo('video.mp4', 'hidden_video', 0, 0, false, 1.0);\nStelVideoMgr.resizeVideo('hidden_video', 640, 480);\nStelVideoMgr.showVideo('hidden_video', true);\nStelVideoMgr.playVideo('hidden_video');"
     },
     {
         "name": "playVideo",
-        "category": "Video Manager - Playback",
+        "category": "Video - Playback",
         "signature": "playVideo(QString id, bool keepVisibleAtEnd)",
-        "description": "Plays a previously loaded video. Can optionally keep the last frame visible after playback ends.",
+        "description": "Plays a video from its current position. If keepVisibleAtEnd is true, the video pauses at the last frame.\n\nIf the video is already playing, it is stopped and restarted from the beginning. If the video was paused, playback resumes from the paused position.",
         "parameters": [
-            {
-                "name": "id",
-                "type": "QString",
-                "description": "Unique identifier of the video.",
-                "required": true
-            },
-            {
-                "name": "keepVisibleAtEnd",
-                "type": "bool",
-                "description": "If `true`, the video pauses at the last frame instead of hiding the video window.",
-                "required": false,
-                "default": "false"
-            }
+            {"name": "id", "type": "QString", "description": "The identifier used in loadVideo()", "required": true},
+            {"name": "keepVisibleAtEnd", "type": "bool", "description": "true to keep the last frame visible after playback ends, false to hide the video at end (default: false)", "required": false, "default": "false"}
         ],
         "returnType": "void",
-        "returnDescription": "None.",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.14.0",
-            "notes": "⚠️ Requires Qt Multimedia module (`ENABLE_MEDIA`)."
+            "notes": "Requires ENABLE_MEDIA. If the video is already playing, it is stopped and restarted. If paused, playback resumes. keepVisibleAtEnd pauses the video near the end (250ms before end) so the last frame remains visible."
         },
-        "example": "// Play a video normally\nStelVideoMgr.playVideo(\"intro\");\n\n// Play a video and keep the last frame visible on screen\nStelVideoMgr.playVideo(\"intro\", true);\n\n// Resume a paused video\nStelVideoMgr.playVideo(\"intro\");"
+        "example": "// Load and play a video\nStelVideoMgr.loadVideo('video.mp4', 'my_video', 100, 100, false, 1.0);\nStelVideoMgr.playVideo('my_video');\ncore.debug('Video playing');\n\n// Play and keep visible at end\nStelVideoMgr.playVideo('my_video', true);"
     },
     {
         "name": "playVideoPopout",
-        "category": "Video Manager - Special Effects",
+        "category": "Video - Playback",
         "signature": "playVideoPopout(QString id, float fromX, float fromY, float atCenterX, float atCenterY, float finalSizeX, float finalSizeY, float popupDuration, bool frozenInTransition)",
-        "description": "Plays a video with a 'popout' effect: it appears to grow from a starting point (`fromX`, `fromY`), expands to a target center and size, and then shrinks back. Useful for interactive presentations and guided tours.",
+        "description": "Plays a video with a complex popout effect.\n\nThe video appears to pop out from (fromX, fromY), grows within popupDuration to size (finalSizeX, finalSizeY) centered at (atCenterX, atCenterY), and shrinks back toward (fromX, fromY) at the end.\n\nPositions may be absolute (>1) or relative (0<X<1). Sizes may be absolute (>1) or relative to window size (0<X<1). If finalSizeX=-1, scale proportionally from finalSizeY (and vice versa).\n\nIf frozenInTransition is true, the video is paused during growing/shrinking transitions.",
         "parameters": [
-            {
-                "name": "id",
-                "type": "QString",
-                "description": "Unique identifier of the video.",
-                "required": true
-            },
-            {
-                "name": "fromX",
-                "type": "float",
-                "description": "Start X position. If >1, absolute pixels; if between 0 and 1, relative to screen width.",
-                "required": true
-            },
-            {
-                "name": "fromY",
-                "type": "float",
-                "description": "Start Y position. If >1, absolute pixels; if between 0 and 1, relative to screen height.",
-                "required": true
-            },
-            {
-                "name": "atCenterX",
-                "type": "float",
-                "description": "Target center X position. If >1, absolute pixels; if between 0 and 1, relative to screen width.",
-                "required": true
-            },
-            {
-                "name": "atCenterY",
-                "type": "float",
-                "description": "Target center Y position. If >1, absolute pixels; if between 0 and 1, relative to screen height.",
-                "required": true
-            },
-            {
-                "name": "finalSizeX",
-                "type": "float",
-                "description": "Final width. `-1` = auto from aspect ratio, `>1` = absolute pixels, `0-1` = relative to screen width.",
-                "required": true
-            },
-            {
-                "name": "finalSizeY",
-                "type": "float",
-                "description": "Final height. `-1` = auto from aspect ratio, `>1` = absolute pixels, `0-1` = relative to screen height.",
-                "required": true
-            },
-            {
-                "name": "popupDuration",
-                "type": "float",
-                "description": "Duration of the grow (start) and shrink (end) transitions in seconds.",
-                "required": true
-            },
-            {
-                "name": "frozenInTransition",
-                "type": "bool",
-                "description": "If `true`, the video pauses during the growing/shrinking transitions; if `false`, it plays while animating.",
-                "required": true
-            }
+            {"name": "id", "type": "QString", "description": "The identifier used in loadVideo()", "required": true},
+            {"name": "fromX", "type": "float", "description": "X position of starting point (absolute >1 or relative 0<X<1)", "required": true},
+            {"name": "fromY", "type": "float", "description": "Y position of starting point (absolute >1 or relative 0<Y<1)", "required": true},
+            {"name": "atCenterX", "type": "float", "description": "X position of center of final video frame", "required": true},
+            {"name": "atCenterY", "type": "float", "description": "Y position of center of final video frame", "required": true},
+            {"name": "finalSizeX", "type": "float", "description": "X size of final video frame (-1 to scale from finalSizeY)", "required": true},
+            {"name": "finalSizeY", "type": "float", "description": "Y size of final video frame (-1 to scale from finalSizeX)", "required": true},
+            {"name": "popupDuration", "type": "float", "description": "Duration of growing/shrinking transitions in seconds", "required": true},
+            {"name": "frozenInTransition", "type": "bool", "description": "true to pause the video during transitions", "required": true}
         ],
         "returnType": "void",
-        "returnDescription": "None.",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.15.0",
-            "notes": "⚠️ Requires Qt Multimedia module (`ENABLE_MEDIA`). This is an advanced feature."
+            "notes": "Requires ENABLE_MEDIA. If finalSizeX or finalSizeY is -1, the video resolution must be known (i.e., after playback has started). If not, the command fails with a warning."
         },
-        "example": "// Popout from the center of the screen to full size\nvar screenW = core.getScreenWidth();\nvar screenH = core.getScreenHeight();\nStelVideoMgr.playVideoPopout(\"intro\", screenW/2, screenH/2, screenW/2, screenH/2, screenW, screenH, 1.5, false);\n\n// Popout from a corner, grow to a specific size, and freeze during transition\nStelVideoMgr.playVideoPopout(\"intro\", 0, 0, 0.5, 0.5, 800, 600, 2.0, true);\n\n// Popout with relative positioning and auto-scaling\nStelVideoMgr.playVideoPopout(\"intro\", 0.1, 0.1, 0.5, 0.5, -1, 0.6, 1.5, false);"
+        "example": "// Load a video\nStelVideoMgr.loadVideo('video.mp4', 'my_video', 0, 0, false, 1.0);\n\n// Play with popout effect: from center (0.5, 0.5) to final size 800x600 centered at (0.5, 0.5)\nStelVideoMgr.playVideoPopout('my_video',\n    0.5, 0.5,\n    0.5, 0.5,\n    800, 600,\n    1.0, false);"
     },
     {
         "name": "pauseVideo",
-        "category": "Video Manager - Playback",
+        "category": "Video - Playback",
         "signature": "pauseVideo(QString id)",
-        "description": "Pauses video playback. The video remains visible on screen and can be resumed with `playVideo()`.",
+        "description": "Pauses a video, keeping it visible on-screen. Calling `playVideo()` continues replay. Calling `seekVideo()` can move to a different position.",
         "parameters": [
-            {
-                "name": "id",
-                "type": "QString",
-                "description": "Unique identifier of the video.",
-                "required": true
-            }
+            {"name": "id", "type": "QString", "description": "The identifier used in loadVideo()", "required": true}
         ],
         "returnType": "void",
-        "returnDescription": "None.",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.14.0",
-            "notes": "⚠️ Requires Qt Multimedia module (`ENABLE_MEDIA`)."
+            "notes": "Requires ENABLE_MEDIA. If the video is stopped, it is started first, then paused. Prints a warning to the logfile if the ID was not loaded."
         },
-        "example": "// Pause the video\nStelVideoMgr.pauseVideo(\"intro\");\n\n// Resume playback later\nStelVideoMgr.playVideo(\"intro\");"
+        "example": "// Load and play a video\nStelVideoMgr.loadVideo('video.mp4', 'my_video', 100, 100, false, 1.0);\nStelVideoMgr.playVideo('my_video');\n\n// Wait 2 seconds\ncore.wait(2);\n\n// Pause it\nStelVideoMgr.pauseVideo('my_video');\ncore.debug('Video paused');\n\n// Resume\nStelVideoMgr.playVideo('my_video');"
     },
     {
         "name": "stopVideo",
-        "category": "Video Manager - Playback",
+        "category": "Video - Playback",
         "signature": "stopVideo(QString id)",
-        "description": "Stops video playback completely and hides the video window. The video will restart from the beginning when `playVideo()` is called.",
+        "description": "Stops playback, resets the video to the beginning, and hides the video output window.",
         "parameters": [
-            {
-                "name": "id",
-                "type": "QString",
-                "description": "Unique identifier of the video.",
-                "required": true
-            }
+            {"name": "id", "type": "QString", "description": "The identifier used in loadVideo()", "required": true}
         ],
         "returnType": "void",
-        "returnDescription": "None.",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.14.0",
-            "notes": "⚠️ Requires Qt Multimedia module (`ENABLE_MEDIA`)."
+            "notes": "Requires ENABLE_MEDIA. Resets the video to the beginning and hides the video output window. Prints a warning to the logfile if the ID was not loaded."
         },
-        "example": "// Stop the video (window closes)\nStelVideoMgr.stopVideo(\"intro\");\n\n// Play from the beginning\nStelVideoMgr.playVideo(\"intro\");"
+        "example": "// Load and play a video\nStelVideoMgr.loadVideo('video.mp4', 'my_video', 100, 100, false, 1.0);\nStelVideoMgr.playVideo('my_video');\n\n// Wait 2 seconds\ncore.wait(2);\n\n// Stop it\nStelVideoMgr.stopVideo('my_video');\ncore.debug('Video stopped');\n\n// Play again — starts from the beginning\nStelVideoMgr.playVideo('my_video');"
     },
     {
         "name": "dropVideo",
-        "category": "Video Manager - Memory Management",
+        "category": "Video - Cleanup",
         "signature": "dropVideo(QString id)",
-        "description": "Unloads a video from memory and releases all associated resources. The video can no longer be played unless loaded again with `loadVideo()`.",
+        "description": "Unloads a video from memory. The video player is stopped, the video item is removed from the scene, and all resources are freed.\n\nYou should do this before the end of your script to free memory.",
         "parameters": [
-            {
-                "name": "id",
-                "type": "QString",
-                "description": "Unique identifier of the video.",
-                "required": true
-            }
+            {"name": "id", "type": "QString", "description": "The identifier used in loadVideo()", "required": true}
         ],
         "returnType": "void",
-        "returnDescription": "None.",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.14.0",
-            "notes": "⚠️ Requires Qt Multimedia module (`ENABLE_MEDIA`)."
+            "notes": "Requires ENABLE_MEDIA. If the ID is not loaded, nothing happens (no warning)."
         },
-        "example": "// Unload the video to free memory\nStelVideoMgr.dropVideo(\"intro\");"
+        "example": "// Load and play a video\nStelVideoMgr.loadVideo('video.mp4', 'my_video', 100, 100, false, 1.0);\nStelVideoMgr.playVideo('my_video');\n\n// Wait for the video to finish\ncore.wait(5);\n\n// Drop the video from memory\nStelVideoMgr.dropVideo('my_video');\ncore.debug('Video dropped');\n\n// After dropVideo, the ID is no longer valid\n// StelVideoMgr.playVideo('my_video'); // warning in logfile"
     },
     {
         "name": "seekVideo",
-        "category": "Video Manager - Navigation",
-        "signature": "seekVideo(QString id, qint64 milliseconds, bool pause)",
-        "description": "Jumps to a specific position in the video. Can optionally pause after seeking. Useful for skipping to key scenes.",
+        "category": "Video - Playback",
+        "signature": "seekVideo(QString id, qint64 ms, bool pause)",
+        "description": "Seeks to a position in the video (in milliseconds from the start). If pause is true, the video is paused at the requested position.\n\n**Note:** This may not work if the video has not been fully loaded. Better wait a second after `loadVideo()`, then call `seekVideo(..., ..., false)` followed by `pauseVideo(...)`.",
         "parameters": [
-            {
-                "name": "id",
-                "type": "QString",
-                "description": "Unique identifier of the video.",
-                "required": true
-            },
-            {
-                "name": "milliseconds",
-                "type": "qint64",
-                "description": "Position in milliseconds from the start of the video.",
-                "required": true
-            },
-            {
-                "name": "pause",
-                "type": "bool",
-                "description": "If `true`, pauses the video after seeking. If `false`, it continues playing.",
-                "required": false,
-                "default": "false"
-            }
+            {"name": "id", "type": "QString", "description": "The identifier used in loadVideo()", "required": true},
+            {"name": "ms", "type": "qint64", "description": "Time in milliseconds from the start of the media", "required": true},
+            {"name": "pause", "type": "bool", "description": "true to pause at the requested position, false to play from here (default: false)", "required": false, "default": "false"}
         ],
         "returnType": "void",
-        "returnDescription": "None.",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.14.0",
-            "notes": "⚠️ Requires Qt Multimedia module (`ENABLE_MEDIA`). May not work with all codecs or platforms (e.g., WMV on Windows)."
+            "notes": "Requires ENABLE_MEDIA. May not work if the video has not been fully loaded — wait a second after loadVideo(). If the video is not seekable, a warning is printed and the seek is skipped."
         },
-        "example": "// Jump to 30 seconds and pause\nStelVideoMgr.seekVideo(\"intro\", 30000, true);\n\n// Jump to 1 minute and continue playing\nStelVideoMgr.seekVideo(\"intro\", 60000, false);"
+        "example": "// Load a video\nStelVideoMgr.loadVideo('video.mp4', 'my_video', 100, 100, false, 1.0);\n\n// Wait for the video to be loaded\ncore.wait(1);\n\n// Seek to 5 seconds and play\nStelVideoMgr.seekVideo('my_video', 5000, false);\n\n// Seek to 10 seconds and pause\nStelVideoMgr.seekVideo('my_video', 10000, true);"
     },
     {
         "name": "setVideoXY",
-        "category": "Video Manager - Positioning",
+        "category": "Video - Position",
         "signature": "setVideoXY(QString id, float x, float y, bool relative)",
-        "description": "Moves the video to a new position on the screen. Can use absolute pixel coordinates or relative offsets.",
+        "description": "Moves the upper-left corner of the video to (x, y).\n\n- If x or y is in (0, 1), it is relative to the screen size.\n- If relative is true, the movement is relative (shift by x, y).\n- If relative is false, the position is absolute (set to x, y).",
         "parameters": [
-            {
-                "name": "id",
-                "type": "QString",
-                "description": "Unique identifier of the video.",
-                "required": true
-            },
-            {
-                "name": "x",
-                "type": "float",
-                "description": "X position or offset. If `relative` is false, behaves like `loadVideo()`; if true, it adds to the current X position.",
-                "required": true
-            },
-            {
-                "name": "y",
-                "type": "float",
-                "description": "Y position or offset. If `relative` is false, behaves like `loadVideo()`; if true, it adds to the current Y position.",
-                "required": true
-            },
-            {
-                "name": "relative",
-                "type": "bool",
-                "description": "If `true`, the `x` and `y` values are added to the current position. If `false`, they are set as absolute positions.",
-                "required": false,
-                "default": "false"
-            }
+            {"name": "id", "type": "QString", "description": "The identifier used in loadVideo()", "required": true},
+            {"name": "x", "type": "float", "description": "X position (absolute pixels if >1, relative to screen if 0<X<1)", "required": true},
+            {"name": "y", "type": "float", "description": "Y position (absolute pixels if >1, relative to screen if 0<Y<1)", "required": true},
+            {"name": "relative", "type": "bool", "description": "true for relative movement (shift), false for absolute position (default: false)", "required": false, "default": "false"}
         ],
         "returnType": "void",
-        "returnDescription": "None.",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.14.0",
-            "notes": "⚠️ Requires Qt Multimedia module (`ENABLE_MEDIA`)."
+            "notes": "Requires ENABLE_MEDIA. Values in (0, 1) are relative to screen size. Prints a warning to the logfile if the ID was not loaded."
         },
-        "example": "// Move to absolute pixel coordinates\nStelVideoMgr.setVideoXY(\"intro\", 100, 100, false);\n\n// Move 50 pixels right and 20 pixels up from the current position\nStelVideoMgr.setVideoXY(\"intro\", 50, -20, true);\n\n// Center the video on the screen\nvar screenW = core.getScreenWidth();\nvar videoW = StelVideoMgr.getVideoWidth(\"intro\");\nStelVideoMgr.setVideoXY(\"intro\", (screenW - videoW) / 2, 0, false);"
+        "example": "// Move video to absolute position (200, 300)\nStelVideoMgr.setVideoXY('my_video', 200, 300);\n\n// Move video to center (relative to screen)\nStelVideoMgr.setVideoXY('my_video', 0.5, 0.5);\n\n// Shift video 50 pixels right and 20 down\nStelVideoMgr.setVideoXY('my_video', 50, 20, true);\n\n// Set video to (200, 300) — absolute\nStelVideoMgr.setVideoXY('my_video', 200, 300, false);"
     },
     {
         "name": "setVideoAlpha",
-        "category": "Video Manager - Appearance",
+        "category": "Video - Appearance",
         "signature": "setVideoAlpha(QString id, float alpha)",
-        "description": "Sets the opacity (transparency) of the video. `0` = fully transparent, `1` = fully opaque.",
+        "description": "Sets the opacity of the video.\n\n- alpha = 0.0: transparent (invisible)\n- alpha = 1.0: fully opaque\n\n**Note:** On Qt5, only alpha = 0 makes the video invisible; other values are fully opaque — there is no semi-transparency. On Qt6, alpha mixing works properly.\n\n**Note:** If alpha is 0, also `showVideo(id, true)` cannot show the video.",
         "parameters": [
-            {
-                "name": "id",
-                "type": "QString",
-                "description": "Unique identifier of the video.",
-                "required": true
-            },
-            {
-                "name": "alpha",
-                "type": "float",
-                "description": "Opacity value (0.0 to 1.0).",
-                "required": true
-            }
+            {"name": "id", "type": "QString", "description": "The identifier used in loadVideo()", "required": true},
+            {"name": "alpha", "type": "float", "description": "Opacity (0.0 = transparent, 1.0 = fully opaque)", "required": true}
         ],
         "returnType": "void",
-        "returnDescription": "None.",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.14.0",
-            "notes": "⚠️ Requires Qt Multimedia module (`ENABLE_MEDIA`). **Note:** On Qt5, only `0` (transparent) and `1` (opaque) may work. Qt6 supports semi-transparency well."
+            "notes": "Requires ENABLE_MEDIA. On Qt5, only alpha=0 works (makes it invisible); other values are fully opaque. On Qt6, alpha mixing works properly. If alpha is 0, showVideo(id, true) cannot show the video."
         },
-        "example": "// Make the video semi-transparent (Qt6 only)\nStelVideoMgr.setVideoAlpha(\"intro\", 0.5);\n\n// Fully opaque\nStelVideoMgr.setVideoAlpha(\"intro\", 1.0);\n\n// Fully transparent (invisible)\nStelVideoMgr.setVideoAlpha(\"intro\", 0.0);"
+        "example": "// Make video semi-transparent (Qt6 only)\nStelVideoMgr.setVideoAlpha('my_video', 0.5);\n\n// Make video fully opaque\nStelVideoMgr.setVideoAlpha('my_video', 1.0);\n\n// Hide video\nStelVideoMgr.setVideoAlpha('my_video', 0.0);"
     },
     {
         "name": "resizeVideo",
-        "category": "Video Manager - Sizing",
-        "signature": "resizeVideo(QString id, float width, float height)",
-        "description": "Changes the size of the video frame. Supports absolute pixels, relative to screen, or auto-scaling based on aspect ratio.",
+        "category": "Video - Size",
+        "signature": "resizeVideo(QString id, float w, float h)",
+        "description": "Sets the video size to width w and height h.\n\n- Use `w=-1` or `h=-1` for autoscale from the other dimension.\n- Use `w=h=-1` for native size of the video.\n- If w or h is in (0, 1], the size is relative to screen dimensions.\n\n**Preferred use:** Relative sizes allow device-independent scripts.\n\nWhen native resolution is unknown at the time you call this, it will be evaluated at the next `update()` after the resolution becomes known. Autoscaling uses viewport dimensions at the time of calling, so resizing the Stellarium window will not resize the video frame during replay.",
         "parameters": [
-            {
-                "name": "id",
-                "type": "QString",
-                "description": "Unique identifier of the video.",
-                "required": true
-            },
-            {
-                "name": "width",
-                "type": "float",
-                "description": "New width. `-1` = auto from aspect ratio, `>1` = absolute pixels, `0-1` = relative to screen width.",
-                "required": true
-            },
-            {
-                "name": "height",
-                "type": "float",
-                "description": "New height. `-1` = auto from aspect ratio, `>1` = absolute pixels, `0-1` = relative to screen height.",
-                "required": true
-            }
+            {"name": "id", "type": "QString", "description": "The identifier used in loadVideo()", "required": true},
+            {"name": "w", "type": "float", "description": "New width (absolute pixels if >1, relative to screen if 0<w<=1, -1 for autoscale). Default: -1.0", "required": false, "default": "-1.0"},
+            {"name": "h", "type": "float", "description": "New height (absolute pixels if >1, relative to screen if 0<h<=1, -1 for autoscale). Default: -1.0", "required": false, "default": "-1.0"}
         ],
         "returnType": "void",
-        "returnDescription": "None.",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.14.0",
-            "notes": "⚠️ Requires Qt Multimedia module (`ENABLE_MEDIA`). Auto-scaling preserves the video's aspect ratio."
+            "notes": "Requires ENABLE_MEDIA. If w or h is -1, the video resolution must be known (i.e., after playback has started). If not, the resize is deferred to the next update(). If w or h is in (0, 1], it is relative to screen size. Prints a warning to the logfile if the ID was not loaded."
         },
-        "example": "// Resize to full screen (relative)\nStelVideoMgr.resizeVideo(\"intro\", 1.0, 1.0);\n\n// Resize to half the screen size\nStelVideoMgr.resizeVideo(\"intro\", 0.5, 0.5);\n\n// Resize to specific pixel dimensions (may distort)\nStelVideoMgr.resizeVideo(\"intro\", 640, 480);\n\n// Auto-scale to a width of 800 pixels, maintaining aspect ratio\nStelVideoMgr.resizeVideo(\"intro\", 800, -1);\n\n// Auto-scale to a height of 600 pixels, maintaining aspect ratio\nStelVideoMgr.resizeVideo(\"intro\", -1, 600);"
+        "example": "// Resize to 640x480 (absolute)\nStelVideoMgr.resizeVideo('my_video', 640, 480);\n\n// Resize to half screen size (relative)\nStelVideoMgr.resizeVideo('my_video', 0.5, 0.5);\n\n// Resize to native size (autoscale)\nStelVideoMgr.resizeVideo('my_video', -1, -1);\n\n// Resize to 800 wide, autoscale height\nStelVideoMgr.resizeVideo('my_video', 800, -1);\n\n// Resize to autoscale width, 600 tall\nStelVideoMgr.resizeVideo('my_video', -1, 600);"
     },
     {
         "name": "showVideo",
-        "category": "Video Manager - Visibility",
-        "signature": "showVideo(QString id, bool visible)",
-        "description": "Shows or hides the video window without unloading it. Hidden videos are still loaded and can be shown again instantly.",
+        "category": "Video - Visibility",
+        "signature": "showVideo(QString id, bool show)",
+        "description": "Shows or hides the video player.\n\nUse this after `loadVideo(..., show=false)` to show a hidden video. You can also use it to toggle visibility of an already-loaded video.",
         "parameters": [
-            {
-                "name": "id",
-                "type": "QString",
-                "description": "Unique identifier of the video.",
-                "required": true
-            },
-            {
-                "name": "visible",
-                "type": "bool",
-                "description": "`true` to show the video window, `false` to hide it.",
-                "required": true
-            }
+            {"name": "id", "type": "QString", "description": "The identifier used in loadVideo()", "required": true},
+            {"name": "show", "type": "bool", "description": "true to show the video, false to hide it", "required": true}
         ],
         "returnType": "void",
-        "returnDescription": "None.",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.14.0",
-            "notes": "⚠️ Requires Qt Multimedia module (`ENABLE_MEDIA`)."
+            "notes": "Requires ENABLE_MEDIA. Prints a warning to the logfile if the ID was not loaded."
         },
-        "example": "// Hide the video window\nStelVideoMgr.showVideo(\"intro\", false);\n\n// Show it again\nStelVideoMgr.showVideo(\"intro\", true);"
+        "example": "// Load a hidden video\nStelVideoMgr.loadVideo('video.mp4', 'my_video', 100, 100, false, 1.0);\n\n// Show it\nStelVideoMgr.showVideo('my_video', true);\n\n// Hide it\nStelVideoMgr.showVideo('my_video', false);\n\n// Show it again\nStelVideoMgr.showVideo('my_video', true);"
     },
     {
         "name": "getVideoDuration",
-        "category": "Video Manager - Information",
-        "signature": "qint64 getVideoDuration(QString id)",
-        "description": "Returns the total duration of the video in milliseconds. May return `-1` if the video has not been fully loaded or analyzed yet.",
+        "category": "Video - Information",
+        "signature": "getVideoDuration(QString id)",
+        "description": "Returns the duration of a loaded video in milliseconds. Returns -1 if the video has not been analyzed yet (loaded, but not started).\n\nThis may return a valid result only after `playVideo()` or `pauseVideo()` have been called.",
         "parameters": [
-            {
-                "name": "id",
-                "type": "QString",
-                "description": "Unique identifier of the video.",
-                "required": true
-            }
+            {"name": "id", "type": "QString", "description": "The identifier used in loadVideo()", "required": true}
         ],
         "returnType": "qint64",
-        "returnDescription": "Duration in milliseconds, or `-1` if the duration is not yet known or an error occurred.",
+        "returnDescription": "Duration in milliseconds, or -1 if not available.",
         "type": "slot",
+        "readOnly": true,
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.15.0",
-            "notes": "⚠️ Requires Qt Multimedia module (`ENABLE_MEDIA`). Duration may only be available after playback has started (`playVideo()` or `pauseVideo()`)."
+            "minVersion": "0.14.0",
+            "notes": "const method (readOnly). Requires ENABLE_MEDIA. Returns -1 if the video has not been analyzed yet (loaded, but not started). May return a valid result only after playVideo() or pauseVideo() have been called."
         },
-        "example": "// Play the video first, then get its duration\nStelVideoMgr.playVideo(\"intro\");\nvar duration = StelVideoMgr.getVideoDuration(\"intro\");\nif (duration > 0) {\n    core.debug(\"Video duration: \" + (duration / 1000).toFixed(1) + \" seconds\");\n} else {\n    core.debug(\"Duration not yet available.\");\n}"
+        "example": "// Load a video\nStelVideoMgr.loadVideo('video.mp4', 'my_video', 100, 100, false, 1.0);\n\n// Start playback so duration becomes available\nStelVideoMgr.playVideo('my_video');\ncore.wait(1);\n\n// Get duration\nvar dur = StelVideoMgr.getVideoDuration('my_video');\ncore.debug('Video duration: ' + dur + ' ms');\n\nStelVideoMgr.stopVideo('my_video');\nStelVideoMgr.dropVideo('my_video');"
     },
     {
         "name": "getVideoPosition",
-        "category": "Video Manager - Information",
-        "signature": "qint64 getVideoPosition(QString id)",
-        "description": "Returns the current playback position of the video in milliseconds.",
+        "category": "Video - Information",
+        "signature": "getVideoPosition(QString id)",
+        "description": "Returns the current position of a loaded video in milliseconds. Returns -1 if the video has not been analyzed yet (loaded, but not started).\n\nThis may return a valid result only after `playVideo()` or `pauseVideo()` have been called.",
         "parameters": [
-            {
-                "name": "id",
-                "type": "QString",
-                "description": "Unique identifier of the video.",
-                "required": true
-            }
+            {"name": "id", "type": "QString", "description": "The identifier used in loadVideo()", "required": true}
         ],
         "returnType": "qint64",
-        "returnDescription": "Current position in milliseconds, or `-1` if an error occurred.",
+        "returnDescription": "Current position in milliseconds, or -1 if not available.",
         "type": "slot",
+        "readOnly": true,
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.15.0",
-            "notes": "⚠️ Requires Qt Multimedia module (`ENABLE_MEDIA`)."
+            "minVersion": "0.14.0",
+            "notes": "const method (readOnly). Requires ENABLE_MEDIA. Returns -1 if the video has not been analyzed yet (loaded, but not started). May return a valid result only after playVideo() or pauseVideo() have been called."
         },
-        "example": "var pos = StelVideoMgr.getVideoPosition(\"intro\");\nif (pos >= 0) {\n    core.debug(\"Current position: \" + (pos / 1000).toFixed(1) + \" seconds\");\n}"
+        "example": "// Load and play a video\nStelVideoMgr.loadVideo('video.mp4', 'my_video', 100, 100, false, 1.0);\nStelVideoMgr.playVideo('my_video');\n\n// Wait 2 seconds\ncore.wait(2);\n\n// Get current position\nvar pos = StelVideoMgr.getVideoPosition('my_video');\ncore.debug('Video position: ' + pos + ' ms');\n\nStelVideoMgr.stopVideo('my_video');\nStelVideoMgr.dropVideo('my_video');"
     },
     {
         "name": "getVideoResolution",
-        "category": "Video Manager - Information",
-        "signature": "QSize getVideoResolution(QString id)",
-        "description": "Returns the native resolution of the video in pixels. May return an invalid `QSize` (`.isValid() == false`) if the video has not been fully loaded.",
+        "category": "Video - Information",
+        "signature": "getVideoResolution(QString id)",
+        "description": "Returns the resolution (in pixels) of a loaded video. Returned value may be invalid before the video has been fully loaded.\n\nThe returned QSize may be invalid if the resolution is not yet known.",
         "parameters": [
-            {
-                "name": "id",
-                "type": "QString",
-                "description": "Unique identifier of the video.",
-                "required": true
-            }
+            {"name": "id", "type": "QString", "description": "The identifier used in loadVideo()", "required": true}
         ],
         "returnType": "QSize",
-        "returnDescription": "Video resolution as `QSize(width, height)`, or an invalid size if not yet known.",
+        "returnDescription": "Video resolution in pixels, or an invalid QSize if not available.",
         "type": "slot",
+        "readOnly": true,
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.15.0",
-            "notes": "⚠️ Requires Qt Multimedia module (`ENABLE_MEDIA`). Resolution may only be available after playback has started."
+            "minVersion": "0.14.0",
+            "notes": "const method (readOnly). Requires ENABLE_MEDIA. The returned QSize may be invalid before the video has been fully loaded. From scripts, the QSize may not be directly inspectable — use getVideoWidth() and getVideoHeight() instead."
         },
-        "example": "StelVideoMgr.playVideo(\"intro\");\nvar resolution = StelVideoMgr.getVideoResolution(\"intro\");\nif (resolution.isValid()) {\n    core.debug(\"Native resolution: \" + resolution.width() + \"x\" + resolution.height());\n}"
+        "example": "// Load and play a video\nStelVideoMgr.loadVideo('video.mp4', 'my_video', 100, 100, false, 1.0);\nStelVideoMgr.playVideo('my_video');\ncore.wait(1);\n\n// Get resolution (QSize object)\nvar resolution = StelVideoMgr.getVideoResolution('my_video');\ncore.debug('Resolution: ' + resolution);\n\n// Better: use getVideoWidth() and getVideoHeight()\nvar w = StelVideoMgr.getVideoWidth('my_video');\nvar h = StelVideoMgr.getVideoHeight('my_video');\ncore.debug('Resolution: ' + w + 'x' + h);\n\nStelVideoMgr.stopVideo('my_video');\nStelVideoMgr.dropVideo('my_video');"
     },
     {
         "name": "getVideoWidth",
-        "category": "Video Manager - Information",
-        "signature": "int getVideoWidth(QString id)",
-        "description": "Returns the native width of the video in pixels. Returns `-1` if the video has not been fully loaded.",
+        "category": "Video - Information",
+        "signature": "getVideoWidth(QString id)",
+        "description": "Returns the native width (in pixels) of a loaded video, or -1 in case of trouble (e.g., video not loaded or resolution not yet known).",
         "parameters": [
-            {
-                "name": "id",
-                "type": "QString",
-                "description": "Unique identifier of the video.",
-                "required": true
-            }
+            {"name": "id", "type": "QString", "description": "The identifier used in loadVideo()", "required": true}
         ],
         "returnType": "int",
-        "returnDescription": "Video width in pixels, or `-1` on error.",
+        "returnDescription": "Native width in pixels, or -1 if not available.",
         "type": "slot",
+        "readOnly": true,
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.15.0",
-            "notes": "⚠️ Requires Qt Multimedia module (`ENABLE_MEDIA`)."
+            "minVersion": "0.14.0",
+            "notes": "const method (readOnly). Requires ENABLE_MEDIA. Returns -1 if the video is not loaded or the resolution is not yet known."
         },
-        "example": "var width = StelVideoMgr.getVideoWidth(\"intro\");\nif (width > 0) {\n    core.debug(\"Video width: \" + width);\n}"
+        "example": "// Load and play a video\nStelVideoMgr.loadVideo('video.mp4', 'my_video', 100, 100, false, 1.0);\nStelVideoMgr.playVideo('my_video');\ncore.wait(1);\n\n// Get native width\nvar w = StelVideoMgr.getVideoWidth('my_video');\ncore.debug('Video width: ' + w + ' px');\n\nStelVideoMgr.stopVideo('my_video');\nStelVideoMgr.dropVideo('my_video');"
     },
     {
         "name": "getVideoHeight",
-        "category": "Video Manager - Information",
-        "signature": "int getVideoHeight(QString id)",
-        "description": "Returns the native height of the video in pixels. Returns `-1` if the video has not been fully loaded.",
+        "category": "Video - Information",
+        "signature": "getVideoHeight(QString id)",
+        "description": "Returns the native height (in pixels) of a loaded video, or -1 in case of trouble (e.g., video not loaded or resolution not yet known).",
         "parameters": [
-            {
-                "name": "id",
-                "type": "QString",
-                "description": "Unique identifier of the video.",
-                "required": true
-            }
+            {"name": "id", "type": "QString", "description": "The identifier used in loadVideo()", "required": true}
         ],
         "returnType": "int",
-        "returnDescription": "Video height in pixels, or `-1` on error.",
+        "returnDescription": "Native height in pixels, or -1 if not available.",
         "type": "slot",
+        "readOnly": true,
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.15.0",
-            "notes": "⚠️ Requires Qt Multimedia module (`ENABLE_MEDIA`)."
+            "minVersion": "0.14.0",
+            "notes": "const method (readOnly). Requires ENABLE_MEDIA. Returns -1 if the video is not loaded or the resolution is not yet known."
         },
-        "example": "var height = StelVideoMgr.getVideoHeight(\"intro\");\ncore.debug(\"Video height: \" + height);"
+        "example": "// Load and play a video\nStelVideoMgr.loadVideo('video.mp4', 'my_video', 100, 100, false, 1.0);\nStelVideoMgr.playVideo('my_video');\ncore.wait(1);\n\n// Get native height\nvar h = StelVideoMgr.getVideoHeight('my_video');\ncore.debug('Video height: ' + h + ' px');\n\nStelVideoMgr.stopVideo('my_video');\nStelVideoMgr.dropVideo('my_video');"
     },
     {
         "name": "muteVideo",
-        "category": "Video Manager - Audio Control",
-        "signature": "muteVideo(QString id, bool mute)",
-        "description": "Mutes or unmutes the audio track of the video.",
+        "category": "Video - Audio",
+        "signature": "muteVideo(QString id, bool muteVideo)",
+        "description": "Sets the mute state of the video player.\n\n- true: silence the video\n- false: hear audio\n\n**Note:** Does nothing if audio is disabled in Stellarium (e.g., `--no-audio` command-line option).",
         "parameters": [
-            {
-                "name": "id",
-                "type": "QString",
-                "description": "Unique identifier of the video.",
-                "required": true
-            },
-            {
-                "name": "mute",
-                "type": "bool",
-                "description": "`true` to mute, `false` to unmute.",
-                "required": false,
-                "default": "true"
-            }
+            {"name": "id", "type": "QString", "description": "The identifier used in loadVideo()", "required": true},
+            {"name": "muteVideo", "type": "bool", "description": "true to mute the video, false to unmute (default: true)", "required": false, "default": "true"}
         ],
         "returnType": "void",
-        "returnDescription": "None.",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.15.0",
-            "notes": "⚠️ Requires Qt Multimedia module (`ENABLE_MEDIA`). Only effective if audio is enabled and the video has an audio track."
+            "minVersion": "0.14.0",
+            "notes": "Requires ENABLE_MEDIA. Does nothing if audio is disabled in Stellarium (e.g., --no-audio). Prints a warning to the logfile if the ID was not loaded."
         },
-        "example": "// Mute the video's sound\nStelVideoMgr.muteVideo(\"intro\", true);\n\n// Unmute\nStelVideoMgr.muteVideo(\"intro\", false);"
+        "example": "// Load a video\nStelVideoMgr.loadVideo('video.mp4', 'my_video', 100, 100, false, 1.0);\n\n// Mute the video\nStelVideoMgr.muteVideo('my_video', true);\ncore.debug('Video muted');\n\n// Unmute the video\nStelVideoMgr.muteVideo('my_video', false);\ncore.debug('Video unmuted');"
     },
     {
         "name": "setVideoVolume",
-        "category": "Video Manager - Audio Control",
-        "signature": "setVideoVolume(QString id, int volume)",
-        "description": "Sets the audio volume level of the video. Values outside the 0-100 range are clamped.",
+        "category": "Video - Audio",
+        "signature": "setVideoVolume(QString id, int newVolume)",
+        "description": "Sets the volume for the video. Valid values are 0..100; values outside this range are clamped to [0, 100].\n\n**Note:** Does nothing if audio is disabled in Stellarium (e.g., `--no-audio` command-line option).",
         "parameters": [
-            {
-                "name": "id",
-                "type": "QString",
-                "description": "Unique identifier of the video.",
-                "required": true
-            },
-            {
-                "name": "volume",
-                "type": "int",
-                "description": "Volume level (0 = mute, 100 = maximum).",
-                "required": true
-            }
+            {"name": "id", "type": "QString", "description": "The identifier used in loadVideo()", "required": true},
+            {"name": "newVolume", "type": "int", "description": "Volume in range 0..100 (clamped to [0, 100])", "required": true}
         ],
         "returnType": "void",
-        "returnDescription": "None.",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.15.0",
-            "notes": "⚠️ Requires Qt Multimedia module (`ENABLE_MEDIA`). Only effective if audio is enabled."
+            "minVersion": "0.14.0",
+            "notes": "Requires ENABLE_MEDIA. Values outside [0, 100] are clamped via qBound. Does nothing if audio is disabled in Stellarium (e.g., --no-audio). Prints a warning to the logfile if the ID was not loaded."
         },
-        "example": "// Set volume to 75%\nStelVideoMgr.setVideoVolume(\"intro\", 75);\n\n// Mute the audio\nStelVideoMgr.setVideoVolume(\"intro\", 0);\n\n// Maximum volume\nStelVideoMgr.setVideoVolume(\"intro\", 100);"
+        "example": "// Load a video\nStelVideoMgr.loadVideo('video.mp4', 'my_video', 100, 100, false, 1.0);\n\n// Set volume to 50\nStelVideoMgr.setVideoVolume('my_video', 50);\ncore.debug('Volume set to 50');\n\n// Set volume to 100 (maximum)\nStelVideoMgr.setVideoVolume('my_video', 100);\n\n// Set volume to 0 (silent)\nStelVideoMgr.setVideoVolume('my_video', 0);"
     },
     {
         "name": "getVideoVolume",
-        "category": "Video Manager - Audio Control",
-        "signature": "int getVideoVolume(QString id)",
-        "description": "Returns the current audio volume level of the video (0-100). Returns `-1` if the video is not found or audio is disabled.",
+        "category": "Video - Audio",
+        "signature": "getVideoVolume(QString id)",
+        "description": "Returns the current volume (0..100) of the media player, or -1 in case of error.\n\n**Note:** Returns 0 if audio is disabled in Stellarium (e.g., `--no-audio` command-line option).",
         "parameters": [
-            {
-                "name": "id",
-                "type": "QString",
-                "description": "Unique identifier of the video.",
-                "required": true
-            }
+            [
+                {"name": "id", "type": "QString", "description": "The identifier used in loadVideo()", "required": true}
+            ]
         ],
         "returnType": "int",
-        "returnDescription": "Volume level (0-100), or `-1` on error.",
+        "returnDescription": "Current volume (0..100), or -1 if not available. Returns 0 if audio is disabled.",
         "type": "slot",
+        "readOnly": true,
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.15.0",
-            "notes": "⚠️ Requires Qt Multimedia module (`ENABLE_MEDIA`)."
+            "minVersion": "0.14.0",
+            "notes": "const method (readOnly). Requires ENABLE_MEDIA. Returns 0 if audio is disabled in Stellarium (e.g., --no-audio). Returns -1 if the video is not loaded."
         },
-        "example": "var volume = StelVideoMgr.getVideoVolume(\"intro\");\nif (volume >= 0) {\n    core.debug(\"Current volume: \" + volume + \"%\");\n}"
+        "example": "// Load a video\nStelVideoMgr.loadVideo('video.mp4', 'my_video', 100, 100, false, 1.0);\n\n// Get current volume\nvar vol = StelVideoMgr.getVideoVolume('my_video');\ncore.debug('Current volume: ' + vol);"
     },
     {
         "name": "isVideoPlaying",
-        "category": "Video Manager - Information",
-        "signature": "bool isVideoPlaying(QString id)",
-        "description": "Returns whether a video is currently playing.",
+        "category": "Video - Playback State",
+        "signature": "isVideoPlaying(QString id)",
+        "description": "Returns whether the video is currently playing. If the video is not found, also returns false.",
         "parameters": [
-            {
-                "name": "id",
-                "type": "QString",
-                "description": "Unique identifier of the video.",
-                "required": true
-            }
+            {"name": "id", "type": "QString", "description": "The identifier used in loadVideo()", "required": true}
         ],
         "returnType": "bool",
-        "returnDescription": "`true` if the video is playing, `false` if it is paused, stopped, or not loaded.",
+        "returnDescription": "true if the video is playing, false if paused/stopped or not found.",
         "type": "slot",
+        "readOnly": true,
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.15.0",
-            "notes": "⚠️ Requires Qt Multimedia module (`ENABLE_MEDIA`)."
+            "minVersion": "0.14.0",
+            "notes": "const method (readOnly). Requires ENABLE_MEDIA. Returns false if the video is not found or not loaded."
         },
-        "example": "if (StelVideoMgr.isVideoPlaying(\"intro\")) {\n    core.debug(\"The video is currently playing.\");\n} else {\n    core.debug(\"The video is not playing (paused, stopped, or not loaded).\");\n}"
+        "example": "// Load and play a video\nStelVideoMgr.loadVideo('video.mp4', 'my_video', 100, 100, false, 1.0);\nStelVideoMgr.playVideo('my_video');\n\n// Check if playing\nif (StelVideoMgr.isVideoPlaying('my_video')) {\n    core.debug('Video is playing');\n} else {\n    core.debug('Video is not playing');\n}\n\n// Pause and check again\nStelVideoMgr.pauseVideo('my_video');\nif (StelVideoMgr.isVideoPlaying('my_video')) {\n    core.debug('Still playing');\n} else {\n    core.debug('Video paused');\n}\n\nStelVideoMgr.stopVideo('my_video');\nStelVideoMgr.dropVideo('my_video');"
     }
 ]
