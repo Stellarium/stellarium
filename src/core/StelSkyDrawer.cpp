@@ -477,6 +477,7 @@ void StelSkyDrawer::postDrawPointSource(StelPainter* sPainter, bool drawInCorona
 	starShaderProgram->bind();
 	starShaderProgram->setUniformValue(starShaderVars.projectionMatrix, qMat);
 	
+	qDebug() << "StelSkyDrawer::postDrawPointSource(): nbPointSources=" << nbPointSources;
 	bindVAO();
 	glDrawArrays(GL_TRIANGLES, 0, static_cast<GLsizei>(nbPointSources)*6);
 	releaseVAO();
@@ -509,6 +510,8 @@ bool StelSkyDrawer::drawPointSource(StelPainter* sPainter, const Vec3d& v, const
 	const float bigHaloThresholdRadius = (MAX_LINEAR_RADIUS+5)*scale;
 	if (flagDrawBigStarHalo && radius > bigHaloThresholdRadius)
 	{
+		qDebug() << "StelSkyDrawer::drawPointSource(): big halo: radius" << radius << "batch fill" << nbPointSources << "/" << maxPointSources
+			 << "fov" << core->getMovementMgr()->getCurrentFov();
 		const float cmag = qMin(1.0f, qMin(rcMag.luminance, (radius-bigHaloThresholdRadius)/30.f/scale));
 		const float rmag = 150.f * scale;
 
