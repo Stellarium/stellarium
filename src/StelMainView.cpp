@@ -443,6 +443,10 @@ protected:
 
 		//important to call this, or Qt may have invalid state after we have drawn (wrong textures, etc...)
 		painter->beginNativePainting();
+		// Silence a glMatrixMode warning on GLES systems
+		static const bool isGLES=(QOpenGLContext::openGLModuleType() == QOpenGLContext::LibGLES);
+		if (isGLES)
+			StelOpenGL::clearGLErrors();
 
 		//fix for bug LP:1628072 caused by QTBUG-56798
 #ifndef QT_NO_DEBUG
