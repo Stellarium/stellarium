@@ -3924,6 +3924,10 @@ void Planet::draw(StelCore* core, float maxMagLabels, const QFont& planetNameFon
 	     && screenPos[1]>viewport_bottom - viewportBufferSz && screenPos[1] < viewport_bottom + viewport_height+viewportBufferSz
 	     && screenPos[0]>viewport_left - viewportBufferSz && screenPos[0] < viewport_left + viewport_width + viewportBufferSz))
 	{
+		// DEBUG RPi3
+		qDebug() << "Planet::draw() for " << englishName;
+		static const bool skipOrbit = qEnvironmentVariableIsSet("STEL_SKIP_ORBIT");
+		static const bool skip3d    = qEnvironmentVariableIsSet("STEL_SKIP_3D");
 		// Draw the name, and the circle if it's not too close from the body it's turning around
 		// this prevents name overlapping (e.g. for Jupiter's satellites)
 		float ang_dist = 300.f*static_cast<float>(atan(getEclipticPos().norm()/getEquinoxEquatorialPos(core).norm())/core->getMovementMgr()->getCurrentFov());
@@ -3931,7 +3935,7 @@ void Planet::draw(StelCore* core, float maxMagLabels, const QFont& planetNameFon
 			ang_dist = 1.f; // if ang_dist == 0, the Planet is sun..
 
 		// by putting here, only draw orbit if Planet is visible for clarity
-		drawOrbit(core);  // TODO - fade in here also...
+		if (!skipOrbit) drawOrbit(core);  // TODO - fade in here also...
 
 		if (flagLabels && ang_dist>0.25f && maxMagLabels>getVMagnitudeWithExtinction(core, vMagnitude) && core->getFlagClearSky())
 			labelsFader=true;
@@ -3964,7 +3968,7 @@ void Planet::draw(StelCore* core, float maxMagLabels, const QFont& planetNameFon
 			}
 		}
 
-		if (!cutDimObjects)
+		if (!cutDimObjects && !skip3d)
 			draw3dModel(core,transfo,static_cast<float>(screenRd), eclipseFactor);
 	}
 	else if (permanentDrawingOrbits) // A special case for demos
@@ -4498,6 +4502,9 @@ void Planet::draw3dModel(StelCore* core, StelProjector::ModelViewTranformP trans
 		core->getSkyDrawer()->postDrawSky3dModel(&sPainter, tmp, surfArcMin2, haloMag, haloColorToDraw, isSun);
 	}
 
+	// Testing RPi3's GLES
+	static const bool skipMoonSpecials = qEnvironmentVariableIsSet("STEL_SKIP_MOON_SPECIALS");
+	static const bool skipHalo    = qEnvironmentVariableIsSet("STEL_SKIP_HALO");
 	// Draw the real 3D object.
 	if (screenRd>1.f)
 	{
@@ -4549,7 +4556,7 @@ void Planet::draw3dModel(StelCore* core, StelProjector::ModelViewTranformP trans
 		light.diffuse.set(1.f,  magFactorGreen*1.f,  magFactorBlue*1.f);
 		light.ambient.set(0.02f,magFactorGreen*0.02f,magFactorBlue*0.02f);
 
-		if (isMoon)
+		if (isMoon && !skipMoonSpecials)
 		{
 			// ambient for the moon can provide the earthshine!
 			// during daylight, this still should not make moon visible. We grab sky brightness and dim the moon.
@@ -4633,6 +4640,9 @@ void Planet::draw3dModel(StelCore* core, StelProjector::ModelViewTranformP trans
 
 	if (isMoon && (!drawMoonHalo||eclipseFactor<0.1)) // don't spoil the total eclipse 'hole in the sky' with a lunar halo!
 		allowDrawHalo = false;
+
+	// DEBUG RPi3
+	allowDrawHalo &= !skipHalo;
 
 	// Draw the halo if enabled in the ssystem_*.ini files (+ special case for backward compatible for the Sun)
 	if ((hasHalo() || isSun) && allowDrawHalo)
