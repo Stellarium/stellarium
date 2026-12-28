@@ -5,8 +5,8 @@
 # 
 # Translators:
 # Víctor Vega <transifex.757ab@simplelogin.com>, 2026
-# Alejandro Moctezuma <moctezumaalejandro25@gmail.com>, 2026
 # Alexander V. Wolf <alex.v.wolf@gmail.com>, 2026
+# Alejandro Moctezuma <moctezumaalejandro25@gmail.com>, 2026
 # 
 #, fuzzy
 msgid ""
@@ -15,7 +15,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: stellarium@googlegroups.com\n"
 "POT-Creation-Date: 2026-12-23 18:54+0700\n"
 "PO-Revision-Date: 2022-10-05 14:25+0000\n"
-"Last-Translator: Alexander V. Wolf <alex.v.wolf@gmail.com>, 2026\n"
+"Last-Translator: Alejandro Moctezuma <moctezumaalejandro25@gmail.com>, 2026\n"
 "Language-Team: Spanish (Latin America) (https://app.transifex.com/stellarium/teams/80998/es_419/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -63,7 +63,7 @@ msgstr "Marcador"
 #: src/core/modules/Asterism.cpp:478
 msgctxt "asterism origin"
 msgid "Origin"
-msgstr ""
+msgstr "Origen"
 
 #: src/core/modules/Asterism.hpp:63
 msgid "asterism"
@@ -100,7 +100,7 @@ msgstr "Alternar el modo de selección de asterismo único"
 
 #: src/core/modules/AsterismMgr.cpp:110
 msgid "Remove selection of asterisms"
-msgstr ""
+msgstr "Eliminar selección de asterismos"
 
 #: src/core/modules/AsterismMgr.cpp:111 src/ui_viewDialog.h:5489
 msgid "Ray helpers"
@@ -828,7 +828,7 @@ msgstr "Cuadrícula ecuatorial fija"
 #: src/core/modules/GridLinesMgr.cpp:2052 src/ui_viewDialog.h:4978
 #: plugins/TextUserInterface/src/TextUserInterface.cpp:362
 msgid "Azimuthal grid"
-msgstr "Cuadrícula acimutal"
+msgstr "Cuadrícula azimutal"
 
 #: src/core/modules/GridLinesMgr.cpp:2053
 #: plugins/TextUserInterface/src/TextUserInterface.cpp:382
@@ -3589,7 +3589,7 @@ msgstr "El punto central de la sombra es"
 
 #: src/core/modules/Planet.cpp:1569
 msgid "km towards azimuth"
-msgstr "km hacia el acimut"
+msgstr "km hacia el azimut"
 
 #: src/core/modules/Planet.cpp:1572
 msgid "Width of antumbra"
@@ -3877,7 +3877,7 @@ msgstr ""
 #, qt-format
 msgctxt "object narration"
 msgid "The shadow center point is %1 km towards azimuth %2 degrees"
-msgstr "El punto central de la sombra está %1 km hacia el acimut en %2 grados"
+msgstr "El punto central de la sombra está %1 km hacia el azimut en %2 grados"
 
 #: src/core/modules/Planet.cpp:1920
 #, qt-format
@@ -5630,7 +5630,7 @@ msgid ""
 "The full name of this projection method is <i>Lambert azimuthal equal-area "
 "projection</i>. It preserves the area but not the angle."
 msgstr ""
-"El nombre completo de este método de proyección es <i> Proyección acimutal "
+"El nombre completo de este método de proyección es <i> Proyección azimutal "
 "de Lambert </ es>. Conserva la zona, pero no el ángulo."
 
 #: src/core/StelProjectorClasses.cpp:251
@@ -5658,7 +5658,7 @@ msgid ""
 "centre of the field of view (like the distortions seen with very wide angle "
 "camera lenses)."
 msgstr ""
-"En la proyección ojo de pez, o <i>proyección acimutal equidistante</i>, las "
+"En la proyección ojo de pez, o <i>proyección azimutal equidistante</i>, las "
 "líneas rectas se convierten en curvas cuando aparecen a una distancia "
 "angular considerable respecto del centro del campo de visión (igual que la "
 "distorsión producida con una lente fotográfica de tipo gran angular)."
@@ -6146,14 +6146,14 @@ msgstr "Este objeto es circumpolar y por lo tanto nunca se pone."
 #, qt-format
 msgctxt "object narration"
 msgid "Greatest Eastern Digression is at Azimuth %1, Hour Angle %2"
-msgstr "La mayor digresión oriental está en el acimut 1 % y ángulo horario %2"
+msgstr "La mayor digresión oriental está en el azimut 1 % y ángulo horario %2"
 
 #: src/core/StelObject.cpp:1582
 #, qt-format
 msgctxt "object narration"
 msgid "Greatest Western Digression is at Azimuth %1, Hour Angle %2"
 msgstr ""
-"La mayor digresión occidental está en el acimut 1 % y ángulo horario %2"
+"La mayor digresión occidental está en el azimut 1 % y ángulo horario %2"
 
 #: src/core/StelObject.cpp:1607
 msgctxt "object narration"
@@ -6186,13 +6186,13 @@ msgstr "Lunar Az./Alt."
 #, qt-format
 msgctxt "object narration"
 msgid "The Sun's azimuth is %1, and its altitude is %2."
-msgstr "El acimut del Sol es %1 y su altitud es %2."
+msgstr "El azimut del Sol es %1 y su altitud es %2."
 
 #: src/core/StelObject.cpp:2095
 #, qt-format
 msgctxt "object narration"
 msgid "The Moon's azimuth is %1, and its altitude is %2."
-msgstr "El acimut de la Luna es %1 y su altitud es %2."
+msgstr "El azimut de la Luna es %1 y su altitud es %2."
 
 #: src/core/StelObjectMgr.cpp:51 src/core/StelSkyCultureMgr.cpp:358
 #: src/core/StelMovementMgr.cpp:194 src/gui/StelGui.cpp:274
@@ -6273,7 +6273,7 @@ msgstr "Fin de"
 
 #: src/core/StelSkyCultureMgr.cpp:358
 msgid "Reload sky cultures"
-msgstr ""
+msgstr "Recargar culturas estelares"
 
 #: src/core/StelSkyCultureMgr.cpp:438
 msgctxt "sky culture classification"
@@ -6582,7 +6582,7 @@ msgstr "Sin descripción"
 
 #: src/core/StelMovementMgr.cpp:194
 msgid "Switch between equatorial and azimuthal mount"
-msgstr "Alternar entre montura ecuatorial y acimutal"
+msgstr "Alternar entre montura ecuatorial y azimutal"
 
 #: src/core/StelMovementMgr.cpp:195
 msgid "Center on selected object"
@@ -6656,11 +6656,11 @@ msgstr "Montura altacimutal"
 
 #: src/core/SimbadSearcher.cpp:102
 msgid "No answer from the server"
-msgstr ""
+msgstr "No hay respuesta del servidor"
 
 #: src/core/SimbadSearcher.cpp:110
 msgid "Empty answer from the server"
-msgstr ""
+msgstr "Respuesta vacía del servidor"
 
 #: src/core/SimbadSearcher.cpp:114
 #: plugins/OnlineQueries/src/HipOnlineQuery.cpp:67
@@ -6673,7 +6673,7 @@ msgstr "Error al analizar la  posición"
 
 #: src/core/SimbadSearcher.cpp:236
 msgid "Unexpected answer from the server"
-msgstr ""
+msgstr "Respuesta inesperada del servidor"
 
 #: src/core/SimbadSearcher.cpp:246
 #: plugins/OnlineQueries/src/HipOnlineQuery.cpp:89
@@ -8600,7 +8600,7 @@ msgstr "Magnitud visual basada en ángulo de fase y albedo."
 #: src/gui/LocationDialog.cpp:171 src/gui/LocationDialog.cpp:964
 #: src/ui_locationDialogGui.h:432
 msgid "Get location from the GPS receiver"
-msgstr ""
+msgstr "Obtener la ubicación desde el receptor GPS"
 
 #: src/gui/LocationDialog.cpp:233
 msgid "Reset location list to show all known locations"
@@ -8925,7 +8925,7 @@ msgstr "Búsqueda Simbad"
 
 #: src/gui/SearchDialog.cpp:1624
 msgid "Strasbourg Astronomical Data Center (France)"
-msgstr ""
+msgstr "Centro de datos astronómicos de Estrasburgo (Francia)"
 
 #: src/gui/SearchDialog.cpp:1625
 msgid "Harvard-Smithsonian Center for Astrophysics (USA)"
@@ -8933,7 +8933,7 @@ msgstr "Centro de astrofísica Harvard-Smithsonian (EE.UU.)"
 
 #: src/gui/SearchDialog.cpp:1626
 msgid "The Institute for Data Intensive Astronomy (South Africa)"
-msgstr ""
+msgstr "Instituto de Astronomía Intensiva en Datos (Sudáfrica)"
 
 #: src/gui/SearchDialog.cpp:1712
 msgid "Paste and Search"
@@ -9979,7 +9979,7 @@ msgstr "Oposición del planeta"
 
 #: src/gui/AstroCalcDialog.cpp:5404 src/ui_astroCalcCustomStepsDialog.h:256
 msgid "Same azimuth and altitude"
-msgstr ""
+msgstr "Mismo azimut y altitud"
 
 #: src/gui/AstroCalcDialog.cpp:5440
 msgctxt "time unit measurement"
@@ -11211,7 +11211,7 @@ msgstr ""
 #: src/StelMainView.cpp:2607
 msgctxt "Screenshot default title"
 msgid "Stellarium View"
-msgstr ""
+msgstr "Vista de Stellarium"
 
 #. TRANSLATORS: short name of dataset for DSO textures
 #: src/translations.h:34
@@ -16602,7 +16602,7 @@ msgstr "Color de los polos galácticos"
 
 #: src/ui_viewDialog.h:4976
 msgid "Altitudes and azimuth (counted from North towards East)."
-msgstr "Altitudes y acimut (contados desde el norte hacia el este)."
+msgstr "Altitudes y azimut (contados desde el norte hacia el este)."
 
 #: src/ui_viewDialog.h:4988
 msgid "Show equator of de Vaucouleurs' Supergalactic coordinates (1976)."
@@ -16623,7 +16623,7 @@ msgstr "Color de puntos cardinales"
 
 #: src/ui_viewDialog.h:5006
 msgid "Color of the azimuthal grid"
-msgstr "Color de la cuadrícula acimutal"
+msgstr "Color de la cuadrícula azimutal"
 
 #: src/ui_viewDialog.h:5009
 msgid "Color of the opposition/conjunction longitude line"
@@ -17311,11 +17311,11 @@ msgstr "Duración del desvanecimiento de los límites de las constelaciones"
 
 #: src/ui_viewDialog.h:5533
 msgid "Click on star to show its asterism"
-msgstr ""
+msgstr "Haga clic en la estrella para mostrar su asterismo"
 
 #: src/ui_viewDialog.h:5535
 msgid "Select single asterism"
-msgstr ""
+msgstr "Seleccionar un solo asterismo"
 
 #: src/ui_viewDialog.h:5540
 msgid "Details and Appearance"
@@ -17892,7 +17892,7 @@ msgstr "Permitir ángulos horarios negativos"
 #: src/ui_configurationDialog.h:2631
 msgid "Activate this option to calculate azimuth from south towards west."
 msgstr ""
-"Activar esta opción para calcular el acimut desde el sur hacia el oeste."
+"Activar esta opción para calcular el azimut desde el sur hacia el oeste."
 
 #: src/ui_configurationDialog.h:2633
 msgid "Azimuth from South"
@@ -19422,14 +19422,16 @@ msgid ""
 "Find the moments when the selected object is at the same azimuth and "
 "altitude as at the current date and time"
 msgstr ""
+"Encuentra los momentos en que el objeto seleccionado se encuentra en el "
+"mismo azimut y altitud que en la fecha y hora actuales."
 
 #: src/ui_astroCalcCustomStepsDialog.h:260
 msgid "Tolerance:"
-msgstr ""
+msgstr "Tolerancia:"
 
 #: src/ui_astroCalcCustomStepsDialog.h:262
 msgid "Largest accepted angular distance from the current position"
-msgstr ""
+msgstr "Máxima distancia angular aceptada desde la posición actual"
 
 #: src/ui_astroCalcAlmanacWidget.h:962
 msgid "Morning nautical twilight"
@@ -20365,39 +20367,39 @@ msgstr "Máscara de nombre de archivo:"
 
 #: src/ui_configureScreenshotsDialog.h:141
 msgid "Write EXIF tags"
-msgstr ""
+msgstr "Escribir etiquetas EXIF"
 
 #: src/ui_configureScreenshotsDialog.h:142
 msgid "Copyright:"
-msgstr ""
+msgstr "Derechos de autor:"
 
 #: src/ui_configureScreenshotsDialog.h:143
 msgid "Artist:"
-msgstr ""
+msgstr "Artista:"
 
 #: src/ui_configureScreenshotsDialog.h:145
 msgid "Examples: All rights reserved./Public domain."
-msgstr ""
+msgstr "Ejemplos: Todos los derechos reservados./Dominio público."
 
 #: src/ui_configureScreenshotsDialog.h:148
 msgid "EXIF tag 'Copyright'"
-msgstr ""
+msgstr "Etiqueta EXIF ​​«Derechos de autor»"
 
 #: src/ui_configureScreenshotsDialog.h:151
 msgid "EXIF tag 'Artist'"
-msgstr ""
+msgstr "Etiqueta EXIF ​​«Artista»"
 
 #: src/ui_configureScreenshotsDialog.h:153
 msgid "Terms:"
-msgstr ""
+msgstr "Términos:"
 
 #: src/ui_configureScreenshotsDialog.h:155
 msgid "Write hostname and OS info"
-msgstr ""
+msgstr "Escribir nombre del host e información del SO"
 
 #: src/ui_configureScreenshotsDialog.h:157
 msgid "Host ID"
-msgstr ""
+msgstr "ID del host"
 
 #: plugins/AngleMeasure/src/AngleMeasure.cpp:58
 #: plugins/AngleMeasure/src/AngleMeasure.cpp:153
@@ -21989,25 +21991,29 @@ msgstr "Cargando TLE"
 
 #: plugins/Satellites/src/Satellites.cpp:2859
 msgid "This source of satellite orbital elements has replied:"
-msgstr ""
+msgstr "Esta fuente de elementos orbitales de satélites ha respondido:"
 
 #: plugins/Satellites/src/Satellites.cpp:2862
 msgid "You may have to fix a bad URL (e.g. 'reset to defaults')."
 msgstr ""
+"Es posible que tenga que corregir una URL incorrecta (por ejemplo, "
+"\"restablecer a valores predeterminados\")."
 
 #: plugins/Satellites/src/Satellites.cpp:2865
 msgid ""
 "This warning is from Celestrak: you MUST wait 2 hours before retrying, else "
 "you may be banned from Celestrak!"
 msgstr ""
+"Esta advertencia proviene de Celestrak: DEBE esperar 2 horas antes de volver"
+" a intentarlo. De lo contrario, ¡podría ser expulsado de Celestrak!"
 
 #: plugins/Satellites/src/Satellites.cpp:2866
 msgid "See logfile for more details."
-msgstr ""
+msgstr "Revise el archivo de registros para más detalles."
 
 #: plugins/Satellites/src/Satellites.cpp:2874
 msgid "Please read carefully!"
-msgstr ""
+msgstr "¡Lea con cuidado!"
 
 #. TRANSLATORS: Satellite group: Communication satellites
 #: plugins/Satellites/src/Satellites.cpp:3945
@@ -23684,7 +23690,7 @@ msgstr ""
 
 #: plugins/Satellites/src/ui_satellitesDialog.h:1218
 msgid "If one source update fails, nothing is removed."
-msgstr ""
+msgstr "Si falla una actualización de origen, no se elimina nada."
 
 #: plugins/Satellites/src/ui_satellitesDialog.h:1220
 msgid "On update, mark all newly added satellites as displayed"
@@ -24264,7 +24270,7 @@ msgstr "Usar ajustes de Stellarium"
 #: plugins/TelescopeControl/src/gui/TelescopeConfigurationDialog.cpp:129
 #: plugins/TelescopeControl/src/gui/TelescopeConfigurationDialog.cpp:548
 msgid "J2000"
-msgstr ""
+msgstr "J2000"
 
 #: plugins/TelescopeControl/src/gui/TelescopeConfigurationDialog.cpp:201
 msgid ""
@@ -24301,6 +24307,8 @@ msgstr "J2000 (defecto)"
 msgid ""
 "Could not save the telescope \"%1\": check the host, port and device number."
 msgstr ""
+"No se pudo guardar el telescopio \"%1\": compruebe el host, el puerto y el "
+"número de dispositivo."
 
 #: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:67
 msgid "N/A"
@@ -24794,6 +24802,10 @@ msgid ""
 "LX200-compatible and NexStar-compatible mounts can be connected either "
 "through a serial port or over a TCP/IP network (see {Device settings})."
 msgstr ""
+"<b>Stellarium, directamente (puerto serie o red)</b> es el caso DIRECTO. Las"
+" monturas compatibles con LX200 y NexStar se pueden conectar mediante un "
+"puerto serie o a través de una red TCP/IP (ver {Configuración del "
+"dispositivo})."
 
 #: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:388
 msgid "<b>External software or a remote computer</b> is the INDIRECT case"
@@ -24869,6 +24881,13 @@ msgid ""
 "Wi-Fi/Ethernet adapter or a software bridge that exposes the Meade LX200 or "
 "Celestron NexStar protocol on a network port."
 msgstr ""
+"<b>Conexión</b> determina cómo Stellarium se comunica con el telescopio. "
+"Seleccione <b>Puerto serie</b> para un dispositivo conectado mediante un "
+"cable serie o USB. Para monturas compatibles con LX200 y NexStar, puede "
+"seleccionar <b>Red (TCP)</b> para comunicarse con el telescopio a través de "
+"TCP/IP; por ejemplo, mediante un adaptador Wi-Fi/Ethernet o un puente de "
+"software que exponga el protocolo Meade LX200 o Celestron NexStar en un "
+"puerto de red."
 
 #: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:412
 msgid "<b>Serial port</b> sets the serial port used by the telescope."
@@ -24935,6 +24954,12 @@ msgid ""
 " the TCP port it is listening on. The <b>Network (TCP)</b> option is "
 "available for LX200-compatible and NexStar-compatible device models."
 msgstr ""
+"Cuando se selecciona <b>Red (TCP)</b>, el campo <b>Puerto serie</b> se "
+"reemplaza por los campos <b>Host</b> y <b>Puerto</b>: ingrese el nombre de "
+"host o la dirección IP del telescopio (o del ordenador que ejecuta el puente"
+" de red) y el puerto TCP en el que está escuchando. La opción <b>Red "
+"(TCP)</b> está disponible para los modelos de dispositivos compatibles con "
+"LX200 y NexStar."
 
 #. TRANSLATORS: The text between braces is the text of an HTML link.
 #: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:430
@@ -25182,6 +25207,8 @@ msgid ""
 "Devices using the Meade LX200 or Celestron NexStar interface can be "
 "connected either through a serial/USB port or over a TCP/IP network."
 msgstr ""
+"Los dispositivos que utilizan la interfaz Meade LX200 o Celestron NexStar "
+"pueden conectarse mediante un puerto serie/USB o a través de una red TCP/IP."
 
 #: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:492
 msgid "The device list contains the following:"
@@ -25382,7 +25409,7 @@ msgstr "local, ASCOM"
 #. TRANSLATORS: Telescope connection type
 #: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:595
 msgid "remote, ASCOM Alpaca"
-msgstr ""
+msgstr "remoto, ASCOM Alpaca"
 
 #: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:1015
 msgid "Start"
@@ -25571,6 +25598,7 @@ msgstr "Telescopio RTS2"
 #: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:648
 msgid "Telescope controlled over the network with the ASCOM Alpaca protocol"
 msgstr ""
+"Telescopio controlado a través de la red mediante el protocolo ASCOM Alpaca"
 
 #: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:650
 msgid "Nothing, just simulate one (a moving reticle)"
@@ -25585,10 +25613,12 @@ msgid ""
 "Use the coordinate system the device reports (Alpaca EquatorialSystem). Most"
 " mounts report this correctly."
 msgstr ""
+"Utiliza el sistema de coordenadas que indica el dispositivo (Alpaca "
+"EquatorialSystem). La mayoría de las monturas lo indican correctamente."
 
 #: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:661
 msgid "Auto (from device)"
-msgstr ""
+msgstr "Automático (del dispositivo)"
 
 #: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:663
 msgid "Equinox of the date (JNow)"
@@ -25619,6 +25649,8 @@ msgid ""
 "Communicate with the telescope using the LX200 or NexStar protocol over a "
 "TCP/IP network connection"
 msgstr ""
+"Se comunica con el telescopio utilizando el protocolo LX200 o NexStar a "
+"través de una conexión de red TCP/IP."
 
 #: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:674
 msgid "Network (TCP)"
@@ -25741,10 +25773,13 @@ msgstr "Archivos"
 #: plugins/TelescopeControl/src/gui/ui_telescopeDialog.h:415
 msgid "Log external telescope server messages to files"
 msgstr ""
+"Registrar los mensajes del servidor externo del telescopio en archivos"
 
 #: plugins/TelescopeControl/src/gui/ui_telescopeDialog.h:417
 msgid "Internal telescope driver messages use Stellarium's standard logging."
 msgstr ""
+"Los mensajes internos del controlador del telescopio utilizan el sistema de "
+"registro estándar de Stellarium."
 
 #: plugins/TelescopeControl/src/gui/ui_telescopeDialog.h:419
 msgid "Use telescope server executables (override built-in drivers)"
@@ -26796,7 +26831,7 @@ msgid ""
 "Hc/Zn: The calculated height (altitude) and computed azimuth of navigation "
 "star, seen from AP."
 msgstr ""
-"Hc/Zn: La altura calculada (altitud) y acimut calculado de la estrella de "
+"Hc/Zn: La altura calculada (altitud) y azimut calculado de la estrella de "
 "navegación, vista desde AP."
 
 #: plugins/NavStars/src/gui/NavStarsWindow.cpp:326
@@ -26860,7 +26895,7 @@ msgstr "Hc: La altura (altitud) calculada de AP de la estrella de navegación."
 #. computed azimuth
 #: plugins/NavStars/src/gui/NavStarsWindow.cpp:349
 msgid "Zn: The AP calculated azimuth of navigation star."
-msgstr "Zn: El acimut calculado de AP de la estrella de navegación."
+msgstr "Zn: El azimut calculado de AP de la estrella de navegación."
 
 #: plugins/NavStars/src/gui/NavStarsWindow.cpp:353
 msgid "For further information please refer to the Stellarium User Guide."
@@ -31225,7 +31260,7 @@ msgstr "Usando el catálogo por omisión de Lluvia de Meteoros."
 #: plugins/MeteorShowers/src/MeteorShowersMgr.cpp:333
 msgctxt "ecliptical longitude"
 msgid "Solar Lng."
-msgstr ""
+msgstr "Long. solar"
 
 #: plugins/MeteorShowers/src/MeteorShowersMgr.cpp:676
 msgid ""
@@ -33281,16 +33316,16 @@ msgstr "Nombre de cultura estelar"
 #: plugins/SkyCultureMaker/src/gui/ScmSkyCultureDialog.cpp:368
 msgctxt "Name of a section in sky culture description"
 msgid "Introduction"
-msgstr ""
+msgstr "Introducción"
 
 #: plugins/SkyCultureMaker/src/gui/ScmSkyCultureDialog.cpp:369
 msgctxt "Name of a section in sky culture description"
 msgid "Culture Description"
-msgstr ""
+msgstr "Descripción de la cultura"
 
 #: plugins/SkyCultureMaker/src/gui/ScmSkyCultureDialog.cpp:372
 msgid "About the sky culture"
-msgstr ""
+msgstr "Acerca de la cultura estelar"
 
 #: plugins/SkyCultureMaker/src/gui/ScmSkyCultureDialog.cpp:373
 #: plugins/SkyCultureMaker/src/ui_scmSkyCultureDialog.h:1029
@@ -33300,12 +33335,12 @@ msgstr "Licencia de cultura estelar"
 #: plugins/SkyCultureMaker/src/gui/ScmSkyCultureDialog.cpp:374
 #: plugins/SkyCultureMaker/src/ui_scmSkyCultureDialog.h:1035
 msgid "Classification of the Sky Culture"
-msgstr ""
+msgstr "Clasificación de la cultura estelar"
 
 #: plugins/SkyCultureMaker/src/gui/ScmSkyCultureDialog.cpp:375
 #: plugins/SkyCultureMaker/src/ui_scmSkyCultureDialog.h:1038
 msgid "Region of the Sky Culture"
-msgstr ""
+msgstr "Región de la cultura estelar"
 
 #: plugins/SkyCultureMaker/src/gui/ScmSkyCultureDialog.cpp:386
 msgid ""
@@ -33425,12 +33460,16 @@ msgstr "No se ha establecido ninguna cultura estelar."
 msgid ""
 "The sky culture ID must not be empty, '.', '..', or contain path separators."
 msgstr ""
+"El ID de la cultura estelar no debe estar vacío, contener '.', '..', ni "
+"separadores de ruta."
 
 #: plugins/SkyCultureMaker/src/gui/ScmSkyCultureExportDialog.cpp:148
 msgid ""
 "The sky culture directory is a symbolic link. Exporting to symbolic links is"
 " not supported. Resolve the link before exporting."
 msgstr ""
+"El directorio de la cultura estelar es un enlace simbólico. No se admite la "
+"exportación a enlaces simbólicos. Resuelva el enlace antes de exportar."
 
 #: plugins/SkyCultureMaker/src/gui/ScmSkyCultureExportDialog.cpp:163
 msgid ""
@@ -33439,7 +33478,7 @@ msgstr "Ya existe una cultura estelar con este ID. ¿Desea reemplazarla?"
 
 #: plugins/SkyCultureMaker/src/gui/ScmSkyCultureExportDialog.cpp:166
 msgid "Keep a backup of the original sky culture"
-msgstr ""
+msgstr "Mantener un respaldo de la cultura estelar original"
 
 #: plugins/SkyCultureMaker/src/gui/ScmSkyCultureExportDialog.cpp:190
 msgid "Failed to create sky culture directory."
@@ -33459,7 +33498,7 @@ msgstr "No se pudo abrir index.json para escribir."
 
 #: plugins/SkyCultureMaker/src/gui/ScmSkyCultureExportDialog.cpp:241
 msgid "Failed to write index.json."
-msgstr ""
+msgstr "Error al escribir index.json."
 
 #: plugins/SkyCultureMaker/src/gui/ScmSkyCultureExportDialog.cpp:251
 msgid "Failed to create GeoJSON document for sky culture."
@@ -33471,7 +33510,7 @@ msgstr "Error al abrir el archivo \"territory.geojson\" para escribir en él."
 
 #: plugins/SkyCultureMaker/src/gui/ScmSkyCultureExportDialog.cpp:252
 msgid "Failed to write territory.geojson."
-msgstr ""
+msgstr "Error al escribir territory.geojson."
 
 #: plugins/SkyCultureMaker/src/gui/ScmSkyCultureExportDialog.cpp:262
 msgid "Failed to export sky culture description."
@@ -33484,11 +33523,14 @@ msgstr "No se pudo exportar CMakeLists.txt."
 #: plugins/SkyCultureMaker/src/gui/ScmSkyCultureExportDialog.cpp:289
 msgid "Failed to back up the existing sky culture. It was left unchanged."
 msgstr ""
+"No se logró respaldar la cultura estelar existente. Se dejó sin cambios."
 
 #: plugins/SkyCultureMaker/src/gui/ScmSkyCultureExportDialog.cpp:305
 msgid ""
 "Failed to replace the existing sky culture. It was restored from backup."
 msgstr ""
+"Error al reemplazar la cultura estelar existente. Se restauró desde la copia"
+" de seguridad."
 
 #: plugins/SkyCultureMaker/src/gui/ScmSkyCultureExportDialog.cpp:314
 #, qt-format
@@ -33496,16 +33538,18 @@ msgid ""
 "Failed to replace the existing sky culture and could not restore it. The "
 "original sky culture is at %1, the new export is at %2."
 msgstr ""
+"Error al reemplazar la cultura estelar existente y no se pudo restaurar. La "
+"cultura estelar original está en %1, la nueva exportación está en %2."
 
 #: plugins/SkyCultureMaker/src/gui/ScmSkyCultureExportDialog.cpp:330
 #, qt-format
 msgid "Sky culture exported successfully to %1"
-msgstr ""
+msgstr "Cultura estelar exportada exitosamente %1"
 
 #: plugins/SkyCultureMaker/src/gui/ScmSkyCultureExportDialog.cpp:333
 #, qt-format
 msgid "The original sky culture was backed up to %1"
-msgstr ""
+msgstr "La cultura estelar original fue restaurada a %1"
 
 #: plugins/SkyCultureMaker/src/gui/ScmSkyCultureExportDialog.cpp:348
 msgid "Choose Export Directory"
@@ -33698,7 +33742,7 @@ msgstr "Los campos obligatorios se marcan con un asterisco (*)."
 
 #: plugins/SkyCultureMaker/src/ui_scmConstellationDialog.h:374
 msgid "English name:"
-msgstr ""
+msgstr "Nombre en inglés:"
 
 #: plugins/SkyCultureMaker/src/ui_scmConstellationDialog.h:375
 msgid ""
@@ -33709,7 +33753,7 @@ msgstr ""
 
 #: plugins/SkyCultureMaker/src/ui_scmConstellationDialog.h:376
 msgid "ID:"
-msgstr ""
+msgstr "ID:"
 
 #: plugins/SkyCultureMaker/src/ui_scmConstellationDialog.h:377
 msgid ""
@@ -33826,7 +33870,7 @@ msgstr "Información general"
 
 #: plugins/SkyCultureMaker/src/ui_scmSkyCultureDialog.h:1036
 msgid "Introduction:"
-msgstr ""
+msgstr "Introducción:"
 
 #: plugins/SkyCultureMaker/src/ui_scmSkyCultureDialog.h:1037
 msgid " A summary that could ideally be shown on a small screen entirely."
@@ -33840,7 +33884,7 @@ msgstr "Descripción (¿qué puede ver el usuario aquí?)"
 
 #: plugins/SkyCultureMaker/src/ui_scmSkyCultureDialog.h:1040
 msgid "Culture Description:"
-msgstr ""
+msgstr "Descripción de la cultura:"
 
 #: plugins/SkyCultureMaker/src/ui_scmSkyCultureDialog.h:1041
 msgid ""
@@ -33963,7 +34007,7 @@ msgstr ""
 
 #: plugins/SkyCultureMaker/src/ui_scmSkyCultureDialog.h:1062
 msgid "About the sky culture:"
-msgstr ""
+msgstr "Acerca de la cultura estelar:"
 
 #: plugins/SkyCultureMaker/src/ui_scmSkyCultureDialog.h:1063
 msgid ""
@@ -34009,7 +34053,7 @@ msgstr "Campos de entrada"
 
 #: plugins/SkyCultureMaker/src/ui_scmSkyCultureDialog.h:1077
 msgid "Type:"
-msgstr ""
+msgstr "Tipo:"
 
 #: plugins/SkyCultureMaker/src/ui_scmSkyCultureDialog.h:1078
 msgid "Star"
@@ -34021,7 +34065,7 @@ msgstr "Objeto del espacio profundo"
 
 #: plugins/SkyCultureMaker/src/ui_scmSkyCultureDialog.h:1082
 msgid "Identifier:"
-msgstr ""
+msgstr "Identificador:"
 
 #: plugins/SkyCultureMaker/src/ui_scmSkyCultureDialog.h:1083
 msgid "HIP number (e.g. 1234)"
@@ -34040,7 +34084,7 @@ msgstr ""
 
 #: plugins/SkyCultureMaker/src/ui_scmSkyCultureDialog.h:1088
 msgid "English:"
-msgstr ""
+msgstr "Inglés:"
 
 #: plugins/SkyCultureMaker/src/ui_scmSkyCultureDialog.h:1089
 msgid "Name translated to English"
@@ -34267,7 +34311,7 @@ msgstr "Mostrar línea de objeto seleccionado"
 
 #: plugins/ArchaeoLines/src/ArchaeoLines.cpp:316
 msgid "Show Line for Selected Object's Azimuth"
-msgstr "Mostrar línea para el acimut del objeto seleccionado"
+msgstr "Mostrar línea para el azimut del objeto seleccionado"
 
 #: plugins/ArchaeoLines/src/ArchaeoLines.cpp:317
 msgid "Show Line for Selected Object's Hour Angle"
@@ -34447,7 +34491,7 @@ msgid ""
 msgstr ""
 "Algunas religiones, sobre todo el Islam, se adhieren a una práctica de "
 "observar una dirección de oración hacia un lugar en particular. Se pueden "
-"mostrar las líneas de acimut para dos ubicaciones. Las ubicaciones "
+"mostrar las líneas de azimut para dos ubicaciones. Las ubicaciones "
 "predeterminadas son La Meca (Kaaba) y Jerusalén, pero puede seleccionar "
 "ubicaciones de la lista de ubicaciones de Stellarium o ingresar ubicaciones "
 "arbitrarias. Las direcciones se calculan en función de la trigonometría "
@@ -34459,7 +34503,7 @@ msgid ""
 "declination lines with custom label can be shown."
 msgstr ""
 "Además, se pueden mostrar hasta dos líneas cada una con líneas arbitrarias "
-"de acimut, altitud y declinación con etiqueta personalizada."
+"de azimut, altitud y declinación con etiqueta personalizada."
 
 #: plugins/ArchaeoLines/src/ui_archaeoLinesDialog.h:681
 msgid "ArchaeoLines Configuration"
@@ -41292,7 +41336,7 @@ msgstr "Desplazamiento del centro de la imagen:"
 
 #: plugins/LensDistortionEstimator/src/ui_lensDistortionEstimatorDialog.h:737
 msgid "Center of projection azimuth:"
-msgstr "Centro de acimut de proyección:"
+msgstr "Centro de azimut de proyección:"
 
 #: plugins/LensDistortionEstimator/src/ui_lensDistortionEstimatorDialog.h:738
 msgid "Distortion coefficients:"
