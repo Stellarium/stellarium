@@ -129,11 +129,12 @@ void copyDefaultConfigFile(const QString& newPath)
 	QString defaultConfigFilePath = StelFileMgr::findFile("data/default_cfg.ini");
 	if (defaultConfigFilePath.isEmpty())
 		qFatal("ERROR copyDefaultConfigFile failed to locate data/default_cfg.ini. Please check your installation.");
-	QFile::copy(defaultConfigFilePath, newPath);
-	if (!StelFileMgr::exists(newPath))
+	QFile defaultConfigFile(defaultConfigFilePath);
+	if (!StelFileMgr::exists(newPath) && !defaultConfigFile.copy(newPath))
 	{
-		qFatal("ERROR copyDefaultConfigFile failed to copy file %s  to %s. You could try to copy it by hand.",
-			qPrintable(defaultConfigFilePath), qPrintable(newPath));
+		qFatal("ERROR copyDefaultConfigFile failed to copy %s to %s: %s",
+		       qPrintable(defaultConfigFilePath), qPrintable(newPath),
+		       qPrintable(defaultConfigFile.errorString()));
 	}
 	QFile::setPermissions(newPath, QFile::permissions(newPath) | QFileDevice::WriteOwner);
 }
