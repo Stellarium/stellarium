@@ -9,8 +9,8 @@
 # Alexander V. Wolf <alex.v.wolf@gmail.com>, 2025
 # Georg Zotti <Georg.Zotti@univie.ac.at>, 2026
 # cardinot <mcardinot@gmail.com>, 2026
-# Alejandro Moctezuma <moctezumaalejandro25@gmail.com>, 2026
 # Víctor Vega <transifex.757ab@simplelogin.com>, 2026
+# Alejandro Moctezuma <moctezumaalejandro25@gmail.com>, 2026
 # 
 #, fuzzy
 msgid ""
@@ -19,7 +19,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: stellarium@googlegroups.com\n"
 "POT-Creation-Date: 2026-12-23 18:54+0700\n"
 "PO-Revision-Date: 2022-10-05 14:25+0000\n"
-"Last-Translator: Víctor Vega <transifex.757ab@simplelogin.com>, 2026\n"
+"Last-Translator: Alejandro Moctezuma <moctezumaalejandro25@gmail.com>, 2026\n"
 "Language-Team: Spanish (https://app.transifex.com/stellarium/teams/80998/es/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -67,7 +67,7 @@ msgstr "Marcador"
 #: src/core/modules/Asterism.cpp:478
 msgctxt "asterism origin"
 msgid "Origin"
-msgstr ""
+msgstr "Origen"
 
 #: src/core/modules/Asterism.hpp:63
 msgid "asterism"
@@ -104,7 +104,7 @@ msgstr "Alternar el modo de selección de asterismo único"
 
 #: src/core/modules/AsterismMgr.cpp:110
 msgid "Remove selection of asterisms"
-msgstr ""
+msgstr "Eliminar selección de asterismos"
 
 #: src/core/modules/AsterismMgr.cpp:111 src/ui_viewDialog.h:5489
 msgid "Ray helpers"
@@ -6277,7 +6277,7 @@ msgstr "Fin de"
 
 #: src/core/StelSkyCultureMgr.cpp:358
 msgid "Reload sky cultures"
-msgstr ""
+msgstr "Recargar culturas estelares"
 
 #: src/core/StelSkyCultureMgr.cpp:438
 msgctxt "sky culture classification"
@@ -6660,11 +6660,11 @@ msgstr "Montura altazimutal"
 
 #: src/core/SimbadSearcher.cpp:102
 msgid "No answer from the server"
-msgstr ""
+msgstr "No hay respuesta del servidor"
 
 #: src/core/SimbadSearcher.cpp:110
 msgid "Empty answer from the server"
-msgstr ""
+msgstr "Respuesta vacía del servidor"
 
 #: src/core/SimbadSearcher.cpp:114
 #: plugins/OnlineQueries/src/HipOnlineQuery.cpp:67
@@ -6677,7 +6677,7 @@ msgstr "Error al analizar la  posición"
 
 #: src/core/SimbadSearcher.cpp:236
 msgid "Unexpected answer from the server"
-msgstr ""
+msgstr "Respuesta inesperada del servidor"
 
 #: src/core/SimbadSearcher.cpp:246
 #: plugins/OnlineQueries/src/HipOnlineQuery.cpp:89
@@ -11215,7 +11215,7 @@ msgstr ""
 #: src/StelMainView.cpp:2607
 msgctxt "Screenshot default title"
 msgid "Stellarium View"
-msgstr ""
+msgstr "Vista de Stellarium"
 
 #. TRANSLATORS: short name of dataset for DSO textures
 #: src/translations.h:34
@@ -17290,7 +17290,7 @@ msgstr "Color de las líneas de constelación"
 
 #: src/ui_viewDialog.h:5509
 msgid "Click on star to show its constellation"
-msgstr "Pulse la estrella para mostrar su constelación"
+msgstr "Haga clic en la estrella para mostrar su constelación"
 
 #: src/ui_viewDialog.h:5514
 msgid "Fading duration for zodiac lines"
@@ -17314,11 +17314,11 @@ msgstr "Duración del desvanecimiento de los límites de las constelaciones"
 
 #: src/ui_viewDialog.h:5533
 msgid "Click on star to show its asterism"
-msgstr ""
+msgstr "Haga clic en la estrella para mostrar su asterismo"
 
 #: src/ui_viewDialog.h:5535
 msgid "Select single asterism"
-msgstr ""
+msgstr "Seleccionar un solo asterismo"
 
 #: src/ui_viewDialog.h:5540
 msgid "Details and Appearance"
@@ -19424,7 +19424,7 @@ msgid ""
 "altitude as at the current date and time"
 msgstr ""
 "Encuentra los momentos en que el objeto seleccionado se encuentra en el "
-"mismo acimut y altitud que en la fecha y hora actuales."
+"mismo azimut y altitud que en la fecha y hora actuales."
 
 #: src/ui_astroCalcCustomStepsDialog.h:260
 msgid "Tolerance:"
@@ -20368,39 +20368,39 @@ msgstr "Máscara de nombre de archivo:"
 
 #: src/ui_configureScreenshotsDialog.h:141
 msgid "Write EXIF tags"
-msgstr ""
+msgstr "Escribir etiquetas EXIF"
 
 #: src/ui_configureScreenshotsDialog.h:142
 msgid "Copyright:"
-msgstr ""
+msgstr "Derechos de autor:"
 
 #: src/ui_configureScreenshotsDialog.h:143
 msgid "Artist:"
-msgstr ""
+msgstr "Artista:"
 
 #: src/ui_configureScreenshotsDialog.h:145
 msgid "Examples: All rights reserved./Public domain."
-msgstr ""
+msgstr "Ejemplos: Todos los derechos reservados./Dominio público."
 
 #: src/ui_configureScreenshotsDialog.h:148
 msgid "EXIF tag 'Copyright'"
-msgstr ""
+msgstr "Etiqueta EXIF ​​«Derechos de autor»"
 
 #: src/ui_configureScreenshotsDialog.h:151
 msgid "EXIF tag 'Artist'"
-msgstr ""
+msgstr "Etiqueta EXIF ​​«Artista»"
 
 #: src/ui_configureScreenshotsDialog.h:153
 msgid "Terms:"
-msgstr ""
+msgstr "Términos:"
 
 #: src/ui_configureScreenshotsDialog.h:155
 msgid "Write hostname and OS info"
-msgstr ""
+msgstr "Escribir nombre del host e información del SO"
 
 #: src/ui_configureScreenshotsDialog.h:157
 msgid "Host ID"
-msgstr ""
+msgstr "ID del host"
 
 #: plugins/AngleMeasure/src/AngleMeasure.cpp:58
 #: plugins/AngleMeasure/src/AngleMeasure.cpp:153
@@ -21998,7 +21998,7 @@ msgstr "Esta fuente de elementos orbitales de satélites ha respondido:"
 msgid "You may have to fix a bad URL (e.g. 'reset to defaults')."
 msgstr ""
 "Es posible que tenga que corregir una URL incorrecta (por ejemplo, "
-"'restablecer a valores predeterminados')."
+"«restablecer a valores predeterminados»)."
 
 #: plugins/Satellites/src/Satellites.cpp:2865
 msgid ""
@@ -22006,7 +22006,7 @@ msgid ""
 "you may be banned from Celestrak!"
 msgstr ""
 "Esta advertencia proviene de Celestrak: DEBE esperar 2 horas antes de volver"
-" a intentarlo, de lo contrario, ¡podría ser expulsado de Celestrak!"
+" a intentarlo. De lo contrario, ¡podría ser expulsado de Celestrak!"
 
 #: plugins/Satellites/src/Satellites.cpp:2866
 msgid "See logfile for more details."
@@ -24271,7 +24271,7 @@ msgstr "Usar ajustes de Stellarium"
 #: plugins/TelescopeControl/src/gui/TelescopeConfigurationDialog.cpp:129
 #: plugins/TelescopeControl/src/gui/TelescopeConfigurationDialog.cpp:548
 msgid "J2000"
-msgstr ""
+msgstr "J2000"
 
 #: plugins/TelescopeControl/src/gui/TelescopeConfigurationDialog.cpp:201
 msgid ""
@@ -24308,6 +24308,8 @@ msgstr "J2000 (defecto)"
 msgid ""
 "Could not save the telescope \"%1\": check the host, port and device number."
 msgstr ""
+"No se pudo guardar el telescopio «%1»: compruebe el host, el puerto y el "
+"número de dispositivo."
 
 #: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:67
 msgid "N/A"
@@ -25406,7 +25408,7 @@ msgstr "local, ASCOM"
 #. TRANSLATORS: Telescope connection type
 #: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:595
 msgid "remote, ASCOM Alpaca"
-msgstr ""
+msgstr "remoto, ASCOM Alpaca"
 
 #: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:1015
 msgid "Start"
@@ -25595,6 +25597,7 @@ msgstr "Telescopio RTS2"
 #: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:648
 msgid "Telescope controlled over the network with the ASCOM Alpaca protocol"
 msgstr ""
+"Telescopio controlado a través de la red mediante el protocolo ASCOM Alpaca"
 
 #: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:650
 msgid "Nothing, just simulate one (a moving reticle)"
@@ -25609,10 +25612,12 @@ msgid ""
 "Use the coordinate system the device reports (Alpaca EquatorialSystem). Most"
 " mounts report this correctly."
 msgstr ""
+"Utiliza el sistema de coordenadas que indica el dispositivo (Alpaca "
+"EquatorialSystem). La mayoría de las monturas lo indican correctamente."
 
 #: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:661
 msgid "Auto (from device)"
-msgstr ""
+msgstr "Automático (del dispositivo)"
 
 #: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:663
 msgid "Equinox of the date (JNow)"
