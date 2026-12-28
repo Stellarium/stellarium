@@ -71,10 +71,17 @@
 #include "Landscape.hpp"
 #include "LandscapeMgr.hpp"
 #include "StelPropertyMgr.hpp"
+#include "StelLocation.hpp"
+#include "CustomObjectMgr.hpp"
 #include <QBuffer>
+#include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QSaveFile>
+#include <QMimeData>
+#include <QDragEnterEvent>
+#include <QDropEvent>
+#include <QUrl>
 #endif
 #ifdef Q_OS_ANDROID
 	#include "StelMovementMgr.hpp"
@@ -651,6 +658,9 @@ StelMainView::StelMainView(QSettings* settings)
 	setWindowIcon(QIcon(":/mainWindow/icon.bmp"));
 	initTitleI18n();
 	setObjectName("MainView");
+#ifdef HAVE_EXIV2
+	setAcceptDrops(true); // screenshots with embedded settings. Must be set before setViewport().
+#endif
 
 	setViewportUpdateMode(QGraphicsView::NoViewportUpdate);
 	setFrameShape(QFrame::NoFrame);
@@ -1079,6 +1089,8 @@ void StelMainView::init()
 	}
 	setFlagScreenshotWriteExif(configuration->value("main/screenshot_exif", true).toBool());
 	setFlagScreenshotWriteHostID(configuration->value("main/screenshot_exif_hostID", false).toBool());
+	// Comma-separated list of properties (with wildcard *) which are neither written into nor restored from screenshots, e.g. "*color, Oculars.*"
+	StelApp::getInstance().getStelPropertyManager()->setJsonExcludePatterns(configuration->value("main/screenshot_exif_exclude_properties").toStringList());
 	setScreenshotArtist(configuration->value("main/screenshot_artist", "").toString());
 	setScreenshotCopyright(configuration->value("main/screenshot_copyright", "").toString());
 	setScreenshotTerms(configuration->value("main/screenshot_terms", "").toString());
@@ -2603,9 +2615,26 @@ bool StelMainView::writeExif(StelCore *core, const QByteArray& imageBytes, QIODe
 		//#endif
 		// TBD: Other settings?
 
+		// The full set of restorable StelProperties. A screenshot with these can be dropped onto the main window to restore the settings.
+		infoMap["all_settings"] = propMgr->getPropertiesAsJson().toVariantMap();
+		// What is not available as StelProperty: time, location, view, selection. The standard EXIF tags above have the same
+		// for other programs, but rounded, and without e.g. planet or view orientation.
+		infoMap["scene"] = getSceneAsJson(core).toVariantMap();
+
 		// Convert the QVariantMap to a JSON String
 		// Using QJsonDocument::Compact removes all whitespace/newlines to save EXIF space
 		QByteArray jsonString = QJsonDocument(QJsonObject::fromVariantMap(infoMap)).toJson(QJsonDocument::Compact);
+		// A single EXIF tag cannot exceed 64kB (and in a JPEG, all EXIF data must fit into one 64kB APP1 segment).
+		// Exiv2 silently drops a larger UserComment, so better keep at least the short description.
+		qDebug() << "JSON string size to store properties to EXIF:" << jsonString.size();
+		constexpr int maxCommentSize = 56000;
+		if (jsonString.size() > maxCommentSize)
+		{
+			qWarning() << "Settings are too large for EXIF (" << jsonString.size() << "bytes). Screenshot will not include all_settings.";
+			infoMap.remove("all_settings");
+			//infoMap.remove("scene");
+			jsonString = QJsonDocument(QJsonObject::fromVariantMap(infoMap)).toJson(QJsonDocument::Compact);
+		}
 		exifData["Exif.Photo.UserComment"] = jsonString.toStdString();
 
 		exifData["Exif.Image.ImageDescription"] = QString("%1 (%2: %3°)").arg(sel.length()>0 ?  sel[0]->getNameI18n() : qc_("Stellarium View", "Screenshot default title"),
@@ -2630,6 +2659,261 @@ bool StelMainView::writeExif(StelCore *core, const QByteArray& imageBytes, QIODe
 		qWarning() << "Cannot add screenshot metadata:" << e.what();
 	}
 	return output.write(imageBytes) == imageBytes.size();
+}
+
+bool StelMainView::loadSettingsFromImage(const QString& filePath)
+{
+	// Read via QFile so that non-ASCII paths work on all platforms.
+	QFile file(filePath);
+	if (!file.open(QIODevice::ReadOnly))
+	{
+		qWarning() << "Cannot open" << filePath << "to read settings:" << file.errorString();
+		return false;
+	}
+	const QByteArray imageBytes = file.readAll();
+	file.close();
+	if (imageBytes.isEmpty())
+		return false;
+
+	QByteArray comment;
+	try
+	{
+		const auto* data = reinterpret_cast<const Exiv2::byte*>(imageBytes.constData());
+#if EXIV2_TEST_VERSION(0, 28, 0)
+		auto image = Exiv2::ImageFactory::open(data, static_cast<size_t>(imageBytes.size()));
+#else
+		auto image = Exiv2::ImageFactory::open(data, static_cast<long>(imageBytes.size()));
+#endif
+		image->readMetadata();
+		const Exiv2::ExifData &exifData = image->exifData();
+		const auto it = exifData.findKey(Exiv2::ExifKey("Exif.Photo.UserComment"));
+		if (it == exifData.end())
+		{
+			qInfo() << "No settings found in" << filePath;
+			return false;
+		}
+		// CommentValue::comment() strips the character set marker.
+		const auto *commentValue = dynamic_cast<const Exiv2::CommentValue*>(&it->value());
+		comment = QByteArray::fromStdString(commentValue ? commentValue->comment() : it->toString());
+	}
+	catch (const Exiv2::Error& e)
+	{
+		qWarning() << "Cannot read metadata from" << filePath << ":" << e.what();
+		return false;
+	}
+
+	QJsonParseError parseError;
+	const QJsonDocument doc = QJsonDocument::fromJson(comment, &parseError);
+	if (parseError.error != QJsonParseError::NoError || !doc.isObject())
+	{
+		qInfo() << "No settings found in" << filePath << "(EXIF UserComment is not JSON)";
+		return false;
+	}
+	const QJsonValue allSettings = doc.object().value("all_settings");
+	if (!allSettings.isObject())
+	{
+		qInfo() << filePath << "does not contain a full set of settings. Nothing restored.";
+		return false;
+	}
+	qInfo() << "Restoring settings from" << filePath;
+	const int failed = StelApp::getInstance().getStelPropertyManager()->setPropertiesFromJson(allSettings.toObject());
+	if (failed > 0)
+		qWarning() << failed << "settings from" << filePath << "could not be restored. See messages above.";
+	const QJsonValue scene = doc.object().value("scene");
+	if (scene.isObject())
+		restoreScene(scene.toObject());
+	else
+		qWarning() << filePath << "has settings, but no scene description. Time, location and view are left unchanged.";
+	return true;
+}
+
+static QJsonArray vec3dToJson(const Vec3d& v)
+{
+	return QJsonArray({v[0], v[1], v[2]});
+}
+
+// Returns false if json is not an array of 3 numbers.
+static bool vec3dFromJson(const QJsonValue& json, Vec3d& v)
+{
+	const QJsonArray arr = json.toArray();
+	if (arr.size() != 3 || !arr.at(0).isDouble() || !arr.at(1).isDouble() || !arr.at(2).isDouble())
+		return false;
+	v.set(arr.at(0).toDouble(), arr.at(1).toDouble(), arr.at(2).toDouble());
+	return true;
+}
+
+QJsonObject StelMainView::getSceneAsJson(StelCore *core)
+{
+	const StelMovementMgr *movMgr = core->getMovementMgr();
+	QJsonObject scene;
+	scene["jd"] = core->getJD();
+
+	const StelLocation loc = core->getCurrentLocation();
+	QJsonObject location;
+	location["name"]      = loc.name;
+	location["region"]    = loc.region;
+	location["state"]     = loc.state;
+	location["planet"]    = loc.planetName;
+	location["latitude"]  = static_cast<double>(loc.getLatitude(true));
+	location["longitude"] = static_cast<double>(loc.getLongitude(true));
+	location["altitude"]  = loc.altitude;
+	location["timezone"]  = loc.ianaTimeZone;
+	location["role"]      = QString(loc.role);
+	if (loc.lightPollutionLuminance.isValid())
+		location["light_pollution_luminance"] = loc.lightPollutionLuminance.toDouble();
+	scene["location"] = location;
+
+	scene["projection"]      = core->getCurrentProjectionTypeKey();
+	scene["viewport_offset"] = QJsonArray({core->getViewportHorizontalOffset(), core->getViewportVerticalOffset()});
+	scene["mount_mode"]      = static_cast<int>(movMgr->getMountMode());
+	scene["view_j2000"]      = vec3dToJson(movMgr->getViewDirectionJ2000());
+	scene["up_j2000"]        = vec3dToJson(movMgr->getViewUpVectorJ2000());
+	scene["fov"]             = movMgr->getCurrentFov();
+	scene["tracking"]        = movMgr->getFlagTracking();
+
+	const auto sel = StelApp::getInstance().getStelObjectMgr().getSelectedObject();
+	if (!sel.isEmpty())
+	{
+		QJsonObject selected;
+		selected["type"]  = sel[0]->getType();
+		selected["id"]    = sel[0]->getID();
+		selected["name"]  = sel[0]->getEnglishName();
+		selected["j2000"] = vec3dToJson(sel[0]->getJ2000EquatorialPos(core)); // direction for a marker if the object is not available on restore
+		scene["selected"] = selected;
+	}
+	return scene;
+}
+
+void StelMainView::restoreScene(const QJsonObject& scene)
+{
+	StelCore *core = StelApp::getInstance().getCore();
+	StelMovementMgr *movMgr = core->getMovementMgr();
+	StelObjectMgr *objMgr = &StelApp::getInstance().getStelObjectMgr();
+
+	// 1. Location. Without transition, and keeping the landscape which has just been restored by the properties.
+	const QJsonObject location = scene.value("location").toObject();
+	if (location.value("latitude").isDouble() && location.value("longitude").isDouble() && location.value("planet").isString())
+	{
+		StelLocation loc = core->getCurrentLocation(); // keeps fields we do not store
+		loc.name       = location.value("name").toString();
+		loc.region     = location.value("region").toString();
+		loc.state      = location.value("state").toString();
+		loc.planetName = location.value("planet").toString();
+		loc.setLatitude(static_cast<float>(location.value("latitude").toDouble()));
+		loc.setLongitude(static_cast<float>(location.value("longitude").toDouble()));
+		loc.altitude   = location.value("altitude").toInt();
+		loc.ianaTimeZone = location.value("timezone").toString(loc.ianaTimeZone);
+		const QString role = location.value("role").toString();
+		loc.role       = role.isEmpty() ? QChar('X') : role.at(0);
+		if (location.value("light_pollution_luminance").isDouble())
+			loc.lightPollutionLuminance = location.value("light_pollution_luminance").toDouble();
+		const LandscapeMgr *landscapeMgr = GETSTELMODULE(LandscapeMgr);
+		core->moveObserverTo(loc, 0., 0., landscapeMgr ? landscapeMgr->getCurrentLandscapeID() : QString());
+	}
+	else
+		qWarning() << "Scene has no valid location. Location left unchanged.";
+
+	// 2. Time. Positions and transformation matrices must be current before we can set the view.
+	if (scene.value("jd").isDouble())
+		core->setJD(scene.value("jd").toDouble());
+	else
+		qWarning() << "Scene has no valid date. Time left unchanged.";
+	core->update(0.);
+
+	// 3. Projection and view
+	if (scene.value("projection").isString())
+		core->setCurrentProjectionTypeKey(scene.value("projection").toString());
+	const QJsonArray offset = scene.value("viewport_offset").toArray();
+	if (offset.size() == 2 && offset.at(0).isDouble() && offset.at(1).isDouble())
+		core->setViewportOffset(offset.at(0).toDouble(), offset.at(1).toDouble());
+	const int mountMode = scene.value("mount_mode").toInt(-1);
+	if (mountMode >= StelMovementMgr::MountAltAzimuthal && mountMode <= StelMovementMgr::MountSupergalactic)
+		movMgr->setMountMode(static_cast<StelMovementMgr::MountMode>(mountMode));
+	movMgr->setFlagTracking(false); // else tracking of the old selection would override the view direction
+	Vec3d view, up;
+	if (vec3dFromJson(scene.value("view_j2000"), view))
+	{
+		if (vec3dFromJson(scene.value("up_j2000"), up))
+			movMgr->setViewUpVectorJ2000(up);
+		movMgr->setViewDirectionJ2000(view);
+	}
+	else
+		qWarning() << "Scene has no valid view direction. View left unchanged.";
+	if (scene.value("fov").isDouble())
+		movMgr->zoomTo(scene.value("fov").toDouble(), 0.f);
+
+	// 4. Selection
+	const QJsonObject selected = scene.value("selected").toObject();
+	if (selected.isEmpty())
+	{
+		objMgr->unSelect();
+		return;
+	}
+	const QString type = selected.value("type").toString();
+	const QString id   = selected.value("id").toString();
+	const QString name = selected.value("name").toString();
+	StelObjectP obj = objMgr->searchByID(type, id); // logs a warning if the module for this type is not loaded.
+	bool found = obj && objMgr->setSelectedObject(obj);
+	if (!found && !name.isEmpty())
+		found = objMgr->findAndSelect(name, type) || objMgr->findAndSelect(name); // the latter also finds a marker from an earlier restore
+	Vec3d pos;
+	if (!found && vec3dFromJson(selected.value("j2000"), pos))
+	{
+		const QString markerName = name.isEmpty() ? id : name;
+		qWarning() << "Selected object" << markerName << "of type" << type << "is not available. Placing a marker at its position.";
+		CustomObjectMgr *customObjectMgr = GETSTELMODULE(CustomObjectMgr);
+		if (customObjectMgr && !markerName.isEmpty())
+		{
+			customObjectMgr->addCustomObject(markerName, pos, true);
+			found = objMgr->findAndSelect(markerName);
+		}
+	}
+	if (found && scene.value("tracking").toBool())
+		movMgr->setFlagTracking(true);
+}
+
+// QGraphicsView forwards drag&drop to the scene, where no item accepts drops. Handle it here without calling the base class.
+static QString droppedImageFile(const QMimeData *mimeData)
+{
+	static const QStringList suffixes = {"png", "jpg", "jpeg", "tif", "tiff"};
+	if (mimeData->hasUrls())
+	{
+		const auto urls = mimeData->urls();
+		for (const QUrl &url : urls)
+		{
+			if (url.isLocalFile() && suffixes.contains(QFileInfo(url.toLocalFile()).suffix().toLower()))
+				return url.toLocalFile();
+		}
+	}
+	return QString();
+}
+
+void StelMainView::dragEnterEvent(QDragEnterEvent *event)
+{
+	if (!droppedImageFile(event->mimeData()).isEmpty())
+		event->acceptProposedAction();
+	else
+		event->ignore();
+}
+
+void StelMainView::dragMoveEvent(QDragMoveEvent *event)
+{
+	if (!droppedImageFile(event->mimeData()).isEmpty())
+		event->acceptProposedAction();
+	else
+		event->ignore();
+}
+
+void StelMainView::dropEvent(QDropEvent *event)
+{
+	const QString filePath = droppedImageFile(event->mimeData());
+	if (filePath.isEmpty())
+	{
+		event->ignore();
+		return;
+	}
+	event->acceptProposedAction();
+	loadSettingsFromImage(filePath);
 }
 #endif
 

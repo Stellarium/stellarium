@@ -20,6 +20,7 @@
 #ifndef STELMAINVIEW_HPP
 #define STELMAINVIEW_HPP
 
+#include <QJsonObject>
 #include <QCoreApplication>
 #include <QGraphicsView>
 #include <QEventLoop>
@@ -284,6 +285,13 @@ protected:
 	void mouseMoveEvent(QMouseEvent *event) override;
 
 	bool eventFilter(QObject *obj, QEvent *event) override;
+#ifdef HAVE_EXIV2
+	//! Accept image files dragged onto the main window. See dropEvent().
+	void dragEnterEvent(QDragEnterEvent *event) override;
+	void dragMoveEvent(QDragMoveEvent *event) override;
+	//! Handle a dropped screenshot: if it contains a full set of settings, restore them. See loadSettingsFromImage().
+	void dropEvent(QDropEvent *event) override;
+#endif
 signals:
 	//! emitted when window size has changed
 	void sizeChanged(const QSize &sz);
@@ -409,8 +417,25 @@ private:
 	//! - XMP AVM (Astronomical Visualization Metadata) https://noirlab.edu/public/education/avm/
 	//!           A full table is at https://noirlab.edu/public/media/archives/techdocs/pdf/techdoc115.pdf
 	//! - Exif.Photo.UserComment other data in JSON format. If an object is selected, its infoMap is integrated into the JSON.
+	//!           The entry "all_settings" holds the values of all restorable StelProperties, see StelPropertyMgr::getPropertiesAsJson().
+	//!           The entry "scene" holds what is not available as StelProperty, in full precision: JD, location, projection,
+	//!           viewport offset, view direction, field of view, mount mode and the selected object. See restoreScene().
 	bool writeExif(StelCore *core, const QByteArray& imageBytes, QIODevice& output,
 	               const int imWidth, const int imHeight, const StelProjectorP& screenshotProjector);
+	//! Collect the "scene" entry for the screenshot metadata.
+	static QJsonObject getSceneAsJson(StelCore *core);
+	//! Restore location, time, projection, view and selection from a "scene" entry created by getSceneAsJson().
+	//! This must be called after the StelProperties have been restored: setting the location explicitly then overrides
+	//! a location which was set by a restored landscape ("landscape sets location").
+	//! If the selected object is not available here (e.g. minor body not in ssystem_minor.ini, or plugin not loaded),
+	//! a marker with its name is placed at its position and selected instead.
+	static void restoreScene(const QJsonObject& scene);
+	//! Read Exif.Photo.UserComment from the image file at @arg filePath and, if its JSON content contains
+	//! a full set of settings in "all_settings", apply them with StelPropertyMgr::setPropertiesFromJson(),
+	//! followed by restoreScene() for the "scene" entry.
+	//! Screenshots of version 26.4 only have the short scene description and are left alone.
+	//! @return true if the file contained a full set of settings (even when some of them could not be applied).
+	bool loadSettingsFromImage(const QString& filePath);
 	bool flagScreenShotWriteExif; // Write metadata EXIF/XMP tags into screenshots, including anything of the following
 	bool flagScreenShotWriteHostID; // Write computer name and OS
 	QString screenShotArtist;
