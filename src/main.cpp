@@ -240,9 +240,28 @@ int main(int argc, char **argv)
 	setlocale(LC_NUMERIC, "C");
 
 #ifdef Q_OS_ANDROID
+	const int sdkVersion = QNativeInterface::QAndroidApplication::sdkVersion();
+	if (sdkVersion >= 23 && sdkVersion < 30)
+	{
+		// StelFileMgr needs to read the data files installed on shared storage before startup can continue.
+		const QString permission = QStringLiteral("android.permission.READ_EXTERNAL_STORAGE");
+		const QString dataRoot = qEnvironmentVariable("STELLARIUM_DATA_ROOT", ".");
+		if (QtAndroidPrivate::checkPermission(permission).result() != QtAndroidPrivate::Authorized &&
+		    !QFile(dataRoot + "/" CHECK_FILE).open(QIODevice::ReadOnly) &&
+		    !QFile::exists("assets:/" CHECK_FILE))
+		{
+			auto request = QtAndroidPrivate::requestPermission(permission);
+			request.waitForFinished();
+			if (request.resultCount() == 0 || request.result() != QtAndroidPrivate::Authorized)
+			{
+				qCritical() << "Read access to shared Stellarium data denied.";
+				return 1;
+			}
+		}
+	}
 	// The all-files access check and settings action require Android 11 (API level 30).
-	if (QNativeInterface::QAndroidApplication::sdkVersion() >= 30 &&
-	    !QJniObject::callStaticMethod<jboolean>("android/os/Environment", "isExternalStorageManager"))
+	else if (sdkVersion >= 30 &&
+	         !QJniObject::callStaticMethod<jboolean>("android/os/Environment", "isExternalStorageManager"))
 	{
 		QJniEnvironment env;
 		QJniObject activity = QtAndroidPrivate::activity();
