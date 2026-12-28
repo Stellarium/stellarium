@@ -1,35 +1,36 @@
 <h2>Cena de teste</h2>
 
-<p>Esta cena é mais útil quando usada como ensaio para seus próprios
-desenvolvimentos. Você deverá fazer uma cópia da pasta da cena e modificar à
-vontade, tente configurações materiais ou outros detalhes para descobrir
-como esta extensão se comporta. Então, construa e apresente seu próprio
+<p>Esta cena é útil principalmente como ambiente de testes para seus próprios
+desenvolvimentos. Você deve fazer uma cópia da pasta da cena e modificá-la à
+vontade, testar configurações de materiais ou outros detalhes para descobrir
+como este plug-in se comporta. Depois, compile e apresente seu próprio
 trabalho!</p>
 
-<h4>Coordenar e orientar testes</h4>
+<h4>Testes de coordenadas e de orientação</h4>
 
-<p>Os pilares mostrados aqui, como visto no centro da estrutura, demonstram uma
-visão aproximada (sem precisão!) para as posições do solstício/equinócio
-nascer-do-sol/pôr-do-sol nas latitudes da Europa central. Os pilares
-centrais fornecem uma linha leste-oeste. A grade de coordenadas do
-levantamento visível no chão não se alinha com o norte geográfico. Uma
-rotação de -4,2 graus (teste para convergência meridiana) precisa ser
-compensada, por exemplo, enquanto os pilares centrais precisam sempre e
-unicamente apontar para o oeste-leste, as linhas da grade atingem levemente
-o horizonte norte (4,2 graus) a sua esquerda!</p>
+<p>Os pilares mostrados aqui, vistos do centro da estrutura, fornecem uma visão
+aproximada (não de alta precisão!) das posições do nascer e do ocaso do Sol
+nos solstícios e equinócios em latitudes da Europa Central. Os pilares
+centrais fornecem uma linha leste-oeste. A grade de coordenadas topográficas
+visível no piso não está alinhada com o norte geográfico. Uma rotação de
+-4,2° (teste para a convergência dos meridianos) deve ser compensada, ou
+seja, embora os pilares centrais devam absoluta e sempre apontar na direção
+oeste-leste, as linhas da grade atingem o horizonte norte ligeiramente
+(4,2°) à esquerda do norte!</p>
 
-<p>Coordenadas para navegação no solo (Ctrl+R, T) deverão mostrar as
-coordenadas visíveis pelas bordas sul e oeste do solo.</p>
+<p>As coordenadas do terreno durante a caminhada (Ctrl+R, T) devem exibir as
+coordenadas visíveis ao longo das bordas sul e oeste do terreno.</p>
 
-<h4>Teste material</h4>
+<h4>Teste de material</h4>
 
-<p>Este modelo também é usado para testar a capacidade gráfica de uma
-extensão. Você pode alterar os parâmetros dos materiais para criar efeitos
-cômicos como esferas semitransparentes ou com tijolos que brilham no escuro.</p>
+<p>Este modelo também é usado para testar os recursos gráficos do plug-in. Você
+pode experimentar os parâmetros dos materiais para criar efeitos divertidos,
+como esferas de tijolos semitransparentes ou que brilham no escuro.</p>
 
-<p>Para testar os recursos temporais, os pilares e esferas são visíveis apenas
-entre os anos de 2000 e 2020. Edite o arquivo do material para alterar isto.</p>
+<p>Para testar recursos temporais, os pilares e as esferas ficam visíveis
+somente entre os anos 2000 e 2020. Edite o arquivo de materiais para alterar
+isso!</p>
 
 <h4>Modelo</h4>
-<p>Cena de teste para o desenvolvimento de Stellarium/scenery3d. Exporte de
+<p>Cena de teste para o desenvolvimento do Stellarium/scenery3d. Exportada de
 SU8-Kerkythea-KT2OBJ.</p>
