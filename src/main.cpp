@@ -239,7 +239,9 @@ int main(int argc, char **argv)
 	setlocale(LC_NUMERIC, "C");
 
 #ifdef Q_OS_ANDROID
-	if (!QJniObject::callStaticMethod<jboolean>("android/os/Environment", "isExternalStorageManager"))
+	// The all-files access check and settings action require Android 11 (API level 30).
+	if (QNativeInterface::QAndroidApplication::sdkVersion() >= 30 &&
+	    !QJniObject::callStaticMethod<jboolean>("android/os/Environment", "isExternalStorageManager"))
 	{
 		QJniEnvironment env;
 		QJniObject activity = QtAndroidPrivate::activity();
