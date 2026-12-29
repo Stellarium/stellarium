@@ -25,7 +25,6 @@
 #include <QString>
 #include <QDebug>
 #include <QStandardPaths>
-#include <QProcessEnvironment>
 #include <QtGlobal>
 
 #include <cstdio>
@@ -65,18 +64,7 @@ void StelFileMgr::init()
 	userDir = QDir::homePath() + "/.stellarium";
 #endif
 
-#if QT_VERSION >= 0x050A00
-	if (qEnvironmentVariableIsSet("STEL_USERDIR"))
-	{
-		userDir=qEnvironmentVariable("STEL_USERDIR");
-	}
-#else
-	QByteArray userDirCand=qgetenv("STEL_USERDIR");
-	if (!userDirCand.isEmpty())
-	{
-		userDir=QString::fromLocal8Bit(userDirCand);
-	}
-#endif
+	userDir = qEnvironmentVariable("STEL_USERDIR", userDir);
 
 	if (!QFile(userDir).exists())
 	{
@@ -106,7 +94,7 @@ void StelFileMgr::init()
 	// Determine install data directory location
 	QStringList searchPaths;
 
-	searchPaths += QProcessEnvironment::systemEnvironment().value("STELLARIUM_DATA_ROOT", ".");
+	searchPaths += qEnvironmentVariable("STELLARIUM_DATA_ROOT", ".");
 
 #if defined(Q_OS_ANDROID)
 	searchPaths += "assets:";
