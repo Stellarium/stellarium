@@ -63,6 +63,7 @@ AppDir:
       - usr/share/doc/*/NEWS.*
   runtime:
     env:
+      STELLARIUM_DATA_ROOT: $APPDIR/usr/share/stellarium
       APPDIR_LIBRARY_PATH: $APPDIR/lib/x86_64-linux-gnu:$APPDIR/usr/lib/x86_64-linux-gnu:$APPDIR/usr/lib/x86_64-linux-gnu/pulseaudio
       QTWEBENGINEPROCESS_PATH: $APPDIR/usr/lib/x86_64-linux-gnu/qt5/libexec/QtWebEngineProcess
       QTWEBENGINE_DISABLE_SANDBOX: 1
