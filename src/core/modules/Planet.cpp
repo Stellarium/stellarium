@@ -3150,7 +3150,7 @@ QPair<Vec4d, Vec3d> Planet::getSubSolarObserverPoints(const StelCore *core, bool
 	// When observing from the same planet, the result delivers NaN. This causes red Saturn rings. (#4619)
 	// Tentative solution: Use data for Earth observer.
 	Vec3d r_e;
-	if (core->getCurrentPlanet()->ID == ID)
+	if (core->getCurrentPlanet() == this)
 		r_e= PrecNut*StelCore::matVsop87ToJ2000*GETSTELMODULE(SolarSystem)->getEarth()->getHeliocentricEclipticPos();
 	else
 		r_e= PrecNut*StelCore::matVsop87ToJ2000*core->getCurrentPlanet()->getHeliocentricEclipticPos();
@@ -3343,6 +3343,7 @@ float Planet::getVMagnitude(const StelCore* core, double eclipseFactor) const
 	const double dr = std::sqrt(observerPlanetRq*planetRq);
 	const double cos_chi = (observerPlanetRq + planetRq - observerRq)/(2.0*dr);
 	const double phaseAngle = std::acos(cos_chi);
+	const bool observedFromEarth=core->getCurrentLocation().planetName==L1S("Earth");
 
 	double shadowFactor = 1.;
 	// Check if the satellite is inside the inner shadow of the parent planet:
@@ -3412,7 +3413,7 @@ float Planet::getVMagnitude(const StelCore* core, double eclipseFactor) const
 	}
 
 	// Lunar Magnitude from Earth: This is a combination of Russell 1916 (!) with its albedo dysbalance, Krisciunas-Schaefer (1991) for the opposition surge, and Agrawal (2016) for the contribution of earthshine.
-	if (core->getCurrentLocation().planetName==L1S("Earth") && ID==PLANET_ID("Moon"))
+	if (observedFromEarth && ID==PLANET_ID("Moon"))
 	{
 		const auto observerHelioVelocity = core->getObserverHeliocentricEclipticVelocity();
 		const double signedPhaseAngle = isWaning(observerHelioPos, observerHelioVelocity) ? phaseAngle : -phaseAngle;
@@ -3449,7 +3450,7 @@ float Planet::getVMagnitude(const StelCore* core, double eclipseFactor) const
 	}
 
 	// Use empirical formulae for main planets when seen from earth. MallamaHilton_2018 also work from other locations.
-	if (Planet::getApparentMagnitudeAlgorithm()==MallamaHilton_2018 || core->getCurrentLocation().planetName==L1S("Earth"))
+	if (Planet::getApparentMagnitudeAlgorithm()==MallamaHilton_2018 || observedFromEarth)
 	{
 		const double phaseDeg=phaseAngle*M_180_PI;
 		const double d = 5. * log10(dr);
@@ -3467,116 +3468,123 @@ float Planet::getVMagnitude(const StelCore* core, double eclipseFactor) const
 			case UndefinedAlgorithm:	// The most recent solution should be activated by default
 			case MallamaHilton_2018:
 			{
-				if (ID==PLANET_ID("Mercury"))
-					return static_cast<float>(-0.613 + d + ((((((-3.0334e-12*phaseDeg + 1.6893e-9)*phaseDeg -3.4265e-7)*phaseDeg) + 3.3644e-5)*phaseDeg - 1.6336e-3)*phaseDeg + 6.3280e-2)*phaseDeg);
-				if (ID==PLANET_ID("Venus"))
+				switch (ID)
 				{
-					if (phaseDeg<=163.7)
-						return static_cast<float>(-4.384 + d + (((8.938e-9*phaseDeg - 2.814e-6)*phaseDeg + 3.687e-4)*phaseDeg - 1.044e-3)*phaseDeg);
-					else
-						return static_cast<float>(236.05828 + d + (8.39034e-3*phaseDeg - 2.81914)*phaseDeg);
-				}
-				if (ID==PLANET_ID("Earth"))
-					return static_cast<float>(-3.99 + d + ((2.054e-4*phaseDeg - 1.060e-3)*phaseDeg));
-				if (ID==PLANET_ID("Mars"))
-				{
-					double V=d;
-					const QPair<Vec4d,Vec3d>axis=getSubSolarObserverPoints(core);
-					V+=re.getMarsMagLs(0.5*(axis.first[2]+axis.second[2]), true); // albedo effect
-					Q_ASSERT(abs(re.getMarsMagLs(0.5*(axis.first[2]+axis.second[2]), true)) < 0.2);
-					// determine orbital longitude
-					const Vec3d pos=getHeliocentricEclipticPos();
-					double lng, lat;
-					StelUtils::rectToSphe(&lng, &lat, pos);
-					const double orbLong=StelUtils::fmodpos(lng-getRotAscendingNode(), 2.*M_PI);
-					V+=re.getMarsMagLs(orbLong, false); // Orbital Longitude effect
-					Q_ASSERT(abs(re.getMarsMagLs(orbLong, false)) < 0.1 );
-					if(phaseDeg<=50)
-						V += (-0.0001302*phaseDeg + 0.02267)*phaseDeg -1.601;
-					else
-						V += ( 0.0003445*phaseDeg - 0.02573)*phaseDeg -0.367;
-					return static_cast<float>(V);
-				}
-				if (ID==PLANET_ID("Jupiter"))
-				{
-					if (phaseDeg<=12)
-						return static_cast<float>(-9.395 + d + (6.16e-4*phaseDeg -3.7e-4)*phaseDeg);
-					else {
-						const double p= phaseDeg/180.;
-						const double bracket= 1.0 + (((((-1.876*p + 2.809)*p - 0.062)*p -0.363)*p -1.507)*p);
-						return static_cast<float>(-9.428 + d - 2.5*log10(bracket));
-					}
-				}
-				if (ID==PLANET_ID("Saturn"))
-				{
-					if (phaseDeg<6.5)
+					case PLANET_ID("Mercury"):
+						return static_cast<float>(-0.613 + d + ((((((-3.0334e-12*phaseDeg + 1.6893e-9)*phaseDeg -3.4265e-7)*phaseDeg) + 3.3644e-5)*phaseDeg - 1.6336e-3)*phaseDeg + 6.3280e-2)*phaseDeg);
+					case PLANET_ID("Venus"):
 					{
-						// Note: this is really only for phaseAngle<6, i.e. from Earth.
-						// add rings computation
+						if (phaseDeg<=163.7)
+							return static_cast<float>(-4.384 + d + (((8.938e-9*phaseDeg - 2.814e-6)*phaseDeg + 3.687e-4)*phaseDeg - 1.044e-3)*phaseDeg);
+						else
+							return static_cast<float>(236.05828 + d + (8.39034e-3*phaseDeg - 2.81914)*phaseDeg);
+					}
+					case PLANET_ID("Earth"):
+						return static_cast<float>(-3.99 + d + ((2.054e-4*phaseDeg - 1.060e-3)*phaseDeg));
+					case PLANET_ID("Mars"):
+					{
+						double V=d;
 						const QPair<Vec4d,Vec3d>axis=getSubSolarObserverPoints(core);
-						const double be=axis.first[0];
-						const double bs=axis.second[0];
-						double beta= be*bs; beta=(beta<=0 ? 0. : sqrt(beta));
-						return static_cast<float>(-8.914 + d + 0.026*phaseDeg - (1.825+0.378*exp(-2.25*phaseDeg))*sin(beta) );
+						V+=re.getMarsMagLs(0.5*(axis.first[2]+axis.second[2]), true); // albedo effect
+						Q_ASSERT(abs(re.getMarsMagLs(0.5*(axis.first[2]+axis.second[2]), true)) < 0.2);
+						// determine orbital longitude
+						const Vec3d pos=getHeliocentricEclipticPos();
+						double lng, lat;
+						StelUtils::rectToSphe(&lng, &lat, pos);
+						const double orbLong=StelUtils::fmodpos(lng-getRotAscendingNode(), 2.*M_PI);
+						V+=re.getMarsMagLs(orbLong, false); // Orbital Longitude effect
+						Q_ASSERT(abs(re.getMarsMagLs(orbLong, false)) < 0.1 );
+						if(phaseDeg<=50)
+							V += (-0.0001302*phaseDeg + 0.02267)*phaseDeg -1.601;
+						else
+							V += ( 0.0003445*phaseDeg - 0.02573)*phaseDeg -0.367;
+						return static_cast<float>(V);
 					}
-					else
+					case PLANET_ID("Jupiter"):
 					{
-						// Expression (12). This gives magV for the globe only, no ring.
-						return static_cast<float>(-8.94+d+(((4.767e-9*phaseDeg-1.505e-6)*phaseDeg + 2.672e-4)*phaseDeg + 2.446e-4)*phaseDeg);
+						if (phaseDeg<=12)
+							return static_cast<float>(-9.395 + d + (6.16e-4*phaseDeg -3.7e-4)*phaseDeg);
+						else {
+							const double p= phaseDeg/180.;
+							const double bracket= 1.0 + (((((-1.876*p + 2.809)*p - 0.062)*p -0.363)*p -1.507)*p);
+							return static_cast<float>(-9.428 + d - 2.5*log10(bracket));
+						}
 					}
-				}
-				if (ID==PLANET_ID("Uranus"))
-				{
-					const QPair<Vec4d,Vec3d>axis=getSubSolarObserverPoints(core);
-					const double phiP=0.5*M_180_PI*(abs(axis.first[1])+abs(axis.second[1]));
+					case PLANET_ID("Saturn"):
+					{
+						if (phaseDeg<6.5)
+						{
+							// Note: this is really only for phaseAngle<6, i.e. from Earth.
+							// add rings computation
+							const QPair<Vec4d,Vec3d>axis=getSubSolarObserverPoints(core);
+							const double be=axis.first[0];
+							const double bs=axis.second[0];
+							double beta= be*bs; beta=(beta<=0 ? 0. : sqrt(beta));
+							return static_cast<float>(-8.914 + d + 0.026*phaseDeg - (1.825+0.378*exp(-2.25*phaseDeg))*sin(beta) );
+						}
+						else
+						{
+							// Expression (12). This gives magV for the globe only, no ring.
+							return static_cast<float>(-8.94+d+(((4.767e-9*phaseDeg-1.505e-6)*phaseDeg + 2.672e-4)*phaseDeg + 2.446e-4)*phaseDeg);
+						}
+					}
+					case PLANET_ID("Uranus"):
+					{
+						const QPair<Vec4d,Vec3d>axis=getSubSolarObserverPoints(core);
+						const double phiP=0.5*M_180_PI*(abs(axis.first[1])+abs(axis.second[1]));
 
-					return static_cast<float>(-7.110 + d - 8.4e-4*phiP + (1.045e-4*phaseDeg+6.587e-3)*phaseDeg );
-				}
-				if (ID==PLANET_ID("Neptune"))
-				{
-					int yy, mm, dd;
-					StelUtils::getDateFromJulianDay(core->getJD(), &yy, &mm, &dd);
-					const double t=StelUtils::yearFraction(yy, mm, dd);
-					double V=d-6.89;
-					if ((1980.0<=t) && (t<=2000.0))
-						V-=0.0054*(t-1980.);
-					else if (t>2000.0)
-						V-=0.11;
+						return static_cast<float>(-7.110 + d - 8.4e-4*phiP + (1.045e-4*phaseDeg+6.587e-3)*phaseDeg );
+					}
+					case PLANET_ID("Neptune"):
+					{
+						int yy, mm, dd;
+						StelUtils::getDateFromJulianDay(core->getJD(), &yy, &mm, &dd);
+						const double t=StelUtils::yearFraction(yy, mm, dd);
+						double V=d-6.89;
+						if ((1980.0<=t) && (t<=2000.0))
+							V-=0.0054*(t-1980.);
+						else if (t>2000.0)
+							V-=0.11;
 
-					return static_cast<float>(V +(9.617e-5*phaseDeg +7.944e-3)*phaseDeg);
-				}
-				if (ID==PLANET_ID("Pluto"))
-					return static_cast<float>(-1.01 + d);
+						return static_cast<float>(V +(9.617e-5*phaseDeg +7.944e-3)*phaseDeg);
+					}
+					case PLANET_ID("Pluto"):
+						return static_cast<float>(-1.01 + d);
 
-				// AW 2017: I've added special case for Jupiter's moons when they are in the shadow of Jupiter.
-				// TODO: Need experimental data to fitting to real world or the scientific paper with description of model.
-				// GZ 2017-09: Phase coefficients for I and III corrected, based on original publication (Stebbins&Jacobsen 1928) now.
-				// AW 2020-02: Let's use linear model in the first approximation for smooth reduce the brightness of Jovian moons for get more realistic look
-				if (core->getCurrentLocation().planetName==L1S("Earth")) // phase angle corrections only work for the small phase angles visible on earth.
-				{
-					if (ID==PLANET_ID("Io"))
-					{
-						const float mag = static_cast<float>(-1.68 + d + phaseDeg*(0.046  - 0.0010 *phaseDeg));
-						return shadowFactor<1.0 ? static_cast<float>(13.*(1.-shadowFactor)) + mag : mag;
+						// AW 2017: I've added special case for Jupiter's moons when they are in the shadow of Jupiter.
+						// TODO: Need experimental data to fitting to real world or the scientific paper with description of model.
+						// GZ 2017-09: Phase coefficients for I and III corrected, based on original publication (Stebbins&Jacobsen 1928) now.
+						// AW 2020-02: Let's use linear model in the first approximation for smooth reduce the brightness of Jovian moons for get more realistic look
+					default:
+						if (observedFromEarth){
+							switch (ID)
+							{
+								case PLANET_ID("Io"):
+								{
+									const float mag = static_cast<float>(-1.68 + d + phaseDeg*(0.046  - 0.0010 *phaseDeg));
+									return shadowFactor<1.0 ? static_cast<float>(13.*(1.-shadowFactor)) + mag : mag;
+								}
+								case PLANET_ID("Europa"):
+								{
+									const float mag = static_cast<float>(-1.41 + d + phaseDeg*(0.0312 - 0.00125*phaseDeg));
+									return shadowFactor<1.0 ? static_cast<float>(13.*(1.-shadowFactor)) + mag : mag;
+								}
+								case PLANET_ID("Ganymede"):
+								{
+									const float mag = static_cast<float>(-2.09 + d + phaseDeg*(0.0323 - 0.00066*phaseDeg));
+									return shadowFactor<1.0 ? static_cast<float>(13.*(1.-shadowFactor)) + mag : mag;
+								}
+								case PLANET_ID("Callisto"):
+								{
+									const float mag = static_cast<float>(-1.05 + d + phaseDeg*(0.078  - 0.00274*phaseDeg));
+									return shadowFactor<1.0 ? static_cast<float>(13.*(1.-shadowFactor)) + mag : mag;
+								}
+								default:
+									if (!fuzzyEquals(absoluteMagnitude,-99.f) && ID!=PLANET_ID("Moon"))
+											return absoluteMagnitude+static_cast<float>(d);
+							}
+						}
 					}
-					if (ID==PLANET_ID("Europa"))
-					{
-						const float mag = static_cast<float>(-1.41 + d + phaseDeg*(0.0312 - 0.00125*phaseDeg));
-						return shadowFactor<1.0 ? static_cast<float>(13.*(1.-shadowFactor)) + mag : mag;
-					}
-					if (ID==PLANET_ID("Ganymede"))
-					{
-						const float mag = static_cast<float>(-2.09 + d + phaseDeg*(0.0323 - 0.00066*phaseDeg));
-						return shadowFactor<1.0 ? static_cast<float>(13.*(1.-shadowFactor)) + mag : mag;
-					}
-					if (ID==PLANET_ID("Callisto"))
-					{
-						const float mag = static_cast<float>(-1.05 + d + phaseDeg*(0.078  - 0.00274*phaseDeg));
-						return shadowFactor<1.0 ? static_cast<float>(13.*(1.-shadowFactor)) + mag : mag;
-					}
-					if (!fuzzyEquals(absoluteMagnitude,-99.f) && ID!=PLANET_ID("Moon"))
-						return absoluteMagnitude+static_cast<float>(d);
-				}
 				break;
 			}
 
@@ -3585,76 +3593,79 @@ float Planet::getVMagnitude(const StelCore* core, double eclipseFactor) const
 				// GZ2017: This is taken straight from the Explanatory Supplement to the Astronomical Ephemeris 2013 (chap. 10.3)
 				// AW2017: Updated data from Errata in The Explanatory Supplement to the Astronomical Almanac (3rd edition, 1st printing)
 				//         http://aa.usno.navy.mil/publications/docs/exp_supp_errata.pdf (Last update: 1 December 2016)
-				if (ID==PLANET_ID("Mercury"))
-					return static_cast<float>(-0.6 + d + (((3.02e-6*phaseDeg - 0.000488)*phaseDeg + 0.0498)*phaseDeg));
-				if (ID==PLANET_ID("Venus"))
+				switch (ID)
 				{
-					// there are two regions strongly enclosed per phaseDeg (2.2..163.6..170.2). However, we must deliver a solution for every case.
-					// GZ: The model seems flawed. See https://sourceforge.net/p/stellarium/discussion/278769/thread/b7cab45f62/?limit=25#907d
-					// In this case, it seems better to deviate from the paper and --- only for the inferior conjunction --
-					// use a more modern value from Mallama&Hilton, https://doi.org/10.1016/j.ascom.2018.08.002
-					// The reversal and intermediate peak is real and due to forward scattering on sulphur acide droplets.
-					if (phaseDeg<163.6)
-						return static_cast<float>(-4.47 + d + ((0.13e-6*phaseDeg + 0.000057)*phaseDeg + 0.0103)*phaseDeg);
-					else
-						return static_cast<float>(236.05828 + d - 2.81914*phaseDeg + 8.39034E-3*phaseDeg*phaseDeg);
-				}
-				if (ID==PLANET_ID("Earth"))
-					return static_cast<float>(-3.87 + d + (((0.48e-6*phaseDeg + 0.000019)*phaseDeg + 0.0130)*phaseDeg));
-				if (ID==PLANET_ID("Mars"))
-					return static_cast<float>(-1.52 + d + 0.016*phaseDeg);
-				if (ID==PLANET_ID("Jupiter"))
-					return static_cast<float>(-9.40 + d + 0.005*phaseDeg);
-				if (ID==PLANET_ID("Saturn"))
-				{
-					// add rings computation
-					// implemented from Meeus, Astr.Alg.1992
-					const double jde=core->getJDE();
-					const double T=(jde-2451545.0)/36525.0;
-					const double i=((0.000004*T-0.012998)*T+28.075216)*M_PI/180.0;
-					const double Omega=((0.000412*T+1.394681)*T+169.508470)*M_PI/180.0;
-					const Vec3d saturnEarth=getHeliocentricEclipticPos() - ssystem->getEarth()->getHeliocentricEclipticPos();
-					const double lambda=atan2(saturnEarth[1], saturnEarth[0]);
-					const double beta=atan2(saturnEarth[2], std::sqrt(saturnEarth[0]*saturnEarth[0]+saturnEarth[1]*saturnEarth[1]));
-					const double sinx=sin(i)*cos(beta)*sin(lambda-Omega)-cos(i)*sin(beta);
-					const double ringsIllum = -2.6*fabs(sinx) + 1.25*sinx*sinx; // ExplSup2013: added term as (10.81)
-					return static_cast<float>(-8.88 + d + 0.044*phaseDeg + ringsIllum);
-				}
-				if (ID==PLANET_ID("Uranus"))
-					return static_cast<float>(-7.19 + d + 0.002*phaseDeg);
-				if (ID==PLANET_ID("Neptune"))
-					return static_cast<float>(-6.87 + d);
-				if (ID==PLANET_ID("Pluto"))
-					return static_cast<float>(-1.01 + d);
+					case PLANET_ID("Mercury"):
+						return static_cast<float>(-0.6 + d + (((3.02e-6*phaseDeg - 0.000488)*phaseDeg + 0.0498)*phaseDeg));
+					case PLANET_ID("Venus"):
+					{
+						// there are two regions strongly enclosed per phaseDeg (2.2..163.6..170.2). However, we must deliver a solution for every case.
+						// GZ: The model seems flawed. See https://sourceforge.net/p/stellarium/discussion/278769/thread/b7cab45f62/?limit=25#907d
+						// In this case, it seems better to deviate from the paper and --- only for the inferior conjunction --
+						// use a more modern value from Mallama&Hilton, https://doi.org/10.1016/j.ascom.2018.08.002
+						// The reversal and intermediate peak is real and due to forward scattering on sulphur acide droplets.
+						if (phaseDeg<163.6)
+							return static_cast<float>(-4.47 + d + ((0.13e-6*phaseDeg + 0.000057)*phaseDeg + 0.0103)*phaseDeg);
+						else
+							return static_cast<float>(236.05828 + d - 2.81914*phaseDeg + 8.39034E-3*phaseDeg*phaseDeg);
+					}
+					case PLANET_ID("Earth"):
+						return static_cast<float>(-3.87 + d + (((0.48e-6*phaseDeg + 0.000019)*phaseDeg + 0.0130)*phaseDeg));
+					case PLANET_ID("Mars"):
+						return static_cast<float>(-1.52 + d + 0.016*phaseDeg);
+					case PLANET_ID("Jupiter"):
+						return static_cast<float>(-9.40 + d + 0.005*phaseDeg);
+					case PLANET_ID("Saturn"):
+					{
+						// add rings computation
+						// implemented from Meeus, Astr.Alg.1992
+						const double jde=core->getJDE();
+						const double T=(jde-2451545.0)/36525.0;
+						const double i=((0.000004*T-0.012998)*T+28.075216)*M_PI/180.0;
+						const double Omega=((0.000412*T+1.394681)*T+169.508470)*M_PI/180.0;
+						const Vec3d saturnEarth=getHeliocentricEclipticPos() - ssystem->getEarth()->getHeliocentricEclipticPos();
+						const double lambda=atan2(saturnEarth[1], saturnEarth[0]);
+						const double beta=atan2(saturnEarth[2], std::sqrt(saturnEarth[0]*saturnEarth[0]+saturnEarth[1]*saturnEarth[1]));
+						const double sinx=sin(i)*cos(beta)*sin(lambda-Omega)-cos(i)*sin(beta);
+						const double ringsIllum = -2.6*fabs(sinx) + 1.25*sinx*sinx; // ExplSup2013: added term as (10.81)
+						return static_cast<float>(-8.88 + d + 0.044*phaseDeg + ringsIllum);
+					}
+					case PLANET_ID("Uranus"):
+						return static_cast<float>(-7.19 + d + 0.002*phaseDeg);
+					case PLANET_ID("Neptune"):
+						return static_cast<float>(-6.87 + d);
+					case PLANET_ID("Pluto"):
+						return static_cast<float>(-1.01 + d);
 
-				// AW 2017: I've added special case for Jupiter's moons when they are in the shadow of Jupiter.
-				// TODO: Need experimental data to fitting to real world or the scientific paper with description of model.
-				// GZ 2017-09: Phase coefficients for I and III corrected, based on original publication (Stebbins&Jacobsen 1928) now.
-				// AW 2020-02: Let's use linear model in the first approximation for smooth reduce the brightness of Jovian moons for get more realistic look
-				if (ID==PLANET_ID("Io"))
-				{
-					const float mag = static_cast<float>(-1.68 + d + phaseDeg*(0.046  - 0.0010 *phaseDeg));
-					return shadowFactor<1.0 ? static_cast<float>(13.*(1.-shadowFactor)) + mag : mag;
-				}
-				if (ID==PLANET_ID("Europa"))
-				{
-					const float mag = static_cast<float>(-1.41 + d + phaseDeg*(0.0312 - 0.00125*phaseDeg));
-					return shadowFactor<1.0 ? static_cast<float>(13.*(1.-shadowFactor)) + mag : mag;
-				}
-				if (ID==PLANET_ID("Ganymede"))
-				{
-					const float mag = static_cast<float>(-2.09 + d + phaseDeg*(0.0323 - 0.00066*phaseDeg));
-					return shadowFactor<1.0 ? static_cast<float>(13.*(1.-shadowFactor)) + mag : mag;
-				}
-				if (ID==PLANET_ID("Callisto"))
-				{
-					const float mag = static_cast<float>(-1.05 + d + phaseDeg*(0.078  - 0.00274*phaseDeg));
-					return shadowFactor<1.0 ? static_cast<float>(13.*(1.-shadowFactor)) + mag : mag;
-				}
+						// AW 2017: I've added special case for Jupiter's moons when they are in the shadow of Jupiter.
+						// TODO: Need experimental data to fitting to real world or the scientific paper with description of model.
+						// GZ 2017-09: Phase coefficients for I and III corrected, based on original publication (Stebbins&Jacobsen 1928) now.
+						// AW 2020-02: Let's use linear model in the first approximation for smooth reduce the brightness of Jovian moons for get more realistic look
+					case PLANET_ID("Io"):
+					{
+						const float mag = static_cast<float>(-1.68 + d + phaseDeg*(0.046  - 0.0010 *phaseDeg));
+						return shadowFactor<1.0 ? static_cast<float>(13.*(1.-shadowFactor)) + mag : mag;
+					}
+					case PLANET_ID("Europa"):
+					{
+						const float mag = static_cast<float>(-1.41 + d + phaseDeg*(0.0312 - 0.00125*phaseDeg));
+						return shadowFactor<1.0 ? static_cast<float>(13.*(1.-shadowFactor)) + mag : mag;
+					}
+					case PLANET_ID("Ganymede"):
+					{
+						const float mag = static_cast<float>(-2.09 + d + phaseDeg*(0.0323 - 0.00066*phaseDeg));
+						return shadowFactor<1.0 ? static_cast<float>(13.*(1.-shadowFactor)) + mag : mag;
+					}
+					case PLANET_ID("Callisto"):
+					{
+						const float mag = static_cast<float>(-1.05 + d + phaseDeg*(0.078  - 0.00274*phaseDeg));
+						return shadowFactor<1.0 ? static_cast<float>(13.*(1.-shadowFactor)) + mag : mag;
+					}
 
-				if (!fuzzyEquals(absoluteMagnitude,-99.f) && ID!=PLANET_ID("Moon"))
-					return absoluteMagnitude+static_cast<float>(d);
+					default: if (!fuzzyEquals(absoluteMagnitude,-99.f) && ID!=PLANET_ID("Moon"))
+							return absoluteMagnitude+static_cast<float>(d);
 
+				}
 				break;
 			}
 			case ExplanatorySupplement_1992:
@@ -3664,122 +3675,126 @@ float Planet::getVMagnitude(const StelCore* core, double eclipseFactor) const
 				// The value -8.88 for Saturn V(1,0) seems to be a correction of a typo, where Suppl.Astr. gives -7.19 just like for Uranus.
 				double f1 = phaseDeg/100.;
 
-				if (ID==PLANET_ID("Mercury"))
+				switch (ID)
 				{
-					if ( phaseDeg > 150. ) f1 = 1.5;
-					return static_cast<float>(-0.36 + d + 3.8*f1 - 2.73*f1*f1 + 2*f1*f1*f1);
+					case PLANET_ID("Mercury"):
+					{
+						if ( phaseDeg > 150. ) f1 = 1.5;
+						return static_cast<float>(-0.36 + d + 3.8*f1 - 2.73*f1*f1 + 2*f1*f1*f1);
+					}
+					case PLANET_ID("Venus"):
+						return static_cast<float>(-4.29 + d + 0.09*f1 + 2.39*f1*f1 - 0.65*f1*f1*f1);
+					case PLANET_ID("Mars"):
+						return static_cast<float>(-1.52 + d + 0.016*phaseDeg);
+					case PLANET_ID("Jupiter"):
+						return static_cast<float>(-9.25 + d + 0.005*phaseDeg);
+					case PLANET_ID("Saturn"):
+					{
+						// add rings computation
+						// implemented from Meeus, Astr.Alg.1992
+						const double jde=core->getJDE();
+						const double T=(jde-2451545.0)/36525.0;
+						const double i=((0.000004*T-0.012998)*T+28.075216)*M_PI/180.0;
+						const double Omega=((0.000412*T+1.394681)*T+169.508470)*M_PI/180.0;
+						const Vec3d saturnEarth=getHeliocentricEclipticPos() - ssystem->getEarth()->getHeliocentricEclipticPos();
+						const double lambda=atan2(saturnEarth[1], saturnEarth[0]);
+						const double beta=atan2(saturnEarth[2], std::sqrt(saturnEarth[0]*saturnEarth[0]+saturnEarth[1]*saturnEarth[1]));
+						const double sinx=sin(i)*cos(beta)*sin(lambda-Omega)-cos(i)*sin(beta);
+						const double ringsIllum = -2.6*fabs(sinx) + 1.25*sinx*sinx;
+						return static_cast<float>(-8.88 + d + 0.044*phaseDeg + ringsIllum);
+					}
+					case PLANET_ID("Uranus"):
+						return static_cast<float>(-7.19 + d + 0.0028*phaseDeg);
+					case PLANET_ID("Neptune"):
+						return static_cast<float>(-6.87 + d);
+					case PLANET_ID("Pluto"):
+						return static_cast<float>(-1.01 + d + 0.041*phaseDeg);
 				}
-				if (ID==PLANET_ID("Venus"))
-					return static_cast<float>(-4.29 + d + 0.09*f1 + 2.39*f1*f1 - 0.65*f1*f1*f1);
-				if (ID==PLANET_ID("Mars"))
-					return static_cast<float>(-1.52 + d + 0.016*phaseDeg);
-				if (ID==PLANET_ID("Jupiter"))
-					return static_cast<float>(-9.25 + d + 0.005*phaseDeg);
-				if (ID==PLANET_ID("Saturn"))
-				{
-					// add rings computation
-					// implemented from Meeus, Astr.Alg.1992
-					const double jde=core->getJDE();
-					const double T=(jde-2451545.0)/36525.0;
-					const double i=((0.000004*T-0.012998)*T+28.075216)*M_PI/180.0;
-					const double Omega=((0.000412*T+1.394681)*T+169.508470)*M_PI/180.0;
-					const Vec3d saturnEarth=getHeliocentricEclipticPos() - ssystem->getEarth()->getHeliocentricEclipticPos();
-					const double lambda=atan2(saturnEarth[1], saturnEarth[0]);
-					const double beta=atan2(saturnEarth[2], std::sqrt(saturnEarth[0]*saturnEarth[0]+saturnEarth[1]*saturnEarth[1]));
-					const double sinx=sin(i)*cos(beta)*sin(lambda-Omega)-cos(i)*sin(beta);
-					const double ringsIllum = -2.6*fabs(sinx) + 1.25*sinx*sinx;
-					return static_cast<float>(-8.88 + d + 0.044*phaseDeg + ringsIllum);
-				}
-				if (ID==PLANET_ID("Uranus"))
-					return static_cast<float>(-7.19 + d + 0.0028*phaseDeg);
-				if (ID==PLANET_ID("Neptune"))
-					return static_cast<float>(-6.87 + d);
-				if (ID==PLANET_ID("Pluto"))
-					return static_cast<float>(-1.01 + d + 0.041*phaseDeg);
-
 				break;
 			}
 			case Mueller_1893:
 			{
-				// (1)
 				// Publicationen des Astrophysikalischen Observatoriums zu Potsdam, 8, 366, 1893.
-				if (ID==PLANET_ID("Mercury"))
+				switch (ID)
 				{
-					double ph50=phaseDeg-50.0;
-					return static_cast<float>(1.16 + d + 0.02838*ph50 + 0.0001023*ph50*ph50);
+					case PLANET_ID("Mercury"):
+					{
+						double ph50=phaseDeg-50.0;
+						return static_cast<float>(1.16 + d + 0.02838*ph50 + 0.0001023*ph50*ph50);
+					}
+					case PLANET_ID("Venus"):
+						return static_cast<float>(-4.00 + d + 0.01322*phaseDeg + 0.0000004247*phaseDeg*phaseDeg*phaseDeg);
+					case PLANET_ID("Mars"):
+						return static_cast<float>(-1.30 + d + 0.01486*phaseDeg);
+					case PLANET_ID("Jupiter"):
+						return static_cast<float>(-8.93 + d);
+					case PLANET_ID("Saturn"):
+					{
+						// add rings computation
+						// implemented from Meeus, Astr.Alg.1992
+						const double jde=core->getJDE();
+						const double T=(jde-2451545.0)/36525.0;
+						const double i=((0.000004*T-0.012998)*T+28.075216)*M_PI/180.0;
+						const double Omega=((0.000412*T+1.394681)*T+169.508470)*M_PI/180.0;
+						const Vec3d saturnEarth=getHeliocentricEclipticPos() - ssystem->getEarth()->getHeliocentricEclipticPos();
+						const double lambda=atan2(saturnEarth[1], saturnEarth[0]);
+						const double beta=atan2(saturnEarth[2], std::sqrt(saturnEarth[0]*saturnEarth[0]+saturnEarth[1]*saturnEarth[1]));
+						const double sinB=sin(i)*cos(beta)*sin(lambda-Omega)-cos(i)*sin(beta);
+						const double ringsIllum = -2.6*fabs(sinB) + 1.25*sinB*sinB; // sinx=sinB, saturnicentric latitude of earth. longish, see Meeus.
+						return static_cast<float>(-8.68 + d + 0.044*phaseDeg + ringsIllum);
+					}
+					case PLANET_ID("Uranus"):
+						return static_cast<float>(-6.85 + d);
+					case PLANET_ID("Neptune"):
+						return static_cast<float>(-7.05 + d);
+						// Additionals from Explanatory Supplement to the Astronomical Ephemeris, 1961
+					case PLANET_ID("Pluto"):
+						return static_cast<float>(-1.01 + d);
+					case PLANET_ID("Ceres"):
+						return static_cast<float>(3.38 + d);
+					case PLANET_ID("Vesta"):
+						return static_cast<float>(3.55 + d);
+					case PLANET_ID("Pallas"):
+						return static_cast<float>(4.51 + d);
+					case PLANET_ID("Juno"):
+						return static_cast<float>(5.58 + d);
 				}
-				if (ID==PLANET_ID("Venus"))
-					return static_cast<float>(-4.00 + d + 0.01322*phaseDeg + 0.0000004247*phaseDeg*phaseDeg*phaseDeg);
-				if (ID==PLANET_ID("Mars"))
-					return static_cast<float>(-1.30 + d + 0.01486*phaseDeg);
-				if (ID==PLANET_ID("Jupiter"))
-					return static_cast<float>(-8.93 + d);
-				if (ID==PLANET_ID("Saturn"))
-				{
-					// add rings computation
-					// implemented from Meeus, Astr.Alg.1992
-					const double jde=core->getJDE();
-					const double T=(jde-2451545.0)/36525.0;
-					const double i=((0.000004*T-0.012998)*T+28.075216)*M_PI/180.0;
-					const double Omega=((0.000412*T+1.394681)*T+169.508470)*M_PI/180.0;
-					const Vec3d saturnEarth=getHeliocentricEclipticPos() - ssystem->getEarth()->getHeliocentricEclipticPos();
-					const double lambda=atan2(saturnEarth[1], saturnEarth[0]);
-					const double beta=atan2(saturnEarth[2], std::sqrt(saturnEarth[0]*saturnEarth[0]+saturnEarth[1]*saturnEarth[1]));
-					const double sinB=sin(i)*cos(beta)*sin(lambda-Omega)-cos(i)*sin(beta);
-					const double ringsIllum = -2.6*fabs(sinB) + 1.25*sinB*sinB; // sinx=sinB, saturnicentric latitude of earth. longish, see Meeus.
-					return static_cast<float>(-8.68 + d + 0.044*phaseDeg + ringsIllum);
-				}
-				if (ID==PLANET_ID("Uranus"))
-					return static_cast<float>(-6.85 + d);
-				if (ID==PLANET_ID("Neptune"))
-					return static_cast<float>(-7.05 + d);
-				// Additionals from Explanatory Supplement to the Astronomical Ephemeris, 1961
-				if (ID==PLANET_ID("Pluto"))
-					return static_cast<float>(-1.01 + d);
-				if (englishName.contains("Ceres", Qt::CaseInsensitive))
-					return static_cast<float>(3.38 + d);
-				if (englishName.contains("Vesta", Qt::CaseInsensitive))
-					return static_cast<float>(3.55 + d);
-				if (englishName.contains("Pallas", Qt::CaseInsensitive))
-					return static_cast<float>(4.51 + d);
-				if (englishName.contains("Juno", Qt::CaseInsensitive))
-					return static_cast<float>(5.58 + d);
-
 				break;
 			}
 			case AstronomicalAlmanac_1984:
 			{
-				// (2)
-				if (ID==PLANET_ID("Mercury"))
-					return static_cast<float>(-0.42 + d + .038*phaseDeg - 0.000273*phaseDeg*phaseDeg + 0.000002*phaseDeg*phaseDeg*phaseDeg);
-				if (ID==PLANET_ID("Venus"))
-					return static_cast<float>(-4.40 + d + 0.0009*phaseDeg + 0.000239*phaseDeg*phaseDeg - 0.00000065*phaseDeg*phaseDeg*phaseDeg);
-				if (ID==PLANET_ID("Mars"))
-					return static_cast<float>(-1.52 + d + 0.016*phaseDeg);
-				if (ID==PLANET_ID("Jupiter"))
-					return static_cast<float>(-9.40 + d + 0.005*phaseDeg);
-				if (ID==PLANET_ID("Saturn"))
+				switch (ID)
 				{
-					// add rings computation
-					// implemented from Meeus, Astr.Alg.1992
-					const double jde=core->getJDE();
-					const double T=(jde-2451545.0)/36525.0;
-					const double i=((0.000004*T-0.012998)*T+28.075216)*M_PI/180.0;
-					const double Omega=((0.000412*T+1.394681)*T+169.508470)*M_PI/180.0;
-					const Vec3d saturnEarth=getHeliocentricEclipticPos() - ssystem->getEarth()->getHeliocentricEclipticPos();
-					const double lambda=atan2(saturnEarth[1], saturnEarth[0]);
-					const double beta=atan2(saturnEarth[2], std::sqrt(saturnEarth[0]*saturnEarth[0]+saturnEarth[1]*saturnEarth[1]));
-					const double sinB=sin(i)*cos(beta)*sin(lambda-Omega)-cos(i)*sin(beta);
-					const double ringsIllum = -2.6*fabs(sinB) + 1.25*sinB*sinB; // sinx=sinB, saturnicentric latitude of earth. longish, see Meeus.
-					return static_cast<float>(-8.88 + d + 0.044*phaseDeg + ringsIllum);
+					case PLANET_ID("Mercury"):
+						return static_cast<float>(-0.42 + d + .038*phaseDeg - 0.000273*phaseDeg*phaseDeg + 0.000002*phaseDeg*phaseDeg*phaseDeg);
+					case PLANET_ID("Venus"):
+						return static_cast<float>(-4.40 + d + 0.0009*phaseDeg + 0.000239*phaseDeg*phaseDeg - 0.00000065*phaseDeg*phaseDeg*phaseDeg);
+					case PLANET_ID("Mars"):
+						return static_cast<float>(-1.52 + d + 0.016*phaseDeg);
+					case PLANET_ID("Jupiter"):
+						return static_cast<float>(-9.40 + d + 0.005*phaseDeg);
+					case PLANET_ID("Saturn"):
+					{
+						// add rings computation
+						// implemented from Meeus, Astr.Alg.1992
+						const double jde=core->getJDE();
+						const double T=(jde-2451545.0)/36525.0;
+						const double i=((0.000004*T-0.012998)*T+28.075216)*M_PI/180.0;
+						const double Omega=((0.000412*T+1.394681)*T+169.508470)*M_PI/180.0;
+						const Vec3d saturnEarth=getHeliocentricEclipticPos() - ssystem->getEarth()->getHeliocentricEclipticPos();
+						const double lambda=atan2(saturnEarth[1], saturnEarth[0]);
+						const double beta=atan2(saturnEarth[2], std::sqrt(saturnEarth[0]*saturnEarth[0]+saturnEarth[1]*saturnEarth[1]));
+						const double sinB=sin(i)*cos(beta)*sin(lambda-Omega)-cos(i)*sin(beta);
+						const double ringsIllum = -2.6*fabs(sinB) + 1.25*sinB*sinB; // sinx=sinB, saturnicentric latitude of earth. longish, see Meeus.
+						return static_cast<float>(-8.88 + d + 0.044*phaseDeg + ringsIllum);
+					}
+					case PLANET_ID("Uranus"):
+						return static_cast<float>(-7.19 + d);
+					case PLANET_ID("Neptune"):
+						return static_cast<float>(-6.87 + d);
+					case PLANET_ID("Pluto"):
+						return static_cast<float>(-1.00 + d);
 				}
-				if (ID==PLANET_ID("Uranus"))
-					return static_cast<float>(-7.19 + d);
-				if (ID==PLANET_ID("Neptune"))
-					return static_cast<float>(-6.87 + d);
-				if (ID==PLANET_ID("Pluto"))
-					return static_cast<float>(-1.00 + d);
-
 				break;
 			}
 			case Generic:
