@@ -128,10 +128,6 @@ void StelFileMgr::init()
 	searchPaths += QFile::decodeName(INSTALL_DATADIR);
 #endif
 
-#if !defined(NDEBUG) && defined(INSTALL_DATADIR_FOR_DEBUG)
-	searchPaths += INSTALL_DATADIR_FOR_DEBUG;
-#endif
-
 #if !defined(Q_OS_ANDROID)
 	searchPaths += QCoreApplication::applicationDirPath() + QString("/../share/stellarium");
 	searchPaths += STELLARIUM_SOURCE_DIR;
