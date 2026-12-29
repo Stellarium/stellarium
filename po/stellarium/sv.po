@@ -4823,7 +4823,8 @@ msgstr "Initierar SPOUT-sändare..."
 
 #: src/core/StelApp.cpp:775
 msgid "Cannot create Spout sender. See log for details."
-msgstr "Kan inte skapa Spout sender. För detaljer, se logg."
+msgstr ""
+"Det går inte att skapa en Spout-sändare. Se loggen för mer information."
 
 #: src/core/StelApp.cpp:802
 msgid "Loading plugin"
@@ -24922,8 +24923,8 @@ msgid ""
 "Pressing the <b>Configure telescopes...</b> button opens the {main window} "
 "of the plug-in."
 msgstr ""
-"Knappen <b>Configure telescopes...</b> öppnar insticksmodulens {main "
-"window}."
+"Knappen <b>Configure telescopes...</b> öppnar {main window} för "
+"insticksmodulen."
 
 #: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:470
 msgid "Sending commands"
@@ -25390,7 +25391,7 @@ msgstr ""
 
 #: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:642
 msgid "External software or a remote computer"
-msgstr "Extern mjukvara eller annan dator"
+msgstr "Externt program eller en fjärrdator"
 
 #: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:644
 msgid "Telescope which is accessible through RTS2(.org) JSON API"
@@ -27587,7 +27588,7 @@ msgstr "Slå på tidslinje för upptäckt av exoplaneter"
 #: plugins/Exoplanets/src/Exoplanets.cpp:187
 #: plugins/Exoplanets/src/ui_exoplanetsDialog.h:547
 msgid "Enable display of the potential habitable exoplanets only"
-msgstr "Slå endast på visning av möjliga beboeliga exoplaneter"
+msgstr "Visa endast potentiellt beboeliga exoplaneter"
 
 #: plugins/Exoplanets/src/Exoplanets.cpp:188
 #: plugins/Exoplanets/src/ui_exoplanetsDialog.h:548
@@ -33283,7 +33284,7 @@ msgstr "Det valda objektet måste innehålla ett HIP-nummer."
 
 #: plugins/SkyCultureMaker/src/gui/ScmConstellationDialog.cpp:404
 msgid "Could not save: Sky Culture is not set"
-msgstr "Kunde inte spara: himmelskultur ej inställd"
+msgstr "Det gick inte att spara. Ingen himmelskultur har angetts."
 
 #: plugins/SkyCultureMaker/src/gui/ScmConstellationDialog.cpp:413
 msgid "Could not save: English name is empty"
@@ -33374,11 +33375,11 @@ msgstr "SCM: Stjärnbildsredigerare"
 
 #: plugins/SkyCultureMaker/src/gui/ScmConstellationDialog.cpp:612
 msgid "Please name your Dark Constellation"
-msgstr "Vänligen namnge din mörka stjärnbild"
+msgstr "Ange ett namn på din mörka stjärnbild"
 
 #: plugins/SkyCultureMaker/src/gui/ScmConstellationDialog.cpp:613
 msgid "Please name your Constellation"
-msgstr "Vänligen namnge din sjärnbild"
+msgstr "Ange ett namn på din stjärnbild"
 
 #: plugins/SkyCultureMaker/src/ui_scmStartDialog.h:133
 msgid "Create a new sky culture"
