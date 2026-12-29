@@ -51,7 +51,10 @@ QStringList prepareSearchPaths()
 {
 	QStringList searchPaths;
 
-	searchPaths += qEnvironmentVariable("STELLARIUM_DATA_ROOT", ".");
+	if (qEnvironmentVariableIsSet("STELLARIUM_DATA_ROOT"))
+		return {qEnvironmentVariable("STELLARIUM_DATA_ROOT")};
+
+	searchPaths += ".";
 
 #if defined(Q_OS_ANDROID)
 	searchPaths += "assets:";
@@ -104,7 +107,7 @@ void requestPermissions()
 		const QString dataRoot = qEnvironmentVariable("STELLARIUM_DATA_ROOT", ".");
 		if (QtAndroidPrivate::checkPermission(permission).result() != QtAndroidPrivate::Authorized &&
 		    !QFile(dataRoot + "/" CHECK_FILE).open(QIODevice::ReadOnly) &&
-		    !QFile::exists("assets:/" CHECK_FILE))
+		    (qEnvironmentVariableIsSet("STELLARIUM_DATA_ROOT") || !QFile::exists("assets:/" CHECK_FILE)))
 		{
 			auto request = QtAndroidPrivate::requestPermission(permission);
 			request.waitForFinished();
