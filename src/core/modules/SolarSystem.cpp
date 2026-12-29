@@ -470,14 +470,14 @@ void SolarSystem::setTextureForPlanet(const QString& planetName, const QString& 
 
 void SolarSystem::recreateTrails()
 {
-	const QMap<QString, Vec3f>colorMap={
-		{"Mercury", ephemerisMercuryMarkerColor},
-		{"Venus",   ephemerisVenusMarkerColor},
-		{"Mars",    ephemerisMarsMarkerColor},
-		{"Jupiter", ephemerisJupiterMarkerColor},
-		{"Saturn",  ephemerisSaturnMarkerColor},
-		{"Uranus",  ephemerisUranusMarkerColor},
-		{"Neptune", ephemerisNeptuneMarkerColor},
+	const QMap<PlanetID, Vec3f>colorMap={
+		{PLANET_ID("Mercury"), ephemerisMercuryMarkerColor},
+		{PLANET_ID("Venus"),   ephemerisVenusMarkerColor},
+		{PLANET_ID("Mars"),    ephemerisMarsMarkerColor},
+		{PLANET_ID("Jupiter"), ephemerisJupiterMarkerColor},
+		{PLANET_ID("Saturn"),  ephemerisSaturnMarkerColor},
+		{PLANET_ID("Uranus"),  ephemerisUranusMarkerColor},
+		{PLANET_ID("Neptune"), ephemerisNeptuneMarkerColor},
 	};
 	// Create a trail group containing all the planets orbiting the sun (not including satellites)
 	if (allTrails!=Q_NULLPTR)
@@ -494,7 +494,7 @@ void SolarSystem::recreateTrails()
 		{
 			if (selectedSSO[cnt - i - 1]->getPlanetType() != Planet::isObserver)
 			{
-				Vec3f trailColor=colorMap.value(selectedSSO[cnt - i - 1]->getEnglishName(), trailsColor);
+				Vec3f trailColor=colorMap.value(selectedSSO[cnt - i - 1]->ID, trailsColor);
 				allTrails->addObject(static_cast<QSharedPointer<StelObject>>(selectedSSO[cnt - i - 1]), &trailColor);
 			}
 		}
@@ -505,7 +505,7 @@ void SolarSystem::recreateTrails()
 		{
 			if (p->getPlanetType() != Planet::isObserver)
 			{
-				Vec3f trailColor=colorMap.value(p->getEnglishName(), trailsColor);
+				Vec3f trailColor=colorMap.value(p->ID, trailsColor);
 				allTrails->addObject(static_cast<QSharedPointer<StelObject>>(p), &trailColor);
 			}
 		}
@@ -1146,17 +1146,17 @@ bool SolarSystem::loadPlanets(const QString& filePath)
 				time_at_pericenter = epoch - mean_anomaly / meanMotion;
 			}
 
-			static const QMap<QString, double>massMap={ // masses from DE430/431
-				{ "Sun",            1.0},
-				{ "Mercury",  6023682.155592},
-				{ "Venus",     408523.718658},
-				{ "Earth",     332946.048834},
-				{ "Mars",     3098703.590291},
-				{ "Jupiter",     1047.348625},
-				{ "Saturn",      3497.901768},
-				{ "Uranus",     22902.981613},
-				{ "Neptune",    19412.259776},
-				{ "Pluto",  135836683.768617}};
+			static const QMap<PlanetID, double>massMap={ // masses from DE430/431
+				{ PLANET_ID("Sun"),            1.0},
+				{ PLANET_ID("Mercury"),  6023682.155592},
+				{ PLANET_ID("Venus"),     408523.718658},
+				{ PLANET_ID("Earth"),     332946.048834},
+				{ PLANET_ID("Mars"),     3098703.590291},
+				{ PLANET_ID("Jupiter"),     1047.348625},
+				{ PLANET_ID("Saturn"),      3497.901768},
+				{ PLANET_ID("Uranus"),     22902.981613},
+				{ PLANET_ID("Neptune"),    19412.259776},
+				{ PLANET_ID("Pluto"),  135836683.768617}};
 
 			// Construct orbital elements relative to the parent body. This will construct orbits for J2000 only.
 			// Some planet axes move very slowly, this effect could be modelled by replicating these lines
@@ -1197,7 +1197,7 @@ bool SolarSystem::loadPlanets(const QString& filePath)
 							   parentRotObliquity,     // [radians]
 							   parent_rot_asc_node,    // [radians]
 							   parent_rot_j2000_longitude, // [radians]
-							   1./massMap.value(parent->englishName, 1.)); // central mass [solar masses]
+							   1./massMap.value(parent->ID, 1.)); // central mass [solar masses]
 			orbits.push_back(orb);
 
 			orbitPtr = orb;
@@ -1584,7 +1584,7 @@ void SolarSystem::computePositions(StelCore *core, double dateJDE, PlanetP obser
 		{
 			// Position of this planet will be used in the subsequent computations
 			observerPlanet->computePosition(obs, dateJDE, Vec3d(0.));
-			const bool observerIsEarth = observerPlanet->englishName==L1S("Earth");
+			const bool observerIsEarth = observerPlanet->ID==PLANET_ID("Earth");
 			const Vec3d obsPosJDE=observerPlanet->getHeliocentricEclipticPos();
 			const Vec3d aberrationPushSpeed=observerPlanet->getHeliocentricEclipticVelocity() * core->getAberrationFactor();
 			const double dateJD = dateJDE - (core->computeDeltaT(dateJDE))/86400.0;
@@ -1617,12 +1617,12 @@ void SolarSystem::computePositions(StelCore *core, double dateJDE, PlanetP obser
 				p->computePosition(obs, dateJDE-lightTimeDays, aberrationPush);
 
 				const auto update = &RotationElements::updatePlanetCorrections;
-				if      (p->englishName==L1S("Moon"))    update(dateJDE-lightTimeDays, RotationElements::EarthMoon);
-				else if (p->englishName==L1S("Mars"))    update(dateJDE-lightTimeDays, RotationElements::Mars);
-				else if (p->englishName==L1S("Jupiter")) update(dateJDE-lightTimeDays, RotationElements::Jupiter);
-				else if (p->englishName==L1S("Saturn"))  update(dateJDE-lightTimeDays, RotationElements::Saturn);
-				else if (p->englishName==L1S("Uranus"))  update(dateJDE-lightTimeDays, RotationElements::Uranus);
-				else if (p->englishName==L1S("Neptune")) update(dateJDE-lightTimeDays, RotationElements::Neptune);
+				if      (p->ID==PLANET_ID("Moon"))    update(dateJDE-lightTimeDays, RotationElements::EarthMoon);
+				else if (p->ID==PLANET_ID("Mars"))    update(dateJDE-lightTimeDays, RotationElements::Mars);
+				else if (p->ID==PLANET_ID("Jupiter")) update(dateJDE-lightTimeDays, RotationElements::Jupiter);
+				else if (p->ID==PLANET_ID("Saturn"))  update(dateJDE-lightTimeDays, RotationElements::Saturn);
+				else if (p->ID==PLANET_ID("Uranus"))  update(dateJDE-lightTimeDays, RotationElements::Uranus);
+				else if (p->ID==PLANET_ID("Neptune")) update(dateJDE-lightTimeDays, RotationElements::Neptune);
 
 				if(p != observerPlanet)
 				{
@@ -1794,12 +1794,12 @@ void SolarSystem::computePositions(StelCore *core, double dateJDE, PlanetP obser
 				p->computePosition(obs, dateJDE - lightTimeDays, aberrationPush);
 
 				const auto update = &RotationElements::updatePlanetCorrections;
-				if      (p->englishName==L1S("Moon"))    update(dateJDE-lightTimeDays, RotationElements::EarthMoon);
-				else if (p->englishName==L1S("Mars"))    update(dateJDE-lightTimeDays, RotationElements::Mars);
-				else if (p->englishName==L1S("Jupiter")) update(dateJDE-lightTimeDays, RotationElements::Jupiter);
-				else if (p->englishName==L1S("Saturn"))  update(dateJDE-lightTimeDays, RotationElements::Saturn);
-				else if (p->englishName==L1S("Uranus"))  update(dateJDE-lightTimeDays, RotationElements::Uranus);
-				else if (p->englishName==L1S("Neptune")) update(dateJDE-lightTimeDays, RotationElements::Neptune);
+				if      (p->ID==PLANET_ID("Moon"))    update(dateJDE-lightTimeDays, RotationElements::EarthMoon);
+				else if (p->ID==PLANET_ID("Mars"))    update(dateJDE-lightTimeDays, RotationElements::Mars);
+				else if (p->ID==PLANET_ID("Jupiter")) update(dateJDE-lightTimeDays, RotationElements::Jupiter);
+				else if (p->ID==PLANET_ID("Saturn"))  update(dateJDE-lightTimeDays, RotationElements::Saturn);
+				else if (p->ID==PLANET_ID("Uranus"))  update(dateJDE-lightTimeDays, RotationElements::Uranus);
+				else if (p->ID==PLANET_ID("Neptune")) update(dateJDE-lightTimeDays, RotationElements::Neptune);
 			};
 			for (const auto& level : std::as_const(systemPlanetsByLevel))
 				runLevelParallel(level, lightTimeStepWithRotation);
@@ -1852,12 +1852,12 @@ void SolarSystem::computePositions(StelCore *core, double dateJDE, PlanetP obser
 				//					      .arg(QString::number(aberrationPushSpeed[2], 'f', 3)));
 
 				const auto update = &RotationElements::updatePlanetCorrections;
-				if      (p->englishName==L1S("Moon"))    update(dateJDE-lightTimeDays, RotationElements::EarthMoon);
-				else if (p->englishName==L1S("Mars"))    update(dateJDE-lightTimeDays, RotationElements::Mars);
-				else if (p->englishName==L1S("Jupiter")) update(dateJDE-lightTimeDays, RotationElements::Jupiter);
-				else if (p->englishName==L1S("Saturn"))  update(dateJDE-lightTimeDays, RotationElements::Saturn);
-				else if (p->englishName==L1S("Uranus"))  update(dateJDE-lightTimeDays, RotationElements::Uranus);
-				else if (p->englishName==L1S("Neptune")) update(dateJDE-lightTimeDays, RotationElements::Neptune);
+				if      (p->ID==PLANET_ID("Moon"))    update(dateJDE-lightTimeDays, RotationElements::EarthMoon);
+				else if (p->ID==PLANET_ID("Mars"))    update(dateJDE-lightTimeDays, RotationElements::Mars);
+				else if (p->ID==PLANET_ID("Jupiter")) update(dateJDE-lightTimeDays, RotationElements::Jupiter);
+				else if (p->ID==PLANET_ID("Saturn"))  update(dateJDE-lightTimeDays, RotationElements::Saturn);
+				else if (p->ID==PLANET_ID("Uranus"))  update(dateJDE-lightTimeDays, RotationElements::Uranus);
+				else if (p->ID==PLANET_ID("Neptune")) update(dateJDE-lightTimeDays, RotationElements::Neptune);
 			};
 			QtConcurrent::blockingMap(systemPlanets, plCompPosJDETwo);
 			computeTransMatrices(dateJDE, observerPlanet->getHeliocentricEclipticPos());
@@ -1888,7 +1888,7 @@ void SolarSystem::computePositions(StelCore *core, double dateJDE, PlanetP obser
 				const auto planetPos = p->getHeliocentricEclipticPos();
 				const double lightTimeDays = (planetPos-obsPosJDE).norm() * (AU / (SPEED_OF_LIGHT * 86400.));
 				Vec3d aberrationPush(0.);
-				if (withAberration && (observerPlanet->englishName!=L1S("Earth") || p->englishName!=L1S("Moon")))
+				if (withAberration && (observerPlanet->ID!=PLANET_ID("Earth") || p->ID!=PLANET_ID("Moon")))
 					aberrationPush=lightTimeDays*aberrationPushSpeed;
 				p->computePosition(obs, dateJDE-lightTimeDays, aberrationPush);
 			}
@@ -1899,7 +1899,7 @@ void SolarSystem::computePositions(StelCore *core, double dateJDE, PlanetP obser
 				const auto planetPos = p->getHeliocentricEclipticPos();
 				const double lightTimeDays = (planetPos-obsPosJDE).norm() * (AU / (SPEED_OF_LIGHT * 86400.));
 				Vec3d aberrationPush(0.);
-				if (withAberration && (observerPlanet->englishName!=L1S("Earth") || p->englishName!=L1S("Moon")))
+				if (withAberration && (observerPlanet->ID!=PLANET_ID("Earth") || p->ID!=PLANET_ID("Moon")))
 					aberrationPush=lightTimeDays*aberrationPushSpeed;
 				// The next call may already do nothing if the time difference to the previous round is not large enough.
 				p->computePosition(obs, dateJDE-lightTimeDays, aberrationPush);
@@ -1910,12 +1910,12 @@ void SolarSystem::computePositions(StelCore *core, double dateJDE, PlanetP obser
 				//					      .arg(QString::number(aberrationPushSpeed[0], 'f', 3)));
 
 				const auto update = &RotationElements::updatePlanetCorrections;
-				if      (p->englishName==L1S("Moon"))    update(dateJDE-lightTimeDays, RotationElements::EarthMoon);
-				else if (p->englishName==L1S("Mars"))    update(dateJDE-lightTimeDays, RotationElements::Mars);
-				else if (p->englishName==L1S("Jupiter")) update(dateJDE-lightTimeDays, RotationElements::Jupiter);
-				else if (p->englishName==L1S("Saturn"))  update(dateJDE-lightTimeDays, RotationElements::Saturn);
-				else if (p->englishName==L1S("Uranus"))  update(dateJDE-lightTimeDays, RotationElements::Uranus);
-				else if (p->englishName==L1S("Neptune")) update(dateJDE-lightTimeDays, RotationElements::Neptune);
+				if      (p->ID==PLANET_ID("Moon"))    update(dateJDE-lightTimeDays, RotationElements::EarthMoon);
+				else if (p->ID==PLANET_ID("Mars"))    update(dateJDE-lightTimeDays, RotationElements::Mars);
+				else if (p->ID==PLANET_ID("Jupiter")) update(dateJDE-lightTimeDays, RotationElements::Jupiter);
+				else if (p->ID==PLANET_ID("Saturn"))  update(dateJDE-lightTimeDays, RotationElements::Saturn);
+				else if (p->ID==PLANET_ID("Uranus"))  update(dateJDE-lightTimeDays, RotationElements::Uranus);
+				else if (p->ID==PLANET_ID("Neptune")) update(dateJDE-lightTimeDays, RotationElements::Neptune);
 			}
 			computeTransMatrices(dateJDE, observerPlanet->getHeliocentricEclipticPos());
 		} // end of default (original single-threaded) solution
@@ -1928,12 +1928,12 @@ void SolarSystem::computePositions(StelCore *core, double dateJDE, PlanetP obser
 			//p->setExtraInfoString(StelObject::DebugAid, "");
 			p->computePosition(obs, dateJDE, Vec3d(0.));
 			const auto update = &RotationElements::updatePlanetCorrections;
-			if      (p->englishName==L1S("Moon"))    update(dateJDE, RotationElements::EarthMoon);
-			else if (p->englishName==L1S("Mars"))    update(dateJDE, RotationElements::Mars);
-			else if (p->englishName==L1S("Jupiter")) update(dateJDE, RotationElements::Jupiter);
-			else if (p->englishName==L1S("Saturn"))  update(dateJDE, RotationElements::Saturn);
-			else if (p->englishName==L1S("Uranus"))  update(dateJDE, RotationElements::Uranus);
-			else if (p->englishName==L1S("Neptune")) update(dateJDE, RotationElements::Neptune);
+			if      (p->ID==PLANET_ID("Moon"))    update(dateJDE, RotationElements::EarthMoon);
+			else if (p->ID==PLANET_ID("Mars"))    update(dateJDE, RotationElements::Mars);
+			else if (p->ID==PLANET_ID("Jupiter")) update(dateJDE, RotationElements::Jupiter);
+			else if (p->ID==PLANET_ID("Saturn"))  update(dateJDE, RotationElements::Saturn);
+			else if (p->ID==PLANET_ID("Uranus"))  update(dateJDE, RotationElements::Uranus);
+			else if (p->ID==PLANET_ID("Neptune")) update(dateJDE, RotationElements::Neptune);
 		}
 		computeTransMatrices(dateJDE, observerPlanet->getHeliocentricEclipticPos());
 	}
@@ -2735,7 +2735,7 @@ QList<StelObjectP> SolarSystem::searchAround(const Vec3d& vv, double limitFov, c
 	double cosLimFov = std::cos(limitFov * M_PI/180.);
 	Vec3d equPos;
 
-	const QString weAreHere = core->getCurrentPlanet()->getEnglishName();
+	const PlanetID weAreHere = core->getCurrentPlanet()->ID;
 	for (const auto& p : systemPlanets)
 	{
 		equPos = p->getJ2000EquatorialPos(core);
@@ -2743,7 +2743,7 @@ QList<StelObjectP> SolarSystem::searchAround(const Vec3d& vv, double limitFov, c
 
 		double cosAngularSize = std::cos(p->getSpheroidAngularRadius(core) * M_PI/180.);
 
-		if (equPos*v>=std::min(cosLimFov, cosAngularSize) && p->getEnglishName()!=weAreHere)
+		if (equPos*v>=std::min(cosLimFov, cosAngularSize) && p->ID!=weAreHere)
 		{
 			result.append(qSharedPointerCast<StelObject>(p));
 		}
@@ -4538,8 +4538,8 @@ QPair<double, PlanetP> SolarSystem::getSolarEclipseFactor(const StelCore* core) 
 			continue;
 
 		// Seen from Earth, only Moon, Venus or Mercury are relevant. The rest can be thrown away. There is no asteroid to go in front of the sun...
-		static const QStringList fromEarth({"Moon", "Mercury", "Venus"});
-		if ((core->getCurrentPlanet() == earth) && !fromEarth.contains(planet->englishName))
+		static const QList<PlanetID> fromEarth({PLANET_ID("Moon"), PLANET_ID("Mercury"), PLANET_ID("Venus")});
+		if ((core->getCurrentPlanet() == earth) && !fromEarth.contains(planet->ID))
 			continue;
 
 		Mat4d trans;
