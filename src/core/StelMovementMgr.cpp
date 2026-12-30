@@ -230,7 +230,6 @@ void StelMovementMgr::resetInitViewPos()
 	if (tmp[2]>=1)
 	{
 		//qDebug() << "Special zenith setup:";
-		setViewDirectionJ2000(mountFrameToJ2000(Vec3d(0., 0., 1.)));
 		initViewPos.set(0., 0., 1.);
 
 		// It is not good to code 0/0/1 as view vector: bottom azimuth is undefined. Use default-south:
@@ -241,6 +240,8 @@ void StelMovementMgr::resetInitViewPos()
 		upVectorMountFrame.normalize();
 		initViewUp=upVectorMountFrame;
 		//qDebug() << "InitViewUp: " << initViewUp;
+		// The up vector must be set before this. The default one is parallel to the view direction and would give a NaN matrix.
+		setViewDirectionJ2000(mountFrameToJ2000(initViewPos));
 	}
 	else
 	{
