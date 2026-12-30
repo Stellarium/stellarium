@@ -266,7 +266,7 @@ Vec4d StelObject::getRTSTime(const StelCore *core, const double altitude) const
 		// RISE
 		int iterations=0; // add this to limit the loops, just in case.
 		double Delta_mr=1.;
-		while (Delta_mr > 1./8640.) // Do that until accurate to 10 seconds
+		while (qAbs(Delta_mr) > 1./8640.) // Do that until accurate to 10 seconds
 		{
 			const double theta_mr=obsPlanet->getSiderealTime(currentJD+mr, currentJDE+mr) * (M_PI/180.) + L;  // [radians]
 			double hr=StelUtils::fmodpos(theta_mr-ra2, 2.*M_PI); if (hr>M_PI) hr-=2.*M_PI; // Hour angle of the rising RA at currentJD. This should be [-pi, pi]
@@ -275,7 +275,7 @@ Vec4d StelObject::getRTSTime(const StelCore *core, const double altitude) const
 			double ar=asin(sin(phi)*sin(de2)+cos(phi)*cos(de2)*cos(hr)); // altitude at this hour angle
 
 			Delta_mr= (ar-ho)/(cos(de2)*cos(phi)*sin(hr)) / (M_PI*2.);
-			Delta_mr=StelUtils::fmodpos(Delta_mr+0.5, 1.0)-0.5; // ensure this is a small correction
+			Delta_mr=(StelUtils::fmodpos(Delta_mr+0.5, 1.0)-0.5)*rotDuration; // ensure this is a small correction, and convert from rotations to days
 			mr+=Delta_mr;
 
 			//omgr->addToExtraInfoString(StelObject::DebugAid, QString("alt<sub>r</sub>': %1 = %2<br/>").arg(QString::number(ar, 'f', 6)).arg(StelUtils::radToDmsStr(ar)));
@@ -288,7 +288,7 @@ Vec4d StelObject::getRTSTime(const StelCore *core, const double altitude) const
 		// SET
 		iterations=0; // add this to limit the loops, just in case.
 		double Delta_ms=1.;
-		while (Delta_ms > 1./8640.) // Do that until accurate to 10 seconds
+		while (qAbs(Delta_ms) > 1./8640.) // Do that until accurate to 10 seconds
 		{
 			const double theta_ms=obsPlanet->getSiderealTime(currentJD+ms, currentJDE+ms) * (M_PI/180.) + L;  // [radians]
 			double hs=StelUtils::fmodpos(theta_ms-ra2, 2.*M_PI); if (hs>M_PI) hs-=2.*M_PI; // Hour angle of the setting RA at currentJD. This should be [-pi, pi]
@@ -297,7 +297,7 @@ Vec4d StelObject::getRTSTime(const StelCore *core, const double altitude) const
 			double as=asin(sin(phi)*sin(de2)+cos(phi)*cos(de2)*cos(hs)); // altitude at this hour angle
 
 			Delta_ms= (as-ho)/(cos(de2)*cos(phi)*sin(hs)) / (M_PI*2.);
-			Delta_ms=StelUtils::fmodpos(Delta_ms+0.5, 1.0)-0.5; // ensure this is a small correction
+			Delta_ms=(StelUtils::fmodpos(Delta_ms+0.5, 1.0)-0.5)*rotDuration; // ensure this is a small correction, and convert from rotations to days
 			ms+=Delta_ms;
 
 			//omgr->addToExtraInfoString(StelObject::DebugAid, QString("alt<sub>s</sub>': %1 = %2<br/>").arg(QString::number(as, 'f', 6)).arg(StelUtils::radToDmsStr(as)));
