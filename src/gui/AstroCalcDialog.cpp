@@ -6039,10 +6039,7 @@ double AstroCalcDialog::computeGraphValue(const PlanetP &ssObj, const AstroCalcC
 		{
 			double dec_equ, ra_equ;
 			StelUtils::rectToSphe(&ra_equ, &dec_equ, ssObj->getEquinoxEquatorialPos(core));
-			ra_equ = 2.*M_PI-ra_equ;
-			value = ra_equ*12./M_PI;
-			if (value>24.)
-				value -= 24.;
+			value = StelUtils::fmodpos(ra_equ, 2.*M_PI)*12./M_PI;
 			break;
 		}
 		case AstroCalcChart::Declination1:
