@@ -5532,7 +5532,7 @@ void AstroCalcDialog::populatePlanetList()
 	QComboBox* planetList = ui->object1ComboBox;
 	QList<PlanetP> planets = solarSystem->getAllPlanets();
 	const PlanetP &currentPlanet=core->getCurrentPlanet();
-	const QString cpName = currentPlanet->getEnglishName();
+	const PlanetID cpID=currentPlanet->getPlanetID();
 
 	// Save the current selection to be restored later
 	planetList->blockSignals(true);
@@ -5544,11 +5544,11 @@ void AstroCalcDialog::populatePlanetList()
 	for (const auto& planet : planets)
 	{
 		// major planets and the Sun
-		if ((planet->getPlanetType() == Planet::isPlanet || planet->getPlanetType() == Planet::isStar) && planet->getEnglishName() != cpName)
+		if ((planet->getPlanetType() == Planet::isPlanet || planet->getPlanetType() == Planet::isStar) && planet->getPlanetID() != cpID)
 			planetList->addItem(planet->getNameI18n(), planet->getEnglishName());
 
 		// moons of the current planet
-		if (planet->getPlanetType() == Planet::isMoon && planet->getEnglishName() != cpName && planet->getParent() == currentPlanet)
+		if (planet->getPlanetType() == Planet::isMoon && planet->getPlanetID() != cpID && planet->getParent() == currentPlanet)
 			planetList->addItem(planet->getNameI18n(), planet->getEnglishName());
 	}
 	// special case: selected dwarf and minor planets
@@ -5556,7 +5556,7 @@ void AstroCalcDialog::populatePlanetList()
 	planets = getSelectedMinorPlanets();
 	for (const auto& planet : std::as_const(planets))
 	{
-		if (!planet.isNull() && planet->getEnglishName()!=cpName)
+		if (!planet.isNull() && planet->getPlanetID()!=cpID)
 			planetList->addItem(planet->getNameI18n(), planet->getEnglishName());
 	}
 	// Restore the selection
@@ -6002,7 +6002,7 @@ double AstroCalcDialog::computeGraphValue(const PlanetP &ssObj, const AstroCalcC
 		case AstroCalcChart::Distance1:
 		case AstroCalcChart::Distance2:
 			value =  ssObj->getJ2000EquatorialPos(core).norm();
-			if (ssObj->getEnglishName()=="Moon")
+			if (ssObj->getPlanetID()==PLANET_ID("Moon"))
 				value*=(AU*0.001);
 			break;
 		case AstroCalcChart::Elongation1:
@@ -6338,7 +6338,7 @@ void AstroCalcDialog::calculatePhenomena()
 	const QVector<StelObjectP> bariumStars = starMgr->getHipparcosBariumStars().toVector();
 	const QVector<StelACStarData> doubleHipStars = starMgr->getHipparcosDoubleStars().toVector();
 	const QVector<StelACStarData> variableHipStars = starMgr->getHipparcosVariableStars().toVector();
-	const QString currentPlanetEnglishName = core->getCurrentPlanet()->getEnglishName();
+	const PlanetID currentPlanetID = core->getCurrentPlanet()->getPlanetID();
 
 	int obj2Type = ui->object2ComboBox->currentData().toInt();
 	switch (obj2Type)
@@ -6353,7 +6353,7 @@ void AstroCalcDialog::calculatePhenomena()
 		case PHCPlanets: // Planets
 			for (const auto& object : allSSObjects)
 			{
-				if (object->getPlanetType() == Planet::isPlanet && object->getEnglishName() != currentPlanetEnglishName && object->getEnglishName() != currentPlanet)
+				if (object->getPlanetType() == Planet::isPlanet && object->getPlanetID() != currentPlanetID && object->getEnglishName() != currentPlanet)
 					objects.append(object);
 			}
 			break;
@@ -6470,7 +6470,7 @@ void AstroCalcDialog::calculatePhenomena()
 		case PHCPlanetsSun: // Planets and Sun
 			for (const auto& object : allSSObjects)
 			{
-				if ((object->getPlanetType() == Planet::isPlanet || object->getPlanetType() == Planet::isStar) && object->getEnglishName() != currentPlanetEnglishName && object->getEnglishName() != currentPlanet)
+				if ((object->getPlanetType() == Planet::isPlanet || object->getPlanetType() == Planet::isStar) && object->getPlanetID() != currentPlanetID && object->getEnglishName() != currentPlanet)
 					objects.append(object);
 			}
 			break;
@@ -6479,7 +6479,7 @@ void AstroCalcDialog::calculatePhenomena()
 			PlanetP cp = core->getCurrentPlanet();
 			for (const auto& object : allSSObjects)
 			{
-				if ((object->getPlanetType() == Planet::isPlanet || object->getPlanetType() == Planet::isStar || (object->getParent()==cp && object->getPlanetType()==Planet::isMoon)) && object->getEnglishName() != cp->getEnglishName() && object->getEnglishName() != currentPlanet)
+				if ((object->getPlanetType() == Planet::isPlanet || object->getPlanetType() == Planet::isStar || (object->getParent()==cp && object->getPlanetType()==Planet::isMoon)) && object != cp && object->getEnglishName() != currentPlanet)
 					objects.append(object);
 			}
 			break;
@@ -6514,7 +6514,7 @@ void AstroCalcDialog::calculatePhenomena()
 			PlanetP cp = core->getCurrentPlanet();
 			for (const auto& object : allSSObjects)
 			{
-				if (object->getEnglishName() != cp->getEnglishName() && object->getEnglishName() != currentPlanet)
+				if (object->getPlanetID() != currentPlanetID && object->getEnglishName() != currentPlanet)
 				{
 					// planets and stars
 					if (object->getPlanetType() == Planet::isPlanet || object->getPlanetType() == Planet::isStar)
@@ -7094,7 +7094,7 @@ QMap<double, double> AstroCalcDialog::findClosestApproach(PlanetP& object1, Stel
 	if (secondPlanet)
 	{
 		// We shouldn't compute eclipses and shadow transits not for planets and their moons
-		if (mode==PhenomenaTypeIndex::Shadows && secondPlanet->getEnglishName()!="Sun" && secondPlanet->getParent()!=object1)
+		if (mode==PhenomenaTypeIndex::Shadows && secondPlanet->getPlanetID()!=PLANET_ID("Sun") && secondPlanet->getParent()!=object1)
 			return separations;
 
 		// If we don't have at least partial overlap between planet valid dates and our interval, skip by returning an empty map.
