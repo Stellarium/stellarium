@@ -42,6 +42,7 @@ SET(stellarium_lib_SRCS
      core/StelSkyDrawer.hpp
      core/StelPainter.hpp
      core/StelPainter.cpp
+     core/StelTextCache.hpp
      core/MultiLevelJsonBase.hpp
      core/MultiLevelJsonBase.cpp
      core/StelSkyImageTile.hpp
@@ -860,6 +861,12 @@ IF(ENABLE_TESTING)
      ADD_DEPENDENCIES(buildTests testStelIniParser)
      ADD_TEST(testStelIniParser testStelIniParser)
      SET_TARGET_PROPERTIES(testStelIniParser PROPERTIES FOLDER "src/tests")
+
+     ADD_EXECUTABLE(testStelTextCache tests/testStelTextCache.cpp)
+     TARGET_LINK_LIBRARIES(testStelTextCache Qt${QT_VERSION_MAJOR}::Gui Qt${QT_VERSION_MAJOR}::Test)
+     ADD_DEPENDENCIES(buildTests testStelTextCache)
+     ADD_TEST(testStelTextCache testStelTextCache)
+     SET_TARGET_PROPERTIES(testStelTextCache PROPERTIES FOLDER "src/tests")
 
      SET(tests_testStelTextureLoadQueue_SRCS
           tests/testStelTextureLoadQueue.hpp

@@ -18,6 +18,7 @@
  */
 
 #include "StelPainter.hpp"
+#include "StelTextCache.hpp"
 #include "GeomMath.hpp"
 
 #include "StelApp.hpp"
@@ -798,9 +799,8 @@ struct StringTexture
 
 StringTexture* StelPainter::getTextTexture(const QString& str) const
 {
-	QFont tmpFont = currentFont;
-	tmpFont.setPixelSize(currentFont.pixelSize()*prj->getDevicePixelsPerPixel());
-	tmpFont.setStyleStrategy(QFont::NoSubpixelAntialias); // The text may rotate, which would break subpixel AA
+	static StelText::RasterFontCache fonts;
+	const QFont& tmpFont = fonts.get(currentFont, prj->getDevicePixelsPerPixel());
 	const auto key = std::make_pair(str, tmpFont);
 	if (StringTexture* cachedTex = texCache.object(key))
 		return cachedTex;
