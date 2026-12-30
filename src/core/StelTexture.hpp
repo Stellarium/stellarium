@@ -66,6 +66,7 @@ public:
 		constexpr Params& setDecimation(int newDecim) { decimation = newDecim; return *this; }
 		constexpr Params& disallowHttp2() { allowHttp2 = false; return *this; }
 		constexpr Params& useLinearSRGB() { colorSpace = ColorSpace::LinearSRGB; return *this; }
+		constexpr Params& keepFullColorDepth() { allowReducedDepth = false; return *this; }
 
 		//! Define if mipmaps must be created.
 		bool generateMipmaps = false;
@@ -89,6 +90,10 @@ public:
 		//! our use case is when a HiPS is downloading many tiles that then go out of the
 		//! viewport before the download is completed.
 		bool allowHttp2 = true;
+		//! If false, this texture keeps 8 bits per channel even when config.ini [video]/reduced_color_depth
+		//! asks for 16-bit textures. Use this for data textures (normal maps, lookup tables) and for
+		//! images with smooth gradients where banding would show.
+		bool allowReducedDepth = true;
 	};
 
 	//! Destructor
@@ -159,6 +164,17 @@ private:
 	friend class TestStelTextureLoadQueue;
 	friend class TestStelSkyImageTile;
 
+	//! Which textures are stored with 16 bits per pixel to save memory.
+	//! Off: none. Opaque: RGB textures as RGB565. All: also RGBA textures as RGBA4444.
+	//! Luminance textures are never changed.
+	enum class ReducedDepth { Off = 0, Opaque = 1, All = 2 };
+	//! Global setting, set once by StelTextureMgr from config.ini [video]/reduced_color_depth
+	//! before any texture is loaded. Only read afterwards, also by the loader threads.
+	static ReducedDepth reducedDepth;
+	//! The setting to use for this texture: Off in High Graphics Mode (there are no 16-bit sRGB formats)
+	//! and when the texture parameters forbid it, otherwise the global setting.
+	ReducedDepth reducedDepthForThis() const;
+
 	//! structure returned by the loader threads, containing all the
 	//! data and information to create the OpenGL texture.
 	struct GLData
@@ -173,9 +189,10 @@ private:
 	//! Those static methods can be called by QtConcurrent::run
 	//! @param decimateBy: On limited platforms we must be able to reduce texture sizes. Divide
 	//! texture size in both dimensions by this number.
-	static GLData imageToGLData(const QImage    &image, const int decimateBy);
-	static GLData loadFromPath( const QString    &path, const int decimateBy);
-	static GLData loadFromData( const QByteArray &data, const QString& path, const int decimateBy);
+	//! @param depth: store RGB(A) data with 16 bits per pixel (see ReducedDepth)
+	static GLData imageToGLData(const QImage    &image, const int decimateBy, const ReducedDepth depth = ReducedDepth::Off);
+	static GLData loadFromPath( const QString    &path, const int decimateBy, const ReducedDepth depth = ReducedDepth::Off);
+	static GLData loadFromData( const QByteArray &data, const QString& path, const int decimateBy, const ReducedDepth depth = ReducedDepth::Off);
 
 	//! Private constructor
 	StelTexture();
@@ -187,7 +204,10 @@ private:
 	//! The texture will be at most as large as GL_MAX_TEXTURE_SIZE
 	//! @param decimate divide image size by this factor: reduce texture sizes to conserve
 	//! texture memory (required on e.g. Raspberry Pi 3).
-	static QByteArray convertToGLFormat(QImage image, GLint& format, GLint& type, int decimate, int& width, int& height);
+	//! @param depth if not Off, RGB data is packed as GL_UNSIGNED_SHORT_5_6_5 and (with All) RGBA data as
+	//! GL_UNSIGNED_SHORT_4_4_4_4, with ordered dithering. @p type tells which packing was used.
+	static QByteArray convertToGLFormat(QImage image, GLint& format, GLint& type, int decimate, int& width, int& height,
+	                                    ReducedDepth depth = ReducedDepth::Off);
 
 	//! This method should be called if the texture loading failed for any reasons
 	//! @param errorMessage the human friendly error message

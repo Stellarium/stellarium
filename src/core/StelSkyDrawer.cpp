@@ -470,6 +470,10 @@ void StelSkyDrawer::postDrawPointSource(StelPainter* sPainter, bool drawInCorona
 	const QMatrix4x4 qMat=sPainter->getProjector()->getProjectionMatrix().toQMatrix();
 
 	vbo->bind();
+	// Orphan the old storage first: on tile-based GPUs (e.g. VideoCore on the Raspberry Pi) earlier batches
+	// of this frame may not be rendered yet. glBufferData gives the driver new storage, so we neither
+	// overwrite data still in use nor force the driver to stall.
+	vbo->allocate(static_cast<int>(maxPointSources*6*sizeof(StarVertex) + maxPointSources*6*2));
 	vbo->write(0, vertexArray, nbPointSources*6*sizeof(StarVertex));
 	vbo->write(maxPointSources*6*sizeof(StarVertex), textureCoordArray, nbPointSources*6*2);
 	vbo->release();
@@ -759,7 +763,7 @@ void StelSkyDrawer::reportLuminanceInFov(float lum, bool fastAdaptation)
 {
 	if (lum > maxLum)
 	{
-		if (oldLum<0)
+		if (oldLum<=0)
 			oldLum=lum;
 		// Use a log law for smooth transitions
 		if (fastAdaptation==true && lum>oldLum)

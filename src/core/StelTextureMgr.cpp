@@ -18,9 +18,11 @@
  */
 
 #include "Dithering.hpp"
+#include "StelApp.hpp"
 #include "StelMainView.hpp"
 #include "StelTextureMgr.hpp"
 
+#include <QSettings>
 #include <QFileInfo>
 #include <QThread>
 #include <cstdlib>
@@ -46,6 +48,20 @@ StelTextureMgr::StelTextureMgr(QObject *parent)
 	if (maxTexSize<8192)
 		qCDebug(Tex) << "Max texture size:" << maxTexSize;
 	StelTexture::textureMgr = this;
+
+	// Lowest-end hardware (e.g. Raspberry Pi 3) can be set to use 16-bit textures.
+	// 0: 8 bits per channel (default), 1: RGB565 for opaque textures, 2: also RGBA4444 for textures with alpha.
+	// Only used in Low Graphics Mode, see StelTexture::reducedDepthForThis().
+	const int depth = qBound(0, StelApp::getInstance().getSettings()->value("video/reduced_color_depth", 0).toInt(), 2);
+	StelTexture::reducedDepth = static_cast<StelTexture::ReducedDepth>(depth);
+	if (depth > 0)
+	{
+		const bool highGraphics = StelMainView::getInstance().getGLInformation().isHighGraphicsMode;
+		qCInfo(Tex).noquote() << "config.ini [video]/reduced_color_depth =" << depth << ":"
+		                      << (highGraphics ? "ignored in High Graphics Mode"
+		                                       : depth == 1 ? "opaque textures use 16 bits per pixel (RGB565)"
+		                                                    : "textures use 16 bits per pixel (RGB565, RGBA4444)");
+	}
 
 	connect(&StelMainView::getInstance(), &StelMainView::frameFinished, this, &StelTextureMgr::onFrameFinished);
 }
