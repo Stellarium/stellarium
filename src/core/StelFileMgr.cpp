@@ -36,8 +36,99 @@
 	#include <QLibrary>
 #endif
 #endif
+#ifdef Q_OS_ANDROID
+#include <QJniObject>
+#include <QJniEnvironment>
+#include <QtCore/private/qjnihelpers_p.h>
+#include <QtCore/private/qandroidextras_p.h>
+#endif
 
 #include "StelFileMgr.hpp"
+
+namespace
+{
+QStringList prepareSearchPaths()
+{
+	QStringList searchPaths;
+
+	searchPaths += qEnvironmentVariable("STELLARIUM_DATA_ROOT", ".");
+
+#if defined(Q_OS_ANDROID)
+	searchPaths += "assets:";
+	for (QFileInfo info : QDir("/storage").entryInfoList(QDir::Dirs|QDir::NoDotDot))
+	{
+		searchPaths += info.absoluteFilePath() + "/stellarium";
+		searchPaths += info.absoluteFilePath() + "/0/stellarium";
+	}
+	searchPaths += "/sdcard/stellarium";
+#elif (defined(Q_OS_MACOS) && !defined(PKGSRC))
+	QString relativePath = "/../Resources";
+	if (QCoreApplication::applicationDirPath().contains("src")) {
+		relativePath = "/../..";
+	}
+	QFileInfo MacOSdir(QCoreApplication::applicationDirPath() + relativePath);
+	// These two lines are used to see if the Qt bug still exists.
+	// The output from C: should simply be the parent of what is show for B:
+	// qDebug() << "B: " << MacOSdir.absolutePath();
+	// qDebug() << "C: " << MacOSdir.dir().absolutePath();
+
+	QDir ResourcesDir(MacOSdir.absolutePath());
+	if (!QCoreApplication::applicationDirPath().contains("src")) {
+		ResourcesDir.cd(QString("Resources"));
+	}
+	searchPaths += ResourcesDir.absolutePath();
+#elif defined(Q_OS_WIN)
+	searchPaths += QCoreApplication::applicationDirPath();
+#else
+	// Linux, BSD, Solaris etc.
+	// We use the value from the config.h filesystem
+	searchPaths += QFile::decodeName(INSTALL_DATADIR);
+#endif
+
+#if !defined(Q_OS_ANDROID)
+	searchPaths += QCoreApplication::applicationDirPath() + QString("/../share/stellarium");
+	searchPaths += STELLARIUM_SOURCE_DIR;
+#endif
+
+	return searchPaths;
+}
+
+void requestPermissions()
+{
+#ifdef Q_OS_ANDROID
+	const int sdkVersion = QNativeInterface::QAndroidApplication::sdkVersion();
+	if (sdkVersion >= 23 && sdkVersion < 30)
+	{
+		// StelFileMgr needs to read the data files installed on shared storage before startup can continue.
+		const QString permission = QStringLiteral("android.permission.READ_EXTERNAL_STORAGE");
+		const QString dataRoot = qEnvironmentVariable("STELLARIUM_DATA_ROOT", ".");
+		if (QtAndroidPrivate::checkPermission(permission).result() != QtAndroidPrivate::Authorized &&
+		    !QFile(dataRoot + "/" CHECK_FILE).open(QIODevice::ReadOnly) &&
+		    !QFile::exists("assets:/" CHECK_FILE))
+		{
+			auto request = QtAndroidPrivate::requestPermission(permission);
+			request.waitForFinished();
+			if (request.resultCount() == 0 || request.result() != QtAndroidPrivate::Authorized)
+				qCritical() << "Read access to shared Stellarium data denied.";
+		}
+	}
+	// The all-files access check and settings action require Android 11 (API level 30).
+	else if (sdkVersion >= 30 &&
+	         !QJniObject::callStaticMethod<jboolean>("android/os/Environment", "isExternalStorageManager"))
+	{
+		QJniEnvironment env;
+		QJniObject activity = QtAndroidPrivate::activity();
+		jclass android_content_Context =env->GetObjectClass(activity.object());
+		jmethodID midGetPackageName = env->GetMethodID(android_content_Context,"getPackageName", "()Ljava/lang/String;");
+		QJniObject packageName= env->CallObjectMethod(activity.object(), midGetPackageName);
+		QJniObject filepermit = QJniObject::getStaticObjectField( "android/provider/Settings", "ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION","Ljava/lang/String;" );
+		QJniObject parsedUri  = QJniObject::callStaticObjectMethod("android/net/Uri", "parse", "(Ljava/lang/String;)Landroid/net/Uri;", QJniObject::fromString("package:"+packageName.toString()).object());
+		QJniObject intent("android/content/Intent", "(Ljava/lang/String;Landroid/net/Uri;)V", filepermit.object<jstring>(), parsedUri.object());
+		QtAndroidPrivate::startActivity(intent, 0);
+	}
+#endif
+}
+}
 
 // Initialize static members.
 QStringList StelFileMgr::fileLocations;
@@ -48,6 +139,8 @@ QString StelFileMgr::installDir;
 
 void StelFileMgr::init()
 {
+	requestPermissions();
+
 	// Set the userDir member.
 #ifdef Q_OS_WIN
 	QString winApiPath = getWin32SpecialDirPath(CSIDL_APPDATA);
@@ -92,47 +185,7 @@ void StelFileMgr::init()
 	fileLocations.append(userDir);
 
 	// Determine install data directory location
-	QStringList searchPaths;
-
-	searchPaths += qEnvironmentVariable("STELLARIUM_DATA_ROOT", ".");
-
-#if defined(Q_OS_ANDROID)
-	searchPaths += "assets:";
-	for (QFileInfo info : QDir("/storage").entryInfoList(QDir::Dirs|QDir::NoDotDot))
-	{
-		searchPaths += info.absoluteFilePath() + "/stellarium";
-		searchPaths += info.absoluteFilePath() + "/0/stellarium";
-	}
-	searchPaths += "/sdcard/stellarium";
-#elif (defined(Q_OS_MACOS) && !defined(PKGSRC))
-	QString relativePath = "/../Resources";
-	if (QCoreApplication::applicationDirPath().contains("src")) {
-		relativePath = "/../..";
-	}
-	QFileInfo MacOSdir(QCoreApplication::applicationDirPath() + relativePath);
-	// These two lines are used to see if the Qt bug still exists.
-	// The output from C: should simply be the parent of what is show for B:
-	// qDebug() << "B: " << MacOSdir.absolutePath();
-	// qDebug() << "C: " << MacOSdir.dir().absolutePath();
-
-	QDir ResourcesDir(MacOSdir.absolutePath());
-	if (!QCoreApplication::applicationDirPath().contains("src")) {
-		ResourcesDir.cd(QString("Resources"));
-	}
-	searchPaths += ResourcesDir.absolutePath();
-#elif defined(Q_OS_WIN)
-	searchPaths += QCoreApplication::applicationDirPath();
-#else
-	// Linux, BSD, Solaris etc.
-	// We use the value from the config.h filesystem
-	searchPaths += QFile::decodeName(INSTALL_DATADIR);
-#endif
-
-#if !defined(Q_OS_ANDROID)
-	searchPaths += QCoreApplication::applicationDirPath() + QString("/../share/stellarium");
-	searchPaths += STELLARIUM_SOURCE_DIR;
-#endif
-
+	const auto searchPaths = prepareSearchPaths();
 	for (auto & path : searchPaths)
 	{
 		QFileInfo checkFile(path + QDir::separator() + CHECK_FILE);

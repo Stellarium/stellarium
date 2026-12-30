@@ -59,13 +59,6 @@
 #include <QFileOpenEvent>
 #endif
 
-#ifdef Q_OS_ANDROID
-#include <QJniObject>
-#include <QJniEnvironment>
-#include <QtCore/private/qjnihelpers_p.h>
-#include <QtCore/private/qandroidextras_p.h>
-#endif
-
 #include <clocale>
 
 #ifdef Q_OS_WIN
@@ -238,39 +231,6 @@ int main(int argc, char **argv)
 	// we need scanf()/printf() and friends to always work in the C locale,
 	// otherwise configuration/INI file parsing will be erroneous.
 	setlocale(LC_NUMERIC, "C");
-
-#ifdef Q_OS_ANDROID
-	const int sdkVersion = QNativeInterface::QAndroidApplication::sdkVersion();
-	if (sdkVersion >= 23 && sdkVersion < 30)
-	{
-		// StelFileMgr needs to read the data files installed on shared storage before startup can continue.
-		const QString permission = QStringLiteral("android.permission.READ_EXTERNAL_STORAGE");
-		const QString dataRoot = qEnvironmentVariable("STELLARIUM_DATA_ROOT", ".");
-		if (QtAndroidPrivate::checkPermission(permission).result() != QtAndroidPrivate::Authorized &&
-		    !QFile(dataRoot + "/" CHECK_FILE).open(QIODevice::ReadOnly) &&
-		    !QFile::exists("assets:/" CHECK_FILE))
-		{
-			auto request = QtAndroidPrivate::requestPermission(permission);
-			request.waitForFinished();
-			if (request.resultCount() == 0 || request.result() != QtAndroidPrivate::Authorized)
-				qCritical() << "Read access to shared Stellarium data denied.";
-		}
-	}
-	// The all-files access check and settings action require Android 11 (API level 30).
-	else if (sdkVersion >= 30 &&
-	         !QJniObject::callStaticMethod<jboolean>("android/os/Environment", "isExternalStorageManager"))
-	{
-		QJniEnvironment env;
-		QJniObject activity = QtAndroidPrivate::activity();
-		jclass android_content_Context =env->GetObjectClass(activity.object());
-		jmethodID midGetPackageName = env->GetMethodID(android_content_Context,"getPackageName", "()Ljava/lang/String;");
-		QJniObject packageName= env->CallObjectMethod(activity.object(), midGetPackageName);
-		QJniObject filepermit = QJniObject::getStaticObjectField( "android/provider/Settings", "ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION","Ljava/lang/String;" );
-		QJniObject parsedUri  = QJniObject::callStaticObjectMethod("android/net/Uri", "parse", "(Ljava/lang/String;)Landroid/net/Uri;", QJniObject::fromString("package:"+packageName.toString()).object());
-		QJniObject intent("android/content/Intent", "(Ljava/lang/String;Landroid/net/Uri;)V", filepermit.object<jstring>(), parsedUri.object());
-		QtAndroidPrivate::startActivity(intent, 0);
-	}
-#endif
 
 	// Init the file manager
 	StelFileMgr::init();
