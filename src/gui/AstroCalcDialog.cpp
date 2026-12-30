@@ -7279,84 +7279,43 @@ bool AstroCalcDialog::findPreciseGreatestElongation(QPair<double, double>* out, 
 QMap<double, double> AstroCalcDialog::findQuadratureApproach(PlanetP& object1, StelObjectP& object2, double startJD, double stopJD)
 {
 	QMap<double, double> separations;
-	QPair<double, double> extremum;
 
 	QStringList objects;
 	Q_ASSERT(objects.isEmpty());
 	objects.append(object1->getEnglishName());
 	objects.append(object2->getEnglishName());
-	double step0 = findInitialStep(startJD, stopJD, objects);
-	double step = step0;
-	double jd = startJD;
-	double prevDist = findDistance(jd, object1, object2, PhenomenaTypeIndex::Conjunction);
-	double limit = M_PI_2 + 0.02;
-	jd += step;
-	while (jd <= stopJD)
+	const double step = findInitialStep(startJD, stopJD, objects);
+	if (step <= 0.)
+		return separations;
+
+	double prevJD = startJD;
+	double prevDiff = findDistance(prevJD, object1, object2, PhenomenaTypeIndex::Conjunction) - M_PI_2;
+	while (prevJD < stopJD)
 	{
-		double dist = findDistance(jd, object1, object2, PhenomenaTypeIndex::Conjunction);
-		double factor = qAbs((dist - prevDist) / dist);
-		if (factor > 10.)
-			step = step0 * factor / 10.;
-		else
-			step = step0;
-
-		if (dist<limit)
+		const double jd = qMin(prevJD + step, stopJD);
+		const double diff = findDistance(jd, object1, object2, PhenomenaTypeIndex::Conjunction) - M_PI_2;
+		if ((prevDiff < 0.) != (diff < 0.))
 		{
-			if (step > step0)
+			double low = prevJD, high = jd;
+			while (high - low > 0.1 / 1440.)
 			{
-				jd -= step;
-				step = step0;
-				while (jd <= stopJD)
-				{
-					dist = findDistance(jd, object1, object2, PhenomenaTypeIndex::Conjunction);
-					if (dist>limit)
-						break;
-
-					jd += step;
-				}
+				const double mid = 0.5 * (low + high);
+				const double midDiff = findDistance(mid, object1, object2, PhenomenaTypeIndex::Conjunction) - M_PI_2;
+				if ((midDiff < 0.) == (prevDiff < 0.))
+					low = mid;
+				else
+					high = mid;
 			}
-
-			double steps = step;
-			if (findPreciseQuadrature(&extremum, object1, object2, jd, stopJD, step))
-			{
-				separations.insert(extremum.first, extremum.second);
-				jd += 2.0*steps;
-			}
+			const double quadJD = 0.5 * (low + high);
+			double separation = findDistance(quadJD, object1, object2, PhenomenaTypeIndex::Conjunction);
+			if (!isSecondObjectRight(quadJD, object1, object2))
+				separation *= -1.0; // let's use negative value for eastern quadratures
+			separations.insert(quadJD, separation);
 		}
-
-		prevDist = dist;
-		jd += step;
+		prevJD = jd;
+		prevDiff = diff;
 	}
 	return separations;
-}
-
-bool AstroCalcDialog::findPreciseQuadrature(QPair<double, double>* out, PlanetP object1, StelObjectP object2, double JD, double stopJD, double step)
-{
-	if (out == nullptr)
-		return false;
-
-	step = -step / 288.;
-
-	while (true)
-	{
-		JD += step;
-		double dist = findDistance(JD, object1, object2, PhenomenaTypeIndex::Conjunction);
-		double distNext = findDistance(JD + 1., object1, object2, PhenomenaTypeIndex::Conjunction);
-		if (((dist-M_PI_2) < 0. && (distNext-M_PI_2) > 0.) || ((dist-M_PI_2) > 0. && (distNext-M_PI_2) < 0.))
-		{
-			double quadratureJD = JD+(qAbs(dist-M_PI_2)/qAbs(dist-distNext));
-			out->first = quadratureJD;
-			out->second = findDistance(quadratureJD, object1, object2, PhenomenaTypeIndex::Conjunction);
-			if (!isSecondObjectRight(quadratureJD, object1, object2))
-				out->second *= -1.0; // let's use negative value for eastern quadratures
-			return true;
-		}
-		else
-			return false;
-
-		if (JD > stopJD)
-			return false;
-	}
 }
 
 QMap<double, double> AstroCalcDialog::findStationaryPointApproach(PlanetP &object1, double startJD, double stopJD)
