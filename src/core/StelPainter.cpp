@@ -795,30 +795,38 @@ struct StringTexture
 	StringTexture(QOpenGLTexture* tex, const QSize& size, const QPoint& baselineShift) :
 	     texture(tex), size(size), baselineShift(baselineShift) {}
 	~StringTexture() {delete texture;}
+	//! Cost of this texture in the cache. 64 bits: a wide label can pass the range of int.
+	qint64 cost() const {return static_cast<qint64>(size.width())*size.height()*3;}
 };
 
-StringTexture* StelPainter::getTextTexture(const QString& str) const
+std::unique_ptr<StringTexture> StelPainter::createTextTexture(const QString& str, const QFont& font) const
 {
-	static StelText::RasterFontCache fonts;
-	const QFont& tmpFont = fonts.get(currentFont, prj->getDevicePixelsPerPixel());
-	const auto key = std::make_pair(str, tmpFont);
-	if (StringTexture* cachedTex = texCache.object(key))
-		return cachedTex;
-
-	QRect strRect = QFontMetrics(tmpFont).boundingRect(str);
-	int w = strRect.width()+1+static_cast<int>(0.02f*strRect.width());
-	int h = strRect.height();
+	const QRect strRect = QFontMetrics(font).boundingRect(str);
+	// Check the padded image against the GPU limit before allocating it.
+	const int maxSize = StelUtils::getSmallerPowerOfTwo(StelMainView::getInstance().getGLInformation().maxTextureSize);
+	if (strRect.isEmpty() || strRect.width() > maxSize || strRect.height() > maxSize)
+		return nullptr;
+	const int w = strRect.width()+1+static_cast<int>(0.02f*strRect.width());
+	const int h = strRect.height();
+	if (w > maxSize)
+		return nullptr;
 
 	QImage strImage(StelUtils::getBiggerPowerOfTwo(w), StelUtils::getBiggerPowerOfTwo(h),
 	                QImage::Format_RGBX8888);
+	if (strImage.isNull())
+		return nullptr;
 	strImage.fill(Qt::black);
 	QPainter painter(&strImage);
 	painter.setRenderHints(QPainter::TextAntialiasing);
-	painter.setFont(tmpFont);
+	painter.setFont(font);
 	painter.setPen(Qt::white);
 	painter.drawText(-strRect.x(), -strRect.y(), str);
 	const auto tex = new QOpenGLTexture(QOpenGLTexture::Target2D);
-	tex->create();
+	if (!tex->create())
+	{
+		delete tex;
+		return nullptr;
+	}
 	tex->bind(0);
 	tex->setSize(strImage.width(), strImage.height());
 	const_cast<StelPainter*>(this)->glTexImage2D(GL_TEXTURE_2D, 0, GL_SRGB8_ALPHA8,
@@ -826,10 +834,7 @@ StringTexture* StelPainter::getTextTexture(const QString& str) const
 	                                             GL_RGBA, GL_UNSIGNED_BYTE, strImage.bits());
 	tex->setMinMagFilters(QOpenGLTexture::Linear, QOpenGLTexture::Linear);
 	tex->release();
-	StringTexture* newTex = new StringTexture(tex, QSize(w, h), QPoint(strRect.x(), -(strRect.y()+h)));
-	texCache.insert(key, newTex, static_cast<long>(w)*h*3);
-	// simply returning newTex is dangerous as the object is owned by the cache now. (Coverity Scan barks.)
-	return texCache.object(key);
+	return std::make_unique<StringTexture>(tex, QSize(w, h), QPoint(strRect.x(), -(strRect.y()+h)));
 }
 
 void StelPainter::drawText(float x, float y, const QString& str, float angleDeg, float xshift, float yshift, bool noGravity)
@@ -840,8 +845,23 @@ void StelPainter::drawText(float x, float y, const QString& str, float angleDeg,
 	}
 	else
 	{
-		StringTexture* tex = getTextTexture(str);
-		Q_ASSERT(tex);
+		static StelText::RasterFontCache fonts;
+		const QFont& rasterFont = fonts.get(currentFont, prj->getDevicePixelsPerPixel());
+		const auto key = std::make_pair(str, rasterFont);
+		StringTexture* tex = texCache.object(key);
+		// Owns a texture which costs more than the cache holds: drawn once, then freed.
+		std::unique_ptr<StringTexture> temporary;
+		if (!tex)
+		{
+			temporary = createTextTexture(str, rasterFont);
+			if (!temporary)
+				return;
+
+			tex = temporary.get();
+			const auto cost = tex->cost();
+			if (cost <= texCache.maxCost())
+				texCache.insert(key, temporary.release(), static_cast<int>(cost));
+		}
 		if (!noGravity)
 			angleDeg += prj->defaultAngleForGravityText;
 		GLint oldTex = 0;
