@@ -1283,6 +1283,8 @@ void LandscapeOldStyle::drawLowGL(StelCore* core, bool onlyPolygon)
 			gl->glDisable(GL_MULTISAMPLE);
 #endif
 	}
+	// Lines and labels are not mirrored when the scene is flipped
+	painter.setCullFace(false);
 	drawHorizonLine(core, painter);
 	drawLabels(core, &painter);
 }
@@ -1508,7 +1510,6 @@ void LandscapePolygonal::draw(StelCore* core, bool onlyPolygon)
 
 	// Normal transparency mode for the transition blending
 	sPainter.setBlending(true);
-	sPainter.setCullFace(true);
 
 	if (!onlyPolygon) // The only useful application of the onlyPolygon is a demo which does not fill the polygon
         {
