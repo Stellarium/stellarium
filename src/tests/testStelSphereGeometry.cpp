@@ -363,6 +363,25 @@ void TestStelSphericalGeometry::testEnlarge()
 	{
 		QVERIFY(reg->getEnlarged(margin)->contains(reg));
 	}
+
+	// The bounding caps of the whole sky and of the empty region have d outside [-1, 1].
+	QVERIFY(AllSkySphericalRegion().getEnlarged(0.01)->getType()==SphericalRegion::AllSky);
+	QVERIFY(EmptySphericalRegion().getEnlarged(0.01)->getType()==SphericalRegion::Empty);
+	QVERIFY(EmptySphericalRegion().getEnlarged(4.)->getType()==SphericalRegion::Empty);
+
+	// A polygon much larger than a hemisphere: the ground below a horizon line at an altitude of 40 degrees.
+	QVector<Vec3d> horizon;
+	for (int azimuth=350; azimuth>=0; azimuth-=10)
+	{
+		Vec3d v;
+		StelUtils::spheToRect(azimuth*M_PI_180, 40.*M_PI_180, v);
+		horizon << v;
+	}
+	const SphericalRegionP ground = AllSkySphericalRegion().getSubtraction(SphericalPolygon(horizon));
+	const Vec3d nadir(0., 0., -1.);
+	QVERIFY(ground->contains(nadir));
+	QVERIFY(ground->getEnlarged(0.01)->contains(nadir));
+	QVERIFY(ground->getEnlarged(0.01)->contains(ground));
 }
 
 void TestStelSphericalGeometry::testSphericalPolygon()

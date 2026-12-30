@@ -91,9 +91,12 @@ QByteArray SphericalRegion::toJSON() const
 SphericalRegionP SphericalRegion::getEnlarged(double margin) const
 {
 	Q_ASSERT(margin>=0);
-	if (margin>=M_PI)
-		return SphericalRegionP(new AllSkySphericalRegion());
 	const SphericalCap& cap = getBoundingCap();
+	// The whole sky (d <= -1) and an empty cap (d > 1) stay as they are; std::acos() needs d in [-1, 1].
+	if (cap.d>1.)
+		return SphericalRegionP(new EmptySphericalRegion());
+	if (margin>=M_PI || cap.d<=-1.)
+		return SphericalRegionP(new AllSkySphericalRegion());
 	double newRadius = std::acos(cap.d)+margin;
 	if (newRadius>=M_PI)
 		return SphericalRegionP(new AllSkySphericalRegion());
