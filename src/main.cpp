@@ -253,10 +253,7 @@ int main(int argc, char **argv)
 			auto request = QtAndroidPrivate::requestPermission(permission);
 			request.waitForFinished();
 			if (request.resultCount() == 0 || request.result() != QtAndroidPrivate::Authorized)
-			{
 				qCritical() << "Read access to shared Stellarium data denied.";
-				return 1;
-			}
 		}
 	}
 	// The all-files access check and settings action require Android 11 (API level 30).
