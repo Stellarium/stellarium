@@ -394,7 +394,9 @@ private:
 	// From text-use-opengl-buffer
 	static QCache<std::pair<QString, QFont>, struct StringTexture> texCache;
 	static QCache<std::pair<QString, QFont>, QRect> textBoundingRectCache;
-	struct StringTexture* getTextTexture(const QString& str) const;
+	//! Make the texture of a label. Returns nullptr when none can be made: the text has an empty bounding
+	//! rectangle or is larger than the GPU's texture limit, or the image or the texture cannot be allocated.
+	std::unique_ptr<StringTexture> createTextTexture(const QString& str, const QFont& font) const;
 
 	//! Struct describing one opengl array
 	typedef struct ArrayDesc
