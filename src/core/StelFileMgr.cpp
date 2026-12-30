@@ -96,18 +96,24 @@ QStringList prepareSearchPaths()
 	return searchPaths;
 }
 
-void requestPermissions()
+void requestPermissionsAndUpdatePaths(QStringList& searchPaths)
 {
 #ifdef Q_OS_ANDROID
+	for (const auto& path : searchPaths)
+	{
+		if (QFile(path + "/" CHECK_FILE).open(QIODevice::ReadOnly))
+		{
+			// Found a usable path, so no need for special permissions
+			return;
+		}
+	}
+
 	const int sdkVersion = QNativeInterface::QAndroidApplication::sdkVersion();
 	if (sdkVersion >= 23 && sdkVersion < 30)
 	{
 		// StelFileMgr needs to read the data files installed on shared storage before startup can continue.
 		const QString permission = QStringLiteral("android.permission.READ_EXTERNAL_STORAGE");
-		const QString dataRoot = qEnvironmentVariable("STELLARIUM_DATA_ROOT", ".");
-		if (QtAndroidPrivate::checkPermission(permission).result() != QtAndroidPrivate::Authorized &&
-		    !QFile(dataRoot + "/" CHECK_FILE).open(QIODevice::ReadOnly) &&
-		    (qEnvironmentVariableIsSet("STELLARIUM_DATA_ROOT") || !QFile::exists("assets:/" CHECK_FILE)))
+		if (QtAndroidPrivate::checkPermission(permission).result() != QtAndroidPrivate::Authorized)
 		{
 			auto request = QtAndroidPrivate::requestPermission(permission);
 			request.waitForFinished();
@@ -115,7 +121,6 @@ void requestPermissions()
 				qCritical() << "Read access to shared Stellarium data denied.";
 		}
 	}
-	// The all-files access check and settings action require Android 11 (API level 30).
 	else if (sdkVersion >= 30 &&
 	         !QJniObject::callStaticMethod<jboolean>("android/os/Environment", "isExternalStorageManager"))
 	{
@@ -129,6 +134,11 @@ void requestPermissions()
 		QJniObject intent("android/content/Intent", "(Ljava/lang/String;Landroid/net/Uri;)V", filepermit.object<jstring>(), parsedUri.object());
 		QtAndroidPrivate::startActivity(intent, 0);
 	}
+
+	// Update search paths after getting the permission, since this may uncover previously inaccessible locations
+	searchPaths = prepareSearchPaths();
+#else
+	Q_UNUSED(searchPaths);
 #endif
 }
 }
@@ -142,7 +152,8 @@ QString StelFileMgr::installDir;
 
 void StelFileMgr::init()
 {
-	requestPermissions();
+	auto searchPaths = prepareSearchPaths();
+	requestPermissionsAndUpdatePaths(searchPaths);
 
 	// Set the userDir member.
 #ifdef Q_OS_WIN
@@ -188,7 +199,6 @@ void StelFileMgr::init()
 	fileLocations.append(userDir);
 
 	// Determine install data directory location
-	const auto searchPaths = prepareSearchPaths();
 	for (auto & path : searchPaths)
 	{
 		QFileInfo checkFile(path + QDir::separator() + CHECK_FILE);
