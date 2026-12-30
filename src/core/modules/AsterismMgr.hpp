@@ -34,6 +34,8 @@ class StelSkyCulture;
 class StelProjector;
 class StelPainter;
 
+typedef QSharedPointer<Asterism> AsterismP;
+
 //! @class AsterismMgr
 //! Display and manage the asterisms.
 //! It can display asterisms lines and names.
@@ -98,8 +100,8 @@ public:
 	QString getName() const override { return "Asterisms"; }
 	QString getStelObjectType() const override;
 
-	//! Return a QList<Asterism*>, will allow result from overlapping asterisms
-	QList<Asterism*> isObjectIn(const StelObject *s) const;
+	//! Return a QList<AsterismP>, will allow result from overlapping asterisms
+	QList<AsterismP> isObjectIn(const StelObject *s) const;
 
 	///////////////////////////////////////////////////////////////////////////
 	// Properties setters and getters
@@ -279,9 +281,9 @@ private:
 	void drawNames(StelPainter& sPainter, const Vec3d &obsVelocity) const;
 
 	//! Handle single and multi-asterism selections.
-	void setSelectedAsterism(QList <Asterism*> aList);
+	void setSelectedAsterism(QList <AsterismP> aList);
 	//! Handle unselecting a single asterism.
-	void unsetSelectedAsterism(Asterism* a);
+	void unsetSelectedAsterism(AsterismP a);
 	//! Define which asterism is selected from its abbreviation.
 	void setSelected(const QString& abbreviation);
 	//! Define which asterism is selected and return brightest star.
@@ -291,16 +293,16 @@ private:
 	//! Remove all selected constellations.
 	void deselect() { setSelected(Q_NULLPTR); }
 	//! Get the first selected constellation.
-	QList<Asterism*> getSelected(void) const;
+	QList<AsterismP> getSelected(void) const;
 
-	Asterism* findFromAbbreviation(const QString& abbreviation) const;
+	AsterismP findFromAbbreviation(const QString& abbreviation) const;
 
 #if  (QT_VERSION<QT_VERSION_CHECK(6,0,0))
-	QVector<Asterism*> asterisms; //!< Asterisms in the current SkyCulture
+	QVector<AsterismP> asterisms; //!< Asterisms in the current SkyCulture
 #else
-	QList<Asterism*> asterisms; //!< Asterisms in the current SkyCulture
+	QList<AsterismP> asterisms; //!< Asterisms in the current SkyCulture
 #endif
-	QList<Asterism*> selected;  //!< More than one can be selected at a time
+	QList<AsterismP> selected;  //!< More than one can be selected at a time
 	StarMgr* hipStarMgr;
 
 	bool isolateSelected;  //!< true to pick individual asterisms.
