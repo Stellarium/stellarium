@@ -3481,8 +3481,10 @@ float Planet::getVMagnitude(const StelCore* core, double eclipseFactor) const
 				{
 					double V=d;
 					const QPair<Vec4d,Vec3d>axis=getSubSolarObserverPoints(core);
-					V+=re.getMarsMagLs(0.5*(axis.first[2]+axis.second[2]), true); // albedo effect
-					Q_ASSERT(abs(re.getMarsMagLs(0.5*(axis.first[2]+axis.second[2]), true)) < 0.2);
+					// Mean of sub-observer and subsolar longitudes. Take care if they are on different sides of the prime meridian.
+					const double meanLong=StelUtils::fmodpos(axis.first[2]+0.5*std::remainder(axis.second[2]-axis.first[2], 2.*M_PI), 2.*M_PI);
+					V+=re.getMarsMagLs(meanLong, true); // albedo effect
+					Q_ASSERT(abs(re.getMarsMagLs(meanLong, true)) < 0.2);
 					// determine orbital longitude
 					const Vec3d pos=getHeliocentricEclipticPos();
 					double lng, lat;
