@@ -480,7 +480,8 @@ double SpecificTimeMgr::getEquinox(int year, SpecificTimeMgr::Equinox equinox)
 		S += MeeusCoefficients[i][0]*cos((MeeusCoefficients[i][1] + MeeusCoefficients[i][2]*T)*M_PI_180);
 	}
 
-	return JDE0 + 0.00001*S/deltaLambda;
+	const double JDE = JDE0 + 0.00001*S/deltaLambda;
+	return JDE - core->computeDeltaT(JDE)/86400.; // Meeus' result is in Dynamical Time
 }
 
 double SpecificTimeMgr::getSolstice(int year, SpecificTimeMgr::Solstice solstice)
@@ -514,7 +515,8 @@ double SpecificTimeMgr::getSolstice(int year, SpecificTimeMgr::Solstice solstice
 		S += MeeusCoefficients[i][0]*cos((MeeusCoefficients[i][1] + MeeusCoefficients[i][2]*T)*M_PI_180);
 	}
 
-	return JDE0 + 0.00001*S/deltaLambda;
+	const double JDE = JDE0 + 0.00001*S/deltaLambda;
+	return JDE - core->computeDeltaT(JDE)/86400.; // Meeus' result is in Dynamical Time
 }
 
 void SpecificTimeMgr::currentMarchEquinox()
