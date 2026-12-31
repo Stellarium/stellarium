@@ -787,10 +787,6 @@ struct StringTexture
 	QOpenGLTexture* texture;
 	QSize size;
 	QPoint baselineShift;
-	QSizeF getTexSize() const {
-		return QSizeF(static_cast<qreal>(size.width())  / static_cast<qreal>(texture->width()),
-			      static_cast<qreal>(size.height()) / static_cast<qreal>(texture->height()));
-	}
 
 	StringTexture(QOpenGLTexture* tex, const QSize& size, const QPoint& baselineShift) :
 	     texture(tex), size(size), baselineShift(baselineShift) {}
@@ -802,8 +798,8 @@ struct StringTexture
 std::unique_ptr<StringTexture> StelPainter::createTextTexture(const QString& str, const QFont& font) const
 {
 	const QRect strRect = QFontMetrics(font).boundingRect(str);
-	// Check the padded image against the GPU limit before allocating it.
-	const int maxSize = StelUtils::getSmallerPowerOfTwo(StelMainView::getInstance().getGLInformation().maxTextureSize);
+	// Check the image against the GPU limit before allocating it.
+	const int maxSize = StelMainView::getInstance().getGLInformation().maxTextureSize;
 	if (strRect.isEmpty() || strRect.width() > maxSize || strRect.height() > maxSize)
 		return nullptr;
 	const int w = strRect.width()+1+static_cast<int>(0.02f*strRect.width());
@@ -811,8 +807,7 @@ std::unique_ptr<StringTexture> StelPainter::createTextTexture(const QString& str
 	if (w > maxSize)
 		return nullptr;
 
-	QImage strImage(StelUtils::getBiggerPowerOfTwo(w), StelUtils::getBiggerPowerOfTwo(h),
-	                QImage::Format_RGBX8888);
+	QImage strImage(w, h, QImage::Format_RGBX8888);
 	if (strImage.isNull())
 		return nullptr;
 	strImage.fill(Qt::black);
@@ -828,11 +823,12 @@ std::unique_ptr<StringTexture> StelPainter::createTextTexture(const QString& str
 		return nullptr;
 	}
 	tex->bind(0);
-	tex->setSize(strImage.width(), strImage.height());
 	const_cast<StelPainter*>(this)->glTexImage2D(GL_TEXTURE_2D, 0, GL_SRGB8_ALPHA8,
 	                                             strImage.width(), strImage.height(), 0,
 	                                             GL_RGBA, GL_UNSIGNED_BYTE, strImage.bits());
 	tex->setMinMagFilters(QOpenGLTexture::Linear, QOpenGLTexture::Linear);
+	// OpenGL ES 2 takes a texture of any size only with this wrap mode and without mipmaps.
+	tex->setWrapMode(QOpenGLTexture::ClampToEdge);
 	tex->release();
 	return std::make_unique<StringTexture>(tex, QSize(w, h), QPoint(strRect.x(), -(strRect.y()+h)));
 }
@@ -893,12 +889,8 @@ void StelPainter::drawText(float x, float y, const QString& str, float angleDeg,
 			}
 		}
 
-		float texCoords[8];
-		for (int i=0;i<4;i++)
-		{
-			texCoords[i*2+0] = static_cast<float>(tex->getTexSize().width()) * (i % 2);
-			texCoords[i*2+1] = static_cast<float>(tex->getTexSize().height()) * (1 - i / 2);
-		}
+		// The texture is as large as the label and is used whole.
+		static const float texCoords[] = {0., 1., 1., 1., 0., 0., 1., 0.};
 		setTexCoordPointer(2, GL_FLOAT, texCoords);
 
 		//text drawing requires blending, but we reset GL state afterwards if necessary
