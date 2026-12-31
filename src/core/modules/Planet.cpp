@@ -319,7 +319,7 @@ QHash<QString, QString> Planet::listTextures()
 	for (const auto& location : StelFileMgr::getSearchPaths())
 	{
 		const QString folder = location + "/textures/";
-		for (const auto& file : QDir(folder).entryList(QDir::Files))
+		for (const auto& file : QDir(folder).entryList(QDir::Files | QDir::Hidden))
 			if (!files.contains(file.toLower())) // the first location wins
 				files.insert(file.toLower(), folder + file);
 	}
