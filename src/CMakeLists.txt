@@ -373,6 +373,8 @@ IF(STELLARIUM_GUI_MODE STREQUAL "Standard")
           gui/ConfigureScreenshotsDialog.cpp
           gui/AstroCalcDialog.hpp
           gui/AstroCalcDialog.cpp
+          gui/AstroCalcPositionSelection.hpp
+          gui/AstroCalcPositionSelection.cpp
           gui/AstroCalcChart.hpp
           gui/AstroCalcChart.cpp
           gui/AstroCalcExtraEphemerisDialog.hpp
@@ -800,6 +802,19 @@ IF(ENABLE_TESTING)
      # Custom target used to build all tests at once
      ADD_CUSTOM_TARGET(buildTests)
      SET_TARGET_PROPERTIES(buildTests PROPERTIES FOLDER "src/tests")
+
+     IF(STELLARIUM_GUI_MODE STREQUAL "Standard")
+          SET(tests_testAstroCalcPositionSelection_SRCS
+               tests/testAstroCalcPositionSelection.hpp
+               tests/testAstroCalcPositionSelection.cpp
+          )
+          ADD_EXECUTABLE(testAstroCalcPositionSelection ${tests_testAstroCalcPositionSelection_SRCS})
+          TARGET_LINK_LIBRARIES(testAstroCalcPositionSelection ${TESTS_LIBRARIES} Qt${QT_VERSION_MAJOR}::Widgets)
+          ADD_DEPENDENCIES(buildTests testAstroCalcPositionSelection)
+          ADD_TEST(testAstroCalcPositionSelection testAstroCalcPositionSelection)
+          SET_TARGET_PROPERTIES(testAstroCalcPositionSelection PROPERTIES FOLDER "src/tests")
+          SET_TESTS_PROPERTIES(testAstroCalcPositionSelection PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+     ENDIF()
 
      SET(tests_testDates_SRCS
           tests/testDates.hpp

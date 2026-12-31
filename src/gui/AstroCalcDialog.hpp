@@ -302,7 +302,6 @@ signals:
 protected:
 	//! Initialize the dialog widgets and connect the signals/slots.
 	void createDialogContent() override;
-	bool eventFilter(QObject* object, QEvent* event) override;
 	Ui_astroCalcDialogForm *ui;
 
 private slots:
@@ -644,6 +643,8 @@ private:
 	bool findNextOpposition(const PlanetP &planet, double startJD, double endJD, double &resultJD);
 
 	//! Select the celestial object in the current row without moving the view.
+	//! @param modelIndex The focused row in the celestial positions table.
+	//! @return true if the object was found and selected.
 	bool markCurrentCelestialPosition(const QModelIndex& modelIndex);
 
 	//! Finding and selecting an object by its name in specific JD
