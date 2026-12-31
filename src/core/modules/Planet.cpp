@@ -3143,7 +3143,7 @@ QPair<Vec4d, Vec3d> Planet::getSubSolarObserverPoints(const StelCore *core, bool
 	}
 
 	const double f=1.-oneMinusOblateness; // flattening term
-	const double fTerm=1-f*f;
+	const double fTerm=(1.-f)*(1.-f);
 	// When using the last computed elements, light time should already be accounted for.
 	const Vec3d r  = PrecNut*StelCore::matVsop87ToJ2000*getHeliocentricEclipticPos();
 	// When observing from the same planet, the result delivers NaN. This causes red Saturn rings. (#4619)
