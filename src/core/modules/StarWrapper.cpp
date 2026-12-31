@@ -295,18 +295,17 @@ QString StarWrapper1::getInfoString(const StelCore *core, const InfoStringGroup&
 			oss << QString("%1 (%3): %2°").arg(q_("Position angle"),
 							QString::number((binary_sep>0.f) ? binary_pa: wdsPA, 'f', 1),
 							(binary_sep>0.f) ? qc_("on date", "coordinates for current epoch"): QString::number(wdsObs)) << "<br />";
-			if (wdsSep>0.f && wdsSep<999.f) // A spectroscopic binary or not?
+			const bool useOrbit = binary_sep>0.;
+			const double sep = useOrbit ? binary_sep : static_cast<double>(wdsSep);
+			const QString sepEpoch = useOrbit ? qc_("on date", "coordinates for current epoch") : QString::number(wdsObs);
+			if (useOrbit || (wdsSep>0.f && wdsSep<999.f)) // A spectroscopic binary or not?
 			{
-				if (wdsSep>60.f) // A wide binary star?
-					oss << QString("%1 (%4): %2\" (%3)").arg(
-									    // TRANSLATORS: This is about the angular separation between components of a binary star.
-									    q_("Component separation"),
-									    QString::number((binary_sep>0.f) ? binary_sep: wdsSep, 'f', 3),
-									    StelUtils::decDegToDmsStr(((binary_sep>0.f) ? binary_sep: wdsSep)/3600.f),
-									    (binary_sep>0.f) ? qc_("on date", "coordinates for current epoch"): QString::number(wdsObs)) << "<br />";
+				// TRANSLATORS: This is about the angular separation between components of a binary star.
+				const QString label = q_("Component separation");
+				if (sep>60.) // A wide binary star?
+					oss << QString("%1 (%4): %2\" (%3)").arg(label, QString::number(sep, 'f', 3), StelUtils::decDegToDmsStr(sep/3600.), sepEpoch) << "<br />";
 				else
-					// TRANSLATORS: This is about the angular separation between components of a binary star.
-					oss << QString("%1 (%3): %2\"").arg(q_("Component separation"), QString::number(wdsSep, 'f', 3), QString::number(wdsObs)) << "<br />";
+					oss << QString("%1 (%3): %2\"").arg(label, QString::number(sep, 'f', 3), sepEpoch) << "<br />";
 			}
 		}
 	}
@@ -478,18 +477,19 @@ QString StarWrapper1::getNarration(const StelCore *core, const InfoStringGroup& 
 			oss << QString(qc_("Its position angle as given for %1 is %2 degrees.", "object narration"))
 			       .arg((binary_sep>0.f) ? qc_("current date", "coordinates for current epoch"): QString::number(wdsObs),
 					StelUtils::narrateDecimal((binary_sep>0.f) ? binary_pa : wdsPA, 1)) + " ";
-			if (wdsSep>0.f && wdsSep<999.f) // A spectroscopic binary or not?
+			const bool useOrbit = binary_sep>0.;
+			const double sep = useOrbit ? binary_sep : static_cast<double>(wdsSep);
+			const QString sepEpoch = useOrbit ? qc_("current date", "coordinates for current epoch") : QString::number(wdsObs);
+			if (useOrbit || (wdsSep>0.f && wdsSep<999.f)) // A spectroscopic binary or not?
 			{
-				if (wdsSep>60.f) // A wide binary star?
+				if (sep>60.) // A wide binary star?
 					// TRANSLATORS: This is about the angular separation between components of a binary star.
 					oss << QString(qc_("Its component separation for %1 is %2 arc-seconds (%3). ", "object narration"))
-					       .arg((binary_sep>0.f) ? qc_("current date", "coordinates for current epoch"): QString::number(wdsObs),
-						    StelUtils::narrateDecimal((binary_sep>0.f) ? binary_sep: wdsSep, 1),
-						    StelUtils::decDegToDmsNarration(((binary_sep>0.f) ? binary_sep: wdsSep)/3600.f));
+					       .arg(sepEpoch, StelUtils::narrateDecimal(sep, 1), StelUtils::decDegToDmsNarration(sep/3600.));
 				else
 					// TRANSLATORS: This is about the angular separation between components of a binary star.
 					oss << QString(qc_("Its component separation for %1 is %2 arc-seconds. ", "object narration"))
-					       .arg(QString::number(wdsObs), StelUtils::narrateDecimal(wdsSep, 1));
+					       .arg(sepEpoch, StelUtils::narrateDecimal(sep, 1));
 				oss << " ";
 			}
 		}
