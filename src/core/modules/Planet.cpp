@@ -2103,9 +2103,9 @@ QVariantMap Planet::getInfoMap(const StelCore *core) const
 
 			if (getEnglishName()==L1S("Moon"))
 			{
-				map.insert("libration_l", -phys.first[2]*M_180_PI); // longitude counted the other way!
+				map.insert("libration_l", std::remainder(-phys.first[2]*M_180_PI, 360.)); // longitude counted the other way! [-180...180]
 				map.insert("libration_b", phys.first[1]*M_180_PI);
-				map.insert("colongitude", StelUtils::fmodpos(450.0+phys.second[2]*M_PI_180, 360.));
+				map.insert("colongitude", StelUtils::fmodpos(450.0+phys.second[2]*M_180_PI, 360.));
 
 				QPair<double,double> magnitudes = getLunarEclipseMagnitudes();
 				map.insert("penumbral-eclipse-magnitude", magnitudes.first);
