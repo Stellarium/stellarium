@@ -1857,7 +1857,9 @@ void StelCore::addSiderealYears(double n)
 	if (ptype!=Planet::isObserver && ptype!=Planet::isArtificial && sidereal>0.)
 		days = sidereal;
 
-	addSolarDays(days*n);
+	// The sidereal period is given in (Earth) days of 86400 s, not in solar days of the current planet.
+	setJD(getJD() + days*n);
+	emit dateChanged();
 }
 
 void StelCore::addSynodicMonth()
@@ -2190,7 +2192,7 @@ void StelCore::addSolarDays(double d)
 	const PlanetP& home = getCurrentPlanet();
 	Planet::PlanetType ptype = home->getPlanetType();
 	if (ptype!=Planet::isArtificial && ptype!=Planet::isObserver)
-		d *= home->getMeanSolarDay();
+		d *= qAbs(home->getMeanSolarDay()); // negative for bodies with retrograde rotation
 
 	setJD(getJD() + d);
 
@@ -2203,7 +2205,7 @@ void StelCore::addSiderealDays(double d)
 	const PlanetP& home = getCurrentPlanet();
 	Planet::PlanetType ptype = home->getPlanetType();
 	if (ptype!=Planet::isArtificial && ptype!=Planet::isObserver)
-		d *= home->getSiderealDay();
+		d *= qAbs(home->getSiderealDay()); // negative for bodies with retrograde rotation
 
 	setJD(getJD() + d);
 }
