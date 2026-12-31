@@ -637,7 +637,7 @@ EclipseBesselParameters calcBesselParameters(bool penumbra)
 
 	out.xdot = (x2-x1)*6.;
 	out.ydot = (y2-y1)*6.;
-	out.ddot = (d2-d1)*6.*M_PI_180;
+	out.ddot = (d2-d1)*6.; // d is in radians already
 	out.mudot = (mu2-mu1);
 	if (out.mudot<0.) out.mudot += 360.; // make sure it is positive in case mu2 < mu1
 	out.mudot = out.mudot*6.* M_PI_180;
