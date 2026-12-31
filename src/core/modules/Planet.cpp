@@ -2537,10 +2537,17 @@ void Planet::setSiderealPeriod(const double siderealPeriod)
 // prepare for aberration: Explan. Suppl. 2013, (7.38)
 Vec3d Planet::getJ2000EquatorialPos(const StelCore *core) const
 {
-	const bool withAberration=core->getUseAberration();
-	return StelCore::matVsop87ToJ2000.multiplyWithoutTranslation(getHeliocentricEclipticPos()
-	                                                             - core->getObserverHeliocentricEclipticPos()
-	                                                             + (withAberration ? aberrationPush : Vec3d(0.)));
+	Vec3d pos = getHeliocentricEclipticPos() - core->getObserverHeliocentricEclipticPos();
+	if (core->getUseAberration())
+	{
+		// Aberration changes only the direction. Preserve the distance, else it would be wrong by up to v/c=1e-4.
+		const double dist = pos.norm();
+		pos += aberrationPush;
+		const double pushedDist = pos.norm();
+		if (pushedDist>0.)
+			pos *= dist/pushedDist;
+	}
+	return StelCore::matVsop87ToJ2000.multiplyWithoutTranslation(pos);
 }
 
 // return value in radians!
