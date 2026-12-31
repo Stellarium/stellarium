@@ -17,7 +17,6 @@
  */
 
 #include "StelAudioMgr.hpp"
-#include "StelApp.hpp"
 #include "StelVideoMgr.hpp"
 #include <QDebug>
 #include <QDir>
@@ -89,11 +88,7 @@ void StelAudioMgr::playSound(const QString& id)
 			// if already playing, stop and play from the start
 			#if (QT_VERSION>=QT_VERSION_CHECK(6,0,0))
 			if (!audioOutput)
-			{
 				audioOutput = new QAudioOutput();
-				// QtMultimedia can displace our OpenGL context while it initializes (GH#4143)
-				StelApp::getInstance().ensureGLContextCurrent();
-			}
 			audioObjects[id]->setAudioOutput(audioOutput);
 			if (audioObjects[id]->playbackState()==QMediaPlayer::PlayingState)
 			#else
