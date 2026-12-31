@@ -3615,15 +3615,9 @@ float Planet::getVMagnitude(const StelCore* core, double eclipseFactor) const
 				if (englishName==L1S("Saturn"))
 				{
 					// add rings computation
-					// implemented from Meeus, Astr.Alg.1992
-					const double jde=core->getJDE();
-					const double T=(jde-2451545.0)/36525.0;
-					const double i=((0.000004*T-0.012998)*T+28.075216)*M_PI/180.0;
-					const double Omega=((0.000412*T+1.394681)*T+169.508470)*M_PI/180.0;
-					const Vec3d saturnEarth=getHeliocentricEclipticPos() - ssystem->getEarth()->getHeliocentricEclipticPos();
-					const double lambda=atan2(saturnEarth[1], saturnEarth[0]);
-					const double beta=atan2(saturnEarth[2], std::sqrt(saturnEarth[0]*saturnEarth[0]+saturnEarth[1]*saturnEarth[1]));
-					const double sinx=sin(i)*cos(beta)*sin(lambda-Omega)-cos(i)*sin(beta);
+					// implemented from Meeus, Astr.Alg.1992, but take the saturnicentric latitude of Earth from the axis orientation.
+					// (Meeus' elements of the ring plane refer to the equinox of date, not to our J2000 frame.)
+					const double sinx=sin(getSubSolarObserverPoints(core).first[0]);
 					const double ringsIllum = -2.6*fabs(sinx) + 1.25*sinx*sinx; // ExplSup2013: added term as (10.81)
 					return static_cast<float>(-8.88 + d + 0.044*phaseDeg + ringsIllum);
 				}
@@ -3685,15 +3679,9 @@ float Planet::getVMagnitude(const StelCore* core, double eclipseFactor) const
 				if (englishName==L1S("Saturn"))
 				{
 					// add rings computation
-					// implemented from Meeus, Astr.Alg.1992
-					const double jde=core->getJDE();
-					const double T=(jde-2451545.0)/36525.0;
-					const double i=((0.000004*T-0.012998)*T+28.075216)*M_PI/180.0;
-					const double Omega=((0.000412*T+1.394681)*T+169.508470)*M_PI/180.0;
-					const Vec3d saturnEarth=getHeliocentricEclipticPos() - ssystem->getEarth()->getHeliocentricEclipticPos();
-					const double lambda=atan2(saturnEarth[1], saturnEarth[0]);
-					const double beta=atan2(saturnEarth[2], std::sqrt(saturnEarth[0]*saturnEarth[0]+saturnEarth[1]*saturnEarth[1]));
-					const double sinx=sin(i)*cos(beta)*sin(lambda-Omega)-cos(i)*sin(beta);
+					// implemented from Meeus, Astr.Alg.1992, but take the saturnicentric latitude of Earth from the axis orientation.
+					// (Meeus' elements of the ring plane refer to the equinox of date, not to our J2000 frame.)
+					const double sinx=sin(getSubSolarObserverPoints(core).first[0]);
 					const double ringsIllum = -2.6*fabs(sinx) + 1.25*sinx*sinx;
 					return static_cast<float>(-8.88 + d + 0.044*phaseDeg + ringsIllum);
 				}
@@ -3724,15 +3712,9 @@ float Planet::getVMagnitude(const StelCore* core, double eclipseFactor) const
 				if (englishName==L1S("Saturn"))
 				{
 					// add rings computation
-					// implemented from Meeus, Astr.Alg.1992
-					const double jde=core->getJDE();
-					const double T=(jde-2451545.0)/36525.0;
-					const double i=((0.000004*T-0.012998)*T+28.075216)*M_PI/180.0;
-					const double Omega=((0.000412*T+1.394681)*T+169.508470)*M_PI/180.0;
-					const Vec3d saturnEarth=getHeliocentricEclipticPos() - ssystem->getEarth()->getHeliocentricEclipticPos();
-					const double lambda=atan2(saturnEarth[1], saturnEarth[0]);
-					const double beta=atan2(saturnEarth[2], std::sqrt(saturnEarth[0]*saturnEarth[0]+saturnEarth[1]*saturnEarth[1]));
-					const double sinB=sin(i)*cos(beta)*sin(lambda-Omega)-cos(i)*sin(beta);
+					// implemented from Meeus, Astr.Alg.1992, but take the saturnicentric latitude of Earth from the axis orientation.
+					// (Meeus' elements of the ring plane refer to the equinox of date, not to our J2000 frame.)
+					const double sinB=sin(getSubSolarObserverPoints(core).first[0]);
 					const double ringsIllum = -2.6*fabs(sinB) + 1.25*sinB*sinB; // sinx=sinB, saturnicentric latitude of earth. longish, see Meeus.
 					return static_cast<float>(-8.68 + d + 0.044*phaseDeg + ringsIllum);
 				}
@@ -3768,15 +3750,9 @@ float Planet::getVMagnitude(const StelCore* core, double eclipseFactor) const
 				if (englishName==L1S("Saturn"))
 				{
 					// add rings computation
-					// implemented from Meeus, Astr.Alg.1992
-					const double jde=core->getJDE();
-					const double T=(jde-2451545.0)/36525.0;
-					const double i=((0.000004*T-0.012998)*T+28.075216)*M_PI/180.0;
-					const double Omega=((0.000412*T+1.394681)*T+169.508470)*M_PI/180.0;
-					const Vec3d saturnEarth=getHeliocentricEclipticPos() - ssystem->getEarth()->getHeliocentricEclipticPos();
-					const double lambda=atan2(saturnEarth[1], saturnEarth[0]);
-					const double beta=atan2(saturnEarth[2], std::sqrt(saturnEarth[0]*saturnEarth[0]+saturnEarth[1]*saturnEarth[1]));
-					const double sinB=sin(i)*cos(beta)*sin(lambda-Omega)-cos(i)*sin(beta);
+					// implemented from Meeus, Astr.Alg.1992, but take the saturnicentric latitude of Earth from the axis orientation.
+					// (Meeus' elements of the ring plane refer to the equinox of date, not to our J2000 frame.)
+					const double sinB=sin(getSubSolarObserverPoints(core).first[0]);
 					const double ringsIllum = -2.6*fabs(sinB) + 1.25*sinB*sinB; // sinx=sinB, saturnicentric latitude of earth. longish, see Meeus.
 					return static_cast<float>(-8.88 + d + 0.044*phaseDeg + ringsIllum);
 				}
