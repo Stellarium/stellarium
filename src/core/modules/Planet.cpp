@@ -3199,7 +3199,7 @@ QPair<Vec4d, Vec3d> Planet::getSubSolarObserverPoints(const StelCore *core, bool
 	// PA of axis: 10.29 with elements of P from 10.28, but fixed error in Explan.Sup.2013 with Explan.Sup.1992!
 	const Vec3d P(n.dot(e), n.dot(e^Vec3d(0., 0., 1.)), n.dot((e^Vec3d(0., 0., 1.))^e));
 
-	ret.first.set(phi_e, phiP_e, lambdaP_e, StelUtils::fmodpos(atan(P.v[1]/ P.v[2]), 2.*M_PI));
+	ret.first.set(phi_e, phiP_e, lambdaP_e, StelUtils::fmodpos(atan2(P.v[1], P.v[2]), 2.*M_PI));
 
 	// Subsolar point:
 	const Vec3d subSol(s.dot(w), s.dot(y), s.dot(n));
