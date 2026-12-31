@@ -3066,7 +3066,7 @@ double Planet::getPhaseAngle(const Vec3d& obsPos) const
 	const Vec3d& planetHelioPos = getHeliocentricEclipticPos();
 	const double planetRq = planetHelioPos.normSquared();
 	const double observerPlanetRq = (obsPos - planetHelioPos).normSquared();
-	return std::acos((observerPlanetRq + planetRq - observerRq)/(2.0*std::sqrt(observerPlanetRq*planetRq)));
+	return std::acos(qBound(-1., (observerPlanetRq + planetRq - observerRq)/(2.0*std::sqrt(observerPlanetRq*planetRq)), 1.)); // rounding errors may lead to |cos|>1
 }
 
 bool Planet::isWaning(const Vec3d& observerPosition, const Vec3d& observerVelocity) const
@@ -3341,7 +3341,7 @@ float Planet::getVMagnitude(const StelCore* core, double eclipseFactor) const
 	const double observerPlanetRq = (observerHelioPos - planetHelioPos).normSquared();
 	const double dr = std::sqrt(observerPlanetRq*planetRq);
 	const double cos_chi = (observerPlanetRq + planetRq - observerRq)/(2.0*dr);
-	const double phaseAngle = std::acos(cos_chi);
+	const double phaseAngle = std::acos(qBound(-1., cos_chi, 1.)); // rounding errors may lead to |cos_chi|>1
 
 	double shadowFactor = 1.;
 	// Check if the satellite is inside the inner shadow of the parent planet:
