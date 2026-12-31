@@ -141,6 +141,166 @@ and use elements with an epoch as close to your time of observation as
 possible! Stellarium does not simulate gravitational perturbances and
 orbital changes of minor bodies passing major planets.
 
+\section{Small Moons on Keplerian Orbits}
+\label{sec:Accuracy:SmallMoons}
+
+While Earth's Moon and the major satellites of Mars, Jupiter, Saturn,
+and Uranus are computed with dedicated analytical theories
+(\texttt{coord\_func=<name>\_special} in \file{data/ssystem\_major.ini}),
+all remaining planetary moons use fixed Keplerian orbital elements
+(\texttt{KeplerOrbit}) referenced to the equatorial plane of their parent
+planet (never the ecliptic). This applies to the 22 inner regular moons of
+Jupiter (Adrastea, Amalthea, Metis, Thebe), Saturn (Atlas, Epimetheus,
+Janus, Pan, Pandora, Prometheus), Uranus (Cordelia, Cressida, Desdemona,
+Juliet, Ophelia, Puck), and Neptune (Despina, Galatea, Larissa, Naiad,
+Proteus, Thalassa), as well as the outer irregular moons of the giant
+planets, Triton, Nereid, and Pluto's five moons.
+
+\subsection{Why Fixed Keplerian Moon Orbits Drift}
+
+Fixed Keplerian elements cannot capture gravitational perturbations that
+act continuously on planetary satellites:
+\begin{itemize}
+\item \emph{Planetary oblateness ($J_2$):} Close-in moons orbit deep inside
+  the quadrupolar gravity field of their oblate parent planet. As a result,
+  the instantaneous (osculating) orbital period reported by JPL Horizons
+  differs from the actual mean sidereal orbital period by up to $1.5\%$.
+  Using the osculating period directly as \texttt{orbit\_Period} causes
+  rapid secular drift in orbital longitude of up to $18\degree/\mathrm{day}$
+  (e.g.\ for Metis).
+\item \emph{Nodal and apsidal precession:} Planetary oblateness also makes
+  the ascending node $\Omega$ and argument of pericentre $\omega$ precess.
+  A fixed Kepler orbit keeps $\Omega$ constant, leaving a bounded
+  planetocentric error of up to $2i$ for inclined moons (for example,
+  Naiad with $i \approx 4.75\degree$, or Desdemona and Juliet with
+  $i \approx 3\degree$ from Uranus's equator).
+\item \emph{Resonances and librations:} Mutual gravitational perturbations
+  between neighbouring moons produce periodic longitude librations that a
+  constant mean motion cannot follow (6--12\degree{} for Saturn's Atlas,
+  Prometheus, and Pandora).
+\item \emph{Co-orbital horseshoe swaps:} Saturn's co-orbital moons Janus
+  and Epimetheus exchange orbits roughly every four years, abruptly
+  altering their semi-major axes and orbital periods. No single set of
+  Keplerian elements can track this swap.
+\item \emph{Solar and planetary perturbations:} Outer irregular moons are
+  strongly perturbed by the Sun and other planets and therefore require
+  periodic refreshes near the epoch of observation (see
+  section~\ref{sec:ssystem.ini:MoonsOrbitalElements}).
+\end{itemize}
+
+\subsection{Data Provenance and Achieved Accuracy}
+
+For the 14 inner moons whose elements were refreshed in
+\file{data/ssystem\_major.ini} (the six inner moons of Saturn, the six
+inner moons of Uranus, plus Neptune's Naiad and Thalassa), the orbital
+elements were fetched from JPL Horizons in the parent planet's
+body-equator frame (\texttt{REF\_PLANE=BODY}) at epoch JDE~2461172.5.
+The remaining eight inner moons (Jupiter's Adrastea, Amalthea, Metis,
+and Thebe; Neptune's Despina, Galatea, Larissa, and Proteus) retain
+their body-equator elements (epoch JDE~2461172.5 for Thebe and
+JDE~2454619.5 for the others).
+
+To eliminate secular drift from $J_2$, \texttt{orbit\_Period} for all
+22 inner moons stores the mean sidereal orbital period rather than the
+osculating period:
+\begin{itemize}
+\item For Jupiter's four inner moons, which rotate synchronously,
+  $\mathtt{orbit\_Period} = 360\degree / |\mathtt{rot\_pole\_w1}|$
+  derived from the WGCCRE rotation rates keeps the maximum planetocentric
+  angular error against JPL Horizons over 2000--2035 within
+  $1.1\degree$--$3.9\degree$.
+\item For the 18 inner moons of Saturn, Uranus, and Neptune, the WGCCRE
+  rotation rates stored in \file{data/ssystem\_major.ini} predate current
+  JPL satellite ephemerides and drift significantly over multi-decade
+  spans (for instance, Ophelia by $26.6\degree/\mathrm{yr}$, Naiad by
+  $5.2\degree/\mathrm{yr}$, and Pan by $4.5\degree/\mathrm{yr}$). Their
+  \texttt{orbit\_Period} values were therefore fitted directly to JPL
+  Horizons over 2000--2035. For all six inner moons of Neptune, the
+  fitted mean motions agree with the independent integrated orbital fits
+  of \citet[Table~7]{Brozovic:2020} to all published decimal places.
+\end{itemize}
+Note that Uranus's inner moons have negative \texttt{rot\_pole\_w1} and
+inclinations near $180\degree$ in the body-equator frame because Uranus's
+north pole lies south of the ecliptic; \texttt{orbit\_Period} is always
+positive and retrograde motion is encoded by inclination.
+
+Table~\ref{tab:Accuracy:InnerMoons} lists the maximum planetocentric
+angular error against JPL Horizons over 2000--2035 (annual samples) for
+the 18 inner moons of Saturn, Uranus, and Neptune, together with the
+dominant source of the remaining bounded residual. Jupiter's four inner
+moons remain within $1.1\degree$--$3.9\degree$ over the same interval.
+
+\begin{table}[htb]
+\centering
+\small
+\begin{tabularx}{\textwidth}{llrlX}
+\toprule
+\emph{Moon} & \emph{Parent} & \emph{Max err.\ ($\degree$)} & \emph{Period source} & \emph{Dominant residual} \\
+\midrule
+Atlas      & Saturn  &   9.2 & Horizons fit & Mutual resonant libration \\
+Epimetheus & Saturn  & 173.3 & Horizons fit & 4-yr horseshoe orbit swap \\
+Janus      & Saturn  &  72.0 & Horizons fit & 4-yr horseshoe orbit swap \\
+Pan        & Saturn  &   0.6 & Horizons fit & Small perturbations \\
+Pandora    & Saturn  &  12.0 & Horizons fit & Mutual resonant libration \\
+Prometheus & Saturn  &   6.2 & Horizons fit & Mutual resonant libration \\
+\midrule
+Cordelia   & Uranus  &   0.4 & Horizons fit & Small perturbations \\
+Cressida   & Uranus  &   3.5 & Horizons fit & Nodal precession ($\le 2i$) \\
+Desdemona  & Uranus  &   6.3 & Horizons fit & Nodal precession ($\le 2i$) \\
+Juliet     & Uranus  &   5.9 & Horizons fit & Nodal precession ($\le 2i$) \\
+Ophelia    & Uranus  &   2.3 & Horizons fit & Small perturbations \\
+Puck       & Uranus  &   2.8 & Horizons fit & Nodal precession ($\le 2i$) \\
+\midrule
+Despina    & Neptune &   0.2 & Horizons / \citet{Brozovic:2020} & Small perturbations \\
+Galatea    & Neptune &   0.2 & Horizons / \citet{Brozovic:2020} & Small perturbations \\
+Larissa    & Neptune &   0.4 & Horizons / \citet{Brozovic:2020} & Small perturbations \\
+Naiad      & Neptune &   9.5 & Horizons / \citet{Brozovic:2020} & Nodal precession ($\le 2i$) \\
+Proteus    & Neptune &   0.2 & Horizons / \citet{Brozovic:2020} & Small perturbations \\
+Thalassa   & Neptune &   0.3 & Horizons / \citet{Brozovic:2020} & Small perturbations \\
+\bottomrule
+\end{tabularx}
+\caption{Maximum planetocentric angular error over 2000--2035 (annual samples against JPL Horizons) for the 18 inner moons of Saturn, Uranus, and Neptune in \file{data/ssystem\_major.ini}. Jupiter's four inner moons (Adrastea, Amalthea, Metis, Thebe) use $360\degree/|\mathtt{rot\_pole\_w1}|$ and stay within $1.1\degree$--$3.9\degree$.}
+\label{tab:Accuracy:InnerMoons}
+\end{table}
+
+\subsection{How to Refresh Inner-Moon Elements in the Future}
+
+When refreshing Keplerian moon elements in \file{data/ssystem\_major.ini}
+every few years, follow the general workflow in
+section~\ref{sec:ssystem.ini:MoonsOrbitalElements} with an extra step for
+the mean sidereal period of close-in moons:
+\begin{enumerate}
+\item Run the script \file{compare\_ssystem\_major\_JPL.py} (in
+  \file{util/}) against a running Stellarium instance
+  (section~\ref{sec:ssystem.ini:MoonsOrbitalElements}) to identify moons
+  whose errors have grown unacceptably.
+\item Run \file{fetch\_ssystem\_major.py} for each affected moon to
+  obtain updated osculating elements from JPL Horizons in the parent
+  planet's body-equator frame (\texttt{REF\_PLANE=BODY}; never substitute
+  ecliptic elements).
+\item For inner moons of oblate planets, replace the osculating
+  \texttt{orbit\_Period} from step~2 with a fitted mean sidereal period
+  using \file{fit\_moon\_mean\_period.py} (in \file{util/}; requires
+  Python~3 and \texttt{requests}):
+\begin{commands}
+python3 util/fit_moon_mean_period.py naiad \
+    --start 2000-01-01 --stop 2035-01-01
+\end{commands}
+  The script first queries a short hourly series to establish an unaliased
+  initial mean motion, then fetches monthly (default \texttt{30 d})
+  body-equator elements over the chosen multi-decade window, unwraps the
+  mean longitude ($\Omega + \omega + M$ for prograde orbits,
+  $\Omega - \omega - M$ for retrograde body-equator orbits with
+  $i > 90\degree$), fits a straight line, and prints the mean sidereal
+  period in days for \texttt{orbit\_Period}. For Jupiter's four inner
+  moons, $360\degree / |\mathtt{rot\_pole\_w1}|$ may also be used provided
+  the WGCCRE rates still agree with Horizons.
+\item Verify the updated entries with
+  \file{compare\_ssystem\_major\_JPL.py} over the target time span to
+  confirm that secular drift has been removed and only bounded periodic
+  residuals remain.
+\end{enumerate}
+
 \section{Precession and Nutation}
 \label{sec:Accuracy:Precession}
 
