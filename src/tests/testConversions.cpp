@@ -24,6 +24,7 @@
 #include <QtGlobal>
 #include <QVariantList>
 #include <QMap>
+#include <QDataStream>
 
 #include "StelUtils.hpp"
 
@@ -2005,4 +2006,51 @@ void TestConversions::testTrunc()
 	}
 }
 
+void TestConversions::testDataReader()
+{
+	const QString text = QString::fromUtf8("Zürich, 東京");
+	QByteArray data;
+	{
+		QDataStream out(&data, QIODevice::WriteOnly);
+		out.setVersion(QDataStream::Qt_5_2);
+		out << quint32(4000000000u) << qint32(-5) << true << QChar('X') << 47.25f << QString() << QString("") << text;
+	}
 
+	quint32 u;
+	qint32 i;
+	bool b;
+	QChar ch;
+	float f;
+	QString null, empty, str;
+	StelUtils::DataReader in(data);
+	in >> u >> i >> b >> ch >> f >> null >> empty >> str;
+	QVERIFY(in.isOk());
+	QVERIFY(in.atEnd());
+	QCOMPARE(u, quint32(4000000000u));
+	QCOMPARE(i, qint32(-5));
+	QCOMPARE(b, true);
+	QCOMPARE(ch, QChar('X'));
+	QCOMPARE(f, 47.25f);
+	QVERIFY(null.isNull());
+	QVERIFY(!empty.isNull() && empty.isEmpty());
+	QCOMPARE(str, text);
+
+	// Reading past the end is an error
+	in >> u;
+	QVERIFY(!in.isOk());
+	QCOMPARE(u, quint32(0));
+
+	// Incomplete data must be noticed, wherever it ends
+	for (int size=0; size<data.size(); ++size)
+	{
+		StelUtils::DataReader cut(data.left(size));
+		cut >> u >> i >> b >> ch >> f >> null >> empty >> str;
+		QVERIFY2(!cut.isOk(), qPrintable(QString("Size: %1").arg(size)));
+		QVERIFY(cut.atEnd());
+	}
+
+	// The size of a string is in bytes, so it can't be odd
+	StelUtils::DataReader odd(QByteArray("\0\0\0\3abc", 7));
+	odd >> str;
+	QVERIFY(!odd.isOk());
+}

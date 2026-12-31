@@ -575,7 +575,7 @@ LocationMap StelLocationMgr::loadCitiesBin(const QString& fileName)
 	QSet<QString> texts; // Many locations have the same region etc.: let them share the memory
 	quint32 count;
 	in >> count;
-	for (quint32 i=0; i<count && !in.atEnd(); ++i)
+	for (quint32 i=0; i<count && in.isOk(); ++i)
 	{
 		QString id;
 		in >> id;
@@ -583,6 +583,11 @@ LocationMap StelLocationMgr::loadCitiesBin(const QString& fileName)
 		in >> loc;
 		for (QString* text : {&loc.state, &loc.region, &loc.ianaTimeZone, &loc.planetName})
 			*text = *texts.insert(*text);
+	}
+	if (!in.isOk())
+	{
+		qWarning() << "ERROR: Location data file is damaged: " << QDir::toNativeSeparators(cityDataPath);
+		res.clear();
 	}
 	// Now res has all location data. However, some timezone names are not available in various versions of Qt.
 	// Sanity checks: It seems we must translate timezone names. Quite a number on Windows, but also still some on Linux.

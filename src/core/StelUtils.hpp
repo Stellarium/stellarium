@@ -1097,6 +1097,8 @@ namespace StelUtils
 	public:
 		explicit DataReader(const QByteArray& adata) : data(adata), pos(data.constData()), end(pos+data.size()) {}
 		bool atEnd() const { return pos==end; }
+		//! False once a value was incomplete or invalid.
+		bool isOk() const { return ok; }
 
 		DataReader& operator>>(quint32& value) { value = read<quint32>(); return *this; }
 		DataReader& operator>>(qint32& value) { value = read<qint32>(); return *this; }
@@ -1110,8 +1112,9 @@ namespace StelUtils
 			value = size==0xffffffff ? QString() : QStringLiteral("");
 			if (size==0 || size==0xffffffff)
 				return *this;
-			if (size > static_cast<quint64>(end-pos))
+			if (size%2!=0 || size > static_cast<quint64>(end-pos))
 			{
+				ok = false;
 				pos = end;
 				return *this;
 			}
@@ -1126,6 +1129,7 @@ namespace StelUtils
 		{
 			if (end-pos < static_cast<qptrdiff>(sizeof(T)))
 			{
+				ok = false;
 				pos = end;
 				return T();
 			}
@@ -1136,6 +1140,7 @@ namespace StelUtils
 		const QByteArray data;
 		const char* pos;
 		const char* const end;
+		bool ok = true;
 	};
 
 	//! Greatest Common Divisor (Euclid's algorithm)
