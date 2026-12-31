@@ -1609,7 +1609,11 @@ double StelCore::getUTCOffset(const double JD) const
 			shiftInSeconds = qRound((loc.getLongitude()/15.f)*3600.f); // Local Mean Solar Time
 		}
 		if (tzName=="LTST")
-			shiftInSeconds += qRound(getSolutionEquationOfTime()*60);
+		{
+			// The accurate solution is available only for the current date. Use the approximation for all others.
+			const double eqTime = qAbs(JD-getJD())<0.5 ? getSolutionEquationOfTime() : getSolutionEquationOfTime(JD+getDeltaT()/86400.);
+			shiftInSeconds += qRound(eqTime*60);
+		}
 	}
 	//qDebug() << "ShiftInSeconds:" << shiftInSeconds;
 
