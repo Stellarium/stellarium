@@ -534,6 +534,10 @@ void TestDeltaT::testDeltaTByStephensonMorrison1984WideDates()
 	double jdStart;
 	StelUtils::getJDFromDate(&jdStart, -391, 1, 1, 0, 0, 0);
 	QVERIFY(StelUtils::getDeltaTByStephensonMorrison1984(jdStart) > 15000.0);
+	// Earlier years are held at the value for -391.
+	double jdEarly;
+	StelUtils::getJDFromDate(&jdEarly, -1000, 1, 1, 0, 0, 0);
+	QVERIFY(qAbs(StelUtils::getDeltaTByStephensonMorrison1984(jdEarly) - StelUtils::getDeltaTByStephensonMorrison1984(jdStart)) < 1e-6);
 }
 
 void TestDeltaT::testDeltaTByStephensonMorrison1995WideDates()

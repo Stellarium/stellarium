@@ -848,7 +848,7 @@ namespace StelUtils
 	//! Philosophical Transactions, Series A (ISSN 0080-4614), vol. 313, no. 1524, Nov. 27, 1984, p. 47-70.
 	//! 1984RSPTA.313...47S [http://adsabs.harvard.edu/abs/1984RSPTA.313...47S]
 	//! @param jDay the date and time expressed as a Julian day
-	//! @return Delta-T in seconds or Zero if date outside years -391..1600
+	//! @return Delta-T in seconds. Dates outside years -391..1600 get the value for the limit year.
 	double getDeltaTByStephensonMorrison1984(const double jDay);
 
 	//! Get Delta-T estimation for a given date.
