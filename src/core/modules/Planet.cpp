@@ -1189,12 +1189,13 @@ Vec4d Planet::getHourlyProperMotion(const StelCore *core) const
 		const double deltaEq=equPos.angle(equPosPrev);
 		double dec_equPrev, ra_equPrev;
 		StelUtils::rectToSphe(&ra_equPrev,&dec_equPrev,equPosPrev);
-		double pa=atan2(ra_equ-ra_equPrev, dec_equ-dec_equPrev); // position angle: From North counterclockwise!
+		const double dRa=std::remainder(ra_equ-ra_equPrev, 2.*M_PI); // avoid a full turn when RA passes 12h
+		double pa=atan2(dRa*cos(0.5*(dec_equ+dec_equPrev)), dec_equ-dec_equPrev); // position angle: From North counterclockwise!
 		if (pa<0) pa += 2.*M_PI;
 		core1->setJD(currentJD); // this calls sync() which sets millis
 		core1->setMilliSecondsOfLastJDUpdate(millis); // restore millis.
 		core1->update(0);
-		return Vec4d(deltaEq*10., pa, (ra_equ-ra_equPrev)*10., (dec_equ-dec_equPrev)*10.);
+		return Vec4d(deltaEq*10., pa, dRa*10., (dec_equ-dec_equPrev)*10.);
 	}
 }
 
