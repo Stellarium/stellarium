@@ -65,6 +65,7 @@
 #endif
 
 #include <QFileDialog>
+#include <QKeyEvent>
 #include <QDir>
 #include <QSortFilterProxyModel>
 #include <QStringListModel>
@@ -272,7 +273,10 @@ void AstroCalcDialog::createDialogContent()
 	ui->horizontalCoordinatesCheckBox->setChecked(conf->value("astrocalc/flag_horizontal_coordinates", false).toBool());
 	connect(ui->horizontalCoordinatesCheckBox, &QCheckBox::toggled, this, &AstroCalcDialog::saveCelestialPositionsHorizontalCoordinatesFlag);
 
+	ui->celestialPositionsTreeWidget->installEventFilter(this);
 	connect(ui->celestialPositionsTreeWidget,   &QTreeWidget::doubleClicked,     this, &AstroCalcDialog::selectCurrentCelestialPosition);
+	connect(ui->celestialPositionsTreeWidget->selectionModel(), &QItemSelectionModel::currentRowChanged,
+	        this, &AstroCalcDialog::markCurrentCelestialPosition);
 	connect(ui->celestialPositionsUpdateButton, &QPushButton::clicked,           this, &AstroCalcDialog::currentCelestialPositions);
 	connect(ui->celestialPositionsSaveButton,   &QPushButton::clicked,           this, &AstroCalcDialog::saveCelestialPositions);
 	connect(ui->celestialCategoryComboBox,      qOverload<int>(&QComboBox::currentIndexChanged), this, &AstroCalcDialog::saveCelestialPositionsCategory);
@@ -293,8 +297,10 @@ void AstroCalcDialog::createDialogContent()
 	ui->hecMagnitudeLimitSpinBox->setValue(conf->value("astrocalc/hec_magnitude_limit", 9.0).toDouble());
 	ui->hecMagnitudeLimitSpinBox->setEnabled(brightCometsState);
 	connect(ui->hecMagnitudeLimitSpinBox, qOverload<double>(&QDoubleSpinBox::valueChanged), this,  &AstroCalcDialog::saveHECBrightCometMagnitudeLimit);
+	ui->hecPositionsTreeWidget->installEventFilter(this);
 	connect(ui->hecPositionsTreeWidget,   &QTreeWidget::doubleClicked,   this, &AstroCalcDialog::selectCurrentHECPosition);
-	connect(ui->hecPositionsTreeWidget,   &QTreeWidget::clicked,         this, &AstroCalcDialog::markCurrentHECPosition);
+	connect(ui->hecPositionsTreeWidget->selectionModel(), &QItemSelectionModel::currentRowChanged,
+	        this, &AstroCalcDialog::markCurrentHECPosition);
 	connect(ui->hecPositionsUpdateButton, &QPushButton::clicked,         this, &AstroCalcDialog::currentHECPositions);
 	connect(ui->hecPositionsSaveButton,   &QPushButton::clicked,         this, &AstroCalcDialog::saveHECPositions);
 	connect(ui->tabWidgetPositions,       &QTabWidget::currentChanged,   this, &AstroCalcDialog::changePositionsTab);
@@ -1503,8 +1509,41 @@ void AstroCalcDialog::saveCelestialPositions()
 		saveTableAsXLSX(fileData.first, ui->celestialPositionsTreeWidget, positionsHeader, q_("Celestial positions of objects"), ui->celestialCategoryComboBox->currentData(Qt::DisplayRole).toString(), ui->celestialPositionsTimeLabel->text());
 }
 
-void AstroCalcDialog::selectCurrentCelestialPosition(const QModelIndex& modelIndex)
+bool AstroCalcDialog::eventFilter(QObject* object, QEvent* event)
 {
+	if (object != ui->celestialPositionsTreeWidget && object != ui->hecPositionsTreeWidget)
+		return StelDialog::eventFilter(object, event);
+
+	if (event->type() != QEvent::KeyPress && event->type() != QEvent::ShortcutOverride)
+		return StelDialog::eventFilter(object, event);
+
+	const auto keyEvent = static_cast<QKeyEvent*>(event);
+	if (keyEvent->key() != Qt::Key_Enter && keyEvent->key() != Qt::Key_Return)
+		return StelDialog::eventFilter(object, event);
+
+	// Handle both keys explicitly because item activation is platform dependent.
+	if (event->type() == QEvent::ShortcutOverride)
+	{
+		keyEvent->accept();
+		return true;
+	}
+
+	const QModelIndex index = static_cast<QTreeWidget*>(object)->currentIndex();
+	if (index.isValid())
+	{
+		if (object == ui->celestialPositionsTreeWidget)
+			selectCurrentCelestialPosition(index);
+		else
+			selectCurrentHECPosition(index);
+	}
+	return true;
+}
+
+bool AstroCalcDialog::markCurrentCelestialPosition(const QModelIndex& modelIndex)
+{
+	if (!modelIndex.isValid())
+		return false;
+
 	// Find the object
 	QString nameI18n = modelIndex.sibling(modelIndex.row(), CColumnName).data().toString();
 	bool found = (objectMgr->findAndSelectI18n(nameI18n) || objectMgr->findAndSelect(nameI18n));
@@ -1518,7 +1557,12 @@ void AstroCalcDialog::selectCurrentCelestialPosition(const QModelIndex& modelInd
 		found = (objectMgr->findAndSelectI18n(nameI18n) || objectMgr->findAndSelect(nameI18n));
 	}
 
-	if (found)
+	return found;
+}
+
+void AstroCalcDialog::selectCurrentCelestialPosition(const QModelIndex& modelIndex)
+{
+	if (markCurrentCelestialPosition(modelIndex))
 	{
 		const QList<StelObjectP> newSelected = objectMgr->getSelectedObject();
 		if (!newSelected.empty())
@@ -1526,7 +1570,7 @@ void AstroCalcDialog::selectCurrentCelestialPosition(const QModelIndex& modelInd
 			mvMgr->moveToObject(newSelected[0], mvMgr->getAutoMoveDuration());
 			mvMgr->setFlagTracking(true);
 		}
-	}	
+	}
 }
 
 QString AstroCalcDialog::getSelectedObjectNameI18n(StelObjectP selectedObject)
@@ -1789,6 +1833,9 @@ void AstroCalcDialog::selectCurrentHECPosition(const QModelIndex& modelIndex)
 
 void AstroCalcDialog::markCurrentHECPosition(const QModelIndex& modelIndex)
 {
+	if (!modelIndex.isValid())
+		return;
+
 	drawHECGraph(modelIndex.sibling(modelIndex.row(), HECColumnName).data().toString());
 }
 
