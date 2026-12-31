@@ -30,6 +30,7 @@ class TestPrecession : public QObject
 private slots:
 	void initTestCase();	
 	void testPrecessionAnglesVondrak(); 
+	void testNutationIAU2000B();
 };
 
 #endif // _TESTPRECESSION_HPP
