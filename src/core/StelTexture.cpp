@@ -61,40 +61,10 @@ StelTexture::StelTexture()
 
 StelTexture::~StelTexture()
 {
-	// Don't try to access texture manager or OpenGL context if texture
-	// manager has been deleted, because at this point we are shutting
-	// down, and the OpenGL context may have also been deleted.
+	if (id)
+		StelTextureMgr::queueTextureForDeletion(id, glSize);
+
 	if (!textureMgr) return;
-
-	if (id != 0)
-	{
-		/// FS: make sure the correct GL context is bound!
-		/// Causes #595 flicker in Night Mode with DSS/HiPS. Tentatively remove this.
-		//StelApp::getInstance().ensureGLContextCurrent();
-
-		if (gl->glIsTexture(id)==GL_FALSE)
-		{
-			GLenum err = gl->glGetError();
-			qCWarning(Tex) << "StelTexture::~StelTexture() tried to delete invalid texture with ID="
-				       << id << "Current GL ERROR status is" << err << "(" << StelOpenGL::getGLErrorText(err) << ")";
-		}
-		else
-		{
-			gl->glDeleteTextures(1, &id);
-			textureMgr->glMemoryUsage -= glSize;
-			textureMgr->idMap.remove(id);
-			glSize = 0;
-		}
-#ifndef NDEBUG
-		qCDebug(Tex) << "Deleted StelTexture" << id << ", total memory usage "
-			     << textureMgr->glMemoryUsage / (1024.0 * 1024.0)<<"MB";
-#endif
-		id = 0;
-	}
-	else if (id)
-	{
-		qCWarning(Tex)<<"Cannot delete texture"<<id<<", no GL context";
-	}
 	if (networkReply)
 	{
 		networkReply->abort();
@@ -603,9 +573,7 @@ bool StelTexture::glLoad(const GLData& data)
 	//restore old value
 	gl->glPixelStorei(GL_UNPACK_ALIGNMENT, oldalignment);
 
-	//register ID with textureMgr and increment size
-	textureMgr->glMemoryUsage += glSize;
-	textureMgr->idMap.insert(id,sharedFromThis());
+	textureMgr->registerTexture(sharedFromThis());
 
 #ifndef NDEBUG
 	qCDebug(Tex) << "StelTexture" << id << "of size" << width << u8"×" << height

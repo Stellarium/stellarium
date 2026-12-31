@@ -20,7 +20,10 @@
 #include "tests/testStelTextureLoadQueue.hpp"
 #include "StelTextureLoadQueue.hpp"
 #include "StelTexture.hpp"
+#include "StelTextureMgr.hpp"
 #include "StelTextureTypes.hpp"
+
+#include <thread>
 
 QTEST_GUILESS_MAIN(TestStelTextureLoadQueue)
 
@@ -214,4 +217,32 @@ void TestStelTextureLoadQueue::queuedDecodeCountsAsLoading()
 	QVERIFY(tex->isLoading());
 	tex->decodeQueued = false;
 	QVERIFY(!tex->isLoading());
+}
+
+void TestStelTextureLoadQueue::lastReferenceQueuesDeletion()
+{
+	StelTextureSP tex(new StelTexture);
+	tex->id = 42;
+	tex->glSize = 1024;
+	unsigned int bytes = 0;
+	StelTextureSP other = tex;
+	tex.clear();
+	QVERIFY(StelTextureMgr::takePendingTextures(bytes).isEmpty());
+	other.clear();
+	QCOMPARE(StelTextureMgr::takePendingTextures(bytes), QVector<GLuint>{42});
+	QCOMPARE(bytes, 1024u);
+}
+
+void TestStelTextureLoadQueue::workerReleaseBeforeShutdown()
+{
+	StelTextureSP tex(new StelTexture);
+	tex->id = 43;
+	tex->glSize = 512;
+	std::thread worker([&tex]() { tex.clear(); });
+	worker.join();
+	unsigned int bytes = 0;
+	QCOMPARE(StelTextureMgr::takePendingTextures(bytes), QVector<GLuint>{43});
+	QCOMPARE(bytes, 512u);
+	QVERIFY(StelTextureMgr::takePendingTextures(bytes).isEmpty());
+	QCOMPARE(bytes, 0u);
 }
