@@ -21,11 +21,16 @@
 #include "StelApp.hpp"
 #include "StelObjectMgr.hpp"
 #include "StelObjectModule.hpp"
+#include "StelSkyCultureMgr.hpp"
+#include "Constellation.hpp"
+#include "Asterism.hpp"
 #include "StelCore.hpp"
 #include "StelProjector.hpp"
 #include "StelMovementMgr.hpp"
 #include "StelSkyDrawer.hpp"
 #include "StelSpeechMgr.hpp"
+
+#include <algorithm>
 
 #include <QMouseEvent>
 #include <QString>
@@ -47,6 +52,9 @@ void StelObjectMgr::init()
 	QSettings* conf = StelApp::getInstance().getSettings();
 	Q_ASSERT(conf);
 	setFlagSelectedObjectPointer(conf->value("viewing/flag_show_selection_marker", true).toBool());
+
+	connect(&StelApp::getInstance().getSkyCultureMgr(), &StelSkyCultureMgr::currentSkyCultureChanged,
+	        this, &StelObjectMgr::clearSkyCultureSelection);
 
 	addAction("actionToggle_Selected_Object_Pointer", N_("Miscellaneous"), N_("Toggle visibility of pointers for selected objects"), "objectPointerVisibility", "");
 	addAction("actionShow_Narration", N_("Selected object information"), N_("Start narration (speech synthesis)"), this, "narrate()", "Shift+R"); // "read"
@@ -541,6 +549,28 @@ void StelObjectMgr::unSelect(void)
 		lastSelectedObjects.clear();
 		emit selectedObjectChanged(StelModule::RemoveFromSelection);
 	}
+}
+
+bool StelObjectMgr::isSkyCultureFigure(const StelObjectP& object)
+{
+	return object && (object->getType() == Constellation::CONSTELLATION_TYPE ||
+	                  object->getType() == Asterism::ASTERISM_TYPE);
+}
+
+void StelObjectMgr::clearSkyCultureSelection()
+{
+	const auto first = std::remove_if(lastSelectedObjects.begin(), lastSelectedObjects.end(), isSkyCultureFigure);
+	const bool changed = first != lastSelectedObjects.end();
+	if (changed)
+		lastSelectedObjects.erase(first, lastSelectedObjects.end());
+
+	// Shift+Space remembers an object even after unSelect(). In a mixed
+	// selection, keep the most recently selected object that survived.
+	if (isSkyCultureFigure(lastSelectedObject))
+		lastSelectedObject = lastSelectedObjects.isEmpty() ? StelObjectP{} : lastSelectedObjects.constLast();
+
+	if (changed)
+		emit selectedObjectChanged(StelModule::RemoveFromSelection);
 }
 
 /*************************************************************************
