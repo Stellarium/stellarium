@@ -27,11 +27,23 @@
 
 #include "VecMath.hpp"
 #include <array>
+#include <QVarLengthArray>
+#include <QVector>
 
 //! Find the visible intervals of a segment viewed past a unit sphere at the origin.
 //! Coordinates must already be transformed into the sphere's coordinate system.
+//! With @p onlyInFront, return just the visible intervals which overlap the sphere's disk.
 int unoccludedUnitSphereSegments(const Vec3d& observer, const Vec3d& start, const Vec3d& end,
-                                 std::array<Vec2d, 5>& intervals);
+                                 std::array<Vec2d, 5>& intervals, bool onlyInFront = false);
+
+//! Like unoccludedUnitSphereSegments(), but for an arbitrary triangle mesh.
+//! The vertices multiplied by @p vertexScale must fit into the unit sphere, and the
+//! other coordinates must be given in this scaled system. Parts passing the mesh are
+//! sampled, so that details much smaller than the mesh may be missed.
+void unoccludedMeshSegments(const Vec3d& observer, const Vec3d& start, const Vec3d& end,
+                            const QVector<Vec3f>& vertices, const QVector<unsigned int>& indices,
+                            double vertexScale, QVarLengthArray<Vec2d, 8>& intervals,
+                            bool onlyInFront = false);
 
 //! Compute a wide line's miter offset in half-widths from two unit screen-space normals.
 //! Return false for a bevel when the miter would exceed four half-widths.

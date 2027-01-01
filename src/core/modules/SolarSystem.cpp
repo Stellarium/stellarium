@@ -1996,6 +1996,7 @@ void SolarSystem::draw(StelCore* core)
 		p->orbitDrawProcessed = false;
 		p->orbitDrawPending = false;
 		p->orbitOccluderVisible = false;
+		p->objModelTransform.clear();
 	}
 
 	// And sort them from the farthest to the closest. std::sort can split this into parallel threads!
@@ -2050,7 +2051,7 @@ void SolarSystem::drawPendingOrbits(const StelCore* core, const PlanetP& parent)
 		if (satellite->orbitDrawPending)
 		{
 			satellite->orbitDrawPending = false;
-			satellite->drawOrbit(core);
+			satellite->drawOrbit(core, true);
 		}
 	}
 }

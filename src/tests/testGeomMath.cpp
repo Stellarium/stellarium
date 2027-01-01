@@ -129,6 +129,32 @@ void TestGeomMath::testSphereOcclusion()
 	QCOMPARE(visible[0][0], 0.);
 	QVERIFY(std::abs(visible[0][1] - 1./3.) < 1e-12);
 
+	// Only the part in front of the disk is repainted after the sphere.
+	const double frontLimb = 8. / std::sqrt(99.);
+	QCOMPARE(unoccludedUnitSphereSegments(observer, Vec3d(-2., 0., 2.), Vec3d(2., 0., 2.), visible, true), 1);
+	QVERIFY(std::abs(visible[0][0] - (2. - frontLimb) / 4.) < 1e-12);
+	QVERIFY(std::abs(visible[0][1] - (2. + frontLimb) / 4.) < 1e-12);
+	QCOMPARE(unoccludedUnitSphereSegments(observer, Vec3d(-2., 0., -2.), Vec3d(2., 0., -2.), visible, true), 0);
+	QCOMPARE(unoccludedUnitSphereSegments(observer, Vec3d(2., 0., 2.), Vec3d(3., 0., 2.), visible, true), 0);
+
+	// A flat triangle in the z=0 plane, narrower than its bounding sphere.
+	const QVector<Vec3f> vertices{Vec3f(-0.5f, -0.5f, 0.f), Vec3f(0.5f, -0.5f, 0.f), Vec3f(0.f, 0.5f, 0.f)};
+	const QVector<unsigned int> indices{0, 1, 2};
+	QVarLengthArray<Vec2d, 8> parts;
+	// Behind the triangle: hidden only where the line of sight crosses it.
+	unoccludedMeshSegments(observer, Vec3d(-2., 0., -1.), Vec3d(2., 0., -1.), vertices, indices, 1., parts);
+	QCOMPARE(parts.size(), 2);
+	QVERIFY(std::abs(parts[0][1] - (2. - 0.275) / 4.) < 1e-4);
+	QVERIFY(std::abs(parts[1][0] - (2. + 0.275) / 4.) < 1e-4);
+	// In front: fully visible, and only the overlapping part with onlyInFront.
+	unoccludedMeshSegments(observer, Vec3d(-2., 0., 1.), Vec3d(2., 0., 1.), vertices, indices, 1., parts);
+	QCOMPARE(parts.size(), 1);
+	QCOMPARE(parts[0], Vec2d(0., 1.));
+	unoccludedMeshSegments(observer, Vec3d(-2., 0., 1.), Vec3d(2., 0., 1.), vertices, indices, 1., parts, true);
+	QCOMPARE(parts.size(), 1);
+	QVERIFY(std::abs(parts[0][0] - (2. - 0.225) / 4.) < 1e-4);
+	QVERIFY(std::abs(parts[0][1] - (2. + 0.225) / 4.) < 1e-4);
+
 	// Adjacent orbit segments meeting at the body's center must stop at its limb.
 	const double limb = 10. / std::sqrt(99.);
 	QCOMPARE(unoccludedUnitSphereSegments(observer, Vec3d(-2., 0., 0.), Vec3d(0., 0., 0.), visible), 1);

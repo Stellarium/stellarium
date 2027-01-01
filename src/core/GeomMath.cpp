@@ -23,7 +23,7 @@
 #include <algorithm>
 
 int unoccludedUnitSphereSegments(const Vec3d& observer, const Vec3d& start, const Vec3d& end,
-                                 std::array<Vec2d, 5>& intervals)
+                                 std::array<Vec2d, 5>& intervals, bool onlyInFront)
 {
 	const Vec3d delta = end - start;
 	const Vec3d ray = start - observer;
@@ -70,7 +70,14 @@ int unoccludedUnitSphereSegments(const Vec3d& observer, const Vec3d& start, cons
 		const Vec3d direction = start + delta * ((lo + hi) * 0.5) - observer;
 		const double lengthSquared = direction.normSquared();
 		const double t = lengthSquared > 0. ? std::max(0., std::min(1., -observer.dot(direction) / lengthSquared)) : 0.;
-		if ((observer + direction * t).normSquared() >= 1.)
+		bool keep = (observer + direction * t).normSquared() >= 1.;
+		if (keep && onlyInFront)
+		{
+			// The line of sight, extended beyond the point, must hit the sphere.
+			const double beyond = lengthSquared > 0. ? std::max(0., -observer.dot(direction) / lengthSquared) : 0.;
+			keep = (observer + direction * beyond).normSquared() < 1.;
+		}
+		if (keep)
 		{
 			if (visibleCount > 0 && intervals[visibleCount-1][1] == lo)
 				intervals[visibleCount-1][1] = hi;
@@ -79,6 +86,132 @@ int unoccludedUnitSphereSegments(const Vec3d& observer, const Vec3d& start, cons
 		}
 	}
 	return visibleCount;
+}
+
+namespace
+{
+// Möller–Trumbore test of the ray origin + t*direction, 0 < t < maxT, against all triangles.
+bool rayHitsMesh(const Vec3d& origin, const Vec3d& direction, double maxT,
+                 const QVector<Vec3f>& vertices, const QVector<unsigned int>& indices, double vertexScale)
+{
+	constexpr double tolerance = 1e-9; // don't let rays slip through shared edges
+	for (int i = 0; i + 2 < indices.size(); i += 3)
+	{
+		const Vec3d v0 = vertices[indices[i]].toVec3d() * vertexScale;
+		const Vec3d edge1 = vertices[indices[i+1]].toVec3d() * vertexScale - v0;
+		const Vec3d edge2 = vertices[indices[i+2]].toVec3d() * vertexScale - v0;
+		const Vec3d p = direction ^ edge2;
+		const double det = edge1.dot(p);
+		if (std::abs(det) < 1e-15)
+			continue;
+		const Vec3d fromV0 = origin - v0;
+		const double u = fromV0.dot(p) / det;
+		if (u < -tolerance || u > 1. + tolerance)
+			continue;
+		const Vec3d q = fromV0 ^ edge1;
+		const double v = direction.dot(q) / det;
+		if (v < -tolerance || u + v > 1. + tolerance)
+			continue;
+		const double t = edge2.dot(q) / det;
+		if (t > tolerance && t < maxT)
+			return true;
+	}
+	return false;
+}
+}
+
+void unoccludedMeshSegments(const Vec3d& observer, const Vec3d& start, const Vec3d& end,
+                            const QVector<Vec3f>& vertices, const QVector<unsigned int>& indices,
+                            double vertexScale, QVarLengthArray<Vec2d, 8>& intervals, bool onlyInFront)
+{
+	intervals.clear();
+	const auto append = [&intervals](double lo, double hi)
+	{
+		if (hi <= lo)
+			return;
+		if (!intervals.isEmpty() && intervals.last()[1] >= lo)
+			intervals.last()[1] = hi;
+		else
+			intervals.append(Vec2d(lo, hi));
+	};
+	const Vec3d delta = end - start;
+	const auto isVisible = [&](double s)
+	{
+		const Vec3d point = start + delta * s;
+		Vec3d toObserver = observer - point;
+		const double distance = toObserver.norm();
+		if (distance <= 0.)
+			return true;
+		toObserver /= distance;
+		if (rayHitsMesh(point, toObserver, distance, vertices, indices, vertexScale))
+			return false;
+		return !onlyInFront || rayHitsMesh(point, -toObserver, std::numeric_limits<double>::max(),
+		                                   vertices, indices, vertexScale);
+	};
+	// Only the parts which the bounding sphere hides need testing against the mesh.
+	const auto sample = [&](double from, double to)
+	{
+		if (to <= from)
+			return;
+		constexpr int steps = 32;
+		double previous = from;
+		bool previousVisible = isVisible(from);
+		double visibleFrom = from;
+		for (int i = 1; i <= steps; ++i)
+		{
+			const double s = i == steps ? to : from + (to - from) * i / steps;
+			const bool visible = isVisible(s);
+			if (visible != previousVisible)
+			{
+				double lo = previous;
+				double hi = s;
+				for (int n = 0; n < 10; ++n)
+				{
+					const double mid = (lo + hi) * 0.5;
+					(isVisible(mid) == previousVisible ? lo : hi) = mid;
+				}
+				const double boundary = (lo + hi) * 0.5;
+				if (visible)
+					visibleFrom = boundary;
+				else
+					append(visibleFrom, boundary);
+			}
+			previous = s;
+			previousVisible = visible;
+		}
+		if (previousVisible)
+			append(visibleFrom, to);
+	};
+
+	std::array<Vec2d, 5> clear;
+	const int count = unoccludedUnitSphereSegments(observer, start, end, clear);
+	QVarLengthArray<Vec2d, 10> candidates;
+	double covered = 0.;
+	for (int i = 0; i < count; ++i)
+	{
+		candidates.append(Vec2d(covered, clear[i][0]));
+		covered = clear[i][1];
+	}
+	candidates.append(Vec2d(covered, 1.));
+	if (onlyInFront)
+	{
+		// Parts in front of the bounding sphere may still overlap the mesh.
+		std::array<Vec2d, 5> front;
+		const int frontCount = unoccludedUnitSphereSegments(observer, start, end, front, true);
+		for (int i = 0; i < frontCount; ++i)
+			candidates.append(front[i]);
+		std::sort(candidates.begin(), candidates.end(),
+		          [](const Vec2d& a, const Vec2d& b) { return a[0] < b[0]; });
+		for (const Vec2d& candidate : std::as_const(candidates))
+			sample(candidate[0], candidate[1]);
+		return;
+	}
+	for (int i = 0; i < candidates.size(); ++i)
+	{
+		sample(candidates[i][0], candidates[i][1]);
+		if (i < count)
+			append(clear[i][0], clear[i][1]);
+	}
 }
 
 AABBox::AABBox()

@@ -564,7 +564,8 @@ public:
 	bool getFlagOrbits(void) const {return orbitFader;}
 	LinearFader orbitFader;
 	// draw orbital path of Planet
-	void drawOrbit(const StelCore*);
+	//! With @p overParentOnly, only repaint the arc lying in front of the parent's disk.
+	void drawOrbit(const StelCore*, bool overParentOnly = false);
 
 	static constexpr int ORBIT_SEGMENTS = 360;
 	Vec3d orbit[ORBIT_SEGMENTS+1];  // store heliocentric coordinates for drawing the orbit
@@ -732,6 +733,10 @@ protected:
 		AABBox bbox;
 		//! Contains the original positions in model space in km, they need scaling and projection
 		QVector<Vec3f> posArray;
+		//! Triangle indices into posArray, used for clipping orbit lines
+		QVector<unsigned int> indices;
+		//! Largest distance of a vertex from the model origin, in km
+		double maxRadius = 0.;
 		//! True when the positions need to be rescaled before drawing
 		bool needsRescale;
 		//! Contains the scaled positions (sphere scale in AU), need StelProjector transformation for display
@@ -867,6 +872,8 @@ protected:
 	bool orbitDrawProcessed = false;
 	bool orbitDrawPending = false;
 	bool orbitOccluderVisible = false;
+	//! Transform from OBJ model coordinates, set while the model has been drawn in this frame.
+	StelProjector::ModelViewTranformP objModelTransform;
 
 	posFuncType coordFunc;           //!< callback for the calculation of the equatorial rectangular heliocentric position at time JDE.
 	Orbit* orbitPtr;                 //!< Usually a KeplerOrbit for positional computations of Minor Planets, Comets and Moons.

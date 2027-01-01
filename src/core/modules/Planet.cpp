@@ -3931,6 +3931,7 @@ void Planet::draw(StelCore* core, float maxMagLabels, const QFont& planetNameFon
 		if (ang_dist==0.f)
 			ang_dist = 1.f; // if ang_dist == 0, the Planet is sun..
 
+		// Bodies' own orbits are drawn after them, so they can be clipped against their shape.
 		const bool clipOwnOrbit = pType == isPlanet || pType == isMoon;
 		if (!clipOwnOrbit)
 			drawOrbit(core);
@@ -4284,10 +4285,11 @@ bool Planet::initShader()
 				"}\n"
 				);
 #else
-	//On ES2, we have to create an empty dummy FShader or the compiler may complain
-	//but don't do this on desktop, at least my Intel fails linking with this (with no log message, yay...)
+	// An empty dummy FShader is needed on ES2, or the compiler may complain, and in high graphics mode,
+	// because e.g. macOS rejects draw calls without a fragment shader in its core profile.
+	// Don't do this on other desktop setups, at least my Intel fails linking with this (with no log message, yay...)
 	QByteArray transformFShader;
-	if(QOpenGLContext::currentContext()->isOpenGLES())
+	if(QOpenGLContext::currentContext()->isOpenGLES() || StelMainView::getInstance().getGLInformation().isHighGraphicsMode)
 	{
 		transformFShader = "void main()\n{ }\n";
 	}
@@ -4600,6 +4602,8 @@ void Planet::draw3dModel(StelCore* core, StelProjector::ModelViewTranformP trans
 			bool drawingModel = ssm->getFlagUseObjModels() && (!objModelPath.isEmpty() || isMoon);
 			if (drawingModel)
 				drawingModel = drawObjModel(light, &sPainter, isMoon, screenRd);
+			if (drawingModel && !isMoon)
+				objModelTransform = transfo2;
 			if (!drawingModel)
 				drawSphere(light, &sPainter, screenRd, drawOnlyRing);
 		}
@@ -5630,6 +5634,9 @@ Planet::PlanetOBJModel* Planet::loadObjModel() const
 
 	//extract the pos array into separate vector, it is the only one we need on CPU side for drawing
 	mdl->obj->splitVertexData(&mdl->posArray);
+	mdl->indices = mdl->obj->getIndexList();
+	for (const Vec3f& vertex : std::as_const(mdl->posArray))
+		mdl->maxRadius = std::max(mdl->maxRadius, static_cast<double>(vertex.norm()));
 	mdl->bbox = mdl->obj->getAABBox();
 
 	return mdl;
@@ -6099,7 +6106,7 @@ void Planet::computeOrbit()
 }
 
 // draw orbital path of Planet. For objects on open Kepler orbits, draw orbital segment of orbit_good days around epoch.
-void Planet::drawOrbit(const StelCore* core)
+void Planet::drawOrbit(const StelCore* core, bool overParentOnly)
 {
 	if (!static_cast<bool>(orbitFader.getInterstate()))
 		return;
@@ -6111,11 +6118,11 @@ void Planet::drawOrbit(const StelCore* core)
 	}
 	const bool orbitAroundParent = (pType == isPlanet || pType == isMoon)
 	                               && parent && parent != core->getCurrentPlanet();
+	// The parent will paint over this orbit. Come back then for the arc in front of it.
 	if (orbitAroundParent && !parent->orbitDrawProcessed)
-	{
 		orbitDrawPending = true;
+	if (overParentOnly && !parent->orbitOccluderVisible)
 		return;
-	}
 	bool fromMoonPerspective = false;
 	if (core->getCurrentPlanet()->pType == isMoon || core->getCurrentPlanet()->pType == isObserver)  // if I am a moon or observer of a planet
 	{
@@ -6189,9 +6196,21 @@ void Planet::drawOrbit(const StelCore* core)
 		double radius;
 		double polarScale;
 		Vec3d observer;
+		bool onlyInFront;
+		// Set for bodies drawn from an OBJ model, which is then used instead of the spheroid.
+		const PlanetOBJModel* mesh = nullptr;
+		StelProjector::ModelViewTranformP heliocentricTransform = {};
+		StelProjector::ModelViewTranformP meshTransform = {};
 
 		Vec3d toUnitSphere(const Vec3d& pos) const
 		{
+			if (mesh)
+			{
+				Vec3d result = pos;
+				heliocentricTransform->forward(result);
+				meshTransform->backward(result);
+				return result / radius;
+			}
 			Vec3d result = toLocal * (pos - center);
 			result /= radius;
 			result[2] /= polarScale;
@@ -6207,8 +6226,23 @@ void Planet::drawOrbit(const StelCore* core)
 		OrbitOccluder occluder{body->getHeliocentricEclipticPos() + body->aberrationPush,
 		                        body->getRotEquatorialToVsop87().transpose(),
 		                        body->equatorialRadius * body->sphereScale,
-		                        body->oneMinusOblateness, Vec3d(0.)};
+		                        body->oneMinusOblateness, Vec3d(0.),
+		                        overParentOnly && body == parent.data()};
+		if (body->objModelTransform && body->objModel && body->objModel->maxRadius > 0.)
+		{
+			occluder.mesh = body->objModel;
+			occluder.heliocentricTransform = core->getHeliocentricEclipticModelViewTransform();
+			occluder.meshTransform = body->objModelTransform;
+			occluder.radius = body->objModel->maxRadius * AU_KM * body->sphereScale;
+		}
 		occluder.observer = occluder.toUnitSphere(core->getObserverHeliocentricEclipticPos());
+		if (occluder.mesh)
+		{
+			// The eye is the observer in the rendered scene.
+			occluder.observer = Vec3d(0.);
+			occluder.meshTransform->backward(occluder.observer);
+			occluder.observer /= occluder.radius;
+		}
 		occluders.append(occluder);
 	};
 	if (pType == isPlanet || pType == isMoon)
@@ -6253,13 +6287,31 @@ void Planet::drawOrbit(const StelCore* core)
 				QVarLengthArray<Vec2d, 8> remaining;
 				for (const Vec2d& interval : std::as_const(visible))
 				{
-					std::array<Vec2d, 5> parts;
 					const double span = interval[1] - interval[0];
-					const int count = unoccludedUnitSphereSegments(occluder.observer,
-						unitStart + unitDelta * interval[0], unitStart + unitDelta * interval[1], parts);
-					for (int i = 0; i < count; ++i)
-						remaining.append(Vec2d(interval[0] + span * parts[i][0],
-						                        interval[0] + span * parts[i][1]));
+					const Vec3d from = unitStart + unitDelta * interval[0];
+					const Vec3d to = unitStart + unitDelta * interval[1];
+					const auto keep = [&](const Vec2d& part)
+					{
+						remaining.append(Vec2d(interval[0] + span * part[0],
+						                        interval[0] + span * part[1]));
+					};
+					if (occluder.mesh)
+					{
+						QVarLengthArray<Vec2d, 8> parts;
+						unoccludedMeshSegments(occluder.observer, from, to, occluder.mesh->posArray,
+							occluder.mesh->indices, 1. / occluder.mesh->maxRadius, parts,
+							occluder.onlyInFront);
+						for (const Vec2d& part : std::as_const(parts))
+							keep(part);
+					}
+					else
+					{
+						std::array<Vec2d, 5> parts;
+						const int count = unoccludedUnitSphereSegments(occluder.observer, from, to,
+							parts, occluder.onlyInFront);
+						for (int i = 0; i < count; ++i)
+							keep(parts[i]);
+					}
 				}
 				visible = remaining;
 				if (visible.isEmpty())
