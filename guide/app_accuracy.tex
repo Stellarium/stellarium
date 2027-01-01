@@ -219,10 +219,12 @@ osculating period:
   fitted mean motions agree with the independent integrated orbital fits
   of \citet[Table~7]{Brozovic:2020} to all published decimal places.
 \end{itemize}
-Note that Uranus's inner moons have negative \texttt{rot\_pole\_w1} and
-inclinations near $180\degree$ in the body-equator frame because Uranus's
-north pole lies south of the ecliptic; \texttt{orbit\_Period} is always
-positive and retrograde motion is encoded by inclination.
+Note that Uranus's configured IAU north pole has ecliptic latitude
+$+7.72\degree$ and Uranus rotates retrograde about that pole
+(\texttt{rot\_pole\_w1} $< 0$); consequently, its inner moons have
+negative \texttt{rot\_pole\_w1} and inclinations near $180\degree$ in
+the body-equator frame. As for all moons, \texttt{orbit\_Period} is
+always positive and retrograde motion is encoded by inclination.
 
 Table~\ref{tab:Accuracy:InnerMoons} lists the maximum planetocentric
 angular error against JPL Horizons over 2000--2035 (annual samples) for
