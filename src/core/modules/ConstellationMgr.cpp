@@ -333,10 +333,8 @@ void ConstellationMgr::selectConstellationByObjectName(const QString &englishNam
 	if (!getFlagIsolateSelected())
 		setFlagIsolateSelected(true); // Enable isolated selection
 
-	if (StelApp::getInstance().getSkyCultureMgr().getCurrentSkyCultureBoundariesType()==StelSkyCulture::BoundariesType::IAU)
-		setSelectedConst(isObjectIn(GETSTELMODULE(StelObjectMgr)->searchByName(englishName).data(), false));
-	else
-		setSelectedConst(isObjectIn(GETSTELMODULE(StelObjectMgr)->searchByName(englishName).data(), true));
+	if (const auto object = GETSTELMODULE(StelObjectMgr)->searchByName(englishName))
+		setSelected(object.data());
 }
 
 void ConstellationMgr::deselectConstellation(const QString &englishName)
