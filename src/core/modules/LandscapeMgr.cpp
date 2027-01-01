@@ -692,6 +692,7 @@ void LandscapeMgr::draw(StelCore* core)
 		PlanetP sun=ssys->getSun();
 		font.setPixelSize(StelApp::getInstance().getScreenFontSize());
 		sun->draw(core, 0, font, 1.0);
+		ssys->drawPendingOrbits(core, sun);
 	}
 
 	// Draw the landscape
