@@ -13,6 +13,14 @@ a multi-decade date range, unwraps the mean longitude, fits a straight line
 by ordinary least squares, and prints the resulting mean sidereal period in
 days for use as ``orbit_Period`` in ``data/ssystem_major.ini``.
 
+To prevent silent revolution-count aliasing on large sampling intervals, the
+script checks that the sampling step stays within a safe unwrapping limit,
+that the bootstrap rate uncertainty predicts a phase uncertainty well below
+half a revolution per step, and that every step-to-step phase residual stays
+below 90 degrees. Large linear-fit residuals (e.g. ~145 deg for Epimetheus)
+reflect genuine non-Keplerian motion such as horseshoe orbit swaps or mutual
+resonant libration rather than an unwrapping error.
+
 Usage:
     python3 fit_moon_mean_period.py naiad
     python3 fit_moon_mean_period.py ophelia --start 2000-01-01 --stop 2035-01-01
@@ -22,11 +30,19 @@ Usage:
 import argparse
 import csv
 from datetime import datetime, timedelta
+import math
 import sys
 
 import requests
 
 HORIZONS_URL = "https://ssd.jpl.nasa.gov/api/horizons.api"
+
+# Safety limits to prevent silent revolution-count aliasing during unwrapping.
+# Even the strongest co-orbital rate shifts (Epimetheus's ~0.38 deg/day
+# horseshoe swap) stay well under 90 deg over a 60-day interval.
+MAX_UNWRAP_STEP_DAYS = 60.0
+MAX_STEP_DIFF_DEG = 90.0
+LARGE_RESIDUAL_NOTE_DEG = 10.0
 
 # Moon name (lowercase) -> (JPL Horizons target ID, parent planet name)
 MOONS = {
@@ -180,7 +196,9 @@ def mean_longitude_deg(om, w, ma, retrograde):
 
 
 def ols_line(xs, ys):
-    """Return ``(intercept, slope, max_abs_residual)`` for an OLS line fit."""
+    """
+    Return ``(intercept, slope, max_abs_residual, slope_se)`` for an OLS line fit.
+    """
     n = len(xs)
     mx = sum(xs) / n
     my = sum(ys) / n
@@ -188,8 +206,32 @@ def ols_line(xs, ys):
     sxy = sum((x - mx) * (y - my) for x, y in zip(xs, ys))
     slope = sxy / sxx
     intercept = my - slope * mx
-    max_resid = max(abs(y - (intercept + slope * x)) for x, y in zip(xs, ys))
-    return intercept, slope, max_resid
+    resids = [y - (intercept + slope * x) for x, y in zip(xs, ys)]
+    max_resid = max(abs(r) for r in resids)
+    if n > 2 and sxx > 0.0:
+        rss = sum(r * r for r in resids)
+        slope_se = math.sqrt((rss / (n - 2)) / sxx)
+    else:
+        slope_se = 0.0
+    return intercept, slope, max_resid, slope_se
+
+
+def _unwrap_with_rate(jds, lons, rate_deg_per_day):
+    """
+    Unwrap ``lons`` (in [0, 360) deg) using ``rate_deg_per_day``.
+
+    Returns ``(unwrapped, max_abs_step_diff_deg)``.
+    """
+    unwrapped = [lons[0]]
+    max_diff = 0.0
+    for k in range(1, len(jds)):
+        dt = jds[k] - jds[k - 1]
+        pred = unwrapped[-1] + rate_deg_per_day * dt
+        diff = (lons[k] - pred + 180.0) % 360.0 - 180.0
+        if abs(diff) > max_diff:
+            max_diff = abs(diff)
+        unwrapped.append(pred + diff)
+    return unwrapped, max_diff
 
 
 def fit_mean_period(cmd, parent_id, start, stop, step, init_days=5):
@@ -201,6 +243,9 @@ def fit_mean_period(cmd, parent_id, start, stop, step, init_days=5):
     differ from mean periods by up to ~1.5%, which would alias over monthly
     steps). The full date range is then unwrapped using that rate and fitted
     with a straight line.
+
+    Raises ``ValueError`` if the sampling step is too large to guarantee an
+    unaliased revolution count.
     """
     start_dt = datetime.strptime(start, "%Y-%m-%d")
     init_stop = (start_dt + timedelta(days=init_days)).strftime("%Y-%m-%d")
@@ -215,10 +260,15 @@ def fit_mean_period(cmd, parent_id, start, stop, step, init_days=5):
     short_unwrapped = [short_lons[0]]
     for k in range(1, len(short_lons)):
         delta = (short_lons[k] - short_lons[k - 1] + 180.0) % 360.0 - 180.0
+        if abs(delta) >= 180.0 - 1e-9:
+            raise ValueError(
+                "Hourly bootstrap step approached 180 deg; cannot unwrap unambiguously."
+            )
         short_unwrapped.append(short_unwrapped[-1] + delta)
 
     t0_short = short_jds[0]
-    _, slope_init, _ = ols_line(
+    init_span = short_jds[-1] - t0_short
+    _, slope_init, max_resid_init, slope_init_se = ols_line(
         [t - t0_short for t in short_jds], short_unwrapped
     )
 
@@ -228,15 +278,50 @@ def fit_mean_period(cmd, parent_id, start, stop, step, init_days=5):
         mean_longitude_deg(r[2], r[3], r[4], retrograde) for r in long_rows
     ]
 
-    unwrapped = [lons[0]]
-    for k in range(1, len(jds)):
-        dt = jds[k] - jds[k - 1]
-        pred = unwrapped[-1] + slope_init * dt
-        diff = (lons[k] - pred + 180.0) % 360.0 - 180.0
-        unwrapped.append(pred + diff)
+    dt_max = max(jds[k] - jds[k - 1] for k in range(1, len(jds)))
+    if dt_max > MAX_UNWRAP_STEP_DAYS:
+        raise ValueError(
+            f"Sampling step ({dt_max:.1f} d) exceeds the maximum safe "
+            f"unwrapping interval ({MAX_UNWRAP_STEP_DAYS:.0f} d); revolution "
+            f"counts can alias on perturbed or co-orbital moons. "
+            f"Use a smaller --step (e.g. --step '30 d')."
+        )
+
+    # Check that the bootstrap rate uncertainty stays well below 0.5 rev per step.
+    rate_unc = max(3.0 * slope_init_se, 2.0 * max_resid_init / init_span)
+    pred_phase_unc = rate_unc * dt_max
+    if pred_phase_unc >= MAX_STEP_DIFF_DEG:
+        raise ValueError(
+            f"Predicted phase uncertainty over a {dt_max:.1f} d step is "
+            f"{pred_phase_unc:.1f} deg (>= {MAX_STEP_DIFF_DEG:.0f} deg) from "
+            f"the {init_days} d bootstrap. Use a smaller --step or larger --init-days."
+        )
+
+    unwrapped, max_step_diff = _unwrap_with_rate(jds, lons, slope_init)
+    if max_step_diff >= MAX_STEP_DIFF_DEG:
+        raise ValueError(
+            f"Step-to-step phase residual reached {max_step_diff:.1f} deg "
+            f"(>= {MAX_STEP_DIFF_DEG:.0f} deg); revolution count may be "
+            f"aliased. Use a smaller --step (e.g. --step '10 d')."
+        )
 
     t0 = jds[0]
-    _, slope, max_resid = ols_line([t - t0 for t in jds], unwrapped)
+    _, slope, max_resid, _ = ols_line([t - t0 for t in jds], unwrapped)
+
+    # Verify that re-unwrapping with the final fitted rate produces the exact
+    # same revolution count and stays well inside the +/-180 deg window.
+    unwrapped_check, max_step_diff_fit = _unwrap_with_rate(jds, lons, slope)
+    total_rev_diff = abs(
+        (unwrapped_check[-1] - unwrapped_check[0])
+        - (unwrapped[-1] - unwrapped[0])
+    )
+    if total_rev_diff > 1.0 or max_step_diff_fit >= MAX_STEP_DIFF_DEG:
+        raise ValueError(
+            f"Revolution count changed on re-unwrapping with fitted rate "
+            f"(delta={total_rev_diff:.1f} deg, max step diff="
+            f"{max_step_diff_fit:.1f} deg). Use a smaller --step."
+        )
+
     period_days = 360.0 / abs(slope)
 
     return {
@@ -246,6 +331,7 @@ def fit_mean_period(cmd, parent_id, start, stop, step, init_days=5):
         "retrograde": retrograde,
         "samples": len(jds),
         "max_residual_deg": max_resid,
+        "max_step_diff_deg": max_step_diff,
     }
 
 
@@ -330,14 +416,17 @@ def main():
     args = parse_args()
     cmd, parent_id, parent_name = resolve_target(args.moon, args.parent)
 
-    result = fit_mean_period(
-        cmd=cmd,
-        parent_id=parent_id,
-        start=args.start,
-        stop=args.stop,
-        step=args.step,
-        init_days=args.init_days,
-    )
+    try:
+        result = fit_mean_period(
+            cmd=cmd,
+            parent_id=parent_id,
+            start=args.start,
+            stop=args.stop,
+            step=args.step,
+            init_days=args.init_days,
+        )
+    except ValueError as exc:
+        raise SystemExit(f"ERROR: {exc}")
 
     if args.quiet:
         print(f"{result['period_days']:.10f}")
@@ -348,6 +437,11 @@ def main():
     print(f"Retrograde (BODY) : {result['retrograde']}")
     print(f"Mean motion       : {result['mean_motion_deg_per_day']:.8f} deg/day")
     print(f"Max fit residual  : {result['max_residual_deg']:.3f} deg")
+    if result["max_residual_deg"] > LARGE_RESIDUAL_NOTE_DEG:
+        print(
+            "Note              : Large residual indicates strong non-Keplerian "
+            "motion (e.g. horseshoe swaps or resonant libration)."
+        )
     print(f"orbit_Period      = {result['period_days']:.10f}")
 
 
