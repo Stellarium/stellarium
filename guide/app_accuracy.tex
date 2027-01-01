@@ -295,10 +295,21 @@ python3 util/fit_moon_mean_period.py naiad \
   period in days for \texttt{orbit\_Period}. For Jupiter's four inner
   moons, $360\degree / |\mathtt{rot\_pole\_w1}|$ may also be used provided
   the WGCCRE rates still agree with Horizons.
-\item Verify the updated entries with
-  \file{compare\_ssystem\_major\_JPL.py} over the target time span to
-  confirm that secular drift has been removed and only bounded periodic
-  residuals remain.
+\item Verify the updated planetocentric accuracy over the target
+  multi-decade span with \file{check\_moon\_planetocentric.py} (in
+  \file{util/}; requires Python~3 and \texttt{requests}), which
+  reproduces Stellarium's \texttt{KeplerOrbit} body-equator math from
+  \file{data/ssystem\_major.ini} and compares against JPL Horizons
+  planetocentric vectors (the same procedure used for
+  Table~\ref{tab:Accuracy:InnerMoons}):
+\begin{commands}
+python3 util/check_moon_planetocentric.py pan naiad thalassa cressida \
+    --start 2000-01-01 --stop 2035-01-01
+\end{commands}
+  Confirm that secular drift has been removed and only bounded periodic
+  residuals remain, and optionally re-run
+  \file{compare\_ssystem\_major\_JPL.py} for the geocentric end-to-end
+  check against a running Stellarium instance.
 \end{enumerate}
 
 \section{Precession and Nutation}
