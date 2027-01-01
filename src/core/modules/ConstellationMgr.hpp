@@ -511,17 +511,7 @@ private:
 	void setSelectedConst(QList <Constellation*> cList);
 	//! Handle unselecting a single constellation.
 	void unsetSelectedConst(Constellation* c);
-	//! Define which constellation is selected from its abbreviation.
-	void setSelected(const QString& abbreviation);
-	//! Define which constellation is selected and return brightest star.
-	StelObjectP setSelectedStar(const QString& abbreviation);
-	//! Define which constellation is selected from a star number.
 	void setSelected(const StelObject* s);
-	//! Remove all selected constellations.
-	void deselect() { setSelected(Q_NULLPTR); }
-	//! Get the first selected constellation.
-	QList<Constellation*> getSelected(void) const;
-
 	Constellation* findFromAbbreviation(const QString& abbreviation) const;
 
 	QList<Constellation*> constellations; //!< Constellations in the current SkyCulture

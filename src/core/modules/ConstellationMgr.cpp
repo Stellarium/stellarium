@@ -223,7 +223,6 @@ void ConstellationMgr::selectedObjectChange(StelModule::StelModuleSelectAction a
 	{
 		// Even if do not have anything selected, KEEP constellation selection intact
 		// (allows viewing constellations without distraction from star pointer animation)
-		// setSelected(nullptr);
 		return;
 	}
 #ifndef NDEBUG
@@ -253,15 +252,7 @@ void ConstellationMgr::selectedObjectChange(StelModule::StelModuleSelectAction a
 	}
 	else
 	{
-		QList<StelObjectP> newSelectedObject = omgr->getSelectedObject();
-		if (!newSelectedObject.empty())
-		{
-			setSelected(newSelectedObject[0].data());
-		}
-		else
-		{
-			setSelected(nullptr);
-		}
+		setSelected(newSelected.constFirst().data());
 	}
 }
 
@@ -311,11 +302,9 @@ void ConstellationMgr::deselectConstellations(void)
 void ConstellationMgr::selectAllConstellations()
 {
 	// We really must select in a loop! (GH:#4415)
-	for (auto* constellation : std::as_const(constellations))
+	for (const auto& constellation : std::as_const(constellations))
 	{
-		QList<Constellation *>cList;
-		cList.append(constellation);
-		setSelectedConst(cList);
+		setSelectedConst({constellation});
 	}
 }
 
@@ -1350,35 +1339,6 @@ bool ConstellationMgr::getFlagConstellationPick(void) const
 	return flagConstellationPick;
 }
 
-QList<Constellation *> ConstellationMgr::getSelected(void) const
-{
-	return selected;
-}
-
-void ConstellationMgr::setSelected(const QString& abbreviation)
-{
-	Constellation * c = findFromAbbreviation(abbreviation);
-	if(c != nullptr)
-	{
-		QList<Constellation *>cList;
-		cList.append(c);
-		setSelectedConst(cList);
-	}
-}
-
-StelObjectP ConstellationMgr::setSelectedStar(const QString& abbreviation)
-{
-	Constellation * c = findFromAbbreviation(abbreviation);
-	if(c != nullptr)
-	{
-		QList<Constellation *>cList;
-		cList.append(c);
-		setSelectedConst(cList);
-		return c->getBrightestStarInConstellation();
-	}
-	return nullptr;
-}
-
 void ConstellationMgr::setSelectedConst(QList<Constellation *> cList)
 {
 	// update states for other constellations to fade them out
@@ -1399,17 +1359,7 @@ void ConstellationMgr::setSelectedConst(QList<Constellation *> cList)
 
 				for (auto& constellation : constellations)
 				{
-					bool match = false;
-					for (auto& selected_constellation : selected)
-					{
-						if (constellation == selected_constellation)
-						{
-							match=true; // this is a selected constellation
-							break;
-						}
-					}
-
-					if(!match)
+					if (!selected.contains(constellation))
 					{
 						// Not selected constellation
 						constellation->setFlagLines(false);
@@ -1911,13 +1861,11 @@ QList<StelObjectP> ConstellationMgr::searchAround(const Vec3d& v, double limitFo
 
 void ConstellationMgr::setSelected(const StelObject *s)
 {
-	if (!s)
-		setSelectedConst(QList<Constellation*>()); // actually deselect...
-	else
-		setSelectedConst(isObjectIn(s, !(StelApp::getInstance().getSkyCultureMgr().getCurrentSkyCultureBoundariesType()==StelSkyCulture::BoundariesType::IAU)));
+	const auto boundaries = StelApp::getInstance().getSkyCultureMgr().getCurrentSkyCultureBoundariesType();
+	setSelectedConst(isObjectIn(s, boundaries != StelSkyCulture::BoundariesType::IAU));
 }
 
-// Return a QList<Constellation*>, will allow result from overlapping hulls
+// An object can lie in several overlapping hulls.
 QList<Constellation*> ConstellationMgr::isObjectIn(const StelObject *s, bool useHull) const
 {
 	StelCore *core = StelApp::getInstance().getCore();
