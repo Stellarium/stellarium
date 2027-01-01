@@ -89,6 +89,8 @@ public:
 		//! our use case is when a HiPS is downloading many tiles that then go out of the
 		//! viewport before the download is completed.
 		bool allowHttp2 = true;
+		//! Replace any cached texture for this path. Existing users keep their old texture.
+		bool forceUpdateCache = false;
 	};
 
 	//! Destructor

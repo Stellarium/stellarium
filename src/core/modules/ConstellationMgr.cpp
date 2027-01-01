@@ -41,6 +41,8 @@
 #include <vector>
 #include <QDebug>
 #include <QFile>
+#include <QFileInfo>
+#include <QSet>
 #include <QSettings>
 #include <QRegularExpression>
 #include <QString>
@@ -520,6 +522,7 @@ void ConstellationMgr::loadLinesNamesAndArt(const StelSkyCulture &culture)
 	constellations.clear();
 	Constellation::seasonalRuleEnabled = false;
 
+	QSet<QString> loadedArt;
 	int readOk = 0;
 	for (const auto& constellationData : culture.constellations)
 	{
@@ -572,16 +575,21 @@ void ConstellationMgr::loadLinesNamesAndArt(const StelSkyCulture &culture)
 		const int hp2 = StelUtils::getLongLong(anchor2["hip"]);
 		const int hp3 = StelUtils::getLongLong(anchor3["hip"]);
 
-		const auto texfile = imgData["file"].toString();
-
-		auto texturePath = culture.path+"/"+texfile;
-		if (!QFileInfo::exists(texturePath))
+		const auto texturePath = culture.path + "/" + imgData["file"].toString();
+		const auto canonicalPath = QFileInfo(texturePath).canonicalFilePath();
+		if (canonicalPath.isEmpty())
 		{
-			qWarning() << "ERROR: could not find texture" << QDir::toNativeSeparators(texfile);
-			texturePath.clear();
+			qWarning() << "ERROR: could not find texture" << QDir::toNativeSeparators(texturePath);
+			continue;
 		}
 
-		cons->artTexture = StelApp::getInstance().getTextureManager().createTextureThread(texturePath, StelTexture::Params().enableMipmapGen());
+		// A script label can keep the old image alive across a reload.
+		// Refresh each file once so figures sharing it still use one texture.
+		StelTexture::Params params;
+		params.enableMipmapGen();
+		params.forceUpdateCache = !loadedArt.contains(canonicalPath);
+		cons->artTexture = StelApp::getInstance().getTextureManager().createTextureThread(canonicalPath, params);
+		loadedArt.insert(canonicalPath);
 
 		const auto sizeData = imgData["size"].toArray();
 		if (sizeData.size() != 2)
