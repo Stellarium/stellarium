@@ -1090,7 +1090,7 @@ QString StelObject::getCommonInfoString(const StelCore *core, const InfoStringGr
 		static const bool hullsEnabled = conf->value("gui/skyculture_enable_hulls", false).toBool();
 		if (hullsEnabled)
 		{
-			QList<Constellation*> constels=cMgr->isObjectIn(this, true);
+			QList<ConstellationP> constels=cMgr->isObjectIn(this, true);
 			QString constelStr = dash;
 			if (!constels.isEmpty())
 			{
@@ -1626,7 +1626,7 @@ QString StelObject::getCommonNarration(const StelCore *core, const InfoStringGro
 		static const bool hullsEnabled = conf->value("gui/skyculture_enable_hulls", false).toBool();
 		if (hullsEnabled)
 		{
-			QList<Constellation*> cList=cMgr->isObjectIn(this, true);
+			QList<ConstellationP> cList=cMgr->isObjectIn(this, true);
 			//QString constelStr = dash;
 			QStringList cNames;
 				for(const auto &cst: std::as_const(cList))

@@ -2245,10 +2245,10 @@ QString Planet::getNarration(const StelCore *core, const InfoStringGroup &flags)
 		static const bool hullsEnabled = conf->value("gui/skyculture_enable_hulls", false).toBool();
 		if (hullsEnabled)
 		{
-			const QList<Constellation*> cList=cMgr->isObjectIn(this, true);
+			const QList<ConstellationP> cList=cMgr->isObjectIn(this, true);
 			QStringList cNames;
 
-			for (const Constellation *cst: cList)
+			for (const auto& cst: cList)
 				cNames.append(cst->getNamePronounce());
 			if (cList.length()>0)
 				oss << (" " + qc_("In this skyculture, it lies within the area of", "object narration") + " "

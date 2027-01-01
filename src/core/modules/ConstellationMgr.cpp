@@ -84,11 +84,6 @@ ConstellationMgr::ConstellationMgr(StarMgr *_hip_stars)
 
 ConstellationMgr::~ConstellationMgr()
 {
-	for (auto* constellation : std::as_const(constellations))
-	{
-		delete constellation;
-	}
-
 	for (auto* segment : allBoundarySegments)
 	{
 		delete segment;
@@ -205,7 +200,7 @@ void ConstellationMgr::updateSkyCulture(const StelSkyCulture& skyCulture)
 	if (getFlagCheckLoadingData())
 	{
 		int i = 1;
-		for (auto* constellation : std::as_const(constellations))
+		for (const auto& constellation : std::as_const(constellations))
 		{
 			qInfo() << "[Constellation] #" << i << " abbr:" << constellation->abbreviation << " name:" << constellation->getEnglishName() << " segments:" << constellation->numberOfSegments;
 			i++;
@@ -237,18 +232,14 @@ void ConstellationMgr::selectedObjectChange(StelModule::StelModuleSelectAction a
 	const QList<StelObjectP> newSelectedConst = omgr->getSelectedObject("Constellation");
 	if (!newSelectedConst.empty())
 	{
-		// If removing this selection
-		if(action == StelModule::RemoveFromSelection)
-		{
-			unsetSelectedConst(static_cast<Constellation *>(newSelectedConst[0].data()));
-		}
+		const ConstellationP constellation = qSharedPointerCast<Constellation>(newSelectedConst[0]);
+		if (!constellations.contains(constellation))
+			return; // An external reference may outlive its sky culture.
+
+		if (action == StelModule::RemoveFromSelection)
+			unsetSelectedConst(constellation);
 		else
-		{
-			// Add constellation to selected list (do not select a star, just the constellation)
-			QList<Constellation*>list;
-			list.append(static_cast<Constellation *>(newSelectedConst[0].data()));
-			setSelectedConst(list);
-		}
+			setSelectedConst({constellation});
 	}
 	else
 	{
@@ -532,13 +523,10 @@ void ConstellationMgr::loadLinesNamesAndArt(const StelSkyCulture &culture)
 	int readOk = 0;
 	for (const auto& constellationData : culture.constellations)
 	{
-		Constellation*const cons = new Constellation;
+		const auto cons = ConstellationP::create();
 		const auto consObj = constellationData.toObject();
 		if (!cons->read(consObj, hipStarMgr))
-		{
-			delete cons;
 			continue;
-		}
 		++readOk;
 		constellations.push_back(cons);
 
@@ -714,7 +702,7 @@ void ConstellationMgr::drawArt(StelPainter& sPainter, const Vec3d &obsVelocity) 
 	sPainter.setCullFace(true);
 
 	SphericalRegionP region = sPainter.getProjector()->getViewportConvexPolygon();
-	for (auto* constellation : constellations)
+	for (const auto& constellation : constellations)
 	{
 		constellation->drawArtOptim(sPainter, *region, obsVelocity);
 	}
@@ -733,7 +721,7 @@ void ConstellationMgr::drawLines(StelPainter& sPainter, const StelCore* core) co
 	sPainter.setLineSmooth(true);
 
 	const SphericalCap& viewportHalfspace = sPainter.getProjector()->getBoundingCap();
-	for (auto* constellation : constellations)
+	for (const auto& constellation : constellations)
 	{
 		constellation->drawOptim(sPainter, core, viewportHalfspace);
 	}
@@ -746,7 +734,7 @@ void ConstellationMgr::drawLines(StelPainter& sPainter, const StelCore* core) co
 void ConstellationMgr::drawNames(StelPainter& sPainter, const Vec3d &obsVelocity) const
 {
 	sPainter.setBlending(true);
-	for (auto* constellation : constellations)
+	for (const auto& constellation : constellations)
 	{
 		for (int i=0; i<constellation->XYZname.size(); ++i)
 		{
@@ -763,9 +751,9 @@ void ConstellationMgr::drawNames(StelPainter& sPainter, const Vec3d &obsVelocity
 	}
 }
 
-Constellation* ConstellationMgr::findFromAbbreviation(const QString& abbreviation) const
+ConstellationP ConstellationMgr::findFromAbbreviation(const QString& abbreviation) const
 {
-	for (auto* constellation : constellations)
+	for (const auto& constellation : constellations)
 	{
 		if (constellation->abbreviation.compare(abbreviation, Qt::CaseInsensitive) == 0)
 		{
@@ -782,7 +770,7 @@ Constellation* ConstellationMgr::findFromAbbreviation(const QString& abbreviatio
 QStringList ConstellationMgr::getConstellationsEnglishNames()
 {
 	QStringList constellationsEnglishNames;
-	for (auto* constellation : std::as_const(constellations))
+	for (const auto& constellation : std::as_const(constellations))
 	{
 		constellationsEnglishNames.append(constellation->getEnglishName());
 	}
@@ -793,7 +781,7 @@ void ConstellationMgr::updateI18n()
 {
 	const StelTranslator& trans = StelApp::getInstance().getLocaleMgr().getSkyTranslator();
 
-	for (auto* constellation : std::as_const(constellations))
+	for (const auto& constellation : std::as_const(constellations))
 	{
 		QString context = constellation->context;
 
@@ -941,7 +929,7 @@ void ConstellationMgr::update(double deltaTime)
 		recreateHulls();
 
 	const int delta = static_cast<int>(deltaTime*1000);
-	for (auto* constellation : std::as_const(constellations))
+	for (const auto& constellation : std::as_const(constellations))
 	{
 		constellation->update(delta);
 	}
@@ -959,7 +947,7 @@ void ConstellationMgr::setArtIntensity(const float intensity)
 	{
 		artIntensity = intensity;
 
-		for (auto* constellation : std::as_const(constellations))
+		for (const auto& constellation : std::as_const(constellations))
 		{
 			constellation->artOpacity = artIntensity;
 		}
@@ -1336,7 +1324,7 @@ bool ConstellationMgr::getFlagConstellationPick(void) const
 	return flagConstellationPick;
 }
 
-void ConstellationMgr::setSelectedConst(QList<Constellation *> cList)
+void ConstellationMgr::setSelectedConst(const QList<ConstellationP>& cList)
 {
 	// update states for other constellations to fade them out
 	if (cList.length()>0)
@@ -1411,7 +1399,7 @@ void ConstellationMgr::setSelectedConst(QList<Constellation *> cList)
 }
 
 //! Remove a constellation from the selected constellation list
-void ConstellationMgr::unsetSelectedConst(Constellation * c)
+void ConstellationMgr::unsetSelectedConst(const ConstellationP& c)
 {
 	if (c != nullptr)
 	{
@@ -1599,7 +1587,7 @@ bool ConstellationMgr::loadBoundaries(const QJsonArray& boundaryData, const QStr
 			points->push_back(xyz);
 		}
 
-		Constellation *cons = nullptr;
+		ConstellationP cons;
 		for (QString consName : constellationNames)
 		{
 			// not used?
@@ -1636,7 +1624,7 @@ void ConstellationMgr::drawBoundaries(StelPainter& sPainter, const Vec3d &obsVel
 	if (boundariesThickness>1 || scale>1.f)
 		sPainter.setLineWidth(boundariesThickness*scale); // set line thickness
 	sPainter.setLineSmooth(true);
-	for (auto* constellation : constellations)
+	for (const auto& constellation : constellations)
 	{
 		constellation->drawBoundaryOptim(sPainter, obsVelocity);
 	}
@@ -1653,7 +1641,7 @@ void ConstellationMgr::drawHulls(StelPainter& sPainter, const Vec3d &obsVelocity
 	if (hullsThickness>1 || scale>1.f)
 		sPainter.setLineWidth(hullsThickness*scale); // set line thickness
 	sPainter.setLineSmooth(true);
-	for (auto* constellation : constellations)
+	for (const auto& constellation : constellations)
 	{
 		constellation->drawHullOptim(sPainter, obsVelocity);
 	}
@@ -1736,10 +1724,10 @@ StelObjectP ConstellationMgr::searchByNameI18n(const QString& nameI18n) const
 {
 	QString nameI18nUpper = nameI18n.toUpper();
 
-	for (auto* constellation : constellations)
+	for (const auto& constellation : constellations)
 	{
-		if (constellation->culturalName.translatedI18n.toUpper() == nameI18nUpper) return constellation;
-		if (constellation->culturalName.pronounceI18n.toUpper()  == nameI18nUpper) return constellation;
+		if (constellation->culturalName.translatedI18n.toUpper() == nameI18nUpper) return qSharedPointerCast<StelObject>(constellation);
+		if (constellation->culturalName.pronounceI18n.toUpper()  == nameI18nUpper) return qSharedPointerCast<StelObject>(constellation);
 	}
 	return nullptr;
 }
@@ -1747,22 +1735,22 @@ StelObjectP ConstellationMgr::searchByNameI18n(const QString& nameI18n) const
 StelObjectP ConstellationMgr::searchByName(const QString& name) const
 {
 	QString nameUpper = name.toUpper();
-	for (auto* constellation : constellations)
+	for (const auto& constellation : constellations)
 	{
-		if (constellation->culturalName.translated.toUpper()      == nameUpper) return constellation;
-		if (constellation->culturalName.native.toUpper()          == nameUpper) return constellation;
-		if (constellation->culturalName.pronounce.toUpper()       == nameUpper) return constellation;
-		if (constellation->culturalName.transliteration.toUpper() == nameUpper) return constellation;
-		if (constellation->abbreviation.toUpper()                 == nameUpper) return constellation;
+		if (constellation->culturalName.translated.toUpper()      == nameUpper) return qSharedPointerCast<StelObject>(constellation);
+		if (constellation->culturalName.native.toUpper()          == nameUpper) return qSharedPointerCast<StelObject>(constellation);
+		if (constellation->culturalName.pronounce.toUpper()       == nameUpper) return qSharedPointerCast<StelObject>(constellation);
+		if (constellation->culturalName.transliteration.toUpper() == nameUpper) return qSharedPointerCast<StelObject>(constellation);
+		if (constellation->abbreviation.toUpper()                 == nameUpper) return qSharedPointerCast<StelObject>(constellation);
 	}
 	return nullptr;
 }
 
 StelObjectP ConstellationMgr::searchByID(const QString &id) const
 {
-	for (auto* constellation : constellations)
+	for (const auto& constellation : constellations)
 	{
-		if (constellation->getID() == id) return constellation;
+		if (constellation->getID() == id) return qSharedPointerCast<StelObject>(constellation);
 	}
 	return nullptr;
 }
@@ -1773,9 +1761,9 @@ QVector<QPair<QString,StelObjectP>> ConstellationMgr::listAllObjects(bool inEngl
 	QMap<QString,StelObjectP> map;
 	if (inEnglish)
 	{
-		for (auto* constellation : constellations)
+		for (const auto& constellation : constellations)
 		{
-			const StelObjectP obj(constellation);
+			const StelObjectP obj = qSharedPointerCast<StelObject>(constellation);
 			map[constellation->getEnglishName()] = obj;
 			map[constellation->culturalName.pronounce] = obj;
 			map[constellation->culturalName.transliteration] = obj;
@@ -1784,9 +1772,9 @@ QVector<QPair<QString,StelObjectP>> ConstellationMgr::listAllObjects(bool inEngl
 	}
 	else
 	{
-		for (auto* constellation : constellations)
+		for (const auto& constellation : constellations)
 		{
-			const StelObjectP obj(constellation);
+			const StelObjectP obj = qSharedPointerCast<StelObject>(constellation);
 			map[constellation->getNameI18n()] = obj;
 			map[constellation->culturalName.pronounceI18n] = obj;
 			map[constellation->culturalName.native] = obj;
@@ -1815,11 +1803,11 @@ QList<StelObjectP> ConstellationMgr::searchAround(const Vec3d& v, double limitFo
 	if (StelApp::getInstance().getSkyCultureMgr().getCurrentSkyCultureBoundariesType()==StelSkyCulture::BoundariesType::IAU)
 	{
 		QString cName=core->getIAUConstellation(v);
-		for (auto* constellation : std::as_const(constellations))
+		for (const auto& constellation : std::as_const(constellations))
 		{
 			if (constellation->getShortName()==cName)
 			{
-				result.append(constellation);
+				result.append(qSharedPointerCast<StelObject>(constellation));
 			}
 		}
 #ifndef NDEBUG
@@ -1829,14 +1817,14 @@ QList<StelObjectP> ConstellationMgr::searchAround(const Vec3d& v, double limitFo
 	}
 	else
 	{
-	for (auto* constellation : constellations)
+	for (const auto& constellation : constellations)
 	{
 		if (constellation->convexHull && constellation->convexHull->contains(v))
 		{
 #ifndef NDEBUG
 			qDebug() << "ConstellationMgr::searchAround(): point in hull of constellation" << constellation->getID();
 #endif
-			result.append(constellation);
+			result.append(qSharedPointerCast<StelObject>(constellation));
 		}
 	}
 #ifndef NDEBUG
@@ -1853,13 +1841,13 @@ void ConstellationMgr::setSelected(const StelObject *s)
 }
 
 // An object can lie in several overlapping hulls.
-QList<Constellation*> ConstellationMgr::isObjectIn(const StelObject *s, bool useHull) const
+QList<ConstellationP> ConstellationMgr::isObjectIn(const StelObject *s, bool useHull) const
 {
 	StelCore *core = StelApp::getInstance().getCore();
-	QList<Constellation*> result;
+	QList<ConstellationP> result;
 	if (useHull)
 	{
-		for (auto* constellation : constellations)
+		for (const auto& constellation : constellations)
 		{
 			Vec3d pos=s->getJ2000EquatorialPos(core);
 			pos.normalize();
@@ -1889,7 +1877,7 @@ QList<Constellation*> ConstellationMgr::isObjectIn(const StelObject *s, bool use
 	else
 	{
 		QString IAUConstUpper = core->getIAUConstellation(s->getEquinoxEquatorialPos(core)).toUpper();
-		for (auto* constellation : constellations)
+		for (const auto& constellation : constellations)
 		{
 			// Check if the object is in the constellation
 			if (constellation->getShortName().toUpper() == IAUConstUpper)
@@ -1913,7 +1901,7 @@ void ConstellationMgr::outputHullAreas(const QString &fileNamePrefix) const
 	{
 		qInfo().nospace() << "Writing to:" << fileName;
 		file.write(QString("ID, Native, English, Translated, Area (sr), Area (sqdeg)\n").toLatin1());
-		foreach(const Constellation *constellation, constellations)
+		for (const auto& constellation : constellations)
 		{
 			double area_sr=constellation->convexHull->getArea();
 			file.write(QString("%1, %2, %3, %4, %5, %6\n").arg(constellation->getID(),
@@ -1927,7 +1915,7 @@ void ConstellationMgr::outputHullAreas(const QString &fileNamePrefix) const
 	else
 	{
 		qCritical() << "Cannot open file for writing! Output to logfile:";
-		foreach(const Constellation *constellation, constellations)
+		for (const auto& constellation : constellations)
 		{
 			double area_sr=constellation->convexHull->getArea();
 			qInfo().nospace() << constellation->getEnglishName() << ": "
@@ -2023,7 +2011,7 @@ void ConstellationMgr::starsInHullOf(const QString &englishName, const bool hipO
 
 void ConstellationMgr::recreateHulls()
 {
-	for (auto* constellation : std::as_const(constellations))
+	for (const auto& constellation : std::as_const(constellations))
 		constellation->makeConvexHull();
 }
 
