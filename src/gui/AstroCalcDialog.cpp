@@ -423,6 +423,14 @@ void AstroCalcDialog::createDialogContent()
 	connect(ui->object2ComboBox,        qOverload<int>(&QComboBox::currentIndexChanged), this, &AstroCalcDialog::savePhenomenaCelestialGroup);
 	connect(ui->selectObjectButton,     &QPushButton::clicked, this, &AstroCalcDialog::selectStoredObject);
 	connect(objectMgr, &StelObjectMgr::selectedObjectChanged, this, &AstroCalcDialog::populateSelectedObject);
+	connect(&StelApp::getInstance().getSkyCultureMgr(), &StelSkyCultureMgr::currentSkyCultureChanged, this, [this]()
+	{
+		if (StelObjectMgr::isSkyCultureFigure(latestSelectedObject))
+		{
+			latestSelectedObject.clear();
+			ui->selectObjectButton->setText(QString());
+		}
+	});
 
 	plotAltVsTimeSun = conf->value("astrocalc/altvstime_sun", false).toBool();
 	plotAltVsTimeMoon = conf->value("astrocalc/altvstime_moon", false).toBool();
