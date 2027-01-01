@@ -314,13 +314,13 @@ void ConstellationMgr::selectConstellation(const QString &englishName)
 		setFlagIsolateSelected(true); // Enable isolated selection
 
 	bool found = false;
-	QList<Constellation *>cList;
-	for (auto& constellation : constellations)
+	for (const auto& constellation : std::as_const(constellations))
 	{
-		if (constellation->getEnglishName().toLower()==englishName.toLower())
+		if (constellation->getEnglishName().compare(englishName, Qt::CaseInsensitive) == 0)
 		{
-			cList.append(constellation);
-			setSelectedConst(cList);
+			setSelectedConst({constellation});
+			if (getFlagConstellationPick())
+				return; // Pick mode shows only the first match.
 			found = true;
 		}
 	}
@@ -343,13 +343,12 @@ void ConstellationMgr::deselectConstellation(const QString &englishName)
 		setFlagIsolateSelected(true); // Enable isolated selection
 
 	bool found = false;
-	for (auto& constellation : constellations)
+	for (const auto& constellation : std::as_const(constellations))
 	{
-		if (constellation->getEnglishName().toLower()==englishName.toLower())
+		if (constellation->getEnglishName().compare(englishName, Qt::CaseInsensitive) == 0)
 		{
 			unsetSelectedConst(constellation);
 			found = true;
-			break;
 		}
 	}
 
@@ -1416,17 +1415,7 @@ void ConstellationMgr::unsetSelectedConst(Constellation * c)
 {
 	if (c != nullptr)
 	{
-		for (auto iter = selected.begin(); iter != selected.end();)
-		{
-			if( (*iter)->getEnglishName() == c->getEnglishName() )
-			{
-				iter = selected.erase(iter);
-			}
-			else
-			{
-				++iter;
-			}
-		}
+		selected.removeAll(c);
 
 		// If no longer any selection, restore all flags on all constellations
 		if (selected.empty())
