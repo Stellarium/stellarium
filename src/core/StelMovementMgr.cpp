@@ -1206,6 +1206,7 @@ void StelMovementMgr::updateVisionVector(double deltaTime)
 		{
 			//qDebug() << "AutoMove finished. Setting Up vector (in mount frame) to " << upVectorMountFrame.v[0] << "/" << upVectorMountFrame.v[1] << "/" << upVectorMountFrame.v[2];
 			flagAutoMove=false;
+			move.targetObject.clear();
 			move.coef=1.f;
 
 			//qDebug() << "Mount/Pole difference =" << fabs((fabs(viewDirectionMountFrame.v[2]) - 1.));
@@ -1298,7 +1299,7 @@ void StelMovementMgr::updateVisionVector(double deltaTime)
 				default:
 					qWarning() << "StelMovementMgr: unexpected mountMode" << mountMode;
 					Q_ASSERT(0);
-					v = move.targetObject->getAltAzPosAuto(core); // still do something useful in release build
+					v = objectMgr->getSelectedObject()[0]->getAltAzPosAuto(core); // still do something useful in release build
 			}
 
 			double lat, lon; // general: longitudinal, latitudinal
