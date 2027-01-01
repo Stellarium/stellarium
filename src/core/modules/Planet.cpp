@@ -3829,7 +3829,7 @@ double Planet::getSpheroidAngularRadius(const StelCore* core) const
 }
 
 //the Planet and all the related infos : name, circle etc..
-void Planet::draw(StelCore* core, float maxMagLabels, const QFont& planetNameFont, const double eclipseFactor)
+void Planet::draw(StelCore* core, float maxMagLabels, const QFont& planetNameFont, const double eclipseFactor, const bool currentLocationIsEarth)
 {
 	if (hidden)
 		return;
@@ -3848,7 +3848,7 @@ void Planet::draw(StelCore* core, float maxMagLabels, const QFont& planetNameFon
 
 	static SolarSystem* ssm = GETSTELMODULE(SolarSystem);
 	const bool isSun  = this==ssm->getSun();
-	const bool currentLocationIsEarth = core->getCurrentLocation().planetName == L1S("Earth");
+	//const bool currentLocationIsEarth = core->getCurrentLocation().planetName == L1S("Earth");
 	if (isSun && currentLocationIsEarth)
 	{
 		static LandscapeMgr* lmgr = GETSTELMODULE(LandscapeMgr);
@@ -3887,7 +3887,7 @@ void Planet::draw(StelCore* core, float maxMagLabels, const QFont& planetNameFon
 	// AW: Added a special case for educational purpose to drawing orbits for the Solar System Observer
 	// Details: https://sourceforge.net/p/stellarium/discussion/278769/thread/4828ebe4/
 	const bool cutDimObjects=((vMagnitude-5.0f) > core->getSkyDrawer()->getLimitMagnitude()) && pType>=Planet::isAsteroid;
-	if ((ss->getMarkerValue()==0.) && cutDimObjects && !core->getCurrentLocation().planetName.contains("Observer", Qt::CaseInsensitive))
+	if ((ss->getMarkerValue()==0.) && cutDimObjects && !core->getCurrentLocation().planetName.contains("Observer", Qt::CaseSensitive)) // faster!
 	{
 		return;
 	}

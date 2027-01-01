@@ -676,6 +676,7 @@ void LandscapeMgr::draw(StelCore* core)
 	if (core->getCurrentPlanet()->getPlanetType()==Planet::isObserver)
 		return;
 
+	const bool currentLocationIsEarth = core->getCurrentLocation().planetName == L1S("Earth");
 	StelSkyDrawer* drawer=core->getSkyDrawer();
 	QFont font=QGuiApplication::font();
 
@@ -691,7 +692,7 @@ void LandscapeMgr::draw(StelCore* core)
 		static SolarSystem* ssys = GETSTELMODULE(SolarSystem);
 		PlanetP sun=ssys->getSun();
 		font.setPixelSize(StelApp::getInstance().getScreenFontSize());
-		sun->draw(core, 0, font, 1.0);
+		sun->draw(core, 0, font, 1.0, currentLocationIsEarth);
 	}
 
 	// Draw the landscape

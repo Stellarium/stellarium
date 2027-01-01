@@ -529,9 +529,10 @@ void Comet::update(int deltaTime)
 
 
 // Draw the Comet and all the related infos: name, circle etc... GZ: Taken from Planet.cpp 2013-11-05 and extended
-void Comet::draw(StelCore* core, float maxMagLabels, const QFont& planetNameFont, const double eclipseFactor)
+void Comet::draw(StelCore* core, float maxMagLabels, const QFont& planetNameFont, const double eclipseFactor, const bool currentLocationIsEarth)
 {
 	Q_UNUSED(eclipseFactor)
+	Q_UNUSED(currentLocationIsEarth)
 	if (hidden)
 		return;
 

@@ -345,9 +345,10 @@ public:
 	//! Translate planet name using the passed translator
 	virtual void translateName(const StelTranslator &trans);
 
-	// Draw the Planet
-	// @param eclipseFactor should be precomputed via SolarSystem::getSolarEclipseFactor().
-	virtual void draw(StelCore* core, float maxMagLabels, const QFont& planetNameFont, const double eclipseFactor);
+	//! Draw the Planet
+	//! @param eclipseFactor should be precomputed via SolarSystem::getSolarEclipseFactor().
+	//! @param currentLocationIsEarth call with true if current observer is on Earth
+	virtual void draw(StelCore* core, float maxMagLabels, const QFont& planetNameFont, const double eclipseFactor, const bool currentLocationIsEarth);
 
 	///////////////////////////////////////////////////////////////////////////
 	// Methods specific to Planet
