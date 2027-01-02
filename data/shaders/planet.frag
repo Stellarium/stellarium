@@ -61,10 +61,10 @@ VARYING highp vec4 shadowCoord;
 //light direction in model space, pre-normalized
 uniform highp vec3 lightDirection;
 #if defined(IS_OBJ) || defined(IS_MOON)
-    #define OREN_NAYAR 1
-    //x = A, y = B, z = scaling factor (rho/pi * E0), w roughness
-    uniform mediump vec4 orenNayarParameters;
+    #define OREN_NAYAR 1 // always use Oren-Nayar. Other objects decide at runtime.
 #endif
+//x = A, y = B, z = scaling factor (rho/pi * E0), w roughness
+uniform mediump vec4 orenNayarParameters;
 #ifdef IS_MOON
     uniform sampler2D earthShadow;
     uniform mediump float eclipsePush;
@@ -131,7 +131,6 @@ lowp float sampleShadowMap(in highp sampler2D sTex, in highp vec4 coord, in high
 }
 #endif
 
-#ifdef OREN_NAYAR
 // Calculates the Oren-Nayar reflectance (https://en.wikipedia.org/wiki/Oren%E2%80%93Nayar_reflectance_model)
 // the scale parameter is actually rho/pi * E_0 here
 // A and B are precalculated on the CPU side
@@ -142,6 +141,9 @@ mediump float orenNayar(in mediump vec3 normal, in highp vec3 lightDir, in highp
     if(cosAngleLightNormal < 0.) return 0.;
     if(cosAngleEyeNormal < 0.)
         cosAngleEyeNormal = 0.;
+    // Rounding may give values slightly above 1, where acos() is undefined.
+    cosAngleLightNormal = min(cosAngleLightNormal, 1.);
+    cosAngleEyeNormal = min(cosAngleEyeNormal, 1.);
     //acos can be quite expensive, can we avoid it?
     mediump float angleLightNormal = acos(cosAngleLightNormal); //theta_i
     mediump float angleEyeNormal = acos(cosAngleEyeNormal); //theta_r
@@ -161,7 +163,6 @@ mediump float orenNayar(in mediump vec3 normal, in highp vec3 lightDir, in highp
     ON += ONir;
     return ON * cosAngleLightNormal * scale;
 }
-#endif
 
 // calculate pseudo-outgassing effect, inspired by MeshLab's "electronic microscope" shader
 lowp float outgasFactor(in mediump vec3 normal, in highp vec3 lightDir, in mediump float falloff)
@@ -389,6 +390,14 @@ void main()
     // Use an Oren-Nayar model for rough surfaces
     // Ref: http://content.gpwiki.org/index.php/D3DBook:(Lighting)_Oren-Nayar
     lum = orenNayar(normal, lightDirection, eyeDirection, orenNayarParameters.x, orenNayarParameters.y, orenNayarParameters.z, orenNayarParameters.w);
+#else
+    // Spheres with a solid surface: same model. Cloudy planets (w==0) and rings keep the value computed above.
+    bool useOrenNayar = orenNayarParameters.w > 0.;
+# ifdef RINGS_SUPPORT
+    useOrenNayar = useOrenNayar && !isRing;
+# endif
+    if(useOrenNayar)
+        lum = orenNayar(normal, lightDirection, eyeDirection, orenNayarParameters.x, orenNayarParameters.y, orenNayarParameters.z, orenNayarParameters.w);
 #endif
 #ifdef IS_MOON
     lum *= horizonShadowCoefficient;
@@ -413,9 +422,9 @@ void main()
     lum*=shadow;
 #endif
 
-    if(hasAtmosphere)
+    if(hasAtmosphere && orenNayarParameters.w <= 0.) // not for Mars, which shows its surface
     {
-        // Planets with atmosphere don't have such a sharp terminator as we get with
+        // Planets with dense atmosphere don't have such a sharp terminator as we get with
         // Oren-Nayar model. The following is a hack to make the terminator smoother.
         // TODO: replace it with the correct BRDF (possibly different for different planets).
         lum *= lum;
