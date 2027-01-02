@@ -434,7 +434,8 @@ struct Star
 
       sky_orbit_vel = p * sky_orbit_vel[0] + q * sky_orbit_vel[1] + r * sky_orbit_vel[2];  // arcsecond/year
 
-      StelUtils::spheToRect(bary_ra + sky_orbit[0], 
+      // sky_orbit[0] is an offset along the parallel of declination, i.e. dRA*cos(dec)
+      StelUtils::spheToRect(bary_ra + sky_orbit[0] / cos(bary_dec),
                             bary_dec + sky_orbit[1], 
                             bary_distance + sky_orbit[2], 
                             sky_orbit);  // barycenter position in equatorial cartesian coordinate

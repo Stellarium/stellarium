@@ -6403,24 +6403,33 @@ Vec4d Planet::getClosestRTSTime(const StelCore *core, const double altitude) con
 		//const double currentJDE=core->getJDE();
 
 		// 2. compute observer planet's and target planet's ecliptical positions for JDE+/-1. (Ignore velocities)
-		Vec3d obs1(0.), obs3(0.), body1, body3, dummy;
-		if (! ((pType==isMoon) && (obsPlanet==parent)))
-		{
-			obsPlanet->computePosition(currentJDE-1., obs1, dummy);
-			obsPlanet->computePosition(currentJDE+1., obs3, dummy);
-		}
 		// For light time correction, we use getDistance() on the target planet and assume there is not much change from yesterday to tomorrow.
 		const double distanceCorrection=getDistance() * (AU / (SPEED_OF_LIGHT * 86400.));
-		// Limitation for efficiency: If this is a planet moon from another planet, we compute RTS for the parent planet instead!
-		if ((pType==isMoon) && (obsPlanet!=parent))
-		{
-			parent->computePosition(currentJDE-distanceCorrection-1., body1, dummy);
-			parent->computePosition(currentJDE-distanceCorrection+1., body3, dummy);
-		}
-		else
+		Vec3d obs1(0.), obs3(0.), body1, body3, dummy;
+		if ((pType==isMoon) && (obsPlanet==parent))
 		{
 			computePosition(currentJDE-distanceCorrection-1., body1, dummy);
 			computePosition(currentJDE-distanceCorrection+1., body3, dummy);
+		}
+		else
+		{
+			// Planet::computePosition() is relative to the parent body; sum up to the Sun for moons.
+			auto heliocentricPos = [](const Planet* body, const double JDE)
+			{
+				Vec3d sum(0.), pos, d;
+				for (; body && body->parent; body = body->parent.data())
+				{
+					body->computePosition(JDE, pos, d);
+					sum += pos;
+				}
+				return sum;
+			};
+			obs1=heliocentricPos(obsPlanet.data(), currentJDE-1.);
+			obs3=heliocentricPos(obsPlanet.data(), currentJDE+1.);
+			// Limitation for efficiency: If this is a planet moon from another planet, we compute RTS for the parent planet instead!
+			const Planet* target = (pType==isMoon) ? parent.data() : this;
+			body1=heliocentricPos(target, currentJDE-distanceCorrection-1.);
+			body3=heliocentricPos(target, currentJDE-distanceCorrection+1.);
 		}
 
 		// And convert to equatorial coordinates of date. We can also use this day's current aberration, given the other uncertainties/omissions.
@@ -6509,7 +6518,7 @@ Vec4d Planet::getClosestRTSTime(const StelCore *core, const double altitude) con
 			// RISE
 			int iterations=0; // add this to limit the loops, just in case.
 			double Delta_mr=1.;
-			while (Delta_mr > 1./8640.) // Do that until accurate to 10 seconds
+			while (qAbs(Delta_mr) > 1./8640.) // Do that until accurate to 10 seconds
 			{
 				const double theta_mr=obsPlanet->getSiderealTime(currentJD+mr, currentJDE+mr) * (M_PI/180.) + L;  // [radians]; // radians
 				const double ra_mr=StelUtils::interpolate3(mr, ra1, ra2, ra3);
@@ -6521,7 +6530,7 @@ Vec4d Planet::getClosestRTSTime(const StelCore *core, const double altitude) con
 				double ar=asin(sin(phi)*sin(de_mr)+cos(phi)*cos(de_mr)*cos(hr)); // altitude at this hour angle
 
 				Delta_mr= (ar-ho)/(cos(de_mr)*cos(phi)*sin(hr)) / (M_PI*2.);
-				Delta_mr=StelUtils::fmodpos(Delta_mr+0.5, 1.0)-0.5; // ensure this is a small correction
+				Delta_mr=(StelUtils::fmodpos(Delta_mr+0.5, 1.0)-0.5)*rotRate; // ensure this is a small correction, and convert from rotations to days
 				mr+=Delta_mr;
 
 				//omgr->addToExtraInfoString(StelObject::DebugAid, QString("alt<sub>r</sub>': %1 = %2<br/>").arg(QString::number(ar, 'f', 6)).arg(StelUtils::radToDmsStr(ar)));
@@ -6534,7 +6543,7 @@ Vec4d Planet::getClosestRTSTime(const StelCore *core, const double altitude) con
 			// SET
 			iterations=0; // add this to limit the loops, just in case.
 			double Delta_ms=1.;
-			while (Delta_ms > 1./8640.) // Do that until accurate to 10 seconds
+			while (qAbs(Delta_ms) > 1./8640.) // Do that until accurate to 10 seconds
 			{
 				const double theta_ms=obsPlanet->getSiderealTime(currentJD+ms, currentJDE+ms) * (M_PI/180.) + L;  // [radians]; // radians
 				const double ra_ms=StelUtils::interpolate3(ms, ra1, ra2, ra3);
@@ -6546,7 +6555,7 @@ Vec4d Planet::getClosestRTSTime(const StelCore *core, const double altitude) con
 				double as=asin(sin(phi)*sin(de_ms)+cos(phi)*cos(de_ms)*cos(hs)); // altitude at this hour angle
 
 				Delta_ms= (as-ho)/(cos(de_ms)*cos(phi)*sin(hs)) / (M_PI*2.);
-				Delta_ms=StelUtils::fmodpos(Delta_ms+0.5, 1.0)-0.5; // ensure this is a small correction
+				Delta_ms=(StelUtils::fmodpos(Delta_ms+0.5, 1.0)-0.5)*rotRate; // ensure this is a small correction, and convert from rotations to days
 				ms+=Delta_ms;
 
 				//omgr->addToExtraInfoString(StelObject::DebugAid, QString("alt<sub>s</sub>': %1 = %2<br/>").arg(QString::number(as, 'f', 6)).arg(StelUtils::radToDmsStr(as)));
