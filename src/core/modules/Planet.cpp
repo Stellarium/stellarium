@@ -3149,7 +3149,7 @@ QPair<Vec4d, Vec3d> Planet::getSubSolarObserverPoints(const StelCore *core, bool
 	// When observing from the same planet, the result delivers NaN. This causes red Saturn rings. (#4619)
 	// Tentative solution: Use data for Earth observer.
 	Vec3d r_e;
-	if (core->getCurrentPlanet()->getEnglishName() == getEnglishName())
+	if (core->getCurrentPlanet() == this)
 		r_e= PrecNut*StelCore::matVsop87ToJ2000*GETSTELMODULE(SolarSystem)->getEarth()->getHeliocentricEclipticPos();
 	else
 		r_e= PrecNut*StelCore::matVsop87ToJ2000*core->getCurrentPlanet()->getHeliocentricEclipticPos();
@@ -3342,6 +3342,7 @@ float Planet::getVMagnitude(const StelCore* core, double eclipseFactor) const
 	const double dr = std::sqrt(observerPlanetRq*planetRq);
 	const double cos_chi = (observerPlanetRq + planetRq - observerRq)/(2.0*dr);
 	const double phaseAngle = std::acos(cos_chi);
+	const bool observedFromEarth=core->getCurrentLocation().planetName==L1S("Earth");
 
 	double shadowFactor = 1.;
 	// Check if the satellite is inside the inner shadow of the parent planet:
@@ -3411,7 +3412,7 @@ float Planet::getVMagnitude(const StelCore* core, double eclipseFactor) const
 	}
 
 	// Lunar Magnitude from Earth: This is a combination of Russell 1916 (!) with its albedo dysbalance, Krisciunas-Schaefer (1991) for the opposition surge, and Agrawal (2016) for the contribution of earthshine.
-	if (core->getCurrentLocation().planetName==L1S("Earth") && englishName==L1S("Moon"))
+	if (observedFromEarth && englishName==L1S("Moon"))
 	{
 		const auto observerHelioVelocity = core->getObserverHeliocentricEclipticVelocity();
 		const double signedPhaseAngle = isWaning(observerHelioPos, observerHelioVelocity) ? phaseAngle : -phaseAngle;
@@ -3448,7 +3449,7 @@ float Planet::getVMagnitude(const StelCore* core, double eclipseFactor) const
 	}
 
 	// Use empirical formulae for main planets when seen from earth. MallamaHilton_2018 also work from other locations.
-	if (Planet::getApparentMagnitudeAlgorithm()==MallamaHilton_2018 || core->getCurrentLocation().planetName==L1S("Earth"))
+	if (Planet::getApparentMagnitudeAlgorithm()==MallamaHilton_2018 || observedFromEarth)
 	{
 		const double phaseDeg=phaseAngle*M_180_PI;
 		const double d = 5. * log10(dr);
@@ -3551,7 +3552,7 @@ float Planet::getVMagnitude(const StelCore* core, double eclipseFactor) const
 				// TODO: Need experimental data to fitting to real world or the scientific paper with description of model.
 				// GZ 2017-09: Phase coefficients for I and III corrected, based on original publication (Stebbins&Jacobsen 1928) now.
 				// AW 2020-02: Let's use linear model in the first approximation for smooth reduce the brightness of Jovian moons for get more realistic look
-				if (core->getCurrentLocation().planetName==L1S("Earth")) // phase angle corrections only work for the small phase angles visible on earth.
+				if (observedFromEarth) // phase angle corrections only work for the small phase angles visible on earth.
 				{
 					if (englishName==L1S("Io"))
 					{
@@ -3870,7 +3871,7 @@ void Planet::draw(StelCore* core, float maxMagLabels, const QFont& planetNameFon
 	// AW: Added a special case for educational purpose to drawing orbits for the Solar System Observer
 	// Details: https://sourceforge.net/p/stellarium/discussion/278769/thread/4828ebe4/
 	const bool cutDimObjects=((vMagnitude-5.0f) > core->getSkyDrawer()->getLimitMagnitude()) && pType>=Planet::isAsteroid;
-	if ((ss->getMarkerValue()==0.) && cutDimObjects && !core->getCurrentLocation().planetName.contains("Observer", Qt::CaseInsensitive))
+	if ((ss->getMarkerValue()==0.) && cutDimObjects && !core->getCurrentLocation().planetName.contains(L1S("Observer"), Qt::CaseSensitive)) // Sensitive is much faster!
 	{
 		return;
 	}
