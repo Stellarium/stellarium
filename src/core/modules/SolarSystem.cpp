@@ -1570,7 +1570,6 @@ void SolarSystem::computePositions(StelCore *core, double dateJDE, PlanetP obser
 
 	if (flagLightTravelTime) // switching off light time correction implies no aberration for the planets.
 	{
-		const StelObserver *obs=core->getCurrentObserver();
 		const bool observerPlanetIsEarth = observerPlanet==getEarth();
 		//static StelObjectMgr* omgr=GETSTELMODULE(StelObjectMgr);
 		//omgr->removeExtraInfoStrings(StelObject::DebugAid);
@@ -1584,12 +1583,11 @@ void SolarSystem::computePositions(StelCore *core, double dateJDE, PlanetP obser
 		{
 			// Position of this planet will be used in the subsequent computations
 			observerPlanet->computePosition(obs, dateJDE, Vec3d(0.));
-			const bool observerIsEarth = observerPlanet->englishName==L1S("Earth");
 			const Vec3d obsPosJDE=observerPlanet->getHeliocentricEclipticPos();
 			const Vec3d aberrationPushSpeed=observerPlanet->getHeliocentricEclipticVelocity() * core->getAberrationFactor();
 			const double dateJD = dateJDE - (core->computeDeltaT(dateJDE))/86400.0;
 
-			const auto processPlanet = [this,dateJD,dateJDE,observerIsEarth,withAberration,observerPlanet,
+			const auto processPlanet = [this,dateJD,dateJDE,observerPlanetIsEarth,withAberration,observerPlanet,
 						   obsPosJDE,aberrationPushSpeed,obs](const PlanetP& p, const Vec3d& observerPosFinal)
 			{
 				// 1. First approximation.
@@ -1602,7 +1600,7 @@ void SolarSystem::computePositions(StelCore *core, double dateJDE, PlanetP obser
 				// used ephemerides already provide aberration-corrected positions for the Moon?
 				Vec3d planetPos = p->getHeliocentricEclipticPos();
 				double lightTimeDays = (planetPos-obsPosJDE).norm() * (AU / (SPEED_OF_LIGHT * 86400.));
-				const bool needToApplyAberration = withAberration && (!observerIsEarth || p != getMoon());
+				const bool needToApplyAberration = withAberration && (!observerPlanetIsEarth || p != getMoon());
 				Vec3d aberrationPush(0.);
 				if(needToApplyAberration)
 					aberrationPush=lightTimeDays*aberrationPushSpeed;
@@ -1899,7 +1897,7 @@ void SolarSystem::computePositions(StelCore *core, double dateJDE, PlanetP obser
 				const auto planetPos = p->getHeliocentricEclipticPos();
 				const double lightTimeDays = (planetPos-obsPosJDE).norm() * (AU / (SPEED_OF_LIGHT * 86400.));
 				Vec3d aberrationPush(0.);
-				if (withAberration && (observerPlanet->englishName!=L1S("Earth") || p->englishName!=L1S("Moon")))
+				if (withAberration && (observerPlanetIsEarth || p != getMoon()))
 					aberrationPush=lightTimeDays*aberrationPushSpeed;
 				// The next call may already do nothing if the time difference to the previous round is not large enough.
 				p->computePosition(obs, dateJDE-lightTimeDays, aberrationPush);
