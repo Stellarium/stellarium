@@ -606,7 +606,7 @@ void LocationDialog::setLocationFromList(const QModelIndex& index)
 	// This calls indirectly updateFromProgram()
 }
 
-void LocationDialog::setLocationFromMap(double longitude, double latitude, const QColor &color)
+void LocationDialog::setLocationFromMap(double longitude, double latitude)
 {
 	StelCore *core = StelApp::getInstance().getCore();
 	if (core->getUseCustomTimeZone())
@@ -618,7 +618,20 @@ void LocationDialog::setLocationFromMap(double longitude, double latitude, const
 	loc.name= QString("%1, %2").arg(loc.getLatitude()).arg(loc.getLongitude()); // Force a preliminary name
 	setFieldsFromLocation(loc);
 	if (loc.planetName=="Earth")
-		core->moveObserverTo(loc, 0., 1., GETSTELMODULE(LandscapeMgr)->getFlagLandscapeAutoSelection() ? QString("ZeroColor(%1)").arg(Vec3f(color).toStr()) : QString());
+	{
+		// The color of the clicked point is only needed for an automatic landscape.
+		QString landscapeAutoName;
+		if (GETSTELMODULE(LandscapeMgr)->getFlagLandscapeAutoSelection())
+		{
+			// Use the original image, independent of the widget's zoom and display scale.
+			const QImage map = ui->mapWidget->mapImage();
+			const QColor color = map.isNull()
+				? StelApp::getInstance().getLocationMgr().getColorForCoordinates(longitude, latitude, loc.planetName)
+				: map.pixelColor(StelLocationMgr::mapPixelForCoordinates(longitude, latitude, map.size()));
+			landscapeAutoName=QString("ZeroColor(%1)").arg(Vec3f(color).toStr());
+		}
+		core->moveObserverTo(loc, 0., 1., landscapeAutoName);
+	}
 	else
 		core->moveObserverTo(loc, 0., 1., loc.planetName); // Loads a default landscape for the planet.
 

@@ -38,6 +38,7 @@ private slots:
 	void testRadToDMSPStr();
 	void testDDToDMS();
 	void testDDToDMSStr();
+	void testMapPixelForCoordinates();
 	void testDDToLatitudeStr();
 	void testDDToLongitudeStr();
 	void testRadToDD();

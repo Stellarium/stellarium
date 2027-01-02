@@ -25,6 +25,7 @@
 #include <QVariantList>
 #include <QMap>
 
+#include "StelLocationMgr.hpp"
 #include "StelUtils.hpp"
 
 #define ERROR_LIMIT 1e-6
@@ -618,6 +619,18 @@ void TestConversions::testDDToDMSStr()
 		QVERIFY2(DMS==expDMS, qPrintable(QString("%1 degrees = %2 (expected %3)")
 						 .arg(QString::number(angle, 'f', 5), DMS, expDMS)));
 	}
+}
+
+void TestConversions::testMapPixelForCoordinates()
+{
+	const QSize size(360, 180);
+	// The pixel before the position in both directions, kept inside the map at the edges.
+	QCOMPARE(StelLocationMgr::mapPixelForCoordinates(0., 0., size), QPoint(179, 89));
+	QCOMPARE(StelLocationMgr::mapPixelForCoordinates(2.35, 48.85, size), QPoint(181, 40));
+	QCOMPARE(StelLocationMgr::mapPixelForCoordinates(180., -90., size), QPoint(359, 179));
+	QCOMPARE(StelLocationMgr::mapPixelForCoordinates(-180., 90., size), QPoint(0, 0));
+	QCOMPARE(StelLocationMgr::mapPixelForCoordinates(-179.9, 89.9, size), QPoint(0, 0));
+	QCOMPARE(StelLocationMgr::mapPixelForCoordinates(0., 0., QSize(1, 1)), QPoint(0, 0));
 }
 
 void TestConversions::testDDToLatitudeStr()

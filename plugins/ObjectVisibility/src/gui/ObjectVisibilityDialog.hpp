@@ -68,8 +68,7 @@ private slots:
 	void onLiveTwilightSetLocationByClickToggled(bool on);
 
 	//! The user clicked the map while in click-to-set mode.
-	void onLocationPicked(double longitude, double latitude,
-	                      const QColor &color);
+	void onLocationPicked(double longitude, double latitude);
 
 	//! Spinbox value changed.
 	void onGoodVisibilityLimitChanged(int degrees);

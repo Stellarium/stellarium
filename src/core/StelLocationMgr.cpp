@@ -32,6 +32,7 @@
 #include <QDebug>
 #include <QFile>
 #include <QDir>
+#include <QImageReader>
 #include <QNetworkInterface>
 #include <QNetworkAccessManager>
 #include <QNetworkRequest>
@@ -491,11 +492,6 @@ StelLocationMgr::StelLocationMgr()
 #endif
 	// Init to Paris France because it's the center of the world.
 	lastResortLocation = locationForString(conf->value("init_location/last_location", "Paris, Western Europe").toString());
-
-	planetName="Earth";
-	planetSurfaceMap=QImage(":/graphicGui/miscWorldMap.jpg");
-	connect(StelApp::getInstance().getCore(), &StelCore::locationChanged, this, &StelLocationMgr::changePlanetMapForLocation);
-
 }
 
 StelLocationMgr::~StelLocationMgr()
@@ -1069,7 +1065,7 @@ void StelLocationMgr::positionUpdatedFromOS(const QGeoPositionInfo &info)
 	QString landscapeAutoName;
 	if (lMgr && lMgr->getFlagLandscapeAutoSelection())
 	{
-		QColor color=getColorForCoordinates(loc.getLongitude(), loc.getLatitude());
+		QColor color=getColorForCoordinates(loc.getLongitude(), loc.getLatitude(), loc.planetName);
 		landscapeAutoName=QString("ZeroColor(%1)").arg(Vec3f(color).toStr());
 	}
 	core->moveObserverTo(loc, 0.0, 0.0, landscapeAutoName);
@@ -1198,7 +1194,7 @@ void StelLocationMgr::changeLocationFromGPSQuery(const StelLocation &locin)
 	QString landscapeAutoName;
 	if (lMgr->getFlagLandscapeAutoSelection())
 	{
-		QColor color=getColorForCoordinates(longitude, latitude);
+		QColor color=getColorForCoordinates(longitude, latitude, loc.planetName);
 		landscapeAutoName=QString("ZeroColor(%1)").arg(Vec3f(color).toStr());
 	}
 	core->moveObserverTo(loc, 0.0, 0.0, landscapeAutoName);
@@ -1323,7 +1319,7 @@ void StelLocationMgr::changeLocationFromNetworkLookup()
 			QString landscapeAutoName;
 			if (lMgr && lMgr->getFlagLandscapeAutoSelection())
 			{
-				QColor color=getColorForCoordinates(loc.getLongitude(), loc.getLatitude());
+				QColor color=getColorForCoordinates(loc.getLongitude(), loc.getLatitude(), loc.planetName);
 				landscapeAutoName=QString("ZeroColor(%1)").arg(Vec3f(color).toStr());
 			}
 			core->moveObserverTo(loc, 0.0, 0.0, landscapeAutoName);
@@ -1731,41 +1727,49 @@ QStringList StelLocationMgr::getAllTimezoneNames() const
 	return ret;
 }
 
-// To be connected from StelCore::locationChanged(loc)
-void StelLocationMgr::changePlanetMapForLocation(StelLocation loc)
+QPoint StelLocationMgr::mapPixelForCoordinates(double longitude, double latitude, const QSize& mapSize)
 {
-	if (loc.planetName==planetName)
-		return;
-	
-	if(loc.planetName.contains("spaceship", Qt::CaseInsensitive) || loc.planetName.contains("->"))
-		return;
-
-	planetName=loc.planetName;
-	if (planetName=="Earth")
-		planetSurfaceMap=QImage(":/graphicGui/miscWorldMap.jpg");
-	else
-	{
-		SolarSystem *ssm=GETSTELMODULE(SolarSystem);
-		PlanetP p=ssm->searchByEnglishName(loc.planetName);
-		QString mapName="textures/" + (p ? p->getTextMapName() : planetName) + ".png";
-
-		if (!planetSurfaceMap.load(StelFileMgr::findFile(mapName, StelFileMgr::File)))
-		{
-			// texture not found. Use a gray pixel.
-			planetSurfaceMap=QImage(16,16,QImage::Format_RGB32);
-			planetSurfaceMap.fill(QColor(64, 64, 64));
-		}
-	}
+	// The pixel before the position in both directions, kept inside the map.
+	const int x = static_cast<int>((longitude + 180.) / 360. * mapSize.width());
+	const int y = static_cast<int>((90. - latitude) / 180. * mapSize.height());
+	return QPoint(qBound(0, x-1, mapSize.width()-1), qBound(0, y-1, mapSize.height()-1));
 }
 
-QColor StelLocationMgr::getColorForCoordinates(const double lng, const double lat) const
+QColor StelLocationMgr::getColorForCoordinates(const double lng, const double lat, const QString& planet) const
 {
-	QPoint imgPoint( (lng+180.)/ 360. * planetSurfaceMap.width(),
-			 (90.-lat) / 180. * planetSurfaceMap.height());
+	static const QColor gray(64, 64, 64); // when there is no texture
 
-	// Sample the map pixel color. Use a small box to avoid 1-pixel surprises.
-	QImage sampledPix=planetSurfaceMap.copy(QRect(imgPoint-QPoint(1,1), QSize(2,2))).scaled(1,1);
-	return sampledPix.pixelColor(0,0);
+	QString mapPath(":/graphicGui/miscWorldMap.jpg");
+	if (planet!="Earth")
+	{
+		// The texture name already has its extension.
+		const PlanetP p=GETSTELMODULE(SolarSystem)->searchByEnglishName(planet);
+		mapPath=StelFileMgr::findFile("textures/" + (p ? p->getTextMapName() : planet + ".png"), StelFileMgr::File);
+		if (mapPath.isEmpty())
+			return gray;
+	}
+
+	QImageReader reader(mapPath);
+	const QSize mapSize=reader.size();
+	if (mapSize.isEmpty())
+		return gray;
+
+	const QPoint pixel=mapPixelForCoordinates(lng, lat, mapSize);
+
+	// GPS fixes can alternate between neighboring pixels. Read their colors together
+	// so that crossing a pixel boundary doesn't keep decoding the same JPEG rows.
+	if (mapPath!=sampledMapPath || !sampledPixels.valid(pixel - sampleOrigin))
+	{
+		const QRect area = QRect(pixel - QPoint(1, 1), QSize(3, 3)).intersected(QRect(QPoint(), mapSize));
+		reader.setClipRect(area);
+		const QImage pixels = reader.read();
+		if (pixels.size()!=area.size())
+			return gray;
+		sampledPixels=pixels;
+		sampledMapPath=mapPath;
+		sampleOrigin=area.topLeft();
+	}
+	return sampledPixels.pixelColor(pixel - sampleOrigin);
 }
 
 //! Return a valid location when no valid one was found.

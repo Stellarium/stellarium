@@ -4361,7 +4361,7 @@ void AstroCalcDialog::selectCurrentSolarEclipseContact(const QModelIndex& modelI
 	StelLocation contactLoc(greatest ? q_("Greatest eclipse’s point") : q_("Eclipse’s contact point"), "", "", lon, lat, 10, 0, "LMST", 1, 'X');
 	// Find landscape color at the spot
 	StelLocationMgr* locationMgr = &StelApp::getInstance().getLocationMgr();
-	QColor color=locationMgr->getColorForCoordinates(lon, lat);
+	QColor color=locationMgr->getColorForCoordinates(lon, lat, contactLoc.planetName);
 	core->moveObserverTo(contactLoc, 2., 2., QString("ZeroColor(%1)").arg(Vec3f(color).toStr())); // use a neutral horizon but environmental color to avoid confusion.
 	goToObject("Sun", JD);
 }
@@ -4395,7 +4395,7 @@ void AstroCalcDialog::selectCurrentSolarEclipseDate(const QModelIndex& modelInde
 	//qDebug() << "Moving to MaxLoc ...";
 	// Find landscape color at the spot
 	StelLocationMgr* locationMgr = &StelApp::getInstance().getLocationMgr();
-	QColor color=locationMgr->getColorForCoordinates(lon, lat);
+	QColor color=locationMgr->getColorForCoordinates(lon, lat, maxLoc.planetName);
 	core->moveObserverTo(maxLoc, 2., 2., QString("ZeroColor(%1)").arg(Vec3f(color).toStr())); // use a neutral horizon but environmental color to avoid confusion.
 	goToObject("Sun", JD);
 	//qDebug() << "Moving to MaxLoc ... done";

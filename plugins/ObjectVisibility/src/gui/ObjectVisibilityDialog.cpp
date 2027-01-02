@@ -430,10 +430,8 @@ void ObjectVisibilityDialog::onLiveTwilightSetLocationByClickToggled(bool on)
 }
 
 void ObjectVisibilityDialog::onLocationPicked(double longitude,
-                                              double latitude,
-                                              const QColor &color)
+                                              double latitude)
 {
-	Q_UNUSED(color);
 	// Note: we deliberately do NOT exit click-to-set mode here.
 	// The user explicitly enabled the checkbox so they can pick as
 	// many locations as they like; they uncheck when they're done.
