@@ -164,8 +164,15 @@ MAT_VSOP87_TO_J2000 = _mat_transpose(MAT_J2000_TO_VSOP87)
 
 def load_ini(ini_path):
     """Load ssystem_major.ini with case-insensitive section and key lookup."""
-    cp = configparser.ConfigParser(strict=False, interpolation=None)
-    if not cp.read(ini_path):
+    # Match src/core/StelIniParser.cpp: only '#' starts inline comments
+    # (not ';'), while full-line ';' comments in ssystem_major.ini are ignored
+    # by ConfigParser's default comment_prefixes; files are UTF-8 encoded.
+    cp = configparser.ConfigParser(
+        strict=False,
+        interpolation=None,
+        inline_comment_prefixes=("#",),
+    )
+    if not cp.read(ini_path, encoding="utf-8"):
         raise SystemExit(f"ERROR: Could not read ini file: {ini_path}")
     return cp
 
