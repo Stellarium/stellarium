@@ -3038,6 +3038,9 @@
                <property name="text">
                 <string>Test text:</string>
                </property>
+               <property name="alignment">
+                <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+               </property>
               </widget>
              </item>
              <item row="0" column="1" colspan="5">
@@ -3047,6 +3050,9 @@
               <widget class="QLabel" name="label_engine">
                <property name="text">
                 <string>Speech Engine:</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
                </property>
               </widget>
              </item>
@@ -3088,6 +3094,9 @@
                <property name="text">
                 <string>Voice:</string>
                </property>
+               <property name="alignment">
+                <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+               </property>
               </widget>
              </item>
              <item row="2" column="1" colspan="3">
@@ -3104,6 +3113,9 @@
               <widget class="QLabel" name="label_Pitch">
                <property name="text">
                 <string>Pitch:</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
                </property>
               </widget>
              </item>
@@ -3134,6 +3146,9 @@
                <property name="text">
                 <string>Rate:</string>
                </property>
+               <property name="alignment">
+                <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+               </property>
               </widget>
              </item>
              <item row="3" column="3">
@@ -3162,6 +3177,9 @@
               <widget class="QLabel" name="label_Volume">
                <property name="text">
                 <string>Volume:</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
                </property>
               </widget>
              </item>
@@ -3557,12 +3575,12 @@
   </connection>
  </connections>
  <buttongroups>
-  <buttongroup name="buttonGroupDisplayedFields">
+  <buttongroup name="buttonGroupNarrateFields">
    <property name="exclusive">
     <bool>false</bool>
    </property>
   </buttongroup>
-  <buttongroup name="buttonGroupNarrateFields">
+  <buttongroup name="buttonGroupDisplayedFields">
    <property name="exclusive">
     <bool>false</bool>
    </property>
