@@ -25,6 +25,7 @@
 #include <QString>
 #include <QVariantMap>
 #include <QNetworkReply>
+#include <functional>
 
 class QIODevice;
 class StelCore;
@@ -102,6 +103,10 @@ protected:
 	//! Set to true if an error occurred with this tile and it should not be displayed
 	bool errorOccured;
 
+	//! Update the loading state and progress, emitting loadingStateChanged() and percentLoadedChanged().
+	//! A load runs while numToBeLoaded > 0, and its progress is the percentage of the tiles in view already loaded.
+	//! @param tot the number of tiles in view.
+	//! @param numToBeLoaded how many of these tiles are not ready to be displayed yet.
 	void updatePercent(int tot, int numToBeLoaded);
 
 	//! Delete all the subtiles which were not displayed since more than lastDrawTrigger seconds
@@ -115,6 +120,16 @@ protected:
 
 	//! Load the element information from a JSON file
 	static QVariantMap loadFromJSON(QIODevice& input, bool qZcompressed=false, bool gzCompressed=false);
+
+	//! Parse downloaded JSON content in a thread, then load the element from it in jsonLoadFinished().
+	//! If the element is deleted first during an event loop, the thread finishes alone and deletes itself.
+	//! @param beforeParse if set, called by the thread before it parses (tests use it to hold the thread).
+	void startJsonLoad(const QByteArray& content, bool qZcompressed=false, bool gzCompressed=false,
+			   std::function<void()> beforeParse = std::function<void()>());
+
+	//! Download the JSON file, then parse it with startJsonLoad(). If the element is deleted during the
+	//! download, the request is aborted.
+	void startDownload(class QNetworkAccessManager& manager, const class QNetworkRequest& request);
 
 private:
 	//! Return the base URL prefixed to relative URL
@@ -130,9 +145,6 @@ private:
 
 	// Time at which deletion was first scheduled
 	double timeWhenDeletionScheduled;
-
-	// The temporary map filled in a thread
-	QVariantMap temporaryResultMap;
 
 	bool loadingState;
 	int lastPercent;

@@ -79,8 +79,15 @@ public:
 	public:
 		SkyLayerElem(StelSkyLayerP t, bool show=true);
 		~SkyLayerElem();
+		Q_DISABLE_COPY(SkyLayerElem)
+		//! Add the loading progress bar of this layer.
+		void showProgressBar(int percent);
+		//! Remove the loading progress bar of this layer, if shown.
+		void hideProgressBar();
 		StelSkyLayerP layer;
 		class StelProgressController* progressBar;
+		//! Decides when the loading progress bar is shown.
+		class StelLoadingBarDebouncer* loadingBar;
 		bool show;
 	};
 
@@ -91,7 +98,7 @@ public slots:
 	///////////////////////////////////////////////////////////////////////////
 	// Properties setters and getters
 	//! Set whether Sky Background should be displayed
-	void setFlagShow(bool b) {if (flagShow !=b) { flagShow = b; StelApp::immediateSave("astro/flag_nebula_display_no_texture", !b); emit flagShowChanged(b);}}
+	void setFlagShow(bool b);
 	//! Load an image from a file into a quad described with 4 corner coordinates.
 	//! The corners are always given in counterclockwise from top-left, also for azaltimuthal images.
 	//! This should not be called directly from scripts because it is not thread safe.
@@ -164,13 +171,10 @@ signals:
 	void collectionLoaded();
 
 private slots:
-	//! Called when loading of data started or stopped for one collection
+	//! Called when loading of data started or stopped for one collection.
+	//! Emits collectionLoaded() when it stopped.
 	//! @param b true if data loading started, false if finished
 	void loadingStateChanged(bool b);
-
-	//! Called when the percentage of loading tiles/tiles to be displayed changed for one collection
-	//! @param percentage the percentage of loaded data
-	void percentLoadedChanged(int percentage);
 
 	//! Load the textures from the default nebula collection
 	//! @param decimateBy allow texture size decimation (division) by this factor (for very weak hardware)
