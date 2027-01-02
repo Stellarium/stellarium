@@ -153,3 +153,44 @@ void TestStelSkyImageTile::centerTileSurvivesWideFisheye()
 	selected.insert(0.1, tile.get());
 	QVERIFY(StelSkyImageTile::tilesInView(selected, fisheye180) == QList<StelSkyImageTile*>({tile.get()}));
 }
+
+void TestStelSkyImageTile::aberratedTilesRemainVisible()
+{
+	const Vec3d velocity(-0.5, 0., 0.);
+	const Vec3d original(std::sin(55.*M_PI_180), 0., std::cos(55.*M_PI_180));
+	Vec3d apparent = original + velocity;
+	apparent.normalize();
+	QVERIFY(viewportCap.contains(apparent));
+
+	const std::unique_ptr<StelSkyImageTile> shifted(makeTile(original)), opposite(makeTile(-viewCenter));
+	QMultiMap<double, StelSkyImageTile*> selected;
+	selected.insert(0.1, shifted.get());
+	selected.insert(0.2, opposite.get());
+	QVERIFY(StelSkyImageTile::tilesInView(selected, viewportCap).isEmpty());
+	QVERIFY(!StelPainter::mayDrawSphericalRegion(viewportCap, *shifted->skyConvexPolygons.first()));
+	QVERIFY(StelPainter::mayDrawSphericalRegion(viewportCap, *shifted->skyConvexPolygons.first(), velocity));
+	QVERIFY(StelSkyImageTile::tilesInView(selected, viewportCap.enlargedForAberration(velocity))
+	        == QList<StelSkyImageTile*>({shifted.get()}));
+	QCOMPARE(viewportCap.enlargedForAberration(Vec3d(1., 0., 0.)).d, -1.);
+	QCOMPARE(viewportCap.enlargedForAberration(Vec3d(2., 0., 0.)).d, -1.);
+	QCOMPARE(SphericalCap(viewCenter, -1.0000001).enlargedForAberration(velocity).d, -1.);
+}
+
+void TestStelSkyImageTile::aberratedPolygonVerticesAreNormalized()
+{
+	const QVector<Vec3d> vertices{Vec3d(1., 0., 0.), Vec3d(0., 1., 0.), Vec3d(0., 0., 1.)};
+	const QVector<Vec2f> texCoords{Vec2f(0.f, 0.f), Vec2f(1.f, 0.f), Vec2f(0.f, 1.f)};
+	SphericalConvexPolygon plain(vertices);
+	SphericalTexturedConvexPolygon textured(vertices, texCoords);
+	const Vec3d velocity(0.2, 0.1, 0.);
+	for (const auto& polygon : {plain.getFillVertexArray(velocity), textured.getFillVertexArray(velocity)})
+	{
+		QCOMPARE(polygon.vertex.size(), vertices.size());
+		for (int i = 0; i < vertices.size(); ++i)
+		{
+			Vec3d expected = vertices.at(i) + velocity;
+			expected.normalize();
+			QVERIFY((polygon.vertex.at(i) - expected).norm() < 1e-12);
+		}
+	}
+}

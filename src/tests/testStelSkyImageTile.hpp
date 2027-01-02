@@ -36,6 +36,8 @@ private slots:
 	void tilesDrawnByThePainterAreKept_data();
 	void tilesDrawnByThePainterAreKept();
 	void centerTileSurvivesWideFisheye();
+	void aberratedTilesRemainVisible();
+	void aberratedPolygonVerticesAreNormalized();
 
 private:
 	//! A 2° wide tile around @p center, with a texture not loaded yet

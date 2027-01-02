@@ -257,17 +257,23 @@ void main(void)
 	const float PI = 3.14159265;
 	vec4 winPos = projectionMatrixInverse * vec4(ndcPos, 1);
 	bool ok = false;
-	vec3 modelPos = unProject(winPos.x, winPos.y, ok).xyz;
+	highp vec3 modelPos = unProject(winPos.x, winPos.y, ok).xyz;
 	if(!ok)
 	{
 		FRAG_COLOR = vec4(0);
 		return;
 	}
 	modelPos = normalize(modelPos);
-	modelPos = applyAberrationToViewDir(modelPos);
-	float modelZenithAngle = acos(-modelPos.z);
-	float modelLongitude = atan(modelPos.x, modelPos.y);
-	vec2 texc = vec2(modelLongitude/(2.*PI), modelZenithAngle/PI);
+	highp vec3 sourcePos;
+	if (!applyAberrationToViewDir(modelPos, sourcePos))
+	{
+		FRAG_COLOR = vec4(0);
+		return;
+	}
+	modelPos = sourcePos;
+	highp float modelZenithAngle = acos(-modelPos.z);
+	highp float modelLongitude = atan(modelPos.x, modelPos.y);
+	highp vec2 texc = vec2(modelLongitude/(2.*PI), modelZenithAngle/PI);
 
 	float extinctionFactor;
 	if(extinctionEnabled)

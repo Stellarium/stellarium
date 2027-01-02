@@ -1087,6 +1087,7 @@ private:
 	//! These names only block the global list, not skyculture-added names.
 	QStringList unwantedReferences;
 
+	friend class TestStelSphericalIndex;
 	QVector<NebulaP> dsoArray;		// The DSO list
 	QHash<unsigned int, NebulaP> dsoIndex;
 	// A struct that holds a NebulaP and user-accepted references from the loaded nebulaSet (usually nebulae/default/names.dat)

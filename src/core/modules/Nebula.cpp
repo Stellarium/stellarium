@@ -1044,16 +1044,11 @@ float Nebula::getHintSize(StelPainter& sPainter) const
 	return qMax(size, scaledSize);
 }
 
-void Nebula::drawHints(StelPainter& sPainter, float maxMagHints, StelCore *core) const
+void Nebula::drawHints(StelPainter& sPainter, float maxMagHints, const Vec3d& apparentPos) const
 {
 	if (!objectInDisplayedType())
 		return;
 	if (outlineSegments.size()>0 && flagUseOutlines)
-		return;
-
-	Vec3d win;
-	// Check visibility of DSO hints
-	if (!(sPainter.getProjector()->projectCheck(XYZ, win)))
 		return;
 
 	if (getVisibilityLevelByMagnitude()>maxMagHints)
@@ -1076,7 +1071,7 @@ void Nebula::drawHints(StelPainter& sPainter, float maxMagHints, StelCore *core)
 		{
 			// The rotation angle in renderEllipticMarker() is relative to screen. Make sure to compute correct angle from 90+orientationAngle.
 			// Find an on-screen direction vector from a point offset somewhat in declination from our object.
-			Vec3d XYZrel(getJ2000EquatorialPos(core));
+			Vec3d XYZrel(apparentPos);
 			XYZrel[2]*=0.95; XYZrel.normalize();
 			Vec3d XYrel;
 			sPainter.getProjector()->project(XYZrel, XYrel);
@@ -1143,11 +1138,6 @@ void Nebula::drawHints(StelPainter& sPainter, float maxMagHints, StelCore *core)
 void Nebula::drawLabel(StelPainter& sPainter, float maxMagLabel) const
 {
 	if (!objectInDisplayedType())
-		return;
-
-	Vec3d win;
-	// Check visibility of DSO labels
-	if (!(sPainter.getProjector()->projectCheck(XYZ, win)))
 		return;
 
 	if (getVisibilityLevelByMagnitude()>maxMagLabel)

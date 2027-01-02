@@ -661,9 +661,12 @@ struct DrawNebulaFuncObject
 
 		if (n->majorAxisSize>angularSizeLimit || n->majorAxisSize==0.f || mag <= maxMagHints)
 		{
-			sPainter->getProjector()->project(n->getJ2000EquatorialPos(core),n->XY);
-			n->drawLabel(*sPainter, maxMagLabels);
-			n->drawHints(*sPainter, maxMagHints, core);
+			const Vec3d apparentPos = n->getJ2000EquatorialPos(core);
+			if (sPainter->getProjector()->projectCheck(apparentPos, n->XY))
+			{
+				n->drawLabel(*sPainter, maxMagLabels);
+				n->drawHints(*sPainter, maxMagHints, apparentPos);
+			}
 			n->drawOutlines(*sPainter, maxMagHints);
 		}
 	}
@@ -886,7 +889,13 @@ void NebulaMgr::draw(StelCore* core)
 
 		// Use a 4 degree margin (esp. for wide outlines)
 		const float margin = 4.f*M_PI_180f*prj->getPixelPerRadAtCenter();
-		const SphericalRegionP& p = prj->getViewportConvexPolygon(margin, margin);
+		SphericalRegionP p = prj->getViewportConvexPolygon(margin, margin);
+		if (core->getUseAberration() && core->getCurrentPlanet())
+		{
+			const Vec3d vel = core->getAberrationVec(core->getJDE());
+			if (vel != Vec3d(0.))
+				p = SphericalRegionP(new SphericalCap(p->getBoundingCap().enlargedForAberration(vel)));
+		}
 
 		// Print all the nebulae of all the selected zones
 		float maxMagHints  = computeMaxMagHint(skyDrawer);
@@ -1024,7 +1033,7 @@ NebulaP NebulaMgr::search(const Vec3d& apos)
 }
 
 
-QList<StelObjectP> NebulaMgr::searchAround(const Vec3d& av, double limitFov, const StelCore*) const
+QList<StelObjectP> NebulaMgr::searchAround(const Vec3d& av, double limitFov, const StelCore* core) const
 {
 	QList<StelObjectP> result;
 	if (!getFlagShow())
@@ -1036,7 +1045,7 @@ QList<StelObjectP> NebulaMgr::searchAround(const Vec3d& av, double limitFov, con
 	Vec3d equPos;
 	for (const auto& n : std::as_const(dsoArray))
 	{
-		equPos = n->XYZ;
+		equPos = n->getJ2000EquatorialPos(core);
 		equPos.normalize();
 		if (equPos*v >= cosLimFov)
 		{

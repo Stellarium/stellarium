@@ -42,6 +42,7 @@ class ToastSurvey;
 //! The tiles are stored in a tree structure
 class ToastTile
 {
+	friend class TestStelToast;
 public:
 	//! Triple struct for a coordinate of a ToastTile
 	struct Coord
@@ -64,22 +65,22 @@ public:
 	virtual ~ToastTile();
 	Coord getCoord() const { Coord c = { level, x, y }; return c; }
 	// color is a global sky color (set to 1/1/1 for full brightness) which may be modulated by atmospheric brightness.
-	void draw(StelPainter* painter, const SphericalCap& viewportShape, int maxVisibleLevel, Vec3f color);
+	void draw(StelPainter* painter, const SphericalCap& viewportShape, int maxVisibleLevel, Vec3f color, const Vec3d& velocity);
 	bool isTransparent();
 
 protected:
-	void drawTile(StelPainter* painter, Vec3f color);
+	void drawTile(StelPainter* painter, Vec3f color, const Vec3d& velocity);
 	//! Return the survey the tile belongs to.
 	const ToastSurvey* getSurvey() const;
 	//! Return the toast grid used by the tile.
 	const ToastGrid* getGrid() const;
 	//! Return whether the tile should be drawn
-	bool isVisible(const SphericalCap& viewportShape, int maxVisibleLevel) const;
+	bool isVisible(const SphericalCap& viewportShape, int maxVisibleLevel, const Vec3d& velocity) const;
 	//! return whether the tile is covered by its children tiles
 	//! This is used to avoid drawing tiles that will be covered anyway
-	bool isCovered(const SphericalCap& viewportShape) const;
+	bool isCovered(const SphericalCap& viewportShape, const Vec3d& velocity) const;
 	//! prepare arrays. color is set for a global brightness scaling. With atmosphere on, this will also set extinction effects.
-	void prepareDraw(Vec3f color);
+	void prepareDraw(Vec3f color, const Vec3d& velocity);
 
 private:
 	//! The ToastSurvey object this tile belongs to
@@ -133,6 +134,7 @@ inline uint qHash(const ToastTile::Coord& key, uint seed = 0)
 //! Represents a full Toast survey.
 class ToastSurvey : public QObject
 {
+	friend class TestStelToast;
 	Q_OBJECT
 
 public:
