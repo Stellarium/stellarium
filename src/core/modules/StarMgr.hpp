@@ -553,9 +553,9 @@ private:
 	//! @param the path to a file containing the orbital parameters data for binary systems.
 	void loadBinaryOrbitalData(const QString& orbitalParamFile);
 
-	//! Gets the maximum search level.
-	// TODO: add a non-lame description - what is the purpose of the max search level?
-	int getMaxSearchLevel() const;
+	//! Return the deepest grid level whose nominal brightest stars are visible
+	//! under the current rendering conditions, or -1 if no level qualifies.
+	int getMaxVisibleGridLevel() const;
 
 	//! Load all the stars from the files.
 	void loadData(const QVariantMap &starsConfigFile);

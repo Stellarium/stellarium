@@ -1,911 +1,1804 @@
 [
     {
-        "name": "getFlagHintsVisible",
-        "category": "Satellites - Display",
-        "signature": "bool getFlagHintsVisible()",
-        "description": "Returns whether satellite position hints are displayed.",
-        "parameters": [],
-        "returnType": "bool",
-        "returnDescription": "true if satellite hints are visible",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0",
-            "notes": "Introduced in Stellarium 0.14.0"
-        },
-        "example": "if (Satellites.getFlagHintsVisible()) {\n    core.debug(\"Satellite hints are visible\");\n}"
-    },
-    {
-        "name": "setFlagHintsVisible",
-        "category": "Satellites - Display",
-        "signature": "void setFlagHintsVisible(bool visible)",
-        "description": "Shows or hides satellite position hints.",
-        "parameters": [
-            {
-                "name": "visible",
-                "type": "bool",
-                "description": "true to show satellite hints",
-                "required": true
-            }
-        ],
-        "returnType": "void",
-        "returnDescription": "none",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0",
-            "notes": "Introduced in Stellarium 0.14.0"
-        },
-        "example": "Satellites.setFlagHintsVisible(true);"
-    },
-    {
-        "name": "flagHintsVisible",
-        "category": "Satellites - Properties",
-        "signature": "bool flagHintsVisible",
-        "description": "Property that controls whether satellite hints are displayed.",
-        "parameters": [],
-        "returnType": "bool",
-        "returnDescription": "true if hints are visible",
-        "type": "property",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0",
-            "notes": "Q_PROPERTY exposed to scripting"
-        },
-        "example": "var visible = core.getStelProperty('Satellites.flagHintsVisible');\ncore.setStelProperty('Satellites.flagHintsVisible', true);"
-    },
-    {
-        "name": "getFlagLabelsVisible",
-        "category": "Satellites - Display",
-        "signature": "bool getFlagLabelsVisible()",
-        "description": "Returns whether text labels are displayed next to satellite hints.",
-        "parameters": [],
-        "returnType": "bool",
-        "returnDescription": "true if satellite labels are visible, false if hidden",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0",
-            "notes": "Introduced in Stellarium 0.14.0"
-        },
-        "example": "if (Satellites.getFlagLabelsVisible()) {\n    core.debug(\"Satellite labels are visible\");\n}"
-    },
-    {
-        "name": "setFlagLabelsVisible",
-        "category": "Satellites - Display",
-        "signature": "void setFlagLabelsVisible(bool visible)",
-        "description": "Shows or hides text labels next to satellite hints.",
-        "parameters": [
-            {
-                "name": "visible",
-                "type": "bool",
-                "description": "true to show labels, false to hide",
-                "required": true
-            }
-        ],
-        "returnType": "void",
-        "returnDescription": "none",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0",
-            "notes": "Introduced in Stellarium 0.14.0"
-        },
-        "example": "// Show satellite labels\nSatellites.setFlagLabelsVisible(true);\n\n// Hide satellite labels\nSatellites.setFlagLabelsVisible(false);"
-    },
-    {
-        "name": "flagLabelsVisible",
-        "category": "Satellites - Properties",
-        "signature": "bool flagLabelsVisible",
-        "description": "Property that controls whether satellite labels are displayed.",
-        "parameters": [],
-        "returnType": "bool",
-        "returnDescription": "true if labels are visible, false if hidden",
-        "type": "property",
-        "alternative": "Satellites.getFlagLabelsVisible() / Satellites.setFlagLabelsVisible()",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0",
-            "notes": "Q_PROPERTY exposed to scripting"
-        },
-        "example": "core.setStelProperty('Satellites.flagLabelsVisible', true);"
-    },
-    {
-        "name": "getLabelFontSize",
-        "category": "Satellites - Appearance",
-        "signature": "int getLabelFontSize()",
-        "description": "Returns the font size used for satellite labels in pixels.",
-        "parameters": [],
-        "returnType": "int",
-        "returnDescription": "Font size in pixels (default: 10)",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0",
-            "notes": "Introduced in Stellarium 0.14.0"
-        },
-        "example": "var fontSize = Satellites.getLabelFontSize();\ncore.debug(\"Label font size: \" + fontSize + \"px\");"
-    },
-    {
-        "name": "setLabelFontSize",
-        "category": "Satellites - Appearance",
-        "signature": "void setLabelFontSize(int size)",
-        "description": "Sets the font size for satellite labels in pixels.",
-        "parameters": [
-            {
-                "name": "size",
-                "type": "int",
-                "description": "Font size in pixels (recommended: 8-24)",
-                "required": true
-            }
-        ],
-        "returnType": "void",
-        "returnDescription": "none",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0",
-            "notes": "Introduced in Stellarium 0.14.0"
-        },
-        "example": "// Increase label size for better readability\nSatellites.setLabelFontSize(14);\n\n// Reset to default\nSatellites.setLabelFontSize(10);"
-    },
-    {
-        "name": "labelFontSize",
-        "category": "Satellites - Properties",
-        "signature": "int labelFontSize",
-        "description": "Property that controls the font size of satellite labels in pixels.",
-        "parameters": [],
-        "returnType": "int",
-        "returnDescription": "Font size in pixels",
-        "type": "property",
-        "alternative": "Satellites.getLabelFontSize() / Satellites.setLabelFontSize()",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0",
-            "notes": "Q_PROPERTY exposed to scripting"
-        },
-        "example": "core.setStelProperty('Satellites.labelFontSize', 12);"
-    },
-    {
-        "name": "getFlagOrbitLines",
-        "category": "Satellites - Orbits",
-        "signature": "bool getFlagOrbitLines()",
-        "description": "Returns whether satellite orbit lines are drawn on the sky.",
-        "parameters": [],
-        "returnType": "bool",
-        "returnDescription": "true if orbit lines are visible, false if hidden",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0",
-            "notes": "Introduced in Stellarium 0.14.0"
-        },
-        "example": "if (Satellites.getFlagOrbitLines()) {\n    core.debug(\"Satellite orbit lines are visible\");\n}"
-    },
-    {
-        "name": "setFlagOrbitLines",
-        "category": "Satellites - Orbits",
-        "signature": "void setFlagOrbitLines(bool visible)",
-        "description": "Shows or hides satellite orbit lines on the sky.",
-        "parameters": [
-            {
-                "name": "visible",
-                "type": "bool",
-                "description": "true to show orbit lines, false to hide",
-                "required": true
-            }
-        ],
-        "returnType": "void",
-        "returnDescription": "none",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0",
-            "notes": "Introduced in Stellarium 0.14.0"
-        },
-        "example": "// Show satellite orbits\nSatellites.setFlagOrbitLines(true);\n\n// Hide orbits for cleaner view\nSatellites.setFlagOrbitLines(false);"
-    },
-    {
-        "name": "flagOrbitLines",
-        "category": "Satellites - Properties",
-        "signature": "bool flagOrbitLines",
-        "description": "Property that controls whether satellite orbit lines are displayed.",
-        "parameters": [],
-        "returnType": "bool",
-        "returnDescription": "true if orbit lines are visible",
-        "type": "property",
-        "alternative": "Satellites.getFlagOrbitLines() / Satellites.setFlagOrbitLines()",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0",
-            "notes": "Q_PROPERTY exposed to scripting"
-        },
-        "example": "core.setStelProperty('Satellites.flagOrbitLines', true);"
-    },
-    {
-        "name": "getFlagIconicMode",
-        "category": "Satellites - Display",
-        "signature": "bool getFlagIconicMode()",
-        "description": "Returns whether iconic mode is enabled (simplified satellite icons instead of realistic representations).",
-        "parameters": [],
-        "returnType": "bool",
-        "returnDescription": "true if iconic mode is enabled, false if using standard icons",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0",
-            "notes": "Introduced in Stellarium 0.14.0"
-        },
-        "example": "if (Satellites.getFlagIconicMode()) {\n    core.debug(\"Iconic mode is active\");\n}"
-    },
-    {
-        "name": "setFlagIconicMode",
-        "category": "Satellites - Display",
-        "signature": "void setFlagIconicMode(bool enabled)",
-        "description": "Enables or disables iconic mode (simplified satellite icons).",
-        "parameters": [
-            {
-                "name": "enabled",
-                "type": "bool",
-                "description": "true to enable iconic mode, false for standard icons",
-                "required": true
-            }
-        ],
-        "returnType": "void",
-        "returnDescription": "none",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0",
-            "notes": "Introduced in Stellarium 0.14.0"
-        },
-        "example": "// Use simplified icons for better performance\nSatellites.setFlagIconicMode(true);\n\n// Use standard satellite icons\nSatellites.setFlagIconicMode(false);"
-    },
-    {
-        "name": "flagIconicMode",
-        "category": "Satellites - Properties",
-        "signature": "bool flagIconicMode",
-        "description": "Property that controls whether iconic mode is enabled.",
-        "parameters": [],
-        "returnType": "bool",
-        "returnDescription": "true if iconic mode is enabled",
-        "type": "property",
-        "alternative": "Satellites.getFlagIconicMode() / Satellites.setFlagIconicMode()",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0",
-            "notes": "Q_PROPERTY exposed to scripting"
-        },
-        "example": "core.setStelProperty('Satellites.flagIconicMode', true);"
-    },
-    {
-        "name": "getFlagHideInvisible",
-        "category": "Satellites - Filtering",
-        "signature": "bool getFlagHideInvisible()",
-        "description": "Returns whether satellites that are not currently visible (below horizon or in Earth's shadow) are hidden.",
-        "parameters": [],
-        "returnType": "bool",
-        "returnDescription": "true if invisible satellites are hidden, false if shown",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0",
-            "notes": "Introduced in Stellarium 0.14.0"
-        },
-        "example": "if (Satellites.getFlagHideInvisible()) {\n    core.debug(\"Only visible satellites are shown\");\n}"
-    },
-    {
-        "name": "setFlagHideInvisible",
-        "category": "Satellites - Filtering",
-        "signature": "void setFlagHideInvisible(bool hide)",
-        "description": "Sets whether satellites that are not currently visible should be hidden.",
-        "parameters": [
-            {
-                "name": "hide",
-                "type": "bool",
-                "description": "true to hide invisible satellites, false to show them",
-                "required": true
-            }
-        ],
-        "returnType": "void",
-        "returnDescription": "none",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0",
-            "notes": "Introduced in Stellarium 0.14.0"
-        },
-        "example": "// Show only satellites above horizon\nSatellites.setFlagHideInvisible(true);\n\n// Show all satellites regardless of visibility\nSatellites.setFlagHideInvisible(false);"
-    },
-    {
-        "name": "flagHideInvisible",
-        "category": "Satellites - Properties",
-        "signature": "bool flagHideInvisible",
-        "description": "Property that controls whether invisible satellites are hidden.",
-        "parameters": [],
-        "returnType": "bool",
-        "returnDescription": "true if invisible satellites are hidden",
-        "type": "property",
-        "alternative": "Satellites.getFlagHideInvisible() / Satellites.setFlagHideInvisible()",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0",
-            "notes": "Q_PROPERTY exposed to scripting"
-        },
-        "example": "core.setStelProperty('Satellites.flagHideInvisible', true);"
-    },
-    {
-        "name": "getFlagColoredInvisible",
-        "category": "Satellites - Appearance",
-        "signature": "bool getFlagColoredInvisible()",
-        "description": "Returns whether invisible satellites are drawn with a special color (darker) instead of being hidden.",
-        "parameters": [],
-        "returnType": "bool",
-        "returnDescription": "true if invisible satellites are colored, false if hidden or normal",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0",
-            "notes": "Introduced in Stellarium 0.14.0"
-        },
-        "example": "if (Satellites.getFlagColoredInvisible()) {\n    core.debug(\"Invisible satellites have special color\");\n}"
-    },
-    {
-        "name": "setFlagColoredInvisible",
-        "category": "Satellites - Appearance",
-        "signature": "void setFlagColoredInvisible(bool colored)",
-        "description": "Sets whether invisible satellites should be drawn with a special color.",
-        "parameters": [
-            {
-                "name": "colored",
-                "type": "bool",
-                "description": "true to color invisible satellites, false to use normal color",
-                "required": true
-            }
-        ],
-        "returnType": "void",
-        "returnDescription": "none",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0",
-            "notes": "Introduced in Stellarium 0.14.0"
-        },
-        "example": "// Mark invisible satellites with darker color\nSatellites.setFlagColoredInvisible(true);\n\n// Use same color for all satellites\nSatellites.setFlagColoredInvisible(false);"
-    },
-    {
-        "name": "flagColoredInvisible",
-        "category": "Satellites - Properties",
-        "signature": "bool flagColoredInvisible",
-        "description": "Property that controls whether invisible satellites have a special color.",
-        "parameters": [],
-        "returnType": "bool",
-        "returnDescription": "true if invisible satellites are colored differently",
-        "type": "property",
-        "alternative": "Satellites.getFlagColoredInvisible() / Satellites.setFlagColoredInvisible()",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0",
-            "notes": "Q_PROPERTY exposed to scripting"
-        },
-        "example": "core.setStelProperty('Satellites.flagColoredInvisible', true);"
-    },
-    {
-        "name": "getInvisibleSatelliteColor",
-        "category": "Satellites - Appearance",
-        "signature": "Vec3f getInvisibleSatelliteColor()",
-        "description": "Returns the color used for invisible satellites (when colored mode is enabled). Default is dark gray (0.2, 0.2, 0.2).",
-        "parameters": [],
-        "returnType": "Vec3f",
-        "returnDescription": "RGB color vector with values from 0.0 to 1.0",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0",
-            "notes": "Introduced in Stellarium 0.14.0"
-        },
-        "example": "var color = Satellites.getInvisibleSatelliteColor();\ncore.debug(\"Invisible satellite color: RGB(\" + color[0] + \", \" + color[1] + \", \" + color[2] + \")\");"
-    },
-    {
-        "name": "setInvisibleSatelliteColor",
-        "category": "Satellites - Appearance",
-        "signature": "void setInvisibleSatelliteColor(Vec3f color)",
-        "description": "Sets the color used for invisible satellites.",
-        "parameters": [
-            {
-                "name": "color",
-                "type": "Vec3f",
-                "description": "RGB color vector created via core.vec3f(r, g, b)",
-                "required": true
-            }
-        ],
-        "returnType": "void",
-        "returnDescription": "none",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0",
-            "notes": "Introduced in Stellarium 0.14.0"
-        },
-        "example": "var darkRed = core.vec3f(0.3, 0.05, 0.05);\nSatellites.setInvisibleSatelliteColor(darkRed);"
-    },
-    {
-        "name": "invisibleSatelliteColor",
-        "category": "Satellites - Properties",
-        "signature": "Vec3f invisibleSatelliteColor",
-        "description": "⚠️ Property that returns the color for invisible satellites as a string. For reading, use core.getStelProperty(). For writing, use Satellites.setInvisibleSatelliteColor().",
-        "parameters": [],
-        "returnType": "Vec3f",
-        "returnDescription": "RGB color as string (comma-separated values)",
-        "type": "property",
-        "alternative": "Satellites.getInvisibleSatelliteColor() / Satellites.setInvisibleSatelliteColor()",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0",
-            "notes": "Q_PROPERTY exposed to scripting"
-        },
-        "example": "// Read color using property\nvar colorStr = core.getStelProperty('Satellites.invisibleSatelliteColor');\nvar parts = colorStr.split(',');\nvar r = parseFloat(parts[0]);\nvar g = parseFloat(parts[1]);\nvar b = parseFloat(parts[2]);\ncore.debug(\"Invisible color: RGB(\" + r + \", \" + g + \", \" + b + \")\");\n\n// Write using method\nvar newColor = core.vec3f(0.3, 0.05, 0.05);\nSatellites.setInvisibleSatelliteColor(newColor);"
-    },
-    {
-        "name": "getTransitSatelliteColor",
-        "category": "Satellites - Appearance",
-        "signature": "Vec3f getTransitSatelliteColor()",
-        "description": "Returns the color used for satellites in transit through the Sun or the Moon (color of markers). Default is black (0.0, 0.0, 0.0).",
-        "parameters": [],
-        "returnType": "Vec3f",
-        "returnDescription": "RGB color vector with values from 0.0 to 1.0",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0",
-            "notes": "Introduced in Stellarium 0.14.0"
-        },
-        "example": "var color = Satellites.getTransitSatelliteColor();\ncore.debug(\"Transit satellite color: RGB(\" + color[0] + \", \" + color[1] + \", \" + color[2] + \")\");"
-    },
-    {
-        "name": "setTransitSatelliteColor",
-        "category": "Satellites - Appearance",
-        "signature": "void setTransitSatelliteColor(Vec3f color)",
-        "description": "Sets the color used for satellites in transit through the Sun or the Moon.",
-        "parameters": [
-            {
-                "name": "color",
-                "type": "Vec3f",
-                "description": "RGB color vector",
-                "required": true
-            }
-        ],
-        "returnType": "void",
-        "returnDescription": "none",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0",
-            "notes": "Introduced in Stellarium 0.14.0"
-        },
-        "example": "var brightRed = core.vec3f(1.0, 0.2, 0.2);\nSatellites.setTransitSatelliteColor(brightRed);"
-    },
-    {
-        "name": "transitSatelliteColor",
-        "category": "Satellites - Properties",
-        "signature": "Vec3f transitSatelliteColor",
-        "description": "⚠️ Property that returns the color for transit satellites as a string. For reading, use core.getStelProperty(). For writing, use Satellites.setTransitSatelliteColor().",
-        "parameters": [],
-        "returnType": "Vec3f",
-        "returnDescription": "RGB color as string",
-        "type": "property",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0",
-            "notes": "Q_PROPERTY exposed to scripting"
-        },
-        "example": "var colorStr = core.getStelProperty('Satellites.transitSatelliteColor');\nvar parts = colorStr.split(',');"
-    },
-    {
         "name": "getUpdatesEnabled",
         "category": "Satellites - Updates",
-        "signature": "bool getUpdatesEnabled()",
-        "description": "Returns whether automatic TLE (Two-Line Element) updates from the internet are enabled.",
+        "signature": "getUpdatesEnabled()",
+        "description": "Returns whether the plugin will try to update TLE data from the internet.",
         "parameters": [],
         "returnType": "bool",
-        "returnDescription": "true if automatic updates are enabled, false if disabled",
+        "returnDescription": "true if updates are enabled, false otherwise.",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.14.0",
-            "notes": "Requires internet connection for updates"
+            "notes": "Default: true."
         },
-        "example": "if (Satellites.getUpdatesEnabled()) {\n    core.debug(\"Automatic satellite TLE updates are enabled\");\n}"
+        "example": "if (Satellites.getUpdatesEnabled()) {\n    core.debug('Automatic satellite TLE updates are enabled');\n} else {\n    core.debug('Automatic satellite TLE updates are disabled');\n}"
     },
     {
         "name": "setUpdatesEnabled",
         "category": "Satellites - Updates",
-        "signature": "void setUpdatesEnabled(bool enabled)",
-        "description": "Enables or disables automatic TLE (Two-Line Element) updates from the internet.",
+        "signature": "setUpdatesEnabled(bool enabled)",
+        "description": "Sets whether the plugin will try to download updates from the Internet.",
         "parameters": [
-            {
-                "name": "enabled",
-                "type": "bool",
-                "description": "true to enable automatic updates, false to disable",
-                "required": true
-            }
+            {"name": "enabled", "type": "bool", "description": "true to enable updates, false to disable", "required": true}
         ],
         "returnType": "void",
-        "returnDescription": "none",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.14.0",
-            "notes": "Requires internet connection when enabled"
+            "notes": "Default: true. Saved to settings."
         },
-        "example": "// Enable automatic satellite data updates\nSatellites.setUpdatesEnabled(true);\n\n// Disable automatic updates (use offline data only)\nSatellites.setUpdatesEnabled(false);"
+        "example": "// Enable automatic satellite data updates\nSatellites.setUpdatesEnabled(true);\n\n// Check current state\nvar enabled = Satellites.getUpdatesEnabled();\ncore.debug('Updates enabled: ' + enabled);\n\n// Disable automatic updates\nSatellites.setUpdatesEnabled(false);"
     },
     {
-        "name": "updatesEnabled",
-        "category": "Satellites - Properties",
-        "signature": "bool updatesEnabled",
-        "description": "Property that controls whether automatic TLE updates are enabled.",
+        "name": "isAutoAddEnabled",
+        "category": "Satellites - Updates",
+        "signature": "isAutoAddEnabled()",
+        "description": "Returns whether new satellites from update sources should be added automatically during an update.",
         "parameters": [],
         "returnType": "bool",
-        "returnDescription": "true if automatic updates are enabled",
-        "type": "property",
-        "alternative": "Satellites.getUpdatesEnabled() / Satellites.setUpdatesEnabled()",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0",
-            "notes": "Q_PROPERTY exposed to scripting"
-        },
-        "example": "core.setStelProperty('Satellites.updatesEnabled', true);"
-    },
-    {
-        "name": "getUpdateFrequencyHours",
-        "category": "Satellites - Updates",
-        "signature": "int getUpdateFrequencyHours()",
-        "description": "Returns the frequency of automatic TLE updates in hours. Default is 72 hours (3 days).",
-        "parameters": [],
-        "returnType": "int",
-        "returnDescription": "Update frequency in hours",
+        "returnDescription": "true if auto-add is enabled, false otherwise.",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.14.0",
-            "notes": "Introduced in Stellarium 0.14.0"
+            "notes": "Default: true."
         },
-        "example": "var freq = Satellites.getUpdateFrequencyHours();\ncore.debug(\"Update frequency: \" + freq + \" hours\");"
+        "example": "if (Satellites.isAutoAddEnabled()) {\n    core.debug('New satellites will be added automatically during updates');\n}"
+    },
+    {
+        "name": "setAutoAddEnabled",
+        "category": "Satellites - Updates",
+        "signature": "setAutoAddEnabled(bool enabled)",
+        "description": "Sets whether new satellites from update sources should be added automatically during an update.",
+        "parameters": [
+            {"name": "enabled", "type": "bool", "description": "true to enable auto-add, false to disable", "required": true}
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: true. Saved to settings."
+        },
+        "example": "// Enable automatic addition of new satellites\nSatellites.setAutoAddEnabled(true);\n\n// Check current state\nvar enabled = Satellites.isAutoAddEnabled();\ncore.debug('Auto-add enabled: ' + enabled);\n\n// Disable automatic addition\nSatellites.setAutoAddEnabled(false);"
+    },
+    {
+        "name": "isAutoRemoveEnabled",
+        "category": "Satellites - Updates",
+        "signature": "isAutoRemoveEnabled()",
+        "description": "Returns whether satellites missing from update sources should be removed automatically during an update.",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if auto-remove is enabled, false otherwise.",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: true."
+        },
+        "example": "if (Satellites.isAutoRemoveEnabled()) {\n    core.debug('Satellites missing from updates will be removed automatically');\n}"
+    },
+    {
+        "name": "setAutoRemoveEnabled",
+        "category": "Satellites - Updates",
+        "signature": "setAutoRemoveEnabled(bool enabled)",
+        "description": "Sets whether satellites missing from update sources should be removed automatically during an update.",
+        "parameters": [
+            {"name": "enabled", "type": "bool", "description": "true to enable auto-remove, false to disable", "required": true}
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: true. Saved to settings."
+        },
+        "example": "// Enable automatic removal of missing satellites\nSatellites.setAutoRemoveEnabled(true);\n\n// Check current state\nvar enabled = Satellites.isAutoRemoveEnabled();\ncore.debug('Auto-remove enabled: ' + enabled);\n\n// Disable automatic removal\nSatellites.setAutoRemoveEnabled(false);"
+    },
+    {
+        "name": "isAutoDisplayEnabled",
+        "category": "Satellites - Updates",
+        "signature": "isAutoDisplayEnabled()",
+        "description": "Returns whether newly added satellites should be displayed automatically.",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if new satellites are displayed automatically, false otherwise.",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: true."
+        },
+        "example": "if (Satellites.isAutoDisplayEnabled()) {\n    core.debug('New satellites will be displayed automatically');\n}"
+    },
+    {
+        "name": "setAutoDisplayEnabled",
+        "category": "Satellites - Updates",
+        "signature": "setAutoDisplayEnabled(bool enabled)",
+        "description": "Sets whether newly added satellites should be displayed automatically.",
+        "parameters": [
+            {"name": "enabled", "type": "bool", "description": "true to display new satellites automatically, false to keep them hidden", "required": true}
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: true. Saved to settings."
+        },
+        "example": "// Display new satellites automatically\nSatellites.setAutoDisplayEnabled(true);\n\n// Check current state\nvar enabled = Satellites.isAutoDisplayEnabled();\ncore.debug('Auto-display enabled: ' + enabled);\n\n// Keep new satellites hidden\nSatellites.setAutoDisplayEnabled(false);"
+    },
+    {
+        "name": "setFlagHintsVisible",
+        "category": "Satellites - Display",
+        "signature": "setFlagHintsVisible(bool b)",
+        "description": "Sets whether satellite position hints (icons or star-like dots) should be displayed. Hint visibility also applies to satellite labels.\n\nShortcut: Ctrl+Z (can be reassigned in the keyboard settings).",
+        "parameters": [
+            {"name": "b", "type": "bool", "description": "true to show satellite hints, false to hide", "required": true}
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: true. Shortcut: Ctrl+Z."
+        },
+        "example": "// Show satellite hints\nSatellites.setFlagHintsVisible(true);\n\n// Check current state\nvar visible = Satellites.getFlagHintsVisible();\ncore.debug('Hints visible: ' + visible);\n\n// Hide satellite hints\nSatellites.setFlagHintsVisible(false);"
+    },
+    {
+        "name": "getFlagHintsVisible",
+        "category": "Satellites - Display",
+        "signature": "getFlagHintsVisible()",
+        "description": "Returns whether satellite position hints are displayed.",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if satellite hints are visible, false otherwise.",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: true."
+        },
+        "example": "if (Satellites.getFlagHintsVisible()) {\n    core.debug('Satellite hints are visible');\n} else {\n    Satellites.setFlagHintsVisible(true);\n}"
+    },
+    {
+        "name": "setFlagLabelsVisible",
+        "category": "Satellites - Display",
+        "signature": "setFlagLabelsVisible(bool b)",
+        "description": "Sets whether text labels should be displayed next to satellite hints.\n\nShortcut: Alt+Shift+Z (can be reassigned in the keyboard settings).",
+        "parameters": [
+            {"name": "b", "type": "bool", "description": "true to show labels, false to hide", "required": true}
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: false. Shortcut: Alt+Shift+Z."
+        },
+        "example": "// Show satellite labels\nSatellites.setFlagLabelsVisible(true);\n\n// Check current state\nvar visible = Satellites.getFlagLabelsVisible();\ncore.debug('Labels visible: ' + visible);\n\n// Hide satellite labels\nSatellites.setFlagLabelsVisible(false);"
+    },
+    {
+        "name": "getFlagLabelsVisible",
+        "category": "Satellites - Display",
+        "signature": "getFlagLabelsVisible()",
+        "description": "Returns whether text labels are displayed next to satellite hints.",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if satellite labels are visible, false otherwise.",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: false."
+        },
+        "example": "if (Satellites.getFlagLabelsVisible()) {\n    core.debug('Satellite labels are visible');\n} else {\n    Satellites.setFlagLabelsVisible(true);\n}"
+    },
+    {
+        "name": "setFlagIconicMode",
+        "category": "Satellites - Display",
+        "signature": "setFlagIconicMode(bool b)",
+        "description": "Sets whether iconic mode is enabled (simplified satellite icons instead of realistic representations).",
+        "parameters": [
+            {"name": "b", "type": "bool", "description": "true to enable iconic mode, false for standard icons", "required": true}
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: false. Saved to settings."
+        },
+        "example": "// Use simplified icons for better performance\nSatellites.setFlagIconicMode(true);\n\n// Check current state\nvar enabled = Satellites.getFlagIconicMode();\ncore.debug('Iconic mode: ' + enabled);\n\n// Use standard satellite icons\nSatellites.setFlagIconicMode(false);"
+    },
+    {
+        "name": "getFlagIconicMode",
+        "category": "Satellites - Display",
+        "signature": "getFlagIconicMode()",
+        "description": "Returns whether iconic mode is enabled (simplified satellite icons).",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if iconic mode is enabled, false otherwise.",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: false."
+        },
+        "example": "if (Satellites.getFlagIconicMode()) {\n    core.debug('Iconic mode is active');\n} else {\n    core.debug('Standard satellite icons are used');\n}"
+    },
+    {
+        "name": "getFlagHideInvisible",
+        "category": "Satellites - Filtering",
+        "signature": "getFlagHideInvisible()",
+        "description": "Returns whether satellites that are not currently visible (below horizon or in Earth's shadow) are hidden.",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if invisible satellites are hidden, false if shown.",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: false."
+        },
+        "example": "if (Satellites.getFlagHideInvisible()) {\n    core.debug('Only visible satellites are shown');\n} else {\n    core.debug('All satellites are shown');\n}"
+    },
+    {
+        "name": "setFlagHideInvisible",
+        "category": "Satellites - Filtering",
+        "signature": "setFlagHideInvisible(bool b)",
+        "description": "Sets whether satellites that are not currently visible should be hidden.",
+        "parameters": [
+            {"name": "b", "type": "bool", "description": "true to hide invisible satellites, false to show them", "required": true}
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: false. Saved to settings."
+        },
+        "example": "// Show only satellites above horizon\nSatellites.setFlagHideInvisible(true);\n\n// Check current state\nvar hide = Satellites.getFlagHideInvisible();\ncore.debug('Invisible satellites hidden: ' + hide);\n\n// Show all satellites regardless of visibility\nSatellites.setFlagHideInvisible(false);"
+    },
+    {
+        "name": "getFlagColoredInvisible",
+        "category": "Satellites - Appearance",
+        "signature": "getFlagColoredInvisible()",
+        "description": "Returns whether invisible satellites are drawn with a special color (darker) instead of being hidden.",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if invisible satellites are colored, false if hidden or normal.",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: true."
+        },
+        "example": "if (Satellites.getFlagColoredInvisible()) {\n    core.debug('Invisible satellites have special color');\n} else {\n    core.debug('Invisible satellites use normal color');\n}"
+    },
+    {
+        "name": "setFlagColoredInvisible",
+        "category": "Satellites - Appearance",
+        "signature": "setFlagColoredInvisible(bool b)",
+        "description": "Sets whether invisible satellites should be drawn with a special color.",
+        "parameters": [
+            {"name": "b", "type": "bool", "description": "true to color invisible satellites, false to use normal color", "required": true}
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: true. Saved to settings."
+        },
+        "example": "// Mark invisible satellites with darker color\nSatellites.setFlagColoredInvisible(true);\n\n// Check current state\nvar colored = Satellites.getFlagColoredInvisible();\ncore.debug('Invisible satellites colored: ' + colored);\n\n// Use same color for all satellites\nSatellites.setFlagColoredInvisible(false);"
+    },
+    {
+        "name": "getInvisibleSatelliteColor",
+        "category": "Satellites - Appearance",
+        "signature": "getInvisibleSatelliteColor()",
+        "description": "Returns the color used for invisible satellites (when colored mode is enabled) as a color object. Wrap the result in new Color(...) before reading its components.\n\nDefault: dark gray (0.2, 0.2, 0.2).",
+        "parameters": [],
+        "returnType": "Vec3f",
+        "returnDescription": "RGB color as a color object. Wrap in new Color(...) to read components.",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: '0.2,0.2,0.2' (dark gray). Wrap the result in new Color(...) before reading components on Qt6."
+        },
+        "example": "// Correct: wrap the returned color in a Color object\nvar color = new Color(Satellites.getInvisibleSatelliteColor());\ncore.debug('Invisible satellite color: ' + color.toRGBString());\ncore.debug('Hex: ' + color.toHex());\n\nvar r = color.getR();\nvar g = color.getG();\nvar b = color.getB();\ncore.debug('R=' + r + ' G=' + g + ' B=' + b);"
+    },
+    {
+        "name": "setInvisibleSatelliteColor",
+        "category": "Satellites - Appearance",
+        "signature": "setInvisibleSatelliteColor(Vec3f c)",
+        "description": "Sets the color used for invisible satellites.\n\nPass a color created with core.vec3f(r, g, b) or new Color(r, g, b).toVec3f().\n\nDefault: dark gray (0.2, 0.2, 0.2).",
+        "parameters": [
+            {"name": "c", "type": "Vec3f", "description": "RGB color created with core.vec3f(r, g, b) or new Color(r, g, b).toVec3f(), where r,g,b range 0.0-1.0.", "required": true}
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: '0.2,0.2,0.2' (dark gray). Saved to settings."
+        },
+        "example": "// Method 1: simple color with core.vec3f\nSatellites.setInvisibleSatelliteColor(core.vec3f(0.3, 0.05, 0.05));\ncore.debug('Set invisible satellite color to dark red');\n\n// Method 2: Color object (recommended when computing/modifying)\nvar darkRed = new Color(0.3, 0.05, 0.05);\nSatellites.setInvisibleSatelliteColor(darkRed.toVec3f());\n\n// Read back the current color\nvar current = new Color(Satellites.getInvisibleSatelliteColor());\ncore.debug('Current invisible color: ' + current.toRGBString());"
+    },
+    {
+        "name": "getTransitSatelliteColor",
+        "category": "Satellites - Appearance",
+        "signature": "getTransitSatelliteColor()",
+        "description": "Returns the color used for satellites in transit through the Sun or the Moon (color of markers) as a color object. Wrap the result in new Color(...) before reading its components.\n\nDefault: black (0.0, 0.0, 0.0).",
+        "parameters": [],
+        "returnType": "Vec3f",
+        "returnDescription": "RGB color as a color object. Wrap in new Color(...) to read components.",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: '0.0,0.0,0.0' (black). Wrap the result in new Color(...) before reading components on Qt6."
+        },
+        "example": "// Correct: wrap the returned color in a Color object\nvar color = new Color(Satellites.getTransitSatelliteColor());\ncore.debug('Transit satellite color: ' + color.toRGBString());\ncore.debug('Hex: ' + color.toHex());\n\nvar r = color.getR();\nvar g = color.getG();\nvar b = color.getB();\ncore.debug('R=' + r + ' G=' + g + ' B=' + b);"
+    },
+    {
+        "name": "setTransitSatelliteColor",
+        "category": "Satellites - Appearance",
+        "signature": "setTransitSatelliteColor(Vec3f c)",
+        "description": "Sets the color used for satellites in transit through the Sun or the Moon.\n\nPass a color created with core.vec3f(r, g, b) or new Color(r, g, b).toVec3f().\n\nDefault: black (0.0, 0.0, 0.0).",
+        "parameters": [
+            {"name": "c", "type": "Vec3f", "description": "RGB color created with core.vec3f(r, g, b) or new Color(r, g, b).toVec3f(), where r,g,b range 0.0-1.0.", "required": true}
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: '0.0,0.0,0.0' (black). Saved to settings."
+        },
+        "example": "// Method 1: simple color with core.vec3f\nSatellites.setTransitSatelliteColor(core.vec3f(1.0, 0.2, 0.2));\ncore.debug('Set transit satellite color to bright red');\n\n// Method 2: Color object (recommended when computing/modifying)\nvar brightRed = new Color(1.0, 0.2, 0.2);\nSatellites.setTransitSatelliteColor(brightRed.toVec3f());\n\n// Read back the current color\nvar current = new Color(Satellites.getTransitSatelliteColor());\ncore.debug('Current transit color: ' + current.toRGBString());"
+    },
+    {
+        "name": "getLabelFontSize",
+        "category": "Satellites - Appearance",
+        "signature": "getLabelFontSize()",
+        "description": "Returns the font size used for satellite labels in pixels.",
+        "parameters": [],
+        "returnType": "int",
+        "returnDescription": "Font size in pixels (default: 10).",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: 10."
+        },
+        "example": "var fontSize = Satellites.getLabelFontSize();\ncore.debug('Label font size: ' + fontSize + ' px');"
+    },
+    {
+        "name": "setLabelFontSize",
+        "category": "Satellites - Appearance",
+        "signature": "setLabelFontSize(int size)",
+        "description": "Sets the font size for satellite labels in pixels.",
+        "parameters": [
+            {"name": "size", "type": "int", "description": "Font size in pixels (recommended: 8-24)", "required": true}
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: 10. Saved to settings."
+        },
+        "example": "// Increase label size for better readability\nSatellites.setLabelFontSize(14);\n\n// Check current value\nvar current = Satellites.getLabelFontSize();\ncore.debug('Label font size: ' + current + ' px');\n\n// Reset to default\nSatellites.setLabelFontSize(10);"
     },
     {
         "name": "setUpdateFrequencyHours",
         "category": "Satellites - Updates",
-        "signature": "void setUpdateFrequencyHours(int hours)",
+        "signature": "setUpdateFrequencyHours(int hours)",
         "description": "Sets the frequency of automatic TLE updates in hours.",
         "parameters": [
-            {
-                "name": "hours",
-                "type": "int",
-                "description": "Update frequency in hours (recommended: 24-168)",
-                "required": true
-            }
+            {"name": "hours", "type": "int", "description": "Update frequency in hours (recommended: 24-168)", "required": true}
         ],
         "returnType": "void",
-        "returnDescription": "none",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.14.0",
-            "notes": "Introduced in Stellarium 0.14.0"
+            "notes": "Default: 72 (3 days). Saved to settings."
         },
         "example": "// Update daily\nSatellites.setUpdateFrequencyHours(24);\n\n// Update weekly\nSatellites.setUpdateFrequencyHours(168);"
     },
     {
-        "name": "updateFrequencyHours",
-        "category": "Satellites - Properties",
-        "signature": "int updateFrequencyHours",
-        "description": "Property that controls the automatic update frequency in hours.",
-        "parameters": [],
-        "returnType": "int",
-        "returnDescription": "Update frequency in hours",
-        "type": "property",
-        "alternative": "Satellites.getUpdateFrequencyHours() / Satellites.setUpdateFrequencyHours()",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0",
-            "notes": "Q_PROPERTY exposed to scripting"
-        },
-        "example": "core.setStelProperty('Satellites.updateFrequencyHours', 48);"
-    },
-    {
         "name": "updateFromOnlineSources",
         "category": "Satellites - Updates",
-        "signature": "void updateFromOnlineSources()",
-        "description": "Manually triggers an immediate update of satellite TLE data from configured online sources (Celestrak, AMSAT, etc.).",
+        "signature": "updateFromOnlineSources()",
+        "description": "Manually triggers an immediate update of satellite TLE data from configured online sources (Celestrak, AMSAT, etc.).\n\nThe download runs asynchronously. Requires an internet connection.",
         "parameters": [],
         "returnType": "void",
-        "returnDescription": "none",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.14.0",
-            "notes": "Requires internet connection"
+            "notes": "Requires internet connection. Runs asynchronously."
         },
-        "example": "// Manually update satellite orbital data\nSatellites.updateFromOnlineSources();\ncore.debug(\"Satellite update started...\");\n\n// Wait for update to complete\ncore.wait(30);\ncore.debug(\"Satellite update completed\");"
+        "example": "// Manually update satellite orbital data\nSatellites.updateFromOnlineSources();\ncore.debug('Satellite update started...');\n\n// Note: the update runs asynchronously\n// Wait for it to complete\ncore.wait(30);\ncore.debug('Satellite update completed');"
+    },
+    {
+        "name": "setFlagOrbitLines",
+        "category": "Satellites - Orbits",
+        "signature": "setFlagOrbitLines(bool b)",
+        "description": "Sets whether satellite orbit lines are drawn on the sky. Each satellite has its own orbit-line setting, but this can be used to turn on/off orbit lines for all satellites at once.",
+        "parameters": [
+            {"name": "b", "type": "bool", "description": "true to show orbit lines, false to hide", "required": true}
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: false. Saved to settings."
+        },
+        "example": "// Show satellite orbits\nSatellites.setFlagOrbitLines(true);\n\n// Check current state\nvar visible = Satellites.getFlagOrbitLines();\ncore.debug('Orbit lines visible: ' + visible);\n\n// Hide orbits for cleaner view\nSatellites.setFlagOrbitLines(false);"
+    },
+    {
+        "name": "getFlagOrbitLines",
+        "category": "Satellites - Orbits",
+        "signature": "getFlagOrbitLines()",
+        "description": "Returns whether satellite orbit lines are drawn on the sky.",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if orbit lines are visible, false otherwise.",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: false."
+        },
+        "example": "if (Satellites.getFlagOrbitLines()) {\n    core.debug('Satellite orbit lines are visible');\n} else {\n    Satellites.setFlagOrbitLines(true);\n}"
+    },
+    {
+        "name": "getOrbitLineSegments",
+        "category": "Satellites - Orbits",
+        "signature": "getOrbitLineSegments()",
+        "description": "Returns the number of segments used for orbit lines.",
+        "parameters": [],
+        "returnType": "int",
+        "returnDescription": "Number of segments (default: 90).",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: 90."
+        },
+        "example": "var segments = Satellites.getOrbitLineSegments();\ncore.debug('Orbit line segments: ' + segments);"
+    },
+    {
+        "name": "setOrbitLineSegments",
+        "category": "Satellites - Orbits",
+        "signature": "setOrbitLineSegments(int s)",
+        "description": "Sets the number of segments used for orbit lines. Higher values produce smoother orbits but use more resources.",
+        "parameters": [
+            {"name": "s", "type": "int", "description": "Number of segments (recommended: 30-180)", "required": true}
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: 90. Saved to settings."
+        },
+        "example": "// Smoother orbits\nSatellites.setOrbitLineSegments(180);\n\n// Check current value\nvar current = Satellites.getOrbitLineSegments();\ncore.debug('Orbit line segments: ' + current);\n\n// Reset to default\nSatellites.setOrbitLineSegments(90);"
+    },
+    {
+        "name": "getOrbitLineFadeSegments",
+        "category": "Satellites - Orbits",
+        "signature": "getOrbitLineFadeSegments()",
+        "description": "Returns the number of fading segments at the end of an orbit line.",
+        "parameters": [],
+        "returnType": "int",
+        "returnDescription": "Number of fade segments (default: 4).",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: 4."
+        },
+        "example": "var fade = Satellites.getOrbitLineFadeSegments();\ncore.debug('Orbit line fade segments: ' + fade);"
+    },
+    {
+        "name": "setOrbitLineFadeSegments",
+        "category": "Satellites - Orbits",
+        "signature": "setOrbitLineFadeSegments(int s)",
+        "description": "Sets the number of fading segments at the end of an orbit line.",
+        "parameters": [
+            {"name": "s", "type": "int", "description": "Number of fade segments", "required": true}
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: 4. Saved to settings."
+        },
+        "example": "// Longer fade at end of orbit\nSatellites.setOrbitLineFadeSegments(6);\n\n// Check current value\nvar current = Satellites.getOrbitLineFadeSegments();\ncore.debug('Orbit line fade segments: ' + current);\n\n// Reset to default\nSatellites.setOrbitLineFadeSegments(4);"
+    },
+    {
+        "name": "getOrbitLineThickness",
+        "category": "Satellites - Orbits",
+        "signature": "getOrbitLineThickness()",
+        "description": "Returns the thickness of orbit lines in pixels.",
+        "parameters": [],
+        "returnType": "int",
+        "returnDescription": "Orbit line thickness in pixels (default: 1).",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: 1."
+        },
+        "example": "var thickness = Satellites.getOrbitLineThickness();\ncore.debug('Orbit line thickness: ' + thickness + ' px');"
+    },
+    {
+        "name": "setOrbitLineThickness",
+        "category": "Satellites - Orbits",
+        "signature": "setOrbitLineThickness(int s)",
+        "description": "Sets the thickness of orbit lines in pixels.",
+        "parameters": [
+            {"name": "s", "type": "int", "description": "Thickness in pixels (recommended: 1-5)", "required": true}
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: 1. Saved to settings."
+        },
+        "example": "// Thicker orbit lines\nSatellites.setOrbitLineThickness(2);\n\n// Check current value\nvar current = Satellites.getOrbitLineThickness();\ncore.debug('Orbit line thickness: ' + current + ' px');\n\n// Reset to default\nSatellites.setOrbitLineThickness(1);"
+    },
+    {
+        "name": "getOrbitLineSegmentDuration",
+        "category": "Satellites - Orbits",
+        "signature": "getOrbitLineSegmentDuration()",
+        "description": "Returns the duration of a single orbit segment in seconds.",
+        "parameters": [],
+        "returnType": "int",
+        "returnDescription": "Segment duration in seconds (default: 20).",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: 20."
+        },
+        "example": "var duration = Satellites.getOrbitLineSegmentDuration();\ncore.debug('Orbit segment duration: ' + duration + ' s');"
+    },
+    {
+        "name": "setOrbitLineSegmentDuration",
+        "category": "Satellites - Orbits",
+        "signature": "setOrbitLineSegmentDuration(int s)",
+        "description": "Sets the duration of a single orbit segment in seconds.",
+        "parameters": [
+            {"name": "s", "type": "int", "description": "Segment duration in seconds", "required": true}
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: 20. Saved to settings."
+        },
+        "example": "// Shorter segments for more detail\nSatellites.setOrbitLineSegmentDuration(10);\n\n// Check current value\nvar current = Satellites.getOrbitLineSegmentDuration();\ncore.debug('Orbit segment duration: ' + current + ' s');\n\n// Reset to default\nSatellites.setOrbitLineSegmentDuration(20);"
+    },
+    {
+        "name": "getTleEpochAgeDays",
+        "category": "Satellites - Orbits",
+        "signature": "getTleEpochAgeDays()",
+        "description": "Returns the valid age of TLE's epoch in days. Satellites with older TLE data may be marked as outdated.",
+        "parameters": [],
+        "returnType": "int",
+        "returnDescription": "Valid TLE epoch age in days (default: 30).",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: 30."
+        },
+        "example": "var age = Satellites.getTleEpochAgeDays();\ncore.debug('TLE epoch age: ' + age + ' days');"
+    },
+    {
+        "name": "setTleEpochAgeDays",
+        "category": "Satellites - Orbits",
+        "signature": "setTleEpochAgeDays(int age)",
+        "description": "Sets the valid age of TLE's epoch in days. Satellites with older TLE data may be marked as outdated.",
+        "parameters": [
+            {"name": "age", "type": "int", "description": "Valid TLE epoch age in days", "required": true}
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: 30. Saved to settings."
+        },
+        "example": "// Tighter TLE validity\nSatellites.setTleEpochAgeDays(15);\n\n// Check current value\nvar current = Satellites.getTleEpochAgeDays();\ncore.debug('TLE epoch age: ' + current + ' days');\n\n// Reset to default\nSatellites.setTleEpochAgeDays(30);"
+    },
+    {
+        "name": "recalculateOrbitLines",
+        "category": "Satellites - Orbits",
+        "signature": "recalculateOrbitLines()",
+        "description": "Recalculates all orbit lines. Useful after changing orbit line settings.",
+        "parameters": [],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Recalculates orbit lines for all satellites."
+        },
+        "example": "// Recalculate all orbit lines\nSatellites.recalculateOrbitLines();\ncore.debug('Orbit lines recalculated');"
+    },
+    {
+        "name": "setFlagUmbraVisible",
+        "category": "Satellites - Shadows",
+        "signature": "setFlagUmbraVisible(bool b)",
+        "description": "Sets whether the ring of Earth's umbra should be displayed.",
+        "parameters": [
+            {"name": "b", "type": "bool", "description": "true to show the umbra ring, false to hide", "required": true}
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: false. Saved to settings."
+        },
+        "example": "// Show Earth's umbra ring\nSatellites.setFlagUmbraVisible(true);\n\n// Check current state\nvar visible = Satellites.getFlagUmbraVisible();\ncore.debug('Umbra visible: ' + visible);\n\n// Hide the umbra ring\nSatellites.setFlagUmbraVisible(false);"
+    },
+    {
+        "name": "getFlagUmbraVisible",
+        "category": "Satellites - Shadows",
+        "signature": "getFlagUmbraVisible()",
+        "description": "Returns whether the ring of Earth's umbra is displayed.",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if the umbra ring is visible, false otherwise.",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: false."
+        },
+        "example": "if (Satellites.getFlagUmbraVisible()) {\n    core.debug('Earth umbra ring is visible');\n} else {\n    Satellites.setFlagUmbraVisible(true);\n}"
+    },
+    {
+        "name": "setFlagUmbraAtFixedAltitude",
+        "category": "Satellites - Shadows",
+        "signature": "setFlagUmbraAtFixedAltitude(bool b)",
+        "description": "Sets whether the ring of Earth's umbra should be displayed at a fixed altitude (instead of following each satellite's altitude).",
+        "parameters": [
+            {"name": "b", "type": "bool", "description": "true to use fixed altitude, false to follow satellite altitude", "required": true}
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: false. Saved to settings."
+        },
+        "example": "// Use fixed altitude for umbra ring\nSatellites.setFlagUmbraAtFixedAltitude(true);\n\n// Check current state\nvar fixed = Satellites.getFlagUmbraAtFixedAltitude();\ncore.debug('Umbra at fixed altitude: ' + fixed);\n\n// Follow satellite altitude\nSatellites.setFlagUmbraAtFixedAltitude(false);"
+    },
+    {
+        "name": "getFlagUmbraAtFixedAltitude",
+        "category": "Satellites - Shadows",
+        "signature": "getFlagUmbraAtFixedAltitude()",
+        "description": "Returns whether the ring of Earth's umbra is displayed at a fixed altitude.",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if using fixed altitude, false otherwise.",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: false."
+        },
+        "example": "if (Satellites.getFlagUmbraAtFixedAltitude()) {\n    core.debug('Umbra ring uses fixed altitude');\n} else {\n    core.debug('Umbra ring follows satellite altitude');\n}"
+    },
+    {
+        "name": "getUmbraColor",
+        "category": "Satellites - Shadows",
+        "signature": "getUmbraColor()",
+        "description": "Returns the color used for the ring of Earth's umbra as a color object. Wrap the result in new Color(...) before reading its components.\n\nDefault: red (1.0, 0.0, 0.0).",
+        "parameters": [],
+        "returnType": "Vec3f",
+        "returnDescription": "RGB color as a color object. Wrap in new Color(...) to read components.",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: '1.0,0.0,0.0' (red). Wrap the result in new Color(...) before reading components on Qt6."
+        },
+        "example": "// Correct: wrap the returned color in a Color object\nvar color = new Color(Satellites.getUmbraColor());\ncore.debug('Umbra color: ' + color.toRGBString());\ncore.debug('Hex: ' + color.toHex());\n\nvar r = color.getR();\nvar g = color.getG();\nvar b = color.getB();\ncore.debug('R=' + r + ' G=' + g + ' B=' + b);"
+    },
+    {
+        "name": "setUmbraColor",
+        "category": "Satellites - Shadows",
+        "signature": "setUmbraColor(Vec3f c)",
+        "description": "Sets the color used for the ring of Earth's umbra.\n\nPass a color created with core.vec3f(r, g, b) or new Color(r, g, b).toVec3f().\n\nDefault: red (1.0, 0.0, 0.0).",
+        "parameters": [
+            {"name": "c", "type": "Vec3f", "description": "RGB color created with core.vec3f(r, g, b) or new Color(r, g, b).toVec3f(), where r,g,b range 0.0-1.0.", "required": true}
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: '1.0,0.0,0.0' (red). Saved to settings."
+        },
+        "example": "// Method 1: simple color with core.vec3f\nSatellites.setUmbraColor(core.vec3f(1.0, 0.5, 0.0));\ncore.debug('Set umbra color to orange');\n\n// Method 2: Color object (recommended when computing/modifying)\nvar orange = new Color(1.0, 0.5, 0.0);\nSatellites.setUmbraColor(orange.toVec3f());\n\n// Read back the current color\nvar current = new Color(Satellites.getUmbraColor());\ncore.debug('Current umbra color: ' + current.toRGBString());"
+    },
+    {
+        "name": "getUmbraAltitude",
+        "category": "Satellites - Shadows",
+        "signature": "getUmbraAltitude()",
+        "description": "Returns the fixed distance for the center of the visualized Earth's umbra.",
+        "parameters": [],
+        "returnType": "double",
+        "returnDescription": "Fixed altitude in kilometers (default: 1000.0).",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: 1000.0 km."
+        },
+        "example": "var alt = Satellites.getUmbraAltitude();\ncore.debug('Umbra altitude: ' + alt + ' km');"
+    },
+    {
+        "name": "setUmbraAltitude",
+        "category": "Satellites - Shadows",
+        "signature": "setUmbraAltitude(double d)",
+        "description": "Sets the fixed distance for the center of the visualized Earth's umbra.",
+        "parameters": [
+            {"name": "d", "type": "double", "description": "Fixed altitude in kilometers", "required": true}
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: 1000.0 km. Saved to settings."
+        },
+        "example": "// Set umbra altitude to 500 km\nSatellites.setUmbraAltitude(500.0);\n\n// Check current value\nvar current = Satellites.getUmbraAltitude();\ncore.debug('Umbra altitude: ' + current + ' km');\n\n// Reset to default\nSatellites.setUmbraAltitude(1000.0);"
+    },
+    {
+        "name": "setFlagPenumbraVisible",
+        "category": "Satellites - Shadows",
+        "signature": "setFlagPenumbraVisible(bool b)",
+        "description": "Sets whether the ring of Earth's penumbra should be displayed.",
+        "parameters": [
+            {"name": "b", "type": "bool", "description": "true to show the penumbra ring, false to hide", "required": true}
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: false. Saved to settings."
+        },
+        "example": "// Show Earth's penumbra ring\nSatellites.setFlagPenumbraVisible(true);\n\n// Check current state\nvar visible = Satellites.getFlagPenumbraVisible();\ncore.debug('Penumbra visible: ' + visible);\n\n// Hide the penumbra ring\nSatellites.setFlagPenumbraVisible(false);"
+    },
+    {
+        "name": "getFlagPenumbraVisible",
+        "category": "Satellites - Shadows",
+        "signature": "getFlagPenumbraVisible()",
+        "description": "Returns whether the ring of Earth's penumbra is displayed.",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if the penumbra ring is visible, false otherwise.",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: false."
+        },
+        "example": "if (Satellites.getFlagPenumbraVisible()) {\n    core.debug('Earth penumbra ring is visible');\n} else {\n    Satellites.setFlagPenumbraVisible(true);\n}"
+    },
+    {
+        "name": "getPenumbraColor",
+        "category": "Satellites - Shadows",
+        "signature": "getPenumbraColor()",
+        "description": "Returns the color used for the ring of Earth's penumbra as a color object. Wrap the result in new Color(...) before reading its components.\n\nDefault: red (1.0, 0.0, 0.0).",
+        "parameters": [],
+        "returnType": "Vec3f",
+        "returnDescription": "RGB color as a color object. Wrap in new Color(...) to read components.",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: '1.0,0.0,0.0' (red). Wrap the result in new Color(...) before reading components on Qt6."
+        },
+        "example": "// Correct: wrap the returned color in a Color object\nvar color = new Color(Satellites.getPenumbraColor());\ncore.debug('Penumbra color: ' + color.toRGBString());\ncore.debug('Hex: ' + color.toHex());\n\nvar r = color.getR();\nvar g = color.getG();\nvar b = color.getB();\ncore.debug('R=' + r + ' G=' + g + ' B=' + b);"
+    },
+    {
+        "name": "setPenumbraColor",
+        "category": "Satellites - Shadows",
+        "signature": "setPenumbraColor(Vec3f c)",
+        "description": "Sets the color used for the ring of Earth's penumbra.\n\nPass a color created with core.vec3f(r, g, b) or new Color(r, g, b).toVec3f().\n\nDefault: red (1.0, 0.0, 0.0).",
+        "parameters": [
+            {"name": "c", "type": "Vec3f", "description": "RGB color created with core.vec3f(r, g, b) or new Color(r, g, b).toVec3f(), where r,g,b range 0.0-1.0.", "required": true}
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: '1.0,0.0,0.0' (red). Saved to settings."
+        },
+        "example": "// Method 1: simple color with core.vec3f\nSatellites.setPenumbraColor(core.vec3f(0.5, 0.5, 1.0));\ncore.debug('Set penumbra color to light blue');\n\n// Method 2: Color object (recommended when computing/modifying)\nvar lightBlue = new Color(0.5, 0.5, 1.0);\nSatellites.setPenumbraColor(lightBlue.toVec3f());\n\n// Read back the current color\nvar current = new Color(Satellites.getPenumbraColor());\ncore.debug('Current penumbra color: ' + current.toRGBString());"
+    },
+    {
+        "name": "setFlagCFKnownStdMagnitude",
+        "category": "Satellites - Custom Filters",
+        "signature": "setFlagCFKnownStdMagnitude(bool b)",
+        "description": "Enables or disables the custom filter for satellites with a known standard magnitude.",
+        "parameters": [
+            {"name": "b", "type": "bool", "description": "true to enable the filter, false to disable", "required": true}
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: false. Saved to settings."
+        },
+        "example": "// Enable standard magnitude filter\nSatellites.setFlagCFKnownStdMagnitude(true);\n\n// Check current state\nvar enabled = Satellites.getFlagCFKnownStdMagnitude();\ncore.debug('CF known magnitude filter: ' + enabled);\n\n// Disable the filter\nSatellites.setFlagCFKnownStdMagnitude(false);"
+    },
+    {
+        "name": "getFlagCFKnownStdMagnitude",
+        "category": "Satellites - Custom Filters",
+        "signature": "getFlagCFKnownStdMagnitude()",
+        "description": "Returns whether the custom filter for satellites with a known standard magnitude is enabled.",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if the filter is enabled, false otherwise.",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: false."
+        },
+        "example": "if (Satellites.getFlagCFKnownStdMagnitude()) {\n    core.debug('Standard magnitude filter is enabled');\n} else {\n    core.debug('Standard magnitude filter is disabled');\n}"
+    },
+    {
+        "name": "setFlagCFApogee",
+        "category": "Satellites - Custom Filters",
+        "signature": "setFlagCFApogee(bool b)",
+        "description": "Enables or disables the custom filter for satellite apogee.",
+        "parameters": [
+            {"name": "b", "type": "bool", "description": "true to enable the filter, false to disable", "required": true}
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: false. Saved to settings."
+        },
+        "example": "// Enable apogee filter\nSatellites.setFlagCFApogee(true);\n\n// Check current state\nvar enabled = Satellites.getFlagCFApogee();\ncore.debug('CF apogee filter: ' + enabled);\n\n// Disable the filter\nSatellites.setFlagCFApogee(false);"
+    },
+    {
+        "name": "getFlagCFApogee",
+        "category": "Satellites - Custom Filters",
+        "signature": "getFlagCFApogee()",
+        "description": "Returns whether the custom filter for satellite apogee is enabled.",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if the filter is enabled, false otherwise.",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: false."
+        },
+        "example": "if (Satellites.getFlagCFApogee()) {\n    core.debug('Apogee filter is enabled');\n} else {\n    core.debug('Apogee filter is disabled');\n}"
+    },
+    {
+        "name": "setMaxCFApogee",
+        "category": "Satellites - Custom Filters",
+        "signature": "setMaxCFApogee(double v)",
+        "description": "Sets the maximum value for the custom apogee filter (in kilometers).",
+        "parameters": [
+            {"name": "v", "type": "double", "description": "Maximum apogee in kilometers", "required": true}
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: 55000.0 km. Saved to settings."
+        },
+        "example": "// Set maximum apogee to 40000 km\nSatellites.setMaxCFApogee(40000.0);\n\n// Check current value\nvar max = Satellites.getMaxCFApogee();\ncore.debug('Max apogee: ' + max + ' km');\n\n// Reset to default\nSatellites.setMaxCFApogee(55000.0);"
+    },
+    {
+        "name": "getMaxCFApogee",
+        "category": "Satellites - Custom Filters",
+        "signature": "getMaxCFApogee()",
+        "description": "Returns the maximum value for the custom apogee filter (in kilometers).",
+        "parameters": [],
+        "returnType": "double",
+        "returnDescription": "Maximum apogee in kilometers (default: 55000.0).",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: 55000.0 km."
+        },
+        "example": "var max = Satellites.getMaxCFApogee();\ncore.debug('Max apogee: ' + max + ' km');"
+    },
+    {
+        "name": "setMinCFApogee",
+        "category": "Satellites - Custom Filters",
+        "signature": "setMinCFApogee(double v)",
+        "description": "Sets the minimum value for the custom apogee filter (in kilometers).",
+        "parameters": [
+            {"name": "v", "type": "double", "description": "Minimum apogee in kilometers", "required": true}
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: 20000.0 km. Saved to settings."
+        },
+        "example": "// Set minimum apogee to 25000 km\nSatellites.setMinCFApogee(25000.0);\n\n// Check current value\nvar min = Satellites.getMinCFApogee();\ncore.debug('Min apogee: ' + min + ' km');\n\n// Reset to default\nSatellites.setMinCFApogee(20000.0);"
+    },
+    {
+        "name": "getMinCFApogee",
+        "category": "Satellites - Custom Filters",
+        "signature": "getMinCFApogee()",
+        "description": "Returns the minimum value for the custom apogee filter (in kilometers).",
+        "parameters": [],
+        "returnType": "double",
+        "returnDescription": "Minimum apogee in kilometers (default: 20000.0).",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: 20000.0 km."
+        },
+        "example": "var min = Satellites.getMinCFApogee();\ncore.debug('Min apogee: ' + min + ' km');"
+    },
+    {
+        "name": "setFlagCFPerigee",
+        "category": "Satellites - Custom Filters",
+        "signature": "setFlagCFPerigee(bool b)",
+        "description": "Enables or disables the custom filter for satellite perigee.",
+        "parameters": [
+            {"name": "b", "type": "bool", "description": "true to enable the filter, false to disable", "required": true}
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: false. Saved to settings."
+        },
+        "example": "// Enable perigee filter\nSatellites.setFlagCFPerigee(true);\n\n// Check current state\nvar enabled = Satellites.getFlagCFPerigee();\ncore.debug('CF perigee filter: ' + enabled);\n\n// Disable the filter\nSatellites.setFlagCFPerigee(false);"
+    },
+    {
+        "name": "getFlagCFPerigee",
+        "category": "Satellites - Custom Filters",
+        "signature": "getFlagCFPerigee()",
+        "description": "Returns whether the custom filter for satellite perigee is enabled.",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if the filter is enabled, false otherwise.",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: false."
+        },
+        "example": "if (Satellites.getFlagCFPerigee()) {\n    core.debug('Perigee filter is enabled');\n} else {\n    core.debug('Perigee filter is disabled');\n}"
+    },
+    {
+        "name": "setMaxCFPerigee",
+        "category": "Satellites - Custom Filters",
+        "signature": "setMaxCFPerigee(double v)",
+        "description": "Sets the maximum value for the custom perigee filter (in kilometers).",
+        "parameters": [
+            {"name": "v", "type": "double", "description": "Maximum perigee in kilometers", "required": true}
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: 1500.0 km. Saved to settings."
+        },
+        "example": "// Set maximum perigee to 1000 km\nSatellites.setMaxCFPerigee(1000.0);\n\n// Check current value\nvar max = Satellites.getMaxCFPerigee();\ncore.debug('Max perigee: ' + max + ' km');\n\n// Reset to default\nSatellites.setMaxCFPerigee(1500.0);"
+    },
+    {
+        "name": "getMaxCFPerigee",
+        "category": "Satellites - Custom Filters",
+        "signature": "getMaxCFPerigee()",
+        "description": "Returns the maximum value for the custom perigee filter (in kilometers).",
+        "parameters": [],
+        "returnType": "double",
+        "returnDescription": "Maximum perigee in kilometers (default: 1500.0).",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: 1500.0 km."
+        },
+        "example": "var max = Satellites.getMaxCFPerigee();\ncore.debug('Max perigee: ' + max + ' km');"
+    },
+    {
+        "name": "setMinCFPerigee",
+        "category": "Satellites - Custom Filters",
+        "signature": "setMinCFPerigee(double v)",
+        "description": "Sets the minimum value for the custom perigee filter (in kilometers).",
+        "parameters": [
+            {"name": "v", "type": "double", "description": "Minimum perigee in kilometers", "required": true}
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: 200.0 km. Saved to settings."
+        },
+        "example": "// Set minimum perigee to 300 km\nSatellites.setMinCFPerigee(300.0);\n\n// Check current value\nvar min = Satellites.getMinCFPerigee();\ncore.debug('Min perigee: ' + min + ' km');\n\n// Reset to default\nSatellites.setMinCFPerigee(200.0);"
+    },
+    {
+        "name": "getMinCFPerigee",
+        "category": "Satellites - Custom Filters",
+        "signature": "getMinCFPerigee()",
+        "description": "Returns the minimum value for the custom perigee filter (in kilometers).",
+        "parameters": [],
+        "returnType": "double",
+        "returnDescription": "Minimum perigee in kilometers (default: 200.0).",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: 200.0 km."
+        },
+        "example": "var min = Satellites.getMinCFPerigee();\ncore.debug('Min perigee: ' + min + ' km');"
+    },
+    {
+        "name": "setFlagCFEccentricity",
+        "category": "Satellites - Custom Filters",
+        "signature": "setFlagCFEccentricity(bool b)",
+        "description": "Enables or disables the custom filter for satellite orbital eccentricity.",
+        "parameters": [
+            {"name": "b", "type": "bool", "description": "true to enable the filter, false to disable", "required": true}
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: false. Saved to settings."
+        },
+        "example": "// Enable eccentricity filter\nSatellites.setFlagCFEccentricity(true);\n\n// Check current state\nvar enabled = Satellites.getFlagCFEccentricity();\ncore.debug('CF eccentricity filter: ' + enabled);\n\n// Disable the filter\nSatellites.setFlagCFEccentricity(false);"
+    },
+    {
+        "name": "getFlagCFEccentricity",
+        "category": "Satellites - Custom Filters",
+        "signature": "getFlagCFEccentricity()",
+        "description": "Returns whether the custom filter for satellite orbital eccentricity is enabled.",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if the filter is enabled, false otherwise.",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: false."
+        },
+        "example": "if (Satellites.getFlagCFEccentricity()) {\n    core.debug('Eccentricity filter is enabled');\n} else {\n    core.debug('Eccentricity filter is disabled');\n}"
+    },
+    {
+        "name": "setMaxCFEccentricity",
+        "category": "Satellites - Custom Filters",
+        "signature": "setMaxCFEccentricity(double v)",
+        "description": "Sets the maximum value for the custom eccentricity filter.",
+        "parameters": [
+            {"name": "v", "type": "double", "description": "Maximum eccentricity (0.0 to 1.0)", "required": true}
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: 0.9. Saved to settings."
+        },
+        "example": "// Set maximum eccentricity to 0.5\nSatellites.setMaxCFEccentricity(0.5);\n\n// Check current value\nvar max = Satellites.getMaxCFEccentricity();\ncore.debug('Max eccentricity: ' + max);\n\n// Reset to default\nSatellites.setMaxCFEccentricity(0.9);"
+    },
+    {
+        "name": "getMaxCFEccentricity",
+        "category": "Satellites - Custom Filters",
+        "signature": "getMaxCFEccentricity()",
+        "description": "Returns the maximum value for the custom eccentricity filter.",
+        "parameters": [],
+        "returnType": "double",
+        "returnDescription": "Maximum eccentricity (default: 0.9).",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: 0.9."
+        },
+        "example": "var max = Satellites.getMaxCFEccentricity();\ncore.debug('Max eccentricity: ' + max);"
+    },
+    {
+        "name": "setMinCFEccentricity",
+        "category": "Satellites - Custom Filters",
+        "signature": "setMinCFEccentricity(double v)",
+        "description": "Sets the minimum value for the custom eccentricity filter.",
+        "parameters": [
+            {"name": "v", "type": "double", "description": "Minimum eccentricity (0.0 to 1.0)", "required": true}
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: 0.3. Saved to settings."
+        },
+        "example": "// Set minimum eccentricity to 0.1\nSatellites.setMinCFEccentricity(0.1);\n\n// Check current value\nvar min = Satellites.getMinCFEccentricity();\ncore.debug('Min eccentricity: ' + min);\n\n// Reset to default\nSatellites.setMinCFEccentricity(0.3);"
+    },
+    {
+        "name": "getMinCFEccentricity",
+        "category": "Satellites - Custom Filters",
+        "signature": "getMinCFEccentricity()",
+        "description": "Returns the minimum value for the custom eccentricity filter.",
+        "parameters": [],
+        "returnType": "double",
+        "returnDescription": "Minimum eccentricity (default: 0.3).",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: 0.3."
+        },
+        "example": "var min = Satellites.getMinCFEccentricity();\ncore.debug('Min eccentricity: ' + min);"
+    },
+    {
+        "name": "setFlagCFPeriod",
+        "category": "Satellites - Custom Filters",
+        "signature": "setFlagCFPeriod(bool b)",
+        "description": "Enables or disables the custom filter for satellite orbital period.",
+        "parameters": [
+            {"name": "b", "type": "bool", "description": "true to enable the filter, false to disable", "required": true}
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: false. Saved to settings."
+        },
+        "example": "// Enable period filter\nSatellites.setFlagCFPeriod(true);\n\n// Check current state\nvar enabled = Satellites.getFlagCFPeriod();\ncore.debug('CF period filter: ' + enabled);\n\n// Disable the filter\nSatellites.setFlagCFPeriod(false);"
+    },
+    {
+        "name": "getFlagCFPeriod",
+        "category": "Satellites - Custom Filters",
+        "signature": "getFlagCFPeriod()",
+        "description": "Returns whether the custom filter for satellite orbital period is enabled.",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if the filter is enabled, false otherwise.",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: false."
+        },
+        "example": "if (Satellites.getFlagCFPeriod()) {\n    core.debug('Period filter is enabled');\n} else {\n    core.debug('Period filter is disabled');\n}"
+    },
+    {
+        "name": "setMaxCFPeriod",
+        "category": "Satellites - Custom Filters",
+        "signature": "setMaxCFPeriod(double v)",
+        "description": "Sets the maximum value for the custom period filter (in minutes).",
+        "parameters": [
+            {"name": "v", "type": "double", "description": "Maximum orbital period in minutes", "required": true}
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: 150.0 minutes. Saved to settings."
+        },
+        "example": "// Set maximum period to 120 minutes\nSatellites.setMaxCFPeriod(120.0);\n\n// Check current value\nvar max = Satellites.getMaxCFPeriod();\ncore.debug('Max period: ' + max + ' min');\n\n// Reset to default\nSatellites.setMaxCFPeriod(150.0);"
+    },
+    {
+        "name": "getMaxCFPeriod",
+        "category": "Satellites - Custom Filters",
+        "signature": "getMaxCFPeriod()",
+        "description": "Returns the maximum value for the custom period filter (in minutes).",
+        "parameters": [],
+        "returnType": "double",
+        "returnDescription": "Maximum orbital period in minutes (default: 150.0).",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: 150.0 minutes."
+        },
+        "example": "var max = Satellites.getMaxCFPeriod();\ncore.debug('Max period: ' + max + ' min');"
+    },
+    {
+        "name": "setMinCFPeriod",
+        "category": "Satellites - Custom Filters",
+        "signature": "setMinCFPeriod(double v)",
+        "description": "Sets the minimum value for the custom period filter (in minutes).",
+        "parameters": [
+            {"name": "v", "type": "double", "description": "Minimum orbital period in minutes", "required": true}
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: 0.0 minutes. Saved to settings."
+        },
+        "example": "// Set minimum period to 60 minutes\nSatellites.setMinCFPeriod(60.0);\n\n// Check current value\nvar min = Satellites.getMinCFPeriod();\ncore.debug('Min period: ' + min + ' min');\n\n// Reset to default\nSatellites.setMinCFPeriod(0.0);"
+    },
+    {
+        "name": "getMinCFPeriod",
+        "category": "Satellites - Custom Filters",
+        "signature": "getMinCFPeriod()",
+        "description": "Returns the minimum value for the custom period filter (in minutes).",
+        "parameters": [],
+        "returnType": "double",
+        "returnDescription": "Minimum orbital period in minutes (default: 0.0).",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: 0.0 minutes."
+        },
+        "example": "var min = Satellites.getMinCFPeriod();\ncore.debug('Min period: ' + min + ' min');"
+    },
+    {
+        "name": "setFlagCFInclination",
+        "category": "Satellites - Custom Filters",
+        "signature": "setFlagCFInclination(bool b)",
+        "description": "Enables or disables the custom filter for satellite orbital inclination.",
+        "parameters": [
+            {"name": "b", "type": "bool", "description": "true to enable the filter, false to disable", "required": true}
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: false. Saved to settings."
+        },
+        "example": "// Enable inclination filter\nSatellites.setFlagCFInclination(true);\n\n// Check current state\nvar enabled = Satellites.getFlagCFInclination();\ncore.debug('CF inclination filter: ' + enabled);\n\n// Disable the filter\nSatellites.setFlagCFInclination(false);"
+    },
+    {
+        "name": "getFlagCFInclination",
+        "category": "Satellites - Custom Filters",
+        "signature": "getFlagCFInclination()",
+        "description": "Returns whether the custom filter for satellite orbital inclination is enabled.",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if the filter is enabled, false otherwise.",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: false."
+        },
+        "example": "if (Satellites.getFlagCFInclination()) {\n    core.debug('Inclination filter is enabled');\n} else {\n    core.debug('Inclination filter is disabled');\n}"
+    },
+    {
+        "name": "setMaxCFInclination",
+        "category": "Satellites - Custom Filters",
+        "signature": "setMaxCFInclination(double v)",
+        "description": "Sets the maximum value for the custom inclination filter (in degrees).",
+        "parameters": [
+            {"name": "v", "type": "double", "description": "Maximum inclination in degrees", "required": true}
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: 180.0 degrees. Saved to settings."
+        },
+        "example": "// Set maximum inclination to 90 degrees\nSatellites.setMaxCFInclination(90.0);\n\n// Check current value\nvar max = Satellites.getMaxCFInclination();\ncore.debug('Max inclination: ' + max + '°');\n\n// Reset to default\nSatellites.setMaxCFInclination(180.0);"
+    },
+    {
+        "name": "getMaxCFInclination",
+        "category": "Satellites - Custom Filters",
+        "signature": "getMaxCFInclination()",
+        "description": "Returns the maximum value for the custom inclination filter (in degrees).",
+        "parameters": [],
+        "returnType": "double",
+        "returnDescription": "Maximum inclination in degrees (default: 180.0).",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: 180.0 degrees."
+        },
+        "example": "var max = Satellites.getMaxCFInclination();\ncore.debug('Max inclination: ' + max + '°');"
+    },
+    {
+        "name": "setMinCFInclination",
+        "category": "Satellites - Custom Filters",
+        "signature": "setMinCFInclination(double v)",
+        "description": "Sets the minimum value for the custom inclination filter (in degrees).",
+        "parameters": [
+            {"name": "v", "type": "double", "description": "Minimum inclination in degrees", "required": true}
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: 120.0 degrees. Saved to settings."
+        },
+        "example": "// Set minimum inclination to 30 degrees\nSatellites.setMinCFInclination(30.0);\n\n// Check current value\nvar min = Satellites.getMinCFInclination();\ncore.debug('Min inclination: ' + min + '°');\n\n// Reset to default\nSatellites.setMinCFInclination(120.0);"
+    },
+    {
+        "name": "getMinCFInclination",
+        "category": "Satellites - Custom Filters",
+        "signature": "getMinCFInclination()",
+        "description": "Returns the minimum value for the custom inclination filter (in degrees).",
+        "parameters": [],
+        "returnType": "double",
+        "returnDescription": "Minimum inclination in degrees (default: 120.0).",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: 120.0 degrees."
+        },
+        "example": "var min = Satellites.getMinCFInclination();\ncore.debug('Min inclination: ' + min + '°');"
+    },
+    {
+        "name": "setFlagCFRCS",
+        "category": "Satellites - Custom Filters",
+        "signature": "setFlagCFRCS(bool b)",
+        "description": "Enables or disables the custom filter for satellite RCS (Radar Cross-Section).",
+        "parameters": [
+            {"name": "b", "type": "bool", "description": "true to enable the filter, false to disable", "required": true}
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: false. Saved to settings."
+        },
+        "example": "// Enable RCS filter\nSatellites.setFlagCFRCS(true);\n\n// Check current state\nvar enabled = Satellites.getFlagCFRCS();\ncore.debug('CF RCS filter: ' + enabled);\n\n// Disable the filter\nSatellites.setFlagCFRCS(false);"
+    },
+    {
+        "name": "getFlagCFRCS",
+        "category": "Satellites - Custom Filters",
+        "signature": "getFlagCFRCS()",
+        "description": "Returns whether the custom filter for satellite RCS (Radar Cross-Section) is enabled.",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if the filter is enabled, false otherwise.",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: false."
+        },
+        "example": "if (Satellites.getFlagCFRCS()) {\n    core.debug('RCS filter is enabled');\n} else {\n    core.debug('RCS filter is disabled');\n}"
+    },
+    {
+        "name": "setMaxCFRCS",
+        "category": "Satellites - Custom Filters",
+        "signature": "setMaxCFRCS(double v)",
+        "description": "Sets the maximum value for the custom RCS filter (in square meters).",
+        "parameters": [
+            {"name": "v", "type": "double", "description": "Maximum RCS in square meters", "required": true}
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: 100.0 m². Saved to settings."
+        },
+        "example": "// Set maximum RCS to 50 m²\nSatellites.setMaxCFRCS(50.0);\n\n// Check current value\nvar max = Satellites.getMaxCFRCS();\ncore.debug('Max RCS: ' + max + ' m²');\n\n// Reset to default\nSatellites.setMaxCFRCS(100.0);"
+    },
+    {
+        "name": "getMaxCFRCS",
+        "category": "Satellites - Custom Filters",
+        "signature": "getMaxCFRCS()",
+        "description": "Returns the maximum value for the custom RCS filter (in square meters).",
+        "parameters": [],
+        "returnType": "double",
+        "returnDescription": "Maximum RCS in square meters (default: 100.0).",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: 100.0 m²."
+        },
+        "example": "var max = Satellites.getMaxCFRCS();\ncore.debug('Max RCS: ' + max + ' m²');"
+    },
+    {
+        "name": "setMinCFRCS",
+        "category": "Satellites - Custom Filters",
+        "signature": "setMinCFRCS(double v)",
+        "description": "Sets the minimum value for the custom RCS filter (in square meters).",
+        "parameters": [
+            {"name": "v", "type": "double", "description": "Minimum RCS in square meters", "required": true}
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: 0.1 m². Saved to settings."
+        },
+        "example": "// Set minimum RCS to 0.5 m²\nSatellites.setMinCFRCS(0.5);\n\n// Check current value\nvar min = Satellites.getMinCFRCS();\ncore.debug('Min RCS: ' + min + ' m²');\n\n// Reset to default\nSatellites.setMinCFRCS(0.1);"
+    },
+    {
+        "name": "getMinCFRCS",
+        "category": "Satellites - Custom Filters",
+        "signature": "getMinCFRCS()",
+        "description": "Returns the minimum value for the custom RCS filter (in square meters).",
+        "parameters": [],
+        "returnType": "double",
+        "returnDescription": "Minimum RCS in square meters (default: 0.1).",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: 0.1 m²."
+        },
+        "example": "var min = Satellites.getMinCFRCS();\ncore.debug('Min RCS: ' + min + ' m²');"
+    },
+    {
+        "name": "setFlagVFAltitude",
+        "category": "Satellites - Visual Filters",
+        "signature": "setFlagVFAltitude(bool b)",
+        "description": "Enables or disables the visual filter for satellite altitude. When enabled, only satellites with altitude in the specified range are shown.",
+        "parameters": [
+            {"name": "b", "type": "bool", "description": "true to enable the filter, false to disable", "required": true}
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: false. Saved to settings."
+        },
+        "example": "// Enable altitude filter\nSatellites.setFlagVFAltitude(true);\n\n// Check current state\nvar enabled = Satellites.getFlagVFAltitude();\ncore.debug('VF altitude filter: ' + enabled);\n\n// Disable the filter\nSatellites.setFlagVFAltitude(false);"
+    },
+    {
+        "name": "getFlagVFAltitude",
+        "category": "Satellites - Visual Filters",
+        "signature": "getFlagVFAltitude()",
+        "description": "Returns whether the visual filter for satellite altitude is enabled.",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if the filter is enabled, false otherwise.",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: false."
+        },
+        "example": "if (Satellites.getFlagVFAltitude()) {\n    core.debug('Altitude filter is enabled');\n} else {\n    core.debug('Altitude filter is disabled');\n}"
+    },
+    {
+        "name": "setMaxVFAltitude",
+        "category": "Satellites - Visual Filters",
+        "signature": "setMaxVFAltitude(double v)",
+        "description": "Sets the maximum value for the visual altitude filter (in kilometers).",
+        "parameters": [
+            {"name": "v", "type": "double", "description": "Maximum altitude in kilometers", "required": true}
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: 500.0 km. Saved to settings."
+        },
+        "example": "// Set maximum altitude to 1000 km\nSatellites.setMaxVFAltitude(1000.0);\n\n// Check current value\nvar max = Satellites.getMaxVFAltitude();\ncore.debug('Max altitude: ' + max + ' km');\n\n// Reset to default\nSatellites.setMaxVFAltitude(500.0);"
+    },
+    {
+        "name": "getMaxVFAltitude",
+        "category": "Satellites - Visual Filters",
+        "signature": "getMaxVFAltitude()",
+        "description": "Returns the maximum value for the visual altitude filter (in kilometers).",
+        "parameters": [],
+        "returnType": "double",
+        "returnDescription": "Maximum altitude in kilometers (default: 500.0).",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: 500.0 km."
+        },
+        "example": "var max = Satellites.getMaxVFAltitude();\ncore.debug('Max altitude: ' + max + ' km');"
+    },
+    {
+        "name": "setMinVFAltitude",
+        "category": "Satellites - Visual Filters",
+        "signature": "setMinVFAltitude(double v)",
+        "description": "Sets the minimum value for the visual altitude filter (in kilometers).",
+        "parameters": [
+            {"name": "v", "type": "double", "description": "Minimum altitude in kilometers", "required": true}
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: 200.0 km. Saved to settings."
+        },
+        "example": "// Set minimum altitude to 300 km\nSatellites.setMinVFAltitude(300.0);\n\n// Check current value\nvar min = Satellites.getMinVFAltitude();\ncore.debug('Min altitude: ' + min + ' km');\n\n// Reset to default\nSatellites.setMinVFAltitude(200.0);"
+    },
+    {
+        "name": "getMinVFAltitude",
+        "category": "Satellites - Visual Filters",
+        "signature": "getMinVFAltitude()",
+        "description": "Returns the minimum value for the visual altitude filter (in kilometers).",
+        "parameters": [],
+        "returnType": "double",
+        "returnDescription": "Minimum altitude in kilometers (default: 200.0).",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: 200.0 km."
+        },
+        "example": "var min = Satellites.getMinVFAltitude();\ncore.debug('Min altitude: ' + min + ' km');"
+    },
+    {
+        "name": "setFlagVFMagnitude",
+        "category": "Satellites - Visual Filters",
+        "signature": "setFlagVFMagnitude(bool b)",
+        "description": "Enables or disables the visual filter for satellite magnitude. When enabled, only satellites with magnitude in the specified range are shown.",
+        "parameters": [
+            {"name": "b", "type": "bool", "description": "true to enable the filter, false to disable", "required": true}
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: false. Saved to settings."
+        },
+        "example": "// Enable magnitude filter\nSatellites.setFlagVFMagnitude(true);\n\n// Check current state\nvar enabled = Satellites.getFlagVFMagnitude();\ncore.debug('VF magnitude filter: ' + enabled);\n\n// Disable the filter\nSatellites.setFlagVFMagnitude(false);"
+    },
+    {
+        "name": "getFlagVFMagnitude",
+        "category": "Satellites - Visual Filters",
+        "signature": "getFlagVFMagnitude()",
+        "description": "Returns whether the visual filter for satellite magnitude is enabled.",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if the filter is enabled, false otherwise.",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: false."
+        },
+        "example": "if (Satellites.getFlagVFMagnitude()) {\n    core.debug('Magnitude filter is enabled');\n} else {\n    core.debug('Magnitude filter is disabled');\n}"
+    },
+    {
+        "name": "setMaxVFMagnitude",
+        "category": "Satellites - Visual Filters",
+        "signature": "setMaxVFMagnitude(double v)",
+        "description": "Sets the maximum value for the visual magnitude filter.",
+        "parameters": [
+            {"name": "v", "type": "double", "description": "Maximum magnitude", "required": true}
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: -8.0. Saved to settings."
+        },
+        "example": "// Set maximum magnitude to 5\nSatellites.setMaxVFMagnitude(5.0);\n\n// Check current value\nvar max = Satellites.getMaxVFMagnitude();\ncore.debug('Max magnitude: ' + max);\n\n// Reset to default\nSatellites.setMaxVFMagnitude(-8.0);"
+    },
+    {
+        "name": "getMaxVFMagnitude",
+        "category": "Satellites - Visual Filters",
+        "signature": "getMaxVFMagnitude()",
+        "description": "Returns the maximum value for the visual magnitude filter.",
+        "parameters": [],
+        "returnType": "double",
+        "returnDescription": "Maximum magnitude (default: -8.0).",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: -8.0."
+        },
+        "example": "var max = Satellites.getMaxVFMagnitude();\ncore.debug('Max magnitude: ' + max);"
+    },
+    {
+        "name": "setMinVFMagnitude",
+        "category": "Satellites - Visual Filters",
+        "signature": "setMinVFMagnitude(double v)",
+        "description": "Sets the minimum value for the visual magnitude filter.",
+        "parameters": [
+            {"name": "v", "type": "double", "description": "Minimum magnitude", "required": true}
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: 8.0. Saved to settings."
+        },
+        "example": "// Set minimum magnitude to 4\nSatellites.setMinVFMagnitude(4.0);\n\n// Check current value\nvar min = Satellites.getMinVFMagnitude();\ncore.debug('Min magnitude: ' + min);\n\n// Reset to default\nSatellites.setMinVFMagnitude(8.0);"
+    },
+    {
+        "name": "getMinVFMagnitude",
+        "category": "Satellites - Visual Filters",
+        "signature": "getMinVFMagnitude()",
+        "description": "Returns the minimum value for the visual magnitude filter.",
+        "parameters": [],
+        "returnType": "double",
+        "returnDescription": "Minimum magnitude (default: 8.0).",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: 8.0."
+        },
+        "example": "var min = Satellites.getMinVFMagnitude();\ncore.debug('Min magnitude: ' + min);"
+    },
+    {
+        "name": "displayMessage",
+        "category": "Satellites - Utility",
+        "signature": "displayMessage(QString message, QString hexColor)",
+        "description": "Displays a temporary message on the screen for plugin-specific warnings and notifications.",
+        "parameters": [
+            {"name": "message", "type": "QString", "description": "Message text to display", "required": true},
+            {"name": "hexColor", "type": "QString", "description": "Color in hex format (e.g., '#999999' for gray)", "required": false, "default": "#999999"}
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Messages auto-hide after a few seconds. Default color: '#999999' (gray)."
+        },
+        "example": "// Display a warning message in orange\nSatellites.displayMessage('Satellite update failed!', '#ffaa00');\n\n// Display a message with default gray color\nSatellites.displayMessage('Catalog loaded');\n\n// Display an error message in red\nSatellites.displayMessage('Catalog format is invalid!', '#bb0000');"
     },
     {
         "name": "saveCatalog",
         "category": "Satellites - Data Management",
-        "signature": "void saveCatalog(QString path)",
+        "signature": "saveCatalog(QString path)",
         "description": "Saves the current satellite catalog (including custom visibility settings) to a JSON file.",
         "parameters": [
-            {
-                "name": "path",
-                "type": "QString",
-                "description": "File path to save the catalog. If empty, saves to default location.",
-                "required": false,
-                "default": ""
-            }
+            {"name": "path", "type": "QString", "description": "File path to save the catalog. If empty, saves to default location.", "required": false, "default": "\"\""}
         ],
         "returnType": "void",
-        "returnDescription": "none",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.14.0",
-            "notes": "Introduced in Stellarium 0.14.0"
+            "notes": "Saves to the default catalog path if no path is given."
         },
-        "example": "// Save to default location\nSatellites.saveCatalog();\n\n// Save to custom location\nSatellites.saveCatalog(\"/home/user/satellites_backup.json\");\ncore.debug(\"Satellite catalog saved\");"
-    },
-    {
-        "name": "getById",
-        "category": "Satellites - Information",
-        "signature": "SatelliteP getById(QString id)",
-        "description": "Returns a satellite object by its NORAD catalog number.",
-        "parameters": [
-            {
-                "name": "id",
-                "type": "QString",
-                "description": "NORAD catalog number",
-                "required": true
-            }
-        ],
-        "returnType": "SatelliteP",
-        "returnDescription": "Satellite object, or null if not found",
-        "type": "method",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0",
-            "notes": "Introduced in Stellarium 0.14.0"
-        },
-        "example": "var iss = Satellites.getById(\"25544\");\nif (iss) {\n    core.debug(\"Found ISS\");\n    core.moveToObject(iss.getEnglishName(), 3);\n}"
-    },
-    {
-        "name": "getSatellites",
-        "category": "Satellites - Information",
-        "signature": "QHash<QString,QString> getSatellites(QString group, int status)",
-        "description": "Returns a hash of satellites filtered by group and visibility status. Status values: 0=Visible, 1=NotVisible, 2=Both, 3=NewlyAdded, 4=OrbitError.",
-        "parameters": [
-            {
-                "name": "group",
-                "type": "QString",
-                "description": "Group name (e.g., 'visual', 'starlink', 'iss'), empty for all",
-                "required": false,
-                "default": ""
-            },
-            {
-                "name": "status",
-                "type": "int",
-                "description": "Status filter: 0=Visible, 1=NotVisible, 2=Both, 3=NewlyAdded, 4=OrbitError",
-                "required": false,
-                "default": "2"
-            }
-        ],
-        "returnType": "QHash<QString,QString>",
-        "returnDescription": "Hash mapping satellite ID to satellite name",
-        "type": "method",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0",
-            "notes": "Introduced in Stellarium 0.14.0"
-        },
-        "example": "// Get all visible satellites\nvar sats = Satellites.getSatellites(\"\", 0);\ncore.debug(\"Visible satellites: \" + sats.keys().length);\n\n// Get all Starlink satellites\nvar starlink = Satellites.getSatellites(\"starlink\", 2);\nfor (var id in starlink) {\n    core.debug(starlink[id] + \" (NORAD: \" + id + \")\");\n}"
-    },
-    {
-        "name": "getGroups",
-        "category": "Satellites - Information",
-        "signature": "QSet<QString> getGroups()",
-        "description": "Returns the set of all satellite group names available in the current catalog (e.g., 'visual', 'starlink', 'iss', 'gps', 'communications').",
-        "parameters": [],
-        "returnType": "QSet<QString>",
-        "returnDescription": "Set of group names",
-        "type": "method",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0",
-            "notes": "Introduced in Stellarium 0.14.0"
-        },
-        "example": "var groups = Satellites.getGroups();\ncore.debug(\"Available satellite groups: \" + groups.values().join(\", \"));\n\n// Check if a group exists\nif (groups.contains(\"starlink\")) {\n    core.debug(\"Starlink satellites are available\");\n}"
-    },
-    {
-        "name": "getGroupIdList",
-        "category": "Satellites - Information",
-        "signature": "QStringList getGroupIdList()",
-        "description": "Returns a sorted list of all satellite group names available in the current catalog.",
-        "parameters": [],
-        "returnType": "QStringList",
-        "returnDescription": "Sorted list of group names",
-        "type": "method",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0",
-            "notes": "Introduced in Stellarium 0.14.0"
-        },
-        "example": "var groupList = Satellites.getGroupIdList();\ncore.debug(\"Groups: \" + groupList.join(\", \"));"
-    },
-    {
-        "name": "listAllIds",
-        "category": "Satellites - Information",
-        "signature": "QStringList listAllIds()",
-        "description": "Returns a list of all NORAD catalog numbers for satellites in the current catalog.",
-        "parameters": [],
-        "returnType": "QStringList",
-        "returnDescription": "List of satellite IDs (NORAD numbers)",
-        "type": "method",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0",
-            "notes": "Introduced in Stellarium 0.14.0"
-        },
-        "example": "var allIds = Satellites.listAllIds();\ncore.debug(\"Total satellites in catalog: \" + allIds.length);\n\n// Check if a specific satellite exists\nif (allIds.indexOf(\"25544\") >= 0) {\n    core.debug(\"ISS is in the catalog\");\n}"
-    },
-    {
-        "name": "listAllObjects",
-        "category": "Satellites - Search",
-        "signature": "QVector<QPair<QString,StelObjectP>> listAllObjects(bool inEnglish)",
-        "description": "Returns a list of all satellite objects with their names. This can be used for auto-completion and search.",
-        "parameters": [
-            {
-                "name": "inEnglish",
-                "type": "bool",
-                "description": "true to list English names, false for translated names",
-                "required": true
-            }
-        ],
-        "returnType": "QVector<QPair<QString,StelObjectP>>",
-        "returnDescription": "List of (name, object) pairs",
-        "type": "method",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0",
-            "notes": "Introduced in Stellarium 0.14.0"
-        },
-        "example": "var objects = Satellites.listAllObjects(false);\ncore.debug(\"Total satellites: \" + objects.length);\n\n// Print first 10 satellite names\nfor (var i = 0; i < Math.min(10, objects.length); i++) {\n    core.debug(objects[i].first);\n}"
-    },
-    {
-        "name": "searchByName",
-        "category": "Satellites - Search",
-        "signature": "StelObjectP searchByName(QString name)",
-        "description": "Searches for a satellite by its English name, NORAD number, or international designator.",
-        "parameters": [
-            {
-                "name": "name",
-                "type": "QString",
-                "description": "Satellite name (e.g., 'ISS', 'HST', 'NORAD 25544', '1998-067A')",
-                "required": true
-            }
-        ],
-        "returnType": "StelObjectP",
-        "returnDescription": "Satellite object, or null if not found",
-        "type": "method",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0",
-            "notes": "Case-insensitive search"
-        },
-        "example": "// Search by name\nvar iss = Satellites.searchByName(\"ISS\");\nif (iss) {\n    core.debug(\"Found: \" + iss.getEnglishName());\n    core.moveToObject(iss.getEnglishName(), 2);\n}\n\n// Search by NORAD number\nvar hst = Satellites.searchByName(\"NORAD 20580\");\nif (hst) {\n    core.debug(\"Found Hubble Space Telescope\");\n}"
-    },
-    {
-        "name": "searchByNameI18n",
-        "category": "Satellites - Search",
-        "signature": "StelObjectP searchByNameI18n(QString nameI18n)",
-        "description": "Searches for a satellite by its translated (localized) name.",
-        "parameters": [
-            {
-                "name": "nameI18n",
-                "type": "QString",
-                "description": "Localized satellite name",
-                "required": true
-            }
-        ],
-        "returnType": "StelObjectP",
-        "returnDescription": "Satellite object, or null if not found",
-        "type": "method",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0",
-            "notes": "Depends on current UI language"
-        },
-        "example": "// Search with current language name\nvar sat = Satellites.searchByNameI18n(\"محطة الفضاء الدولية\");\nif (sat) {\n    core.debug(\"Found satellite\");\n}"
-    },
-    {
-        "name": "searchByID",
-        "category": "Satellites - Search",
-        "signature": "StelObjectP searchByID(QString id)",
-        "description": "Searches for a satellite by its unique identifier (NORAD catalog number).",
-        "parameters": [
-            {
-                "name": "id",
-                "type": "QString",
-                "description": "NORAD catalog number (e.g., '25544' for ISS)",
-                "required": true
-            }
-        ],
-        "returnType": "StelObjectP",
-        "returnDescription": "Satellite object, or null if not found",
-        "type": "method",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0",
-            "notes": "Alternative to getById()"
-        },
-        "example": "var iss = Satellites.searchByID(\"25544\");\nif (iss) {\n    core.debug(\"ISS found!\");\n    core.moveToObject(iss.getEnglishName(), 3);\n}"
-    },
-    {
-        "name": "getLastSelectedSatelliteID",
-        "category": "Satellites - Information",
-        "signature": "QString getLastSelectedSatelliteID()",
-        "description": "Returns the NORAD ID of the last selected satellite in the GUI.",
-        "parameters": [],
-        "returnType": "QString",
-        "returnDescription": "NORAD catalog number of the last selected satellite",
-        "type": "method",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0",
-            "notes": "Introduced in Stellarium 0.14.0"
-        },
-        "example": "var lastId = Satellites.getLastSelectedSatelliteID();\nif (lastId) {\n    var sat = Satellites.getById(lastId);\n    if (sat) {\n        core.debug(\"Last selected: \" + sat.getEnglishName());\n    }\n}"
+        "example": "// Save to default location\nSatellites.saveCatalog();\ncore.debug('Satellite catalog saved');\n\n// Save to custom location\nSatellites.saveCatalog('/home/user/satellites_backup.json');\ncore.debug('Satellite catalog saved to backup file');"
     }
 ]

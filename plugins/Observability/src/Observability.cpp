@@ -231,6 +231,14 @@ void Observability::init()
             closeConnections();
         }
     });
+
+    // When the plugin is enabled at startup from the saved settings,
+    // flagEnabledChanged is never emitted, so do the same setup here.
+    if (flagEnabled)
+    {
+        createConnections();
+        recomputeData();
+    }
 }
 
 /////////////////////////////////////////////
@@ -1649,9 +1657,14 @@ void Observability::onLocationChanged(const StelLocation & location)
 
    updateSunMoonData();
 
-   // Force re-computation of ephemeris if the location changes
+   // Force re-computation of ephemeris if the location changes.
+   // draw() resets souChanged while the same object stays selected,
+   // so configChanged is what makes it recompute for the new location.
    souChanged     = true;
-   configChanged  = false;
+   configChanged  = true;
+   // The Full Moon times are shown in local time, so find them again too.
+   prevFullMoon   = 0.0;
+   nextFullMoon   = 0.0;
 
    getObjectObservability();
 }
@@ -1674,8 +1687,16 @@ void Observability::getObjectObservability()
 			lineBestNight.clear();
 			lineObservableRange.clear();
 
+			// Smallest zenith distance at transit during the year, from the
+			// declinations of the current target. culmAlt cannot be used here:
+			// it is only updated by today's ephemeris (which may be disabled),
+			// and may still hold the value of a previously selected object.
+			double minCulmAlt = M_PI;
+			for (int i=0; i<nDays; i++)
+				minCulmAlt = qMin(minCulmAlt, qAbs(mylat-objectDec[i]));
+
 			// Check if the target cannot be seen.
-			if (culmAlt >= (halfpi - refractedHorizonAlt))
+			if (minCulmAlt >= (halfpi - refractedHorizonAlt))
 			{
 				//ObsRange = q_("Source is not observable.");
 				//AcroCos = q_("No Acronychal nor Cosmical rise/set.");

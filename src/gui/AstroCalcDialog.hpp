@@ -642,6 +642,11 @@ private:
 	//! @return true if an opposition was found in the range, false otherwise
 	bool findNextOpposition(const PlanetP &planet, double startJD, double endJD, double &resultJD);
 
+	//! Select the celestial object in the current row without moving the view.
+	//! @param modelIndex The focused row in the celestial positions table.
+	//! @return true if the object was found and selected.
+	bool markCurrentCelestialPosition(const QModelIndex& modelIndex);
+
 	//! Finding and selecting an object by its name in specific JD
 	void goToObject(const QString &name, const double JD);
 
@@ -688,7 +693,6 @@ private:
 	bool findPreciseGreatestElongation(QPair<double, double>* out, PlanetP object1, StelObjectP object2, double JD, double stopJD, double step);
 	//! Calculation of quadratures
 	QMap<double, double> findQuadratureApproach(PlanetP& object1, StelObjectP& object2, double startJD, double stopJD);
-	bool findPreciseQuadrature(QPair<double, double>* out, PlanetP object1, StelObjectP object2, double JD, double stopJD, double step);
 	//! Calculation of stationary points
 	QMap<double, double> findStationaryPointApproach(PlanetP& object1, double startJD, double stopJD);
 	bool findPreciseStationaryPoint(QPair<double, double>* out, PlanetP object, double JD, double stopJD, double step, bool retrograde);

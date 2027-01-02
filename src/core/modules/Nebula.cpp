@@ -370,11 +370,11 @@ QString Nebula::getInfoString(const StelCore *core, const InfoStringGroup& flags
 		{
 			QString dx;
 			// distance in light years from parallax
-			float distance = 3.162e-5f/(qAbs(parallax)*4.848e-9f);
+			float distance = 1000.f*static_cast<float>(PARSEC_LY)/qAbs(parallax);
 			float distanceErr = 0.f;
 
 			if (parallaxErr>0.f)
-				distanceErr = qAbs(3.162e-5f/(qAbs(parallaxErr + parallax)*4.848e-9f) - distance);
+				distanceErr = qAbs(1000.f*static_cast<float>(PARSEC_LY)/qAbs(parallaxErr + parallax) - distance);
 
 			if (distanceErr>0.f)
 				dx = QString("%1%2%3").arg(QString::number(distance, 'f', 3)).arg(QChar(0x00B1)).arg(QString::number(distanceErr, 'f', 3));
@@ -1763,11 +1763,11 @@ QString Nebula::getNarration(const StelCore *core, const InfoStringGroup &flags)
 		{
 			QString dx;
 			// distance in light years from parallax
-			float distance = 3.162e-5f/(qAbs(parallax)*4.848e-9f);
+			float distance = 1000.f*static_cast<float>(PARSEC_LY)/qAbs(parallax);
 			float distanceErr = 0.f;
 
 			if (parallaxErr>0.f)
-				distanceErr = qAbs(3.162e-5f/(qAbs(parallaxErr + parallax)*4.848e-9f) - distance);
+				distanceErr = qAbs(1000.f*static_cast<float>(PARSEC_LY)/qAbs(parallaxErr + parallax) - distance);
 
 			if (distanceErr>0.f)
 				dx = QString("%1%2%3").arg(StelUtils::narrateDecimal(distance, 3)).arg(QChar(0x00B1)).arg(StelUtils::narrateDecimal(distanceErr, 3));

@@ -395,7 +395,7 @@ void main()
 	}
 	if (!fShader.log().isEmpty())
 	{
-		qCWarning(Atmo) << "Warnings while compiling Lightweight atmosphere fragment shader: " << vShader.log();
+		qCWarning(Atmo) << "Warnings while compiling Lightweight atmosphere fragment shader: " << fShader.log();
 	}
 
 	renderShaderProgram_.reset(new QOpenGLShaderProgram());
@@ -467,7 +467,7 @@ void main()
 	if (!lumProbeFShader.log().isEmpty())
 	{
 		qCWarning(Atmo) << "Warnings while compiling Lightweight atmosphere luminance probe fragment shader: "
-		                << vShader.log();
+		                << lumProbeFShader.log();
 	}
 
 	luminanceProbeProgram_.reset(new QOpenGLShaderProgram());

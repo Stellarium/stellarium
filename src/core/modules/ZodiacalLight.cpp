@@ -321,7 +321,7 @@ void main(void)
 		extinctionFactor = 1.;
 	}
 
-    vec4 color = texture2D(mainTex, texc)*vec4(brightness,1)*extinctionFactor;
+	vec4 color = texture2D(mainTex, texc)*vec4(brightness,1)*extinctionFactor;
 	FRAG_COLOR = color;
 }
 )";

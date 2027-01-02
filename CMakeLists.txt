@@ -48,7 +48,7 @@ ENDIF()
 # Note: Use integer versions instead of strings for easier handling if required
 SET(STELLARIUM_MAJOR 26)
 # Number of the release (0 is used before first release)
-SET(STELLARIUM_MINOR 3)
+SET(STELLARIUM_MINOR 4)
 IF(STELLARIUM_RELEASE_BUILD)
      ADD_DEFINITIONS(-DSTELLARIUM_RELEASE_BUILD)
      SET(CMAKE_BUILD_TYPE Release)
@@ -755,11 +755,15 @@ SET(CMAKE_INCLUDE_CURRENT_DIR ON)
 IF(ENABLE_SHOWMYSKY)
      ADD_DEFINITIONS(-DENABLE_SHOWMYSKY)
      CPMFindPackage(NAME ShowMySky-Qt${QT_VERSION_MAJOR}
-          URL https://github.com/10110111/CalcMySky/archive/refs/tags/v0.4.0.tar.gz
+          URL https://github.com/10110111/CalcMySky/archive/refs/tags/v0.4.0.tar.gz # Don't forget to remove the version workaround when updating!
           URL_HASH SHA256=1096f3c6067e05dd8c4df601b745cca5e88b843ad1328938e5dba69c1fcfb84f
           EXCLUDE_FROM_ALL yes
           OPTIONS "QT_VERSION ${QT_VERSION_MAJOR}")
      IF(ShowMySky-Qt${QT_VERSION_MAJOR}_ADDED)
+          # A workaround to https://gitlab.kitware.com/cmake/cmake/-/issues/26544
+          # Remove when updating CalcMySky to a newer release
+          SET_TARGET_PROPERTIES(version PROPERTIES AUTOMOC OFF AUTOUIC OFF)
+
           # Don't want to link to ShowMySky::ShowMySky directly, so find out its
           # include dir and lib location manually.
           GET_TARGET_PROPERTY(ShowMySky_INCLUDE_DIRECTORIES
@@ -1132,11 +1136,6 @@ IF(UNIX AND NOT WIN32)
 ELSE()
      ADD_DEFINITIONS(-DINSTALL_DATADIR=".")
      ADD_DEFINITIONS(-DINSTALL_LOCALEDIR="./locale")
-ENDIF()
-# For not installed debug builds with build directory path that not match sources directory path ${PROJECT_BINARY_DIR} != ${CMAKE_SOURCE_DIR}
-IF(CMAKE_BUILD_TYPE STREQUAL "Debug")
-     ADD_DEFINITIONS(-DINSTALL_DATADIR_FOR_DEBUG="${CMAKE_SOURCE_DIR}")
-     ADD_DEFINITIONS(-DINSTALL_LOCALEDIR_FOR_DEBUG="${CMAKE_SOURCE_DIR}")
 ENDIF()
 
 # Keep this for testing until AppVeyor plays nice (Qt6.10) with arm64.

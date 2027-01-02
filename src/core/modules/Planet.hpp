@@ -322,7 +322,7 @@ public:
 
 	// Draw the Planet
 	// @param eclipseFactor should be precomputed via SolarSystem::getSolarEclipseFactor().
-	virtual void draw(StelCore* core, float maxMagLabels, const QFont& planetNameFont, const double eclipseFactor);
+	virtual void draw(StelCore* core, float maxMagLabels, const QFont& planetNameFont, const double eclipseFactor, const StelProjectorP &proj2000, const bool currentLocationIsEarth);
 
 	///////////////////////////////////////////////////////////////////////////
 	// Methods specific to Planet

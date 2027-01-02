@@ -42,6 +42,7 @@ SET(stellarium_lib_SRCS
      core/StelSkyDrawer.hpp
      core/StelPainter.hpp
      core/StelPainter.cpp
+     core/StelTextCache.hpp
      core/MultiLevelJsonBase.hpp
      core/MultiLevelJsonBase.cpp
      core/StelSkyImageTile.hpp
@@ -373,6 +374,8 @@ IF(STELLARIUM_GUI_MODE STREQUAL "Standard")
           gui/ConfigureScreenshotsDialog.cpp
           gui/AstroCalcDialog.hpp
           gui/AstroCalcDialog.cpp
+          gui/AstroCalcPositionSelection.hpp
+          gui/AstroCalcPositionSelection.cpp
           gui/AstroCalcChart.hpp
           gui/AstroCalcChart.cpp
           gui/AstroCalcExtraEphemerisDialog.hpp
@@ -801,6 +804,19 @@ IF(ENABLE_TESTING)
      ADD_CUSTOM_TARGET(buildTests)
      SET_TARGET_PROPERTIES(buildTests PROPERTIES FOLDER "src/tests")
 
+     IF(STELLARIUM_GUI_MODE STREQUAL "Standard")
+          SET(tests_testAstroCalcPositionSelection_SRCS
+               tests/testAstroCalcPositionSelection.hpp
+               tests/testAstroCalcPositionSelection.cpp
+          )
+          ADD_EXECUTABLE(testAstroCalcPositionSelection ${tests_testAstroCalcPositionSelection_SRCS})
+          TARGET_LINK_LIBRARIES(testAstroCalcPositionSelection ${TESTS_LIBRARIES} Qt${QT_VERSION_MAJOR}::Widgets)
+          ADD_DEPENDENCIES(buildTests testAstroCalcPositionSelection)
+          ADD_TEST(testAstroCalcPositionSelection testAstroCalcPositionSelection)
+          SET_TARGET_PROPERTIES(testAstroCalcPositionSelection PROPERTIES FOLDER "src/tests")
+          SET_TESTS_PROPERTIES(testAstroCalcPositionSelection PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+     ENDIF()
+
      SET(tests_testDates_SRCS
           tests/testDates.hpp
           tests/testDates.cpp
@@ -860,6 +876,12 @@ IF(ENABLE_TESTING)
      ADD_DEPENDENCIES(buildTests testStelIniParser)
      ADD_TEST(testStelIniParser testStelIniParser)
      SET_TARGET_PROPERTIES(testStelIniParser PROPERTIES FOLDER "src/tests")
+
+     ADD_EXECUTABLE(testStelTextCache tests/testStelTextCache.cpp)
+     TARGET_LINK_LIBRARIES(testStelTextCache Qt${QT_VERSION_MAJOR}::Gui Qt${QT_VERSION_MAJOR}::Test)
+     ADD_DEPENDENCIES(buildTests testStelTextCache)
+     ADD_TEST(testStelTextCache testStelTextCache)
+     SET_TARGET_PROPERTIES(testStelTextCache PROPERTIES FOLDER "src/tests")
 
      SET(tests_testStelTextureLoadQueue_SRCS
           tests/testStelTextureLoadQueue.hpp

@@ -75,6 +75,7 @@ using namespace QtCharts;
 #endif
 
 #include "AstroCalcDialog.hpp"
+#include "AstroCalcPositionSelection.hpp"
 #include "AstroCalcExtraEphemerisDialog.hpp"
 #include "AstroCalcCustomStepsDialog.hpp"
 #include "ui_astroCalcDialog.h"
@@ -272,7 +273,9 @@ void AstroCalcDialog::createDialogContent()
 	ui->horizontalCoordinatesCheckBox->setChecked(conf->value("astrocalc/flag_horizontal_coordinates", false).toBool());
 	connect(ui->horizontalCoordinatesCheckBox, &QCheckBox::toggled, this, &AstroCalcDialog::saveCelestialPositionsHorizontalCoordinatesFlag);
 
-	connect(ui->celestialPositionsTreeWidget,   &QTreeWidget::doubleClicked,     this, &AstroCalcDialog::selectCurrentCelestialPosition);
+	auto* celestialSelection = new AstroCalcPositionSelection(ui->celestialPositionsTreeWidget);
+	connect(celestialSelection, &AstroCalcPositionSelection::positionActivated, this, &AstroCalcDialog::selectCurrentCelestialPosition);
+	connect(celestialSelection, &AstroCalcPositionSelection::positionChanged, this, &AstroCalcDialog::markCurrentCelestialPosition);
 	connect(ui->celestialPositionsUpdateButton, &QPushButton::clicked,           this, &AstroCalcDialog::currentCelestialPositions);
 	connect(ui->celestialPositionsSaveButton,   &QPushButton::clicked,           this, &AstroCalcDialog::saveCelestialPositions);
 	connect(ui->celestialCategoryComboBox,      qOverload<int>(&QComboBox::currentIndexChanged), this, &AstroCalcDialog::saveCelestialPositionsCategory);
@@ -293,8 +296,9 @@ void AstroCalcDialog::createDialogContent()
 	ui->hecMagnitudeLimitSpinBox->setValue(conf->value("astrocalc/hec_magnitude_limit", 9.0).toDouble());
 	ui->hecMagnitudeLimitSpinBox->setEnabled(brightCometsState);
 	connect(ui->hecMagnitudeLimitSpinBox, qOverload<double>(&QDoubleSpinBox::valueChanged), this,  &AstroCalcDialog::saveHECBrightCometMagnitudeLimit);
-	connect(ui->hecPositionsTreeWidget,   &QTreeWidget::doubleClicked,   this, &AstroCalcDialog::selectCurrentHECPosition);
-	connect(ui->hecPositionsTreeWidget,   &QTreeWidget::clicked,         this, &AstroCalcDialog::markCurrentHECPosition);
+	auto* hecSelection = new AstroCalcPositionSelection(ui->hecPositionsTreeWidget);
+	connect(hecSelection, &AstroCalcPositionSelection::positionActivated, this, &AstroCalcDialog::selectCurrentHECPosition);
+	connect(hecSelection, &AstroCalcPositionSelection::positionChanged, this, &AstroCalcDialog::markCurrentHECPosition);
 	connect(ui->hecPositionsUpdateButton, &QPushButton::clicked,         this, &AstroCalcDialog::currentHECPositions);
 	connect(ui->hecPositionsSaveButton,   &QPushButton::clicked,         this, &AstroCalcDialog::saveHECPositions);
 	connect(ui->tabWidgetPositions,       &QTabWidget::currentChanged,   this, &AstroCalcDialog::changePositionsTab);
@@ -1156,6 +1160,7 @@ void AstroCalcDialog::currentCelestialPositions()
 
 	const double JD = core->getJD();
 	const double utcOffsetHrs = core->getUTCOffset(JD);
+	const PlanetP currentPlanet= core->getCurrentPlanet();
 	const double utcShift = utcOffsetHrs / 24.; // Fix DST shift...
 	ui->celestialPositionsTimeLabel->setText(q_("Positions on %1").arg(QString("%1 %2").arg(localeMgr->getPrintableDateLocal(JD, utcOffsetHrs), localeMgr->getPrintableTimeLocal(JD,utcOffsetHrs))));
 	Vec4d rts;
@@ -1315,7 +1320,7 @@ void AstroCalcDialog::currentCelestialPositions()
 			if (!planet->hasValidPositionalData(JD, Planet::PositionQuality::OrbitPlotting))
 				passByType = false;
 
-			if (passByType && planet != core->getCurrentPlanet() && static_cast<double>(planet->getVMagnitudeWithExtinction(core)) <= mag && planet->isAboveRealHorizon(core))
+			if (passByType && planet != currentPlanet && static_cast<double>(planet->getVMagnitudeWithExtinction(core)) <= mag && planet->isAboveRealHorizon(core))
 			{
 				Vec3d pos = planet->getJ2000EquatorialPos(core);
 
@@ -1502,8 +1507,11 @@ void AstroCalcDialog::saveCelestialPositions()
 		saveTableAsXLSX(fileData.first, ui->celestialPositionsTreeWidget, positionsHeader, q_("Celestial positions of objects"), ui->celestialCategoryComboBox->currentData(Qt::DisplayRole).toString(), ui->celestialPositionsTimeLabel->text());
 }
 
-void AstroCalcDialog::selectCurrentCelestialPosition(const QModelIndex& modelIndex)
+bool AstroCalcDialog::markCurrentCelestialPosition(const QModelIndex& modelIndex)
 {
+	if (!modelIndex.isValid())
+		return false;
+
 	// Find the object
 	QString nameI18n = modelIndex.sibling(modelIndex.row(), CColumnName).data().toString();
 	bool found = (objectMgr->findAndSelectI18n(nameI18n) || objectMgr->findAndSelect(nameI18n));
@@ -1517,7 +1525,12 @@ void AstroCalcDialog::selectCurrentCelestialPosition(const QModelIndex& modelInd
 		found = (objectMgr->findAndSelectI18n(nameI18n) || objectMgr->findAndSelect(nameI18n));
 	}
 
-	if (found)
+	return found;
+}
+
+void AstroCalcDialog::selectCurrentCelestialPosition(const QModelIndex& modelIndex)
+{
+	if (markCurrentCelestialPosition(modelIndex))
 	{
 		const QList<StelObjectP> newSelected = objectMgr->getSelectedObject();
 		if (!newSelected.empty())
@@ -1525,7 +1538,7 @@ void AstroCalcDialog::selectCurrentCelestialPosition(const QModelIndex& modelInd
 			mvMgr->moveToObject(newSelected[0], mvMgr->getAutoMoveDuration());
 			mvMgr->setFlagTracking(true);
 		}
-	}	
+	}
 }
 
 QString AstroCalcDialog::getSelectedObjectNameI18n(StelObjectP selectedObject)
@@ -1788,6 +1801,9 @@ void AstroCalcDialog::selectCurrentHECPosition(const QModelIndex& modelIndex)
 
 void AstroCalcDialog::markCurrentHECPosition(const QModelIndex& modelIndex)
 {
+	if (!modelIndex.isValid())
+		return;
+
 	drawHECGraph(modelIndex.sibling(modelIndex.row(), HECColumnName).data().toString());
 }
 
@@ -1999,7 +2015,6 @@ void AstroCalcDialog::generateEphemeris()
 	const QString secondaryPlanet = ui->secondaryCelestialBodyComboBox->currentData(Qt::UserRole).toString();
 	const QString distanceInfo = (core->getUseTopocentricCoordinates() ? q_("Topocentric distance") : q_("Planetocentric distance"));
 	const QString distanceUM = qc_("AU", "distance, astronomical unit");
-	QString englishName, nameI18n, elongStr = "", phaseStr = "";
 	const bool useHorizontalCoords = ui->ephemerisHorizontalCoordinatesCheckBox->isChecked();
 	const bool ignoreDateTest = ui->ephemerisIgnoreDateTestCheckBox->isChecked();
 	const bool useSouthAzimuth = StelApp::getInstance().getFlagSouthAzimuthUsage();
@@ -2081,20 +2096,21 @@ void AstroCalcDialog::generateEphemeris()
 
 	for (auto &obj: celestialObjects)
 	{
-		englishName = obj->getEnglishName();
-		nameI18n = obj->getNameI18n();
+		const QString englishName = obj->getEnglishName();
+		const QString nameI18n = obj->getNameI18n();
+		QString elongStr, phaseStr;
 
 		if (allNakedEyePlanets && cplanet==solarSystem->getEarth())
 		{
-			if (englishName.contains("Mercury", Qt::CaseInsensitive))
+			if (englishName==L1S("Mercury"))
 				colorIndex = 2;
-			else if (englishName.contains("Venus", Qt::CaseInsensitive))
+			else if (englishName==L1S("Venus"))
 				colorIndex = 3;
-			else if (englishName.contains("Mars", Qt::CaseInsensitive))
+			else if (englishName==L1S("Mars"))
 				colorIndex = 4;
-			else if (englishName.contains("Jupiter", Qt::CaseInsensitive))
+			else if (englishName==L1S("Jupiter"))
 				colorIndex = 5;
-			else if (englishName.contains("Saturn", Qt::CaseInsensitive))
+			else if (englishName==L1S("Saturn"))
 				colorIndex = 6;
 			else
 				colorIndex = 0;
@@ -3165,8 +3181,7 @@ void AstroCalcDialog::selectCurrentLunarEclipse(const QModelIndex& modelIndex)
 	initListLunarEclipseContact();
 	const bool saveTopocentric = core->getUseTopocentricCoordinates();
 	const double currentJD = core->getJD();
-	static SolarSystem* ssystem = GETSTELMODULE(SolarSystem);
-	PlanetP moon = ssystem->getMoon();
+	PlanetP moon = solarSystem->getMoon();
 	const bool useSouthAzimuth = StelApp::getInstance().getFlagSouthAzimuthUsage();
 	const bool withDecimalDegreeCoords = StelApp::getInstance().getFlagUseDecDegreesCoords();
 	const bool withDecimalDegreeOther = StelApp::getInstance().getFlagUseDecDegreesOther();
@@ -4743,12 +4758,12 @@ void AstroCalcDialog::generateTransits()
 					PlanetP object;
 					if (p==0)
 					{
-						object = GETSTELMODULE(SolarSystem)->searchByEnglishName("Mercury");
+						object = solarSystem->searchByEnglishName("Mercury");
 						planetStr = q_("Mercury");
 					}
 					else
 					{
-						object = GETSTELMODULE(SolarSystem)->searchByEnglishName("Venus");
+						object = solarSystem->searchByEnglishName("Venus");
 						planetStr = q_("Venus");
 					}
 
@@ -5259,14 +5274,16 @@ void AstroCalcDialog::populateCelestialBodyList()
 
 	// For each planet, display the localized name and store the original as user
 	// data. Unfortunately, there's no other way to do this than with a cycle.
+	const PlanetP& currentPlanet = core->getCurrentPlanet();
+	const QString currentPlanetName = currentPlanet->getEnglishName();
 	for (const auto& p : ss)
 	{
 		if (p->getPlanetType()!=Planet::isObserver)
 		{
-			if (p->getEnglishName() != core->getCurrentPlanet()->getEnglishName())
+			if (p->getEnglishName() != currentPlanetName)
 			{
 				// Let's exclude moons from list of celestial body for ephemeris tool (except the moons of current planet)
-				if (p->getPlanetType()==Planet::isMoon && p->getParent()==core->getCurrentPlanet())
+				if (p->getPlanetType()==Planet::isMoon && p->getParent()==currentPlanet)
 				{
 					planets->addItem(p->getNameI18n(), p->getEnglishName());
 					planets2->addItem(p->getNameI18n(), p->getEnglishName());
@@ -5529,7 +5546,8 @@ void AstroCalcDialog::populatePlanetList()
 
 	QComboBox* planetList = ui->object1ComboBox;
 	QList<PlanetP> planets = solarSystem->getAllPlanets();
-	QString cpName = core->getCurrentPlanet()->getEnglishName();
+	const PlanetP &currentPlanet=core->getCurrentPlanet();
+	const QString cpName = currentPlanet->getEnglishName();
 
 	// Save the current selection to be restored later
 	planetList->blockSignals(true);
@@ -5545,7 +5563,7 @@ void AstroCalcDialog::populatePlanetList()
 			planetList->addItem(planet->getNameI18n(), planet->getEnglishName());
 
 		// moons of the current planet
-		if (planet->getPlanetType() == Planet::isMoon && planet->getEnglishName() != cpName && planet->getParent() == core->getCurrentPlanet())
+		if (planet->getPlanetType() == Planet::isMoon && planet->getEnglishName() != cpName && planet->getParent() == currentPlanet)
 			planetList->addItem(planet->getNameI18n(), planet->getEnglishName());
 	}
 	// special case: selected dwarf and minor planets
@@ -6036,10 +6054,7 @@ double AstroCalcDialog::computeGraphValue(const PlanetP &ssObj, const AstroCalcC
 		{
 			double dec_equ, ra_equ;
 			StelUtils::rectToSphe(&ra_equ, &dec_equ, ssObj->getEquinoxEquatorialPos(core));
-			ra_equ = 2.*M_PI-ra_equ;
-			value = ra_equ*12./M_PI;
-			if (value>24.)
-				value -= 24.;
+			value = StelUtils::fmodpos(ra_equ, 2.*M_PI)*12./M_PI;
 			break;
 		}
 		case AstroCalcChart::Declination1:
@@ -6335,6 +6350,7 @@ void AstroCalcDialog::calculatePhenomena()
 	const QVector<StelObjectP> bariumStars = starMgr->getHipparcosBariumStars().toVector();
 	const QVector<StelACStarData> doubleHipStars = starMgr->getHipparcosDoubleStars().toVector();
 	const QVector<StelACStarData> variableHipStars = starMgr->getHipparcosVariableStars().toVector();
+	const QString currentPlanetEnglishName = core->getCurrentPlanet()->getEnglishName();
 
 	int obj2Type = ui->object2ComboBox->currentData().toInt();
 	switch (obj2Type)
@@ -6349,7 +6365,7 @@ void AstroCalcDialog::calculatePhenomena()
 		case PHCPlanets: // Planets
 			for (const auto& object : allSSObjects)
 			{
-				if (object->getPlanetType() == Planet::isPlanet && object->getEnglishName() != core->getCurrentPlanet()->getEnglishName() && object->getEnglishName() != currentPlanet)
+				if (object->getPlanetType() == Planet::isPlanet && object->getEnglishName() != currentPlanetEnglishName && object->getEnglishName() != currentPlanet)
 					objects.append(object);
 			}
 			break;
@@ -6466,7 +6482,7 @@ void AstroCalcDialog::calculatePhenomena()
 		case PHCPlanetsSun: // Planets and Sun
 			for (const auto& object : allSSObjects)
 			{
-				if ((object->getPlanetType() == Planet::isPlanet || object->getPlanetType() == Planet::isStar) && object->getEnglishName() != core->getCurrentPlanet()->getEnglishName() && object->getEnglishName() != currentPlanet)
+				if ((object->getPlanetType() == Planet::isPlanet || object->getPlanetType() == Planet::isStar) && object->getEnglishName() != currentPlanetEnglishName && object->getEnglishName() != currentPlanet)
 					objects.append(object);
 			}
 			break;
@@ -7090,7 +7106,7 @@ QMap<double, double> AstroCalcDialog::findClosestApproach(PlanetP& object1, Stel
 	if (secondPlanet)
 	{
 		// We shouldn't compute eclipses and shadow transits not for planets and their moons
-		if (mode==PhenomenaTypeIndex::Shadows && secondPlanet->getEnglishName()!="Sun" && secondPlanet->getParent()!=object1)
+		if (mode==PhenomenaTypeIndex::Shadows && secondPlanet->getEnglishName()!=L1S("Sun") && secondPlanet->getParent()!=object1)
 			return separations;
 
 		// If we don't have at least partial overlap between planet valid dates and our interval, skip by returning an empty map.
@@ -7275,84 +7291,43 @@ bool AstroCalcDialog::findPreciseGreatestElongation(QPair<double, double>* out, 
 QMap<double, double> AstroCalcDialog::findQuadratureApproach(PlanetP& object1, StelObjectP& object2, double startJD, double stopJD)
 {
 	QMap<double, double> separations;
-	QPair<double, double> extremum;
 
 	QStringList objects;
 	Q_ASSERT(objects.isEmpty());
 	objects.append(object1->getEnglishName());
 	objects.append(object2->getEnglishName());
-	double step0 = findInitialStep(startJD, stopJD, objects);
-	double step = step0;
-	double jd = startJD;
-	double prevDist = findDistance(jd, object1, object2, PhenomenaTypeIndex::Conjunction);
-	double limit = M_PI_2 + 0.02;
-	jd += step;
-	while (jd <= stopJD)
+	const double step = findInitialStep(startJD, stopJD, objects);
+	if (step <= 0.)
+		return separations;
+
+	double prevJD = startJD;
+	double prevDiff = findDistance(prevJD, object1, object2, PhenomenaTypeIndex::Conjunction) - M_PI_2;
+	while (prevJD < stopJD)
 	{
-		double dist = findDistance(jd, object1, object2, PhenomenaTypeIndex::Conjunction);
-		double factor = qAbs((dist - prevDist) / dist);
-		if (factor > 10.)
-			step = step0 * factor / 10.;
-		else
-			step = step0;
-
-		if (dist<limit)
+		const double jd = qMin(prevJD + step, stopJD);
+		const double diff = findDistance(jd, object1, object2, PhenomenaTypeIndex::Conjunction) - M_PI_2;
+		if ((prevDiff < 0.) != (diff < 0.))
 		{
-			if (step > step0)
+			double low = prevJD, high = jd;
+			while (high - low > 0.1 / 1440.)
 			{
-				jd -= step;
-				step = step0;
-				while (jd <= stopJD)
-				{
-					dist = findDistance(jd, object1, object2, PhenomenaTypeIndex::Conjunction);
-					if (dist>limit)
-						break;
-
-					jd += step;
-				}
+				const double mid = 0.5 * (low + high);
+				const double midDiff = findDistance(mid, object1, object2, PhenomenaTypeIndex::Conjunction) - M_PI_2;
+				if ((midDiff < 0.) == (prevDiff < 0.))
+					low = mid;
+				else
+					high = mid;
 			}
-
-			double steps = step;
-			if (findPreciseQuadrature(&extremum, object1, object2, jd, stopJD, step))
-			{
-				separations.insert(extremum.first, extremum.second);
-				jd += 2.0*steps;
-			}
+			const double quadJD = 0.5 * (low + high);
+			double separation = findDistance(quadJD, object1, object2, PhenomenaTypeIndex::Conjunction);
+			if (!isSecondObjectRight(quadJD, object1, object2))
+				separation *= -1.0; // let's use negative value for eastern quadratures
+			separations.insert(quadJD, separation);
 		}
-
-		prevDist = dist;
-		jd += step;
+		prevJD = jd;
+		prevDiff = diff;
 	}
 	return separations;
-}
-
-bool AstroCalcDialog::findPreciseQuadrature(QPair<double, double>* out, PlanetP object1, StelObjectP object2, double JD, double stopJD, double step)
-{
-	if (out == nullptr)
-		return false;
-
-	step = -step / 288.;
-
-	while (true)
-	{
-		JD += step;
-		double dist = findDistance(JD, object1, object2, PhenomenaTypeIndex::Conjunction);
-		double distNext = findDistance(JD + 1., object1, object2, PhenomenaTypeIndex::Conjunction);
-		if (((dist-M_PI_2) < 0. && (distNext-M_PI_2) > 0.) || ((dist-M_PI_2) > 0. && (distNext-M_PI_2) < 0.))
-		{
-			double quadratureJD = JD+(qAbs(dist-M_PI_2)/qAbs(dist-distNext));
-			out->first = quadratureJD;
-			out->second = findDistance(quadratureJD, object1, object2, PhenomenaTypeIndex::Conjunction);
-			if (!isSecondObjectRight(quadratureJD, object1, object2))
-				out->second *= -1.0; // let's use negative value for eastern quadratures
-			return true;
-		}
-		else
-			return false;
-
-		if (JD > stopJD)
-			return false;
-	}
 }
 
 QMap<double, double> AstroCalcDialog::findStationaryPointApproach(PlanetP &object1, double startJD, double stopJD)
@@ -8241,7 +8216,7 @@ void AstroCalcDialog::calculateWutObjects()
 		ui->wutAngularSizeLimitMaxSpinBox->setToolTip(q_("Maximum angular size for visible celestial objects"));
 
 		// Direct calculate sunrise/sunset (civil twilight)
-		Vec4d rts = GETSTELMODULE(SolarSystem)->getSun()->getRTSTime(core, -6.);
+		Vec4d rts = solarSystem->getSun()->getRTSTime(core, -6.);
 		QList<double> wutJDList;
 		wutJDList.clear();
 

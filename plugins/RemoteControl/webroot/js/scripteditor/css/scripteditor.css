@@ -279,15 +279,19 @@
 /* ========================================================================
  * SCRIPT EDITOR CONTAINER (CodeMirror Area)
  * ======================================================================== */
+
 .script-editor-container {
-    flex: 1 1 auto;
-    min-height: 450px;
+    height: 100%;
+    display: flex;
     border: 1px solid var(--stel-border);
     border-radius: var(--stel-radius-md);
-    overflow: hidden;
-    position: relative;
-    display: flex;
     flex-direction: column;
+    min-height: 0;  /* important for flex children */
+}
+
+.CodeMirror {
+    height: 100%;  /* or a fixed px value */
+    min-height: 550px;  /* fallback */
 }
 
 .script-editor-container .CodeMirror {
@@ -686,8 +690,6 @@
     font-size: 12px;
     color: var(--stel-text-Secondary);
     white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
 }
 
 .script-filter-input {
@@ -1806,4 +1808,119 @@
     flex-direction: column;
     overflow: hidden;
     animation: fadeIn 0.15s ease-out;		
+}
+
+/* ========================================================================
+ * QUICK REFERENCE COUNTERS (functions + modules)
+ * ======================================================================== */
+
+.ref-counter-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto; /* push to the right of the header */
+}
+
+.ref-counter-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    font-size: 10px;
+    font-weight: bold;
+    color: #DCDBDA;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 1px 2px rgba(0, 0, 0, 0.2);
+    cursor: default;
+    transition: all 0.2s ease;
+    border-radius: 4px;
+}
+
+.ref-counter-badge:hover {
+    background: linear-gradient(#6D6F72, #4A4C4E);
+}
+
+.ref-counter-number {
+    font-family: 'DejaVuSansMono', 'Courier New', monospace;
+    font-weight: bold;
+    color: #A6E22E;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 1px 6px;
+    border-radius: 8px;
+    letter-spacing: 0.5px;
+    min-width: 40px;
+    text-align: center;
+}
+
+.ref-counter-label {
+    font-size: 10px;
+    color: #B4B7B0;
+    text-transform: lowercase;
+}
+
+/* Module counter uses a different accent color to distinguish from functions */
+#ref-module-count {
+    color: #00CBFF;
+}
+
+/* Highlight when zero (still loading) */
+.ref-counter-badge.empty .ref-counter-number {
+    color: #FD971F;
+    opacity: 0.7;
+}
+
+.cm-status-panel {
+    display: flex;
+    gap: 16px;
+    padding: 4px 10px;
+    background: linear-gradient(#5D5F62, #3A3C3E);
+    font-family: 'DejaVuSansMono', 'Courier New', monospace;
+    font-size: 11px;
+    color: #DCDBDA;
+    border-bottom: 1px solid #2A2C2E;
+}
+
+.cm-status-panel span {
+    white-space: nowrap;
+}
+
+/* ========================================================================
+ * CODEMIRROR ACTION PANEL (icon-only buttons, above status panel)
+ * ======================================================================== */
+
+.cm-action-panel {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    border-bottom: 1px solid #2A2C2E;
+}
+
+.cm-action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: 1px solid #2A2C2E;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.cm-action-btn .ui-icon {
+    margin: 0;
+    transform: scale(0.9);
+}
+
+.cm-action-separator {
+    width: 1px;
+    height: 18px;
+    background: #2A2C2E;
+    margin: 0 4px;
+}
+
+/* Push the "hide" button to the far right */
+.cm-action-spacer {
+    flex: 1 1 auto;
 }

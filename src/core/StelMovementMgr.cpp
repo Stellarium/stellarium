@@ -230,7 +230,6 @@ void StelMovementMgr::resetInitViewPos()
 	if (tmp[2]>=1)
 	{
 		//qDebug() << "Special zenith setup:";
-		setViewDirectionJ2000(mountFrameToJ2000(Vec3d(0., 0., 1.)));
 		initViewPos.set(0., 0., 1.);
 
 		// It is not good to code 0/0/1 as view vector: bottom azimuth is undefined. Use default-south:
@@ -241,6 +240,8 @@ void StelMovementMgr::resetInitViewPos()
 		upVectorMountFrame.normalize();
 		initViewUp=upVectorMountFrame;
 		//qDebug() << "InitViewUp: " << initViewUp;
+		// The up vector must be set before this. The default one is parallel to the view direction and would give a NaN matrix.
+		setViewDirectionJ2000(mountFrameToJ2000(initViewPos));
 	}
 	else
 	{
@@ -300,7 +301,7 @@ void StelMovementMgr::setEquatorialMount(bool b)
 		StelProjector::StelProjectorParams projectorParams = StelApp::getInstance().getCore()->getCurrentStelProjectorParams();
 		StelPainter painter(StelApp::getInstance().getCore()->getProjection2d());
 		int yPositionOffset = qRound(projectorParams.viewportXywh[3]*projectorParams.viewportCenterOffset[1]);
-		int xPosition = qRound(projectorParams.viewportCenter[0] - painter.getFontMetrics().boundingRect(mode).width()/2);
+		int xPosition = qRound(projectorParams.viewportCenter[0] - painter.getTextBoundingRect(mode).width()/2);
 		int yPosition = qRound(projectorParams.viewportCenter[1] - yPositionOffset - painter.getFontMetrics().height()/2);
 		lastMessageID = GETSTELMODULE(LabelMgr)->labelScreen(mode, xPosition, yPosition, true, StelApp::getInstance().getScreenFontSize() + 3, "#99FF99", true, 2000);
 	}

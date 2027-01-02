@@ -1,176 +1,171 @@
 [
     {
         "name": "loadSound",
-        "category": "Audio Manager - Loading",
+        "category": "Audio - Loading",
         "signature": "loadSound(QString filename, QString id)",
-        "description": "Loads an audio file from disk and associates it with a unique identifier. Supported formats depend on the system's multimedia backend (typically MP3, WAV, OGG, FLAC). If the ID already exists, the old sound is replaced.",
+        "description": "Loads a sound file to be accessed under the given ID. If an audio object with this ID already exists, the old object is dropped first.\n\nThe sound is owned by the audio manager and will be destroyed when `dropSound()` is called or when Stellarium exits.\n\nRequires the ENABLE_MEDIA build option. If the build does not support media, a warning is logged and nothing happens.",
         "parameters": [
             {
                 "name": "filename",
                 "type": "QString",
-                "description": "Path to the audio file. Absolute path is recommended, or a path relative to Stellarium's working directory.",
+                "description": "Path to the sound file (MP3, WAV, OGG, FLAC, etc.)",
                 "required": true
             },
             {
                 "name": "id",
                 "type": "QString",
-                "description": "Unique identifier for the sound object (e.g., 'background_music', 'alert_sound').",
+                "description": "Identifier for the sound (used in subsequent playSound, pauseSound, stopSound, dropSound, position, and duration calls)",
                 "required": true
             }
         ],
         "returnType": "void",
-        "returnDescription": "None.",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.10.0",
-            "notes": "⚠️ Requires Qt Multimedia module. If Stellarium was built without media support, these functions will have no effect. Audio format support varies by platform."
+            "notes": "Requires ENABLE_MEDIA. If ID already exists, the old sound is dropped first. No warning if the file does not exist — the sound is created but will fail to play."
         },
-        "example": "// Load a background music file\nStelAudioMgr.loadSound(\"/path/to/background.mp3\", \"bgMusic\");\n\n// Load a sound effect\nStelAudioMgr.loadSound(\"/path/to/click.wav\", \"click\");\n\n// Reloading will replace the existing sound\nStelAudioMgr.loadSound(\"/path/to/new_background.mp3\", \"bgMusic\");"
+        "example": "// Load a sound file under an ID\nStelAudioMgr.loadSound('sound.wav', 'my_sound');\ncore.debug('Sound loaded');\n\n// Play it\nStelAudioMgr.playSound('my_sound');\n\n// Clean up later\nStelAudioMgr.dropSound('my_sound');"
     },
     {
         "name": "playSound",
-        "category": "Audio Manager - Playback",
+        "category": "Audio - Playback",
         "signature": "playSound(QString id)",
-        "description": "Plays a previously loaded sound. If the sound is already playing, it restarts from the beginning. If the sound was paused, it resumes playback.",
+        "description": "Plays a sound previously loaded with `loadSound()`. If the sound is already playing, it is stopped and restarted from the beginning. If the sound was paused, playback resumes from the paused position.\n\nPrints a warning to the logfile if the ID was not loaded. Does nothing if the audio system is disabled by configuration.\n\nRequires the ENABLE_MEDIA build option.",
         "parameters": [
             {
                 "name": "id",
                 "type": "QString",
-                "description": "Unique identifier of the sound to play.",
+                "description": "The identifier used in loadSound()",
                 "required": true
             }
         ],
         "returnType": "void",
-        "returnDescription": "None.",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.10.0",
-            "notes": "⚠️ Requires Qt Multimedia module. If Stellarium was built without media support, these functions will have no effect."
+            "notes": "Requires ENABLE_MEDIA. If the sound is already playing, it is stopped and restarted. If paused, playback resumes. Prints a warning to the logfile if the ID was not loaded."
         },
-        "example": "// Play background music\nStelAudioMgr.playSound(\"bgMusic\");\n\n// Play a sound effect\nStelAudioMgr.playSound(\"click\");\n\n// Restart from beginning if already playing\nStelAudioMgr.playSound(\"alert\");\n\n// Check if sound exists before playing\nvar pos = StelAudioMgr.position(\"bgMusic\");\nif(pos >= 0) {\n    StelAudioMgr.playSound(\"bgMusic\");\n}"
+        "example": "// Load a sound\nStelAudioMgr.loadSound('sound.wav', 'my_sound');\n\n// Play it\nStelAudioMgr.playSound('my_sound');\ncore.debug('Sound playing');\n\n// If called again while playing, it restarts from the beginning\n// StelAudioMgr.playSound('my_sound');"
     },
     {
         "name": "pauseSound",
-        "category": "Audio Manager - Playback",
+        "category": "Audio - Playback",
         "signature": "pauseSound(QString id)",
-        "description": "Pauses the playback of a sound. The sound can be resumed later with `playSound()`.",
+        "description": "Pauses a playing sound. Subsequent `playSound()` calls resume from the paused position.\n\nPrints a warning to the logfile if the ID was not loaded. Does nothing if the audio system is disabled by configuration.\n\nRequires the ENABLE_MEDIA build option.",
         "parameters": [
             {
                 "name": "id",
                 "type": "QString",
-                "description": "Unique identifier of the sound to pause.",
+                "description": "The identifier used in loadSound()",
                 "required": true
             }
         ],
         "returnType": "void",
-        "returnDescription": "None.",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.10.0",
-            "notes": "⚠️ Requires Qt Multimedia module. If Stellarium was built without media support, these functions will have no effect."
+            "notes": "Requires ENABLE_MEDIA. Prints a warning to the logfile if the ID was not loaded."
         },
-        "example": "// Pause background music\nStelAudioMgr.pauseSound(\"bgMusic\");\n\n// Later, resume playback\nStelAudioMgr.playSound(\"bgMusic\");"
+        "example": "// Load and play a sound\nStelAudioMgr.loadSound('sound.wav', 'my_sound');\nStelAudioMgr.playSound('my_sound');\n\n// Wait 1 second\ncore.wait(1);\n\n// Pause it\nStelAudioMgr.pauseSound('my_sound');\ncore.debug('Sound paused');\n\n// Resume from the paused position\nStelAudioMgr.playSound('my_sound');"
     },
     {
         "name": "stopSound",
-        "category": "Audio Manager - Playback",
+        "category": "Audio - Playback",
         "signature": "stopSound(QString id)",
-        "description": "Stops the playback of a sound completely. When `playSound()` is called next, the sound will restart from the beginning.",
+        "description": "Stops a playing sound and resets the position to the beginning. Subsequent `playSound()` calls start from the beginning.\n\nPrints a warning to the logfile if the ID was not loaded. Does nothing if the audio system is disabled by configuration.\n\nRequires the ENABLE_MEDIA build option.",
         "parameters": [
             {
                 "name": "id",
                 "type": "QString",
-                "description": "Unique identifier of the sound to stop.",
+                "description": "The identifier used in loadSound()",
                 "required": true
             }
         ],
         "returnType": "void",
-        "returnDescription": "None.",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.10.0",
-            "notes": "⚠️ Requires Qt Multimedia module. If Stellarium was built without media support, these functions will have no effect."
+            "notes": "Requires ENABLE_MEDIA. Resets position to the start. Prints a warning to the logfile if the ID was not loaded."
         },
-        "example": "// Stop background music\nStelAudioMgr.stopSound(\"bgMusic\");\n\n// Will restart from the beginning\nStelAudioMgr.playSound(\"bgMusic\");"
+        "example": "// Load and play a sound\nStelAudioMgr.loadSound('sound.wav', 'my_sound');\nStelAudioMgr.playSound('my_sound');\n\n// Wait 1 second\ncore.wait(1);\n\n// Stop it\nStelAudioMgr.stopSound('my_sound');\ncore.debug('Sound stopped');\n\n// Play again — starts from the beginning\nStelAudioMgr.playSound('my_sound');"
     },
     {
         "name": "dropSound",
-        "category": "Audio Manager - Memory Management",
+        "category": "Audio - Cleanup",
         "signature": "dropSound(QString id)",
-        "description": "Unloads a sound from memory and releases its resources. The sound can no longer be played unless it is loaded again with `loadSound()`.",
+        "description": "Drops a sound from memory. The sound object is stopped and deleted. You should do this before the end of your script to free memory.\n\nPrints a warning to the logfile if the ID was not loaded. Does nothing if the audio system is disabled by configuration.\n\nRequires the ENABLE_MEDIA build option.",
         "parameters": [
             {
                 "name": "id",
                 "type": "QString",
-                "description": "Unique identifier of the sound to remove.",
+                "description": "The identifier used in loadSound()",
                 "required": true
             }
         ],
         "returnType": "void",
-        "returnDescription": "None.",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.10.0",
-            "notes": "⚠️ Requires Qt Multimedia module. If Stellarium was built without media support, these functions will have no effect."
+            "notes": "Requires ENABLE_MEDIA. Prints a warning to the logfile if the ID was not loaded."
         },
-        "example": "// Unload background music to free memory\nStelAudioMgr.dropSound(\"bgMusic\");\n\n// Unload multiple sounds\nStelAudioMgr.dropSound(\"click\");\nStelAudioMgr.dropSound(\"alert\");"
+        "example": "// Load and play a sound\nStelAudioMgr.loadSound('sound.wav', 'my_sound');\nStelAudioMgr.playSound('my_sound');\n\n// Wait for the sound to finish\ncore.wait(5);\n\n// Drop the sound from memory\nStelAudioMgr.dropSound('my_sound');\ncore.debug('Sound dropped');\n\n// After dropSound, the ID is no longer valid\n// StelAudioMgr.playSound('my_sound'); // warning in logfile"
     },
     {
         "name": "position",
-        "category": "Audio Manager - Information",
-        "signature": "qint64 position(QString id)",
-        "description": "Returns the current playback position of a sound in milliseconds. Returns `-1` if the sound is not loaded or the position cannot be determined.",
+        "category": "Audio - Information",
+        "signature": "position(QString id)",
+        "description": "Returns the current position (in milliseconds) in a running audio track. Returns -1 if this is not possible (e.g., audio system disabled, ID not loaded, or no playback).\n\nRequires the ENABLE_MEDIA build option.",
         "parameters": [
             {
                 "name": "id",
                 "type": "QString",
-                "description": "Unique identifier of the sound.",
+                "description": "The identifier used in loadSound()",
                 "required": true
             }
         ],
         "returnType": "qint64",
-        "returnDescription": "Current position in milliseconds, or -1 on error.",
+        "returnDescription": "Position in milliseconds, or -1 if not available.",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.10.0",
-            "notes": "⚠️ Requires Qt Multimedia module. If Stellarium was built without media support, these functions will have no effect."
+            "notes": "Requires ENABLE_MEDIA. Returns -1 if the audio system is disabled, the ID is not loaded, or no playback is in progress. Prints a warning to the logfile if the ID was not loaded."
         },
-        "example": "// Get and display current playback position\nvar pos = StelAudioMgr.position(\"bgMusic\");\nif(pos >= 0) {\n    core.debug(\"Position: \" + (pos/1000).toFixed(1) + \" seconds\");\n} else {\n    core.debug(\"Sound not loaded or cannot get position\");\n}"
+        "example": "// Load and play a sound\nStelAudioMgr.loadSound('sound.wav', 'my_sound');\nStelAudioMgr.playSound('my_sound');\n\n// Wait 2 seconds\ncore.wait(2);\n\n// Get current position\nvar pos = StelAudioMgr.position('my_sound');\ncore.debug('Sound position: ' + pos + ' ms');\n\n// Stop and drop\nStelAudioMgr.stopSound('my_sound');\nStelAudioMgr.dropSound('my_sound');"
     },
     {
         "name": "duration",
-        "category": "Audio Manager - Information",
-        "signature": "qint64 duration(QString id)",
-        "description": "Returns the total duration of a sound in milliseconds. **Note:** The duration may only be available after playback has started (e.g., call it a second after `playSound()`). Returns `0` if unknown, or `-1` if the duration cannot be determined.",
+        "category": "Audio - Information",
+        "signature": "duration(QString id)",
+        "description": "Returns the duration (in milliseconds) of a loaded audio track. Returns 0 if unknown (before playback starts), or -1 if this is not possible (e.g., audio system disabled or ID not loaded).\n\n**Note:** Duration may only be detected after playback has started — call it a second after `playSound()`.",
         "parameters": [
             {
                 "name": "id",
                 "type": "QString",
-                "description": "Unique identifier of the sound.",
+                "description": "The identifier used in loadSound()",
                 "required": true
             }
         ],
         "returnType": "qint64",
-        "returnDescription": "Total duration in milliseconds, 0 if unknown, -1 on error.",
+        "returnDescription": "Duration in milliseconds (0 if unknown before playback, -1 if not available).",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.10.0",
-            "notes": "⚠️ Requires Qt Multimedia module. If Stellarium was built without media support, these functions will have no effect. Duration may be unknown until playback starts."
+            "notes": "Requires ENABLE_MEDIA. Returns 0 if the duration is not yet known (before playback starts), or -1 if the audio system is disabled or the ID is not loaded. Call it a second after playSound() for accurate results."
         },
-        "example": "// Start playback, then get duration after a moment\nStelAudioMgr.playSound(\"bgMusic\");\n\n// Wait a bit using a timer or delay\n// ... \n\nvar dur = StelAudioMgr.duration(\"bgMusic\");\nif(dur > 0) {\n    core.debug(\"Total duration: \" + (dur/1000).toFixed(1) + \" seconds\");\n} else {\n    core.debug(\"Duration unknown or sound not loaded\");\n}"
+        "example": "// Load and play a sound\nStelAudioMgr.loadSound('sound.wav', 'my_sound');\nStelAudioMgr.playSound('my_sound');\n\n// Wait 1 second for the duration to be known\ncore.wait(1);\n\n// Get duration\nvar dur = StelAudioMgr.duration('my_sound');\ncore.debug('Sound duration: ' + dur + ' ms');\n\n// Stop and drop\nStelAudioMgr.stopSound('my_sound');\nStelAudioMgr.dropSound('my_sound');"
     }
 ]

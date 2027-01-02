@@ -2616,7 +2616,7 @@ msgstr "en stjärnfältskondensation"
 #: src/core/modules/Nebula.cpp:1529
 msgctxt "Trumpler's Concentration Class"
 msgid "undocumented concentration class"
-msgstr "ej dokumenterad koncentrationsklass"
+msgstr "odokumenterad koncentrationsklass"
 
 #: src/core/modules/Nebula.cpp:1532
 msgctxt "Trumpler's Brightness Class"
@@ -2636,7 +2636,7 @@ msgstr "stort ljusstyrkeomfång för hopmedlemmar"
 #: src/core/modules/Nebula.cpp:1537
 msgctxt "Trumpler's Brightness Class"
 msgid "undocumented brightness range of cluster members"
-msgstr "ej dokumenterat ljusstyrkeomfång för hopmedlemmar"
+msgstr "odokumenterat ljusstyrkeintervall för hopmedlemmar"
 
 #: src/core/modules/Nebula.cpp:1540
 msgctxt "Trumpler's Number of Members Class"
@@ -2656,7 +2656,7 @@ msgstr "rik hop med fler än 100 stjärnor"
 #: src/core/modules/Nebula.cpp:1545
 msgctxt "Trumpler's Number of Members Class"
 msgid "undocumented number of members class"
-msgstr "ej dokumenterat antal hos medlemsklasserna"
+msgstr "odokumenterat antal i medlemsklassen"
 
 #: src/core/modules/Nebula.cpp:1548
 msgctxt "nebulosity factor of open clusters"
@@ -2696,7 +2696,7 @@ msgstr "osäker ljusstyrka"
 #: src/core/modules/Nebula.cpp:1588
 msgctxt "Reflection Nebulae Brightness"
 msgid "undocumented brightness of reflection nebulae"
-msgstr "ej dokumenterad ljusstyrka hos reflektionsnebulosorna"
+msgstr "odokumenterad ljusstyrka hos reflektionsnebulosorna"
 
 #: src/core/modules/Nebula.cpp:1594
 msgctxt "Reflection Nebulae Classification"
@@ -2728,7 +2728,7 @@ msgstr "den upplysta egendomliga nebulositeten"
 #: src/core/modules/Nebula.cpp:1615
 msgctxt "Reflection Nebulae Classification"
 msgid "undocumented reflection nebulae"
-msgstr "ej dokumenterad reflektionsnebulosa"
+msgstr "odokumenterad reflektionsnebulosa"
 
 #: src/core/modules/Nebula.cpp:1636
 msgid "circular form"
@@ -2771,15 +2771,15 @@ msgstr "ljusast"
 
 #: src/core/modules/Nebula.cpp:1649
 msgid "undocumented form"
-msgstr "ej dokumenterad form"
+msgstr "odokumenterad form"
 
 #: src/core/modules/Nebula.cpp:1650
 msgid "undocumented structure"
-msgstr "ej dokumenterad struktur"
+msgstr "odokumenterad struktur"
 
 #: src/core/modules/Nebula.cpp:1651
 msgid "undocumented brightness"
-msgstr "ej dokumenterad ljusstyrka"
+msgstr "odokumenterad ljusstyrka"
 
 #: src/core/modules/Nebula.cpp:1661
 msgctxt "supernova remnant structure classification"
@@ -2820,7 +2820,7 @@ msgstr ""
 
 #: src/core/modules/Nebula.cpp:1684
 msgid "undocumented type"
-msgstr "ej dokumenterad typ"
+msgstr "odokumenterad typ"
 
 #: src/core/modules/Nebula.cpp:1752
 msgid "called"
@@ -4823,7 +4823,8 @@ msgstr "Initierar SPOUT-sändare..."
 
 #: src/core/StelApp.cpp:775
 msgid "Cannot create Spout sender. See log for details."
-msgstr "Kan inte skapa Spout sender. För detaljer, se logg."
+msgstr ""
+"Det går inte att skapa en Spout-sändare. Se loggen för mer information."
 
 #: src/core/StelApp.cpp:802
 msgid "Loading plugin"
@@ -7480,7 +7481,7 @@ msgstr "Tillgänglig"
 #: src/gui/ConfigurationDialog.cpp:2089 src/gui/ConfigurationDialog.cpp:2101
 #: src/gui/ConfigurationDialog.cpp:2113 src/gui/ConfigurationDialog.cpp:2125
 msgid "Not Available"
-msgstr "Ej tillgänglig"
+msgstr "Inte tillgänglig"
 
 #: src/gui/ConfigurationDialog.cpp:2200
 msgid "Annual proper motion (stars) or hourly motion (solar system objects)"
@@ -7697,11 +7698,11 @@ msgstr "10/10/10 bitar"
 
 #: src/gui/ConfigurationDialog.cpp:2434
 msgid "Unsupported"
-msgstr "Stöds ej"
+msgstr "Stöds inte"
 
 #: src/gui/ConfigurationDialog.cpp:2436
 msgid "Unsupported in low-graphics mode"
-msgstr "Stöds ej i låggrafiksläge"
+msgstr "Stöds inte i låggrafiksläge"
 
 #: src/gui/ConfigurationDialog.cpp:2549
 msgid "Speech output disabled. No engine found?"
@@ -9134,7 +9135,7 @@ msgstr "Himmelspositioner för objekt"
 
 #: src/gui/AstroCalcDialog.cpp:1544
 msgid "Unnamed star"
-msgstr "Ej namngiven stjärna"
+msgstr "Namnlös stjärna"
 
 #: src/gui/AstroCalcDialog.cpp:1563
 msgid "Distance from the Sun at the moment of computation of position"
@@ -9315,11 +9316,11 @@ msgstr "Dåliga observationsförhållanden för nuvarande plats"
 #: src/gui/AstroCalcDialog.cpp:3022
 msgctxt "visibility conditions"
 msgid "Not obs."
-msgstr "Ej obs."
+msgstr "Inte obs."
 
 #: src/gui/AstroCalcDialog.cpp:3023
 msgid "Not observable eclipse"
-msgstr "Ej observerbar förmörkelse"
+msgstr "Inte observerbar förmörkelse"
 
 #: src/gui/AstroCalcDialog.cpp:3028
 msgctxt "visibility conditions"
@@ -13474,7 +13475,7 @@ msgstr "Sammansatt objekt (blandning)"
 #: src/translations.h:785
 msgctxt "SIMBAD object type"
 msgid "Not an Object (Error, Artefact, ...)"
-msgstr "Ej ett objekt (fel, artefakt m.m.)"
+msgstr "Inte ett objekt (fel, artefakt m.m.)"
 
 #: src/translations.h:786
 msgctxt "SIMBAD object type"
@@ -17374,7 +17375,7 @@ msgstr "Efemeridinställningar"
 #: src/ui_configurationDialog.h:2404 src/ui_configurationDialog.h:2414
 #: src/ui_configurationDialog.h:2419 src/ui_configurationDialog.h:2420
 msgid "Not installed"
-msgstr "Ej installerad"
+msgstr "Inte installerad"
 
 #: src/ui_configurationDialog.h:2405
 msgid "Use DE430 (high accuracy)"
@@ -20245,11 +20246,11 @@ msgstr "Exempel: Alla rättigheter förbehållna./Allmän egendom."
 
 #: src/ui_configureScreenshotsDialog.h:148
 msgid "EXIF tag 'Copyright'"
-msgstr "EXIF-taggen ”Copyright”"
+msgstr "EXIF-taggen ’Copyright’"
 
 #: src/ui_configureScreenshotsDialog.h:151
 msgid "EXIF tag 'Artist'"
-msgstr "EXIF-taggen ”Artist”"
+msgstr "EXIF-taggen ’Artist’"
 
 #: src/ui_configureScreenshotsDialog.h:153
 msgid "Terms:"
@@ -20257,7 +20258,7 @@ msgstr "Villkor:"
 
 #: src/ui_configureScreenshotsDialog.h:155
 msgid "Write hostname and OS info"
-msgstr "Skriv värdnamn och operativsystemsinformation"
+msgstr "Skriv värdnamn och operativsystem"
 
 #: src/ui_configureScreenshotsDialog.h:157
 msgid "Host ID"
@@ -21889,7 +21890,7 @@ msgstr "geostationära"
 #. TRANSLATORS: Satellite group: Satellites that are no longer functioning
 #: plugins/Satellites/src/Satellites.cpp:3955
 msgid "non-operational"
-msgstr "ej i bruk"
+msgstr "inte i bruk"
 
 #. TRANSLATORS: Satellite group: Satellites belonging to the space
 #. observatories
@@ -24922,8 +24923,8 @@ msgid ""
 "Pressing the <b>Configure telescopes...</b> button opens the {main window} "
 "of the plug-in."
 msgstr ""
-"Genom att trycka på knappen <b>Configure telescopes...</b> öppnas {main "
-"window} för insticksmodulen."
+"Knappen <b>Configure telescopes...</b> öppnar {main window} för "
+"insticksmodulen."
 
 #: plugins/TelescopeControl/src/gui/TelescopeDialog.cpp:470
 msgid "Sending commands"
@@ -25390,7 +25391,7 @@ msgstr ""
 
 #: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:642
 msgid "External software or a remote computer"
-msgstr "Extern mjukvara eller annan dator"
+msgstr "Externt program eller en fjärrdator"
 
 #: plugins/TelescopeControl/src/gui/ui_telescopeConfigurationDialog.h:644
 msgid "Telescope which is accessible through RTS2(.org) JSON API"
@@ -27255,7 +27256,7 @@ msgstr "Lyssnar på %1, IP: "
 
 #: plugins/RemoteControl/src/gui/RemoteControlDialog.cpp:210
 msgid "Not active."
-msgstr "Ej aktiv."
+msgstr "Inte aktiv."
 
 #: plugins/RemoteControl/src/ui_remoteControlDialog.h:259
 #: plugins/RemoteSync/src/ui_remoteSyncDialog.h:421
@@ -27459,7 +27460,7 @@ msgstr "Servernamn"
 
 #: plugins/RemoteSync/src/gui/RemoteSyncDialog.cpp:256
 msgid "Server not active."
-msgstr "Server ej aktiv."
+msgstr "Servern är inte aktiv."
 
 #: plugins/RemoteSync/src/ui_remoteSyncDialog.h:422
 msgid "Remote Sync Plug-in Configuration"
@@ -27587,7 +27588,7 @@ msgstr "Slå på tidslinje för upptäckt av exoplaneter"
 #: plugins/Exoplanets/src/Exoplanets.cpp:187
 #: plugins/Exoplanets/src/ui_exoplanetsDialog.h:547
 msgid "Enable display of the potential habitable exoplanets only"
-msgstr "Slå endast på visning av möjliga beboeliga exoplaneter"
+msgstr "Visa endast potentiellt beboeliga exoplaneter"
 
 #: plugins/Exoplanets/src/Exoplanets.cpp:188
 #: plugins/Exoplanets/src/ui_exoplanetsDialog.h:548
@@ -30552,7 +30553,7 @@ msgstr "Kulminerade klockan %1 (%2 sedan) på höjden %3 grader."
 
 #: plugins/Observability/src/Observability.cpp:170
 msgid "Source is not observable."
-msgstr "Källa ej synlig."
+msgstr "Källan är inte synlig."
 
 #: plugins/Observability/src/Observability.cpp:171
 #, qt-format
@@ -33170,19 +33171,19 @@ msgstr "Spara en säkerhetskopia av den ursprungliga himmelskulturen"
 
 #: plugins/SkyCultureMaker/src/gui/ScmSkyCultureExportDialog.cpp:190
 msgid "Failed to create sky culture directory."
-msgstr "Misslyckades att skapa himmelskulturens mapp."
+msgstr "Det gick inte att skapa himmelskulturens mapp."
 
 #: plugins/SkyCultureMaker/src/gui/ScmSkyCultureExportDialog.cpp:232
 msgid "Failed to save the illustrations."
-msgstr "Misslyckades att spara illustrationer."
+msgstr "Det gick inte att spara illustrationer."
 
 #: plugins/SkyCultureMaker/src/gui/ScmSkyCultureExportDialog.cpp:240
 msgid "Failed to create JSON document for sky culture."
-msgstr "Misslyckades att skapa JSON-dokument för himmelskultur."
+msgstr "Det gick inte att skapa JSON-dokument för himmelskultur."
 
 #: plugins/SkyCultureMaker/src/gui/ScmSkyCultureExportDialog.cpp:241
 msgid "Failed to open index.json for writing."
-msgstr "Misslyckades att öppna index.json för skrivning."
+msgstr "Det gick inte att öppna index.json för skrivning."
 
 #: plugins/SkyCultureMaker/src/gui/ScmSkyCultureExportDialog.cpp:241
 msgid "Failed to write index.json."
@@ -33202,11 +33203,11 @@ msgstr "Det gick inte att skriva till territory.geojson."
 
 #: plugins/SkyCultureMaker/src/gui/ScmSkyCultureExportDialog.cpp:262
 msgid "Failed to export sky culture description."
-msgstr "Misslyckades att exportera himmelskulturens beskrivning."
+msgstr "Det gick inte att exportera himmelskulturens beskrivning."
 
 #: plugins/SkyCultureMaker/src/gui/ScmSkyCultureExportDialog.cpp:269
 msgid "Failed to export CMakeLists.txt."
-msgstr "Misslyckades att exportera CMakeLists.txt."
+msgstr "Det gick inte att exportera CMakeLists.txt."
 
 #: plugins/SkyCultureMaker/src/gui/ScmSkyCultureExportDialog.cpp:289
 msgid "Failed to back up the existing sky culture. It was left unchanged."
@@ -33283,7 +33284,7 @@ msgstr "Det valda objektet måste innehålla ett HIP-nummer."
 
 #: plugins/SkyCultureMaker/src/gui/ScmConstellationDialog.cpp:404
 msgid "Could not save: Sky Culture is not set"
-msgstr "Kunde inte spara: himmelskultur ej inställd"
+msgstr "Det gick inte att spara. Ingen himmelskultur har angetts."
 
 #: plugins/SkyCultureMaker/src/gui/ScmConstellationDialog.cpp:413
 msgid "Could not save: English name is empty"
@@ -33374,11 +33375,11 @@ msgstr "SCM: Stjärnbildsredigerare"
 
 #: plugins/SkyCultureMaker/src/gui/ScmConstellationDialog.cpp:612
 msgid "Please name your Dark Constellation"
-msgstr "Vänligen namnge din mörka stjärnbild"
+msgstr "Ange ett namn på din mörka stjärnbild"
 
 #: plugins/SkyCultureMaker/src/gui/ScmConstellationDialog.cpp:613
 msgid "Please name your Constellation"
-msgstr "Vänligen namnge din sjärnbild"
+msgstr "Ange ett namn på din stjärnbild"
 
 #: plugins/SkyCultureMaker/src/ui_scmStartDialog.h:133
 msgid "Create a new sky culture"
@@ -33390,7 +33391,7 @@ msgstr "Skapa"
 
 #: plugins/SkyCultureMaker/src/ui_scmStartDialog.h:137
 msgid "Not implemented yet."
-msgstr "Ej ännu implementerat."
+msgstr "Ännu inte implementerat."
 
 #: plugins/SkyCultureMaker/src/ui_scmStartDialog.h:139
 #: plugins/SkyCultureMaker/src/ui_scmSkyCultureDialog.h:1027
@@ -41341,7 +41342,7 @@ msgstr ""
 
 #: plugins/NebulaTextures/src/gui/NebulaTexturesDialog.cpp:727
 msgid "Failed to load texture configuration."
-msgstr "Misslyckades att ladda texturkonfiguration."
+msgstr "Det gick inte att ladda texturkonfiguration."
 
 #: plugins/NebulaTextures/src/gui/NebulaTexturesDialog.cpp:737
 msgid "Imported custom textures successfully!"
@@ -41361,7 +41362,7 @@ msgstr "Ogiltigt bildformat."
 
 #: plugins/NebulaTextures/src/gui/NebulaTexturesDialog.cpp:785
 msgid "Failed to copy image file."
-msgstr "Misslyckades att kopiera bildfil."
+msgstr "Det gick inte att kopiera bildfil."
 
 #: plugins/NebulaTextures/src/gui/NebulaTexturesDialog.cpp:815
 msgid "Are you sure to remove this texture?"

@@ -1312,7 +1312,8 @@ graphs can be exported \newFeature{0.22.2} as PNG files.
 This tab \newFeature{0.16.0} shows equatorial J2000.0 or horizontal positions, magnitudes and additional parameters 
 (e.g.\ surface brightness for deep-sky objects or angular separation for double stars) for various 
 lists of celestial objects above the horizon at the simulated time, filtered by magnitude. 
-Double-clicking on an entry brings the object into focus (Fig.~\ref{fig:gui:AstroCalc:Positions}). 
+The arrow keys move the focused row and select the corresponding celestial object.
+Double-clicking on an entry or pressing \key{\return} centers and tracks the selected object (Fig.~\ref{fig:gui:AstroCalc:Positions}).
 You may also export the list of positions into an XLSX or CSV file.
 
 \begin{figure}[htbp]
@@ -1324,7 +1325,9 @@ You may also export the list of positions into an XLSX or CSV file.
 This tab \newFeature{0.22.0} is split into 2 subtabs: ``Seen now'' and ``Major planets''.
 The ``Major planets'' subtab (Fig.~\ref{fig:gui:AstroCalc:Positions:MajorPlanets}) shows a table
 with heliocentric ecliptic positions of the major planets and a graphical representation of these positions
-(in polar coordinates). You may also export the list of positions into an XLSX or CSV file.
+(in polar coordinates). The arrow keys update the highlighted planet in the graph.
+Press \key{\return} or double-click the row to center and track a planet other than the observer's current planet.
+You may also export the list of positions into an XLSX or CSV file.
 
 \begin{figure}[htbp]
 	\centering\includegraphics[width=0.75\textwidth]{astrocalc_dialog_positions_mp_tab.png}

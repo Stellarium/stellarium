@@ -1,46 +1,48 @@
 [
     {
         "name": "getLuminance",
-        "category": "Landscape Manager - Core",
-        "signature": "float getLuminance()",
-        "description": "Returns the global landscape luminance value (0.0 to 1.0). Returns 1 if atmosphere drawing is on and no eclipse is underway, 0 if atmosphere is switched off. This value is used for eye adaptation calculations.",
+        "category": "LandscapeMgr - Luminance",
+        "signature": "float getLuminance() const",
+        "description": "Returns the global landscape luminance in [0..1], used for eye adaptation. Returns 1 if atmosphere drawing is on and no eclipse is underway; returns 0 if atmosphere is switched off. The actual brightness value is not represented here — use getAtmosphereAverageLuminance() for that.",
         "parameters": [],
         "returnType": "float",
-        "returnDescription": "Luminance value (0.0 to 1.0)",
+        "returnDescription": "Global luminance in [0..1]. 1 = atmosphere on, no eclipse; 0 = atmosphere off.",
         "type": "slot",
+        "readOnly": true,
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.10.0"
+            "notes": "Documented in official Stellarium reference. Return value is a control signal, not a physical brightness."
         },
-        "example": "var luminance = LandscapeMgr.getLuminance();\ncore.debug(\"Current landscape luminance: \" + luminance);\nif(luminance < 0.1) {\n    core.debug(\"Very dark conditions\");\n}"
+        "example": "var lum = LandscapeMgr.getLuminance();\ncore.debug('Global luminance: ' + lum);\n\nif (lum > 0) {\n    core.debug('Atmosphere is active');\n} else {\n    core.debug('Atmosphere is off');\n}"
     },
     {
         "name": "getAtmosphereAverageLuminance",
-        "category": "Landscape Manager - Core",
-        "signature": "float getAtmosphereAverageLuminance()",
-        "description": "Returns the average luminance of the atmosphere in candela per square meter (cd/m²). Typical values: ~10 at sunset, ~6400 in daylight, >0 in dark night.",
+        "category": "LandscapeMgr - Atmosphere",
+        "signature": "float getAtmosphereAverageLuminance() const",
+        "description": "Returns the average luminance of the atmosphere in cd/m². Expect around 10 at sunset, 6400 in daylight, and >0 in dark night. This value is auto-computed unless frozen by setAtmosphereAverageLuminance().",
         "parameters": [],
         "returnType": "float",
-        "returnDescription": "Average atmospheric luminance in cd/m²",
+        "returnDescription": "Average atmosphere luminance in cd/m².",
         "type": "slot",
+        "readOnly": true,
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.15.0"
+            "notes": "Official reference confirms: 'Expect 10 at sunset, 6400 in daylight, >0 in dark night.'"
         },
-        "example": "var avgLum = LandscapeMgr.getAtmosphereAverageLuminance();\ncore.debug(\"Atmosphere average luminance: \" + avgLum.toFixed(2) + \" cd/m²\");\n\nif(avgLum > 1000) {\n    core.debug(\"Daytime brightness\");\n} else if(avgLum > 10) {\n    core.debug(\"Twilight\");\n} else {\n    core.debug(\"Nighttime\");\n}"
+        "example": "var avgLum = LandscapeMgr.getAtmosphereAverageLuminance();\ncore.debug('Atmosphere luminance: ' + avgLum + ' cd/m²');\n\n// Compare with global luminance\ncore.debug('Global luminance: ' + LandscapeMgr.getLuminance());"
     },
     {
         "name": "setAtmosphereAverageLuminance",
-        "category": "Landscape Manager - Core",
-        "signature": "setAtmosphereAverageLuminance(float overrideLuminance)",
-        "description": "Overrides the auto-computed average luminance of the atmosphere. Useful for creating images of adjacent sky regions with the same brightness, or for simulating over/underexposure. Call with a negative value to unfreeze.",
+        "category": "LandscapeMgr - Atmosphere",
+        "signature": "void setAtmosphereAverageLuminance(const float overrideLuminance)",
+        "description": "Overrides the auto-computed atmosphere luminance and freezes it at the given value (cd/m²). Useful for image export when you want consistent exposure. To unfreeze and return to auto-computation, call this with any negative value.",
         "parameters": [
             {
                 "name": "overrideLuminance",
                 "type": "float",
-                "description": "Luminance value in cd/m² to override (negative value to unfreeze)",
+                "description": "Luminance value in cd/m² to freeze. Any negative value unfreezes.",
                 "required": true
             }
         ],
@@ -49,394 +51,424 @@
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.15.0"
+            "notes": "Official reference: 'To unfreeze, call this again with any negative value.' Usually no need to call this — luminance is properly computed."
         },
-        "example": "// Freeze atmosphere luminance at current value\nvar currentLum = LandscapeMgr.getAtmosphereAverageLuminance();\nLandscapeMgr.setAtmosphereAverageLuminance(currentLum);\ncore.debug(\"Atmosphere luminance frozen at \" + currentLum.toFixed(2));\n\n// ... do something ...\n\n// Unfreeze\nLandscapeMgr.setAtmosphereAverageLuminance(-1.0);\ncore.debug(\"Atmosphere luminance unfrozen\");"
+        "example": "// Freeze luminance at current value for consistent screenshots\nvar current = LandscapeMgr.getAtmosphereAverageLuminance();\nLandscapeMgr.setAtmosphereAverageLuminance(current);\ncore.debug('Luminance frozen at: ' + current);\n\n// ... take screenshots ...\n\n// Unfreeze (negative value)\nLandscapeMgr.setAtmosphereAverageLuminance(-1);\ncore.debug('Luminance unfrozen');"
+    },
+    {
+        "name": "getNameToDirMap",
+        "category": "LandscapeMgr - Landscape List",
+        "signature": "static QMap<QString, QString> getNameToDirMap()",
+        "description": "Returns a map of landscape names to landscape IDs (directory names). The key is the display name from landscape.ini, and the value is the directory name. This is a static slot — it can be called from scripts, but changes are not saved to settings and no signal is emitted.",
+        "parameters": [],
+        "returnType": "QMap<QString, QString>",
+        "returnDescription": "Map with landscape name as key and landscape ID (directory name) as value.",
+        "type": "slot",
+        "readOnly": true,
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "notes": "Static slot. Official reference confirms return type. When printed directly with core.debug(), QMap displays as 'QVariant(QMap, QMap(...))'. Use core.mapToString() or iterate for cleaner output."
+        },
+        "example": "var map = LandscapeMgr.getNameToDirMap();\ncore.debug('Landscape count: ' + map.size);\n\n// Iterate for cleaner output\nfor (var name in map) {\n    core.debug(name + ' -> ' + map[name]);\n}\n\n// Check if a specific landscape exists\nvar id = map['Zero Horizon'];\nif (id) {\n    core.debug('Zero Horizon ID: ' + id);\n}"
     },
     {
         "name": "getAllLandscapeNames",
-        "category": "Landscape Manager - Landscape Management",
-        "signature": "QStringList getAllLandscapeNames()",
-        "description": "Returns a list of display names for all available landscapes (from landscape.ini files).",
+        "category": "LandscapeMgr - Landscape List",
+        "signature": "QStringList getAllLandscapeNames() const",
+        "description": "Returns a list of the display names of all available landscapes found in the landscape search path. These are the values of the 'name' parameter in each landscape.ini file.",
         "parameters": [],
         "returnType": "QStringList",
-        "returnDescription": "List of landscape names",
+        "returnDescription": "List of landscape display names.",
         "type": "slot",
+        "readOnly": true,
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.10.0"
+            "notes": "Official reference confirms: 'the names of the landscapes, which are the values of the name parameter in the landscape.ini files'."
         },
-        "example": "var landscapes = LandscapeMgr.getAllLandscapeNames();\ncore.debug(\"Available landscapes: \" + landscapes.length);\nfor(var i = 0; i < landscapes.length; i++) {\n    core.debug((i+1) + \". \" + landscapes[i]);\n}"
+        "example": "var names = LandscapeMgr.getAllLandscapeNames();\ncore.debug('Total landscapes: ' + names.length);\n\nfor (var i = 0; i < Math.min(5, names.length); i++) {\n    core.debug('  ' + names[i]);\n}"
     },
     {
         "name": "getAllLandscapeIDs",
-        "category": "Landscape Manager - Landscape Management",
-        "signature": "QStringList getAllLandscapeIDs()",
-        "description": "Returns a list of unique identifiers (directory names) for all available landscapes.",
+        "category": "LandscapeMgr - Landscape List",
+        "signature": "QStringList getAllLandscapeIDs() const",
+        "description": "Returns a list of identifiers (directory names) of all available landscapes. These are the directory names containing the landscape files.",
         "parameters": [],
         "returnType": "QStringList",
-        "returnDescription": "List of landscape IDs",
+        "returnDescription": "List of landscape identifiers (directory names).",
         "type": "slot",
+        "readOnly": true,
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.10.0"
+            "notes": "Official reference confirms: 'the identifiers of the landscapes, which are the names of the directories containing the landscapes' files'."
         },
-        "example": "var ids = LandscapeMgr.getAllLandscapeIDs();\ncore.debug(\"Landscape IDs: \" + ids.join(\", \"));"
+        "example": "var ids = LandscapeMgr.getAllLandscapeIDs();\ncore.debug('Total landscape IDs: ' + ids.length);\n\nfor (var i = 0; i < Math.min(5, ids.length); i++) {\n    core.debug('  ' + ids[i]);\n}"
     },
     {
         "name": "getUserLandscapeIDs",
-        "category": "Landscape Manager - Landscape Management",
-        "signature": "QStringList getUserLandscapeIDs()",
-        "description": "Returns a list of identifiers for user-installed landscapes (excluding those packaged with Stellarium).",
+        "category": "LandscapeMgr - Landscape List",
+        "signature": "QStringList getUserLandscapeIDs() const",
+        "description": "Returns a list of identifiers of user-installed landscapes only. This is getAllLandscapeIDs() minus the packaged (bundled) landscapes.",
         "parameters": [],
         "returnType": "QStringList",
-        "returnDescription": "List of user-installed landscape IDs",
+        "returnDescription": "List of user-installed landscape identifiers.",
         "type": "slot",
+        "readOnly": true,
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.10.0"
+            "notes": "Official reference: 'returns the results of getAllLandscapeIDs() without the landscapes specified in the packagedLandscapeIDs list'."
         },
-        "example": "var userLandscapes = LandscapeMgr.getUserLandscapeIDs();\ncore.debug(\"User-installed landscapes: \" + userLandscapes.length);\nif(userLandscapes.length > 0) {\n    core.debug(\"Your custom landscapes: \" + userLandscapes.join(\", \"));\n}"
+        "example": "var userIds = LandscapeMgr.getUserLandscapeIDs();\ncore.debug('User-installed landscapes: ' + userIds.length);\n\nfor (var i = 0; i < userIds.length; i++) {\n    core.debug('  ' + userIds[i]);\n}"
     },
     {
         "name": "getCurrentLandscapeID",
-        "category": "Landscape Manager - Landscape Management",
-        "signature": "QString getCurrentLandscapeID()",
-        "description": "Returns the unique identifier (directory name) of the currently loaded landscape.",
+        "category": "LandscapeMgr - Current Landscape",
+        "signature": "const QString getCurrentLandscapeID() const",
+        "description": "Returns the ID (directory name) of the currently loaded landscape.",
         "parameters": [],
         "returnType": "QString",
-        "returnDescription": "Current landscape ID",
+        "returnDescription": "Current landscape ID.",
         "type": "slot",
+        "readOnly": true,
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.10.0"
+            "notes": "Official reference confirms return type. In older headers (0.12.3) it returned const QString&."
         },
-        "example": "var landscapeId = LandscapeMgr.getCurrentLandscapeID();\ncore.debug(\"Current landscape ID: \" + landscapeId);"
+        "example": "var id = LandscapeMgr.getCurrentLandscapeID();\ncore.debug('Current landscape ID: ' + id);\n\n// Compare with name\ncore.debug('Current landscape name: ' + LandscapeMgr.getCurrentLandscapeName());"
     },
     {
         "name": "setCurrentLandscapeID",
-        "category": "Landscape Manager - Landscape Management",
-        "signature": "bool setCurrentLandscapeID(QString id, double changeLocationDuration)",
-        "description": "Changes the current landscape to the landscape with the specified ID. If the landscape has location data and flagLandscapeSetsLocation is enabled, the observer location will also change.",
+        "category": "LandscapeMgr - Current Landscape",
+        "signature": "bool setCurrentLandscapeID(const QString &id, const double changeLocationDuration=1.0)",
+        "description": "Changes the current landscape to the one with the specified ID. Returns false if the ID is empty or already current, or if the landscape cannot be found (in which case it falls back to 'zero'). Emits currentLandscapeChanged() if the landscape actually changed.",
         "parameters": [
             {
                 "name": "id",
                 "type": "QString",
-                "description": "Landscape ID (directory name, e.g., 'guereins', 'ocean', 'zero')",
+                "description": "Landscape ID (directory name) to load.",
                 "required": true
             },
             {
                 "name": "changeLocationDuration",
                 "type": "double",
-                "description": "Duration of the location transition animation in seconds",
+                "description": "Duration of the transition animation in seconds. Default: 1.0.",
                 "required": false,
                 "default": "1.0"
             }
         ],
         "returnType": "bool",
-        "returnDescription": "true if landscape was successfully loaded, false otherwise",
+        "returnDescription": "true if the landscape was changed, false otherwise.",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.10.0"
+            "notes": "Official reference confirms return type and default duration. Emits currentLandscapeChanged() on success. Falls back to 'zero' if ID not found."
         },
-        "example": "// Switch to ocean landscape with 2-second transition\nLandscapeMgr.setCurrentLandscapeID(\"ocean\", 2.0);\n\n// Switch to zero landscape (simple ground plane)\nLandscapeMgr.setCurrentLandscapeID(\"zero\", 1.0);\n\n// Check if successful\nvar success = LandscapeMgr.setCurrentLandscapeID(\"guereins\");\nif(success) {\n    core.debug(\"Landscape changed successfully\");\n} else {\n    core.debug(\"Failed to change landscape\");\n}"
+        "example": "// Switch to a specific landscape\nvar ok = LandscapeMgr.setCurrentLandscapeID('garching', 2.0);\ncore.debug('Landscape changed: ' + ok);\n\n// Read back\ncore.debug('Now using: ' + LandscapeMgr.getCurrentLandscapeName());\n\n// Invalid ID falls back to 'zero'\nLandscapeMgr.setCurrentLandscapeID('nonexistent_id');\ncore.debug('Fallback ID: ' + LandscapeMgr.getCurrentLandscapeID());"
     },
     {
         "name": "getCurrentLandscapeName",
-        "category": "Landscape Manager - Landscape Management",
-        "signature": "QString getCurrentLandscapeName()",
-        "description": "Returns the display name of the currently loaded landscape as defined in its landscape.ini file.",
+        "category": "LandscapeMgr - Current Landscape",
+        "signature": "QString getCurrentLandscapeName() const",
+        "description": "Returns the display name of the currently loaded landscape.",
         "parameters": [],
         "returnType": "QString",
-        "returnDescription": "Current landscape name",
+        "returnDescription": "Current landscape display name.",
         "type": "slot",
+        "readOnly": true,
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.10.0"
+            "notes": "Official reference confirms return type."
         },
-        "example": "var landscapeName = LandscapeMgr.getCurrentLandscapeName();\ncore.debug(\"Current landscape: \" + landscapeName);"
+        "example": "var name = LandscapeMgr.getCurrentLandscapeName();\ncore.debug('Current landscape: ' + name);"
     },
     {
         "name": "setCurrentLandscapeName",
-        "category": "Landscape Manager - Landscape Management",
-        "signature": "bool setCurrentLandscapeName(QString name, double changeLocationDuration)",
-        "description": "Changes the current landscape by its display name (as shown in the GUI).",
+        "category": "LandscapeMgr - Current Landscape",
+        "signature": "bool setCurrentLandscapeName(const QString &name, const double changeLocationDuration=1.0)",
+        "description": "Changes the current landscape by its display name. The name is resolved via getNameToDirMap(). Returns false if the name is empty or already current, or if no landscape with that name exists. Emits currentLandscapeChanged() on success.",
         "parameters": [
             {
                 "name": "name",
                 "type": "QString",
-                "description": "Landscape display name (e.g., 'Ocean', 'Guereins', 'Zero Horizon')",
+                "description": "Landscape display name (as shown in the landscape list).",
                 "required": true
             },
             {
                 "name": "changeLocationDuration",
                 "type": "double",
-                "description": "Duration of the location transition animation in seconds",
+                "description": "Duration of the transition animation in seconds. Default: 1.0.",
                 "required": false,
                 "default": "1.0"
             }
         ],
         "returnType": "bool",
-        "returnDescription": "true if landscape was successfully loaded, false otherwise",
+        "returnDescription": "true if the landscape was changed, false otherwise.",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.10.0"
+            "notes": "Official reference confirms return type and default duration. Resolves name through getNameToDirMap()."
         },
-        "example": "// Switch to Ocean landscape by name\nLandscapeMgr.setCurrentLandscapeName(\"Ocean\", 2.0);\n\n// Switch to Guereins landscape\nLandscapeMgr.setCurrentLandscapeName(\"Guereins\");"
+        "example": "// Switch by display name\nvar ok = LandscapeMgr.setCurrentLandscapeName('Garching', 1.5);\ncore.debug('Changed: ' + ok);\n\n// Read back ID\ncore.debug('ID: ' + LandscapeMgr.getCurrentLandscapeID());\n\n// Invalid name returns false\nvar bad = LandscapeMgr.setCurrentLandscapeName('NoSuchLandscape');\ncore.debug('Invalid name result: ' + bad);"
     },
     {
         "name": "getCurrentLandscapeBrightness",
-        "category": "Landscape Manager - Landscape Management",
-        "signature": "float getCurrentLandscapeBrightness(bool light)",
-        "description": "Returns the current brightness value of the landscape (0.0 to 1.0). Can also retrieve the light layer brightness (illumination overlay).",
+        "category": "LandscapeMgr - Current Landscape",
+        "signature": "float getCurrentLandscapeBrightness(const bool light=false) const",
+        "description": "Returns the current landscape brightness in [0..1]. If light is true, returns the lightscape (night texture) brightness instead of the daylight landscape brightness.",
         "parameters": [
             {
                 "name": "light",
                 "type": "bool",
-                "description": "If true, retrieves the light layer brightness; if false, retrieves the landscape brightness",
+                "description": "true to retrieve the light layer brightness; false for the main landscape brightness. Default: false.",
                 "required": false,
                 "default": "false"
             }
         ],
         "returnType": "float",
-        "returnDescription": "Brightness value (0.0 to 1.0)",
+        "returnDescription": "Brightness value in [0..1].",
         "type": "slot",
+        "readOnly": true,
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.13.0"
+            "notes": "Official reference confirms: 'light true to retrieve the light layer brightness value.' Inline slot in header."
         },
-        "example": "var landscapeBrightness = LandscapeMgr.getCurrentLandscapeBrightness(false);\nvar lightBrightness = LandscapeMgr.getCurrentLandscapeBrightness(true);\ncore.debug(\"Landscape brightness: \" + landscapeBrightness.toFixed(3) + \", Light layer: \" + lightBrightness.toFixed(3));"
-    },
-    {
-        "name": "getDefaultLandscapeID",
-        "category": "Landscape Manager - Landscape Management",
-        "signature": "QString getDefaultLandscapeID()",
-        "description": "Returns the ID of the default landscape that loads when Stellarium starts.",
-        "parameters": [],
-        "returnType": "QString",
-        "returnDescription": "Default landscape ID",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.10.0"
-        },
-        "example": "var defaultLandscape = LandscapeMgr.getDefaultLandscapeID();\ncore.debug(\"Default landscape: \" + defaultLandscape);"
-    },
-    {
-        "name": "setDefaultLandscapeID",
-        "category": "Landscape Manager - Landscape Management",
-        "signature": "bool setDefaultLandscapeID(QString id)",
-        "description": "Sets the default landscape that will load when Stellarium starts. The setting is saved to the configuration file.",
-        "parameters": [
-            {
-                "name": "id",
-                "type": "QString",
-                "description": "Landscape ID to use as default",
-                "required": true
-            }
-        ],
-        "returnType": "bool",
-        "returnDescription": "true if successfully set, false otherwise",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.10.0"
-        },
-        "example": "// Set ocean as default landscape\nvar success = LandscapeMgr.setDefaultLandscapeID(\"ocean\");\nif(success) {\n    core.debug(\"Default landscape updated to ocean\");\n}"
-    },
-    {
-        "name": "getCurrentLandscapeHtmlDescription",
-        "category": "Landscape Manager - Landscape Management",
-        "signature": "QString getCurrentLandscapeHtmlDescription()",
-        "description": "Returns an HTML-formatted description of the current landscape including author, location, atmospheric conditions, and light pollution information.",
-        "parameters": [],
-        "returnType": "QString",
-        "returnDescription": "HTML formatted description string",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.10.0"
-        },
-        "example": "var description = LandscapeMgr.getCurrentLandscapeHtmlDescription();\ncore.debug(description);\n// Can be displayed in a UI element"
-    },
-    {
-        "name": "getDescription",
-        "category": "Landscape Manager - Landscape Management",
-        "signature": "QString getDescription()",
-        "description": "Returns the description text of the current landscape from either a localized description file or the landscape.ini file.",
-        "parameters": [],
-        "returnType": "QString",
-        "returnDescription": "Landscape description text",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.10.0"
-        },
-        "example": "var desc = LandscapeMgr.getDescription();\ncore.debug(\"Landscape description: \" + desc);"
-    },
-    {
-        "name": "getCacheSize",
-        "category": "Landscape Manager - Cache Management",
-        "signature": "int getCacheSize()",
-        "description": "Returns the maximum size of the landscape cache in megabytes. The cache stores preloaded landscapes for faster switching.",
-        "parameters": [],
-        "returnType": "int",
-        "returnDescription": "Cache size in MB",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.15.0"
-        },
-        "example": "var cacheSize = LandscapeMgr.getCacheSize();\ncore.debug(\"Landscape cache size: \" + cacheSize + \" MB\");"
-    },
-    {
-        "name": "setCacheSize",
-        "category": "Landscape Manager - Cache Management",
-        "signature": "setCacheSize(int mb)",
-        "description": "Sets the maximum size of the landscape cache in megabytes. Larger cache allows more landscapes to be kept in memory for faster switching.",
-        "parameters": [
-            {
-                "name": "mb",
-                "type": "int",
-                "description": "Cache size in megabytes (default: 100, modern systems can use 500-1000)",
-                "required": true
-            }
-        ],
-        "returnType": "void",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.15.0"
-        },
-        "example": "// Increase cache size to 500 MB for faster landscape switching\nLandscapeMgr.setCacheSize(500);\n\nvar newSize = LandscapeMgr.getCacheSize();\ncore.debug(\"New cache size: \" + newSize + \" MB\");"
-    },
-    {
-        "name": "getCacheFilledSize",
-        "category": "Landscape Manager - Cache Management",
-        "signature": "int getCacheFilledSize()",
-        "description": "Returns the current amount of memory used by the landscape cache in megabytes (approximate).",
-        "parameters": [],
-        "returnType": "int",
-        "returnDescription": "Current cache usage in MB",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.15.0"
-        },
-        "example": "var usedCache = LandscapeMgr.getCacheFilledSize();\nvar maxCache = LandscapeMgr.getCacheSize();\nvar percent = (usedCache / maxCache * 100).toFixed(1);\ncore.debug(\"Cache usage: \" + usedCache + \" / \" + maxCache + \" MB (\" + percent + \"%)\");"
-    },
-    {
-        "name": "getCacheCount",
-        "category": "Landscape Manager - Cache Management",
-        "signature": "int getCacheCount()",
-        "description": "Returns the number of landscapes currently stored in the cache.",
-        "parameters": [],
-        "returnType": "int",
-        "returnDescription": "Number of landscapes in cache",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.15.0"
-        },
-        "example": "var cachedLandscapes = LandscapeMgr.getCacheCount();\ncore.debug(\"Landscapes in cache: \" + cachedLandscapes);"
+        "example": "var dayBright = LandscapeMgr.getCurrentLandscapeBrightness();\nvar nightBright = LandscapeMgr.getCurrentLandscapeBrightness(true);\ncore.debug('Landscape brightness: ' + dayBright);\ncore.debug('Lightscape brightness: ' + nightBright);"
     },
     {
         "name": "precacheLandscape",
-        "category": "Landscape Manager - Cache Management",
-        "signature": "bool precacheLandscape(QString id, bool replace)",
-        "description": "Preloads a landscape into the cache for faster access later. Useful for smooth transitions between landscapes in presentations.",
+        "category": "LandscapeMgr - Cache",
+        "signature": "bool precacheLandscape(const QString &id, const bool replace=true)",
+        "description": "Preloads a landscape into the memory cache. If replace is true (default), an existing cache entry for the same ID is replaced. Returns false if the landscape is already cached and replace is false, or if the landscape cannot be found.",
         "parameters": [
             {
                 "name": "id",
                 "type": "QString",
-                "description": "Landscape ID to preload",
+                "description": "Landscape ID to precache.",
                 "required": true
             },
             {
                 "name": "replace",
                 "type": "bool",
-                "description": "If true, replaces existing cached version; if false and already cached, does nothing",
+                "description": "If true, replace an existing cache entry. Default: true.",
                 "required": false,
                 "default": "true"
             }
         ],
         "returnType": "bool",
-        "returnDescription": "true if successfully cached, false otherwise",
+        "returnDescription": "true if the landscape was cached, false otherwise.",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.15.0"
+            "notes": "Official reference confirms return type and default replace=true. Useful for planetarium shows to avoid loading delays."
         },
-        "example": "// Preload multiple landscapes for a presentation\nLandscapeMgr.precacheLandscape(\"guereins\");\nLandscapeMgr.precacheLandscape(\"ocean\");\nLandscapeMgr.precacheLandscape(\"zero\");\ncore.debug(\"Landscapes preloaded\");\n\n// Check cache status\nvar cacheCount = LandscapeMgr.getCacheCount();\ncore.debug(\"Cache now contains \" + cacheCount + \" landscapes\");"
+        "example": "// Precache a landscape\nvar ok = LandscapeMgr.precacheLandscape('garching');\ncore.debug('Precached: ' + ok);\n\n// Check cache status\ncore.debug('Cache count: ' + LandscapeMgr.getCacheCount());\ncore.debug('Cache filled: ' + LandscapeMgr.getCacheFilledSize() + ' MB');"
     },
     {
         "name": "removeCachedLandscape",
-        "category": "Landscape Manager - Cache Management",
-        "signature": "bool removeCachedLandscape(QString id)",
-        "description": "Removes a landscape from the cache to free memory.",
+        "category": "LandscapeMgr - Cache",
+        "signature": "bool removeCachedLandscape(const QString &id)",
+        "description": "Removes a landscape from the memory cache. Returns false if the landscape was not found in the cache.",
         "parameters": [
             {
                 "name": "id",
                 "type": "QString",
-                "description": "Landscape ID to remove from cache",
+                "description": "Landscape ID to remove from cache.",
                 "required": true
             }
         ],
         "returnType": "bool",
-        "returnDescription": "true if successfully removed, false if not found",
+        "returnDescription": "true if the landscape was removed, false if not found.",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.15.0"
+            "notes": "Official reference confirms return type. Does not delete the landscape from disk — only from memory cache."
         },
-        "example": "// Remove ocean landscape from cache\nvar removed = LandscapeMgr.removeCachedLandscape(\"ocean\");\nif(removed) {\n    core.debug(\"Ocean landscape removed from cache\");\n}"
+        "example": "// Remove from cache\nvar ok = LandscapeMgr.removeCachedLandscape('garching');\ncore.debug('Removed from cache: ' + ok);\n\n// Verify\ncore.debug('Cache count: ' + LandscapeMgr.getCacheCount());"
     },
     {
-        "name": "getFlagLandscape",
-        "category": "Landscape Manager - Display",
-        "signature": "bool getFlagLandscape()",
-        "description": "Returns whether the landscape (ground and scenery) is currently visible.",
-        "parameters": [],
-        "returnType": "bool",
-        "returnDescription": "true if landscape is visible, false if hidden",
+        "name": "setCacheSize",
+        "category": "LandscapeMgr - Cache",
+        "signature": "void setCacheSize(int mb)",
+        "description": "Sets the maximum size of the landscape memory cache in megabytes. Default is 100 MB, or configured via [landscape/cache_size_mb] in config.ini. A large landscape may take 150 MB or more.",
+        "parameters": [
+            {
+                "name": "mb",
+                "type": "int",
+                "description": "Cache size in MB.",
+                "required": true
+            }
+        ],
+        "returnType": "void",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.10.0"
+            "notes": "Official reference: 'Default size is 100MB, or configured as [landscape/cache_size_mb] from config.ini.' Inline slot."
         },
-        "example": "if(LandscapeMgr.getFlagLandscape()) {\n    core.debug(\"Landscape is visible\");\n} else {\n    LandscapeMgr.setFlagLandscape(true);\n    core.debug(\"Landscape enabled\");\n}"
+        "example": "// Set cache to 512 MB\nLandscapeMgr.setCacheSize(512);\ncore.debug('Cache size: ' + LandscapeMgr.getCacheSize() + ' MB');\n\n// Restore default\nLandscapeMgr.setCacheSize(100);"
+    },
+    {
+        "name": "getCacheSize",
+        "category": "LandscapeMgr - Cache",
+        "signature": "int getCacheSize() const",
+        "description": "Returns the total size of the landscape cache in megabytes.",
+        "parameters": [],
+        "returnType": "int",
+        "returnDescription": "Cache size in MB.",
+        "type": "slot",
+        "readOnly": true,
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "notes": "Official reference confirms return type. Inline slot."
+        },
+        "example": "var size = LandscapeMgr.getCacheSize();\ncore.debug('Cache size: ' + size + ' MB');"
+    },
+    {
+        "name": "getCacheFilledSize",
+        "category": "LandscapeMgr - Cache",
+        "signature": "int getCacheFilledSize() const",
+        "description": "Returns the approximate sum of currently used memory in the cache, in megabytes.",
+        "parameters": [],
+        "returnType": "int",
+        "returnDescription": "Approximate used cache memory in MB.",
+        "type": "slot",
+        "readOnly": true,
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "notes": "Official reference: 'approximate' value. Includes image and texture sizes."
+        },
+        "example": "var filled = LandscapeMgr.getCacheFilledSize();\nvar total = LandscapeMgr.getCacheSize();\ncore.debug('Cache: ' + filled + ' / ' + total + ' MB');"
+    },
+    {
+        "name": "getCacheCount",
+        "category": "LandscapeMgr - Cache",
+        "signature": "int getCacheCount() const",
+        "description": "Returns the number of landscapes currently stored in the cache.",
+        "parameters": [],
+        "returnType": "int",
+        "returnDescription": "Number of cached landscapes.",
+        "type": "slot",
+        "readOnly": true,
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "notes": "Official reference confirms return type. Inline slot."
+        },
+        "example": "var count = LandscapeMgr.getCacheCount();\ncore.debug('Cached landscapes: ' + count);"
+    },
+    {
+        "name": "getCurrentLandscape",
+        "category": "LandscapeMgr - Current Landscape",
+        "signature": "Landscape* getCurrentLandscape() const",
+        "description": "Returns a pointer to the current Landscape object. This is a C++ pointer — in scripting environments it is opaque and cannot be used to call methods on the landscape directly.",
+        "parameters": [],
+        "returnType": "Landscape*",
+        "returnDescription": "Opaque pointer to the current Landscape object. Not usable from scripts for method calls.",
+        "type": "slot",
+        "readOnly": true,
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "notes": "Official reference confirms return type. WARNING: Returns a raw C++ pointer — opaque in Qt6 QJSEngine. Do not attempt to call methods on it from scripts."
+        },
+        "example": "// This returns an opaque pointer — do not use its methods\nvar ptr = LandscapeMgr.getCurrentLandscape();\ncore.debug('Landscape pointer obtained (opaque)');\n\n// Use these instead for actual information:\ncore.debug('ID: ' + LandscapeMgr.getCurrentLandscapeID());\ncore.debug('Name: ' + LandscapeMgr.getCurrentLandscapeName());\ncore.debug('Brightness: ' + LandscapeMgr.getCurrentLandscapeBrightness());"
+    },
+    {
+        "name": "getDefaultLandscapeID",
+        "category": "LandscapeMgr - Default Landscape",
+        "signature": "const QString getDefaultLandscapeID() const",
+        "description": "Returns the ID of the default landscape (the one loaded at startup or when no specific landscape is set).",
+        "parameters": [],
+        "returnType": "QString",
+        "returnDescription": "Default landscape ID.",
+        "type": "slot",
+        "readOnly": true,
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "notes": "Official reference confirms return type. In older headers (0.12.3) returned const QString&."
+        },
+        "example": "var defaultId = LandscapeMgr.getDefaultLandscapeID();\ncore.debug('Default landscape ID: ' + defaultId);"
+    },
+    {
+        "name": "setDefaultLandscapeID",
+        "category": "LandscapeMgr - Default Landscape",
+        "signature": "bool setDefaultLandscapeID(const QString &id)",
+        "description": "Sets the default landscape to the one with the specified ID. Returns false if the ID is empty or if no landscape with that ID exists. Emits defaultLandscapeChanged() on success.",
+        "parameters": [
+            {
+                "name": "id",
+                "type": "QString",
+                "description": "Landscape ID to set as default.",
+                "required": true
+            }
+        ],
+        "returnType": "bool",
+        "returnDescription": "true if the default landscape was changed, false otherwise.",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "notes": "Official reference confirms return type. Emits defaultLandscapeChanged(id) on success."
+        },
+        "example": "var ok = LandscapeMgr.setDefaultLandscapeID('garching');\ncore.debug('Default set: ' + ok);\ncore.debug('New default: ' + LandscapeMgr.getDefaultLandscapeID());"
+    },
+    {
+        "name": "getCurrentLandscapeHtmlDescription",
+        "category": "LandscapeMgr - Description",
+        "signature": "QString getCurrentLandscapeHtmlDescription() const",
+        "description": "Returns a pseudo-HTML formatted string containing all available information about the current landscape (name, author, description, etc.).",
+        "parameters": [],
+        "returnType": "QString",
+        "returnDescription": "HTML-formatted description of the current landscape.",
+        "type": "slot",
+        "readOnly": true,
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "notes": "Official reference: 'pseudo HTML formatted string with all information on the current landscape'."
+        },
+        "example": "var html = LandscapeMgr.getCurrentLandscapeHtmlDescription();\ncore.output(html);"
+    },
+    {
+        "name": "getDescription",
+        "category": "LandscapeMgr - Description",
+        "signature": "QString getDescription() const",
+        "description": "Returns a pseudo-HTML formatted string with information from the landscape description or ini file. Unlike getCurrentLandscapeHtmlDescription(), this may return a shorter or different description.",
+        "parameters": [],
+        "returnType": "QString",
+        "returnDescription": "HTML-formatted description string.",
+        "type": "slot",
+        "readOnly": true,
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "notes": "Official reference: 'information from description or ini file'."
+        },
+        "example": "var desc = LandscapeMgr.getDescription();\ncore.output(desc);"
     },
     {
         "name": "setFlagLandscape",
-        "category": "Landscape Manager - Display",
-        "signature": "setFlagLandscape(bool displayed)",
-        "description": "Shows or hides the landscape (ground and scenery). Hiding the landscape makes the sky visible all the way down to the mathematical horizon.",
+        "category": "LandscapeMgr - Display Flags",
+        "signature": "void setFlagLandscape(const bool displayed)",
+        "description": "Sets whether the landscape is displayed. The change is saved to settings immediately and emits landscapeDisplayedChanged().",
         "parameters": [
             {
                 "name": "displayed",
                 "type": "bool",
-                "description": "true to show landscape, false to hide",
+                "description": "true to show the landscape, false to hide it.",
                 "required": true
             }
         ],
@@ -445,106 +477,88 @@
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.10.0"
+            "notes": "Saved to settings immediately. Emits landscapeDisplayedChanged(displayed). Official reference confirms signature."
         },
-        "example": "// Hide landscape to see the full sky\nLandscapeMgr.setFlagLandscape(false);\n\n// Show landscape again\nLandscapeMgr.setFlagLandscape(true);"
+        "example": "// Hide landscape\nLandscapeMgr.setFlagLandscape(false);\ncore.debug('Landscape visible: ' + LandscapeMgr.getFlagLandscape());\n\n// Show again\nLandscapeMgr.setFlagLandscape(true);"
+    },
+    {
+        "name": "getFlagLandscape",
+        "category": "LandscapeMgr - Display Flags",
+        "signature": "bool getFlagLandscape() const",
+        "description": "Returns whether the landscape is currently displayed.",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if landscape is shown, false otherwise.",
+        "type": "slot",
+        "readOnly": true,
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "notes": "Official reference confirms signature. Returns landscape->getFlagShow()."
+        },
+        "example": "var visible = LandscapeMgr.getFlagLandscape();\ncore.debug('Landscape visible: ' + visible);"
     },
     {
         "name": "getIsLandscapeFullyVisible",
-        "category": "Landscape Manager - Display",
-        "signature": "bool getIsLandscapeFullyVisible()",
-        "description": "Returns whether the landscape is currently fully visible (opaque). Useful for determining if objects below the landscape should be rendered.",
+        "category": "LandscapeMgr - Display Flags",
+        "signature": "bool getIsLandscapeFullyVisible() const",
+        "description": "Returns whether the landscape is currently fully visible. If true, objects below the landscape's limiting altitude can be omitted from rendering.",
         "parameters": [],
         "returnType": "bool",
-        "returnDescription": "true if landscape is fully visible, false if fading or hidden",
+        "returnDescription": "true if landscape is fully visible, false otherwise.",
         "type": "slot",
+        "readOnly": true,
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.14.0"
+            "notes": "Official reference confirms signature. Used for optimization: when fully visible, objects below limiting altitude can be skipped."
         },
-        "example": "if(LandscapeMgr.getIsLandscapeFullyVisible()) {\n    core.debug(\"Landscape is fully visible (opaque)\");\n} else {\n    core.debug(\"Landscape is fading or hidden\");\n}"
+        "example": "var fullyVisible = LandscapeMgr.getIsLandscapeFullyVisible();\ncore.debug('Landscape fully visible: ' + fullyVisible);"
     },
     {
         "name": "getLandscapeSinMinAltitudeLimit",
-        "category": "Landscape Manager - Display",
-        "signature": "double getLandscapeSinMinAltitudeLimit()",
-        "description": "Returns the sine of the minimum altitude angle that the landscape covers. Can be used to construct bounding caps for culling stars below the horizon.",
+        "category": "LandscapeMgr - Display Flags",
+        "signature": "double getLandscapeSinMinAltitudeLimit() const",
+        "description": "Returns the sine of the current landscape's minimal altitude limit. Useful for constructing bounding caps. Returns -1 if flagLandscapeUseTransparency is true and landscapeTransparency > 0.",
         "parameters": [],
         "returnType": "double",
-        "returnDescription": "Sine of minimum landscape altitude (default: -0.035, i.e., sin(-2 degrees))",
+        "returnDescription": "Sine of minimal altitude limit, or -1 if transparency is active.",
         "type": "slot",
+        "readOnly": true,
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.14.0"
+            "notes": "Official reference: 'Useful to construct bounding caps.' Returns -1 when landscape transparency is active (flagLandscapeUseTransparency && landscapeTransparency > 0)."
         },
-        "example": "var sinMinAlt = LandscapeMgr.getLandscapeSinMinAltitudeLimit();\nvar minAlt = Math.asin(sinMinAlt) * 180 / Math.PI;\ncore.debug(\"Landscape minimum altitude: \" + minAlt.toFixed(2) + \"°\");"
-    },
-    {
-        "name": "getFlagFog",
-        "category": "Landscape Manager - Display",
-        "signature": "bool getFlagFog()",
-        "description": "Returns whether the fog effect is visible on the horizon. Fog is only drawn when atmosphere is also enabled.",
-        "parameters": [],
-        "returnType": "bool",
-        "returnDescription": "true if fog is visible",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.10.0"
-        },
-        "example": "if(LandscapeMgr.getFlagFog()) {\n    core.debug(\"Fog is visible\");\n}"
-    },
-    {
-        "name": "setFlagFog",
-        "category": "Landscape Manager - Display",
-        "signature": "setFlagFog(bool displayed)",
-        "description": "Shows or hides the fog effect on the horizon. Adds realism to distant horizons.",
-        "parameters": [
-            {
-                "name": "displayed",
-                "type": "bool",
-                "description": "true to show fog, false to hide",
-                "required": true
-            }
-        ],
-        "returnType": "void",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.10.0"
-        },
-        "example": "// Enable fog for atmospheric depth\nLandscapeMgr.setFlagFog(true);\n\n// Disable fog for clearer horizon\nLandscapeMgr.setFlagFog(false);"
+        "example": "var sinLimit = LandscapeMgr.getLandscapeSinMinAltitudeLimit();\ncore.debug('Sin(min altitude): ' + sinLimit);\n\nif (sinLimit < 0) {\n    core.debug('Transparency mode active — no altitude limit');\n}"
     },
     {
         "name": "getFlagIllumination",
-        "category": "Landscape Manager - Display",
-        "signature": "bool getFlagIllumination()",
-        "description": "Returns whether the illumination layer (light pollution, city lights, windows) is visible on the landscape.",
+        "category": "LandscapeMgr - Display Flags",
+        "signature": "bool getFlagIllumination() const",
+        "description": "Returns whether the illumination layer is displayed on the landscape.",
         "parameters": [],
         "returnType": "bool",
-        "returnDescription": "true if illumination layer is visible",
+        "returnDescription": "true if illumination layer is shown, false otherwise.",
         "type": "slot",
+        "readOnly": true,
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.13.0"
+            "notes": "Official reference confirms signature."
         },
-        "example": "if(LandscapeMgr.getFlagIllumination()) {\n    core.debug(\"Illumination layer is visible\");\n}"
+        "example": "var illum = LandscapeMgr.getFlagIllumination();\ncore.debug('Illumination layer: ' + illum);"
     },
     {
         "name": "setFlagIllumination",
-        "category": "Landscape Manager - Display",
-        "signature": "setFlagIllumination(bool displayed)",
-        "description": "Shows or hides the illumination layer on the landscape (lights, light pollution, etc.). Creates a glowing cityscape effect at night.",
+        "category": "LandscapeMgr - Display Flags",
+        "signature": "void setFlagIllumination(const bool on)",
+        "description": "Sets whether the illumination layer is displayed on the landscape. The change is saved to settings immediately and emits illuminationDisplayedChanged().",
         "parameters": [
             {
-                "name": "displayed",
+                "name": "on",
                 "type": "bool",
-                "description": "true to show illumination layer, false to hide",
+                "description": "true to show illumination layer, false to hide.",
                 "required": true
             }
         ],
@@ -553,1550 +567,1342 @@
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.13.0"
+            "notes": "Saved to settings immediately. Emits illuminationDisplayedChanged(on). Official reference confirms signature."
         },
-        "example": "// Enable city lights effect\nLandscapeMgr.setFlagIllumination(true);\n\n// Disable for a darker night landscape\nLandscapeMgr.setFlagIllumination(false);"
+        "example": "LandscapeMgr.setFlagIllumination(false);\ncore.debug('Illumination: ' + LandscapeMgr.getFlagIllumination());\n\nLandscapeMgr.setFlagIllumination(true);"
     },
     {
-        "name": "getFlagLabels",
-        "category": "Landscape Manager - Display",
-        "signature": "bool getFlagLabels()",
-        "description": "Returns whether landscape feature labels (mountain names, landmarks, etc.) are visible.",
-        "parameters": [],
-        "returnType": "bool",
-        "returnDescription": "true if landscape labels are visible",
+        "name": "setFlagFog",
+        "category": "LandscapeMgr - Display Flags",
+        "signature": "void setFlagFog(const bool displayed)",
+        "description": "Sets whether fog is displayed. The change is saved to settings immediately and emits fogDisplayedChanged() only if the value actually changed.",
+        "parameters": [
+            {"name": "displayed", "type": "bool", "description": "true to show fog, false to hide.", "required": true}
+        ],
+        "returnType": "void",
         "type": "slot",
         "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0"
+            "qt5": true, "qt6": true,
+            "notes": "Saved to settings immediately. Emits fogDisplayedChanged(displayed) only on actual change. Q_PROPERTY: fogDisplayed."
         },
-        "example": "if(LandscapeMgr.getFlagLabels()) {\n    core.debug(\"Landscape labels are visible\");\n}"
+        "example": "LandscapeMgr.setFlagFog(false);\ncore.debug('Fog: ' + LandscapeMgr.getFlagFog());\n\nLandscapeMgr.setFlagFog(true);"
+    },
+    {
+        "name": "getFlagFog",
+        "category": "LandscapeMgr - Display Flags",
+        "signature": "bool getFlagFog() const",
+        "description": "Returns whether fog is currently displayed.",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if fog is shown, false otherwise.",
+        "type": "slot",
+        "readOnly": true,
+        "compatibility": {"qt5": true, "qt6": true, "notes": "Returns landscape->getFlagShowFog(). Q_PROPERTY: fogDisplayed."},
+        "example": "var fog = LandscapeMgr.getFlagFog();\ncore.debug('Fog visible: ' + fog);"
     },
     {
         "name": "setFlagLabels",
-        "category": "Landscape Manager - Display",
-        "signature": "setFlagLabels(bool displayed)",
-        "description": "Shows or hides landscape feature labels (mountain names, landmarks, etc.).",
+        "category": "LandscapeMgr - Labels",
+        "signature": "void setFlagLabels(const bool on)",
+        "description": "Sets whether landscape labels are displayed. The change is animated via a linear fader (Landscape::labelFader), saved to settings immediately, and emits labelsDisplayedChanged() only on actual change.",
         "parameters": [
-            {
-                "name": "displayed",
-                "type": "bool",
-                "description": "true to show labels, false to hide",
-                "required": true
-            }
+            {"name": "on", "type": "bool", "description": "true to show labels, false to hide.", "required": true}
         ],
         "returnType": "void",
         "type": "slot",
         "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0"
+            "qt5": true, "qt6": true,
+            "notes": "Animated via LinearFader (Landscape::labelFader). Saved to settings immediately. Emits labelsDisplayedChanged(on). Q_PROPERTY: labelsDisplayed."
         },
-        "example": "// Show landscape labels\nLandscapeMgr.setFlagLabels(true);\n\n// Hide for a cleaner view\nLandscapeMgr.setFlagLabels(false);"
+        "example": "LandscapeMgr.setFlagLabels(false);\ncore.debug('Labels: ' + LandscapeMgr.getFlagLabels());\n\nLandscapeMgr.setFlagLabels(true);"
     },
     {
-        "name": "getLabelFontSize",
-        "category": "Landscape Manager - Display",
-        "signature": "int getLabelFontSize()",
-        "description": "Returns the font size of landscape feature labels in pixels.",
+        "name": "getFlagLabels",
+        "category": "LandscapeMgr - Labels",
+        "signature": "bool getFlagLabels() const",
+        "description": "Returns whether landscape labels are currently displayed.",
         "parameters": [],
-        "returnType": "int",
-        "returnDescription": "Font size in pixels",
+        "returnType": "bool",
+        "returnDescription": "true if labels are shown, false otherwise.",
         "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0"
-        },
-        "example": "var fontSize = LandscapeMgr.getLabelFontSize();\ncore.debug(\"Label font size: \" + fontSize + \" px\");"
+        "readOnly": true,
+        "compatibility": {"qt5": true, "qt6": true, "notes": "Returns static_cast<bool>(Landscape::labelFader). Q_PROPERTY: labelsDisplayed."},
+        "example": "var labels = LandscapeMgr.getFlagLabels();\ncore.debug('Labels visible: ' + labels);"
     },
     {
         "name": "setLabelFontSize",
-        "category": "Landscape Manager - Display",
-        "signature": "setLabelFontSize(int size)",
-        "description": "Sets the font size of landscape feature labels in pixels.",
+        "category": "LandscapeMgr - Labels",
+        "signature": "void setLabelFontSize(const int size)",
+        "description": "Sets the font size for landscape labels. Saved to settings immediately and emits labelFontSizeChanged(). Default: 18.",
         "parameters": [
-            {
-                "name": "size",
-                "type": "int",
-                "description": "Font size in pixels (recommended: 12-24)",
-                "required": true
-            }
+            {"name": "size", "type": "int", "description": "Font size in pixels.", "required": true}
         ],
         "returnType": "void",
         "type": "slot",
         "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0"
+            "qt5": true, "qt6": true,
+            "notes": "Saved to settings immediately. Default: 18. Emits labelFontSizeChanged(size). Q_PROPERTY: labelFontSize."
         },
-        "example": "// Larger labels for better readability\nLandscapeMgr.setLabelFontSize(18);\n\n// Smaller labels for less clutter\nLandscapeMgr.setLabelFontSize(12);"
+        "example": "LandscapeMgr.setLabelFontSize(24);\ncore.debug('Label size: ' + LandscapeMgr.getLabelFontSize());\n\nLandscapeMgr.setLabelFontSize(18);"
     },
     {
-        "name": "getLabelAngle",
-        "category": "Landscape Manager - Display",
-        "signature": "int getLabelAngle()",
-        "description": "Returns the rotation angle of landscape feature labels in degrees.",
+        "name": "getLabelFontSize",
+        "category": "LandscapeMgr - Labels",
+        "signature": "int getLabelFontSize() const",
+        "description": "Returns the current font size for landscape labels. Default: 18.",
         "parameters": [],
         "returnType": "int",
-        "returnDescription": "Label rotation angle in degrees",
+        "returnDescription": "Font size in pixels.",
         "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0"
-        },
-        "example": "var angle = LandscapeMgr.getLabelAngle();\ncore.debug(\"Label rotation angle: \" + angle + \"°\");"
+        "readOnly": true,
+        "compatibility": {"qt5": true, "qt6": true, "notes": "Returns Landscape::fontSize. Default: 18. Q_PROPERTY: labelFontSize."},
+        "example": "var size = LandscapeMgr.getLabelFontSize();\ncore.debug('Label size: ' + size + ' px');"
     },
     {
         "name": "setLabelAngle",
-        "category": "Landscape Manager - Display",
-        "signature": "setLabelAngle(int angleDeg)",
-        "description": "Sets the rotation angle of landscape feature labels in degrees. Positive values rotate counter-clockwise.",
+        "category": "LandscapeMgr - Labels",
+        "signature": "void setLabelAngle(const int angleDeg)",
+        "description": "Sets the rotation angle for landscape labels in degrees. Saved to settings immediately and emits labelAngleChanged(). Default: 45.",
         "parameters": [
-            {
-                "name": "angleDeg",
-                "type": "int",
-                "description": "Rotation angle in degrees (recommended: 0 to 90)",
-                "required": true
-            }
+            {"name": "angleDeg", "type": "int", "description": "Rotation angle in degrees.", "required": true}
         ],
         "returnType": "void",
         "type": "slot",
         "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0"
+            "qt5": true, "qt6": true,
+            "notes": "Saved to settings immediately. Default: 45. Emits labelAngleChanged(angleDeg). Q_PROPERTY: labelAngle."
         },
-        "example": "// Rotate labels for better readability on tilted labels\nLandscapeMgr.setLabelAngle(45);\n\n// No rotation\nLandscapeMgr.setLabelAngle(0);"
+        "example": "LandscapeMgr.setLabelAngle(0);\ncore.debug('Label angle: ' + LandscapeMgr.getLabelAngle());\n\nLandscapeMgr.setLabelAngle(45);"
     },
     {
-        "name": "getLabelColor",
-        "category": "Landscape Manager - Display",
-        "signature": "Vec3f getLabelColor()",
-        "description": "Returns the color of landscape feature labels.",
+        "name": "getLabelAngle",
+        "category": "LandscapeMgr - Labels",
+        "signature": "int getLabelAngle() const",
+        "description": "Returns the current rotation angle for landscape labels in degrees. Default: 45.",
         "parameters": [],
-        "returnType": "Vec3f",
-        "returnDescription": "RGB color vector",
+        "returnType": "int",
+        "returnDescription": "Rotation angle in degrees.",
         "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0"
-        },
-        "example": "var color = LandscapeMgr.getLabelColor();\ncore.debug(\"Label color: RGB(\" + color[0] + \", \" + color[1] + \", \" + color[2] + \")\");"
+        "readOnly": true,
+        "compatibility": {"qt5": true, "qt6": true, "notes": "Returns Landscape::labelAngle. Default: 45. Q_PROPERTY: labelAngle."},
+        "example": "var angle = LandscapeMgr.getLabelAngle();\ncore.debug('Label angle: ' + angle + '°');"
     },
     {
         "name": "setLabelColor",
-        "category": "Landscape Manager - Display",
-        "signature": "setLabelColor(Vec3f color)",
-        "description": "Sets the color of landscape feature labels.",
+        "category": "LandscapeMgr - Labels",
+        "signature": "void setLabelColor(const Vec3f& c)",
+        "description": "Sets the color for landscape labels. Emits labelColorChanged() but does NOT save immediately — saved via saveConfiguration. Default: (0.2, 0.8, 0.2) green.",
         "parameters": [
-            {
-                "name": "color",
-                "type": "Vec3f",
-                "description": "RGB color vector",
-                "required": true
-            }
+            {"name": "c", "type": "Vec3f", "description": "RGB color as Vec3f. Pass core.vec3f(...) or new Color(...).toVec3f().", "required": true}
         ],
         "returnType": "void",
         "type": "slot",
         "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0"
+            "qt5": true, "qt6": true,
+            "notes": "Saved via saveConfiguration (NOT immediateSave). Emits labelColorChanged(c). Default: (0.2, 0.8, 0.2). Q_PROPERTY: labelColor. On Qt6, Vec3f is opaque — use core.vec3f() or new Color().toVec3f()."
         },
-        "example": "// Set labels to green\nvar green = core.vec3f(0.2, 0.8, 0.2);\nLandscapeMgr.setLabelColor(green);\n\n// Set labels to white\nvar white = core.vec3f(1.0, 1.0, 1.0);\nLandscapeMgr.setLabelColor(white);"
+        "example": "// Method 1: simple literal\nLandscapeMgr.setLabelColor(core.vec3f(1.0, 0.5, 0.0));\n\n// Method 2: Color wrapper\nvar c = new Color(0.9, 0.9, 0.9);\nLandscapeMgr.setLabelColor(c.toVec3f());\n\n// Read back safely\nvar current = new Color(LandscapeMgr.getLabelColor());\ncore.debug('Label color: ' + current.toRGBString());\ncore.debug('Hex: ' + current.toHex());"
     },
     {
-        "name": "getLandscapeTransparency",
-        "category": "Landscape Manager - Display",
-        "signature": "double getLandscapeTransparency()",
-        "description": "Returns the transparency level of the landscape (0.0 = fully opaque, 1.0 = fully transparent).",
+        "name": "getLabelColor",
+        "category": "LandscapeMgr - Labels",
+        "signature": "Vec3f getLabelColor() const",
+        "description": "Returns the current color for landscape labels. Default: (0.2, 0.8, 0.2) green. On Qt6, wrap in new Color(...) before reading components.",
         "parameters": [],
-        "returnType": "double",
-        "returnDescription": "Transparency value (0.0 to 1.0)",
+        "returnType": "Vec3f",
+        "returnDescription": "RGB color as Vec3f. Wrap in new Color(...) to inspect on Qt6.",
         "type": "slot",
+        "readOnly": true,
         "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.15.0"
+            "qt5": true, "qt6": true,
+            "notes": "Returns Landscape::labelColor. Default: (0.2, 0.8, 0.2). Q_PROPERTY: labelColor. On Qt6, Vec3f is opaque — wrap in new Color(...)."
         },
-        "example": "var transparency = LandscapeMgr.getLandscapeTransparency();\ncore.debug(\"Landscape transparency: \" + transparency);"
-    },
-    {
-        "name": "setLandscapeTransparency",
-        "category": "Landscape Manager - Display",
-        "signature": "setLandscapeTransparency(double transparency)",
-        "description": "Sets the transparency level of the landscape. Useful for seeing stars through the landscape or creating ghost effects.",
-        "parameters": [
-            {
-                "name": "transparency",
-                "type": "double",
-                "description": "Transparency value (0.0 = opaque, 0.5 = semi-transparent, 1.0 = fully transparent)",
-                "required": true
-            }
-        ],
-        "returnType": "void",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.15.0"
-        },
-        "example": "// Make landscape semi-transparent to see stars through ground\nLandscapeMgr.setFlagLandscapeUseTransparency(true);\nLandscapeMgr.setLandscapeTransparency(0.5);\n\n// Make fully opaque\nLandscapeMgr.setLandscapeTransparency(0.0);"
-    },
-    {
-        "name": "getFlagLandscapeUseTransparency",
-        "category": "Landscape Manager - Display",
-        "signature": "bool getFlagLandscapeUseTransparency()",
-        "description": "Returns whether landscape transparency is enabled.",
-        "parameters": [],
-        "returnType": "bool",
-        "returnDescription": "true if transparency is enabled",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.15.0"
-        },
-        "example": "if(LandscapeMgr.getFlagLandscapeUseTransparency()) {\n    core.debug(\"Landscape transparency is enabled\");\n}"
-    },
-    {
-        "name": "setFlagLandscapeUseTransparency",
-        "category": "Landscape Manager - Display",
-        "signature": "setFlagLandscapeUseTransparency(bool enable)",
-        "description": "Enables or disables landscape transparency. Must be enabled for setLandscapeTransparency to have effect.",
-        "parameters": [
-            {
-                "name": "enable",
-                "type": "bool",
-                "description": "true to enable transparency, false to disable",
-                "required": true
-            }
-        ],
-        "returnType": "void",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.15.0"
-        },
-        "example": "// Enable transparency mode\nLandscapeMgr.setFlagLandscapeUseTransparency(true);\nLandscapeMgr.setLandscapeTransparency(0.3);\n\n// Disable transparency\nLandscapeMgr.setFlagLandscapeUseTransparency(false);"
-    },
-    {
-        "name": "getFlagPolyLineOnlyDisplayed",
-        "category": "Landscape Manager - Horizon Line",
-        "signature": "bool getFlagPolyLineOnlyDisplayed()",
-        "description": "Returns whether only the polygonal horizon line is displayed (without the landscape texture). Useful for debugging or when only horizon line is needed.",
-        "parameters": [],
-        "returnType": "bool",
-        "returnDescription": "true if only polyline is displayed",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0"
-        },
-        "example": "if(LandscapeMgr.getFlagPolyLineOnlyDisplayed()) {\n    core.debug(\"Only horizon polyline is visible\");\n}"
+        "example": "var c = new Color(LandscapeMgr.getLabelColor());\ncore.debug('Label color: ' + c.toRGBString());\ncore.debug('Hex: ' + c.toHex());\n\nvar r = c.getR();\nvar g = c.getG();\nvar b = c.getB();\ncore.debug('R=' + r + ' G=' + g + ' B=' + b);"
     },
     {
         "name": "setFlagPolyLineOnlyDisplayed",
-        "category": "Landscape Manager - Horizon Line",
-        "signature": "setFlagPolyLineOnlyDisplayed(bool enable)",
-        "description": "Sets whether only the polygonal horizon line should be displayed (without the landscape texture).",
+        "category": "LandscapeMgr - PolyLine",
+        "signature": "void setFlagPolyLineOnlyDisplayed(bool b)",
+        "description": "Sets whether only the polygonal line is rendered (if one is defined), suppressing any panorama image. Saved to settings immediately and emits flagPolyLineOnlyDisplayedChanged() only on actual change.",
         "parameters": [
-            {
-                "name": "enable",
-                "type": "bool",
-                "description": "true to show only the horizon line, false to show full landscape",
-                "required": true
-            }
+            {"name": "b", "type": "bool", "description": "true to render polygonal line only, false for full panorama.", "required": true}
         ],
         "returnType": "void",
         "type": "slot",
         "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0"
+            "qt5": true, "qt6": true,
+            "notes": "Saved to settings immediately. Emits flagPolyLineOnlyDisplayedChanged(b). Q_PROPERTY: flagPolyLineDisplayedOnly."
         },
-        "example": "// Show only the measured horizon line\nLandscapeMgr.setFlagPolyLineOnlyDisplayed(true);\n\n// Show full landscape texture\nLandscapeMgr.setFlagPolyLineOnlyDisplayed(false);"
+        "example": "LandscapeMgr.setFlagPolyLineOnlyDisplayed(true);\ncore.debug('PolyLine only: ' + LandscapeMgr.getFlagPolyLineOnlyDisplayed());\n\nLandscapeMgr.setFlagPolyLineOnlyDisplayed(false);"
     },
     {
-        "name": "getPolyLineThickness",
-        "category": "Landscape Manager - Horizon Line",
-        "signature": "int getPolyLineThickness()",
-        "description": "Returns the thickness of the polygonal horizon line in pixels.",
+        "name": "getFlagPolyLineOnlyDisplayed",
+        "category": "LandscapeMgr - PolyLine",
+        "signature": "bool getFlagPolyLineOnlyDisplayed() const",
+        "description": "Returns whether only the polygonal line is rendered, suppressing the panorama image.",
         "parameters": [],
-        "returnType": "int",
-        "returnDescription": "Line thickness in pixels",
+        "returnType": "bool",
+        "returnDescription": "true if polygonal line only, false otherwise.",
         "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0"
-        },
-        "example": "var thickness = LandscapeMgr.getPolyLineThickness();\ncore.debug(\"Horizon line thickness: \" + thickness + \" px\");"
+        "readOnly": true,
+        "compatibility": {"qt5": true, "qt6": true, "notes": "Q_PROPERTY: flagPolyLineDisplayedOnly."},
+        "example": "var polyOnly = LandscapeMgr.getFlagPolyLineOnlyDisplayed();\ncore.debug('PolyLine only: ' + polyOnly);"
     },
     {
         "name": "setPolyLineThickness",
-        "category": "Landscape Manager - Horizon Line",
-        "signature": "setPolyLineThickness(int thickness)",
-        "description": "Sets the thickness of the polygonal horizon line in pixels.",
+        "category": "LandscapeMgr - PolyLine",
+        "signature": "void setPolyLineThickness(int thickness)",
+        "description": "Sets the thickness for rendering the polygonal line (if one is defined). Saved to settings immediately and emits polyLineThicknessChanged(). Default: 1.",
         "parameters": [
-            {
-                "name": "thickness",
-                "type": "int",
-                "description": "Line thickness in pixels (1 to 5, default: 1)",
-                "required": true
-            }
+            {"name": "thickness", "type": "int", "description": "Line thickness in pixels.", "required": true}
         ],
         "returnType": "void",
         "type": "slot",
         "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0"
+            "qt5": true, "qt6": true,
+            "notes": "Saved to settings immediately. Default: 1. Emits polyLineThicknessChanged(thickness). Q_PROPERTY: polyLineThickness."
         },
-        "example": "// Thicker horizon line for better visibility\nLandscapeMgr.setPolyLineThickness(2);\n\n// Thin line for precise measurement\nLandscapeMgr.setPolyLineThickness(1);"
+        "example": "LandscapeMgr.setPolyLineThickness(3);\ncore.debug('Thickness: ' + LandscapeMgr.getPolyLineThickness());\n\nLandscapeMgr.setPolyLineThickness(1);"
     },
     {
-        "name": "getPolyLineColor",
-        "category": "Landscape Manager - Horizon Line",
-        "signature": "Vec3f getPolyLineColor()",
-        "description": "Returns the color of the polygonal horizon line.",
+        "name": "getPolyLineThickness",
+        "category": "LandscapeMgr - PolyLine",
+        "signature": "int getPolyLineThickness() const",
+        "description": "Returns the current thickness for rendering the polygonal line. Default: 1.",
         "parameters": [],
-        "returnType": "Vec3f",
-        "returnDescription": "RGB color vector",
+        "returnType": "int",
+        "returnDescription": "Line thickness in pixels.",
         "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0"
-        },
-        "example": "var color = LandscapeMgr.getPolyLineColor();\ncore.debug(\"Polyline color: RGB(\" + color[0] + \", \" + color[1] + \", \" + color[2] + \")\");"
+        "readOnly": true,
+        "compatibility": {"qt5": true, "qt6": true, "notes": "Returns Landscape::horizonPolygonLineThickness. Default: 1. Q_PROPERTY: polyLineThickness."},
+        "example": "var thickness = LandscapeMgr.getPolyLineThickness();\ncore.debug('Thickness: ' + thickness + ' px');"
     },
     {
         "name": "setPolyLineColor",
-        "category": "Landscape Manager - Horizon Line",
-        "signature": "setPolyLineColor(Vec3f color)",
-        "description": "Sets the color of the polygonal horizon line.",
+        "category": "LandscapeMgr - PolyLine",
+        "signature": "void setPolyLineColor(const Vec3f& c)",
+        "description": "Sets the color for the landscape polygon line. Emits polyLineColorChanged() but does NOT save immediately — saved via saveConfiguration. Default: (1.0, 0.0, 0.0) red.",
         "parameters": [
-            {
-                "name": "color",
-                "type": "Vec3f",
-                "description": "RGB color vector",
-                "required": true
-            }
+            {"name": "c", "type": "Vec3f", "description": "RGB color as Vec3f. Pass core.vec3f(...) or new Color(...).toVec3f().", "required": true}
         ],
         "returnType": "void",
         "type": "slot",
         "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0"
+            "qt5": true, "qt6": true,
+            "notes": "Saved via saveConfiguration (NOT immediateSave). Emits polyLineColorChanged(c). Default: (1.0, 0.0, 0.0). Q_PROPERTY: polyLineColor. On Qt6, Vec3f is opaque."
         },
-        "example": "// Set horizon line to bright red\nvar red = core.vec3f(1.0, 0.0, 0.0);\nLandscapeMgr.setPolyLineColor(red);\n\n// Set horizon line to cyan\nvar cyan = core.vec3f(0.0, 0.8, 0.9);\nLandscapeMgr.setPolyLineColor(cyan);"
+        "example": "LandscapeMgr.setPolyLineColor(core.vec3f(0.0, 1.0, 0.0));\n\nvar c = new Color(1.0, 0.5, 0.0);\nLandscapeMgr.setPolyLineColor(c.toVec3f());\n\nvar current = new Color(LandscapeMgr.getPolyLineColor());\ncore.debug('PolyLine color: ' + current.toRGBString());"
     },
     {
-        "name": "getFlagLandscapeUseMinimalBrightness",
-        "category": "Landscape Manager - Brightness",
-        "signature": "bool getFlagLandscapeUseMinimalBrightness()",
-        "description": "Returns whether minimal brightness is enforced to prevent the landscape from becoming too dark.",
+        "name": "getPolyLineColor",
+        "category": "LandscapeMgr - PolyLine",
+        "signature": "Vec3f getPolyLineColor() const",
+        "description": "Returns the current color for the landscape polygon line. Default: (1.0, 0.0, 0.0) red. On Qt6, wrap in new Color(...) before reading components.",
+        "parameters": [],
+        "returnType": "Vec3f",
+        "returnDescription": "RGB color as Vec3f. Wrap in new Color(...) to inspect on Qt6.",
+        "type": "slot",
+        "readOnly": true,
+        "compatibility": {
+            "qt5": true, "qt6": true,
+            "notes": "Returns Landscape::horizonPolygonLineColor. Default: (1.0, 0.0, 0.0). Q_PROPERTY: polyLineColor. On Qt6, Vec3f is opaque."
+        },
+        "example": "var c = new Color(LandscapeMgr.getPolyLineColor());\ncore.debug('PolyLine color: ' + c.toRGBString());\ncore.debug('Hex: ' + c.toHex());"
+    },
+    {
+        "name": "setFlagLandscapeUseTransparency",
+        "category": "LandscapeMgr - Transparency",
+        "signature": "void setFlagLandscapeUseTransparency(bool b)",
+        "description": "Sets whether landscape transparency is used. Saved to settings immediately and emits flagLandscapeUseTransparencyChanged() only on actual change.",
+        "parameters": [
+            {"name": "b", "type": "bool", "description": "true to enable transparency, false to disable.", "required": true}
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true, "qt6": true,
+            "notes": "Saved to settings immediately. Emits flagLandscapeUseTransparencyChanged(b). Q_PROPERTY: flagLandscapeUseTransparency."
+        },
+        "example": "LandscapeMgr.setFlagLandscapeUseTransparency(true);\ncore.debug('Use transparency: ' + LandscapeMgr.getFlagLandscapeUseTransparency());\n\nLandscapeMgr.setFlagLandscapeUseTransparency(false);"
+    },
+    {
+        "name": "getFlagLandscapeUseTransparency",
+        "category": "LandscapeMgr - Transparency",
+        "signature": "bool getFlagLandscapeUseTransparency() const",
+        "description": "Returns whether landscape transparency is used.",
         "parameters": [],
         "returnType": "bool",
-        "returnDescription": "true if minimal brightness is enforced",
+        "returnDescription": "true if transparency is enabled, false otherwise.",
         "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0"
-        },
-        "example": "if(LandscapeMgr.getFlagLandscapeUseMinimalBrightness()) {\n    core.debug(\"Landscape will not go below minimal brightness\");\n}"
+        "readOnly": true,
+        "compatibility": {"qt5": true, "qt6": true, "notes": "Q_PROPERTY: flagLandscapeUseTransparency."},
+        "example": "var useTrans = LandscapeMgr.getFlagLandscapeUseTransparency();\ncore.debug('Use transparency: ' + useTrans);"
     },
     {
-        "name": "setFlagLandscapeUseMinimalBrightness",
-        "category": "Landscape Manager - Brightness",
-        "signature": "setFlagLandscapeUseMinimalBrightness(bool enable)",
-        "description": "Sets whether minimal brightness should be enforced to prevent the landscape from becoming too dark.",
+        "name": "setLandscapeTransparency",
+        "category": "LandscapeMgr - Transparency",
+        "signature": "void setLandscapeTransparency(const double f)",
+        "description": "Sets the landscape transparency value. Saved to settings immediately and emits landscapeTransparencyChanged(). Default: 0.5 (from config), constructor default: 0.0.",
         "parameters": [
-            {
-                "name": "enable",
-                "type": "bool",
-                "description": "true to enforce minimal brightness, false to allow natural darkness",
-                "required": true
-            }
+            {"name": "f", "type": "double", "description": "Transparency value (0.0 = opaque, 1.0 = fully transparent).", "required": true}
         ],
         "returnType": "void",
         "type": "slot",
         "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0"
+            "qt5": true, "qt6": true,
+            "notes": "Saved to settings immediately. Emits landscapeTransparencyChanged(f). Constructor default: 0.0; config default: 0.5. Q_PROPERTY: landscapeTransparency."
         },
-        "example": "// Prevent landscape from becoming too dark\nLandscapeMgr.setFlagLandscapeUseMinimalBrightness(true);\n\n// Allow natural darkness\nLandscapeMgr.setFlagLandscapeUseMinimalBrightness(false);"
+        "example": "LandscapeMgr.setLandscapeTransparency(0.3);\ncore.debug('Transparency: ' + LandscapeMgr.getLandscapeTransparency());\n\nLandscapeMgr.setLandscapeTransparency(0.0);"
     },
     {
-        "name": "getFlagLandscapeSetsMinimalBrightness",
-        "category": "Landscape Manager - Brightness",
-        "signature": "bool getFlagLandscapeSetsMinimalBrightness()",
-        "description": "Returns whether the landscape's own minimal brightness value is used instead of the global default.",
-        "parameters": [],
-        "returnType": "bool",
-        "returnDescription": "true if landscape-specific minimal brightness is used",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0"
-        },
-        "example": "if(LandscapeMgr.getFlagLandscapeSetsMinimalBrightness()) {\n    core.debug(\"Using landscape-specific minimal brightness\");\n}"
-    },
-    {
-        "name": "setFlagLandscapeSetsMinimalBrightness",
-        "category": "Landscape Manager - Brightness",
-        "signature": "setFlagLandscapeSetsMinimalBrightness(bool enable)",
-        "description": "Sets whether to use the landscape's own minimal brightness value or the global default.",
-        "parameters": [
-            {
-                "name": "enable",
-                "type": "bool",
-                "description": "true to use landscape value, false to use global default",
-                "required": true
-            }
-        ],
-        "returnType": "void",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0"
-        },
-        "example": "// Use each landscape's own minimal brightness setting\nLandscapeMgr.setFlagLandscapeSetsMinimalBrightness(true);\n\n// Use global minimal brightness for all landscapes\nLandscapeMgr.setFlagLandscapeSetsMinimalBrightness(false);"
-    },
-    {
-        "name": "getDefaultMinimalBrightness",
-        "category": "Landscape Manager - Brightness",
-        "signature": "double getDefaultMinimalBrightness()",
-        "description": "Returns the global default minimal brightness value for landscapes (0.0 to 1.0).",
+        "name": "getLandscapeTransparency",
+        "category": "LandscapeMgr - Transparency",
+        "signature": "double getLandscapeTransparency() const",
+        "description": "Returns the current landscape transparency value. Constructor default: 0.0; config default: 0.5.",
         "parameters": [],
         "returnType": "double",
-        "returnDescription": "Minimal brightness value",
+        "returnDescription": "Transparency value in [0..1].",
         "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0"
-        },
-        "example": "var minBright = LandscapeMgr.getDefaultMinimalBrightness();\ncore.debug(\"Default minimal brightness: \" + minBright);"
-    },
-    {
-        "name": "setDefaultMinimalBrightness",
-        "category": "Landscape Manager - Brightness",
-        "signature": "setDefaultMinimalBrightness(double brightness)",
-        "description": "Sets the global default minimal brightness value for landscapes.",
-        "parameters": [
-            {
-                "name": "brightness",
-                "type": "double",
-                "description": "Minimal brightness value (0.0 to 1.0, default: 0.01)",
-                "required": true
-            }
-        ],
-        "returnType": "void",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0"
-        },
-        "example": "// Increase minimal brightness for better visibility\nLandscapeMgr.setDefaultMinimalBrightness(0.05);\n\n// Allow landscapes to get very dark\nLandscapeMgr.setDefaultMinimalBrightness(0.001);"
-    },
-    {
-        "name": "getFlagLandscapeSetsLocation",
-        "category": "Landscape Manager - Location",
-        "signature": "bool getFlagLandscapeSetsLocation()",
-        "description": "Returns whether changing the landscape automatically updates the observer location to the landscape's associated location.",
-        "parameters": [],
-        "returnType": "bool",
-        "returnDescription": "true if landscape changes location",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.10.0"
-        },
-        "example": "if(LandscapeMgr.getFlagLandscapeSetsLocation()) {\n    core.debug(\"Changing landscape will move observer location\");\n}"
+        "readOnly": true,
+        "compatibility": {"qt5": true, "qt6": true, "notes": "Q_PROPERTY: landscapeTransparency."},
+        "example": "var trans = LandscapeMgr.getLandscapeTransparency();\ncore.debug('Transparency: ' + trans);"
     },
     {
         "name": "setFlagLandscapeSetsLocation",
-        "category": "Landscape Manager - Location",
-        "signature": "setFlagLandscapeSetsLocation(bool enable)",
-        "description": "Sets whether changing the landscape should automatically update the observer location.",
+        "category": "LandscapeMgr - Location",
+        "signature": "void setFlagLandscapeSetsLocation(bool b)",
+        "description": "Sets whether changing the landscape also updates the observer location. Saved to settings immediately and emits flagLandscapeSetsLocationChanged() only on actual change. Default: false.",
         "parameters": [
-            {
-                "name": "enable",
-                "type": "bool",
-                "description": "true to enable location change with landscape, false to disable",
-                "required": true
-            }
+            {"name": "b", "type": "bool", "description": "true to update location on landscape change, false otherwise.", "required": true}
         ],
         "returnType": "void",
         "type": "slot",
         "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.10.0"
+            "qt5": true, "qt6": true,
+            "notes": "Saved to settings immediately. Default: false. Emits flagLandscapeSetsLocationChanged(b). Q_PROPERTY: flagLandscapeSetsLocation."
         },
-        "example": "// Disable automatic location change\nLandscapeMgr.setFlagLandscapeSetsLocation(false);\nLandscapeMgr.setCurrentLandscapeID(\"ocean\");\n\n// Enable to return to location-based switching\nLandscapeMgr.setFlagLandscapeSetsLocation(true);"
+        "example": "LandscapeMgr.setFlagLandscapeSetsLocation(true);\ncore.debug('Sets location: ' + LandscapeMgr.getFlagLandscapeSetsLocation());\n\nLandscapeMgr.setFlagLandscapeSetsLocation(false);"
     },
     {
-        "name": "getFlagUseLightPollutionFromDatabase",
-        "category": "Landscape Manager - Light Pollution",
-        "signature": "bool getFlagUseLightPollutionFromDatabase()",
-        "description": "Returns whether light pollution data is taken from the location database rather than from the landscape or manual settings.",
+        "name": "getFlagLandscapeSetsLocation",
+        "category": "LandscapeMgr - Location",
+        "signature": "bool getFlagLandscapeSetsLocation() const",
+        "description": "Returns whether changing the landscape also updates the observer location. Default: false.",
         "parameters": [],
         "returnType": "bool",
-        "returnDescription": "true if using database light pollution data",
+        "returnDescription": "true if location is updated on landscape change, false otherwise.",
+        "type": "slot",
+        "readOnly": true,
+        "compatibility": {"qt5": true, "qt6": true, "notes": "Default: false. Q_PROPERTY: flagLandscapeSetsLocation."},
+        "example": "var setsLoc = LandscapeMgr.getFlagLandscapeSetsLocation();\ncore.debug('Sets location: ' + setsLoc);"
+    },
+    {
+        "name": "setFlagLandscapeUseMinimalBrightness",
+        "category": "LandscapeMgr - Brightness",
+        "signature": "void setFlagLandscapeUseMinimalBrightness(bool b)",
+        "description": "Sets whether a minimal brightness should be used to keep the landscape visible. Saved to settings immediately and emits flagLandscapeUseMinimalBrightnessChanged() only on actual change. Default: false.",
+        "parameters": [
+            {"name": "b", "type": "bool", "description": "true to use minimal brightness, false otherwise.", "required": true}
+        ],
+        "returnType": "void",
         "type": "slot",
         "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.15.0"
+            "qt5": true, "qt6": true,
+            "notes": "Saved to settings immediately. Default: false. Emits flagLandscapeUseMinimalBrightnessChanged(b). Q_PROPERTY: flagLandscapeUseMinimalBrightness."
         },
-        "example": "if(LandscapeMgr.getFlagUseLightPollutionFromDatabase()) {\n    core.debug(\"Using light pollution data from location database\");\n}"
+        "example": "LandscapeMgr.setFlagLandscapeUseMinimalBrightness(true);\ncore.debug('Use minimal brightness: ' + LandscapeMgr.getFlagLandscapeUseMinimalBrightness());\n\nLandscapeMgr.setFlagLandscapeUseMinimalBrightness(false);"
+    },
+    {
+        "name": "getFlagLandscapeUseMinimalBrightness",
+        "category": "LandscapeMgr - Brightness",
+        "signature": "bool getFlagLandscapeUseMinimalBrightness() const",
+        "description": "Returns whether a minimal brightness is used to keep the landscape visible. Default: false.",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if minimal brightness is used, false otherwise.",
+        "type": "slot",
+        "readOnly": true,
+        "compatibility": {"qt5": true, "qt6": true, "notes": "Default: false. Q_PROPERTY: flagLandscapeUseMinimalBrightness."},
+        "example": "var useMin = LandscapeMgr.getFlagLandscapeUseMinimalBrightness();\ncore.debug('Use minimal brightness: ' + useMin);"
+    },
+    {
+        "name": "setFlagLandscapeSetsMinimalBrightness",
+        "category": "LandscapeMgr - Brightness",
+        "signature": "void setFlagLandscapeSetsMinimalBrightness(bool b)",
+        "description": "Sets whether the minimal brightness should be taken from landscape.ini. Saved to settings immediately and emits flagLandscapeSetsMinimalBrightnessChanged() only on actual change. Default: false.",
+        "parameters": [
+            {"name": "b", "type": "bool", "description": "true to use landscape.ini minimal brightness, false otherwise.", "required": true}
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true, "qt6": true,
+            "notes": "Saved to settings immediately. Default: false. Emits flagLandscapeSetsMinimalBrightnessChanged(b). Q_PROPERTY: flagLandscapeSetsMinimalBrightness."
+        },
+        "example": "LandscapeMgr.setFlagLandscapeSetsMinimalBrightness(true);\ncore.debug('Sets minimal brightness: ' + LandscapeMgr.getFlagLandscapeSetsMinimalBrightness());\n\nLandscapeMgr.setFlagLandscapeSetsMinimalBrightness(false);"
+    },
+    {
+        "name": "getFlagLandscapeSetsMinimalBrightness",
+        "category": "LandscapeMgr - Brightness",
+        "signature": "bool getFlagLandscapeSetsMinimalBrightness() const",
+        "description": "Returns whether the minimal brightness is taken from landscape.ini. Default: false.",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if landscape.ini minimal brightness is used, false otherwise.",
+        "type": "slot",
+        "readOnly": true,
+        "compatibility": {"qt5": true, "qt6": true, "notes": "Default: false. Q_PROPERTY: flagLandscapeSetsMinimalBrightness."},
+        "example": "var setsMin = LandscapeMgr.getFlagLandscapeSetsMinimalBrightness();\ncore.debug('Sets minimal brightness: ' + setsMin);"
+    },
+    {
+        "name": "setDefaultMinimalBrightness",
+        "category": "LandscapeMgr - Brightness",
+        "signature": "void setDefaultMinimalBrightness(const double b)",
+        "description": "Sets the default minimal brightness value for the landscape. Saved to settings immediately and emits defaultMinimalBrightnessChanged() only if the value actually changed (comparison uses fabs > 0.0). Default: 0.01.",
+        "parameters": [
+            {"name": "b", "type": "double", "description": "Minimal brightness value.", "required": true}
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true, "qt6": true,
+            "notes": "Saved to settings immediately. Default: 0.01. Emits defaultMinimalBrightnessChanged(b). Q_PROPERTY: defaultMinimalBrightness. Comparison: fabs(b - current) > 0.0."
+        },
+        "example": "LandscapeMgr.setDefaultMinimalBrightness(0.05);\ncore.debug('Minimal brightness: ' + LandscapeMgr.getDefaultMinimalBrightness());\n\nLandscapeMgr.setDefaultMinimalBrightness(0.01);"
+    },
+    {
+        "name": "getDefaultMinimalBrightness",
+        "category": "LandscapeMgr - Brightness",
+        "signature": "double getDefaultMinimalBrightness() const",
+        "description": "Returns the default minimal brightness value for the landscape. Default: 0.01.",
+        "parameters": [],
+        "returnType": "double",
+        "returnDescription": "Minimal brightness value.",
+        "type": "slot",
+        "readOnly": true,
+        "compatibility": {"qt5": true, "qt6": true, "notes": "Default: 0.01. Q_PROPERTY: defaultMinimalBrightness."},
+        "example": "var minBright = LandscapeMgr.getDefaultMinimalBrightness();\ncore.debug('Minimal brightness: ' + minBright);"
     },
     {
         "name": "setFlagUseLightPollutionFromDatabase",
-        "category": "Landscape Manager - Light Pollution",
-        "signature": "setFlagUseLightPollutionFromDatabase(bool useDatabase)",
-        "description": "Sets whether to use light pollution data from the location database.",
+        "category": "LandscapeMgr - Light Pollution",
+        "signature": "void setFlagUseLightPollutionFromDatabase(const bool usage)",
+        "description": "Sets whether light pollution (and Bortle index) is taken from the locations database. Saved to settings immediately, emits flagUseLightPollutionFromDatabaseChanged(), and applies the current location's light pollution if enabling. Default: false.",
         "parameters": [
-            {
-                "name": "useDatabase",
-                "type": "bool",
-                "description": "true to use database values, false to use manual/landscape settings",
-                "required": true
-            }
+            {"name": "usage", "type": "bool", "description": "true to use database light pollution, false otherwise.", "required": true}
         ],
         "returnType": "void",
         "type": "slot",
         "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.15.0"
+            "qt5": true, "qt6": true,
+            "notes": "Saved to settings immediately. Default: false. Emits flagUseLightPollutionFromDatabaseChanged(usage). When enabling, calls onLocationChanged() for the current location. Q_PROPERTY: flagUseLightPollutionFromDatabase."
         },
-        "example": "// Use automatic light pollution from location\nLandscapeMgr.setFlagUseLightPollutionFromDatabase(true);\n\n// Manual control of light pollution\nLandscapeMgr.setFlagUseLightPollutionFromDatabase(false);"
+        "example": "LandscapeMgr.setFlagUseLightPollutionFromDatabase(true);\ncore.debug('Use DB light pollution: ' + LandscapeMgr.getFlagUseLightPollutionFromDatabase());\n\nLandscapeMgr.setFlagUseLightPollutionFromDatabase(false);"
     },
     {
-        "name": "increaseLightPollution",
-        "category": "Landscape Manager - Light Pollution",
-        "signature": "increaseLightPollution()",
-        "description": "Increases the light pollution level by moving one step up the Bortle scale (1-9). Useful for quick adjustments.",
+        "name": "getFlagUseLightPollutionFromDatabase",
+        "category": "LandscapeMgr - Light Pollution",
+        "signature": "bool getFlagUseLightPollutionFromDatabase() const",
+        "description": "Returns whether light pollution is taken from the locations database. Default: false.",
         "parameters": [],
-        "returnType": "void",
+        "returnType": "bool",
+        "returnDescription": "true if database light pollution is used, false otherwise.",
         "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.15.0"
-        },
-        "example": "// Increase light pollution for urban simulation\nLandscapeMgr.increaseLightPollution();\ncore.debug(\"Light pollution increased\");\n\n// Increase multiple steps\nfor(var i = 0; i < 3; i++) {\n    core.wait(0.5);\n    LandscapeMgr.increaseLightPollution();\n}"
-    },
-    {
-        "name": "reduceLightPollution",
-        "category": "Landscape Manager - Light Pollution",
-        "signature": "reduceLightPollution()",
-        "description": "Reduces the light pollution level by moving one step down the Bortle scale (1-9).",
-        "parameters": [],
-        "returnType": "void",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.15.0"
-        },
-        "example": "// Reduce light pollution for dark sky simulation\nLandscapeMgr.reduceLightPollution();\ncore.debug(\"Light pollution reduced\");"
-    },
-    {
-        "name": "cyclicChangeLightPollution",
-        "category": "Landscape Manager - Light Pollution",
-        "signature": "cyclicChangeLightPollution()",
-        "description": "Cycles through all light pollution levels (1 to 9 repeatedly). Useful for demonstrations.",
-        "parameters": [],
-        "returnType": "void",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.15.0"
-        },
-        "example": "// Cycle through all light pollution levels\nLandscapeMgr.cyclicChangeLightPollution();\n\n// Use in a loop to demonstrate all levels\nfor(var i = 0; i < 9; i++) {\n    core.wait(1);\n    LandscapeMgr.cyclicChangeLightPollution();\n    core.debug(\"Cycled to next level\");\n}"
+        "readOnly": true,
+        "compatibility": {"qt5": true, "qt6": true, "notes": "Default: false. Q_PROPERTY: flagUseLightPollutionFromDatabase."},
+        "example": "var useDB = LandscapeMgr.getFlagUseLightPollutionFromDatabase();\ncore.debug('Use DB light pollution: ' + useDB);"
     },
     {
         "name": "getFlagCardinalPoints",
-        "category": "Landscape Manager - Cardinals",
-        "signature": "bool getFlagCardinalPoints()",
-        "description": "Returns whether the cardinal points (N, S, E, W) are displayed on the horizon. These are the four main compass directions.",
+        "category": "LandscapeMgr - Cardinal Points",
+        "signature": "bool getFlagCardinalPoints() const",
+        "description": "Returns whether cardinal points (4-wind compass rose: N, S, E, W) are displayed. Default: true.",
         "parameters": [],
         "returnType": "bool",
-        "returnDescription": "true if cardinal points are visible",
+        "returnDescription": "true if cardinal points are shown, false otherwise.",
         "type": "slot",
+        "readOnly": true,
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.10.0"
+            "notes": "Q_PROPERTY: cardinalPointsDisplayed. Default: true (from config viewing/flag_cardinal_points)."
         },
-        "example": "if(LandscapeMgr.getFlagCardinalPoints()) {\n    core.debug(\"Cardinal points (N,S,E,W) are visible\");\n}"
+        "example": "var shown = LandscapeMgr.getFlagCardinalPoints();\ncore.debug('Cardinal points: ' + shown);"
     },
     {
         "name": "setFlagCardinalPoints",
-        "category": "Landscape Manager - Cardinals",
-        "signature": "setFlagCardinalPoints(bool displayed)",
-        "description": "Shows or hides the cardinal points (N, S, E, W) on the horizon.",
+        "category": "LandscapeMgr - Cardinal Points",
+        "signature": "void setFlagCardinalPoints(const bool displayed)",
+        "description": "Sets whether cardinal points (4-wind compass rose) are displayed. Saved to settings immediately and emits cardinalPointsDisplayedChanged(). Default: true.",
         "parameters": [
-            {
-                "name": "displayed",
-                "type": "bool",
-                "description": "true to show cardinal points, false to hide",
-                "required": true
-            }
+            {"name": "displayed", "type": "bool", "description": "true to show cardinal points, false to hide.", "required": true}
         ],
         "returnType": "void",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.10.0"
+            "notes": "Saved to settings immediately. Emits cardinalPointsDisplayedChanged(displayed). Q_PROPERTY: cardinalPointsDisplayed. Default: true."
         },
-        "example": "// Show cardinal points\nLandscapeMgr.setFlagCardinalPoints(true);\n\n// Hide cardinal points\nLandscapeMgr.setFlagCardinalPoints(false);"
+        "example": "LandscapeMgr.setFlagCardinalPoints(false);\ncore.debug('Cardinals: ' + LandscapeMgr.getFlagCardinalPoints());\n\nLandscapeMgr.setFlagCardinalPoints(true);"
     },
     {
         "name": "getFlagOrdinalPoints",
-        "category": "Landscape Manager - Cardinals",
-        "signature": "bool getFlagOrdinalPoints()",
-        "description": "Returns whether the ordinal (intercardinal) points (NE, SE, SW, NW) are displayed.",
+        "category": "LandscapeMgr - Cardinal Points",
+        "signature": "bool getFlagOrdinalPoints() const",
+        "description": "Returns whether ordinal (intercardinal) points (8-wind compass rose: NE, SE, SW, NW) are displayed. Default: true.",
         "parameters": [],
         "returnType": "bool",
-        "returnDescription": "true if ordinal points are visible",
+        "returnDescription": "true if ordinal points are shown, false otherwise.",
         "type": "slot",
+        "readOnly": true,
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.10.0"
+            "notes": "Q_PROPERTY: ordinalPointsDisplayed. Default: true (from config viewing/flag_ordinal_points)."
         },
-        "example": "if(LandscapeMgr.getFlagOrdinalPoints()) {\n    core.debug(\"Ordinal points (NE,SE,SW,NW) are visible\");\n}"
+        "example": "var shown = LandscapeMgr.getFlagOrdinalPoints();\ncore.debug('Ordinal points: ' + shown);"
     },
     {
         "name": "setFlagOrdinalPoints",
-        "category": "Landscape Manager - Cardinals",
-        "signature": "setFlagOrdinalPoints(bool displayed)",
-        "description": "Shows or hides the ordinal (intercardinal) points (NE, SE, SW, NW).",
+        "category": "LandscapeMgr - Cardinal Points",
+        "signature": "void setFlagOrdinalPoints(const bool displayed)",
+        "description": "Sets whether ordinal (intercardinal) points (8-wind compass rose) are displayed. Saved to settings immediately and emits ordinalPointsDisplayedChanged(). Default: true.",
         "parameters": [
-            {
-                "name": "displayed",
-                "type": "bool",
-                "description": "true to show ordinal points, false to hide",
-                "required": true
-            }
+            {"name": "displayed", "type": "bool", "description": "true to show ordinal points, false to hide.", "required": true}
         ],
         "returnType": "void",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.10.0"
+            "notes": "Saved to settings immediately. Emits ordinalPointsDisplayedChanged(displayed). Q_PROPERTY: ordinalPointsDisplayed. Default: true."
         },
-        "example": "LandscapeMgr.setFlagOrdinalPoints(true);"
+        "example": "LandscapeMgr.setFlagOrdinalPoints(false);\ncore.debug('Ordinals: ' + LandscapeMgr.getFlagOrdinalPoints());\n\nLandscapeMgr.setFlagOrdinalPoints(true);"
     },
     {
         "name": "getFlagOrdinal16WRPoints",
-        "category": "Landscape Manager - Cardinals",
-        "signature": "bool getFlagOrdinal16WRPoints()",
-        "description": "Returns whether the secondary intercardinal points (16-wind compass rose: NNE, ENE, ESE, SSE, SSW, WSW, WNW, NNW) are displayed.",
+        "category": "LandscapeMgr - Cardinal Points",
+        "signature": "bool getFlagOrdinal16WRPoints() const",
+        "description": "Returns whether 16-wind compass rose secondary intercardinal points (NNE, ENE, ESE, SSE, SSW, WSW, WNW, NNW) are displayed. Default: false.",
         "parameters": [],
         "returnType": "bool",
-        "returnDescription": "true if 16-wind points are visible",
+        "returnDescription": "true if 16-wind points are shown, false otherwise.",
         "type": "slot",
+        "readOnly": true,
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.14.0"
+            "notes": "Q_PROPERTY: ordinal16WRPointsDisplayed. Default: false (from config viewing/flag_16wcr_points)."
         },
-        "example": "if(LandscapeMgr.getFlagOrdinal16WRPoints()) {\n    core.debug(\"16-wind compass points are visible\");\n}"
+        "example": "var shown = LandscapeMgr.getFlagOrdinal16WRPoints();\ncore.debug('16-wind points: ' + shown);"
     },
     {
         "name": "setFlagOrdinal16WRPoints",
-        "category": "Landscape Manager - Cardinals",
-        "signature": "setFlagOrdinal16WRPoints(bool displayed)",
-        "description": "Shows or hides the secondary intercardinal points (16-wind compass rose).",
+        "category": "LandscapeMgr - Cardinal Points",
+        "signature": "void setFlagOrdinal16WRPoints(const bool displayed)",
+        "description": "Sets whether 16-wind compass rose secondary intercardinal points are displayed. Saved to settings immediately and emits ordinal16WRPointsDisplayedChanged(). Default: false.",
         "parameters": [
-            {
-                "name": "displayed",
-                "type": "bool",
-                "description": "true to show 16-wind points, false to hide",
-                "required": true
-            }
+            {"name": "displayed", "type": "bool", "description": "true to show 16-wind points, false to hide.", "required": true}
         ],
         "returnType": "void",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.14.0"
+            "notes": "Saved to settings immediately. Emits ordinal16WRPointsDisplayedChanged(displayed). Q_PROPERTY: ordinal16WRPointsDisplayed. Default: false."
         },
-        "example": "LandscapeMgr.setFlagOrdinal16WRPoints(true);"
+        "example": "LandscapeMgr.setFlagOrdinal16WRPoints(true);\ncore.debug('16-wind: ' + LandscapeMgr.getFlagOrdinal16WRPoints());\n\nLandscapeMgr.setFlagOrdinal16WRPoints(false);"
     },
     {
         "name": "getFlagOrdinal32WRPoints",
-        "category": "Landscape Manager - Cardinals",
-        "signature": "bool getFlagOrdinal32WRPoints()",
-        "description": "Returns whether the tertiary intercardinal points (32-wind compass rose with points like NbE, NEbN, etc.) are displayed.",
+        "category": "LandscapeMgr - Cardinal Points",
+        "signature": "bool getFlagOrdinal32WRPoints() const",
+        "description": "Returns whether 32-wind compass rose tertiary intercardinal points (NbE, NEbN, NEbE, etc.) are displayed. Default: false.",
         "parameters": [],
         "returnType": "bool",
-        "returnDescription": "true if 32-wind points are visible",
+        "returnDescription": "true if 32-wind points are shown, false otherwise.",
         "type": "slot",
+        "readOnly": true,
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.14.0"
+            "notes": "Q_PROPERTY: ordinal32WRPointsDisplayed. Default: false (from config viewing/flag_32wcr_points)."
         },
-        "example": "if(LandscapeMgr.getFlagOrdinal32WRPoints()) {\n    core.debug(\"32-wind compass points are visible\");\n}"
+        "example": "var shown = LandscapeMgr.getFlagOrdinal32WRPoints();\ncore.debug('32-wind points: ' + shown);"
     },
     {
         "name": "setFlagOrdinal32WRPoints",
-        "category": "Landscape Manager - Cardinals",
-        "signature": "setFlagOrdinal32WRPoints(bool displayed)",
-        "description": "Shows or hides the tertiary intercardinal points (32-wind compass rose).",
+        "category": "LandscapeMgr - Cardinal Points",
+        "signature": "void setFlagOrdinal32WRPoints(const bool displayed)",
+        "description": "Sets whether 32-wind compass rose tertiary intercardinal points are displayed. Saved to settings immediately and emits ordinal32WRPointsDisplayedChanged(). Default: false.",
         "parameters": [
-            {
-                "name": "displayed",
-                "type": "bool",
-                "description": "true to show 32-wind points, false to hide",
-                "required": true
-            }
+            {"name": "displayed", "type": "bool", "description": "true to show 32-wind points, false to hide.", "required": true}
         ],
         "returnType": "void",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.14.0"
+            "notes": "Saved to settings immediately. Emits ordinal32WRPointsDisplayedChanged(displayed). Q_PROPERTY: ordinal32WRPointsDisplayed. Default: false."
         },
-        "example": "LandscapeMgr.setFlagOrdinal32WRPoints(true);"
+        "example": "LandscapeMgr.setFlagOrdinal32WRPoints(true);\ncore.debug('32-wind: ' + LandscapeMgr.getFlagOrdinal32WRPoints());\n\nLandscapeMgr.setFlagOrdinal32WRPoints(false);"
     },
     {
         "name": "getColorCardinalPoints",
-        "category": "Landscape Manager - Cardinals",
-        "signature": "Vec3f getColorCardinalPoints()",
-        "description": "Returns the current color of the cardinal and ordinal point labels.",
+        "category": "LandscapeMgr - Cardinal Points",
+        "signature": "Vec3f getColorCardinalPoints() const",
+        "description": "Returns the color of cardinal points. Default: (0.6, 0.2, 0.2) dark red. On Qt6, wrap in new Color(...) before reading components.",
         "parameters": [],
         "returnType": "Vec3f",
-        "returnDescription": "RGB color vector",
+        "returnDescription": "RGB color as Vec3f. Wrap in new Color(...) to inspect on Qt6.",
         "type": "slot",
+        "readOnly": true,
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.10.0"
+            "notes": "Q_PROPERTY: cardinalPointsColor. Default: (0.6, 0.2, 0.2) from Cardinals constructor. On Qt6, Vec3f is opaque — wrap in new Color(...)."
         },
-        "example": "var color = LandscapeMgr.getColorCardinalPoints();\ncore.debug(\"Cardinal points color: RGB(\" + color[0] + \", \" + color[1] + \", \" + color[2] + \")\");"
+        "example": "var c = new Color(LandscapeMgr.getColorCardinalPoints());\ncore.debug('Cardinal color: ' + c.toRGBString());\ncore.debug('Hex: ' + c.toHex());\n\nvar r = c.getR();\nvar g = c.getG();\nvar b = c.getB();\ncore.debug('R=' + r + ' G=' + g + ' B=' + b);"
     },
     {
         "name": "setColorCardinalPoints",
-        "category": "Landscape Manager - Cardinals",
-        "signature": "setColorCardinalPoints(Vec3f color)",
-        "description": "Sets the color of the cardinal and ordinal point labels.",
+        "category": "LandscapeMgr - Cardinal Points",
+        "signature": "void setColorCardinalPoints(const Vec3f& v)",
+        "description": "Sets the color of cardinal points. Emits cardinalPointsColorChanged() but does NOT save immediately — saved via saveConfiguration. Default: (0.6, 0.2, 0.2).",
         "parameters": [
-            {
-                "name": "color",
-                "type": "Vec3f",
-                "description": "RGB color vector with values between 0.0 and 1.0",
-                "required": true
-            }
+            {"name": "v", "type": "Vec3f", "description": "RGB color as Vec3f. Pass core.vec3f(...) or new Color(...).toVec3f().", "required": true}
         ],
         "returnType": "void",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.10.0"
+            "notes": "Saved via saveConfiguration (NOT immediateSave). Emits cardinalPointsColorChanged(v). Q_PROPERTY: cardinalPointsColor. On Qt6, Vec3f is opaque."
         },
-        "example": "// Set cardinal points to bright white\nvar white = core.vec3f(1.0, 1.0, 1.0);\nLandscapeMgr.setColorCardinalPoints(white);\n\n// Set to red for night mode\nvar red = core.vec3f(1.0, 0.2, 0.2);\nLandscapeMgr.setColorCardinalPoints(red);\n\n// Set to gold\nvar gold = core.vec3f(1.0, 0.84, 0.0);\nLandscapeMgr.setColorCardinalPoints(gold);"
+        "example": "// Method 1: simple literal\nLandscapeMgr.setColorCardinalPoints(core.vec3f(1.0, 0.0, 0.0));\n\n// Method 2: Color wrapper\nvar c = new Color(0.8, 0.4, 0.1);\nLandscapeMgr.setColorCardinalPoints(c.toVec3f());\n\n// Read back safely\nvar current = new Color(LandscapeMgr.getColorCardinalPoints());\ncore.debug('Cardinal color: ' + current.toRGBString());"
     },
     {
         "name": "getFlagAtmosphere",
-        "category": "Landscape Manager - Atmosphere",
-        "signature": "bool getFlagAtmosphere()",
-        "description": "Returns whether atmosphere rendering is currently enabled.",
+        "category": "LandscapeMgr - Atmosphere",
+        "signature": "bool getFlagAtmosphere() const",
+        "description": "Returns whether the atmosphere is displayed. Default: true.",
         "parameters": [],
         "returnType": "bool",
-        "returnDescription": "true if atmosphere is visible, false if hidden",
+        "returnDescription": "true if atmosphere is shown, false otherwise.",
         "type": "slot",
+        "readOnly": true,
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.10.0"
+            "notes": "Q_PROPERTY: atmosphereDisplayed. Default: true (from config landscape/flag_atmosphere). Returns atmosphere->getFlagShow()."
         },
-        "example": "if(LandscapeMgr.getFlagAtmosphere()) {\n    core.debug(\"Atmosphere is visible\");\n} else {\n    LandscapeMgr.setFlagAtmosphere(true);\n}"
+        "example": "var atm = LandscapeMgr.getFlagAtmosphere();\ncore.debug('Atmosphere: ' + atm);"
     },
     {
         "name": "setFlagAtmosphere",
-        "category": "Landscape Manager - Atmosphere",
-        "signature": "setFlagAtmosphere(bool displayed)",
-        "description": "Shows or hides the atmosphere rendering. When disabled, the sky appears black (like in space) but atmospheric refraction and extinction may still be active.",
+        "category": "LandscapeMgr - Atmosphere",
+        "signature": "void setFlagAtmosphere(const bool displayed)",
+        "description": "Sets whether the atmosphere is displayed. The transition is animated via a linear fader. Emits atmosphereDisplayedChanged() only on actual change. Saved to settings via immediateSave in init(), but setter itself does NOT call immediateSave — the change is applied to the atmosphere object directly.",
         "parameters": [
-            {
-                "name": "displayed",
-                "type": "bool",
-                "description": "true to show atmosphere, false to hide",
-                "required": true
-            }
+            {"name": "displayed", "type": "bool", "description": "true to show atmosphere, false to hide.", "required": true}
         ],
         "returnType": "void",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.10.0"
+            "notes": "Animated via LinearFader. Emits atmosphereDisplayedChanged(displayed) only on actual change. Q_PROPERTY: atmosphereDisplayed. In .cpp: if (atmosphere->getFlagShow() != displayed) { atmosphere->setFlagShow(displayed); ... emit atmosphereDisplayedChanged(displayed); }."
         },
-        "example": "// Enable atmosphere for realistic sky\nLandscapeMgr.setFlagAtmosphere(true);\n\n// Disable atmosphere for space-like view\nLandscapeMgr.setFlagAtmosphere(false);\n\n// Toggle atmosphere\nvar current = LandscapeMgr.getFlagAtmosphere();\nLandscapeMgr.setFlagAtmosphere(!current);"
+        "example": "LandscapeMgr.setFlagAtmosphere(false);\ncore.debug('Atmosphere: ' + LandscapeMgr.getFlagAtmosphere());\n\nLandscapeMgr.setFlagAtmosphere(true);"
     },
+		{
+				"name": "getDefaultAtmosphereModelPath",
+				"category": "LandscapeMgr - Atmosphere",
+				"signature": "QString getDefaultAtmosphereModelPath() const",
+				"description": "Returns the default path to the atmosphere model data supplied with Stellarium. Used primarily for the ShowMySky model. This is a CONSTANT value — it does not change at runtime.",
+				"parameters": [],
+				"returnType": "QString",
+				"returnDescription": "Default path to the atmosphere model data.",
+				"type": "slot",
+				"readOnly": true,
+				"compatibility": {
+						"qt5": true,
+						"qt6": true,
+						"notes": "Q_PROPERTY: defaultAtmosphereModelPath (SCRIPTABLE false, CONSTANT). The Q_PROPERTY itself is not scriptable, but this slot IS callable from scripts. Returns the installation directory's atmosphere/default path."
+				},
+				"example": "var defaultPath = LandscapeMgr.getDefaultAtmosphereModelPath();\ncore.debug('Default atmosphere model path: ' + defaultPath);\n\n// Compare with current path\nvar currentPath = LandscapeMgr.getAtmosphereModelPath();\ncore.debug('Current model path: ' + currentPath);"
+		},
     {
         "name": "getAtmosphereModel",
-        "category": "Landscape Manager - Atmosphere",
-        "signature": "QString getAtmosphereModel()",
-        "description": "Returns the current atmosphere model name. Options: 'preetham' (default, fast) or 'showmysky' (physically based, more realistic).",
+        "category": "LandscapeMgr - Atmosphere",
+        "signature": "QString getAtmosphereModel() const",
+        "description": "Returns the name of the current atmosphere model. Possible values: 'preetham', 'lightweight', 'showmysky'. Default: 'lightweight'.",
         "parameters": [],
         "returnType": "QString",
-        "returnDescription": "Atmosphere model name: 'preetham' or 'showmysky'",
+        "returnDescription": "Atmosphere model name.",
         "type": "slot",
+        "readOnly": true,
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.19.0"
+            "notes": "Q_PROPERTY: atmosphereModel. Default: 'lightweight' (ATMOSPHERE_MODEL_CONF_VAL_DEFAULT). Config key: landscape/atmosphere_model."
         },
-        "example": "var model = LandscapeMgr.getAtmosphereModel();\ncore.debug(\"Current atmosphere model: \" + model);"
+        "example": "var model = LandscapeMgr.getAtmosphereModel();\ncore.debug('Atmosphere model: ' + model);"
     },
     {
         "name": "setAtmosphereModel",
-        "category": "Landscape Manager - Atmosphere",
-        "signature": "setAtmosphereModel(QString model)",
-        "description": "Sets the atmosphere model to use. 'preetham' is the classic fast model. 'showmysky' is a physically based model requiring Qt6 and data files.",
+        "category": "LandscapeMgr - Atmosphere",
+        "signature": "void setAtmosphereModel(const QString& model)",
+        "description": "Sets the atmosphere model. Valid values: 'preetham', 'lightweight', 'showmysky'. The model is recreated if it differs from the current one. Saved to settings immediately and emits atmosphereModelChanged(). Default: 'lightweight'.",
         "parameters": [
-            {
-                "name": "model",
-                "type": "QString",
-                "description": "Model name: 'preetham' or 'showmysky'",
-                "required": true
-            }
+            {"name": "model", "type": "QString", "description": "Atmosphere model name: 'preetham', 'lightweight', or 'showmysky'.", "required": true}
         ],
         "returnType": "void",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.19.0"
+            "notes": "Saved to settings immediately. Emits atmosphereModelChanged(model). Q_PROPERTY: atmosphereModel. Recreates the atmosphere object if the model changed. Falls back to 'preetham' on failure."
         },
-        "example": "// Switch to classic Preetham model\nLandscapeMgr.setAtmosphereModel(\"preetham\");\n\n// Switch to ShowMySky (physically based)\n// LandscapeMgr.setAtmosphereModel(\"showmysky\");"
+        "example": "// Switch to Preetham model\nLandscapeMgr.setAtmosphereModel('preetham');\ncore.debug('Model: ' + LandscapeMgr.getAtmosphereModel());\n\n// Switch back to default\nLandscapeMgr.setAtmosphereModel('lightweight');"
     },
     {
         "name": "getAtmosphereModelPath",
-        "category": "Landscape Manager - Atmosphere",
-        "signature": "QString getAtmosphereModelPath()",
-        "description": "Returns the file system path where atmosphere model data files are stored.",
+        "category": "LandscapeMgr - Atmosphere",
+        "signature": "QString getAtmosphereModelPath() const",
+        "description": "Returns the path to the atmosphere model data. Used primarily for the ShowMySky model.",
         "parameters": [],
         "returnType": "QString",
-        "returnDescription": "Path to atmosphere model data directory",
+        "returnDescription": "Path to the atmosphere model data.",
         "type": "slot",
+        "readOnly": true,
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.19.0"
+            "notes": "Q_PROPERTY: atmosphereModelPath. Config key: landscape/atmosphere_model_path."
         },
-        "example": "var path = LandscapeMgr.getAtmosphereModelPath();\ncore.debug(\"Atmosphere data path: \" + path);"
+        "example": "var path = LandscapeMgr.getAtmosphereModelPath();\ncore.debug('Model path: ' + path);"
     },
     {
         "name": "setAtmosphereModelPath",
-        "category": "Landscape Manager - Atmosphere",
-        "signature": "setAtmosphereModelPath(QString path)",
-        "description": "Sets the file system path where atmosphere model data files are stored. Useful for custom ShowMySky installations.",
+        "category": "LandscapeMgr - Atmosphere",
+        "signature": "void setAtmosphereModelPath(const QString& path)",
+        "description": "Sets the path to the atmosphere model data. Saved to settings immediately and emits atmosphereModelPathChanged().",
         "parameters": [
-            {
-                "name": "path",
-                "type": "QString",
-                "description": "Directory path containing atmosphere model data",
-                "required": true
-            }
+            {"name": "path", "type": "QString", "description": "Path to the atmosphere model data.", "required": true}
         ],
         "returnType": "void",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.19.0"
+            "notes": "Saved to settings immediately. Emits atmosphereModelPathChanged(path). Q_PROPERTY: atmosphereModelPath."
         },
-        "example": "// Set custom path for ShowMySky data\n// LandscapeMgr.setAtmosphereModelPath(\"/path/to/showmysky/data\");"
-    },
-    {
-        "name": "getDefaultAtmosphereModelPath",
-        "category": "Landscape Manager - Atmosphere",
-        "signature": "QString getDefaultAtmosphereModelPath()",
-        "description": "Returns the default file system path for atmosphere model data files (inside Stellarium installation directory).",
-        "parameters": [],
-        "returnType": "QString",
-        "returnDescription": "Default atmosphere data path",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.19.0"
-        },
-        "example": "var defaultPath = LandscapeMgr.getDefaultAtmosphereModelPath();\ncore.debug(\"Default atmosphere path: \" + defaultPath);"
+        "example": "var current = LandscapeMgr.getAtmosphereModelPath();\ncore.debug('Current path: ' + current);\n\n// Restore default\nLandscapeMgr.setAtmosphereModelPath(current);"
     },
     {
         "name": "getAtmosphereShowMySkyStoppedWithError",
-        "category": "Landscape Manager - Atmosphere",
-        "signature": "bool getAtmosphereShowMySkyStoppedWithError()",
-        "description": "Returns whether the ShowMySky atmosphere model has stopped due to an error (e.g., missing data files or incompatible hardware).",
+        "category": "LandscapeMgr - Atmosphere",
+        "signature": "bool getAtmosphereShowMySkyStoppedWithError() const",
+        "description": "Returns whether the ShowMySky atmosphere model stopped with an error. Default: false.",
         "parameters": [],
         "returnType": "bool",
-        "returnDescription": "true if ShowMySky encountered an error and stopped",
+        "returnDescription": "true if ShowMySky stopped with an error, false otherwise.",
+        "type": "slot",
+        "readOnly": true,
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "notes": "Q_PROPERTY: atmosphereShowMySkyStoppedWithError. Default: false."
+        },
+        "example": "var stopped = LandscapeMgr.getAtmosphereShowMySkyStoppedWithError();\ncore.debug('ShowMySky stopped with error: ' + stopped);"
+    },
+    {
+        "name": "setAtmosphereShowMySkyStoppedWithError",
+        "category": "LandscapeMgr - Atmosphere",
+        "signature": "void setAtmosphereShowMySkyStoppedWithError(bool error)",
+        "description": "Sets whether the ShowMySky atmosphere model stopped with an error. Does NOT emit a signal and does NOT save immediately — internal setter used by the loading logic.",
+        "parameters": [
+            {"name": "error", "type": "bool", "description": "true if ShowMySky stopped with an error.", "required": true}
+        ],
+        "returnType": "void",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.19.0"
+            "notes": "No emit, no immediateSave. Internal setter. Q_PROPERTY: atmosphereShowMySkyStoppedWithError."
         },
-        "example": "if(LandscapeMgr.getAtmosphereShowMySkyStoppedWithError()) {\n    core.debug(\"ShowMySky failed, check console for details\");\n}"
+        "example": "// Read current state\nvar stopped = LandscapeMgr.getAtmosphereShowMySkyStoppedWithError();\ncore.debug('ShowMySky error state: ' + stopped);"
     },
     {
         "name": "getAtmosphereShowMySkyStatusText",
-        "category": "Landscape Manager - Atmosphere",
-        "signature": "QString getAtmosphereShowMySkyStatusText()",
-        "description": "Returns the current status text of the ShowMySky atmosphere model, showing loading progress or error messages.",
+        "category": "LandscapeMgr - Atmosphere",
+        "signature": "QString getAtmosphereShowMySkyStatusText() const",
+        "description": "Returns the status text for the ShowMySky atmosphere model. Default: empty string.",
         "parameters": [],
         "returnType": "QString",
-        "returnDescription": "Status text",
+        "returnDescription": "Status text.",
         "type": "slot",
+        "readOnly": true,
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.19.0"
+            "notes": "Q_PROPERTY: atmosphereShowMySkyStatusText. Default: empty string."
         },
-        "example": "var status = LandscapeMgr.getAtmosphereShowMySkyStatusText();\ncore.debug(\"ShowMySky status: \" + status);"
+        "example": "var status = LandscapeMgr.getAtmosphereShowMySkyStatusText();\ncore.debug('ShowMySky status: ' + status);"
     },
     {
-        "name": "getFlagAtmosphereNoScatter",
-        "category": "Landscape Manager - Atmosphere",
-        "signature": "bool getFlagAtmosphereNoScatter()",
-        "description": "Returns whether atmospheric scattering (blue sky effect) is disabled while other effects (refraction, extinction) remain active. Useful for debugging or special visual effects.",
-        "parameters": [],
-        "returnType": "bool",
-        "returnDescription": "true if scattering is disabled",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0"
-        },
-        "example": "var noScatter = LandscapeMgr.getFlagAtmosphereNoScatter();\ncore.debug(\"Atmosphere scattering disabled: \" + noScatter);"
-    },
-    {
-        "name": "setFlagAtmosphereNoScatter",
-        "category": "Landscape Manager - Atmosphere",
-        "signature": "setFlagAtmosphereNoScatter(bool displayed)",
-        "description": "Enables or disables atmospheric scattering (blue sky effect) while keeping refraction and extinction active.",
+        "name": "setAtmosphereShowMySkyStatusText",
+        "category": "LandscapeMgr - Atmosphere",
+        "signature": "void setAtmosphereShowMySkyStatusText(const QString& text)",
+        "description": "Sets the status text for the ShowMySky atmosphere model. Does NOT emit a signal and does NOT save immediately — internal setter used by the loading logic.",
         "parameters": [
-            {
-                "name": "displayed",
-                "type": "bool",
-                "description": "true to disable scattering, false to enable normal scattering",
-                "required": true
-            }
+            {"name": "text", "type": "QString", "description": "Status text to display.", "required": true}
         ],
         "returnType": "void",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.14.0"
+            "notes": "No emit, no immediateSave. Internal setter. Q_PROPERTY: atmosphereShowMySkyStatusText."
         },
-        "example": "// Disable blue sky effect (useful for special shots)\nLandscapeMgr.setFlagAtmosphereNoScatter(true);\n\n// Re-enable normal atmosphere\nLandscapeMgr.setFlagAtmosphereNoScatter(false);"
-    },
-    {
-        "name": "getAtmosphereFadeIntensity",
-        "category": "Landscape Manager - Atmosphere",
-        "signature": "float getAtmosphereFadeIntensity()",
-        "description": "Returns the current fade intensity of the atmosphere (0.0 = fully faded out, 1.0 = fully visible). Used for smooth transitions.",
-        "parameters": [],
-        "returnType": "float",
-        "returnDescription": "Fade intensity (0.0 to 1.0)",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.10.0"
-        },
-        "example": "var fade = LandscapeMgr.getAtmosphereFadeIntensity();\ncore.debug(\"Atmosphere fade: \" + fade);"
-    },
-    {
-        "name": "getAtmosphereFadeDuration",
-        "category": "Landscape Manager - Atmosphere",
-        "signature": "float getAtmosphereFadeDuration()",
-        "description": "Returns the fade duration of the atmosphere in seconds. Longer durations create smoother transitions when toggling atmosphere visibility.",
-        "parameters": [],
-        "returnType": "float",
-        "returnDescription": "Fade duration in seconds",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.10.0"
-        },
-        "example": "var duration = LandscapeMgr.getAtmosphereFadeDuration();\ncore.debug(\"Atmosphere fade duration: \" + duration + \" seconds\");"
-    },
-    {
-        "name": "setAtmosphereFadeDuration",
-        "category": "Landscape Manager - Atmosphere",
-        "signature": "setAtmosphereFadeDuration(float duration)",
-        "description": "Sets the fade duration of the atmosphere in seconds.",
-        "parameters": [
-            {
-                "name": "duration",
-                "type": "float",
-                "description": "Fade duration in seconds (recommended: 0.5 to 3.0)",
-                "required": true
-            }
-        ],
-        "returnType": "void",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.10.0"
-        },
-        "example": "// Slow, dramatic fade\nLandscapeMgr.setAtmosphereFadeDuration(2.0);\nLandscapeMgr.setFlagAtmosphere(false);\n\n// Fast fade (default)\nLandscapeMgr.setAtmosphereFadeDuration(0.5);"
-    },
-    {
-        "name": "getAtmosphereEclipseSimulationQuality",
-        "category": "Landscape Manager - Atmosphere",
-        "signature": "int getAtmosphereEclipseSimulationQuality()",
-        "description": "Returns the quality level for eclipse simulation in the atmosphere. Higher quality gives more realistic eclipse appearance but may impact performance.",
-        "parameters": [],
-        "returnType": "int",
-        "returnDescription": "Quality level (0 = low, 1 = medium, 2 = high)",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.20.0"
-        },
-        "example": "var quality = LandscapeMgr.getAtmosphereEclipseSimulationQuality();\ncore.debug(\"Eclipse quality: \" + quality);"
-    },
-    {
-        "name": "setAtmosphereEclipseSimulationQuality",
-        "category": "Landscape Manager - Atmosphere",
-        "signature": "setAtmosphereEclipseSimulationQuality(int quality)",
-        "description": "Sets the quality level for eclipse simulation in the atmosphere.",
-        "parameters": [
-            {
-                "name": "quality",
-                "type": "int",
-                "description": "Quality level: 0 = low, 1 = medium, 2 = high",
-                "required": true
-            }
-        ],
-        "returnType": "void",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.20.0"
-        },
-        "example": "// Set high quality for eclipse observation\nLandscapeMgr.setAtmosphereEclipseSimulationQuality(2);\n\n// Use low quality for better performance\nLandscapeMgr.setAtmosphereEclipseSimulationQuality(0);"
+        "example": "var status = LandscapeMgr.getAtmosphereShowMySkyStatusText();\ncore.debug('Status: ' + status);"
     },
     {
         "name": "getFlagAtmosphereZeroOrderScattering",
-        "category": "Landscape Manager - ShowMySky",
-        "signature": "bool getFlagAtmosphereZeroOrderScattering()",
-        "description": "[ShowMySky] Returns whether zero-order scattering (light that passes directly through atmosphere without scattering) is enabled.",
+        "category": "LandscapeMgr - Atmosphere",
+        "signature": "bool getFlagAtmosphereZeroOrderScattering() const",
+        "description": "Returns whether zero-order scattering is enabled in the atmosphere model. Default: false.",
         "parameters": [],
         "returnType": "bool",
-        "returnDescription": "true if zero-order scattering is enabled",
+        "returnDescription": "true if zero-order scattering is enabled, false otherwise.",
         "type": "slot",
+        "readOnly": true,
         "compatibility": {
-            "qt5": false,
+            "qt5": true,
             "qt6": true,
-            "minVersion": "0.20.0"
+            "notes": "Q_PROPERTY: flagAtmosphereZeroOrderScattering. Default: false (atmosphereZeroOrderScatteringEnabled=false in header)."
         },
-        "example": "if(LandscapeMgr.getFlagAtmosphereZeroOrderScattering()) {\n    core.debug(\"Zero-order scattering enabled\");\n}"
+        "example": "var zero = LandscapeMgr.getFlagAtmosphereZeroOrderScattering();\ncore.debug('Zero-order scattering: ' + zero);"
     },
     {
         "name": "setFlagAtmosphereZeroOrderScattering",
-        "category": "Landscape Manager - ShowMySky",
-        "signature": "setFlagAtmosphereZeroOrderScattering(bool enable)",
-        "description": "[ShowMySky] Enables or disables zero-order scattering (light that passes directly through atmosphere without scattering).",
+        "category": "LandscapeMgr - Atmosphere",
+        "signature": "void setFlagAtmosphereZeroOrderScattering(bool enable)",
+        "description": "Sets whether zero-order scattering is enabled in the atmosphere model. Emits flagAtmosphereZeroOrderScatteringChanged() and saves to settings. Default: false.",
         "parameters": [
-            {
-                "name": "enable",
-                "type": "bool",
-                "description": "true to enable, false to disable",
-                "required": true
-            }
+            {"name": "enable", "type": "bool", "description": "true to enable zero-order scattering, false to disable.", "required": true}
         ],
         "returnType": "void",
         "type": "slot",
         "compatibility": {
-            "qt5": false,
+            "qt5": true,
             "qt6": true,
-            "minVersion": "0.20.0"
+            "notes": "Emits flagAtmosphereZeroOrderScatteringChanged(enable). Q_PROPERTY: flagAtmosphereZeroOrderScattering. Default: false."
         },
-        "example": "LandscapeMgr.setFlagAtmosphereZeroOrderScattering(true);"
+        "example": "LandscapeMgr.setFlagAtmosphereZeroOrderScattering(true);\ncore.debug('Zero-order: ' + LandscapeMgr.getFlagAtmosphereZeroOrderScattering());\n\nLandscapeMgr.setFlagAtmosphereZeroOrderScattering(false);"
     },
     {
         "name": "getFlagAtmosphereSingleScattering",
-        "category": "Landscape Manager - ShowMySky",
-        "signature": "bool getFlagAtmosphereSingleScattering()",
-        "description": "[ShowMySky] Returns whether single-scattering (light scattered exactly once) is enabled.",
+        "category": "LandscapeMgr - Atmosphere",
+        "signature": "bool getFlagAtmosphereSingleScattering() const",
+        "description": "Returns whether single scattering is enabled in the atmosphere model. Default: true.",
         "parameters": [],
         "returnType": "bool",
-        "returnDescription": "true if single-scattering is enabled",
+        "returnDescription": "true if single scattering is enabled, false otherwise.",
         "type": "slot",
+        "readOnly": true,
         "compatibility": {
-            "qt5": false,
+            "qt5": true,
             "qt6": true,
-            "minVersion": "0.20.0"
+            "notes": "Q_PROPERTY: flagAtmosphereSingleScattering. Default: true (atmosphereSingleScatteringEnabled=true in header)."
         },
-        "example": "var singleScatter = LandscapeMgr.getFlagAtmosphereSingleScattering();\ncore.debug(\"Single scattering: \" + singleScatter);"
+        "example": "var single = LandscapeMgr.getFlagAtmosphereSingleScattering();\ncore.debug('Single scattering: ' + single);"
     },
     {
         "name": "setFlagAtmosphereSingleScattering",
-        "category": "Landscape Manager - ShowMySky",
-        "signature": "setFlagAtmosphereSingleScattering(bool enable)",
-        "description": "[ShowMySky] Enables or disables single-scattering (light scattered exactly once).",
+        "category": "LandscapeMgr - Atmosphere",
+        "signature": "void setFlagAtmosphereSingleScattering(bool enable)",
+        "description": "Sets whether single scattering is enabled in the atmosphere model. Emits flagAtmosphereSingleScatteringChanged() and saves to settings. Default: true.",
         "parameters": [
-            {
-                "name": "enable",
-                "type": "bool",
-                "description": "true to enable, false to disable",
-                "required": true
-            }
+            {"name": "enable", "type": "bool", "description": "true to enable single scattering, false to disable.", "required": true}
         ],
         "returnType": "void",
         "type": "slot",
         "compatibility": {
-            "qt5": false,
+            "qt5": true,
             "qt6": true,
-            "minVersion": "0.20.0"
+            "notes": "Emits flagAtmosphereSingleScatteringChanged(enable). Q_PROPERTY: flagAtmosphereSingleScattering. Default: true."
         },
-        "example": "LandscapeMgr.setFlagAtmosphereSingleScattering(true);"
+        "example": "LandscapeMgr.setFlagAtmosphereSingleScattering(false);\ncore.debug('Single: ' + LandscapeMgr.getFlagAtmosphereSingleScattering());\n\nLandscapeMgr.setFlagAtmosphereSingleScattering(true);"
     },
     {
         "name": "getFlagAtmosphereMultipleScattering",
-        "category": "Landscape Manager - ShowMySky",
-        "signature": "bool getFlagAtmosphereMultipleScattering()",
-        "description": "[ShowMySky] Returns whether multiple-scattering (light scattered multiple times) is enabled. This feature improves realism but is computationally intensive.",
+        "category": "LandscapeMgr - Atmosphere",
+        "signature": "bool getFlagAtmosphereMultipleScattering() const",
+        "description": "Returns whether multiple scattering is enabled in the atmosphere model. Default: true.",
         "parameters": [],
         "returnType": "bool",
-        "returnDescription": "true if multiple-scattering is enabled",
+        "returnDescription": "true if multiple scattering is enabled, false otherwise.",
         "type": "slot",
+        "readOnly": true,
         "compatibility": {
-            "qt5": false,
+            "qt5": true,
             "qt6": true,
-            "minVersion": "0.20.0"
+            "notes": "Q_PROPERTY: flagAtmosphereMultipleScattering. Default: true (atmosphereMultipleScatteringEnabled=true in header)."
         },
-        "example": "var multiScatter = LandscapeMgr.getFlagAtmosphereMultipleScattering();\ncore.debug(\"Multiple scattering: \" + multiScatter);"
+        "example": "var multi = LandscapeMgr.getFlagAtmosphereMultipleScattering();\ncore.debug('Multiple scattering: ' + multi);"
     },
     {
         "name": "setFlagAtmosphereMultipleScattering",
-        "category": "Landscape Manager - ShowMySky",
-        "signature": "setFlagAtmosphereMultipleScattering(bool enable)",
-        "description": "[ShowMySky] Enables or disables multiple-scattering (light scattered multiple times).",
+        "category": "LandscapeMgr - Atmosphere",
+        "signature": "void setFlagAtmosphereMultipleScattering(bool enable)",
+        "description": "Sets whether multiple scattering is enabled in the atmosphere model. Emits flagAtmosphereMultipleScatteringChanged() and saves to settings. Default: true.",
         "parameters": [
-            {
-                "name": "enable",
-                "type": "bool",
-                "description": "true to enable, false to disable",
-                "required": true
-            }
+            {"name": "enable", "type": "bool", "description": "true to enable multiple scattering, false to disable.", "required": true}
         ],
         "returnType": "void",
         "type": "slot",
         "compatibility": {
-            "qt5": false,
+            "qt5": true,
             "qt6": true,
-            "minVersion": "0.20.0"
+            "notes": "Emits flagAtmosphereMultipleScatteringChanged(enable). Q_PROPERTY: flagAtmosphereMultipleScattering. Default: true."
         },
-        "example": "LandscapeMgr.setFlagAtmosphereMultipleScattering(true);"
+        "example": "LandscapeMgr.setFlagAtmosphereMultipleScattering(false);\ncore.debug('Multiple: ' + LandscapeMgr.getFlagAtmosphereMultipleScattering());\n\nLandscapeMgr.setFlagAtmosphereMultipleScattering(true);"
     },
     {
         "name": "getFlagAtmospherePseudoMirror",
-        "category": "Landscape Manager - ShowMySky",
-        "signature": "bool getFlagAtmospherePseudoMirror()",
-        "description": "[ShowMySky] Returns whether pseudo-mirror effect is enabled for the atmosphere rendering.",
+        "category": "LandscapeMgr - Atmosphere",
+        "signature": "bool getFlagAtmospherePseudoMirror() const",
+        "description": "Returns whether pseudo-mirror is enabled in the atmosphere model. Default: true.",
         "parameters": [],
         "returnType": "bool",
-        "returnDescription": "true if pseudo-mirror is enabled",
+        "returnDescription": "true if pseudo-mirror is enabled, false otherwise.",
         "type": "slot",
+        "readOnly": true,
         "compatibility": {
-            "qt5": false,
+            "qt5": true,
             "qt6": true,
-            "minVersion": "0.20.0"
+            "notes": "Q_PROPERTY: flagAtmospherePseudoMirror. Default: true (atmospherePseudoMirrorEnabled=true in header)."
         },
-        "example": "var pseudoMirror = LandscapeMgr.getFlagAtmospherePseudoMirror();\ncore.debug(\"Pseudo mirror: \" + pseudoMirror);"
+        "example": "var mirror = LandscapeMgr.getFlagAtmospherePseudoMirror();\ncore.debug('Pseudo-mirror: ' + mirror);"
     },
     {
         "name": "setFlagAtmospherePseudoMirror",
-        "category": "Landscape Manager - ShowMySky",
-        "signature": "setFlagAtmospherePseudoMirror(bool enable)",
-        "description": "[ShowMySky] Enables or disables pseudo-mirror effect for the atmosphere rendering.",
+        "category": "LandscapeMgr - Atmosphere",
+        "signature": "void setFlagAtmospherePseudoMirror(bool enable)",
+        "description": "Sets whether pseudo-mirror is enabled in the atmosphere model. Emits flagAtmospherePseudoMirrorChanged() and saves to settings. Default: true.",
         "parameters": [
-            {
-                "name": "enable",
-                "type": "bool",
-                "description": "true to enable, false to disable",
-                "required": true
-            }
+            {"name": "enable", "type": "bool", "description": "true to enable pseudo-mirror, false to disable.", "required": true}
         ],
         "returnType": "void",
         "type": "slot",
         "compatibility": {
-            "qt5": false,
+            "qt5": true,
             "qt6": true,
-            "minVersion": "0.20.0"
+            "notes": "Emits flagAtmospherePseudoMirrorChanged(enable). Q_PROPERTY: flagAtmospherePseudoMirror. Default: true."
         },
-        "example": "LandscapeMgr.setFlagAtmospherePseudoMirror(true);"
+        "example": "LandscapeMgr.setFlagAtmospherePseudoMirror(false);\ncore.debug('Mirror: ' + LandscapeMgr.getFlagAtmospherePseudoMirror());\n\nLandscapeMgr.setFlagAtmospherePseudoMirror(true);"
     },
     {
-        "name": "getLandscapeOpacity",
-        "category": "Landscape Manager - Utility",
-        "signature": "float getLandscapeOpacity(Vec3d azalt)",
-        "description": "Returns the opacity of the landscape in a given direction (0 = fully transparent/sky, 1 = fully opaque/landscape). Useful for determining if a celestial object is above or below the true horizon.",
+        "name": "getAtmosphereEclipseSimulationQuality",
+        "category": "LandscapeMgr - Atmosphere",
+        "signature": "int getAtmosphereEclipseSimulationQuality() const",
+        "description": "Returns the eclipse simulation quality for the atmosphere model. Default: from config landscape/atmosphere_eclipse_simulation_quality.",
+        "parameters": [],
+        "returnType": "int",
+        "returnDescription": "Eclipse simulation quality value.",
+        "type": "slot",
+        "readOnly": true,
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "notes": "Q_PROPERTY: atmosphereEclipseSimulationQuality. Config key: landscape/atmosphere_eclipse_simulation_quality."
+        },
+        "example": "var quality = LandscapeMgr.getAtmosphereEclipseSimulationQuality();\ncore.debug('Eclipse quality: ' + quality);"
+    },
+    {
+        "name": "setAtmosphereEclipseSimulationQuality",
+        "category": "LandscapeMgr - Atmosphere",
+        "signature": "void setAtmosphereEclipseSimulationQuality(int quality)",
+        "description": "Sets the eclipse simulation quality for the atmosphere model. Emits atmosphereEclipseSimulationQualityChanged() and saves to settings.",
         "parameters": [
-            {
-                "name": "azalt",
-                "type": "Vec3d",
-                "description": "Direction vector in Altitude/Azimuth coordinate frame (normalized)",
-                "required": true
-            }
+            {"name": "quality", "type": "int", "description": "Eclipse simulation quality value.", "required": true}
         ],
-        "returnType": "float",
-        "returnDescription": "Opacity value (0.0 to 1.0)",
+        "returnType": "void",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.13.0"
+            "notes": "Emits atmosphereEclipseSimulationQualityChanged(quality). Q_PROPERTY: atmosphereEclipseSimulationQuality."
         },
-        "example": "// Get opacity at zenith (straight up)\nvar zenithDir = core.vec3d(0, 0, 1);\nvar opacity = LandscapeMgr.getLandscapeOpacity(zenithDir);\ncore.debug(\"Zenith opacity: \" + opacity);\n\n// Get opacity at 10 degrees altitude toward East\nvar az = 90 * Math.PI / 180;\nvar alt = 10 * Math.PI / 180;\nvar dir = core.vec3d(Math.cos(az) * Math.cos(alt), Math.sin(az) * Math.cos(alt), Math.sin(alt));\nvar horizonOpacity = LandscapeMgr.getLandscapeOpacity(dir);\ncore.debug(\"Horizon opacity: \" + horizonOpacity);"
+        "example": "var current = LandscapeMgr.getAtmosphereEclipseSimulationQuality();\ncore.debug('Current quality: ' + current);\n\nLandscapeMgr.setAtmosphereEclipseSimulationQuality(current);"
     },
     {
-        "name": "getLandscapeOpacity",
-        "category": "Landscape Manager - Utility",
-        "signature": "float getLandscapeOpacity(float azimuth, float altitude)",
-        "description": "Returns the opacity of the landscape at a specific azimuth and altitude (both in degrees).",
+        "name": "getFlagAtmosphereNoScatter",
+        "category": "LandscapeMgr - Atmosphere",
+        "signature": "bool getFlagAtmosphereNoScatter() const",
+        "description": "Returns whether atmosphere scatter (blue light) is suppressed while keeping refraction and extinction. Default: false.",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if scatter is suppressed, false otherwise.",
+        "type": "slot",
+        "readOnly": true,
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "notes": "Q_PROPERTY: atmosphereNoScatter. Default: false (atmosphereNoScatter=false in header)."
+        },
+        "example": "var noScatter = LandscapeMgr.getFlagAtmosphereNoScatter();\ncore.debug('No scatter: ' + noScatter);"
+    },
+    {
+        "name": "setFlagAtmosphereNoScatter",
+        "category": "LandscapeMgr - Atmosphere",
+        "signature": "void setFlagAtmosphereNoScatter(const bool displayed)",
+        "description": "Sets whether atmosphere scatter (blue light) is suppressed while keeping refraction and extinction. Emits atmosphereNoScatterChanged() and saves to settings. Default: false.",
         "parameters": [
-            {
-                "name": "azimuth",
-                "type": "float",
-                "description": "Azimuth angle in degrees (0° = North, 90° = East, 180° = South, 270° = West)",
-                "required": true
-            },
-            {
-                "name": "altitude",
-                "type": "float",
-                "description": "Altitude angle in degrees (0° = horizon, 90° = zenith)",
-                "required": true
-            }
+            {"name": "displayed", "type": "bool", "description": "true to suppress scatter, false for normal atmosphere.", "required": true}
         ],
-        "returnType": "float",
-        "returnDescription": "Opacity value (0.0 to 1.0)",
+        "returnType": "void",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.13.0"
+            "notes": "Emits atmosphereNoScatterChanged(displayed). Q_PROPERTY: atmosphereNoScatter. Default: false."
         },
-        "example": "// Check opacity at due east on the horizon\nvar eastOpacity = LandscapeMgr.getLandscapeOpacity(90, 0);\ncore.debug(\"East horizon opacity: \" + eastOpacity);\n\n// Check opacity at north celestial pole direction\nvar northOpacity = LandscapeMgr.getLandscapeOpacity(0, 45);\n\n// Use for sunrise calculation\nfor(var alt = -2; alt <= 2; alt += 0.5) {\n    var op = LandscapeMgr.getLandscapeOpacity(90, alt);\n    core.debug(\"East at alt=\" + alt + \"°: opacity=\" + op);\n}"
+        "example": "LandscapeMgr.setFlagAtmosphereNoScatter(true);\ncore.debug('No scatter: ' + LandscapeMgr.getFlagAtmosphereNoScatter());\n\nLandscapeMgr.setFlagAtmosphereNoScatter(false);"
+    },
+    {
+        "name": "getAtmosphereFadeIntensity",
+        "category": "LandscapeMgr - Atmosphere",
+        "signature": "float getAtmosphereFadeIntensity() const",
+        "description": "Returns the current display intensity of the atmosphere in [0..1], for smoother transitions. 0 = fully hidden, 1 = fully visible.",
+        "parameters": [],
+        "returnType": "float",
+        "returnDescription": "Current atmosphere fade intensity in [0..1].",
+        "type": "slot",
+        "readOnly": true,
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "notes": "Returns atmosphere->getFadeIntensity(). Range [0..1]."
+        },
+        "example": "var intensity = LandscapeMgr.getAtmosphereFadeIntensity();\ncore.debug('Atmosphere fade intensity: ' + intensity);"
+    },
+    {
+        "name": "getAtmosphereFadeDuration",
+        "category": "LandscapeMgr - Atmosphere",
+        "signature": "float getAtmosphereFadeDuration() const",
+        "description": "Returns the atmosphere fade duration in seconds. Default: 0.5.",
+        "parameters": [],
+        "returnType": "float",
+        "returnDescription": "Fade duration in seconds.",
+        "type": "slot",
+        "readOnly": true,
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "notes": "Returns atmosphere->getFadeDuration(). Default: 0.5 (from config landscape/atmosphere_fade_duration)."
+        },
+        "example": "var duration = LandscapeMgr.getAtmosphereFadeDuration();\ncore.debug('Fade duration: ' + duration + ' s');"
+    },
+    {
+        "name": "setAtmosphereFadeDuration",
+        "category": "LandscapeMgr - Atmosphere",
+        "signature": "void setAtmosphereFadeDuration(const float f)",
+        "description": "Sets the atmosphere fade duration in seconds. Does NOT emit a signal and does NOT save immediately — applied directly to the atmosphere object. Default: 0.5.",
+        "parameters": [
+            {"name": "f", "type": "float", "description": "Fade duration in seconds.", "required": true}
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "notes": "No emit, no immediateSave. Applied directly to atmosphere->setFadeDuration(f). Default: 0.5."
+        },
+        "example": "var current = LandscapeMgr.getAtmosphereFadeDuration();\ncore.debug('Current duration: ' + current);\n\nLandscapeMgr.setAtmosphereFadeDuration(1.0);\ncore.debug('New duration: ' + LandscapeMgr.getAtmosphereFadeDuration());\n\nLandscapeMgr.setAtmosphereFadeDuration(0.5);"
     },
     {
         "name": "setLandscapeTint",
-        "category": "Landscape Manager - Utility",
-        "signature": "setLandscapeTint(Vec3f color)",
-        "description": "Sets a color tint for the landscape. Useful for simulating sunrise/sunset colors (red/orange hues) or special lighting effects.",
+        "category": "LandscapeMgr - Landscape Appearance",
+        "signature": "void setLandscapeTint(const Vec3f &c)",
+        "description": "Sets a discoloration tint to simulate sunrise/sunset colors on the landscape. Applied directly to the internal landscapeTint member. Does NOT emit a signal and does NOT save immediately. Default: (1, 1, 1) white (no tint).",
         "parameters": [
-            {
-                "name": "color",
-                "type": "Vec3f",
-                "description": "RGB color vector (R, G, B) with values between 0.0 and 1.0",
-                "required": true
-            }
+            {"name": "c", "type": "Vec3f", "description": "RGB tint color as Vec3f. Pass core.vec3f(...) or new Color(...).toVec3f().", "required": true}
         ],
         "returnType": "void",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.15.0"
+            "notes": "No emit, no immediateSave. Inline in .hpp: landscapeTint=c. Default: (1,1,1). On Qt6, Vec3f is opaque — use core.vec3f() or new Color().toVec3f()."
         },
-        "example": "// Apply a warm sunset tint\nvar sunsetTint = core.vec3f(1.0, 0.6, 0.3);\nLandscapeMgr.setLandscapeTint(sunsetTint);\n\n// Reset to normal (white)\nvar white = core.vec3f(1.0, 1.0, 1.0);\nLandscapeMgr.setLandscapeTint(white);"
+        "example": "// Warm sunset tint\nLandscapeMgr.setLandscapeTint(core.vec3f(1.0, 0.8, 0.6));\n\n// Read back safely\nvar tint = new Color(LandscapeMgr.getLandscapeTint());\ncore.debug('Tint: ' + tint.toRGBString());\n\n// Reset to white (no tint)\nLandscapeMgr.setLandscapeTint(core.vec3f(1.0, 1.0, 1.0));"
     },
     {
         "name": "getLandscapeTint",
-        "category": "Landscape Manager - Utility",
-        "signature": "Vec3f getLandscapeTint()",
-        "description": "Returns the current color tint applied to the landscape.",
+        "category": "LandscapeMgr - Landscape Appearance",
+        "signature": "Vec3f getLandscapeTint() const",
+        "description": "Returns the current landscape tint color. Default: (1, 1, 1) white (no tint). On Qt6, wrap in new Color(...) before reading components.",
         "parameters": [],
         "returnType": "Vec3f",
-        "returnDescription": "RGB color vector",
+        "returnDescription": "RGB tint color as Vec3f. Wrap in new Color(...) to inspect on Qt6.",
         "type": "slot",
+        "readOnly": true,
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.15.0"
+            "notes": "Inline in .hpp: return landscapeTint. Default: (1,1,1). On Qt6, Vec3f is opaque — wrap in new Color(...)."
         },
-        "example": "var tint = LandscapeMgr.getLandscapeTint();\ncore.debug(\"Landscape tint: RGB(\" + tint[0] + \", \" + tint[1] + \", \" + tint[2] + \")\");"
-    },
-    {
-        "name": "getFlagLandscapeAutoSelection",
-        "category": "Landscape Manager - Utility",
-        "signature": "bool getFlagLandscapeAutoSelection()",
-        "description": "Returns whether landscape auto-selection is enabled. When enabled, Stellarium automatically selects an appropriate landscape when moving to a different planet.",
-        "parameters": [],
-        "returnType": "bool",
-        "returnDescription": "true if auto-selection is enabled",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.13.0"
-        },
-        "example": "if(LandscapeMgr.getFlagLandscapeAutoSelection()) {\n    core.debug(\"Landscape auto-selection is ON\");\n} else {\n    core.debug(\"Landscape auto-selection is OFF\");\n}"
-    },
-    {
-        "name": "setFlagLandscapeAutoSelection",
-        "category": "Landscape Manager - Utility",
-        "signature": "setFlagLandscapeAutoSelection(bool enableAutoSelect)",
-        "description": "Enables or disables landscape auto-selection. When enabled, Stellarium automatically selects an appropriate landscape when moving to a different planet.",
-        "parameters": [
-            {
-                "name": "enableAutoSelect",
-                "type": "bool",
-                "description": "true to enable auto-selection, false to disable",
-                "required": true
-            }
-        ],
-        "returnType": "void",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.13.0"
-        },
-        "example": "// Enable automatic landscape selection\nLandscapeMgr.setFlagLandscapeAutoSelection(true);\n\n// Disable manual control\nLandscapeMgr.setFlagLandscapeAutoSelection(false);"
-    },
-    {
-        "name": "getFlagEnvironmentAutoEnable",
-        "category": "Landscape Manager - Utility",
-        "signature": "bool getFlagEnvironmentAutoEnable()",
-        "description": "Returns whether environment auto-enable is active. When enabled, atmosphere and landscape settings automatically adjust when moving between planets.",
-        "parameters": [],
-        "returnType": "bool",
-        "returnDescription": "true if auto-enable is active",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.15.0"
-        },
-        "example": "if(LandscapeMgr.getFlagEnvironmentAutoEnable()) {\n    core.debug(\"Environment auto-enable is ON\");\n}"
-    },
-    {
-        "name": "setFlagEnvironmentAutoEnable",
-        "category": "Landscape Manager - Utility",
-        "signature": "setFlagEnvironmentAutoEnable(bool enable)",
-        "description": "Enables or disables environment auto-enable. When enabled, atmosphere and landscape settings automatically adjust when moving between planets.",
-        "parameters": [
-            {
-                "name": "enable",
-                "type": "bool",
-                "description": "true to enable auto-enable, false to disable",
-                "required": true
-            }
-        ],
-        "returnType": "void",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.15.0"
-        },
-        "example": "LandscapeMgr.setFlagEnvironmentAutoEnable(true);"
+        "example": "var tint = new Color(LandscapeMgr.getLandscapeTint());\ncore.debug('Tint: ' + tint.toRGBString());\ncore.debug('Hex: ' + tint.toHex());\n\nvar r = tint.getR();\nvar g = tint.getG();\nvar b = tint.getB();\ncore.debug('R=' + r + ' G=' + g + ' B=' + b);"
     },
     {
         "name": "setZRotation",
-        "category": "Landscape Manager - Utility",
-        "signature": "setZRotation(float degrees)",
-        "description": "Sets an additional rotation of the landscape about the Z-axis (azimuth). Useful for special cases where the landscape may change orientation over time, such as on a rotating ship or vehicle.",
+        "category": "LandscapeMgr - Landscape Appearance",
+        "signature": "void setZRotation(const float d)",
+        "description": "Sets the rotation of the landscape about the z-axis. Intended for special uses such as when the landscape consists of a vehicle which might change orientation over time (e.g. a ship). The angle is an offset from the originally loaded value. Does NOT emit a signal and does NOT save immediately.",
         "parameters": [
-            {
-                "name": "degrees",
-                "type": "float",
-                "description": "Rotation angle in degrees (added to the base rotation from landscape.ini)",
-                "required": true
-            }
+            {"name": "d", "type": "float", "description": "Rotation angle in degrees as an offset from the originally loaded value.", "required": true}
         ],
         "returnType": "void",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.13.0"
+            "notes": "No emit, no immediateSave. Applied directly to landscape->setZRotation(d). Official reference confirms signature and purpose."
         },
-        "example": "// Rotate the landscape by 45 degrees\nLandscapeMgr.setZRotation(45.0);\n\n// Reset to original orientation\nLandscapeMgr.setZRotation(0.0);"
+        "example": "// Rotate landscape 45 degrees\nLandscapeMgr.setZRotation(45);\ncore.debug('Landscape rotated 45°');\n\n// Reset to original orientation\nLandscapeMgr.setZRotation(0);"
     },
     {
         "name": "installLandscapeFromArchive",
-        "category": "Landscape Manager - Installation",
-        "signature": "QString installLandscapeFromArchive(QString sourceFilePath, bool display, bool forAllUsers)",
-        "description": "Installs a new landscape from a ZIP archive. The archive should contain a landscape.ini file and all required textures. Returns the installed landscape ID on success.",
+        "category": "LandscapeMgr - Landscape Management",
+        "signature": "QString installLandscapeFromArchive(QString pathToSourceArchive, const bool display = false, const bool forAllUsers = false)",
+        "description": "Installs a landscape from a ZIP archive. Searches for landscape.ini in the archive root or topmost sub-directories. Creates a sub-directory in the user's landscapes directory with the landscape identifier. Returns the installed landscape's identifier, or an empty string on failure. The identifier is either the folder name containing landscape.ini, or the first 65 characters of the archive name if landscape.ini is in the root.",
         "parameters": [
-            {
-                "name": "sourceFilePath",
-                "type": "QString",
-                "description": "Path to the ZIP archive containing the landscape",
-                "required": true
-            },
-            {
-                "name": "display",
-                "type": "bool",
-                "description": "If true, switches to the newly installed landscape",
-                "required": false,
-                "default": "false"
-            },
-            {
-                "name": "forAllUsers",
-                "type": "bool",
-                "description": "If true, installs for all users (may require admin rights) - NOT FULLY IMPLEMENTED",
-                "required": false,
-                "default": "false"
-            }
+            {"name": "pathToSourceArchive", "type": "QString", "description": "Path to the source ZIP archive file.", "required": true},
+            {"name": "display", "type": "bool", "description": "If true, set the installed landscape as current after installation. Default: false.", "required": false, "default": "false"},
+            {"name": "forAllUsers", "type": "bool", "description": "NOT IMPLEMENTED. If true, try to install for all users (may require admin/root). Default: false.", "required": false, "default": "false"}
         ],
         "returnType": "QString",
-        "returnDescription": "Installed landscape ID, or empty string on failure",
+        "returnDescription": "Installed landscape's identifier, or empty string on failure.",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.10.0"
+            "notes": "Official reference confirms signature and return. forAllUsers is NOT IMPLEMENTED. Emits errorUnableToOpen/errorNotArchive/errorNotUnique on failure. Landscape identifier must be unique."
         },
-        "example": "// Install a landscape from a ZIP file\nvar landscapeId = LandscapeMgr.installLandscapeFromArchive(\"/path/to/my_landscape.zip\", true);\nif(landscapeId) {\n    core.debug(\"Landscape installed: \" + landscapeId);\n} else {\n    core.debug(\"Installation failed\");\n}"
+        "example": "// Install a landscape from ZIP (without displaying)\nvar id = LandscapeMgr.installLandscapeFromArchive('/path/to/landscape.zip');\nif (id !== '') {\n    core.debug('Installed landscape ID: ' + id);\n} else {\n    core.debug('Installation failed');\n}\n\n// Install and display immediately\nvar id2 = LandscapeMgr.installLandscapeFromArchive('/path/to/landscape.zip', true);\ncore.debug('Installed and displayed: ' + id2);"
     },
     {
         "name": "removeLandscape",
-        "category": "Landscape Manager - Installation",
-        "signature": "bool removeLandscape(QString landscapeID)",
-        "description": "Removes a user-installed landscape permanently. Packaged landscapes cannot be removed.",
+        "category": "LandscapeMgr - Landscape Management",
+        "signature": "bool removeLandscape(const QString landscapeID)",
+        "description": "Removes a user-installed landscape from the user data directory. Recursively deletes all files in the landscape directory. Packaged landscapes (listed in packagedLandscapeIDs) CANNOT be removed. Returns true on success, false on failure (e.g. file cannot be deleted, or landscape is packaged).",
         "parameters": [
-            {
-                "name": "landscapeID",
-                "type": "QString",
-                "description": "ID of the landscape to remove (directory name)",
-                "required": true
-            }
+            {"name": "landscapeID", "type": "QString", "description": "Installed landscape's identifier (folder name).", "required": true}
         ],
         "returnType": "bool",
-        "returnDescription": "true if successfully removed, false otherwise",
+        "returnDescription": "true if the landscape was removed, false otherwise.",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.10.0"
+            "notes": "Official reference confirms signature. Packaged landscapes cannot be removed. Emits errorRemoveManually if deletion fails. Aborts on first undeletable file (previously deleted files are not restored)."
         },
-        "example": "// Remove a previously installed landscape\nvar removed = LandscapeMgr.removeLandscape(\"my_custom_landscape\");\nif(removed) {\n    core.debug(\"Landscape removed successfully\");\n} else {\n    core.debug(\"Failed to remove landscape\");\n}"
+        "example": "// Remove a user-installed landscape\nvar ok = LandscapeMgr.removeLandscape('my_custom_landscape');\ncore.debug('Removed: ' + ok);\n\n// Packaged landscapes cannot be removed\nvar packaged = LandscapeMgr.removeLandscape('garching');\ncore.debug('Packaged removed: ' + packaged); // false"
     },
     {
         "name": "loadLandscapeName",
-        "category": "Landscape Manager - Installation",
-        "signature": "QString loadLandscapeName(QString landscapeID)",
-        "description": "Loads and returns the display name of a landscape from its landscape.ini file without loading the entire landscape.",
+        "category": "LandscapeMgr - Landscape Management",
+        "signature": "QString loadLandscapeName(const QString landscapeID)",
+        "description": "Reads a landscape's display name from its configuration file (landscape.ini). Returns an empty string if there is no such landscape or some other error occurs.",
         "parameters": [
-            {
-                "name": "landscapeID",
-                "type": "QString",
-                "description": "Landscape ID to query",
-                "required": true
-            }
+            {"name": "landscapeID", "type": "QString", "description": "Installed landscape's identifier (folder name).", "required": true}
         ],
         "returnType": "QString",
-        "returnDescription": "Landscape display name, or empty string if not found",
+        "returnDescription": "Landscape display name, or empty string on error.",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.10.0"
+            "notes": "Official reference confirms signature and return. Reads from landscape.ini."
         },
-        "example": "var name = LandscapeMgr.loadLandscapeName(\"ocean\");\ncore.debug(\"Ocean landscape name: \" + name);"
+        "example": "// Get the display name of a landscape\nvar name = LandscapeMgr.loadLandscapeName('garching');\ncore.debug('Landscape name: ' + name);\n\n// Non-existent landscape returns empty\nvar empty = LandscapeMgr.loadLandscapeName('nonexistent');\ncore.debug('Empty result: ' + empty);"
     },
     {
         "name": "loadLandscapeSize",
-        "category": "Landscape Manager - Installation",
-        "signature": "quint64 loadLandscapeSize(QString landscapeID)",
-        "description": "Returns the total file size of a landscape on disk in bytes.",
+        "category": "LandscapeMgr - Landscape Management",
+        "signature": "quint64 loadLandscapeSize(const QString landscapeID) const",
+        "description": "Calculates and returns a landscape's disk size in bytes by summing the sizes of all files in the landscape's folder. Assumes there are no sub-directories. Returns 0 if the landscape does not exist.",
         "parameters": [
-            {
-                "name": "landscapeID",
-                "type": "QString",
-                "description": "Landscape ID to check",
-                "required": true
-            }
+            {"name": "landscapeID", "type": "QString", "description": "Installed landscape's identifier (folder name).", "required": true}
         ],
         "returnType": "quint64",
-        "returnDescription": "Total size in bytes",
+        "returnDescription": "Total size in bytes, or 0 on error.",
         "type": "slot",
+        "readOnly": true,
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.10.0"
+            "notes": "Official reference confirms signature. Assumes no sub-directories. Returns 0 if landscape not found."
         },
-        "example": "var sizeBytes = LandscapeMgr.loadLandscapeSize(\"guereins\");\nvar sizeMB = sizeBytes / (1024 * 1024);\ncore.debug(\"Landscape size: \" + sizeMB.toFixed(2) + \" MB\");"
+        "example": "var size = LandscapeMgr.loadLandscapeSize('garching');\ncore.debug('Landscape size: ' + (size / 1024 / 1024).toFixed(2) + ' MB');\n\nif (size === 0) {\n    core.debug('Landscape not found or empty');\n}"
     },
     {
-        "name": "showMessage",
-        "category": "Landscape Manager - Messages",
-        "signature": "showMessage(QString message)",
-        "description": "Displays a temporary message on the screen (red text at the bottom). Useful for providing feedback in scripts.",
+        "name": "getFlagLandscapeAutoSelection",
+        "category": "LandscapeMgr - Auto Selection",
+        "signature": "bool getFlagLandscapeAutoSelection() const",
+        "description": "Returns whether landscapes are automatically selected for planets when the observer location changes to another planet. Default: false.",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if auto-selection is enabled, false otherwise.",
+        "type": "slot",
+        "readOnly": true,
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "notes": "Q_PROPERTY: flagLandscapeAutoSelection. Default: false. Config key: viewing/flag_landscape_autoselection."
+        },
+        "example": "var autoSel = LandscapeMgr.getFlagLandscapeAutoSelection();\ncore.debug('Auto-selection: ' + autoSel);"
+    },
+    {
+        "name": "setFlagLandscapeAutoSelection",
+        "category": "LandscapeMgr - Auto Selection",
+        "signature": "void setFlagLandscapeAutoSelection(bool enableAutoSelect)",
+        "description": "Sets whether landscapes are automatically selected for planets when the observer location changes. Saved to settings immediately and emits flagLandscapeAutoSelectionChanged() only on actual change. Default: false.",
         "parameters": [
-            {
-                "name": "message",
-                "type": "QString",
-                "description": "Message text to display",
-                "required": true
-            }
+            {"name": "enableAutoSelect", "type": "bool", "description": "true to enable auto-selection, false to disable.", "required": true}
         ],
         "returnType": "void",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.15.0"
+            "notes": "Saved to settings immediately. Emits flagLandscapeAutoSelectionChanged(enableAutoSelect). Q_PROPERTY: flagLandscapeAutoSelection. Default: false."
         },
-        "example": "LandscapeMgr.showMessage(\"Landscape changed to Ocean\");\ncore.wait(3);\nLandscapeMgr.clearMessage();"
+        "example": "LandscapeMgr.setFlagLandscapeAutoSelection(true);\ncore.debug('Auto-selection: ' + LandscapeMgr.getFlagLandscapeAutoSelection());\n\nLandscapeMgr.setFlagLandscapeAutoSelection(false);"
+    },
+    {
+        "name": "getFlagEnvironmentAutoEnable",
+        "category": "LandscapeMgr - Auto Enable",
+        "signature": "bool getFlagEnvironmentAutoEnable() const",
+        "description": "Returns whether atmosphere and landscape are automatically enabled/disabled for planets with atmospheres when the observer location changes. Default: false (constructor), but config init() reads viewing/flag_environment_auto_enable with default true.",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if auto-enable is enabled, false otherwise.",
+        "type": "slot",
+        "readOnly": true,
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "notes": "Q_PROPERTY: flagEnvironmentAutoEnabling. Constructor default: false; config default (init): true. Config key: viewing/flag_environment_auto_enable."
+        },
+        "example": "var autoEnv = LandscapeMgr.getFlagEnvironmentAutoEnable();\ncore.debug('Auto-enable environment: ' + autoEnv);"
+    },
+    {
+        "name": "setFlagEnvironmentAutoEnable",
+        "category": "LandscapeMgr - Auto Enable",
+        "signature": "void setFlagEnvironmentAutoEnable(bool b)",
+        "description": "Sets whether atmosphere and landscape are automatically enabled/disabled for planets with atmospheres when the observer location changes. Saved to settings immediately and emits setFlagEnvironmentAutoEnableChanged() only on actual change.",
+        "parameters": [
+            {"name": "b", "type": "bool", "description": "true to enable auto-enable, false to disable.", "required": true}
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "notes": "Saved to settings immediately. Emits setFlagEnvironmentAutoEnableChanged(b). Q_PROPERTY: flagEnvironmentAutoEnabling. Config default: true."
+        },
+        "example": "LandscapeMgr.setFlagEnvironmentAutoEnable(true);\ncore.debug('Auto-enable: ' + LandscapeMgr.getFlagEnvironmentAutoEnable());\n\nLandscapeMgr.setFlagEnvironmentAutoEnable(false);"
+    },
+    {
+        "name": "getLandscapeOpacity",
+        "category": "LandscapeMgr - Opacity",
+        "signature": "float getLandscapeOpacity(Vec3d azalt) const",
+        "description": "Forwards an opacity query to the current landscape at the specified direction in azalt coordinates (Vec3d). Returns the opacity value [0..1] at that direction. On Qt6, Vec3d is opaque — prefer the (float, float) overload for scripting.",
+        "parameters": [
+            {"name": "azalt", "type": "Vec3d", "description": "Direction of view line to sample in azaltimuth coordinates (Vec3d).", "required": true}
+        ],
+        "returnType": "float",
+        "returnDescription": "Opacity value in [0..1] at the specified direction.",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "notes": "Official reference confirms signature. Inline in .hpp: landscape->getOpacity(azalt). On Qt6, Vec3d is opaque — use core.vec3d(...) to pass, but prefer the (float, float) overload for scripting."
+        },
+        "example": "// Pass a direction as Vec3d\nvar dir = core.vec3d(0, 0, 1); // zenith\nvar opacity = LandscapeMgr.getLandscapeOpacity(dir);\ncore.debug('Zenith opacity: ' + opacity);\n\n// Note: on Qt6, prefer the (float, float) overload for reliability"
+    },
+    {
+        "name": "getLandscapeOpacity",
+        "category": "LandscapeMgr - Opacity",
+        "signature": "float getLandscapeOpacity(Vec3f azalt) const",
+        "description": "Forwards an opacity query to the current landscape at the specified direction in azalt coordinates (Vec3f). This variant is required for scripting (per .hpp comment). Returns the opacity value [0..1] at that direction. On Qt6, Vec3f is opaque — prefer the (float, float) overload.",
+        "parameters": [
+            {"name": "azalt", "type": "Vec3f", "description": "Direction of view line to sample in azaltimuth coordinates (Vec3f).", "required": true}
+        ],
+        "returnType": "float",
+        "returnDescription": "Opacity value in [0..1] at the specified direction.",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "notes": "Official reference confirms signature. Inline in .hpp: landscape->getOpacity(azalt.toVec3d()). Comment in .hpp: 'This variant is required for scripting!'. On Qt6, Vec3f is opaque — prefer the (float, float) overload."
+        },
+        "example": "// Pass a direction as Vec3f\nvar dir = core.vec3f(0, 0, 1); // zenith\nvar opacity = LandscapeMgr.getLandscapeOpacity(dir);\ncore.debug('Zenith opacity: ' + opacity);\n\n// Note: on Qt6, prefer the (float, float) overload for reliability"
+    },
+    {
+        "name": "getLandscapeOpacity",
+        "category": "LandscapeMgr - Opacity",
+        "signature": "float getLandscapeOpacity(float azimuth, float altitude) const",
+        "description": "Forwards an opacity query to the current landscape at the specified azimuth and altitude (in degrees). This is the most script-friendly overload — it takes plain floats and avoids Vec3d/Vec3f opacity issues on Qt6. Returns the opacity value [0..1] at that direction.",
+        "parameters": [
+            {"name": "azimuth", "type": "float", "description": "Azimuth angle in degrees.", "required": true},
+            {"name": "altitude", "type": "float", "description": "Altitude angle in degrees.", "required": true}
+        ],
+        "returnType": "float",
+        "returnDescription": "Opacity value in [0..1] at the specified direction.",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "notes": "Official reference confirms signature. Inline in .hpp: converts (180-azimuth, altitude) via spheToRect then queries landscape->getOpacity(azalt). Most script-friendly overload. Recommended for Qt6."
+        },
+        "example": "// Opacity at 10° altitude toward East (azimuth 90°)\nvar opacity = LandscapeMgr.getLandscapeOpacity(90, 10);\ncore.debug('East horizon opacity: ' + opacity);\n\n// Opacity at zenith (altitude 90°)\nvar zenithOpacity = LandscapeMgr.getLandscapeOpacity(0, 90);\ncore.debug('Zenith opacity: ' + zenithOpacity);\n\n// Opacity toward North (azimuth 0°) at 5° altitude\nvar northOpacity = LandscapeMgr.getLandscapeOpacity(0, 5);\ncore.debug('North horizon opacity: ' + northOpacity);"
+    },
+    {
+        "name": "showMessage",
+        "category": "LandscapeMgr - Messages",
+        "signature": "void showMessage(const QString& message)",
+        "description": "Displays a message on screen for 5 seconds (messageTimer interval is 5000 ms). The message fades in/out via messageFader. Does NOT emit a signal. Used internally for atmosphere model errors.",
+        "parameters": [
+            {"name": "message", "type": "QString", "description": "The message text to display.", "required": true}
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "notes": "No emit. Timer interval: 5000 ms (5 seconds). Uses messageFader for fade animation. messageTimer is single-shot and connected to clearMessage()."
+        },
+        "example": "// Show a message for 5 seconds\nLandscapeMgr.showMessage('Landscape loaded successfully');\n\n// The message will auto-clear after 5 seconds\ncore.wait(6);\ncore.debug('Message should be gone now');"
     },
     {
         "name": "clearMessage",
-        "category": "Landscape Manager - Messages",
-        "signature": "clearMessage()",
-        "description": "Clears any temporary message currently displayed on the screen.",
+        "category": "LandscapeMgr - Messages",
+        "signature": "void clearMessage()",
+        "description": "Clears the currently displayed message. Called automatically by the messageTimer after 5 seconds. Does NOT emit a signal.",
         "parameters": [],
         "returnType": "void",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.15.0"
+            "notes": "No emit. Connected to messageTimer timeout. Can be called manually to dismiss a message early."
         },
-        "example": "LandscapeMgr.clearMessage();"
+        "example": "// Show a message\nLandscapeMgr.showMessage('Temporary message');\n\n// Clear it immediately (don't wait 5 seconds)\nLandscapeMgr.clearMessage();\ncore.debug('Message cleared');"
     }
 ]

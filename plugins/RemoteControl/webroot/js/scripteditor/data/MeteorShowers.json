@@ -1,374 +1,12 @@
 [
     {
-        "name": "enablePlugin",
-        "category": "Meteor Showers - Core",
-        "signature": "bool enablePlugin",
-        "description": "Property that controls whether the Meteor Showers plugin is enabled. Reading via core.getStelProperty() returns 'true' or 'false'.",
-        "parameters": [],
-        "returnType": "bool",
-        "returnDescription": "true if the plugin is enabled, false otherwise",
-        "type": "property",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0"
-        },
-        "example": "var enabled = core.getStelProperty('MeteorShowers.enablePlugin');\ncore.debug('Plugin enabled: ' + enabled);\n\n// Toggle the plugin on/off\ncore.setStelProperty('MeteorShowers.enablePlugin', true);"
-    },
-    {
-        "name": "getEnableLabels",
-        "category": "Meteor Showers - Display",
-        "signature": "bool getEnableLabels()",
-        "description": "Returns whether radiant labels (names of meteor showers) are displayed next to the radiant markers.",
-        "parameters": [],
-        "returnType": "bool",
-        "returnDescription": "true if labels are visible, false if hidden",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0"
-        },
-        "example": "if (MeteorShowers.getEnableLabels()) {\n    core.debug(\"Radiant labels are visible\");\n} else {\n    MeteorShowers.setEnableLabels(true);\n}"
-    },
-    {
-        "name": "setEnableLabels",
-        "category": "Meteor Showers - Display",
-        "signature": "void setEnableLabels(bool visible)",
-        "description": "Shows or hides radiant labels (names of meteor showers) next to the radiant markers.",
-        "parameters": [
-            {
-                "name": "visible",
-                "type": "bool",
-                "description": "true to show labels, false to hide",
-                "required": true
-            }
-        ],
-        "returnType": "void",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0"
-        },
-        "example": "MeteorShowers.setEnableLabels(true);"
-    },
-    {
-        "name": "enableLabels",
-        "category": "Meteor Showers - Properties",
-        "signature": "bool enableLabels",
-        "description": "Property that controls whether radiant labels are displayed. Reading via core.getStelProperty() returns 'true' or 'false'.",
-        "parameters": [],
-        "returnType": "bool",
-        "returnDescription": "true if labels are visible, false otherwise",
-        "type": "property",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0"
-        },
-        "example": "core.setStelProperty('MeteorShowers.enableLabels', true);\nvar visible = core.getStelProperty('MeteorShowers.enableLabels');\ncore.debug(\"now :\" + visible);\n"
-    },
-    {
-        "name": "getEnableMarker",
-        "category": "Meteor Showers - Display",
-        "signature": "bool getEnableMarker()",
-        "description": "Returns whether radiant markers (visual indicators) are displayed for meteor showers.",
-        "parameters": [],
-        "returnType": "bool",
-        "returnDescription": "true if markers are visible, false if hidden",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0"
-        },
-        "example": "if (MeteorShowers.getEnableMarker()) {\n    core.debug(\"Radiant markers are visible\");\n}"
-    },
-    {
-        "name": "setEnableMarker",
-        "category": "Meteor Showers - Display",
-        "signature": "void setEnableMarker(bool visible)",
-        "description": "Shows or hides radiant markers (visual indicators) for meteor showers.",
-        "parameters": [
-            {
-                "name": "visible",
-                "type": "bool",
-                "description": "true to show markers, false to hide",
-                "required": true
-            }
-        ],
-        "returnType": "void",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0"
-        },
-        "example": "MeteorShowers.setEnableMarker(true);"
-    },
-    {
-        "name": "getActiveRadiantOnly",
-        "category": "Meteor Showers - Filtering",
-        "signature": "bool getActiveRadiantOnly()",
-        "description": "Returns whether only currently active meteor showers are displayed (based on their activity dates).",
-        "parameters": [],
-        "returnType": "bool",
-        "returnDescription": "true if only active radiants are shown, false if all radiants shown",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0"
-        },
-        "example": "if (MeteorShowers.getActiveRadiantOnly()) {\n    core.debug(\"Only active meteor showers are shown\");\n}"
-    },
-    {
-        "name": "setActiveRadiantOnly",
-        "category": "Meteor Showers - Filtering",
-        "signature": "void setActiveRadiantOnly(bool activeOnly)",
-        "description": "Sets whether only currently active meteor showers should be displayed based on their activity dates.",
-        "parameters": [
-            {
-                "name": "activeOnly",
-                "type": "bool",
-                "description": "true to show only active radiants, false to show all",
-                "required": true
-            }
-        ],
-        "returnType": "void",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0"
-        },
-        "example": "MeteorShowers.setActiveRadiantOnly(true);"
-    },
-    {
-        "name": "getFontSize",
-        "category": "Meteor Showers - Appearance",
-        "signature": "int getFontSize()",
-        "description": "Returns the current font size for radiant labels in pixels.",
-        "parameters": [],
-        "returnType": "int",
-        "returnDescription": "Font size in pixels (default: 13)",
-        "type": "method",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0"
-        },
-        "example": "var size = MeteorShowers.getFontSize();\ncore.debug(\"Label font size: \" + size + \"px\");"
-    },
-    {
-        "name": "setFontSize",
-        "category": "Meteor Showers - Appearance",
-        "signature": "void setFontSize(int pixelSize)",
-        "description": "Sets the font size for radiant labels in pixels.",
-        "parameters": [
-            {
-                "name": "pixelSize",
-                "type": "int",
-                "description": "Font size in pixels (minimum: 1)",
-                "required": true
-            }
-        ],
-        "returnType": "void",
-        "type": "method",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0"
-        },
-        "example": "MeteorShowers.setFontSize(15);"
-    },
-    {
-        "name": "getColorARG",
-        "category": "Meteor Showers - Colors",
-        "signature": "Vec3f getColorARG()",
-        "description": "Returns the color for active radiants based on generic (unconfirmed) data. Returns a Vec3f object which prints as [r, g, b] with values from 0.0 to 1.0.",
-        "parameters": [],
-        "returnType": "Vec3f",
-        "returnDescription": "RGB color as Vec3f - default: [0.0, 1.0, 0.94] (cyan-green)",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0"
-        },
-        "example": "var color = MeteorShowers.getColorARG();\ncore.debug(\"Generic active color: RGB\" + color);\n// Output example: Generic active color: RGB[0, 1, 0.94]\n\n// Using property system - returns a comma-separated string\nvar colorStr = core.getStelProperty('MeteorShowers.colorARG');\ncore.debug(\"Color as string: \" + colorStr);\n// Output example: Color as string: 0,1,0.94"
-    },
-    {
-        "name": "setColorARG",
-        "category": "Meteor Showers - Colors",
-        "signature": "void setColorARG(Vec3f rgb)",
-        "description": "Sets the color for active radiants based on generic (unconfirmed) data.",
-        "parameters": [
-            {
-                "name": "rgb",
-                "type": "Vec3f",
-                "description": "RGB color vector created via core.vec3f(r, g, b)",
-                "required": true
-            }
-        ],
-        "returnType": "void",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0"
-        },
-        "example": "var orange = core.vec3f(1.0, 0.5, 0.0);\nMeteorShowers.setColorARG(orange);\n\n// Alternative using property system\ncore.setStelProperty('MeteorShowers.colorARG', orange);"
-    },
-    {
-        "name": "colorARG",
-        "category": "Meteor Showers - Properties",
-        "signature": "Vec3f colorARG",
-        "description": "Property that gets/sets the color for active radiants based on generic data. Reading via core.getStelProperty() returns a comma-separated string. Writing expects a Vec3f created with core.vec3f().",
-        "parameters": [],
-        "returnType": "Vec3f",
-        "returnDescription": "RGB color - as Vec3f when written, as string (r,g,b) when read via core.getStelProperty()",
-        "type": "property",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0"
-        },
-        "example": "var colorStr = core.getStelProperty('MeteorShowers.colorARG');\ncore.debug(\"Color string: \" + colorStr);\n\nvar newColor = core.vec3f(1.0, 0.5, 0.0);\ncore.setStelProperty('MeteorShowers.colorARG', newColor);"
-    },
-    {
-        "name": "getColorARC",
-        "category": "Meteor Showers - Colors",
-        "signature": "Vec3f getColorARC()",
-        "description": "Returns the color for active radiants based on confirmed data. Returns a Vec3f object which prints as [r, g, b] with values from 0.0 to 1.0.",
-        "parameters": [],
-        "returnType": "Vec3f",
-        "returnDescription": "RGB color as Vec3f - default: [1.0, 0.941176, 0.0] (yellow)",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0"
-        },
-        "example": "var color = MeteorShowers.getColorARC();\ncore.debug(\"Active confirmed color: RGB\" + color);\n// Output example: Active confirmed color: RGB[1, 0.941176, 0]\n\n// Using property system - returns a comma-separated string\nvar colorStr = core.getStelProperty('MeteorShowers.colorARC');\ncore.debug(\"Color as string: \" + colorStr);\n// Output example: Color as string: 1,0.941176,0"
-    },
-    {
-        "name": "setColorARC",
-        "category": "Meteor Showers - Colors",
-        "signature": "void setColorARC(Vec3f rgb)",
-        "description": "Sets the color for active radiants based on confirmed data.",
-        "parameters": [
-            {
-                "name": "rgb",
-                "type": "Vec3f",
-                "description": "RGB color vector created via core.vec3f(r, g, b)",
-                "required": true
-            }
-        ],
-        "returnType": "void",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0"
-        },
-        "example": "var green = core.vec3f(0.2, 0.9, 0.2);\nMeteorShowers.setColorARC(green);\n\n// Alternative using property system\ncore.setStelProperty('MeteorShowers.colorARC', green);"
-    },
-    {
-        "name": "colorARC",
-        "category": "Meteor Showers - Properties",
-        "signature": "Vec3f colorARC",
-        "description": "Property that gets/sets the color for active radiants based on confirmed data. Reading via core.getStelProperty() returns a comma-separated string. Writing expects a Vec3f created with core.vec3f().",
-        "parameters": [],
-        "returnType": "Vec3f",
-        "returnDescription": "RGB color - as Vec3f when written, as string (r,g,b) when read via core.getStelProperty()",
-        "type": "property",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0"
-        },
-        "example": "var colorStr = core.getStelProperty('MeteorShowers.colorARC');\nvar newColor = core.vec3f(0.0, 1.0, 0.0);\ncore.setStelProperty('MeteorShowers.colorARC', newColor);"
-    },
-    {
-        "name": "getColorIR",
-        "category": "Meteor Showers - Colors",
-        "signature": "Vec3f getColorIR()",
-        "description": "Returns the color for inactive radiants. Returns a Vec3f object which prints as [r, g, b] with values from 0.0 to 1.0.",
-        "parameters": [],
-        "returnType": "Vec3f",
-        "returnDescription": "RGB color as Vec3f - default: [1.0, 1.0, 1.0] (white)",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0"
-        },
-        "example": "var color = MeteorShowers.getColorIR();\ncore.debug(\"Inactive color: RGB\" + color);\n// Output example: Inactive color: RGB[1, 1, 1]\n\n// Using property system - returns a comma-separated string\nvar colorStr = core.getStelProperty('MeteorShowers.colorIR');\ncore.debug(\"Color as string: \" + colorStr);\n// Output example: Color as string: 1,1,1"
-    },
-    {
-        "name": "setColorIR",
-        "category": "Meteor Showers - Colors",
-        "signature": "void setColorIR(Vec3f rgb)",
-        "description": "Sets the color for inactive radiants.",
-        "parameters": [
-            {
-                "name": "rgb",
-                "type": "Vec3f",
-                "description": "RGB color vector created via core.vec3f(r, g, b)",
-                "required": true
-            }
-        ],
-        "returnType": "void",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0"
-        },
-        "example": "var gray = core.vec3f(0.5, 0.5, 0.5);\nMeteorShowers.setColorIR(gray);\n\n// Alternative using property system\ncore.setStelProperty('MeteorShowers.colorIR', gray);"
-    },
-    {
-        "name": "colorIR",
-        "category": "Meteor Showers - Properties",
-        "signature": "Vec3f colorIR",
-        "description": "Property that gets/sets the color for inactive radiants. Reading via core.getStelProperty() returns a comma-separated string. Writing expects a Vec3f created with core.vec3f().",
-        "parameters": [],
-        "returnType": "Vec3f",
-        "returnDescription": "RGB color - as Vec3f when written, as string (r,g,b) when read via core.getStelProperty()",
-        "type": "property",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0"
-        },
-        "example": "var colorStr = core.getStelProperty('MeteorShowers.colorIR');\nvar newColor = core.vec3f(0.8, 0.8, 0.8);\ncore.setStelProperty('MeteorShowers.colorIR', newColor);"
-    },
-    {
-        "name": "getEnableAtStartup",
-        "category": "Meteor Showers - Configuration",
-        "signature": "bool getEnableAtStartup()",
-        "description": "Returns whether the Meteor Showers plugin will be automatically enabled when Stellarium starts.",
-        "parameters": [],
-        "returnType": "bool",
-        "returnDescription": "true if enabled at startup, false otherwise",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0"
-        },
-        "example": "if (MeteorShowers.getEnableAtStartup()) {\n    core.debug(\"Meteor showers will appear on next startup\");\n}"
-    },
-    {
         "name": "setEnableAtStartup",
         "category": "Meteor Showers - Configuration",
-        "signature": "void setEnableAtStartup(bool enable)",
-        "description": "Sets whether the Meteor Showers plugin should be automatically enabled when Stellarium starts.",
+        "signature": "setEnableAtStartup(bool b)",
+        "description": "Sets whether the Meteor Showers plugin should be enabled automatically when Stellarium starts.",
         "parameters": [
             {
-                "name": "enable",
+                "name": "b",
                 "type": "bool",
                 "description": "true to enable at startup, false to disable",
                 "required": true
@@ -379,36 +17,38 @@
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.14.0"
+            "minVersion": "0.14.0",
+            "notes": "Default: true."
         },
-        "example": "MeteorShowers.setEnableAtStartup(true);"
+        "example": "// Enable Meteor Showers at startup\nMeteorShowers.setEnableAtStartup(true);\n\n// Check current state\nvar current = MeteorShowers.getEnableAtStartup();\ncore.debug('Enable at startup: ' + current);\n\n// Disable at startup\nMeteorShowers.setEnableAtStartup(false);"
     },
     {
-        "name": "getShowEnableButton",
-        "category": "Meteor Showers - GUI",
-        "signature": "bool getShowEnableButton()",
-        "description": "Returns whether the Meteor Showers plugin enable/disable button is visible on the toolbar.",
+        "name": "getEnableAtStartup",
+        "category": "Meteor Showers - Configuration",
+        "signature": "getEnableAtStartup()",
+        "description": "Returns whether the Meteor Showers plugin will be automatically enabled when Stellarium starts.",
         "parameters": [],
         "returnType": "bool",
-        "returnDescription": "true if button is visible, false if hidden",
+        "returnDescription": "true if enabled at startup, false otherwise.",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.14.0"
+            "minVersion": "0.14.0",
+            "notes": "Default: true."
         },
-        "example": "if (MeteorShowers.getShowEnableButton()) {\n    core.debug(\"Enable button is visible on toolbar\");\n}"
+        "example": "if (MeteorShowers.getEnableAtStartup()) {\n    core.debug('Meteor showers will appear on next startup');\n} else {\n    core.debug('Meteor showers will NOT appear on next startup');\n}"
     },
     {
         "name": "setShowEnableButton",
         "category": "Meteor Showers - GUI",
-        "signature": "void setShowEnableButton(bool show)",
-        "description": "Shows or hides the Meteor Showers plugin enable/disable button on the toolbar.",
+        "signature": "setShowEnableButton(bool show)",
+        "description": "Shows or hides the Meteor Showers enable/disable button on the toolbar.",
         "parameters": [
             {
                 "name": "show",
                 "type": "bool",
-                "description": "true to show button, false to hide",
+                "description": "true to show the button, false to hide it",
                 "required": true
             }
         ],
@@ -417,36 +57,38 @@
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.14.0"
+            "minVersion": "0.14.0",
+            "notes": "Only works when Stellarium is built with GUI support. Default: true."
         },
-        "example": "MeteorShowers.setShowEnableButton(true);"
+        "example": "// Show enable button on toolbar\nMeteorShowers.setShowEnableButton(true);\n\n// Check current state\nvar visible = MeteorShowers.getShowEnableButton();\ncore.debug('Enable button visible: ' + visible);\n\n// Hide enable button\nMeteorShowers.setShowEnableButton(false);"
     },
     {
-        "name": "getShowSearchButton",
+        "name": "getShowEnableButton",
         "category": "Meteor Showers - GUI",
-        "signature": "bool getShowSearchButton()",
-        "description": "Returns whether the Meteor Showers search dialog button is visible on the toolbar.",
+        "signature": "getShowEnableButton()",
+        "description": "Returns whether the Meteor Showers enable/disable button is visible on the toolbar.",
         "parameters": [],
         "returnType": "bool",
-        "returnDescription": "true if button is visible, false if hidden",
+        "returnDescription": "true if the button is visible, false if hidden.",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.14.0"
+            "minVersion": "0.14.0",
+            "notes": "Default: true."
         },
-        "example": "if (MeteorShowers.getShowSearchButton()) {\n    core.debug(\"Search button is visible\");\n}"
+        "example": "if (MeteorShowers.getShowEnableButton()) {\n    core.debug('Enable button is visible on toolbar');\n} else {\n    core.debug('Enable button is hidden');\n}"
     },
     {
         "name": "setShowSearchButton",
         "category": "Meteor Showers - GUI",
-        "signature": "void setShowSearchButton(bool show)",
+        "signature": "setShowSearchButton(bool show)",
         "description": "Shows or hides the Meteor Showers search dialog button on the toolbar.",
         "parameters": [
             {
                 "name": "show",
                 "type": "bool",
-                "description": "true to show button, false to hide",
+                "description": "true to show the button, false to hide it",
                 "required": true
             }
         ],
@@ -455,30 +97,194 @@
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.14.0"
+            "minVersion": "0.14.0",
+            "notes": "Only works when Stellarium is built with GUI support. Default: true."
         },
-        "example": "MeteorShowers.setShowSearchButton(true);"
+        "example": "// Show search button on toolbar\nMeteorShowers.setShowSearchButton(true);\n\n// Check current state\nvar visible = MeteorShowers.getShowSearchButton();\ncore.debug('Search button visible: ' + visible);\n\n// Hide search button\nMeteorShowers.setShowSearchButton(false);"
     },
     {
-        "name": "getUpdateFrequencyHours",
-        "category": "Meteor Showers - Updates",
-        "signature": "int getUpdateFrequencyHours()",
-        "description": "Returns the frequency of automatic catalog updates in hours. Default is 720 hours (30 days).",
+        "name": "getShowSearchButton",
+        "category": "Meteor Showers - GUI",
+        "signature": "getShowSearchButton()",
+        "description": "Returns whether the Meteor Showers search dialog button is visible on the toolbar.",
         "parameters": [],
-        "returnType": "int",
-        "returnDescription": "Update frequency in hours",
+        "returnType": "bool",
+        "returnDescription": "true if the button is visible, false if hidden.",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.14.0"
+            "minVersion": "0.14.0",
+            "notes": "Default: true."
         },
-        "example": "var freq = MeteorShowers.getUpdateFrequencyHours();\ncore.debug(\"Update frequency: \" + freq + \" hours\");"
+        "example": "if (MeteorShowers.getShowSearchButton()) {\n    core.debug('Search button is visible');\n} else {\n    core.debug('Search button is hidden');\n}"
+    },
+    {
+        "name": "setEnableMarker",
+        "category": "Meteor Showers - Display Flags",
+        "signature": "setEnableMarker(bool b)",
+        "description": "Shows or hides radiant markers (visual indicators) for meteor showers.",
+        "parameters": [
+            {
+                "name": "b",
+                "type": "bool",
+                "description": "true to show markers, false to hide",
+                "required": true
+            }
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: true."
+        },
+        "example": "// Show radiant markers\nMeteorShowers.setEnableMarker(true);\n\n// Check current state\nvar current = MeteorShowers.getEnableMarker();\ncore.debug('Markers visible: ' + current);\n\n// Hide radiant markers\nMeteorShowers.setEnableMarker(false);"
+    },
+    {
+        "name": "getEnableMarker",
+        "category": "Meteor Showers - Display Flags",
+        "signature": "getEnableMarker()",
+        "description": "Returns whether radiant markers (visual indicators) are displayed for meteor showers.",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if markers are visible, false if hidden.",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: true."
+        },
+        "example": "if (MeteorShowers.getEnableMarker()) {\n    core.debug('Radiant markers are visible');\n} else {\n    MeteorShowers.setEnableMarker(true);\n}"
+    },
+    {
+        "name": "setActiveRadiantOnly",
+        "category": "Meteor Showers - Filtering",
+        "signature": "setActiveRadiantOnly(bool b)",
+        "description": "Sets whether only currently active meteor showers should be displayed based on their activity dates.\n\n- true: show only active radiants\n- false: show all radiants",
+        "parameters": [
+            {
+                "name": "b",
+                "type": "bool",
+                "description": "true to show only active radiants, false to show all",
+                "required": true
+            }
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: true."
+        },
+        "example": "// Show only active meteor showers\nMeteorShowers.setActiveRadiantOnly(true);\n\n// Check current state\nvar current = MeteorShowers.getActiveRadiantOnly();\ncore.debug('Active only: ' + current);\n\n// Show all meteor showers\nMeteorShowers.setActiveRadiantOnly(false);"
+    },
+    {
+        "name": "getActiveRadiantOnly",
+        "category": "Meteor Showers - Filtering",
+        "signature": "getActiveRadiantOnly()",
+        "description": "Returns whether only currently active meteor showers are displayed (based on their activity dates).",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if only active radiants are shown, false if all radiants are shown.",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: true."
+        },
+        "example": "if (MeteorShowers.getActiveRadiantOnly()) {\n    core.debug('Only active meteor showers are shown');\n} else {\n    core.debug('All meteor showers are shown');\n}"
+    },
+    {
+        "name": "setEnableLabels",
+        "category": "Meteor Showers - Display Flags",
+        "signature": "setEnableLabels(bool b)",
+        "description": "Shows or hides radiant labels (names of meteor showers) next to the radiant markers.",
+        "parameters": [
+            {
+                "name": "b",
+                "type": "bool",
+                "description": "true to show labels, false to hide",
+                "required": true
+            }
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "alternative": "core.setStelProperty('MeteorShowers.enableLabels', true)",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: true. Also available as the property MeteorShowers.enableLabels."
+        },
+        "example": "// Show radiant labels\nMeteorShowers.setEnableLabels(true);\n\n// Check current state\nvar current = MeteorShowers.getEnableLabels();\ncore.debug('Labels visible: ' + current);\n\n// Hide radiant labels\nMeteorShowers.setEnableLabels(false);"
+    },
+    {
+        "name": "getEnableLabels",
+        "category": "Meteor Showers - Display Flags",
+        "signature": "getEnableLabels()",
+        "description": "Returns whether radiant labels (names of meteor showers) are displayed next to the radiant markers.",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if labels are visible, false if hidden.",
+        "type": "slot",
+        "alternative": "core.getStelProperty('MeteorShowers.enableLabels')",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: true."
+        },
+        "example": "if (MeteorShowers.getEnableLabels()) {\n    core.debug('Radiant labels are visible');\n} else {\n    MeteorShowers.setEnableLabels(true);\n}"
+    },
+    {
+        "name": "setFontSize",
+        "category": "Meteor Showers - Appearance",
+        "signature": "setFontSize(int pixelSize)",
+        "description": "Sets the font size for radiant labels in pixels. Values below 1 are automatically set to 13.",
+        "parameters": [
+            {
+                "name": "pixelSize",
+                "type": "int",
+                "description": "Font size in pixels (minimum: 1; values below 1 are set to 13)",
+                "required": true
+            }
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: 13. Values below 1 are automatically set to 13."
+        },
+        "example": "// Set font size to 15 pixels\nMeteorShowers.setFontSize(15);\n\n// Check current value\nvar current = MeteorShowers.getFontSize();\ncore.debug('Font size: ' + current + 'px');\n\n// Set font size to 20 pixels\nMeteorShowers.setFontSize(20);\n\n// Values below 1 are automatically set to 13\nMeteorShowers.setFontSize(0);\ncore.debug('Font size after 0: ' + MeteorShowers.getFontSize());"
+    },
+    {
+        "name": "getFontSize",
+        "category": "Meteor Showers - Appearance",
+        "signature": "getFontSize()",
+        "description": "Returns the current font size for radiant labels in pixels.",
+        "parameters": [],
+        "returnType": "int",
+        "returnDescription": "Font size in pixels (default: 13).",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: 13."
+        },
+        "example": "var size = MeteorShowers.getFontSize();\ncore.debug('Label font size: ' + size + 'px');\n\nif (size < 13) {\n    core.debug('Font size is smaller than default');\n}"
     },
     {
         "name": "setUpdateFrequencyHours",
         "category": "Meteor Showers - Updates",
-        "signature": "void setUpdateFrequencyHours(int hours)",
+        "signature": "setUpdateFrequencyHours(int hours)",
         "description": "Sets the frequency of automatic catalog updates in hours.",
         "parameters": [
             {
@@ -493,34 +299,36 @@
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.14.0"
+            "minVersion": "0.14.0",
+            "notes": "Default: 720 (30 days)."
         },
-        "example": "MeteorShowers.setUpdateFrequencyHours(168);"
+        "example": "// Update weekly\nMeteorShowers.setUpdateFrequencyHours(168);\n\n// Check current value\nvar current = MeteorShowers.getUpdateFrequencyHours();\ncore.debug('Update frequency: ' + current + ' hours');\n\n// Update daily\nMeteorShowers.setUpdateFrequencyHours(24);"
     },
     {
-        "name": "getEnableAutoUpdates",
+        "name": "getUpdateFrequencyHours",
         "category": "Meteor Showers - Updates",
-        "signature": "bool getEnableAutoUpdates()",
-        "description": "Returns whether automatic catalog updates from the internet are enabled.",
+        "signature": "getUpdateFrequencyHours()",
+        "description": "Returns the frequency of automatic catalog updates in hours.",
         "parameters": [],
-        "returnType": "bool",
-        "returnDescription": "true if auto updates are enabled, false if disabled",
+        "returnType": "int",
+        "returnDescription": "Update frequency in hours (default: 720).",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.14.0"
+            "minVersion": "0.14.0",
+            "notes": "Default: 720 (30 days)."
         },
-        "example": "if (MeteorShowers.getEnableAutoUpdates()) {\n    core.debug(\"Auto updates enabled\");\n}"
+        "example": "var freq = MeteorShowers.getUpdateFrequencyHours();\ncore.debug('Update frequency: ' + freq + ' hours');\n\nif (freq === 720) {\n    core.debug('Using default 30-day update frequency');\n}"
     },
     {
         "name": "setEnableAutoUpdates",
         "category": "Meteor Showers - Updates",
-        "signature": "void setEnableAutoUpdates(bool enable)",
+        "signature": "setEnableAutoUpdates(bool b)",
         "description": "Enables or disables automatic catalog updates from the internet.",
         "parameters": [
             {
-                "name": "enable",
+                "name": "b",
                 "type": "bool",
                 "description": "true to enable auto updates, false to disable",
                 "required": true
@@ -531,45 +339,191 @@
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.14.0"
+            "minVersion": "0.14.0",
+            "notes": "Default: true."
         },
-        "example": "MeteorShowers.setEnableAutoUpdates(true);"
+        "example": "// Enable automatic catalog updates\nMeteorShowers.setEnableAutoUpdates(true);\n\n// Check current state\nvar current = MeteorShowers.getEnableAutoUpdates();\ncore.debug('Auto updates enabled: ' + current);\n\n// Disable automatic updates\nMeteorShowers.setEnableAutoUpdates(false);"
+    },
+    {
+        "name": "getEnableAutoUpdates",
+        "category": "Meteor Showers - Updates",
+        "signature": "getEnableAutoUpdates()",
+        "description": "Returns whether automatic catalog updates from the internet are enabled.",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if auto updates are enabled, false if disabled.",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: true."
+        },
+        "example": "if (MeteorShowers.getEnableAutoUpdates()) {\n    core.debug('Auto updates enabled');\n} else {\n    core.debug('Auto updates disabled');\n}"
+    },
+    {
+        "name": "setColorARG",
+        "category": "Meteor Showers - Colors",
+        "signature": "setColorARG(Vec3f rgb)",
+        "description": "Sets the color for active radiants based on generic (unconfirmed) data.\n\nPass a color created with core.vec3f(r, g, b) or new Color(r, g, b).toVec3f().\n\nDefault: cyan-green (0.0, 1.0, 0.94).",
+        "parameters": [
+            {
+                "name": "rgb",
+                "type": "Vec3f",
+                "description": "RGB color created with core.vec3f(r, g, b) or new Color(r, g, b).toVec3f(), where r,g,b range 0.0-1.0.",
+                "required": true
+            }
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "alternative": "core.setStelProperty('MeteorShowers.colorARG', core.vec3f(1.0, 0.5, 0.0))",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: '0.0,1.0,0.94' (cyan-green). Also available as the property MeteorShowers.colorARG."
+        },
+        "example": "// Method 1: simple color with core.vec3f\nMeteorShowers.setColorARG(core.vec3f(1.0, 0.5, 0.0));\ncore.debug('Set generic active color to orange');\n\n// Method 2: Color object (recommended when computing/modifying)\nvar c = new Color(1.0, 0.0, 0.0);\nMeteorShowers.setColorARG(c.toVec3f());\ncore.debug('Set generic active color to red');\n\n// Read back the current color\nvar current = new Color(MeteorShowers.getColorARG());\ncore.debug('Current generic active color: ' + current.toRGBString());"
+    },
+    {
+        "name": "getColorARG",
+        "category": "Meteor Showers - Colors",
+        "signature": "getColorARG()",
+        "description": "Returns the color for active radiants based on generic (unconfirmed) data as a color object. Wrap the result in new Color(...) before reading its components.\n\nDefault: cyan-green (0.0, 1.0, 0.94).",
+        "parameters": [],
+        "returnType": "Vec3f",
+        "returnDescription": "RGB color as a color object. Wrap in new Color(...) to read components.",
+        "type": "slot",
+        "alternative": "core.getStelProperty('MeteorShowers.colorARG')",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: '0.0,1.0,0.94' (cyan-green). Wrap the result in new Color(...) before reading components on Qt6."
+        },
+        "example": "// Correct: wrap the returned color in a Color object\nvar color = new Color(MeteorShowers.getColorARG());\ncore.debug('Generic active color: ' + color.toRGBString());\ncore.debug('Hex: ' + color.toHex());\n\nvar r = color.getR();\nvar g = color.getG();\nvar b = color.getB();\ncore.debug('R=' + r + ' G=' + g + ' B=' + b);"
+    },
+    {
+        "name": "setColorARC",
+        "category": "Meteor Showers - Colors",
+        "signature": "setColorARC(Vec3f rgb)",
+        "description": "Sets the color for active radiants based on confirmed data.\n\nPass a color created with core.vec3f(r, g, b) or new Color(r, g, b).toVec3f().\n\nDefault: yellow (1.0, 0.94, 0.0).",
+        "parameters": [
+            {
+                "name": "rgb",
+                "type": "Vec3f",
+                "description": "RGB color created with core.vec3f(r, g, b) or new Color(r, g, b).toVec3f(), where r,g,b range 0.0-1.0.",
+                "required": true
+            }
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "alternative": "core.setStelProperty('MeteorShowers.colorARC', core.vec3f(0.2, 0.9, 0.2))",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: '1.0,0.94,0.0' (yellow). Also available as the property MeteorShowers.colorARC."
+        },
+        "example": "// Method 1: simple color with core.vec3f\nMeteorShowers.setColorARC(core.vec3f(0.2, 0.9, 0.2));\ncore.debug('Set confirmed active color to green');\n\n// Method 2: Color object (recommended when computing/modifying)\nvar c = new Color(1.0, 1.0, 0.0);\nMeteorShowers.setColorARC(c.toVec3f());\ncore.debug('Set confirmed active color to yellow');\n\n// Read back the current color\nvar current = new Color(MeteorShowers.getColorARC());\ncore.debug('Current confirmed active color: ' + current.toRGBString());"
+    },
+    {
+        "name": "getColorARC",
+        "category": "Meteor Showers - Colors",
+        "signature": "getColorARC()",
+        "description": "Returns the color for active radiants based on confirmed data as a color object. Wrap the result in new Color(...) before reading its components.\n\nDefault: yellow (1.0, 0.94, 0.0).",
+        "parameters": [],
+        "returnType": "Vec3f",
+        "returnDescription": "RGB color as a color object. Wrap in new Color(...) to read components.",
+        "type": "slot",
+        "alternative": "core.getStelProperty('MeteorShowers.colorARC')",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: '1.0,0.94,0.0' (yellow). Wrap the result in new Color(...) before reading components on Qt6."
+        },
+        "example": "// Correct: wrap the returned color in a Color object\nvar color = new Color(MeteorShowers.getColorARC());\ncore.debug('Active confirmed color: ' + color.toRGBString());\ncore.debug('Hex: ' + color.toHex());\n\nvar r = color.getR();\nvar g = color.getG();\nvar b = color.getB();\ncore.debug('R=' + r + ' G=' + g + ' B=' + b);"
+    },
+    {
+        "name": "setColorIR",
+        "category": "Meteor Showers - Colors",
+        "signature": "setColorIR(Vec3f rgb)",
+        "description": "Sets the color for inactive radiants.\n\nPass a color created with core.vec3f(r, g, b) or new Color(r, g, b).toVec3f().\n\nDefault: white (1.0, 1.0, 1.0).",
+        "parameters": [
+            {
+                "name": "rgb",
+                "type": "Vec3f",
+                "description": "RGB color created with core.vec3f(r, g, b) or new Color(r, g, b).toVec3f(), where r,g,b range 0.0-1.0.",
+                "required": true
+            }
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "alternative": "core.setStelProperty('MeteorShowers.colorIR', core.vec3f(0.5, 0.5, 0.5))",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: '1.0,1.0,1.0' (white). Also available as the property MeteorShowers.colorIR."
+        },
+        "example": "// Method 1: simple color with core.vec3f\nMeteorShowers.setColorIR(core.vec3f(0.5, 0.5, 0.5));\ncore.debug('Set inactive color to gray');\n\n// Method 2: Color object (recommended when computing/modifying)\nvar c = new Color(0.8, 0.8, 0.8);\nMeteorShowers.setColorIR(c.toVec3f());\ncore.debug('Set inactive color to light gray');\n\n// Read back the current color\nvar current = new Color(MeteorShowers.getColorIR());\ncore.debug('Current inactive color: ' + current.toRGBString());"
+    },
+    {
+        "name": "getColorIR",
+        "category": "Meteor Showers - Colors",
+        "signature": "getColorIR()",
+        "description": "Returns the color for inactive radiants as a color object. Wrap the result in new Color(...) before reading its components.\n\nDefault: white (1.0, 1.0, 1.0).",
+        "parameters": [],
+        "returnType": "Vec3f",
+        "returnDescription": "RGB color as a color object. Wrap in new Color(...) to read components.",
+        "type": "slot",
+        "alternative": "core.getStelProperty('MeteorShowers.colorIR')",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: '1.0,1.0,1.0' (white). Wrap the result in new Color(...) before reading components on Qt6."
+        },
+        "example": "// Correct: wrap the returned color in a Color object\nvar color = new Color(MeteorShowers.getColorIR());\ncore.debug('Inactive color: ' + color.toRGBString());\ncore.debug('Hex: ' + color.toHex());\n\nvar r = color.getR();\nvar g = color.getG();\nvar b = color.getB();\ncore.debug('R=' + r + ' G=' + g + ' B=' + b);"
     },
     {
         "name": "updateCatalog",
         "category": "Meteor Showers - Updates",
-        "signature": "void updateCatalog()",
-        "description": "Manually triggers an immediate update of the meteor showers catalog from the internet.",
+        "signature": "updateCatalog()",
+        "description": "Updates the meteor showers catalog from the internet. Requires an internet connection. If an update is already running, nothing happens. The catalog reloads automatically when the download finishes.",
         "parameters": [],
         "returnType": "void",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.14.0"
+            "minVersion": "0.14.0",
+            "notes": "Requires internet connection. Does nothing if an update is already in progress."
         },
-        "example": "MeteorShowers.updateCatalog();\ncore.debug(\"Catalog update started...\");"
+        "example": "// Update the meteor showers catalog\nMeteorShowers.updateCatalog();\ncore.debug('Catalog update started...');\n\n// The catalog reloads automatically when the download completes"
     },
     {
         "name": "restoreDefaultSettings",
         "category": "Meteor Showers - Configuration",
-        "signature": "void restoreDefaultSettings()",
-        "description": "Restores all Meteor Showers plugin settings to their default values (colors, font size, update frequency, etc.) and resets the catalog.",
+        "signature": "restoreDefaultSettings()",
+        "description": "Restores all Meteor Showers settings to their default values and resets the catalog.\n\nWARNING: This resets ALL plugin settings — colors, font size, update frequency, button visibility, etc. — and replaces the catalog file with the built-in default.",
         "parameters": [],
         "returnType": "void",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.14.0"
+            "minVersion": "0.14.0",
+            "notes": "Resets ALL plugin settings and replaces the catalog with the built-in default."
         },
-        "example": "MeteorShowers.restoreDefaultSettings();\ncore.debug(\"Meteor showers settings restored to defaults\");"
+        "example": "// Restore all Meteor Showers settings to defaults\nMeteorShowers.restoreDefaultSettings();\ncore.debug('Meteor showers settings restored to defaults');\n\n// Note: this also resets the catalog to the built-in default\n// Any custom settings (colors, font size, etc.) will be lost"
     },
     {
         "name": "displayMessage",
         "category": "Meteor Showers - Utility",
-        "signature": "void displayMessage(QString message, QString hexColor)",
-        "description": "Displays a temporary message on the screen for plugin warnings and notifications.",
+        "signature": "displayMessage(QString message, QString hexColor)",
+        "description": "Displays a temporary message on the screen for plugin warnings and notifications. Messages are stacked vertically and auto-hide after 9 seconds.",
         "parameters": [
             {
                 "name": "message",
@@ -590,8 +544,9 @@
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.14.0"
+            "minVersion": "0.14.0",
+            "notes": "Messages auto-hide after 9 seconds. Default color: '#999999' (gray)."
         },
-        "example": "MeteorShowers.displayMessage(\"Perseids peak tonight!\", \"#ffaa00\");"
+        "example": "// Display a warning message in orange\nMeteorShowers.displayMessage('Perseids peak tonight!', '#ffaa00');\n\n// Display a message with default gray color\nMeteorShowers.displayMessage('Catalog update started');\n\n// Display an error message in red\nMeteorShowers.displayMessage('Catalog update failed!', '#bb0000');"
     }
 ]

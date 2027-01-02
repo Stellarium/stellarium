@@ -18,6 +18,7 @@
  */
 
 #include "StelPainter.hpp"
+#include "StelTextCache.hpp"
 #include "GeomMath.hpp"
 
 #include "StelApp.hpp"
@@ -52,6 +53,7 @@
 namespace
 {
 static const int TEX_CACHE_LIMIT = 7000000;
+static const int TEXT_BOUNDING_RECT_CACHE_LIMIT = 20000; // number of cached strings
 
 // These raw pointers are never deleted, because the only time their pointees
 // need to be destroyed is when the whole program is exiting, and at this point
@@ -69,7 +71,8 @@ std::vector<char> verticesStagingBuffer;
 QMutex* StelPainter::globalMutex = new QMutex();
 #endif
 
-QCache<QByteArray, StringTexture> StelPainter::texCache(TEX_CACHE_LIMIT);
+QCache<std::pair<QString, QFont>, StringTexture> StelPainter::texCache(TEX_CACHE_LIMIT);
+QCache<std::pair<QString, QFont>, QRect> StelPainter::textBoundingRectCache(TEXT_BOUNDING_RECT_CACHE_LIMIT);
 QOpenGLShaderProgram* StelPainter::texturesShaderProgram=Q_NULLPTR;
 QOpenGLShaderProgram* StelPainter::adjustedTexturesShaderProgram=Q_NULLPTR;
 QOpenGLShaderProgram* StelPainter::textShaderProgram=Q_NULLPTR;
@@ -272,6 +275,17 @@ Vec4f StelPainter::getColor() const
 QFontMetrics StelPainter::getFontMetrics() const
 {
 	return QFontMetrics(currentFont);
+}
+
+QRect StelPainter::getTextBoundingRect(const QString& str) const
+{
+	// QFont::key() omits settings such as kerning that can change the bounds.
+	const auto key = std::make_pair(str, currentFont);
+	if (const QRect* cachedRect = textBoundingRectCache.object(key))
+		return *cachedRect;
+	const QRect rect = QFontMetrics(currentFont).boundingRect(str);
+	textBoundingRectCache.insert(key, new QRect(rect));
+	return rect;
 }
 
 void StelPainter::setBlending(bool enableBlending, GLenum blendSrc, GLenum blendDst)
@@ -773,50 +787,50 @@ struct StringTexture
 	QOpenGLTexture* texture;
 	QSize size;
 	QPoint baselineShift;
-	QSizeF getTexSize() const {
-		return QSizeF(static_cast<qreal>(size.width())  / static_cast<qreal>(texture->width()),
-			      static_cast<qreal>(size.height()) / static_cast<qreal>(texture->height()));
-	}
 
 	StringTexture(QOpenGLTexture* tex, const QSize& size, const QPoint& baselineShift) :
 	     texture(tex), size(size), baselineShift(baselineShift) {}
 	~StringTexture() {delete texture;}
+	//! Cost of this texture in the cache. 64 bits: a wide label can pass the range of int.
+	qint64 cost() const {return static_cast<qint64>(size.width())*size.height()*3;}
 };
 
-StringTexture* StelPainter::getTextTexture(const QString& str, int pixelSize) const
+std::unique_ptr<StringTexture> StelPainter::createTextTexture(const QString& str, const QFont& font) const
 {
-	QByteArray hash = str.toUtf8() + QByteArray::number(pixelSize) + currentFont.key().toUtf8();
-	StringTexture* cachedTex = texCache.object(hash);
-	if (cachedTex)
-		return cachedTex;
-	QFont tmpFont = currentFont;
-	tmpFont.setPixelSize(currentFont.pixelSize()*prj->getDevicePixelsPerPixel());
-	tmpFont.setStyleStrategy(QFont::NoSubpixelAntialias); // The text may rotate, which would break subpixel AA
-	QRect strRect = QFontMetrics(tmpFont).boundingRect(str);
-	int w = strRect.width()+1+static_cast<int>(0.02f*strRect.width());
-	int h = strRect.height();
+	const QRect strRect = QFontMetrics(font).boundingRect(str);
+	// Check the image against the GPU limit before allocating it.
+	const int maxSize = StelMainView::getInstance().getGLInformation().maxTextureSize;
+	if (strRect.isEmpty() || strRect.width() > maxSize || strRect.height() > maxSize)
+		return nullptr;
+	const int w = strRect.width()+1+static_cast<int>(0.02f*strRect.width());
+	const int h = strRect.height();
+	if (w > maxSize)
+		return nullptr;
 
-	QImage strImage(StelUtils::getBiggerPowerOfTwo(w), StelUtils::getBiggerPowerOfTwo(h),
-	                QImage::Format_RGBX8888);
+	QImage strImage(w, h, QImage::Format_RGBX8888);
+	if (strImage.isNull())
+		return nullptr;
 	strImage.fill(Qt::black);
 	QPainter painter(&strImage);
 	painter.setRenderHints(QPainter::TextAntialiasing);
-	painter.setFont(tmpFont);
+	painter.setFont(font);
 	painter.setPen(Qt::white);
 	painter.drawText(-strRect.x(), -strRect.y(), str);
 	const auto tex = new QOpenGLTexture(QOpenGLTexture::Target2D);
-	tex->create();
+	if (!tex->create())
+	{
+		delete tex;
+		return nullptr;
+	}
 	tex->bind(0);
-	tex->setSize(strImage.width(), strImage.height());
 	const_cast<StelPainter*>(this)->glTexImage2D(GL_TEXTURE_2D, 0, GL_SRGB8_ALPHA8,
 	                                             strImage.width(), strImage.height(), 0,
 	                                             GL_RGBA, GL_UNSIGNED_BYTE, strImage.bits());
 	tex->setMinMagFilters(QOpenGLTexture::Linear, QOpenGLTexture::Linear);
+	// OpenGL ES 2 takes a texture of any size only with this wrap mode and without mipmaps.
+	tex->setWrapMode(QOpenGLTexture::ClampToEdge);
 	tex->release();
-	StringTexture* newTex = new StringTexture(tex, QSize(w, h), QPoint(strRect.x(), -(strRect.y()+h)));
-	texCache.insert(hash, newTex, static_cast<long>(w)*h*3);
-	// simply returning newTex is dangerous as the object is owned by the cache now. (Coverity Scan barks.)
-	return texCache.object(hash);
+	return std::make_unique<StringTexture>(tex, QSize(w, h), QPoint(strRect.x(), -(strRect.y()+h)));
 }
 
 void StelPainter::drawText(float x, float y, const QString& str, float angleDeg, float xshift, float yshift, bool noGravity)
@@ -827,8 +841,23 @@ void StelPainter::drawText(float x, float y, const QString& str, float angleDeg,
 	}
 	else
 	{
-		StringTexture* tex = getTextTexture(str, currentFont.pixelSize());
-		Q_ASSERT(tex);
+		static StelText::RasterFontCache fonts;
+		const QFont& rasterFont = fonts.get(currentFont, prj->getDevicePixelsPerPixel());
+		const auto key = std::make_pair(str, rasterFont);
+		StringTexture* tex = texCache.object(key);
+		// Owns a texture which costs more than the cache holds: drawn once, then freed.
+		std::unique_ptr<StringTexture> temporary;
+		if (!tex)
+		{
+			temporary = createTextTexture(str, rasterFont);
+			if (!temporary)
+				return;
+
+			tex = temporary.get();
+			const auto cost = tex->cost();
+			if (cost <= texCache.maxCost())
+				texCache.insert(key, temporary.release(), static_cast<int>(cost));
+		}
 		if (!noGravity)
 			angleDeg += prj->defaultAngleForGravityText;
 		GLint oldTex = 0;
@@ -860,12 +889,8 @@ void StelPainter::drawText(float x, float y, const QString& str, float angleDeg,
 			}
 		}
 
-		float texCoords[8];
-		for (int i=0;i<4;i++)
-		{
-			texCoords[i*2+0] = static_cast<float>(tex->getTexSize().width()) * (i % 2);
-			texCoords[i*2+1] = static_cast<float>(tex->getTexSize().height()) * (1 - i / 2);
-		}
+		// The texture is as large as the label and is used whole.
+		static const float texCoords[] = {0., 1., 1., 1., 0., 0., 1., 0.};
 		setTexCoordPointer(2, GL_FLOAT, texCoords);
 
 		//text drawing requires blending, but we reset GL state afterwards if necessary
@@ -2700,6 +2725,7 @@ void StelPainter::deinitGLShaders()
 	delete colorfulWideLineShaderProgram;
 	colorfulWideLineShaderProgram = Q_NULLPTR;
 	texCache.clear();
+	textBoundingRectCache.clear();
 }
 
 

@@ -1,0 +1,37 @@
+<h2>Scène de test</h2>
+
+<p>Cette scène a pour principal intérêt de servir de banc d'essai pour vos
+réalisations. Faites une copie du dossier de la scène pour pouvoir la
+modifier à volonté. Essayez les options de matériel ou d'autres outils
+disponibles pour comprendre comment se comporte ce plugin. Enfin, compilez
+et présentez votre travail !</p>
+
+<h4>Tests de coordonnées et d'orientation</h4>
+
+<p>Ces piliers, vus depuis le centre de la construction, donnent une idée
+approximative (précision faible !) des positions du Soleil à son
+lever/coucher lors d'un solstice/équinoxe. Les piliers centraux donnent la
+direction Est-Ouest. La grille de coordonnées visible sur le sol n'est pas
+alignée avec le nord géographique. Une rotation de -4,2 degrés (vérifier la
+convergence des méridiens) doit être appliquée pour compenser, c’est-à-dire
+que les piliers centraux doivent absolument rester orientés selon l’axe
+Est-Ouest, alors que les lignes de la grille doivent toucher l’horizon Nord
+un peu à gauche du Nord (4.2 degrés).</p>
+
+<p>L'inspection des coordonnées du terrain (Ctrl-R, T) devrait afficher les
+coordonnées visibles le long des limites sud et ouest du sol.</p>
+
+<h4>Test de matériel</h4>
+
+<p>Ce modèle est aussi utilisé pour tester les capacités graphiques du
+plugin. On peut jouer avec les paramètres matériel pour créer des effets
+amusants, comme des briques sphériques semi-transparentes ou brillant dans
+le noir.</p>
+
+<p>Pour tester les fonctionnalités temporelles, les piliers et les sphères ne
+sont visibles qu'entre les années 2000 et 2020. Modifier le fichier de
+matériel pour changer ce réglage.</p>
+
+<h4>Modèle</h4>
+<p>Scène de test pour le développement de Stellarium/scenery3d. Exportation de
+SU8-Kerkythea-KT2OBJ.</p>

@@ -1439,22 +1439,22 @@ void alViewportEdgeIntersectCallback(const Vec3d& screenPos, const Vec3d& direct
 	if (angleDeg>90.f || angleDeg<-90.f)
 	{
 		angleDeg+=180.f;
-		xshift=-d->sPainter->getFontMetrics().boundingRect(text).width()-6.f*ppx;
+		xshift=-d->sPainter->getTextBoundingRect(text).width()-6.f*ppx;
 	}
 
 	// Copy tweak from GridlineMgr
 	if ((fabs(screenPos[0])<1.) && (angleDeg>0.f )) // LEFT
 	{
-		xshift+=0.5f*tan(angleDeg*M_PI_180f)*d->sPainter->getFontMetrics().boundingRect(text).height();
+		xshift+=0.5f*tan(angleDeg*M_PI_180f)*d->sPainter->getTextBoundingRect(text).height();
 	}
 	else if ((fabs(screenPos[0]-viewportWidth)<1.) && (angleDeg>180.f )) // RIGHT
 	{
-		xshift += 0.5 * tan(angleDeg*M_PI_180f)*d->sPainter->getFontMetrics().boundingRect(text).height();
+		xshift += 0.5 * tan(angleDeg*M_PI_180f)*d->sPainter->getTextBoundingRect(text).height();
 	}
 	else if ((fabs(screenPos[1]-viewportHeight)<1.) && fabs(angleDeg)>5.f) // TOP
 	{
 		const float sign = angleDeg<-90.f ? 0.5f : -0.5f;
-		xshift += sign * (1./tan(angleDeg*M_PI_180f))*d->sPainter->getFontMetrics().boundingRect(text).height();
+		xshift += sign * (1./tan(angleDeg*M_PI_180f))*d->sPainter->getTextBoundingRect(text).height();
 	}
 	// It seems bottom edge is always OK!
 

@@ -36,6 +36,9 @@ private slots:
 	void priorityFloorOnlyAfterSpentBudget();
 	void uploadedTextureLeavesBothQueues();
 	void queuedDecodeCountsAsLoading();
+	void releaseWithoutManagerSkipsDeletion();
+	void deletionWithoutContextIsQueued();
+	void workerDeletionIsQueued();
 };
 
 #endif // TESTSTELTEXTURELOADQUEUE_HPP

@@ -19,15 +19,29 @@
 
 #include "Dithering.hpp"
 #include "StelMainView.hpp"
+#include "StelOpenGL.hpp"
 #include "StelTextureMgr.hpp"
 
 #include <QFileInfo>
 #include <QThread>
 #include <cstdlib>
+#include <utility>
 #include <QOpenGLContext>
 #include <QThreadPool>
 #include <QCoreApplication>
 #include <QtConcurrent>
+
+namespace
+{
+// Stellarium has a single texture manager. Workers can outlive its last frame.
+struct DeletionQueue
+{
+	QMutex mutex;
+	QVector<GLuint> ids;
+	unsigned int bytes = 0;
+};
+DeletionQueue deletionQueue;
+}
 
 StelTextureMgr::StelTextureMgr(QObject *parent)
 	: QObject(parent), glMemoryUsage(0), loaderThreadPool(new QThreadPool(this))
@@ -48,6 +62,13 @@ StelTextureMgr::StelTextureMgr(QObject *parent)
 	StelTexture::textureMgr = this;
 
 	connect(&StelMainView::getInstance(), &StelMainView::frameFinished, this, &StelTextureMgr::onFrameFinished);
+}
+
+StelTextureMgr::~StelTextureMgr()
+{
+	// There will be no more frames. Events processed during shutdown may have changed the current context.
+	StelMainView::getInstance().glContextMakeCurrent();
+	deletePendingTextures();
 }
 
 StelTextureSP StelTextureMgr::createTexture(const QString& afilename, const StelTexture::Params& params)
@@ -182,8 +203,62 @@ StelTextureSP StelTextureMgr::createTextureThread(const QString& url, const Stel
 	return tex;
 }
 
+void StelTextureMgr::registerTexture(const StelTextureSP& texture)
+{
+	glMemoryUsage += texture->glSize;
+	idMap.insert(texture->id, texture);
+}
+
+void StelTextureMgr::deleteTexture(GLuint id, unsigned int bytes)
+{
+	// Synchronous loads can release many large textures before the next frame, so try to delete the texture immediately.
+	// This is only possible if we have the correct current OpenGL context (which also implies that we're on the GUI thread).
+	auto* context = QOpenGLContext::currentContext();
+	if (context && context == StelOpenGL::mainContext)
+	{
+		StelTexture::textureMgr->deleteTexturesNow(context->functions(), 1, &id, bytes);
+		return;
+	}
+
+	QMutexLocker locker(&deletionQueue.mutex);
+	deletionQueue.ids.append(id);
+	deletionQueue.bytes += bytes;
+}
+
+void StelTextureMgr::deleteTexturesNow(QOpenGLFunctions* gl, GLsizei count, const GLuint* ids, unsigned int bytes)
+{
+	glMemoryUsage -= bytes;
+	for (GLsizei i = 0; i < count; ++i)
+		idMap.remove(ids[i]);
+	gl->glDeleteTextures(count, ids);
+}
+
+QVector<GLuint> StelTextureMgr::takePendingTextures(unsigned int& bytes)
+{
+	QMutexLocker locker(&deletionQueue.mutex);
+	QVector<GLuint> ids;
+	ids.swap(deletionQueue.ids);
+	bytes = std::exchange(deletionQueue.bytes, 0u);
+	return ids;
+}
+
+void StelTextureMgr::deletePendingTextures()
+{
+	auto* context = QOpenGLContext::currentContext();
+	const bool mainContextCurrent = context && context == StelOpenGL::mainContext;
+	Q_ASSERT(mainContextCurrent);
+	if (!mainContextCurrent)
+		return;
+
+	unsigned int bytes;
+	const auto ids = takePendingTextures(bytes);
+	if (!ids.isEmpty())
+		deleteTexturesNow(context->functions(), static_cast<GLsizei>(ids.size()), ids.constData(), bytes);
+}
+
 void StelTextureMgr::onFrameFinished()
 {
+	deletePendingTextures();
 	totalLoadTimeTaken = 0;
 	uploadScheduler.frameFinished();
 	++frameNumber;
@@ -272,29 +347,17 @@ StelTextureSP StelTextureMgr::createTexture(const QImage &image, const StelTextu
 
 StelTextureSP StelTextureMgr::wrapperForGLTexture(GLuint texId)
 {
-	auto it = idMap.find(texId);
-	if(it!=idMap.end())
-	{
-		//find out if it is valid
-		StelTextureSP ref = it->toStrongRef();
-		if(ref)
-		{
-			return ref; //valid texture!
-		}
-		else
-		{
-			//remove the cache entry
-			it=idMap.erase(it);
-		}
-	}
-
+	// An expired entry means the name is awaiting deletion. Do not wrap it again.
+	const auto it = idMap.constFind(texId);
+	if (it != idMap.constEnd())
+		return it->toStrongRef();
 
 	//no existing tex with this ID found, create a new wrapper
 	StelTextureSP newTex(new StelTexture);
 	newTex->wrapGLTexture(texId);
 	if(!newTex->errorOccured)
 	{
-		idMap.insert(texId, newTex);
+		registerTexture(newTex);
 		return newTex;
 	}
 	else
@@ -318,17 +381,8 @@ StelTextureSP StelTextureMgr::getDitheringTexture(const int samplerToBindTo)
 
 	const auto texId = ForTextureMgr::makeDitherPatternTexture(gl);
 
-	ditheringTexture.reset(new StelTexture);
-	ditheringTexture->wrapGLTexture(texId);
-	if(!ditheringTexture->errorOccured)
-	{
-		return ditheringTexture;
-	}
-	else
-	{
-		qCWarning(Tex) << "Failed to wrap dither pattern texture:" << ditheringTexture->getErrorMessage();
-		return StelTextureSP();
-	}
+	ditheringTexture = wrapperForGLTexture(texId);
+	return ditheringTexture;
 }
 
 StelTextureSP StelTextureMgr::lookupCache(const QString &file)

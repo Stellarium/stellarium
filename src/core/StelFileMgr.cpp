@@ -25,7 +25,6 @@
 #include <QString>
 #include <QDebug>
 #include <QStandardPaths>
-#include <QProcessEnvironment>
 #include <QtGlobal>
 
 #include <cstdio>
@@ -37,76 +36,25 @@
 	#include <QLibrary>
 #endif
 #endif
+#ifdef Q_OS_ANDROID
+#include <QJniObject>
+#include <QJniEnvironment>
+#include <QtCore/private/qjnihelpers_p.h>
+#include <QtCore/private/qandroidextras_p.h>
+#endif
 
 #include "StelFileMgr.hpp"
 
-// Initialize static members.
-QStringList StelFileMgr::fileLocations;
-QString StelFileMgr::userDir;
-QString StelFileMgr::screenshotDir;
-QString StelFileMgr::obsListDir;
-QString StelFileMgr::installDir;
-
-void StelFileMgr::init()
+namespace
 {
-	// Set the userDir member.
-#ifdef Q_OS_WIN
-	QString winApiPath = getWin32SpecialDirPath(CSIDL_APPDATA);
-	if (!winApiPath.isEmpty())
-	{
-		userDir = winApiPath + "\\Stellarium";
-	}
-#elif (defined(Q_OS_MACOS) && !defined(PKGSRC))
-	userDir = QDir::homePath() + "/Library/Application Support/Stellarium";
-#elif defined(Q_OS_HAIKU)
-	// Use system settings dir
-	userDir = QDir::homePath() + "/config/settings/Stellarium";
-#else
-	userDir = QDir::homePath() + "/.stellarium";
-#endif
-
-#if QT_VERSION >= 0x050A00
-	if (qEnvironmentVariableIsSet("STEL_USERDIR"))
-	{
-		userDir=qEnvironmentVariable("STEL_USERDIR");
-	}
-#else
-	QByteArray userDirCand=qgetenv("STEL_USERDIR");
-	if (!userDirCand.isEmpty())
-	{
-		userDir=QString::fromLocal8Bit(userDirCand);
-	}
-#endif
-
-	if (!QFile(userDir).exists())
-	{
-		qWarning() << "User config directory does not exist: " << QDir::toNativeSeparators(userDir);
-	}
-	try
-	{
-		makeSureDirExistsAndIsWritable(userDir);
-	}
-	catch (std::runtime_error &e)
-	{
-		qFatal("Error: cannot create user config directory: %s", e.what());
-	}
-
-	// There is still a chance that userDir is just a relative path!
-	QFileInfo fi(userDir);
-	if (fi.isRelative() && fi.isDir())
-	{
-		qDebug() << userDir << "looks like a relative path";
-		userDir=fi.absoluteFilePath();
-		qDebug() << "userDir now " << userDir ;
-	}
-
-	// OK, now we have the userDir set, add it to the search path
-	fileLocations.append(userDir);
-
-	// Determine install data directory location
+QStringList prepareSearchPaths()
+{
 	QStringList searchPaths;
 
-	searchPaths += QProcessEnvironment::systemEnvironment().value("STELLARIUM_DATA_ROOT", ".");
+	if (qEnvironmentVariableIsSet("STELLARIUM_DATA_ROOT"))
+		return {qEnvironmentVariable("STELLARIUM_DATA_ROOT")};
+
+	searchPaths += ".";
 
 #if defined(Q_OS_ANDROID)
 	searchPaths += "assets:";
@@ -140,15 +88,117 @@ void StelFileMgr::init()
 	searchPaths += QFile::decodeName(INSTALL_DATADIR);
 #endif
 
-#if !defined(NDEBUG) && defined(INSTALL_DATADIR_FOR_DEBUG)
-	searchPaths += INSTALL_DATADIR_FOR_DEBUG;
-#endif
-
 #if !defined(Q_OS_ANDROID)
 	searchPaths += QCoreApplication::applicationDirPath() + QString("/../share/stellarium");
 	searchPaths += STELLARIUM_SOURCE_DIR;
 #endif
 
+	return searchPaths;
+}
+
+void requestPermissionsAndUpdatePaths(QStringList& searchPaths)
+{
+#ifdef Q_OS_ANDROID
+	for (const auto& path : searchPaths)
+	{
+		if (QFile(path + "/" CHECK_FILE).open(QIODevice::ReadOnly))
+		{
+			// Found a usable path, so no need for special permissions
+			return;
+		}
+	}
+
+	const int sdkVersion = QNativeInterface::QAndroidApplication::sdkVersion();
+	if (sdkVersion >= 23 && sdkVersion < 30)
+	{
+		// StelFileMgr needs to read the data files installed on shared storage before startup can continue.
+		const QString permission = QStringLiteral("android.permission.READ_EXTERNAL_STORAGE");
+		if (QtAndroidPrivate::checkPermission(permission).result() != QtAndroidPrivate::Authorized)
+		{
+			auto request = QtAndroidPrivate::requestPermission(permission);
+			request.waitForFinished();
+			if (request.resultCount() == 0 || request.result() != QtAndroidPrivate::Authorized)
+				qCritical() << "Read access to shared Stellarium data denied.";
+		}
+	}
+	else if (sdkVersion >= 30 &&
+	         !QJniObject::callStaticMethod<jboolean>("android/os/Environment", "isExternalStorageManager"))
+	{
+		QJniEnvironment env;
+		QJniObject activity = QtAndroidPrivate::activity();
+		jclass android_content_Context =env->GetObjectClass(activity.object());
+		jmethodID midGetPackageName = env->GetMethodID(android_content_Context,"getPackageName", "()Ljava/lang/String;");
+		QJniObject packageName= env->CallObjectMethod(activity.object(), midGetPackageName);
+		QJniObject filepermit = QJniObject::getStaticObjectField( "android/provider/Settings", "ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION","Ljava/lang/String;" );
+		QJniObject parsedUri  = QJniObject::callStaticObjectMethod("android/net/Uri", "parse", "(Ljava/lang/String;)Landroid/net/Uri;", QJniObject::fromString("package:"+packageName.toString()).object());
+		QJniObject intent("android/content/Intent", "(Ljava/lang/String;Landroid/net/Uri;)V", filepermit.object<jstring>(), parsedUri.object());
+		QtAndroidPrivate::startActivity(intent, 0);
+	}
+
+	// Update search paths after getting the permission, since this may uncover previously inaccessible locations
+	searchPaths = prepareSearchPaths();
+#else
+	Q_UNUSED(searchPaths);
+#endif
+}
+}
+
+// Initialize static members.
+QStringList StelFileMgr::fileLocations;
+QString StelFileMgr::userDir;
+QString StelFileMgr::screenshotDir;
+QString StelFileMgr::obsListDir;
+QString StelFileMgr::installDir;
+
+void StelFileMgr::init()
+{
+	auto searchPaths = prepareSearchPaths();
+	requestPermissionsAndUpdatePaths(searchPaths);
+
+	// Set the userDir member.
+#ifdef Q_OS_WIN
+	QString winApiPath = getWin32SpecialDirPath(CSIDL_APPDATA);
+	if (!winApiPath.isEmpty())
+	{
+		userDir = winApiPath + "\\Stellarium";
+	}
+#elif (defined(Q_OS_MACOS) && !defined(PKGSRC))
+	userDir = QDir::homePath() + "/Library/Application Support/Stellarium";
+#elif defined(Q_OS_HAIKU)
+	// Use system settings dir
+	userDir = QDir::homePath() + "/config/settings/Stellarium";
+#else
+	userDir = QDir::homePath() + "/.stellarium";
+#endif
+
+	userDir = qEnvironmentVariable("STEL_USERDIR", userDir);
+
+	if (!QFile(userDir).exists())
+	{
+		qWarning() << "User config directory does not exist: " << QDir::toNativeSeparators(userDir);
+	}
+	try
+	{
+		makeSureDirExistsAndIsWritable(userDir);
+	}
+	catch (std::runtime_error &e)
+	{
+		qFatal("Error: cannot create user config directory: %s", e.what());
+	}
+
+	// There is still a chance that userDir is just a relative path!
+	QFileInfo fi(userDir);
+	if (fi.isRelative() && fi.isDir())
+	{
+		qDebug() << userDir << "looks like a relative path";
+		userDir=fi.absoluteFilePath();
+		qDebug() << "userDir now " << userDir ;
+	}
+
+	// OK, now we have the userDir set, add it to the search path
+	fileLocations.append(userDir);
+
+	// Determine install data directory location
 	for (auto & path : searchPaths)
 	{
 		QFileInfo checkFile(path + QDir::separator() + CHECK_FILE);

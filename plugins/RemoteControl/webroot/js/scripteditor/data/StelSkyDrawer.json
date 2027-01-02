@@ -1,1019 +1,968 @@
 [
     {
-        "name": "getRelativeStarScale",
-        "category": "Sky Drawer - Star Appearance",
-        "signature": "double getRelativeStarScale()",
-        "description": "Returns the relative star scale factor. Higher values make brighter stars appear much larger than fainter ones.",
-        "parameters": [],
-        "returnType": "double",
-        "returnDescription": "Relative star scale factor.",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.10.0",
-            "notes": "This is a `public slot` and is safe to use."
-        },
-        "example": "var scale = StelSkyDrawer.getRelativeStarScale();\ncore.debug(\"Relative star scale: \" + scale);"
-    },
-    {
         "name": "setRelativeStarScale",
         "category": "Sky Drawer - Star Appearance",
-        "signature": "setRelativeStarScale(double scale)",
-        "description": "Sets the relative star scale factor. Controls how much larger bright stars appear compared to faint stars. Default is 1.0.",
+        "signature": "setRelativeStarScale(double b)",
+        "description": "Sets how much brighter stars will look bigger than fainter ones. Higher values make bright stars appear much larger relative to faint ones.\n\nDefault: 1.0.",
         "parameters": [
-            {
-                "name": "scale",
-                "type": "double",
-                "description": "Relative scale factor (0.5 = less contrast, 2.0 = more contrast between bright and faint stars).",
-                "required": true
-            }
+            {"name": "b", "type": "double", "description": "Relative star scale factor (0.5 = less contrast, 2.0 = more contrast between bright and faint stars)", "required": true}
         ],
         "returnType": "void",
-        "returnDescription": "None.",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.10.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "notes": "Default: 1.0. Saved to settings."
         },
-        "example": "// Make bright stars stand out more\nStelSkyDrawer.setRelativeStarScale(1.5);\n\n// Back to default\nStelSkyDrawer.setRelativeStarScale(1.0);"
+        "example": "// Make bright stars stand out more\nStelSkyDrawer.setRelativeStarScale(1.5);\n\n// Read back\nvar scale = StelSkyDrawer.getRelativeStarScale();\ncore.debug('Relative star scale: ' + scale);\n\n// Back to default\nStelSkyDrawer.setRelativeStarScale(1.0);"
     },
     {
-        "name": "getAbsoluteStarScale",
+        "name": "getRelativeStarScale",
         "category": "Sky Drawer - Star Appearance",
-        "signature": "double getAbsoluteStarScale()",
-        "description": "Returns the absolute star brightness scale factor. Affects the overall brightness of all stars.",
+        "signature": "getRelativeStarScale()",
+        "description": "Returns how much brighter stars will look bigger than fainter ones.",
         "parameters": [],
         "returnType": "double",
-        "returnDescription": "Absolute star scale factor.",
+        "returnDescription": "Relative star scale factor (default: 1.0).",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.10.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "notes": "Default: 1.0."
         },
-        "example": "var absScale = StelSkyDrawer.getAbsoluteStarScale();\ncore.debug(\"Absolute star scale: \" + absScale);"
+        "example": "var scale = StelSkyDrawer.getRelativeStarScale();\ncore.debug('Relative star scale: ' + scale);"
     },
     {
         "name": "setAbsoluteStarScale",
         "category": "Sky Drawer - Star Appearance",
-        "signature": "setAbsoluteStarScale(double scale)",
-        "description": "Sets the absolute star brightness scale factor. Affects the overall brightness of all stars.",
+        "signature": "setAbsoluteStarScale(double b)",
+        "description": "Sets the absolute star brightness scale. Affects the overall brightness of all stars.\n\nDefault: 1.0.",
         "parameters": [
-            {
-                "name": "scale",
-                "type": "double",
-                "description": "Absolute scale factor (0.5 = dimmer stars, 2.0 = brighter stars).",
-                "required": true
-            }
+            {"name": "b", "type": "double", "description": "Absolute star brightness scale factor (0.5 = dimmer stars, 2.0 = brighter stars)", "required": true}
         ],
         "returnType": "void",
-        "returnDescription": "None.",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.10.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "notes": "Default: 1.0. Saved to settings."
         },
-        "example": "// Make all stars brighter\nStelSkyDrawer.setAbsoluteStarScale(1.3);\n\n// Make all stars dimmer\nStelSkyDrawer.setAbsoluteStarScale(0.7);"
+        "example": "// Make all stars brighter\nStelSkyDrawer.setAbsoluteStarScale(1.3);\n\n// Read back\nvar absScale = StelSkyDrawer.getAbsoluteStarScale();\ncore.debug('Absolute star scale: ' + absScale);\n\n// Make all stars dimmer\nStelSkyDrawer.setAbsoluteStarScale(0.7);"
     },
     {
-        "name": "getTwinkleAmount",
-        "category": "Sky Drawer - Star Twinkling",
-        "signature": "double getTwinkleAmount()",
-        "description": "Returns the amount of star twinkling (scintillation) effect. Higher values cause more pronounced twinkling.",
+        "name": "getAbsoluteStarScale",
+        "category": "Sky Drawer - Star Appearance",
+        "signature": "getAbsoluteStarScale()",
+        "description": "Returns the absolute star brightness scale factor.",
         "parameters": [],
         "returnType": "double",
-        "returnDescription": "Twinkle amount (0.0 to 1.0).",
+        "returnDescription": "Absolute star scale factor (default: 1.0).",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.10.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "notes": "Default: 1.0."
         },
-        "example": "var twinkle = StelSkyDrawer.getTwinkleAmount();\ncore.debug(\"Twinkle amount: \" + twinkle);"
+        "example": "var absScale = StelSkyDrawer.getAbsoluteStarScale();\ncore.debug('Absolute star scale: ' + absScale);"
     },
     {
         "name": "setTwinkleAmount",
         "category": "Sky Drawer - Star Twinkling",
-        "signature": "setTwinkleAmount(double amount)",
-        "description": "Sets the amount of star twinkling (scintillation) effect. 0 = no twinkling, 1 = maximum twinkling.",
+        "signature": "setTwinkleAmount(double b)",
+        "description": "Sets the amount of star twinkling (scintillation) effect.\n\n- 0.0 = no twinkling\n- 1.0 = maximum twinkling\n\nDefault: 0.3.",
         "parameters": [
-            {
-                "name": "amount",
-                "type": "double",
-                "description": "Twinkle amount (0.0 to 1.0, default: 0.3).",
-                "required": true
-            }
+            {"name": "b", "type": "double", "description": "Twinkle amount (0.0 to 1.0, default: 0.3)", "required": true}
         ],
         "returnType": "void",
-        "returnDescription": "None.",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.10.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "notes": "Default: 0.3. Saved to settings."
         },
-        "example": "// Strong twinkling effect\nStelSkyDrawer.setTwinkleAmount(0.8);\n\n// No twinkling (steady stars)\nStelSkyDrawer.setTwinkleAmount(0.0);"
+        "example": "// Strong twinkling effect\nStelSkyDrawer.setTwinkleAmount(0.8);\n\n// Read back\nvar twinkle = StelSkyDrawer.getTwinkleAmount();\ncore.debug('Twinkle amount: ' + twinkle);\n\n// No twinkling (steady stars)\nStelSkyDrawer.setTwinkleAmount(0.0);"
     },
     {
-        "name": "getFlagTwinkle",
+        "name": "getTwinkleAmount",
         "category": "Sky Drawer - Star Twinkling",
-        "signature": "bool getFlagTwinkle()",
-        "description": "Returns whether star twinkling (scintillation) is enabled.",
+        "signature": "getTwinkleAmount()",
+        "description": "Returns the amount of star twinkling (scintillation) effect.",
         "parameters": [],
-        "returnType": "bool",
-        "returnDescription": "`true` if twinkling is enabled.",
+        "returnType": "double",
+        "returnDescription": "Twinkle amount (0.0 to 1.0, default: 0.3).",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.10.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "notes": "Default: 0.3."
         },
-        "example": "if (StelSkyDrawer.getFlagTwinkle()) {\n    core.debug(\"Star twinkling is enabled\");\n}"
+        "example": "var twinkle = StelSkyDrawer.getTwinkleAmount();\ncore.debug('Twinkle amount: ' + twinkle);"
     },
     {
         "name": "setFlagTwinkle",
         "category": "Sky Drawer - Star Twinkling",
-        "signature": "setFlagTwinkle(bool enabled)",
-        "description": "Enables or disables star twinkling (scintillation) effect.",
+        "signature": "setFlagTwinkle(bool b)",
+        "description": "Enables or disables star twinkling (scintillation) effect.\n\nDefault: true.",
         "parameters": [
-            {
-                "name": "enabled",
-                "type": "bool",
-                "description": "`true` to enable twinkling, `false` to disable.",
-                "required": true
-            }
+            {"name": "b", "type": "bool", "description": "true to enable twinkling, false to disable", "required": true}
         ],
         "returnType": "void",
-        "returnDescription": "None.",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.10.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "notes": "Default: true. Saved to settings."
         },
-        "example": "// Enable atmospheric twinkling\nStelSkyDrawer.setFlagTwinkle(true);\n\n// Disable for steady stars\nStelSkyDrawer.setFlagTwinkle(false);"
+        "example": "// Enable atmospheric twinkling\nStelSkyDrawer.setFlagTwinkle(true);\n\n// Read back\nvar enabled = StelSkyDrawer.getFlagTwinkle();\ncore.debug('Twinkling enabled: ' + enabled);\n\n// Disable for steady stars\nStelSkyDrawer.setFlagTwinkle(false);"
     },
     {
-        "name": "getFlagForcedTwinkle",
+        "name": "getFlagTwinkle",
         "category": "Sky Drawer - Star Twinkling",
-        "signature": "bool getFlagForcedTwinkle()",
-        "description": "Returns whether forced twinkling is enabled (twinkling even when the atmosphere is disabled). Useful for planetarium shows.",
+        "signature": "getFlagTwinkle()",
+        "description": "Returns whether star twinkling (scintillation) is enabled.",
         "parameters": [],
         "returnType": "bool",
-        "returnDescription": "`true` if forced twinkling is enabled.",
+        "returnDescription": "true if twinkling is enabled, false otherwise.",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.15.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "minVersion": "0.10.0",
+            "notes": "Default: true."
         },
-        "example": "if (StelSkyDrawer.getFlagForcedTwinkle()) {\n    core.debug(\"Forced twinkling is enabled\");\n}"
+        "example": "if (StelSkyDrawer.getFlagTwinkle()) {\n    core.debug('Star twinkling is enabled');\n} else {\n    core.debug('Star twinkling is disabled');\n}"
     },
     {
         "name": "setFlagForcedTwinkle",
         "category": "Sky Drawer - Star Twinkling",
-        "signature": "setFlagForcedTwinkle(bool enabled)",
-        "description": "Enables or disables forced twinkling (twinkling even when the atmosphere is turned off).",
+        "signature": "setFlagForcedTwinkle(bool b)",
+        "description": "Enables or disables forced twinkling (twinkling even when the atmosphere is disabled). Useful for planetarium shows.\n\nDefault: false.",
         "parameters": [
-            {
-                "name": "enabled",
-                "type": "bool",
-                "description": "`true` to enable forced twinkling.",
-                "required": true
-            }
+            {"name": "b", "type": "bool", "description": "true to enable forced twinkling", "required": true}
         ],
         "returnType": "void",
-        "returnDescription": "None.",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.15.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "notes": "Default: false. Saved to settings."
         },
-        "example": "// Force twinkling even without atmosphere\nStelSkyDrawer.setFlagForcedTwinkle(true);"
+        "example": "// Force twinkling even without atmosphere\nStelSkyDrawer.setFlagForcedTwinkle(true);\n\n// Read back\nvar forced = StelSkyDrawer.getFlagForcedTwinkle();\ncore.debug('Forced twinkling: ' + forced);\n\n// Disable forced twinkling\nStelSkyDrawer.setFlagForcedTwinkle(false);"
     },
     {
-        "name": "getLightPollutionLuminance",
-        "category": "Sky Drawer - Light Pollution",
-        "signature": "double getLightPollutionLuminance()",
-        "description": "Returns the current light pollution luminance in cd/m². Higher values simulate more light pollution, showing fewer stars.",
+        "name": "getFlagForcedTwinkle",
+        "category": "Sky Drawer - Star Twinkling",
+        "signature": "getFlagForcedTwinkle()",
+        "description": "Returns whether forced twinkling is enabled (twinkling even when the atmosphere is disabled).",
         "parameters": [],
-        "returnType": "double",
-        "returnDescription": "Light pollution luminance (cd/m²).",
+        "returnType": "bool",
+        "returnDescription": "true if forced twinkling is enabled, false otherwise.",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.10.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "minVersion": "0.15.0",
+            "notes": "Default: false."
         },
-        "example": "var lum = StelSkyDrawer.getLightPollutionLuminance();\ncore.debug(\"Light pollution: \" + lum + \" cd/m²\");"
+        "example": "if (StelSkyDrawer.getFlagForcedTwinkle()) {\n    core.debug('Forced twinkling is enabled');\n} else {\n    core.debug('Forced twinkling is disabled');\n}"
     },
     {
         "name": "setLightPollutionLuminance",
         "category": "Sky Drawer - Light Pollution",
         "signature": "setLightPollutionLuminance(double luminance)",
-        "description": "Sets the light pollution luminance. Higher values simulate urban skies with fewer visible stars. Values typically range from 0.0001 (pristine dark sky) to 0.01 (urban).",
+        "description": "Sets the light pollution luminance. Higher values simulate urban skies with fewer visible stars.\n\nTypical values: 0.0001 (pristine dark sky) to 0.01 (urban).",
         "parameters": [
-            {
-                "name": "luminance",
-                "type": "double",
-                "description": "Light pollution luminance in cd/m².",
-                "required": true
-            }
+            {"name": "luminance", "type": "double", "description": "Light pollution luminance in cd/m²", "required": true}
         ],
         "returnType": "void",
-        "returnDescription": "None.",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.10.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "notes": "Saved to settings. Default: Bortle 3 luminance."
         },
-        "example": "// Dark rural sky\nStelSkyDrawer.setLightPollutionLuminance(0.0002);\n\n// Urban sky\nStelSkyDrawer.setLightPollutionLuminance(0.005);"
+        "example": "// Dark rural sky\nStelSkyDrawer.setLightPollutionLuminance(0.0002);\n\n// Read back\nvar lum = StelSkyDrawer.getLightPollutionLuminance();\ncore.debug('Light pollution: ' + lum + ' cd/m²');\n\n// Urban sky\nStelSkyDrawer.setLightPollutionLuminance(0.005);"
     },
     {
-        "name": "getBortleScaleIndex",
+        "name": "getLightPollutionLuminance",
         "category": "Sky Drawer - Light Pollution",
-        "signature": "int getBortleScaleIndex()",
-        "description": "⚠️ **WARNING:** This is a `public` method, not a `slot`. It may not work reliably in scripts.\n\nReturns the Bortle Dark-Sky Scale index (1 to 9) based on the current light pollution luminance. 1 = excellent dark sky, 9 = inner-city sky.",
+        "signature": "getLightPollutionLuminance()",
+        "description": "Returns the current light pollution luminance in cd/m². Higher values simulate more light pollution, showing fewer stars.",
         "parameters": [],
-        "returnType": "int",
-        "returnDescription": "Bortle scale index (1-9).",
-        "type": "method",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.14.0",
-            "notes": "This is a `public` method. Its reliability in scripts is not guaranteed."
-        },
-        "example": "// May not work reliably:\n// var bortle = StelSkyDrawer.getBortleScaleIndex();"
-    },
-    {
-        "name": "getFlagDrawBigStarHalo",
-        "category": "Sky Drawer - Star Appearance",
-        "signature": "bool getFlagDrawBigStarHalo()",
-        "description": "Returns whether a large halo is drawn around very bright stars.",
-        "parameters": [],
-        "returnType": "bool",
-        "returnDescription": "`true` if big star halo is enabled.",
+        "returnType": "double",
+        "returnDescription": "Light pollution luminance in cd/m².",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.10.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "notes": "Default: Bortle 3 luminance."
         },
-        "example": "if (StelSkyDrawer.getFlagDrawBigStarHalo()) {\n    core.debug(\"Big star halo enabled\");\n}"
+        "example": "var lum = StelSkyDrawer.getLightPollutionLuminance();\ncore.debug('Light pollution: ' + lum + ' cd/m²');"
     },
     {
         "name": "setFlagDrawBigStarHalo",
         "category": "Sky Drawer - Star Appearance",
-        "signature": "setFlagDrawBigStarHalo(bool enabled)",
-        "description": "Enables or disables large halos around very bright stars (like Sirius, Vega, etc.).",
+        "signature": "setFlagDrawBigStarHalo(bool b)",
+        "description": "Enables or disables large halos around very bright stars (like Sirius, Vega, etc.).\n\nDefault: true.",
         "parameters": [
-            {
-                "name": "enabled",
-                "type": "bool",
-                "description": "`true` to draw big star halos.",
-                "required": true
-            }
+            {"name": "b", "type": "bool", "description": "true to draw big star halos", "required": true}
         ],
         "returnType": "void",
-        "returnDescription": "None.",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.10.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "notes": "Default: true. Saved to settings."
         },
-        "example": "// Show halos around bright stars\nStelSkyDrawer.setFlagDrawBigStarHalo(true);\n\n// Disable for cleaner appearance\nStelSkyDrawer.setFlagDrawBigStarHalo(false);"
+        "example": "// Show halos around bright stars\nStelSkyDrawer.setFlagDrawBigStarHalo(true);\n\n// Read back\nvar enabled = StelSkyDrawer.getFlagDrawBigStarHalo();\ncore.debug('Big star halo enabled: ' + enabled);\n\n// Disable for cleaner appearance\nStelSkyDrawer.setFlagDrawBigStarHalo(false);"
     },
     {
-        "name": "getFlagStarSpiky",
+        "name": "getFlagDrawBigStarHalo",
         "category": "Sky Drawer - Star Appearance",
-        "signature": "bool getFlagStarSpiky()",
-        "description": "Returns whether stars are drawn with diffraction spikes (rays).",
+        "signature": "getFlagDrawBigStarHalo()",
+        "description": "Returns whether a large halo is drawn around very bright stars.",
         "parameters": [],
         "returnType": "bool",
-        "returnDescription": "`true` if stars have spikes.",
+        "returnDescription": "true if big star halo is enabled, false otherwise.",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.10.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "notes": "Default: true."
         },
-        "example": "if (StelSkyDrawer.getFlagStarSpiky()) {\n    core.debug(\"Stars have diffraction spikes\");\n}"
+        "example": "if (StelSkyDrawer.getFlagDrawBigStarHalo()) {\n    core.debug('Big star halo enabled');\n} else {\n    core.debug('Big star halo disabled');\n}"
     },
     {
         "name": "setFlagStarSpiky",
         "category": "Sky Drawer - Star Appearance",
-        "signature": "setFlagStarSpiky(bool spiky)",
-        "description": "Enables or disables diffraction spikes (rays) on bright stars.",
+        "signature": "setFlagStarSpiky(bool b)",
+        "description": "Enables or disables diffraction spikes (rays) on bright stars.\n\nDefault: false.",
         "parameters": [
-            {
-                "name": "spiky",
-                "type": "bool",
-                "description": "`true` to enable star spikes.",
-                "required": true
-            }
+            {"name": "b", "type": "bool", "description": "true to enable star spikes", "required": true}
         ],
         "returnType": "void",
-        "returnDescription": "None.",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.10.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "notes": "Default: false. Saved to settings."
         },
-        "example": "// Add diffraction spikes to stars\nStelSkyDrawer.setFlagStarSpiky(true);\n\n// Round stars\nStelSkyDrawer.setFlagStarSpiky(false);"
+        "example": "// Add diffraction spikes to stars\nStelSkyDrawer.setFlagStarSpiky(true);\n\n// Read back\nvar spiky = StelSkyDrawer.getFlagStarSpiky();\ncore.debug('Star spikes: ' + spiky);\n\n// Round stars\nStelSkyDrawer.setFlagStarSpiky(false);"
     },
     {
-        "name": "getLimitMagnitude",
-        "category": "Sky Drawer - Magnitude Limits",
-        "signature": "float getLimitMagnitude()",
-        "description": "⚠️ **WARNING:** This is a `public` method, not a `slot`. It may not work reliably in scripts.\n\nReturns the current limiting magnitude for point sources (stars). Stars fainter than this are not drawn.",
+        "name": "getFlagStarSpiky",
+        "category": "Sky Drawer - Star Appearance",
+        "signature": "getFlagStarSpiky()",
+        "description": "Returns whether stars are drawn with diffraction spikes (rays).",
         "parameters": [],
-        "returnType": "float",
-        "returnDescription": "Limit magnitude (V mag).",
-        "type": "method",
+        "returnType": "bool",
+        "returnDescription": "true if stars have spikes, false otherwise.",
+        "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.10.0",
-            "notes": "This is a `public` method. Its reliability in scripts is not guaranteed."
+            "notes": "Default: false."
         },
-        "example": "// May not work reliably:\n// var limit = StelSkyDrawer.getLimitMagnitude();"
+        "example": "if (StelSkyDrawer.getFlagStarSpiky()) {\n    core.debug('Stars have diffraction spikes');\n} else {\n    core.debug('Stars are round');\n}"
+    },
+    {
+        "name": "getLimitMagnitude",
+        "category": "Sky Drawer - Magnitude Limits",
+        "signature": "getLimitMagnitude()",
+        "description": "Returns the current limiting magnitude for point sources (stars). Stars fainter than this are not drawn. The limit depends on the zoom level, eye adaptation, and point source rendering parameters.",
+        "parameters": [],
+        "returnType": "float",
+        "returnDescription": "Limit magnitude (V mag).",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.10.0",
+            "notes": "Depends on zoom level, eye adaptation, and point source rendering parameters."
+        },
+        "example": "var limit = StelSkyDrawer.getLimitMagnitude();\ncore.debug('Limit magnitude: ' + limit);"
+    },
+    {
+        "name": "setFlagStarMagnitudeLimit",
+        "category": "Sky Drawer - Magnitude Limits",
+        "signature": "setFlagStarMagnitudeLimit(bool b)",
+        "description": "Enables or disables the user-defined star magnitude limit. When enabled, stars fainter than `customStarMagnitudeLimit` are not drawn.\n\nDefault: false.",
+        "parameters": [
+            {"name": "b", "type": "bool", "description": "true to enable star magnitude limit", "required": true}
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.10.0",
+            "notes": "Default: false. Saved to settings."
+        },
+        "example": "// Show only stars brighter than magnitude 4\nStelSkyDrawer.setFlagStarMagnitudeLimit(true);\nStelSkyDrawer.setCustomStarMagnitudeLimit(4.0);\n\n// Read back\nvar enabled = StelSkyDrawer.getFlagStarMagnitudeLimit();\ncore.debug('Star magnitude limit: ' + enabled);\n\n// Show all stars based on sky conditions\nStelSkyDrawer.setFlagStarMagnitudeLimit(false);"
     },
     {
         "name": "getFlagStarMagnitudeLimit",
         "category": "Sky Drawer - Magnitude Limits",
-        "signature": "bool getFlagStarMagnitudeLimit()",
-        "description": "Returns whether the user-defined star magnitude limit is active. Use `core.getStelProperty('StelSkyDrawer.flagStarMagnitudeLimit')` as an alternative.",
+        "signature": "getFlagStarMagnitudeLimit()",
+        "description": "Returns whether the user-defined star magnitude limit is active.",
         "parameters": [],
         "returnType": "bool",
-        "returnDescription": "`true` if star magnitude limit is active.",
+        "returnDescription": "true if star magnitude limit is active, false otherwise.",
         "type": "slot",
         "alternative": "core.getStelProperty('StelSkyDrawer.flagStarMagnitudeLimit')",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.10.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "notes": "Default: false."
         },
-        "example": "// Read using property (recommended)\nvar isActive = core.getStelProperty('StelSkyDrawer.flagStarMagnitudeLimit');\n\n// Direct call (also works)\nif (StelSkyDrawer.getFlagStarMagnitudeLimit()) {\n    core.debug(\"Star magnitude limit is active\");\n}"
+        "example": "if (StelSkyDrawer.getFlagStarMagnitudeLimit()) {\n    core.debug('Star magnitude limit is active');\n} else {\n    core.debug('Star magnitude limit is inactive');\n}"
     },
     {
-        "name": "setFlagStarMagnitudeLimit",
+        "name": "setFlagNebulaMagnitudeLimit",
         "category": "Sky Drawer - Magnitude Limits",
-        "signature": "setFlagStarMagnitudeLimit(bool enabled)",
-        "description": "Enables or disables the user-defined star magnitude limit. When enabled, stars fainter than `customStarMagLimit` are not drawn.",
+        "signature": "setFlagNebulaMagnitudeLimit(bool b)",
+        "description": "Enables or disables the user-defined deep-sky object magnitude limit. When enabled, DSOs fainter than `customNebulaMagnitudeLimit` are not drawn.\n\nDefault: false.",
         "parameters": [
-            {
-                "name": "enabled",
-                "type": "bool",
-                "description": "`true` to enable star magnitude limit.",
-                "required": true
-            }
+            {"name": "b", "type": "bool", "description": "true to enable nebula magnitude limit", "required": true}
         ],
         "returnType": "void",
-        "returnDescription": "None.",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.10.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "notes": "Default: false. Saved to settings."
         },
-        "example": "// Show only stars brighter than magnitude 4\nStelSkyDrawer.setFlagStarMagnitudeLimit(true);\nStelSkyDrawer.setCustomStarMagnitudeLimit(4.0);\n\n// Show all stars based on sky conditions\nStelSkyDrawer.setFlagStarMagnitudeLimit(false);"
+        "example": "// Show only bright DSOs\nStelSkyDrawer.setFlagNebulaMagnitudeLimit(true);\nStelSkyDrawer.setCustomNebulaMagnitudeLimit(6.0);\n\n// Read back\nvar enabled = StelSkyDrawer.getFlagNebulaMagnitudeLimit();\ncore.debug('Nebula magnitude limit: ' + enabled);\n\n// Show all DSOs\nStelSkyDrawer.setFlagNebulaMagnitudeLimit(false);"
     },
     {
         "name": "getFlagNebulaMagnitudeLimit",
         "category": "Sky Drawer - Magnitude Limits",
-        "signature": "bool getFlagNebulaMagnitudeLimit()",
-        "description": "Returns whether the user-defined deep-sky object magnitude limit is active. Use `core.getStelProperty('StelSkyDrawer.flagNebulaMagnitudeLimit')` as an alternative.",
+        "signature": "getFlagNebulaMagnitudeLimit()",
+        "description": "Returns whether the user-defined deep-sky object magnitude limit is active.",
         "parameters": [],
         "returnType": "bool",
-        "returnDescription": "`true` if nebula magnitude limit is active.",
+        "returnDescription": "true if nebula magnitude limit is active, false otherwise.",
         "type": "slot",
         "alternative": "core.getStelProperty('StelSkyDrawer.flagNebulaMagnitudeLimit')",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.10.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "notes": "Default: false."
         },
-        "example": "if (StelSkyDrawer.getFlagNebulaMagnitudeLimit()) {\n    core.debug(\"Nebula magnitude limit is active\");\n}"
+        "example": "if (StelSkyDrawer.getFlagNebulaMagnitudeLimit()) {\n    core.debug('Nebula magnitude limit is active');\n} else {\n    core.debug('Nebula magnitude limit is inactive');\n}"
     },
     {
-        "name": "setFlagNebulaMagnitudeLimit",
+        "name": "setFlagPlanetMagnitudeLimit",
         "category": "Sky Drawer - Magnitude Limits",
-        "signature": "setFlagNebulaMagnitudeLimit(bool enabled)",
-        "description": "Enables or disables the user-defined deep-sky object magnitude limit.",
+        "signature": "setFlagPlanetMagnitudeLimit(bool b)",
+        "description": "Enables or disables the user-defined solar system object magnitude limit. When enabled, planets, moons, asteroids, and comets fainter than `customPlanetMagnitudeLimit` are not drawn.\n\nDefault: false.",
         "parameters": [
-            {
-                "name": "enabled",
-                "type": "bool",
-                "description": "`true` to enable nebula magnitude limit.",
-                "required": true
-            }
+            {"name": "b", "type": "bool", "description": "true to enable planet magnitude limit", "required": true}
         ],
         "returnType": "void",
-        "returnDescription": "None.",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.10.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "notes": "Default: false. Saved to settings."
         },
-        "example": "// Show only bright DSOs\nStelSkyDrawer.setFlagNebulaMagnitudeLimit(true);\nStelSkyDrawer.setCustomNebulaMagnitudeLimit(6.0);\n\n// Show all DSOs\nStelSkyDrawer.setFlagNebulaMagnitudeLimit(false);"
+        "example": "// Show only bright planets\nStelSkyDrawer.setFlagPlanetMagnitudeLimit(true);\nStelSkyDrawer.setCustomPlanetMagnitudeLimit(5.0);\n\n// Read back\nvar enabled = StelSkyDrawer.getFlagPlanetMagnitudeLimit();\ncore.debug('Planet magnitude limit: ' + enabled);\n\n// Show all planets\nStelSkyDrawer.setFlagPlanetMagnitudeLimit(false);"
     },
     {
         "name": "getFlagPlanetMagnitudeLimit",
         "category": "Sky Drawer - Magnitude Limits",
-        "signature": "bool getFlagPlanetMagnitudeLimit()",
-        "description": "Returns whether the user-defined solar system object magnitude limit is active. Use `core.getStelProperty('StelSkyDrawer.flagPlanetMagnitudeLimit')` as an alternative.",
+        "signature": "getFlagPlanetMagnitudeLimit()",
+        "description": "Returns whether the user-defined solar system object magnitude limit is active.",
         "parameters": [],
         "returnType": "bool",
-        "returnDescription": "`true` if planet magnitude limit is active.",
+        "returnDescription": "true if planet magnitude limit is active, false otherwise.",
         "type": "slot",
         "alternative": "core.getStelProperty('StelSkyDrawer.flagPlanetMagnitudeLimit')",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.10.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "notes": "Default: false."
         },
-        "example": "if (StelSkyDrawer.getFlagPlanetMagnitudeLimit()) {\n    core.debug(\"Planet magnitude limit is active\");\n}"
-    },
-    {
-        "name": "setFlagPlanetMagnitudeLimit",
-        "category": "Sky Drawer - Magnitude Limits",
-        "signature": "setFlagPlanetMagnitudeLimit(bool enabled)",
-        "description": "Enables or disables the user-defined solar system object magnitude limit.",
-        "parameters": [
-            {
-                "name": "enabled",
-                "type": "bool",
-                "description": "`true` to enable planet magnitude limit.",
-                "required": true
-            }
-        ],
-        "returnType": "void",
-        "returnDescription": "None.",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.10.0",
-            "notes": "This is a `public slot` and is safe to use."
-        },
-        "example": "// Show only bright planets\nStelSkyDrawer.setFlagPlanetMagnitudeLimit(true);\nStelSkyDrawer.setCustomPlanetMagnitudeLimit(5.0);\n\n// Show all planets\nStelSkyDrawer.setFlagPlanetMagnitudeLimit(false);"
+        "example": "if (StelSkyDrawer.getFlagPlanetMagnitudeLimit()) {\n    core.debug('Planet magnitude limit is active');\n} else {\n    core.debug('Planet magnitude limit is inactive');\n}"
     },
     {
         "name": "getCustomStarMagnitudeLimit",
         "category": "Sky Drawer - Magnitude Limits",
-        "signature": "double getCustomStarMagnitudeLimit()",
-        "description": "Returns the user-defined star magnitude limit value. Use `core.getStelProperty('StelSkyDrawer.customStarMagLimit')` as an alternative.",
+        "signature": "getCustomStarMagnitudeLimit()",
+        "description": "Returns the user-defined star magnitude limit value.",
         "parameters": [],
         "returnType": "double",
-        "returnDescription": "Star magnitude limit.",
+        "returnDescription": "Star magnitude limit (default: 6.5).",
         "type": "slot",
         "alternative": "core.getStelProperty('StelSkyDrawer.customStarMagLimit')",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.10.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "notes": "Default: 6.5."
         },
-        "example": "var starLimit = StelSkyDrawer.getCustomStarMagnitudeLimit();\ncore.debug(\"Star limit: \" + starLimit);"
+        "example": "var starLimit = StelSkyDrawer.getCustomStarMagnitudeLimit();\ncore.debug('Star limit: ' + starLimit);"
     },
     {
         "name": "setCustomStarMagnitudeLimit",
         "category": "Sky Drawer - Magnitude Limits",
         "signature": "setCustomStarMagnitudeLimit(double limit)",
-        "description": "Sets the user-defined star magnitude limit. Stars fainter than this value will not be shown when `flagStarMagnitudeLimit` is enabled.",
+        "description": "Sets the user-defined star magnitude limit. Stars fainter than this value will not be shown when `flagStarMagnitudeLimit` is enabled.\n\nDefault: 6.5.",
         "parameters": [
-            {
-                "name": "limit",
-                "type": "double",
-                "description": "Magnitude limit (e.g., 6.0 for naked-eye limit).",
-                "required": true
-            }
+            {"name": "limit", "type": "double", "description": "Magnitude limit (e.g., 6.0 for naked-eye limit)", "required": true}
         ],
         "returnType": "void",
-        "returnDescription": "None.",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.10.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "notes": "Default: 6.5. Saved to settings."
         },
-        "example": "// Show only stars visible to the naked eye\nStelSkyDrawer.setCustomStarMagnitudeLimit(6.0);\nStelSkyDrawer.setFlagStarMagnitudeLimit(true);\n\n// Show telescopic stars\nStelSkyDrawer.setCustomStarMagnitudeLimit(12.0);"
+        "example": "// Show only stars visible to the naked eye\nStelSkyDrawer.setCustomStarMagnitudeLimit(6.0);\nStelSkyDrawer.setFlagStarMagnitudeLimit(true);\n\n// Read back\nvar limit = StelSkyDrawer.getCustomStarMagnitudeLimit();\ncore.debug('Star limit: ' + limit);\n\n// Show telescopic stars\nStelSkyDrawer.setCustomStarMagnitudeLimit(12.0);"
     },
     {
         "name": "getCustomNebulaMagnitudeLimit",
         "category": "Sky Drawer - Magnitude Limits",
-        "signature": "double getCustomNebulaMagnitudeLimit()",
-        "description": "Returns the user-defined deep-sky object magnitude limit value. Use `core.getStelProperty('StelSkyDrawer.customNebulaMagLimit')` as an alternative.",
+        "signature": "getCustomNebulaMagnitudeLimit()",
+        "description": "Returns the user-defined deep-sky object magnitude limit value.",
         "parameters": [],
         "returnType": "double",
-        "returnDescription": "Nebula magnitude limit.",
+        "returnDescription": "Nebula magnitude limit (default: 8.5).",
         "type": "slot",
         "alternative": "core.getStelProperty('StelSkyDrawer.customNebulaMagLimit')",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.10.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "notes": "Default: 8.5."
         },
-        "example": "var nebulaLimit = StelSkyDrawer.getCustomNebulaMagnitudeLimit();\ncore.debug(\"Nebula limit: \" + nebulaLimit);"
+        "example": "var nebulaLimit = StelSkyDrawer.getCustomNebulaMagnitudeLimit();\ncore.debug('Nebula limit: ' + nebulaLimit);"
     },
     {
         "name": "setCustomNebulaMagnitudeLimit",
         "category": "Sky Drawer - Magnitude Limits",
         "signature": "setCustomNebulaMagnitudeLimit(double limit)",
-        "description": "Sets the user-defined deep-sky object magnitude limit.",
+        "description": "Sets the user-defined deep-sky object magnitude limit.\n\nDefault: 8.5.",
         "parameters": [
-            {
-                "name": "limit",
-                "type": "double",
-                "description": "Magnitude limit.",
-                "required": true
-            }
+            {"name": "limit", "type": "double", "description": "Magnitude limit", "required": true}
         ],
         "returnType": "void",
-        "returnDescription": "None.",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.10.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "notes": "Default: 8.5. Saved to settings."
         },
-        "example": "StelSkyDrawer.setCustomNebulaMagnitudeLimit(8.5);"
+        "example": "StelSkyDrawer.setCustomNebulaMagnitudeLimit(8.5);\n\n// Read back\nvar limit = StelSkyDrawer.getCustomNebulaMagnitudeLimit();\ncore.debug('Nebula limit: ' + limit);"
     },
     {
         "name": "getCustomPlanetMagnitudeLimit",
         "category": "Sky Drawer - Magnitude Limits",
-        "signature": "double getCustomPlanetMagnitudeLimit()",
-        "description": "Returns the user-defined solar system object magnitude limit value. Use `core.getStelProperty('StelSkyDrawer.customPlanetMagLimit')` as an alternative.",
+        "signature": "getCustomPlanetMagnitudeLimit()",
+        "description": "Returns the user-defined solar system object magnitude limit value.",
         "parameters": [],
         "returnType": "double",
-        "returnDescription": "Planet magnitude limit.",
+        "returnDescription": "Planet magnitude limit (default: 6.5).",
         "type": "slot",
         "alternative": "core.getStelProperty('StelSkyDrawer.customPlanetMagLimit')",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.10.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "notes": "Default: 6.5."
         },
-        "example": "var planetLimit = StelSkyDrawer.getCustomPlanetMagnitudeLimit();\ncore.debug(\"Planet limit: \" + planetLimit);"
+        "example": "var planetLimit = StelSkyDrawer.getCustomPlanetMagnitudeLimit();\ncore.debug('Planet limit: ' + planetLimit);"
     },
     {
         "name": "setCustomPlanetMagnitudeLimit",
         "category": "Sky Drawer - Magnitude Limits",
         "signature": "setCustomPlanetMagnitudeLimit(double limit)",
-        "description": "Sets the user-defined solar system object magnitude limit.",
+        "description": "Sets the user-defined solar system object magnitude limit.\n\nDefault: 6.5.",
         "parameters": [
-            {
-                "name": "limit",
-                "type": "double",
-                "description": "Magnitude limit.",
-                "required": true
-            }
+            {"name": "limit", "type": "double", "description": "Magnitude limit", "required": true}
         ],
         "returnType": "void",
-        "returnDescription": "None.",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.10.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "notes": "Default: 6.5. Saved to settings."
         },
-        "example": "StelSkyDrawer.setCustomPlanetMagnitudeLimit(6.5);"
+        "example": "StelSkyDrawer.setCustomPlanetMagnitudeLimit(6.5);\n\n// Read back\nvar limit = StelSkyDrawer.getCustomPlanetMagnitudeLimit();\ncore.debug('Planet limit: ' + limit);"
     },
     {
         "name": "getLimitLuminance",
         "category": "Sky Drawer - Luminance",
-        "signature": "float getLimitLuminance()",
-        "description": "⚠️ **WARNING:** This is a `public` method, not a `slot`. It may not work reliably in scripts.\n\nReturns the luminance threshold for the faintest visible object.",
+        "signature": "getLimitLuminance()",
+        "description": "Returns the luminance threshold for the faintest visible object. It depends on the zoom level, eye adaptation, and point source rendering parameters.",
         "parameters": [],
         "returnType": "float",
         "returnDescription": "Limit luminance in cd/m².",
-        "type": "method",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.10.0",
-            "notes": "This is a `public` method. Its reliability in scripts is not guaranteed."
-        },
-        "example": "// May not work reliably:\n// var limLum = StelSkyDrawer.getLimitLuminance();"
-    },
-    {
-        "name": "getFlagLuminanceAdaptation",
-        "category": "Sky Drawer - Adaptation",
-        "signature": "bool getFlagLuminanceAdaptation()",
-        "description": "Returns whether luminance adaptation (eye adaptation to brightness) is enabled.",
-        "parameters": [],
-        "returnType": "bool",
-        "returnDescription": "`true` if luminance adaptation is enabled.",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.10.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "notes": "Depends on zoom level, eye adaptation, and point source rendering parameters."
         },
-        "example": "if (StelSkyDrawer.getFlagLuminanceAdaptation()) {\n    core.debug(\"Eye adaptation is active\");\n}"
+        "example": "var limLum = StelSkyDrawer.getLimitLuminance();\ncore.debug('Limit luminance: ' + limLum + ' cd/m²');"
     },
     {
         "name": "setFlagLuminanceAdaptation",
         "category": "Sky Drawer - Adaptation",
-        "signature": "setFlagLuminanceAdaptation(bool enabled)",
-        "description": "Enables or disables luminance adaptation (simulating human eye adaptation to different brightness levels).",
+        "signature": "setFlagLuminanceAdaptation(bool b)",
+        "description": "Enables or disables luminance adaptation (simulating human eye adaptation to different brightness levels).\n\nDefault: true.",
         "parameters": [
-            {
-                "name": "enabled",
-                "type": "bool",
-                "description": "`true` to enable eye adaptation.",
-                "required": true
-            }
+            {"name": "b", "type": "bool", "description": "true to enable eye adaptation, false to disable", "required": true}
         ],
         "returnType": "void",
-        "returnDescription": "None.",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.10.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "notes": "Default: true. Saved to settings."
         },
-        "example": "// Enable realistic eye adaptation\nStelSkyDrawer.setFlagLuminanceAdaptation(true);\n\n// Disable for consistent brightness\nStelSkyDrawer.setFlagLuminanceAdaptation(false);"
+        "example": "// Enable realistic eye adaptation\nStelSkyDrawer.setFlagLuminanceAdaptation(true);\n\n// Read back\nvar enabled = StelSkyDrawer.getFlagLuminanceAdaptation();\ncore.debug('Eye adaptation: ' + enabled);\n\n// Disable for consistent brightness\nStelSkyDrawer.setFlagLuminanceAdaptation(false);"
     },
     {
-        "name": "getDaylightLabelThreshold",
-        "category": "Sky Drawer - Labels",
-        "signature": "double getDaylightLabelThreshold()",
-        "description": "Returns the sky brightness threshold for switching text labels to a dark color.",
+        "name": "getFlagLuminanceAdaptation",
+        "category": "Sky Drawer - Adaptation",
+        "signature": "getFlagLuminanceAdaptation()",
+        "description": "Returns whether luminance adaptation (eye adaptation to brightness) is enabled.",
         "parameters": [],
-        "returnType": "double",
-        "returnDescription": "Brightness threshold in cd/m².",
+        "returnType": "bool",
+        "returnDescription": "true if luminance adaptation is enabled, false otherwise.",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.10.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "notes": "Default: true."
         },
-        "example": "var threshold = StelSkyDrawer.getDaylightLabelThreshold();\ncore.debug(\"Label threshold: \" + threshold);"
+        "example": "if (StelSkyDrawer.getFlagLuminanceAdaptation()) {\n    core.debug('Eye adaptation is active');\n} else {\n    core.debug('Eye adaptation is disabled');\n}"
     },
     {
         "name": "setDaylightLabelThreshold",
         "category": "Sky Drawer - Labels",
-        "signature": "setDaylightLabelThreshold(double threshold)",
-        "description": "Sets the sky brightness threshold for switching text labels to a dark color. When the sky is brighter than this, labels become black for better visibility.",
+        "signature": "setDaylightLabelThreshold(double t)",
+        "description": "Sets the sky brightness threshold for switching text labels to a dark color. When the sky is brighter than this, labels become black for better visibility.\n\nDefault: 250.0.",
         "parameters": [
-            {
-                "name": "threshold",
-                "type": "double",
-                "description": "Brightness threshold in cd/m² (default: 250.0).",
-                "required": true
-            }
+            {"name": "t", "type": "double", "description": "Brightness threshold in cd/m² (default: 250.0)", "required": true}
         ],
         "returnType": "void",
-        "returnDescription": "None.",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.10.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "notes": "Default: 250.0. Saved to settings."
         },
-        "example": "// Lower threshold for earlier black labels\nStelSkyDrawer.setDaylightLabelThreshold(200.0);\n\n// Higher threshold\nStelSkyDrawer.setDaylightLabelThreshold(300.0);"
+        "example": "// Lower threshold for earlier black labels\nStelSkyDrawer.setDaylightLabelThreshold(200.0);\n\n// Read back\nvar threshold = StelSkyDrawer.getDaylightLabelThreshold();\ncore.debug('Label threshold: ' + threshold);\n\n// Higher threshold\nStelSkyDrawer.setDaylightLabelThreshold(300.0);"
+    },
+    {
+        "name": "getDaylightLabelThreshold",
+        "category": "Sky Drawer - Labels",
+        "signature": "getDaylightLabelThreshold()",
+        "description": "Returns the sky brightness threshold for switching text labels to a dark color.",
+        "parameters": [],
+        "returnType": "double",
+        "returnDescription": "Brightness threshold in cd/m² (default: 250.0).",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.10.0",
+            "notes": "Default: 250.0."
+        },
+        "example": "var threshold = StelSkyDrawer.getDaylightLabelThreshold();\ncore.debug('Label threshold: ' + threshold + ' cd/m²');"
     },
     {
         "name": "getWorldAdaptationLuminance",
         "category": "Sky Drawer - Adaptation",
-        "signature": "double getWorldAdaptationLuminance()",
-        "description": "⚠️ **WARNING:** This is a `public` method, not a `slot`. It may not work reliably in scripts.\n\nReturns the current world adaptation luminance value, representing how bright the scene appears to the simulated eye.",
+        "signature": "getWorldAdaptationLuminance()",
+        "description": "Returns the current world adaptation luminance value, representing how bright the scene appears to the simulated eye. Based on objects in view (sky, sun, moon, etc.).",
         "parameters": [],
         "returnType": "double",
         "returnDescription": "World adaptation luminance in cd/m².",
-        "type": "method",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.10.0",
-            "notes": "This is a `public` method. Its reliability in scripts is not guaranteed."
-        },
-        "example": "// May not work reliably:\n// var adaptLum = StelSkyDrawer.getWorldAdaptationLuminance();"
-    },
-    {
-        "name": "getExtinctionCoefficient",
-        "category": "Sky Drawer - Atmospheric Extinction",
-        "signature": "double getExtinctionCoefficient()",
-        "description": "Returns the atmospheric extinction coefficient (mag/airmass). Higher values cause stars to dim faster near the horizon.",
-        "parameters": [],
-        "returnType": "double",
-        "returnDescription": "Extinction coefficient (mag/airmass).",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.10.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "notes": "Based on objects in view (sky, sun, moon, etc.)."
         },
-        "example": "var extCoeff = StelSkyDrawer.getExtinctionCoefficient();\ncore.debug(\"Extinction coefficient: \" + extCoeff);"
+        "example": "var adaptLum = StelSkyDrawer.getWorldAdaptationLuminance();\ncore.debug('World adaptation luminance: ' + adaptLum + ' cd/m²');"
+    },
+    {
+        "name": "setFlagHasAtmosphere",
+        "category": "Sky Drawer - Atmosphere",
+        "signature": "setFlagHasAtmosphere(bool b)",
+        "description": "Informing the drawer whether the atmosphere is displayed. This is used to avoid twinkling/simulate extinction/refraction.",
+        "parameters": [
+            {"name": "b", "type": "bool", "description": "true if atmosphere is displayed, false otherwise", "required": true}
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.10.0",
+            "notes": "Default: true. Not saved to settings — set by LandscapeMgr."
+        },
+        "example": "// Inform the drawer that atmosphere is enabled\nStelSkyDrawer.setFlagHasAtmosphere(true);\n\n// Read back\nvar hasAtm = StelSkyDrawer.getFlagHasAtmosphere();\ncore.debug('Has atmosphere: ' + hasAtm);\n\n// Inform that atmosphere is disabled\nStelSkyDrawer.setFlagHasAtmosphere(false);"
+    },
+    {
+        "name": "getFlagHasAtmosphere",
+        "category": "Sky Drawer - Atmosphere",
+        "signature": "getFlagHasAtmosphere()",
+        "description": "Returns whether the atmosphere is currently displayed. This is used to decide whether to apply refraction/extinction before rendering point sources.",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if atmosphere is displayed, false otherwise.",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.10.0",
+            "notes": "Default: true."
+        },
+        "example": "if (StelSkyDrawer.getFlagHasAtmosphere()) {\n    core.debug('Atmosphere is enabled');\n} else {\n    core.debug('Atmosphere is disabled');\n}"
     },
     {
         "name": "setExtinctionCoefficient",
         "category": "Sky Drawer - Atmospheric Extinction",
-        "signature": "setExtinctionCoefficient(double coeff)",
-        "description": "Sets the atmospheric extinction coefficient. Higher values simulate more atmospheric haze, dimming stars near the horizon.",
+        "signature": "setExtinctionCoefficient(double extCoeff)",
+        "description": "Sets the atmospheric extinction coefficient. Higher values simulate more atmospheric haze, dimming stars near the horizon.\n\nDefault: 0.13 mag/airmass.",
         "parameters": [
-            {
-                "name": "coeff",
-                "type": "double",
-                "description": "Extinction coefficient (typical: 0.1 to 0.3, default: 0.13).",
-                "required": true
-            }
+            {"name": "extCoeff", "type": "double", "description": "Extinction coefficient in mag/airmass (typical: 0.1 to 0.3, default: 0.13)", "required": true}
         ],
         "returnType": "void",
-        "returnDescription": "None.",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.10.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "notes": "Default: 0.13. Saved to settings."
         },
-        "example": "// Clear, dry air\nStelSkyDrawer.setExtinctionCoefficient(0.10);\n\n// Humid, hazy conditions\nStelSkyDrawer.setExtinctionCoefficient(0.25);"
+        "example": "// Clear, dry air\nStelSkyDrawer.setExtinctionCoefficient(0.10);\n\n// Read back\nvar extCoeff = StelSkyDrawer.getExtinctionCoefficient();\ncore.debug('Extinction coefficient: ' + extCoeff);\n\n// Humid, hazy conditions\nStelSkyDrawer.setExtinctionCoefficient(0.25);"
     },
     {
-        "name": "getAtmosphereTemperature",
-        "category": "Sky Drawer - Atmospheric Refraction",
-        "signature": "double getAtmosphereTemperature()",
-        "description": "Returns the atmospheric temperature used for refraction calculations (°Celsius).",
+        "name": "getExtinctionCoefficient",
+        "category": "Sky Drawer - Atmospheric Extinction",
+        "signature": "getExtinctionCoefficient()",
+        "description": "Returns the atmospheric extinction coefficient (mag/airmass). Higher values cause stars to dim faster near the horizon.",
         "parameters": [],
         "returnType": "double",
-        "returnDescription": "Temperature in degrees Celsius.",
+        "returnDescription": "Extinction coefficient in mag/airmass (default: 0.13).",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.10.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "notes": "Default: 0.13."
         },
-        "example": "var temp = StelSkyDrawer.getAtmosphereTemperature();\ncore.debug(\"Atmospheric temperature: \" + temp + \"°C\");"
+        "example": "var extCoeff = StelSkyDrawer.getExtinctionCoefficient();\ncore.debug('Extinction coefficient: ' + extCoeff + ' mag/airmass');"
     },
     {
         "name": "setAtmosphereTemperature",
         "category": "Sky Drawer - Atmospheric Refraction",
         "signature": "setAtmosphereTemperature(double celsius)",
-        "description": "Sets the atmospheric temperature used for refraction calculations. Affects how much stars appear displaced near the horizon.",
+        "description": "Sets the atmospheric temperature used for refraction calculations. Affects how much stars appear displaced near the horizon.\n\nDefault: 15.0°C.",
         "parameters": [
-            {
-                "name": "celsius",
-                "type": "double",
-                "description": "Temperature in degrees Celsius (typical: -20 to 40).",
-                "required": true
-            }
+            {"name": "celsius", "type": "double", "description": "Temperature in degrees Celsius (typical: -20 to 40, default: 15.0)", "required": true}
         ],
         "returnType": "void",
-        "returnDescription": "None.",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.10.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "notes": "Default: 15.0°C. Saved to settings."
         },
-        "example": "// Cold winter night\nStelSkyDrawer.setAtmosphereTemperature(-10.0);\n\n// Warm summer night\nStelSkyDrawer.setAtmosphereTemperature(25.0);"
+        "example": "// Cold winter night\nStelSkyDrawer.setAtmosphereTemperature(-10.0);\n\n// Read back\nvar temp = StelSkyDrawer.getAtmosphereTemperature();\ncore.debug('Atmospheric temperature: ' + temp + '°C');\n\n// Warm summer night\nStelSkyDrawer.setAtmosphereTemperature(25.0);"
     },
     {
-        "name": "getAtmospherePressure",
+        "name": "getAtmosphereTemperature",
         "category": "Sky Drawer - Atmospheric Refraction",
-        "signature": "double getAtmospherePressure()",
-        "description": "Returns the atmospheric pressure used for refraction calculations (millibars).",
+        "signature": "getAtmosphereTemperature()",
+        "description": "Returns the atmospheric temperature used for refraction calculations (°Celsius).",
         "parameters": [],
         "returnType": "double",
-        "returnDescription": "Pressure in millibars (hPa).",
+        "returnDescription": "Temperature in degrees Celsius (default: 15.0).",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.10.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "notes": "Default: 15.0°C."
         },
-        "example": "var pressure = StelSkyDrawer.getAtmospherePressure();\ncore.debug(\"Atmospheric pressure: \" + pressure + \" mbar\");"
+        "example": "var temp = StelSkyDrawer.getAtmosphereTemperature();\ncore.debug('Atmospheric temperature: ' + temp + '°C');"
     },
     {
         "name": "setAtmospherePressure",
         "category": "Sky Drawer - Atmospheric Refraction",
         "signature": "setAtmospherePressure(double mbar)",
-        "description": "Sets the atmospheric pressure used for refraction calculations. Higher pressure causes more refraction near the horizon.",
+        "description": "Sets the atmospheric pressure used for refraction calculations. Higher pressure causes more refraction near the horizon.\n\nDefault: 1013.0 mbar.",
         "parameters": [
-            {
-                "name": "mbar",
-                "type": "double",
-                "description": "Pressure in millibars (typical: 980 to 1040, standard: 1013.25).",
-                "required": true
-            }
+            {"name": "mbar", "type": "double", "description": "Pressure in millibars (typical: 980 to 1040, standard: 1013.25)", "required": true}
         ],
         "returnType": "void",
-        "returnDescription": "None.",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.10.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "notes": "Default: 1013.0 mbar. Saved to settings."
         },
-        "example": "// High pressure system\nStelSkyDrawer.setAtmospherePressure(1030.0);\n\n// Low pressure\nStelSkyDrawer.setAtmospherePressure(990.0);"
+        "example": "// High pressure system\nStelSkyDrawer.setAtmospherePressure(1030.0);\n\n// Read back\nvar pressure = StelSkyDrawer.getAtmospherePressure();\ncore.debug('Atmospheric pressure: ' + pressure + ' mbar');\n\n// Low pressure\nStelSkyDrawer.setAtmospherePressure(990.0);"
     },
     {
-        "name": "getFlagDrawSunAfterAtmosphere",
-        "category": "Sky Drawer - Sun Rendering",
-        "signature": "bool getFlagDrawSunAfterAtmosphere()",
-        "description": "Returns whether the Sun is drawn after the atmosphere layer. Affects how the Sun appears through atmospheric scattering.",
+        "name": "getAtmospherePressure",
+        "category": "Sky Drawer - Atmospheric Refraction",
+        "signature": "getAtmospherePressure()",
+        "description": "Returns the atmospheric pressure used for refraction calculations (millibars).",
         "parameters": [],
-        "returnType": "bool",
-        "returnDescription": "`true` if Sun drawn after atmosphere.",
+        "returnType": "double",
+        "returnDescription": "Pressure in millibars (default: 1013.0).",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.15.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "minVersion": "0.10.0",
+            "notes": "Default: 1013.0 mbar."
         },
-        "example": "if (StelSkyDrawer.getFlagDrawSunAfterAtmosphere()) {\n    core.debug(\"Sun drawn after atmosphere\");\n}"
+        "example": "var pressure = StelSkyDrawer.getAtmospherePressure();\ncore.debug('Atmospheric pressure: ' + pressure + ' mbar');"
+    },
+    {
+        "name": "getExtinction",
+        "category": "Sky Drawer - Atmospheric Extinction",
+        "signature": "getExtinction()",
+        "description": "Returns the current valid extinction computation object. This object contains the extinction coefficients for different altitudes and can be used for advanced atmospheric calculations.",
+        "parameters": [],
+        "returnType": "Extinction",
+        "returnDescription": "The Extinction object (not a Vec3f/Vec3d — may not be directly inspectable from scripts).",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.10.0",
+            "notes": "Returns an Extinction object (not Vec3f/Vec3d). May not be directly inspectable from scripts."
+        },
+        "example": "// Get the Extinction object\nvar ext = StelSkyDrawer.getExtinction();\ncore.debug('Extinction object retrieved');\n\n// Note: the Extinction object is not directly inspectable from scripts.\n// For most use cases, use getExtinctionCoefficient() instead."
+    },
+    {
+        "name": "getRefraction",
+        "category": "Sky Drawer - Atmospheric Refraction",
+        "signature": "getRefraction()",
+        "description": "Returns the current valid refraction computation object. This object contains the refraction calculations for different altitudes and can be used for advanced atmospheric calculations.",
+        "parameters": [],
+        "returnType": "Refraction",
+        "returnDescription": "The Refraction object (not a Vec3f/Vec3d — may not be directly inspectable from scripts).",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.10.0",
+            "notes": "Returns a Refraction object (not Vec3f/Vec3d). May not be directly inspectable from scripts."
+        },
+        "example": "// Get the Refraction object\nvar ref = StelSkyDrawer.getRefraction();\ncore.debug('Refraction object retrieved');\n\n// Note: the Refraction object is not directly inspectable from scripts.\n// For most use cases, use core.refraction() instead."
+    },
+    {
+        "name": "getBig3dModelHaloRadius",
+        "category": "Sky Drawer - 3D Model Halo",
+        "signature": "getBig3dModelHaloRadius()",
+        "description": "Returns the radius of the big halo texture used when a 3D model is very bright.\n\nDefault: 150.0.",
+        "parameters": [],
+        "returnType": "float",
+        "returnDescription": "Halo radius (default: 150.0).",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.10.0",
+            "notes": "Default: 150.0."
+        },
+        "example": "var radius = StelSkyDrawer.getBig3dModelHaloRadius();\ncore.debug('Big 3D model halo radius: ' + radius);"
+    },
+    {
+        "name": "setBig3dModelHaloRadius",
+        "category": "Sky Drawer - 3D Model Halo",
+        "signature": "setBig3dModelHaloRadius(float r)",
+        "description": "Sets the radius of the big halo texture used when a 3D model is very bright.\n\nDefault: 150.0.",
+        "parameters": [
+            {"name": "r", "type": "float", "description": "Halo radius (default: 150.0)", "required": true}
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.10.0",
+            "notes": "Default: 150.0. Not saved to settings."
+        },
+        "example": "// Set halo radius to 200\nStelSkyDrawer.setBig3dModelHaloRadius(200.0);\n\n// Read back\nvar radius = StelSkyDrawer.getBig3dModelHaloRadius();\ncore.debug('Big 3D model halo radius: ' + radius);\n\n// Reset to default\nStelSkyDrawer.setBig3dModelHaloRadius(150.0);"
     },
     {
         "name": "setFlagDrawSunAfterAtmosphere",
         "category": "Sky Drawer - Sun Rendering",
-        "signature": "setFlagDrawSunAfterAtmosphere(bool after)",
-        "description": "Sets whether the Sun is drawn after the atmosphere layer. Can affect the Sun's color and appearance at sunrise/sunset.",
+        "signature": "setFlagDrawSunAfterAtmosphere(bool val)",
+        "description": "Sets whether the Sun is drawn after the atmosphere layer. Can affect the Sun's color and appearance at sunrise/sunset.\n\nDefault: false.",
         "parameters": [
-            {
-                "name": "after",
-                "type": "bool",
-                "description": "`true` to draw Sun after atmosphere.",
-                "required": true
-            }
+            {"name": "val", "type": "bool", "description": "true to draw Sun after atmosphere, false otherwise", "required": true}
         ],
         "returnType": "void",
-        "returnDescription": "None.",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.15.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "notes": "Default: false. Saved to settings."
         },
-        "example": "StelSkyDrawer.setFlagDrawSunAfterAtmosphere(true);"
+        "example": "// Draw Sun after atmosphere\nStelSkyDrawer.setFlagDrawSunAfterAtmosphere(true);\n\n// Read back\nvar after = StelSkyDrawer.getFlagDrawSunAfterAtmosphere();\ncore.debug('Sun drawn after atmosphere: ' + after);\n\n// Draw Sun before atmosphere (default)\nStelSkyDrawer.setFlagDrawSunAfterAtmosphere(false);"
     },
     {
-        "name": "getFlagEarlySunHalo",
+        "name": "getFlagDrawSunAfterAtmosphere",
         "category": "Sky Drawer - Sun Rendering",
-        "signature": "bool getFlagEarlySunHalo()",
-        "description": "Returns whether the Sun's halo is drawn before the Sun's 3D sphere.",
+        "signature": "getFlagDrawSunAfterAtmosphere()",
+        "description": "Returns whether the Sun is drawn after the atmosphere layer. Affects how the Sun appears through atmospheric scattering.",
         "parameters": [],
         "returnType": "bool",
-        "returnDescription": "`true` for early Sun halo.",
+        "returnDescription": "true if Sun drawn after atmosphere, false otherwise.",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.15.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "notes": "Default: false."
         },
-        "example": "if (StelSkyDrawer.getFlagEarlySunHalo()) {\n    core.debug(\"Sun halo drawn early\");\n}"
+        "example": "if (StelSkyDrawer.getFlagDrawSunAfterAtmosphere()) {\n    core.debug('Sun drawn after atmosphere');\n} else {\n    core.debug('Sun drawn before atmosphere');\n}"
     },
     {
         "name": "setFlagEarlySunHalo",
         "category": "Sky Drawer - Sun Rendering",
-        "signature": "setFlagEarlySunHalo(bool early)",
-        "description": "Sets whether the Sun's halo is drawn before the Sun's 3D sphere.",
+        "signature": "setFlagEarlySunHalo(bool val)",
+        "description": "Sets whether the Sun's halo is drawn before the Sun's 3D sphere.\n\nDefault: false.",
         "parameters": [
-            {
-                "name": "early",
-                "type": "bool",
-                "description": "`true` for early halo rendering.",
-                "required": true
-            }
+            {"name": "val", "type": "bool", "description": "true for early halo rendering, false for late (default)", "required": true}
         ],
         "returnType": "void",
-        "returnDescription": "None.",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.15.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "notes": "Default: false. Saved to settings."
         },
-        "example": "StelSkyDrawer.setFlagEarlySunHalo(true);"
+        "example": "// Draw Sun halo early\nStelSkyDrawer.setFlagEarlySunHalo(true);\n\n// Read back\nvar early = StelSkyDrawer.getFlagEarlySunHalo();\ncore.debug('Early Sun halo: ' + early);\n\n// Draw Sun halo late (default)\nStelSkyDrawer.setFlagEarlySunHalo(false);"
+    },
+    {
+        "name": "getFlagEarlySunHalo",
+        "category": "Sky Drawer - Sun Rendering",
+        "signature": "getFlagEarlySunHalo()",
+        "description": "Returns whether the Sun's halo is drawn before the Sun's 3D sphere.",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if early Sun halo, false otherwise.",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.15.0",
+            "notes": "Default: false."
+        },
+        "example": "if (StelSkyDrawer.getFlagEarlySunHalo()) {\n    core.debug('Sun halo drawn early');\n} else {\n    core.debug('Sun halo drawn late');\n}"
     },
     {
         "name": "getFlagTfromK",
         "category": "Sky Drawer - Advanced",
-        "signature": "bool getFlagTfromK()",
-        "description": "Returns whether turbidity (T) is computed from the extinction coefficient (k).",
+        "signature": "getFlagTfromK()",
+        "description": "Returns whether turbidity (T) is computed from the extinction coefficient (k).\n\nDefault: false.",
         "parameters": [],
         "returnType": "bool",
-        "returnDescription": "`true` if T is computed from k.",
+        "returnDescription": "true if T is computed from k, false otherwise.",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.18.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "notes": "Default: false."
         },
-        "example": "if (StelSkyDrawer.getFlagTfromK()) {\n    core.debug(\"Turbidity derived from extinction\");\n}"
+        "example": "if (StelSkyDrawer.getFlagTfromK()) {\n    core.debug('Turbidity is derived from extinction coefficient');\n} else {\n    core.debug('Turbidity is set directly');\n}"
     },
     {
         "name": "setFlagTfromK",
         "category": "Sky Drawer - Advanced",
-        "signature": "setFlagTfromK(bool fromK)",
-        "description": "Sets whether turbidity (T) is computed from the extinction coefficient.",
+        "signature": "setFlagTfromK(bool val)",
+        "description": "Sets whether turbidity (T) is computed from the extinction coefficient (k).\n\nDefault: false.",
         "parameters": [
-            {
-                "name": "fromK",
-                "type": "bool",
-                "description": "`true` to compute T from k.",
-                "required": true
-            }
+            {"name": "val", "type": "bool", "description": "true to compute T from k, false to set T directly", "required": true}
         ],
         "returnType": "void",
-        "returnDescription": "None.",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.18.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "notes": "Default: false. Saved to settings."
         },
-        "example": "StelSkyDrawer.setFlagTfromK(true);"
+        "example": "// Compute turbidity from extinction\nStelSkyDrawer.setFlagTfromK(true);\n\n// Read back\nvar fromK = StelSkyDrawer.getFlagTfromK();\ncore.debug('T from k: ' + fromK);\n\n// Set turbidity directly (default)\nStelSkyDrawer.setFlagTfromK(false);"
     },
     {
         "name": "getT",
         "category": "Sky Drawer - Advanced",
-        "signature": "double getT()",
-        "description": "Returns the atmospheric turbidity value (Preetham sky model parameter). Higher values indicate more haze or pollution.",
+        "signature": "getT()",
+        "description": "Returns the atmospheric turbidity value (Preetham sky model parameter). Higher values indicate more haze or pollution.\n\nDefault: 5.0. Typical range: 2 (clear) to 6 (hazy).",
         "parameters": [],
         "returnType": "double",
-        "returnDescription": "Turbidity value (2 to 6 typical, 5 is average).",
+        "returnDescription": "Turbidity value (default: 5.0, typical: 2 to 6).",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.18.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "notes": "Default: 5.0."
         },
-        "example": "var t = StelSkyDrawer.getT();\ncore.debug(\"Turbidity: \" + t);"
+        "example": "var t = StelSkyDrawer.getT();\ncore.debug('Turbidity: ' + t);"
     },
     {
         "name": "setT",
         "category": "Sky Drawer - Advanced",
-        "signature": "setT(double turbidity)",
-        "description": "Sets the atmospheric turbidity value. Higher values simulate more atmospheric haze and pollution, affecting sky color.",
+        "signature": "setT(double newT)",
+        "description": "Sets the atmospheric turbidity value. Higher values simulate more atmospheric haze and pollution, affecting sky color.\n\nDefault: 5.0. Typical range: 2 (clear) to 6 (hazy).",
         "parameters": [
-            {
-                "name": "turbidity",
-                "type": "double",
-                "description": "Turbidity value (2 = clear, 5 = average, 6 = hazy).",
-                "required": true
-            }
+            {"name": "newT", "type": "double", "description": "Turbidity value (2 = clear, 5 = average, 6 = hazy)", "required": true}
         ],
         "returnType": "void",
-        "returnDescription": "None.",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.18.0",
-            "notes": "This is a `public slot` and is safe to use."
+            "notes": "Default: 5.0. Saved to settings."
         },
-        "example": "// Very clear sky\nStelSkyDrawer.setT(2.0);\n\n// Hazy sky\nStelSkyDrawer.setT(6.0);"
+        "example": "// Very clear sky\nStelSkyDrawer.setT(2.0);\n\n// Read back\nvar t = StelSkyDrawer.getT();\ncore.debug('Turbidity: ' + t);\n\n// Hazy sky\nStelSkyDrawer.setT(6.0);"
     }
 ]

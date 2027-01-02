@@ -1,245 +1,287 @@
 [
     {
-        "name": "setFontColor",
-        "category": "Observability - Appearance",
-        "signature": "void setFontColor(Vec3f color)",
-        "description": "Sets the text color of the observability report. The Vec3f components must be between 0.0 and 1.0.",
-        "parameters": [
-            {
-                "name": "color",
-                "type": "Vec3f",
-                "description": "RGB color vector (0.0–1.0)",
-                "required": true
-            }
-        ],
-        "returnType": "void",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.12.0"
-        },
-        "example": "var green = core.vec3f(0.0, 1.0, 0.0);\nObservability.setFontColor(green);"
-    },
-    {
-        "name": "setFontSize",
-        "category": "Observability - Appearance",
-        "signature": "void setFontSize(int size)",
-        "description": "Sets the font size of the observability report text in pixels.",
-        "parameters": [
-            {
-                "name": "size",
-                "type": "int",
-                "description": "Font size in pixels",
-                "required": true
-            }
-        ],
-        "returnType": "void",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.12.0"
-        },
-        "example": "Observability.setFontSize(18);"
-    },
-    {
-        "name": "setTwilightAltitude",
-        "category": "Observability - Configuration",
-        "signature": "void setTwilightAltitude(int altitude)",
-        "description": "Sets the angular altitude of the Sun below the horizon that defines twilight (negative values).",
-        "parameters": [
-            {
-                "name": "altitude",
-                "type": "int",
-                "description": "Twilight altitude in degrees (e.g., -12 for nautical twilight)",
-                "required": true
-            }
-        ],
-        "returnType": "void",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.12.0"
-        },
-        "example": "Observability.setTwilightAltitude(-18);  // Astronomical twilight"
-    },
-    {
-        "name": "setHorizonAltitude",
-        "category": "Observability - Configuration",
-        "signature": "void setHorizonAltitude(int altitude)",
-        "description": "Sets the angular altitude of the visual horizon for rise/set calculations.",
-        "parameters": [
-            {
-                "name": "altitude",
-                "type": "int",
-                "description": "Horizon altitude in degrees",
-                "required": true
-            }
-        ],
-        "returnType": "void",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.12.0"
-        },
-        "example": "Observability.setHorizonAltitude(5);  // For mountainous horizon"
-    },
-    {
-        "name": "enableTodayField",
-        "category": "Observability - Report Fields",
-        "signature": "void enableTodayField(bool enabled)",
-        "description": "Shows or hides today's rise, set, and transit times in the report.",
-        "parameters": [
-            {
-                "name": "enabled",
-                "type": "bool",
-                "description": "true to show, false to hide",
-                "required": true
-            }
-        ],
-        "returnType": "void",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.12.0"
-        },
-        "example": "Observability.enableTodayField(true);"
-    },
-    {
-        "name": "enableAcroCosField",
-        "category": "Observability - Report Fields",
-        "signature": "void enableAcroCosField(bool enabled)",
-        "description": "Shows or hides acronychal (setting at sunrise) and cosmical (rising at sunset) dates.",
-        "parameters": [
-            {
-                "name": "enabled",
-                "type": "bool",
-                "description": "true to show, false to hide",
-                "required": true
-            }
-        ],
-        "returnType": "void",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.12.0"
-        },
-        "example": "Observability.enableAcroCosField(true);"
-    },
-    {
-        "name": "enableGoodNightsField",
-        "category": "Observability - Report Fields",
-        "signature": "void enableGoodNightsField(bool enabled)",
-        "description": "Shows or hides the range of nights when the object is above the horizon during darkness.",
-        "parameters": [
-            {
-                "name": "enabled",
-                "type": "bool",
-                "description": "true to show, false to hide",
-                "required": true
-            }
-        ],
-        "returnType": "void",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.12.0"
-        },
-        "example": "Observability.enableGoodNightsField(true);"
-    },
-    {
-        "name": "enableOppositionField",
-        "category": "Observability - Report Fields",
-        "signature": "void enableOppositionField(bool enabled)",
-        "description": "Shows or hides the opposition date for outer planets.",
-        "parameters": [
-            {
-                "name": "enabled",
-                "type": "bool",
-                "description": "true to show, false to hide",
-                "required": true
-            }
-        ],
-        "returnType": "void",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.12.0"
-        },
-        "example": "Observability.enableOppositionField(true);"
-    },
-    {
-        "name": "enableFullMoonField",
-        "category": "Observability - Report Fields",
-        "signature": "void enableFullMoonField(bool enabled)",
-        "description": "Shows or hides the dates of previous and next full moons when the Moon is selected.",
-        "parameters": [
-            {
-                "name": "enabled",
-                "type": "bool",
-                "description": "true to show, false to hide",
-                "required": true
-            }
-        ],
-        "returnType": "void",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.12.0"
-        },
-        "example": "Observability.enableFullMoonField(true);"
-    },
-    {
         "name": "resetConfiguration",
         "category": "Observability - Configuration",
-        "signature": "void resetConfiguration()",
-        "description": "Resets all Observability settings to their default values.",
+        "signature": "resetConfiguration()",
+        "description": "Restores the Observability plugin settings to their default values. The settings are removed from the configuration file and reloaded with defaults.",
         "parameters": [],
         "returnType": "void",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.12.0"
+            "minVersion": "0.14.0",
+            "notes": "Removes the entire 'Observability' config group and reloads defaults. Resets all plugin settings."
         },
-        "example": "Observability.resetConfiguration();"
+        "example": "// Restore all Observability settings to defaults\nObservability.resetConfiguration();\ncore.debug('Observability settings restored to defaults');\n\n// Note: this resets ALL plugin settings (font, colors, fields, etc.)"
     },
     {
         "name": "saveConfiguration",
         "category": "Observability - Configuration",
-        "signature": "void saveConfiguration()",
-        "description": "Saves the current Observability settings to the configuration file.",
+        "signature": "saveConfiguration()",
+        "description": "Saves the plugin's configuration to the main configuration file. Called automatically when Stellarium saves its configuration.",
         "parameters": [],
         "returnType": "void",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.12.0"
+            "minVersion": "0.14.0",
+            "notes": "Called automatically when Stellarium saves its configuration. Saves font, colors, field visibility, and altitude settings."
         },
-        "example": "Observability.saveConfiguration();"
+        "example": "// Manually save the current Observability settings\nObservability.saveConfiguration();\ncore.debug('Observability settings saved');"
     },
     {
-        "name": "getReportAsJson",
-        "category": "Observability - Data Export",
-        "signature": "QString getReportAsJson()",
-        "description": "Returns the current observability report as a JSON string.",
-        "parameters": [],
-        "returnType": "QString",
+        "name": "enableTodayField",
+        "category": "Observability - Report Fields",
+        "signature": "enableTodayField(bool enabled)",
+        "description": "Enables or disables the 'Today' field in the observability report (rise, set, and transit times for today).\n\n**Note:** This field is currently disabled in Stellarium 0.21.2+ — the function has no effect.",
+        "parameters": [
+            {
+                "name": "enabled",
+                "type": "bool",
+                "description": "true to enable the field, false to disable. Default: true.",
+                "required": false,
+                "default": "true"
+            }
+        ],
+        "returnType": "void",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
-            "minVersion": "0.12.0"
+            "minVersion": "0.14.0",
+            "notes": "DISABLED in Stellarium 0.21.2+ — the function has no effect (show_Today is forced to false)."
         },
-        "example": "var report = Observability.getReportAsJson();\ncore.debug(report);"
+        "example": "// Note: this field is currently disabled in Stellarium\nObservability.enableTodayField(true);\ncore.debug('Today field enabled (or attempted)');"
+    },
+    {
+        "name": "enableAcroCosField",
+        "category": "Observability - Report Fields",
+        "signature": "enableAcroCosField(bool enabled)",
+        "description": "Enables or disables the 'Acronychal and Cosmical rising/setting' field in the observability report.",
+        "parameters": [
+            {
+                "name": "enabled",
+                "type": "bool",
+                "description": "true to enable the field, false to disable. Default: true.",
+                "required": false,
+                "default": "true"
+            }
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: true. Triggers re-computation of the report."
+        },
+        "example": "// Enable acronychal and cosmical rising/setting\nObservability.enableAcroCosField(true);\n\n// Disable it\nObservability.enableAcroCosField(false);"
+    },
+    {
+        "name": "enableGoodNightsField",
+        "category": "Observability - Report Fields",
+        "signature": "enableGoodNightsField(bool enabled)",
+        "description": "Enables or disables the 'Good nights' field in the observability report (nights when the object is above the horizon after darkness).",
+        "parameters": [
+            {
+                "name": "enabled",
+                "type": "bool",
+                "description": "true to enable the field, false to disable. Default: true.",
+                "required": false,
+                "default": "true"
+            }
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: true. Triggers re-computation of the report."
+        },
+        "example": "// Enable good nights field\nObservability.enableGoodNightsField(true);\n\n// Disable it\nObservability.enableGoodNightsField(false);"
+    },
+    {
+        "name": "enableOppositionField",
+        "category": "Observability - Report Fields",
+        "signature": "enableOppositionField(bool enabled)",
+        "description": "Enables or disables the 'Opposition' field in the observability report (when the selected object is in opposition).",
+        "parameters": [
+            {
+                "name": "enabled",
+                "type": "bool",
+                "description": "true to enable the field, false to disable. Default: true.",
+                "required": false,
+                "default": "true"
+            }
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: true. Triggers re-computation of the report."
+        },
+        "example": "// Enable opposition field\nObservability.enableOppositionField(true);\n\n// Disable it\nObservability.enableOppositionField(false);"
+    },
+    {
+        "name": "enableFullMoonField",
+        "category": "Observability - Report Fields",
+        "signature": "enableFullMoonField(bool enabled)",
+        "description": "Enables or disables the 'Full Moon' field in the observability report (date of the full moon).\n\nOnly has an effect if the Moon is selected.",
+        "parameters": [
+            {
+                "name": "enabled",
+                "type": "bool",
+                "description": "true to enable the field, false to disable. Default: true.",
+                "required": false,
+                "default": "true"
+            }
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: true. Only has an effect if the Moon is selected. Triggers re-computation of the report."
+        },
+        "example": "// Enable full moon field\nObservability.enableFullMoonField(true);\n\n// Select the Moon to see the Full Moon dates\ncore.selectObjectByName('Moon', true);"
+    },
+    {
+        "name": "setFontColor",
+        "category": "Observability - Appearance",
+        "signature": "setFontColor(Vec3f color)",
+        "description": "Sets the color of the font used to display the report. Applies only to what is drawn on the viewport.\n\nPass a color created with core.vec3f(r, g, b) or new Color(r, g, b).toVec3f().\n\nDefault: blue (0.0, 0.5, 1.0).",
+        "parameters": [
+            {
+                "name": "color",
+                "type": "Vec3f",
+                "description": "RGB color created with core.vec3f(r, g, b) or new Color(r, g, b).toVec3f(), where r,g,b range 0.0-1.0.",
+                "required": true
+            }
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: '0,0.5,1' (blue). Applies only to the viewport drawing. Not saved immediately — call saveConfiguration() to persist."
+        },
+        "example": "// Method 1: simple color with core.vec3f\nObservability.setFontColor(core.vec3f(0.2, 0.9, 0.2));\ncore.debug('Report font color changed to green');\n\n// Method 2: Color object (recommended when computing/modifying)\nvar white = new Color(1.0, 1.0, 1.0);\nObservability.setFontColor(white.toVec3f());\ncore.debug('Report font color changed to white');\n\n// Save the change\nObservability.saveConfiguration();"
+    },
+    {
+        "name": "setFontSize",
+        "category": "Observability - Appearance",
+        "signature": "setFontSize(int size)",
+        "description": "Sets the size of the font used to display the report. Applies only to what is drawn on the viewport.\n\nDefault: 15.",
+        "parameters": [
+            {
+                "name": "size",
+                "type": "int",
+                "description": "Font size in pixels (default: 15)",
+                "required": true
+            }
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: 15. Applies only to the viewport drawing. Not saved immediately — call saveConfiguration() to persist."
+        },
+        "example": "// Set font size to 20 pixels\nObservability.setFontSize(20);\ncore.debug('Report font size set to 20');\n\n// Set font size to 12 pixels\nObservability.setFontSize(12);\n\n// Save the change\nObservability.saveConfiguration();"
+    },
+    {
+        "name": "setTwilightAltitude",
+        "category": "Observability - Twilight",
+        "signature": "setTwilightAltitude(int altitude)",
+        "description": "Sets the angular altitude below the horizon of the Sun at twilight. This determines the boundaries of day/night for observation purposes.\n\nThe altitude is in degrees and should be negative (as it is below the horizon). Default: -12 (nautical twilight).",
+        "parameters": [
+            {
+                "name": "altitude",
+                "type": "int",
+                "description": "Altitude in degrees. Should be negative (e.g., -6 for civil, -12 for nautical, -18 for astronomical twilight).",
+                "required": true
+            }
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: -12 (nautical twilight). Stored with inverted sign in config (Sun_Altitude = -twilightAltDeg). Triggers re-computation."
+        },
+        "example": "// Set civil twilight (-6°)\nObservability.setTwilightAltitude(-6);\n\n// Set nautical twilight (-12°, default)\nObservability.setTwilightAltitude(-12);\n\n// Set astronomical twilight (-18°)\nObservability.setTwilightAltitude(-18);\n\n// Save the change\nObservability.saveConfiguration();"
+    },
+    {
+        "name": "setHorizonAltitude",
+        "category": "Observability - Horizon",
+        "signature": "setHorizonAltitude(int altitude)",
+        "description": "Sets the angular altitude of the visual horizon. This affects when objects are considered above or below the horizon.\n\nThe altitude is in degrees. Default: 0 (sea level).",
+        "parameters": [
+            {
+                "name": "altitude",
+                "type": "int",
+                "description": "Altitude in degrees (default: 0)",
+                "required": true
+            }
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: 0. Triggers re-computation."
+        },
+        "example": "// Set horizon altitude to 0° (sea level, default)\nObservability.setHorizonAltitude(0);\n\n// Set horizon altitude to 5° (elevated observer)\nObservability.setHorizonAltitude(5);\n\n// Save the change\nObservability.saveConfiguration();"
+    },
+    {
+        "name": "setEnabled",
+        "category": "Observability - Core",
+        "signature": "setEnabled(bool b)",
+        "description": "Controls whether the observability report will be displayed on the viewport.\n\nDefault: false.",
+        "parameters": [
+            {
+                "name": "b",
+                "type": "bool",
+                "description": "true to show the report, false to hide it",
+                "required": true
+            }
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "alternative": "core.setStelProperty('Observability.flagEnabled', true)",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.14.0",
+            "notes": "Default: false. Saved to settings via immediateSave. Also available as the property Observability.flagEnabled."
+        },
+        "example": "// Show the observability report\nObservability.setEnabled(true);\n\n// Hide the report\nObservability.setEnabled(false);\n\n// Alternative via Q_PROPERTY\ncore.setStelProperty('Observability.flagEnabled', true);"
+    },
+    {
+        "name": "getReportAsJson",
+        "category": "Observability - Report",
+        "signature": "getReportAsJson()",
+        "description": "Returns a JSON string representation of the observability report for the currently selected object (or screen center if nothing is selected).\n\nThe JSON contains the same data as displayed on the viewport — rise/set/transit times, acronychal/cosmical rising/setting, best night, full moon dates, etc.",
+        "parameters": [],
+        "returnType": "QString",
+        "returnDescription": "A JSON string representation of the observability report.",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.22.0",
+            "notes": "Added in Stellarium 0.22.0. Returns the report data as a JSON string. Use JSON.parse() to parse it in scripts."
+        },
+        "example": "// Get the report as JSON\nvar reportJson = Observability.getReportAsJson();\ncore.debug('Report JSON: ' + reportJson);\n\n// Parse and inspect\nvar report = JSON.parse(reportJson);\nfor (var key in report) {\n    core.debug(key + ': ' + report[key]);\n}"
     }
 ]

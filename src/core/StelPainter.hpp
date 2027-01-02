@@ -21,6 +21,7 @@
 #define STELPAINTER_HPP
 
 #include <memory>
+#include <utility>
 #include "StelOpenGL.hpp"
 #include "VecMath.hpp"
 #include "StelSphereGeometry.hpp"
@@ -266,6 +267,11 @@ public:
 	//! Get the font metrics for the current font.
 	QFontMetrics getFontMetrics() const;
 
+	//! Get the bounding rectangle of @p str for the current font, like getFontMetrics().boundingRect(str).
+	//! The result is cached, which makes this much cheaper for labels which are measured in every frame,
+	//! because QFontMetrics::boundingRect() has to shape the text again on every call.
+	QRect getTextBoundingRect(const QString& str) const;
+
 	//! Enable OpenGL blending. By default, blending is disabled.
 	//! The additional parameters specify the blending mode, the default parameters are suitable for
 	//! "normal" blending operations that you want in most cases. Blending will be automatically disabled when
@@ -386,8 +392,11 @@ private:
 	} glState;
 
 	// From text-use-opengl-buffer
-	static QCache<QByteArray, struct StringTexture> texCache;
-	struct StringTexture* getTextTexture(const QString& str, int pixelSize) const;
+	static QCache<std::pair<QString, QFont>, struct StringTexture> texCache;
+	static QCache<std::pair<QString, QFont>, QRect> textBoundingRectCache;
+	//! Make the texture of a label. Returns nullptr when none can be made: the text has an empty bounding
+	//! rectangle or is larger than the GPU's texture limit, or the image or the texture cannot be allocated.
+	std::unique_ptr<StringTexture> createTextTexture(const QString& str, const QFont& font) const;
 
 	//! Struct describing one opengl array
 	typedef struct ArrayDesc

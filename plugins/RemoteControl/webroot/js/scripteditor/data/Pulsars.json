@@ -1,792 +1,388 @@
 [
     {
-        "name": "getFlagShowPulsars",
-        "category": "Pulsars - Core",
-        "signature": "bool getFlagShowPulsars()",
-        "description": "Returns whether pulsars are displayed on the sky.",
-        "parameters": [],
-        "returnType": "bool",
-        "returnDescription": "true if pulsars are visible",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.12.0",
-            "notes": "Introduced in Stellarium 0.12.0"
-        },
-        "example": "if (Pulsars.getFlagShowPulsars()) {\n    core.debug(\"Pulsars are visible\");\n}"
-    },
-    {
-        "name": "setFlagShowPulsars",
-        "category": "Pulsars - Core",
-        "signature": "void setFlagShowPulsars(bool visible)",
-        "description": "Shows or hides pulsars on the sky.",
+        "name": "setFlagShowPulsarsButton",
+        "category": "Pulsars - GUI",
+        "signature": "setFlagShowPulsarsButton(bool b)",
+        "description": "Shows or hides the Pulsars button on the toolbar.",
         "parameters": [
             {
-                "name": "visible",
+                "name": "b",
                 "type": "bool",
-                "description": "true to show pulsars",
+                "description": "true to show the button, false to hide it",
                 "required": true
             }
         ],
         "returnType": "void",
-        "returnDescription": "none",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.12.0",
-            "notes": "Introduced in Stellarium 0.12.0"
+            "notes": "Only works when Stellarium is built with GUI support. Default: true."
         },
-        "example": "Pulsars.setFlagShowPulsars(true);"
+        "example": "// Show the Pulsars button on the toolbar\nPulsars.setFlagShowPulsarsButton(true);\n\n// Check current state\nvar visible = Pulsars.getFlagShowPulsarsButton();\ncore.debug('Button visible: ' + visible);\n\n// Hide the button\nPulsars.setFlagShowPulsarsButton(false);"
     },
     {
-        "name": "pulsarsVisible",
-        "category": "Pulsars - Properties",
-        "signature": "bool pulsarsVisible",
-        "description": "Property that controls whether pulsars are displayed. This is the recommended way to read/write this setting.",
+        "name": "getFlagShowPulsarsButton",
+        "category": "Pulsars - GUI",
+        "signature": "getFlagShowPulsarsButton()",
+        "description": "Returns whether the Pulsars button is visible on the toolbar.",
         "parameters": [],
         "returnType": "bool",
-        "returnDescription": "true if pulsars are visible, false if hidden",
-        "type": "property",
-        "alternative": "Pulsars.getFlagShowPulsars() / Pulsars.setFlagShowPulsars()",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.12.0",
-            "notes": "Q_PROPERTY exposed to scripting"
-        },
-        "example": "// Read using property\nvar visible = core.getStelProperty('Pulsars.pulsarsVisible');\n\n// Write using property\ncore.setStelProperty('Pulsars.pulsarsVisible', true);"
-    },
-    {
-        "name": "getFilteredMode",
-        "category": "Pulsars - Filtering",
-        "signature": "bool getFilteredMode()",
-        "description": "Returns whether filtering of pulsars is enabled. When enabled, only pulsars with DM (Dispersion Measure) less than the filter value are shown.",
-        "parameters": [],
-        "returnType": "bool",
-        "returnDescription": "true if filtering is enabled, false if disabled",
+        "returnDescription": "true if the button is visible, false if hidden.",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.12.0",
-            "notes": "Introduced in Stellarium 0.12.0"
+            "notes": "Default: true."
         },
-        "example": "if (Pulsars.getFilteredMode()) {\n    core.debug(\"Pulsar filter is enabled\");\n}"
+        "example": "if (Pulsars.getFlagShowPulsarsButton()) {\n    core.debug('Pulsars toolbar button is visible');\n} else {\n    core.debug('Pulsars toolbar button is hidden');\n}"
+    },
+    {
+        "name": "setFlagShowPulsars",
+        "category": "Pulsars - Core",
+        "signature": "setFlagShowPulsars(bool b)",
+        "description": "Shows or hides pulsars on the sky.\n\nShortcut: Ctrl+Alt+P (can be reassigned in the keyboard settings).",
+        "parameters": [
+            {
+                "name": "b",
+                "type": "bool",
+                "description": "true to show pulsars, false to hide",
+                "required": true
+            }
+        ],
+        "returnType": "void",
+        "type": "slot",
+        "alternative": "core.setStelProperty('Pulsars.pulsarsVisible', true)",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.12.0",
+            "notes": "Default: false. Shortcut: Ctrl+Alt+P. Also available as the property Pulsars.pulsarsVisible."
+        },
+        "example": "// Show pulsars\nPulsars.setFlagShowPulsars(true);\n\n// Check current state\nvar visible = Pulsars.getFlagShowPulsars();\ncore.debug('Pulsars visible: ' + visible);\n\n// Hide pulsars\nPulsars.setFlagShowPulsars(false);"
+    },
+    {
+        "name": "getFlagShowPulsars",
+        "category": "Pulsars - Core",
+        "signature": "getFlagShowPulsars()",
+        "description": "Returns whether pulsars are currently shown on the sky.",
+        "parameters": [],
+        "returnType": "bool",
+        "returnDescription": "true if pulsars are visible, false if hidden.",
+        "type": "slot",
+        "alternative": "core.getStelProperty('Pulsars.pulsarsVisible')",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.12.0",
+            "notes": "Default: false."
+        },
+        "example": "if (Pulsars.getFlagShowPulsars()) {\n    core.debug('Pulsars are visible');\n} else {\n    Pulsars.setFlagShowPulsars(true);\n}"
     },
     {
         "name": "setFilteredMode",
         "category": "Pulsars - Filtering",
-        "signature": "void setFilteredMode(bool enabled)",
+        "signature": "setFilteredMode(bool b)",
         "description": "Enables or disables filtering of pulsars. When enabled, only pulsars with DM (Dispersion Measure) less than the filter value are shown.",
         "parameters": [
             {
-                "name": "enabled",
+                "name": "b",
                 "type": "bool",
                 "description": "true to enable filtering, false to disable",
                 "required": true
             }
         ],
         "returnType": "void",
-        "returnDescription": "none",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.12.0",
-            "notes": "Introduced in Stellarium 0.12.0"
+            "notes": "Default: false."
         },
-        "example": "// Show only nearby pulsars (DM < 150)\nPulsars.setFilteredMode(true);\nPulsars.setFilterValue(150);\n\n// Show all pulsars\nPulsars.setFilteredMode(false);"
+        "example": "// Enable filtering\nPulsars.setFilteredMode(true);\n\n// Check current state\nvar filtered = Pulsars.getFilteredMode();\ncore.debug('Filtering enabled: ' + filtered);\n\n// Show only nearby pulsars (DM < 150)\nPulsars.setFilteredMode(true);\nPulsars.setFilterValue(150);\n\n// Disable filtering\nPulsars.setFilteredMode(false);"
     },
     {
-        "name": "getFilterValue",
+        "name": "getFilteredMode",
         "category": "Pulsars - Filtering",
-        "signature": "float getFilterValue()",
-        "description": "Returns the current DM (Dispersion Measure) filter value in pc/cm³. Only pulsars with DM less than this value are shown when filtering is enabled. Default is 150.",
+        "signature": "getFilteredMode()",
+        "description": "Returns whether filtering of pulsars is enabled. When enabled, only pulsars with DM (Dispersion Measure) less than the filter value are shown.",
         "parameters": [],
-        "returnType": "float",
-        "returnDescription": "DM filter value in pc/cm³",
+        "returnType": "bool",
+        "returnDescription": "true if filtering is enabled, false if disabled.",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.12.0",
-            "notes": "Introduced in Stellarium 0.12.0"
+            "notes": "Default: false."
         },
-        "example": "var filterValue = Pulsars.getFilterValue();\ncore.debug(\"DM filter value: \" + filterValue + \" pc/cm³\");"
+        "example": "if (Pulsars.getFilteredMode()) {\n    core.debug('Pulsar filter is enabled');\n} else {\n    core.debug('Pulsar filter is disabled');\n}"
     },
     {
         "name": "setFilterValue",
         "category": "Pulsars - Filtering",
-        "signature": "void setFilterValue(float value)",
-        "description": "Sets the DM (Dispersion Measure) filter value in pc/cm³. Only pulsars with DM less than this value are shown when filtering is enabled.",
+        "signature": "setFilterValue(float v)",
+        "description": "Sets the DM (Dispersion Measure) filter value in pc/cm³. Only pulsars with DM less than this value are shown when filtering is enabled.\n\nRecommended range: 0-1000.",
         "parameters": [
             {
-                "name": "value",
+                "name": "v",
                 "type": "float",
                 "description": "DM filter value in pc/cm³ (recommended: 0-1000)",
                 "required": true
             }
         ],
         "returnType": "void",
-        "returnDescription": "none",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.12.0",
-            "notes": "Introduced in Stellarium 0.12.0"
+            "notes": "Default: 150.0."
         },
-        "example": "// Show only low DM pulsars (nearby)\nPulsars.setFilterValue(100);\n\n// Show higher DM pulsars\nPulsars.setFilterValue(300);"
+        "example": "// Show only low DM pulsars (nearby)\nPulsars.setFilterValue(100);\n\n// Check current value\nvar current = Pulsars.getFilterValue();\ncore.debug('DM filter value: ' + current + ' pc/cm³');\n\n// Show higher DM pulsars\nPulsars.setFilterValue(300);"
+    },
+    {
+        "name": "getFilterValue",
+        "category": "Pulsars - Filtering",
+        "signature": "getFilterValue()",
+        "description": "Returns the current DM (Dispersion Measure) filter value in pc/cm³. Only pulsars with DM less than this value are shown when filtering is enabled.",
+        "parameters": [],
+        "returnType": "float",
+        "returnDescription": "DM filter value in pc/cm³ (default: 150.0).",
+        "type": "slot",
+        "compatibility": {
+            "qt5": true,
+            "qt6": true,
+            "minVersion": "0.12.0",
+            "notes": "Default: 150.0."
+        },
+        "example": "var filterValue = Pulsars.getFilterValue();\ncore.debug('DM filter value: ' + filterValue + ' pc/cm³');\n\nif (filterValue === 150) {\n    core.debug('Using default filter value');\n}"
     },
     {
         "name": "getDisplayMode",
         "category": "Pulsars - Display Mode",
-        "signature": "bool getDisplayMode()",
+        "signature": "getDisplayMode()",
         "description": "Returns whether distribution mode is enabled for pulsars (showing density distribution rather than individual markers).",
         "parameters": [],
         "returnType": "bool",
-        "returnDescription": "true if distribution mode is enabled, false if not",
+        "returnDescription": "true if distribution mode is enabled, false if not.",
         "type": "slot",
+        "alternative": "core.getStelProperty('Pulsars.flagDisplayMode')",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.12.0",
-            "notes": "Introduced in Stellarium 0.12.0"
+            "notes": "Default: false."
         },
-        "example": "if (Pulsars.getDisplayMode()) {\n    core.debug(\"Pulsar distribution mode is enabled\");\n}"
+        "example": "if (Pulsars.getDisplayMode()) {\n    core.debug('Pulsar distribution mode is enabled');\n} else {\n    core.debug('Pulsar distribution mode is disabled');\n}"
     },
     {
         "name": "setDisplayMode",
         "category": "Pulsars - Display Mode",
-        "signature": "void setDisplayMode(bool enabled)",
-        "description": "Enables or disables distribution mode for pulsars (showing density distribution rather than individual markers).",
+        "signature": "setDisplayMode(bool b)",
+        "description": "Enables or disables distribution mode for pulsars.\n\n- true: show density distribution\n- false: show individual markers",
         "parameters": [
             {
-                "name": "enabled",
+                "name": "b",
                 "type": "bool",
-                "description": "true to enable distribution mode, false to disable",
+                "description": "true to enable distribution mode, false to show individual markers",
                 "required": true
             }
         ],
         "returnType": "void",
-        "returnDescription": "none",
         "type": "slot",
+        "alternative": "core.setStelProperty('Pulsars.flagDisplayMode', true)",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.12.0",
-            "notes": "Introduced in Stellarium 0.12.0"
+            "notes": "Default: false. Also available as the property Pulsars.flagDisplayMode."
         },
-        "example": "// Show pulsar distribution density\nPulsars.setDisplayMode(true);\n\n// Show individual pulsar markers\nPulsars.setDisplayMode(false);"
-    },
-    {
-        "name": "flagDisplayMode",
-        "category": "Pulsars - Properties",
-        "signature": "bool flagDisplayMode",
-        "description": "Property that controls whether pulsar distribution mode is enabled.",
-        "parameters": [],
-        "returnType": "bool",
-        "returnDescription": "true if distribution mode is enabled",
-        "type": "property",
-        "alternative": "Pulsars.getDisplayMode() / Pulsars.setDisplayMode()",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.12.0",
-            "notes": "Q_PROPERTY exposed to scripting"
-        },
-        "example": "core.setStelProperty('Pulsars.flagDisplayMode', true);"
+        "example": "// Show pulsar distribution density\nPulsars.setDisplayMode(true);\n\n// Check current state\nvar mode = Pulsars.getDisplayMode();\ncore.debug('Display mode: ' + mode);\n\n// Show individual pulsar markers\nPulsars.setDisplayMode(false);"
     },
     {
         "name": "getGlitchFlag",
         "category": "Pulsars - Appearance",
-        "signature": "bool getGlitchFlag()",
+        "signature": "getGlitchFlag()",
         "description": "Returns whether a separate color is used for pulsars that have experienced glitches (sudden changes in rotation period).",
         "parameters": [],
         "returnType": "bool",
-        "returnDescription": "true if separate color is used for glitching pulsars",
+        "returnDescription": "true if separate color is used for glitching pulsars, false otherwise.",
         "type": "slot",
+        "alternative": "core.getStelProperty('Pulsars.flagGlitchMode')",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.12.0",
-            "notes": "Introduced in Stellarium 0.12.0"
+            "notes": "Default: false."
         },
-        "example": "if (Pulsars.getGlitchFlag()) {\n    core.debug(\"Glitching pulsars have separate color\");\n}"
+        "example": "if (Pulsars.getGlitchFlag()) {\n    core.debug('Glitching pulsars have separate color');\n} else {\n    core.debug('Glitching pulsars use the same color');\n}"
     },
     {
         "name": "setGlitchFlag",
         "category": "Pulsars - Appearance",
-        "signature": "void setGlitchFlag(bool enabled)",
-        "description": "Sets whether a separate color should be used for pulsars that have experienced glitches.",
+        "signature": "setGlitchFlag(bool b)",
+        "description": "Sets whether a separate color should be used for pulsars that have experienced glitches.\n\n- true: use separate color for glitching pulsars\n- false: use the same color for all pulsars",
         "parameters": [
             {
-                "name": "enabled",
+                "name": "b",
                 "type": "bool",
                 "description": "true to use separate color for glitching pulsars, false to use same color",
                 "required": true
             }
         ],
         "returnType": "void",
-        "returnDescription": "none",
         "type": "slot",
+        "alternative": "core.setStelProperty('Pulsars.flagGlitchMode', true)",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.12.0",
-            "notes": "Introduced in Stellarium 0.12.0"
+            "notes": "Default: false. Also available as the property Pulsars.flagGlitchMode."
         },
-        "example": "// Highlight glitching pulsars with different color\nPulsars.setGlitchFlag(true);\n\n// Use same color for all pulsars\nPulsars.setGlitchFlag(false);"
-    },
-    {
-        "name": "flagGlitchMode",
-        "category": "Pulsars - Properties",
-        "signature": "bool flagGlitchMode",
-        "description": "Property that controls whether glitching pulsars have a separate color.",
-        "parameters": [],
-        "returnType": "bool",
-        "returnDescription": "true if separate color is used for glitching pulsars",
-        "type": "property",
-        "alternative": "Pulsars.getGlitchFlag() / Pulsars.setGlitchFlag()",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.12.0",
-            "notes": "Q_PROPERTY exposed to scripting"
-        },
-        "example": "core.setStelProperty('Pulsars.flagGlitchMode', true);"
+        "example": "// Highlight glitching pulsars with different color\nPulsars.setGlitchFlag(true);\n\n// Check current state\nvar flag = Pulsars.getGlitchFlag();\ncore.debug('Glitch flag: ' + flag);\n\n// Use same color for all pulsars\nPulsars.setGlitchFlag(false);"
     },
     {
         "name": "getMarkerColor",
         "category": "Pulsars - Appearance",
-        "signature": "Vec3f getMarkerColor()",
-        "description": "Returns the color used for normal pulsar markers. Default is blue (0.4, 0.5, 1.0).",
+        "signature": "getMarkerColor()",
+        "description": "Returns the color used for normal pulsar markers as a color object. Wrap the result in new Color(...) before reading its components.\n\nDefault: blue (0.4, 0.5, 1.0).",
         "parameters": [],
         "returnType": "Vec3f",
-        "returnDescription": "RGB color vector with values from 0.0 to 1.0",
+        "returnDescription": "RGB color as a color object. Wrap in new Color(...) to read components.",
         "type": "slot",
+        "alternative": "core.getStelProperty('Pulsars.markerColor')",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.12.0",
-            "notes": "Introduced in Stellarium 0.12.0"
+            "notes": "Default: '0.4,0.5,1.0' (blue). Wrap the result in new Color(...) before reading components on Qt6."
         },
-        "example": "var color = Pulsars.getMarkerColor();\ncore.debug(\"Pulsar marker color: RGB(\" + color[0] + \", \" + color[1] + \", \" + color[2] + \")\");"
+        "example": "// Correct: wrap the returned color in a Color object\nvar color = new Color(Pulsars.getMarkerColor());\ncore.debug('Pulsar marker color: ' + color.toRGBString());\ncore.debug('Hex: ' + color.toHex());\n\nvar r = color.getR();\nvar g = color.getG();\nvar b = color.getB();\ncore.debug('R=' + r + ' G=' + g + ' B=' + b);"
     },
     {
         "name": "setMarkerColor",
         "category": "Pulsars - Appearance",
-        "signature": "void setMarkerColor(Vec3f color)",
-        "description": "Sets the color for normal pulsar markers.",
+        "signature": "setMarkerColor(Vec3f c)",
+        "description": "Sets the color used for normal pulsar markers.\n\nPass a color created with core.vec3f(r, g, b) or new Color(r, g, b).toVec3f().\n\nDefault: blue (0.4, 0.5, 1.0).",
         "parameters": [
             {
-                "name": "color",
+                "name": "c",
                 "type": "Vec3f",
-                "description": "RGB color vector with values between 0.0 and 1.0",
+                "description": "RGB color created with core.vec3f(r, g, b) or new Color(r, g, b).toVec3f(), where r,g,b range 0.0-1.0.",
                 "required": true
             }
         ],
         "returnType": "void",
-        "returnDescription": "none",
         "type": "slot",
+        "alternative": "core.setStelProperty('Pulsars.markerColor', core.vec3f(0.2, 0.8, 0.2))",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.12.0",
-            "notes": "Introduced in Stellarium 0.12.0"
+            "notes": "Default: '0.4,0.5,1.0' (blue). Also available as the property Pulsars.markerColor."
         },
-        "example": "// Set normal pulsars to green\nvar green = core.vec3f(0.2, 0.8, 0.2);\nPulsars.setMarkerColor(green);\n\n// Set to cyan\nvar cyan = core.vec3f(0.2, 0.7, 0.9);\nPulsars.setMarkerColor(cyan);"
-    },
-    {
-        "name": "markerColor",
-        "category": "Pulsars - Properties",
-        "signature": "Vec3f markerColor",
-        "description": "⚠️ Property that returns the normal pulsar marker color. For reading, use core.getStelProperty(). For writing, use Pulsars.setMarkerColor().",
-        "parameters": [],
-        "returnType": "Vec3f",
-        "returnDescription": "RGB color vector",
-        "type": "property",
-        "alternative": "Pulsars.getMarkerColor() / Pulsars.setMarkerColor()",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.12.0",
-            "notes": "Q_PROPERTY exposed to scripting (read via core.getStelProperty, write via method)"
-        },
-        "example": "// Read color using property\nvar colorStr = core.getStelProperty('Pulsars.markerColor');\nvar parts = colorStr.split(',');\nvar r = parseFloat(parts[0]);\nvar g = parseFloat(parts[1]);\nvar b = parseFloat(parts[2]);\n\n// Write using method\nvar newColor = core.vec3f(0.2, 0.8, 0.2);\nPulsars.setMarkerColor(newColor);"
+        "example": "// Method 1: simple color with core.vec3f\nPulsars.setMarkerColor(core.vec3f(0.2, 0.8, 0.2));\ncore.debug('Set pulsar markers to green');\n\n// Method 2: Color object (recommended when computing/modifying)\nvar cyan = new Color(0.2, 0.7, 0.9);\nPulsars.setMarkerColor(cyan.toVec3f());\ncore.debug('Set pulsar markers to cyan');\n\n// Read back the current color\nvar current = new Color(Pulsars.getMarkerColor());\ncore.debug('Current marker color: ' + current.toRGBString());"
     },
     {
         "name": "getGlitchColor",
         "category": "Pulsars - Appearance",
-        "signature": "Vec3f getGlitchColor()",
-        "description": "Returns the color used for pulsars with glitches (when glitch mode is enabled). Default is darker blue (0.2, 0.3, 1.0).",
+        "signature": "getGlitchColor()",
+        "description": "Returns the color used for pulsars with glitches (when glitch mode is enabled) as a color object. Wrap the result in new Color(...) before reading its components.\n\nDefault: darker blue (0.2, 0.3, 1.0).",
         "parameters": [],
         "returnType": "Vec3f",
-        "returnDescription": "RGB color vector with values from 0.0 to 1.0",
+        "returnDescription": "RGB color as a color object. Wrap in new Color(...) to read components.",
         "type": "slot",
+        "alternative": "core.getStelProperty('Pulsars.glitchColor')",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.12.0",
-            "notes": "Introduced in Stellarium 0.12.0"
+            "notes": "Default: '0.2,0.3,1.0' (darker blue). Wrap the result in new Color(...) before reading components on Qt6."
         },
-        "example": "var color = Pulsars.getGlitchColor();\ncore.debug(\"Glitching pulsar color: RGB(\" + color[0] + \", \" + color[1] + \", \" + color[2] + \")\");"
+        "example": "// Correct: wrap the returned color in a Color object\nvar color = new Color(Pulsars.getGlitchColor());\ncore.debug('Glitching pulsar color: ' + color.toRGBString());\ncore.debug('Hex: ' + color.toHex());\n\nvar r = color.getR();\nvar g = color.getG();\nvar b = color.getB();\ncore.debug('R=' + r + ' G=' + g + ' B=' + b);"
     },
     {
         "name": "setGlitchColor",
         "category": "Pulsars - Appearance",
-        "signature": "void setGlitchColor(Vec3f color)",
-        "description": "Sets the color for pulsars with glitches.",
+        "signature": "setGlitchColor(Vec3f c)",
+        "description": "Sets the color used for pulsars with glitches.\n\nPass a color created with core.vec3f(r, g, b) or new Color(r, g, b).toVec3f().\n\nDefault: darker blue (0.2, 0.3, 1.0).",
         "parameters": [
             {
-                "name": "color",
+                "name": "c",
                 "type": "Vec3f",
-                "description": "RGB color vector with values between 0.0 and 1.0",
+                "description": "RGB color created with core.vec3f(r, g, b) or new Color(r, g, b).toVec3f(), where r,g,b range 0.0-1.0.",
                 "required": true
             }
         ],
         "returnType": "void",
-        "returnDescription": "none",
         "type": "slot",
+        "alternative": "core.setStelProperty('Pulsars.glitchColor', core.vec3f(1.0, 0.5, 0.2))",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.12.0",
-            "notes": "Introduced in Stellarium 0.12.0"
+            "notes": "Default: '0.2,0.3,1.0' (darker blue). Also available as the property Pulsars.glitchColor."
         },
-        "example": "// Set glitching pulsars to orange\nvar orange = core.vec3f(1.0, 0.5, 0.2);\nPulsars.setGlitchColor(orange);\n\n// Reset to default darker blue\nvar darkBlue = core.vec3f(0.2, 0.3, 1.0);\nPulsars.setGlitchColor(darkBlue);"
-    },
-    {
-        "name": "glitchColor",
-        "category": "Pulsars - Properties",
-        "signature": "Vec3f glitchColor",
-        "description": "⚠️ Property that returns the glitching pulsar marker color. For reading, use core.getStelProperty(). For writing, use Pulsars.setGlitchColor().",
-        "parameters": [],
-        "returnType": "Vec3f",
-        "returnDescription": "RGB color vector",
-        "type": "property",
-        "alternative": "Pulsars.getGlitchColor() / Pulsars.setGlitchColor()",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.12.0",
-            "notes": "Q_PROPERTY exposed to scripting (read via core.getStelProperty, write via method)"
-        },
-        "example": "var colorStr = core.getStelProperty('Pulsars.glitchColor');"
+        "example": "// Method 1: simple color with core.vec3f\nPulsars.setGlitchColor(core.vec3f(1.0, 0.5, 0.2));\ncore.debug('Set glitching pulsars to orange');\n\n// Method 2: Color object (recommended when computing/modifying)\nvar darkBlue = new Color(0.2, 0.3, 1.0);\nPulsars.setGlitchColor(darkBlue.toVec3f());\ncore.debug('Reset glitching pulsars to darker blue');\n\n// Read back the current color\nvar current = new Color(Pulsars.getGlitchColor());\ncore.debug('Current glitch color: ' + current.toRGBString());"
     },
     {
         "name": "getCountPulsars",
         "category": "Pulsars - Information",
-        "signature": "int getCountPulsars()",
-        "description": "Returns the number of pulsars currently loaded in the catalog. The default ATNF catalog contains approximately 2,800 pulsars.",
+        "signature": "getCountPulsars()",
+        "description": "Returns the number of pulsars currently loaded in the catalog. The default ATNF catalog contains about 2,800 pulsars.",
         "parameters": [],
         "returnType": "int",
-        "returnDescription": "Number of pulsars in the catalog",
+        "returnDescription": "Number of pulsars in the catalog.",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.12.0",
-            "notes": "Introduced in Stellarium 0.12.0"
+            "notes": "Updated via internet updates. Default catalog contains approximately 2,800 pulsars."
         },
-        "example": "var count = Pulsars.getCountPulsars();\ncore.debug(\"Pulsars in catalog: \" + count);"
-    },
-    {
-        "name": "getUpdatesEnabled",
-        "category": "Pulsars - Updates",
-        "signature": "bool getUpdatesEnabled()",
-        "description": "Returns whether automatic updates of the pulsar catalog from the internet are enabled.",
-        "parameters": [],
-        "returnType": "bool",
-        "returnDescription": "true if automatic updates are enabled, false if disabled",
-        "type": "method",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.12.0",
-            "notes": "Requires internet connection for updates"
-        },
-        "example": "if (Pulsars.getUpdatesEnabled()) {\n    core.debug(\"Automatic pulsar catalog updates are enabled\");\n}"
-    },
-    {
-        "name": "setUpdatesEnabled",
-        "category": "Pulsars - Updates",
-        "signature": "void setUpdatesEnabled(bool enabled)",
-        "description": "Enables or disables automatic updates of the pulsar catalog from the internet.",
-        "parameters": [
-            {
-                "name": "enabled",
-                "type": "bool",
-                "description": "true to enable automatic updates, false to disable",
-                "required": true
-            }
-        ],
-        "returnType": "void",
-        "returnDescription": "none",
-        "type": "method",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.12.0",
-            "notes": "Introduced in Stellarium 0.12.0"
-        },
-        "example": "// Enable automatic catalog updates\nPulsars.setUpdatesEnabled(true);\n\n// Disable automatic updates\nPulsars.setUpdatesEnabled(false);"
+        "example": "var count = Pulsars.getCountPulsars();\ncore.debug('Pulsars in catalog: ' + count);\n\nif (count > 0) {\n    core.debug('Catalog loaded successfully');\n} else {\n    core.debug('Catalog is empty or not loaded');\n}"
     },
     {
         "name": "updateJSON",
         "category": "Pulsars - Updates",
-        "signature": "void updateJSON()",
-        "description": "Manually triggers an immediate update of the pulsar catalog JSON file from the configured online source (default: https://stellarium.org/json/pulsars.json).",
+        "signature": "updateJSON()",
+        "description": "Updates the pulsar catalog from the internet. Requires an internet connection. If an update is already running, nothing happens. The catalog reloads automatically when the download finishes.",
         "parameters": [],
         "returnType": "void",
-        "returnDescription": "none",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.12.0",
-            "notes": "Requires internet connection"
+            "notes": "Requires internet connection. Does nothing if an update is already in progress."
         },
-        "example": "// Manually update pulsar catalog\nPulsars.updateJSON();\ncore.debug(\"Pulsar catalog update started...\");\n\n// Wait for update to complete\ncore.wait(30);\ncore.debug(\"Pulsar catalog updated\");"
+        "example": "// Update the pulsar catalog\nPulsars.updateJSON();\ncore.debug('Pulsar catalog update started...');\n\n// The catalog reloads automatically when the download completes"
     },
     {
-        "name": "getLastUpdate",
-        "category": "Pulsars - Updates",
-        "signature": "QDateTime getLastUpdate()",
-        "description": "Returns the date and time of the last successful pulsar catalog update.",
-        "parameters": [],
-        "returnType": "QDateTime",
-        "returnDescription": "Date and time of last catalog update",
-        "type": "method",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.12.0",
-            "notes": "Introduced in Stellarium 0.12.0"
-        },
-        "example": "var lastUpdate = Pulsars.getLastUpdate();\ncore.debug(\"Last pulsar catalog update: \" + lastUpdate.toString());"
-    },
-    {
-        "name": "getUpdateFrequencyDays",
-        "category": "Pulsars - Updates",
-        "signature": "int getUpdateFrequencyDays()",
-        "description": "Returns the frequency of automatic catalog updates in days. Default is 100 days.",
-        "parameters": [],
-        "returnType": "int",
-        "returnDescription": "Update frequency in days",
-        "type": "method",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.12.0",
-            "notes": "Introduced in Stellarium 0.12.0"
-        },
-        "example": "var freq = Pulsars.getUpdateFrequencyDays();\ncore.debug(\"Update frequency: \" + freq + \" days\");"
-    },
-    {
-        "name": "setUpdateFrequencyDays",
-        "category": "Pulsars - Updates",
-        "signature": "void setUpdateFrequencyDays(int days)",
-        "description": "Sets the frequency of automatic catalog updates in days.",
+        "name": "setFontSize",
+        "category": "Pulsars - Appearance",
+        "signature": "setFontSize(int s)",
+        "description": "Sets the font size (in pixels) used for pulsar labels. Automatically updates when the screen font size changes.",
         "parameters": [
             {
-                "name": "days",
+                "name": "s",
                 "type": "int",
-                "description": "Update frequency in days (recommended: 30-365)",
+                "description": "Font size in pixels",
                 "required": true
             }
         ],
         "returnType": "void",
-        "returnDescription": "none",
-        "type": "method",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.12.0",
-            "notes": "Introduced in Stellarium 0.12.0"
-        },
-        "example": "// Update monthly\nPulsars.setUpdateFrequencyDays(30);\n\n// Update yearly\nPulsars.setUpdateFrequencyDays(365);"
-    },
-    {
-        "name": "getSecondsToUpdate",
-        "category": "Pulsars - Updates",
-        "signature": "int getSecondsToUpdate()",
-        "description": "Returns the number of seconds until the next scheduled automatic catalog update.",
-        "parameters": [],
-        "returnType": "int",
-        "returnDescription": "Seconds until next update",
-        "type": "method",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.12.0",
-            "notes": "Introduced in Stellarium 0.12.0"
-        },
-        "example": "var secs = Pulsars.getSecondsToUpdate();\ncore.debug(\"Next update in: \" + secs + \" seconds\");"
-    },
-    {
-        "name": "getUpdateState",
-        "category": "Pulsars - Updates",
-        "signature": "UpdateState getUpdateState()",
-        "description": "Returns the current update state. Values: 0=Updating, 1=CompleteNoUpdates, 2=CompleteUpdates, 3=DownloadError, 4=OtherError.",
-        "parameters": [],
-        "returnType": "UpdateState",
-        "returnDescription": "Update state (0-4)",
-        "type": "method",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.12.0",
-            "notes": "Introduced in Stellarium 0.12.0"
-        },
-        "example": "var state = Pulsars.getUpdateState();\nif (state === 0) core.debug(\"Updating catalog...\");\nelse if (state === 1) core.debug(\"No updates needed\");\nelse if (state === 2) core.debug(\"Catalog updated successfully\");\nelse if (state === 3) core.debug(\"Download error occurred\");"
-    },
-    {
-        "name": "getEnableAtStartup",
-        "category": "Pulsars - Configuration",
-        "signature": "bool getEnableAtStartup()",
-        "description": "Returns whether the Pulsars plugin should be enabled automatically when Stellarium starts.",
-        "parameters": [],
-        "returnType": "bool",
-        "returnDescription": "true if enabled at startup, false otherwise",
-        "type": "method",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.12.0",
-            "notes": "Introduced in Stellarium 0.12.0"
-        },
-        "example": "if (Pulsars.getEnableAtStartup()) {\n    core.debug(\"Pulsars will load on next startup\");\n}"
-    },
-    {
-        "name": "setEnableAtStartup",
-        "category": "Pulsars - Configuration",
-        "signature": "void setEnableAtStartup(bool enable)",
-        "description": "Sets whether the Pulsars plugin should be enabled automatically when Stellarium starts.",
-        "parameters": [
-            {
-                "name": "enable",
-                "type": "bool",
-                "description": "true to enable at startup, false to disable",
-                "required": true
-            }
-        ],
-        "returnType": "void",
-        "returnDescription": "none",
-        "type": "method",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.12.0",
-            "notes": "Introduced in Stellarium 0.12.0"
-        },
-        "example": "// Enable Pulsars on next startup\nPulsars.setEnableAtStartup(true);\n\n// Disable Pulsars on next startup\nPulsars.setEnableAtStartup(false);"
-    },
-    {
-        "name": "getFlagShowPulsarsButton",
-        "category": "Pulsars - GUI",
-        "signature": "bool getFlagShowPulsarsButton()",
-        "description": "Returns whether the Pulsars plugin toolbar button is visible in the Stellarium GUI.",
-        "parameters": [],
-        "returnType": "bool",
-        "returnDescription": "true if button is visible, false if hidden",
         "type": "slot",
         "compatibility": {
             "qt5": true,
             "qt6": true,
             "minVersion": "0.12.0",
-            "notes": "Introduced in Stellarium 0.12.0"
+            "notes": "Initialized at startup from the screen font size. There is no script function to read the current value."
         },
-        "example": "if (Pulsars.getFlagShowPulsarsButton()) {\n    core.debug(\"Pulsars toolbar button is visible\");\n}"
-    },
-    {
-        "name": "setFlagShowPulsarsButton",
-        "category": "Pulsars - GUI",
-        "signature": "void setFlagShowPulsarsButton(bool visible)",
-        "description": "Shows or hides the Pulsars plugin toolbar button in the Stellarium GUI.",
-        "parameters": [
-            {
-                "name": "visible",
-                "type": "bool",
-                "description": "true to show button, false to hide",
-                "required": true
-            }
-        ],
-        "returnType": "void",
-        "returnDescription": "none",
-        "type": "slot",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.12.0",
-            "notes": "Introduced in Stellarium 0.12.0"
-        },
-        "example": "// Show Pulsars button on toolbar\nPulsars.setFlagShowPulsarsButton(true);\n\n// Hide Pulsars button\nPulsars.setFlagShowPulsarsButton(false);"
-    },
-    {
-        "name": "restoreDefaults",
-        "category": "Pulsars - Configuration",
-        "signature": "void restoreDefaults()",
-        "description": "Restores all Pulsars plugin settings and catalog to their default values. This will reset visibility, colors, filter settings, and replace the catalog file.",
-        "parameters": [],
-        "returnType": "void",
-        "returnDescription": "none",
-        "type": "method",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.12.0",
-            "notes": "Introduced in Stellarium 0.12.0"
-        },
-        "example": "// Reset all Pulsars plugin settings to defaults\nPulsars.restoreDefaults();\ncore.debug(\"Pulsars settings restored to defaults\");"
-    },
-    {
-        "name": "getByID",
-        "category": "Pulsars - Information",
-        "signature": "PulsarP getByID(QString id)",
-        "description": "Returns a pulsar object by its designation ID (e.g., 'PSR J0534+2200' for Crab Pulsar, 'PSR B1919+21').",
-        "parameters": [
-            {
-                "name": "id",
-                "type": "QString",
-                "description": "Pulsar designation (J2000 or B1950 format)",
-                "required": true
-            }
-        ],
-        "returnType": "PulsarP",
-        "returnDescription": "Pulsar object, or null if not found",
-        "type": "method",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.12.0",
-            "notes": "Returns a PulsarP object with methods like getEnglishName(), getPeriod(), getDM(), etc."
-        },
-        "example": "// Get Crab Pulsar\nvar pulsar = Pulsars.getByID(\"PSR J0534+2200\");\nif (pulsar) {\n    core.debug(\"Found: \" + pulsar.getEnglishName());\n    core.debug(\"Period: \" + pulsar.getPeriod() + \" seconds\");\n    core.debug(\"DM: \" + pulsar.getDM() + \" pc/cm³\");\n    core.moveToObject(pulsar.getEnglishName(), 3);\n} else {\n    core.debug(\"Pulsar not found in catalog\");\n}"
-    },
-    {
-        "name": "getAllPulsars",
-        "category": "Pulsars - Information",
-        "signature": "QList<PulsarP> getAllPulsars()",
-        "description": "Returns the list of all pulsar objects currently loaded in the catalog.",
-        "parameters": [],
-        "returnType": "QList<PulsarP>",
-        "returnDescription": "List of all pulsar objects",
-        "type": "method",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.12.0",
-            "notes": "Introduced in Stellarium 0.12.0"
-        },
-        "example": "var allPulsars = Pulsars.getAllPulsars();\ncore.debug(\"Total pulsars: \" + allPulsars.length);\n\n// Print first 10 pulsar names\nfor (var i = 0; i < Math.min(10, allPulsars.length); i++) {\n    core.debug(allPulsars[i].getEnglishName());\n}"
-    },
-    {
-        "name": "searchByID",
-        "category": "Pulsars - Search",
-        "signature": "StelObjectP searchByID(QString id)",
-        "description": "Searches for a pulsar by its designation ID. Returns a StelObjectP that can be used with core.moveToObject() and other object functions.",
-        "parameters": [
-            {
-                "name": "id",
-                "type": "QString",
-                "description": "Pulsar designation (e.g., 'PSR J0534+2200', 'PSR B1919+21')",
-                "required": true
-            }
-        ],
-        "returnType": "StelObjectP",
-        "returnDescription": "Pulsar as StelObject, or null if not found",
-        "type": "method",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.12.0",
-            "notes": "Alternative to getByID() that returns StelObjectP"
-        },
-        "example": "var pulsar = Pulsars.searchByID(\"PSR J0534+2200\");\nif (pulsar) {\n    core.debug(\"Moving to Crab Pulsar\");\n    core.moveToObject(pulsar.getEnglishName(), 3);\n}"
-    },
-    {
-        "name": "searchByName",
-        "category": "Pulsars - Search",
-        "signature": "StelObjectP searchByName(QString name)",
-        "description": "Searches for a pulsar by its English name, J2000 designation, or B1950 designation.",
-        "parameters": [
-            {
-                "name": "name",
-                "type": "QString",
-                "description": "Pulsar name or designation (e.g., 'Crab Pulsar', 'PSR J0534+2200', 'PSR B1919+21')",
-                "required": true
-            }
-        ],
-        "returnType": "StelObjectP",
-        "returnDescription": "Pulsar object, or null if not found",
-        "type": "method",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.12.0",
-            "notes": "Case-insensitive search"
-        },
-        "example": "var pulsar = Pulsars.searchByName(\"Crab Pulsar\");\nif (pulsar) {\n    core.debug(\"Found Crab Pulsar\");\n    core.debug(\"Rotation period: \" + pulsar.getPeriod() + \" s\");\n    core.moveToObject(pulsar.getEnglishName(), 3);\n}"
-    },
-    {
-        "name": "listAllObjects",
-        "category": "Pulsars - Information",
-        "signature": "QVector<QPair<QString,StelObjectP>> listAllObjects(bool inEnglish)",
-        "description": "Returns a list of all pulsar objects with their names. This can be used for auto-completion and search.",
-        "parameters": [
-            {
-                "name": "inEnglish",
-                "type": "bool",
-                "description": "true to list English names, false for translated names",
-                "required": true
-            }
-        ],
-        "returnType": "QVector<QPair<QString,StelObjectP>>",
-        "returnDescription": "List of (name, object) pairs",
-        "type": "method",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.12.0",
-            "notes": "Introduced in Stellarium 0.12.0"
-        },
-        "example": "var objects = Pulsars.listAllObjects(false);\ncore.debug(\"Total pulsars in catalog: \" + objects.length);"
-    },
-    {
-        "name": "getName",
-        "category": "Pulsars - Information",
-        "signature": "QString getName()",
-        "description": "Returns the display name of the Pulsars plugin module.",
-        "parameters": [],
-        "returnType": "QString",
-        "returnDescription": "Module name ('Pulsars')",
-        "type": "method",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.12.0",
-            "notes": "Introduced in Stellarium 0.12.0"
-        },
-        "example": "var name = Pulsars.getName();\ncore.debug(\"Module: \" + name);"
-    },
-    {
-        "name": "getStelObjectType",
-        "category": "Pulsars - Information",
-        "signature": "QString getStelObjectType()",
-        "description": "Returns the object type identifier for pulsars. Used by StelObjectMgr to identify objects from this module.",
-        "parameters": [],
-        "returnType": "QString",
-        "returnDescription": "Object type ('Pulsar')",
-        "type": "method",
-        "compatibility": {
-            "qt5": true,
-            "qt6": true,
-            "minVersion": "0.12.0",
-            "notes": "Introduced in Stellarium 0.12.0"
-        },
-        "example": "var objType = Pulsars.getStelObjectType();\ncore.debug(\"Object type: \" + objType); // Returns 'Pulsar'"
+        "example": "// Set font size for pulsar labels\nPulsars.setFontSize(14);\ncore.debug('Pulsar label font size set to 14');\n\n// Set larger font for presentations\nPulsars.setFontSize(20);\ncore.debug('Pulsar label font size set to 20');"
     }
 ]

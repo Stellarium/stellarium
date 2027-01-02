@@ -40,9 +40,6 @@ StelSpeechMgr::StelSpeechMgr(): StelModule()
 	setObjectName("StelSpeechMgr");
 
 	// Start without engine, then set the right one in init()
-#ifndef ENABLE_SPEECH
-	qCInfo(Speech) << "Text to Speech requires Qt6.4 or higher";
-#endif
 }
 
 StelSpeechMgr::~StelSpeechMgr()

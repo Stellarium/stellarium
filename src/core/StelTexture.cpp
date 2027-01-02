@@ -61,40 +61,12 @@ StelTexture::StelTexture()
 
 StelTexture::~StelTexture()
 {
-	// Don't try to access texture manager or OpenGL context if texture
-	// manager has been deleted, because at this point we are shutting
-	// down, and the OpenGL context may have also been deleted.
+	// Static texture owners can outlive the texture manager and the OpenGL context.
 	if (!textureMgr) return;
 
-	if (id != 0)
-	{
-		/// FS: make sure the correct GL context is bound!
-		/// Causes #595 flicker in Night Mode with DSS/HiPS. Tentatively remove this.
-		//StelApp::getInstance().ensureGLContextCurrent();
+	if (id)
+		StelTextureMgr::deleteTexture(id, glSize);
 
-		if (gl->glIsTexture(id)==GL_FALSE)
-		{
-			GLenum err = gl->glGetError();
-			qCWarning(Tex) << "StelTexture::~StelTexture() tried to delete invalid texture with ID="
-				       << id << "Current GL ERROR status is" << err << "(" << StelOpenGL::getGLErrorText(err) << ")";
-		}
-		else
-		{
-			gl->glDeleteTextures(1, &id);
-			textureMgr->glMemoryUsage -= glSize;
-			textureMgr->idMap.remove(id);
-			glSize = 0;
-		}
-#ifndef NDEBUG
-		qCDebug(Tex) << "Deleted StelTexture" << id << ", total memory usage "
-			     << textureMgr->glMemoryUsage / (1024.0 * 1024.0)<<"MB";
-#endif
-		id = 0;
-	}
-	else if (id)
-	{
-		qCWarning(Tex)<<"Cannot delete texture"<<id<<", no GL context";
-	}
 	if (networkReply)
 	{
 		networkReply->abort();
@@ -562,17 +534,9 @@ bool StelTexture::glLoad(const GLData& data)
 		{
 			const int anisotropy = std::min(maxAnisotropy, desiredAnisotropyLevel);
 			gl->glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAX_ANISOTROPY, anisotropy);
+		}
 
-			// Assuming maximum possible anisotropy, all mipmaps will require
-			// 4× the size of base mip level. Generally anisotropy may be
-			// lower, but we prefer to overestimate VRAM consumption than to
-			// underestimate it.
-			glSize *= 4;
-		}
-		else
-		{
-			glSize = glSize + glSize/3; //mipmaps require 1/3 more mem
-		}
+		glSize += glSize/3; // Mipmaps require 1/3 more mem regardless of anisotropic filtering
 
 		StelOpenGL::checkGLErrors(__FILE__, __LINE__);
 		if(internalFormat == GL_SRGB8 && StelMainView::getInstance().getGLInformation().isGLES)
@@ -611,9 +575,7 @@ bool StelTexture::glLoad(const GLData& data)
 	//restore old value
 	gl->glPixelStorei(GL_UNPACK_ALIGNMENT, oldalignment);
 
-	//register ID with textureMgr and increment size
-	textureMgr->glMemoryUsage += glSize;
-	textureMgr->idMap.insert(id,sharedFromThis());
+	textureMgr->registerTexture(sharedFromThis());
 
 #ifndef NDEBUG
 	qCDebug(Tex) << "StelTexture" << id << "of size" << width << u8"×" << height
