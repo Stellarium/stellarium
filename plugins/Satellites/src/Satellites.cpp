@@ -2856,10 +2856,10 @@ void Satellites::handleErrorReply(QNetworkReply* reply)
 	const int httpCode = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
 	const QString urlStr = reply->url().toDisplayString();
 	const bool isCelestrak = urlStr.startsWith("https://celestrak.org/NORAD/elements/gp.php", Qt::CaseInsensitive);
-	QString message = QString(q_("This source of satellite orbital elements has replied:") +
-			" " + reply->url().toString(QUrl::RemoveUserInfo) + ". " + q_("Error") +
-			" " + QString(qt_getEnumName(reply->error())) + ": " + reply->errorString() +
-			" " + q_("You may have to fix a bad URL (e.g. 'reset to defaults')."));
+	QString message = QString(q_("Failed to download satellite orbital elements from this source:") +
+			"\n" + reply->url().toString(QUrl::RemoveUserInfo) + "\n\n" +
+			q_("Error:") + " " + reply->errorString() + "\n\n" +
+			q_("You may have to fix a bad URL (e.g. 'reset to defaults')."));
 	if (QList<int>({301, 401, 403, 404, 500}).contains(httpCode) && isCelestrak)
 	{
 		message.append(" " + q_("This warning is from Celestrak: you MUST wait 2 hours before retrying, else you may be banned from Celestrak!") +
