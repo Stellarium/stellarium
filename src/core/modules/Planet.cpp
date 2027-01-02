@@ -2103,9 +2103,9 @@ QVariantMap Planet::getInfoMap(const StelCore *core) const
 
 			if (getEnglishName()==L1S("Moon"))
 			{
-				map.insert("libration_l", -phys.first[2]*M_180_PI); // longitude counted the other way!
+				map.insert("libration_l", std::remainder(-phys.first[2]*M_180_PI, 360.)); // longitude counted the other way! [-180...180]
 				map.insert("libration_b", phys.first[1]*M_180_PI);
-				map.insert("colongitude", StelUtils::fmodpos(450.0+phys.second[2]*M_PI_180, 360.));
+				map.insert("colongitude", StelUtils::fmodpos(450.0+phys.second[2]*M_180_PI, 360.));
 
 				QPair<double,double> magnitudes = getLunarEclipseMagnitudes();
 				map.insert("penumbral-eclipse-magnitude", magnitudes.first);
@@ -3143,7 +3143,7 @@ QPair<Vec4d, Vec3d> Planet::getSubSolarObserverPoints(const StelCore *core, bool
 	}
 
 	const double f=1.-oneMinusOblateness; // flattening term
-	const double fTerm=1-f*f;
+	const double fTerm=(1.-f)*(1.-f);
 	// When using the last computed elements, light time should already be accounted for.
 	const Vec3d r  = PrecNut*StelCore::matVsop87ToJ2000*getHeliocentricEclipticPos();
 	// When observing from the same planet, the result delivers NaN. This causes red Saturn rings. (#4619)
@@ -3199,7 +3199,7 @@ QPair<Vec4d, Vec3d> Planet::getSubSolarObserverPoints(const StelCore *core, bool
 	// PA of axis: 10.29 with elements of P from 10.28, but fixed error in Explan.Sup.2013 with Explan.Sup.1992!
 	const Vec3d P(n.dot(e), n.dot(e^Vec3d(0., 0., 1.)), n.dot((e^Vec3d(0., 0., 1.))^e));
 
-	ret.first.set(phi_e, phiP_e, lambdaP_e, StelUtils::fmodpos(atan(P.v[1]/ P.v[2]), 2.*M_PI));
+	ret.first.set(phi_e, phiP_e, lambdaP_e, StelUtils::fmodpos(atan2(P.v[1], P.v[2]), 2.*M_PI));
 
 	// Subsolar point:
 	const Vec3d subSol(s.dot(w), s.dot(y), s.dot(n));
@@ -3481,8 +3481,10 @@ float Planet::getVMagnitude(const StelCore* core, double eclipseFactor) const
 				{
 					double V=d;
 					const QPair<Vec4d,Vec3d>axis=getSubSolarObserverPoints(core);
-					V+=re.getMarsMagLs(0.5*(axis.first[2]+axis.second[2]), true); // albedo effect
-					Q_ASSERT(abs(re.getMarsMagLs(0.5*(axis.first[2]+axis.second[2]), true)) < 0.2);
+					// Mean of sub-observer and subsolar longitudes. Take care if they are on different sides of the prime meridian.
+					const double meanLong=StelUtils::fmodpos(axis.first[2]+0.5*std::remainder(axis.second[2]-axis.first[2], 2.*M_PI), 2.*M_PI);
+					V+=re.getMarsMagLs(meanLong, true); // albedo effect
+					Q_ASSERT(abs(re.getMarsMagLs(meanLong, true)) < 0.2);
 					// determine orbital longitude
 					const Vec3d pos=getHeliocentricEclipticPos();
 					double lng, lat;
