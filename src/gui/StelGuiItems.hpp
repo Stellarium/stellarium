@@ -177,6 +177,8 @@ private:
 		  bool noBackground,
 		  bool isTristate);
 	int toggleChecked(int);
+	//! Draw the background, the icon for the current state and the hover glow
+	QPixmap drawIcon() const;
 	static double buttonSizeRatio();
 
 	QPixmap pixOn;

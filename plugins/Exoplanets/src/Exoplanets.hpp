@@ -381,14 +381,6 @@ private:
 	//! @return true on OK, false on failure
 	bool backupJsonFile(bool deleteOriginal=false) const;
 
-	//! Get the version of catalog format from the "version of the format" value in the exoplanets.json file
-	//! @return version string, e.g. "1"
-	int getJsonFileFormatVersion(void) const;
-
-	//! Check format of the catalog of exoplanets
-	//! @return valid boolean, e.g. "true"
-	bool checkJsonFileFormat(void) const;
-
 	//! parse JSON file and load exoplanets to map
 	QVariantMap loadEPMap(QString path=QString());
 

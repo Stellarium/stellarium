@@ -1067,6 +1067,10 @@ private:
 	//! @param name The case in-sensitive designation of deep-sky object
 	NebulaP searchByDesignation(const QString& designation) const;
 
+	//! Return the first object whose given designation is text (case in-sensitive), or Q_NULLPTR if not found
+	//! @param field one of the designations which are not just a number, e.g. &Nebula::PK_nb
+	NebulaP searchText(QString Nebula::*field, const QString& text) const;
+
 	// Load catalog of DSO
 	bool loadDSOCatalog(const QString& filename);
 	void convertDSOCatalog(const QString& in, const QString& out, bool decimal);
@@ -1088,7 +1092,6 @@ private:
 	QStringList unwantedReferences;
 
 	QVector<NebulaP> dsoArray;		// The DSO list
-	QHash<unsigned int, NebulaP> dsoIndex;
 	// A struct that holds a NebulaP and user-accepted references from the loaded nebulaSet (usually nebulae/default/names.dat)
 	struct NebulaWithReferences {
 		NebulaP nebula;

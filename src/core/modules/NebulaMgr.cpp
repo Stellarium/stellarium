@@ -963,7 +963,6 @@ void NebulaMgr::loadNebulaSet(const QString& setName)
 	QString dsoNamesPath = StelFileMgr::findFile("nebulae/" + setName + "/names.dat");
 
 	dsoArray.clear();
-	dsoIndex.clear();
 	nebGrid.clear();
 
 	if (flagConverter)
@@ -1046,10 +1045,25 @@ QList<StelObjectP> NebulaMgr::searchAround(const Vec3d& av, double limitFov, con
 	return result;
 }
 
+NebulaP NebulaMgr::searchText(QString Nebula::*field, const QString& text) const
+{
+	for (const auto& n : dsoArray)
+	{
+		const QString& value = (*n).*field;
+		// Comparing the size first avoids a function call for most objects
+		if (value.size() == text.size() && value.compare(text, Qt::CaseInsensitive) == 0)
+			return n;
+	}
+	return NebulaP();
+}
+
 NebulaP NebulaMgr::searchDSO(unsigned int DSO) const
 {
-	if (dsoIndex.contains(DSO))
-		return dsoIndex[DSO];
+	if (DSO == 0) // not a valid number
+		return NebulaP();
+	for (const auto& n : dsoArray)
+		if (n->DSO_nb == DSO)
+			return n;
 	return NebulaP();
 }
 
@@ -1176,11 +1190,7 @@ NebulaP NebulaMgr::searchUGC(unsigned int UGC) const
 
 NebulaP NebulaMgr::searchCed(QString Ced) const
 {
-	Ced = Ced.trimmed();
-	for (const auto& n : dsoArray)
-		if (n->Ced_nb.compare(Ced, Qt::CaseInsensitive) == 0)
-			return n;
-	return NebulaP();
+	return searchText(&Nebula::Ced_nb, Ced.trimmed());
 }
 
 NebulaP NebulaMgr::searchArp(unsigned int Arp) const
@@ -1201,65 +1211,37 @@ NebulaP NebulaMgr::searchVV(unsigned int VV) const
 
 NebulaP NebulaMgr::searchPK(QString PK) const
 {
-	PK = PK.trimmed();
-	for (const auto& n : dsoArray)
-		if (n->PK_nb.compare(PK, Qt::CaseInsensitive) == 0)
-			return n;
-	return NebulaP();
+	return searchText(&Nebula::PK_nb, PK.trimmed());
 }
 
 NebulaP NebulaMgr::searchPNG(QString PNG) const
 {
-	PNG = PNG.trimmed();
-	for (const auto& n : dsoArray)
-		if (n->PNG_nb.compare(PNG, Qt::CaseInsensitive) == 0)
-			return n;
-	return NebulaP();
+	return searchText(&Nebula::PNG_nb, PNG.trimmed());
 }
 
 NebulaP NebulaMgr::searchSNRG(QString SNRG) const
 {
-	SNRG = SNRG.trimmed();
-	for (const auto& n : dsoArray)
-		if (n->SNRG_nb.compare(SNRG, Qt::CaseInsensitive) == 0)
-			return n;
-	return NebulaP();
+	return searchText(&Nebula::SNRG_nb, SNRG.trimmed());
 }
 
 NebulaP NebulaMgr::searchACO(QString ACO) const
 {
-	ACO = ACO.trimmed();
-	for (const auto& n : dsoArray)
-		if (n->ACO_nb.compare(ACO, Qt::CaseInsensitive) == 0)
-			return n;
-	return NebulaP();
+	return searchText(&Nebula::ACO_nb, ACO.trimmed());
 }
 
 NebulaP NebulaMgr::searchHCG(QString HCG) const
 {
-	HCG = HCG.trimmed();
-	for (const auto& n : dsoArray)
-		if (n->HCG_nb.compare(HCG, Qt::CaseInsensitive) == 0)
-			return n;
-	return NebulaP();
+	return searchText(&Nebula::HCG_nb, HCG.trimmed());
 }
 
 NebulaP NebulaMgr::searchESO(QString ESO) const
 {
-	ESO = ESO.trimmed();
-	for (const auto& n : dsoArray)
-		if (n->ESO_nb.compare(ESO, Qt::CaseInsensitive) == 0)
-			return n;
-	return NebulaP();
+	return searchText(&Nebula::ESO_nb, ESO.trimmed());
 }
 
 NebulaP NebulaMgr::searchVdBH(QString VdBH) const
 {
-	VdBH = VdBH.trimmed();
-	for (const auto& n : dsoArray)
-		if (n->VdBH_nb.compare(VdBH, Qt::CaseInsensitive) == 0)
-			return n;
-	return NebulaP();
+	return searchText(&Nebula::VdBH_nb, VdBH.trimmed());
 }
 
 NebulaP NebulaMgr::searchDWB(unsigned int DWB) const
@@ -1583,8 +1565,7 @@ bool NebulaMgr::loadDSOCatalog(const QString &filename)
 	qInfo().noquote() << "Loading DSO data ...";
 
 	// Let's begin use gzipped data
-	QDataStream ins(StelUtils::uncompress(in.readAll()));
-	ins.setVersion(QDataStream::Qt_5_2);
+	StelUtils::DataReader ins(StelUtils::uncompress(in.readAll()));
 
 	QString version = "", edition= "";
 	int totalRecords=0;
@@ -1616,13 +1597,11 @@ bool NebulaMgr::loadDSOCatalog(const QString &filename)
 		else
 		{
 			// Create a new Nebula record
-			NebulaP e = NebulaP(new Nebula);
+			NebulaP e = NebulaP::create();
 			e->readDSO(ins);
 
 			dsoArray.append(e);
 			nebGrid.insert(qSharedPointerCast<StelRegionObject>(e));
-			if (e->DSO_nb!=0)
-				dsoIndex.insert(e->DSO_nb, e);
 		}
 		++totalRecords;
 	}

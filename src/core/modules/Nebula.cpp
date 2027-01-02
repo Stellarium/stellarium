@@ -158,7 +158,6 @@ Nebula::Nebula()
 	, nType()
 {
 	outlineSegments.clear();
-	designations.clear();
 }
 
 Nebula::~Nebula()
@@ -267,7 +266,7 @@ QString Nebula::getInfoString(const StelCore *core, const InfoStringGroup& flags
 		if (!nameI18.isEmpty() && !withoutID && flags&Name)
 			oss << "<br>";
 
-		oss << designations.join(" - ");
+		oss << getDesignations().join(" - ");
 	}
 
 	if ((flags&Name) || (flags&CatalogNumber))
@@ -479,7 +478,7 @@ QVariantMap Nebula::getInfoMap(const StelCore *core) const
 	map["type"]=getObjectTypeI18n(); // replace "Nebula" type by detail. This is localized.
 	map.insert("morpho", getMorphologicalTypeString());
 	map.insert("surface-brightness", getSurfaceBrightness(core));
-	map.insert("designations", withoutID ? QString() : designations.join(" - "));
+	map.insert("designations", withoutID ? QString() : getDesignations().join(" - "));
 	map.insert("bmag", bMag);
 	if (vMag < 50 && bMag < 50)
 		map.insert("bV", bMag-vMag);
@@ -1233,36 +1232,14 @@ QString Nebula::getDSODesignation() const
 QString Nebula::getDSODesignationWIC() const
 {
 	if (!withoutID)
-		return designations.first();
+		return getDesignations().constFirst();
 	else
 		return QString();
 }
 
-
-void Nebula::readDSO(QDataStream &in)
+QStringList Nebula::getDesignations() const
 {
-	float	ra, dec;
-	unsigned int oType; // Kludge for MSVC2017
-
-	in	>> DSO_nb >> ra >> dec >> bMag >> vMag >> oType >> mTypeString >> majorAxisSize >> minorAxisSize
-		>> orientationAngle >> redshift >> redshiftErr >> parallax >> parallaxErr >> oDistance >> oDistanceErr
-		>> NGC_nb >> IC_nb >> M_nb >> C_nb >> B_nb >> Sh2_nb >> VdB_nb >> RCW_nb >> LDN_nb >> LBN_nb >> Cr_nb
-		>> Mel_nb >> PGC_nb >> UGC_nb >> Ced_nb >> Arp_nb >> VV_nb >> PK_nb >> PNG_nb >> SNRG_nb >> ACO_nb
-		>> HCG_nb >> ESO_nb >> VdBH_nb >> DWB_nb >> Tr_nb >> St_nb >> Ru_nb >> VdBHa_nb;
-
-	Ced_nb = Ced_nb.trimmed();
-	PK_nb = PK_nb.trimmed();
-	PNG_nb = PNG_nb.trimmed();
-	SNRG_nb = SNRG_nb.trimmed();
-	ACO_nb = ACO_nb.trimmed();
-	HCG_nb = HCG_nb.trimmed();
-	ESO_nb = ESO_nb.trimmed();
-	VdBH_nb = VdBH_nb.trimmed();
-
-	const unsigned int f = NGC_nb + IC_nb + M_nb + C_nb + B_nb + Sh2_nb + VdB_nb + RCW_nb + LDN_nb + LBN_nb + Cr_nb + Mel_nb + PGC_nb + UGC_nb + Arp_nb + VV_nb + DWB_nb + Tr_nb + St_nb + Ru_nb + VdBHa_nb;
-	if (f==0 && Ced_nb.isEmpty() && PK_nb.isEmpty() && PNG_nb.isEmpty() && SNRG_nb.isEmpty() && ACO_nb.isEmpty() && HCG_nb.isEmpty() && ESO_nb.isEmpty() && VdBH_nb.isEmpty())
-		withoutID = true;
-
+	QStringList designations;
 	if (M_nb > 0) designations << QString("M %1").arg(M_nb);
 	if (C_nb > 0)  designations << QString("C %1").arg(C_nb);
 	if (NGC_nb > 0) designations << QString("NGC %1").arg(NGC_nb);
@@ -1292,6 +1269,32 @@ void Nebula::readDSO(QDataStream &in)
 	if (St_nb > 0) designations << QString("St %1").arg(St_nb);
 	if (Ru_nb > 0) designations << QString("Ru %1").arg(Ru_nb);
 	if (VdBHa_nb > 0) designations << QString("vdB-Ha %1").arg(VdBHa_nb);
+	return designations;
+}
+
+void Nebula::readDSO(StelUtils::DataReader &in)
+{
+	float	ra, dec;
+	unsigned int oType; // Kludge for MSVC2017
+
+	in	>> DSO_nb >> ra >> dec >> bMag >> vMag >> oType >> mTypeString >> majorAxisSize >> minorAxisSize
+		>> orientationAngle >> redshift >> redshiftErr >> parallax >> parallaxErr >> oDistance >> oDistanceErr
+		>> NGC_nb >> IC_nb >> M_nb >> C_nb >> B_nb >> Sh2_nb >> VdB_nb >> RCW_nb >> LDN_nb >> LBN_nb >> Cr_nb
+		>> Mel_nb >> PGC_nb >> UGC_nb >> Ced_nb >> Arp_nb >> VV_nb >> PK_nb >> PNG_nb >> SNRG_nb >> ACO_nb
+		>> HCG_nb >> ESO_nb >> VdBH_nb >> DWB_nb >> Tr_nb >> St_nb >> Ru_nb >> VdBHa_nb;
+
+	Ced_nb = Ced_nb.trimmed();
+	PK_nb = PK_nb.trimmed();
+	PNG_nb = PNG_nb.trimmed();
+	SNRG_nb = SNRG_nb.trimmed();
+	ACO_nb = ACO_nb.trimmed();
+	HCG_nb = HCG_nb.trimmed();
+	ESO_nb = ESO_nb.trimmed();
+	VdBH_nb = VdBH_nb.trimmed();
+
+	const unsigned int f = NGC_nb + IC_nb + M_nb + C_nb + B_nb + Sh2_nb + VdB_nb + RCW_nb + LDN_nb + LBN_nb + Cr_nb + Mel_nb + PGC_nb + UGC_nb + Arp_nb + VV_nb + DWB_nb + Tr_nb + St_nb + Ru_nb + VdBHa_nb;
+	if (f==0 && Ced_nb.isEmpty() && PK_nb.isEmpty() && PNG_nb.isEmpty() && SNRG_nb.isEmpty() && ACO_nb.isEmpty() && HCG_nb.isEmpty() && ESO_nb.isEmpty() && VdBH_nb.isEmpty())
+		withoutID = true;
 
 	StelUtils::spheToRect(ra,dec,XYZ);
 	Q_ASSERT(fabs(XYZ.normSquared()-1.)<1e-9);

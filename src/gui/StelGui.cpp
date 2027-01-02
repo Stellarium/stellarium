@@ -764,6 +764,15 @@ void StelGui::resumeScript()
 #endif
 #endif
 
+void StelGui::saveFlag(const QString& key, bool b)
+{
+	if (!initDone) // init() sets what it has just read
+		return;
+	QSettings* conf = StelApp::getInstance().getSettings();
+	conf->setValue(key, b);
+	conf->sync();
+}
+
 void StelGui::setFlagShowFlipButtons(bool b)
 {
 	if (b!=flagShowFlipButtons)
@@ -792,10 +801,7 @@ void StelGui::setFlagShowFlipButtons(bool b)
 			getButtonBar()->hideButton("actionHorizontal_Flip");
 		}
 		flagShowFlipButtons = b;
-		QSettings* conf = StelApp::getInstance().getSettings();
-		Q_ASSERT(conf);
-		conf->setValue("gui/flag_show_flip_buttons", b);
-		conf->sync();
+		saveFlag("gui/flag_show_flip_buttons", b);
 		if (initDone) {
 			skyGui->updateBarsPos();
 		}
@@ -823,10 +829,7 @@ void StelGui::setFlagShowNebulaBackgroundButton(bool b)
 			getButtonBar()->hideButton("actionShow_DSO_Textures");
 		}
 		flagShowNebulaBackgroundButton = b;
-		QSettings* conf = StelApp::getInstance().getSettings();
-		Q_ASSERT(conf);
-		conf->setValue("gui/flag_show_nebulae_background_button", b);
-		conf->sync();
+		saveFlag("gui/flag_show_nebulae_background_button", b);
 		if (initDone) {
 			skyGui->updateBarsPos();
 		}
@@ -852,10 +855,7 @@ void StelGui::setFlagShowObsListButton(bool b)
 			getButtonBar()->hideButton("actionShow_ObsList_Window_Global");
 		}
 		flagShowObsListButton = b;
-		QSettings* conf = StelApp::getInstance().getSettings();
-		Q_ASSERT(conf);
-		conf->setValue("gui/flag_show_obslist_button", b);
-		conf->sync();
+		saveFlag("gui/flag_show_obslist_button", b);
 		if (initDone) {
 			skyGui->updateBarsPos();
 		}
@@ -883,10 +883,7 @@ void StelGui::setFlagShowICRSGridButton(bool b)
 			getButtonBar()->hideButton("actionShow_Equatorial_J2000_Grid");
 		}
 		flagShowICRSGridButton = b;
-		QSettings* conf = StelApp::getInstance().getSettings();
-		Q_ASSERT(conf);
-		conf->setValue("gui/flag_show_icrs_grid_button", b);
-		conf->sync();
+		saveFlag("gui/flag_show_icrs_grid_button", b);
 		if (initDone) {
 			skyGui->updateBarsPos();
 		}
@@ -914,10 +911,7 @@ void StelGui::setFlagShowGalacticGridButton(bool b)
 			getButtonBar()->hideButton("actionShow_Galactic_Grid");
 		}
 		flagShowGalacticGridButton = b;
-		QSettings* conf = StelApp::getInstance().getSettings();
-		Q_ASSERT(conf);
-		conf->setValue("gui/flag_show_galactic_grid_button", b);
-		conf->sync();
+		saveFlag("gui/flag_show_galactic_grid_button", b);
 		if (initDone) {
 			skyGui->updateBarsPos();
 		}
@@ -945,10 +939,7 @@ void StelGui::setFlagShowEclipticGridButton(bool b)
 			getButtonBar()->hideButton("actionShow_Ecliptic_Grid");
 		}
 		flagShowEclipticGridButton = b;
-		QSettings* conf = StelApp::getInstance().getSettings();
-		Q_ASSERT(conf);
-		conf->setValue("gui/flag_show_ecliptic_grid_button", b);
-		conf->sync();
+		saveFlag("gui/flag_show_ecliptic_grid_button", b);
 		if (initDone) {
 			skyGui->updateBarsPos();
 		}
@@ -976,10 +967,7 @@ void StelGui::setFlagShowConstellationBoundariesButton(bool b)
 			getButtonBar()->hideButton("actionShow_Constellation_Boundaries");
 		}
 		flagShowConstellationBoundariesButton = b;
-		QSettings* conf = StelApp::getInstance().getSettings();
-		Q_ASSERT(conf);
-		conf->setValue("gui/flag_show_boundaries_button", b);
-		conf->sync();
+		saveFlag("gui/flag_show_boundaries_button", b);
 		if (initDone) {
 			skyGui->updateBarsPos();
 		}
@@ -1007,10 +995,7 @@ void StelGui::setFlagShowConstellationArtsButton(bool b)
 			getButtonBar()->hideButton("actionShow_Constellation_Art");
 		}
 		flagShowConstellationArtsButton = b;
-		QSettings* conf = StelApp::getInstance().getSettings();
-		Q_ASSERT(conf);
-		conf->setValue("gui/flag_show_constellation_arts_button", b);
-		conf->sync();
+		saveFlag("gui/flag_show_constellation_arts_button", b);
 		if (initDone) {
 			skyGui->updateBarsPos();
 		}
@@ -1038,10 +1023,7 @@ void StelGui::setFlagShowAsterismLinesButton(bool b)
 			getButtonBar()->hideButton("actionShow_Asterism_Lines");
 		}
 		flagShowAsterismLinesButton = b;
-		QSettings* conf = StelApp::getInstance().getSettings();
-		Q_ASSERT(conf);
-		conf->setValue("gui/flag_show_asterism_lines_button", b);
-		conf->sync();
+		saveFlag("gui/flag_show_asterism_lines_button", b);
 		if (initDone) {
 			skyGui->updateBarsPos();
 		}
@@ -1069,10 +1051,7 @@ void StelGui::setFlagShowAsterismLabelsButton(bool b)
 			getButtonBar()->hideButton("actionShow_Asterism_Labels");
 		}
 		flagShowAsterismLabelsButton = b;
-		QSettings* conf = StelApp::getInstance().getSettings();
-		Q_ASSERT(conf);
-		conf->setValue("gui/flag_show_asterism_labels_button", b);
-		conf->sync();
+		saveFlag("gui/flag_show_asterism_labels_button", b);
 		if (initDone) {
 			skyGui->updateBarsPos();
 		}
@@ -1102,10 +1081,7 @@ void StelGui::setFlagShowDSSButton(bool b)
 			getButtonBar()->hideButton("actionShow_Toast_Survey");
 		}
 		flagShowDSSButton = b;
-		QSettings* conf = StelApp::getInstance().getSettings();
-		Q_ASSERT(conf);
-		conf->setValue("gui/flag_show_dss_button", b);
-		conf->sync();
+		saveFlag("gui/flag_show_dss_button", b);
 		emit flagShowDSSButtonChanged(b);
 	}
 }
@@ -1130,10 +1106,7 @@ void StelGui::setFlagShowHiPSButton(bool b)
 			getButtonBar()->hideButton("actionShow_Hips_Surveys");
 		}
 		flagShowHiPSButton = b;
-		QSettings* conf = StelApp::getInstance().getSettings();
-		Q_ASSERT(conf);
-		conf->setValue("gui/flag_show_hips_button", b);
-		conf->sync();
+		saveFlag("gui/flag_show_hips_button", b);
 		emit flagShowHiPSButtonChanged(b);
 	}
 }
@@ -1158,10 +1131,7 @@ void StelGui::setFlagShowGotoSelectedObjectButton(bool b)
 			getButtonBar()->hideButton("actionGoto_Selected_Object");
 		}
 		flagShowGotoSelectedObjectButton = b;
-		QSettings* conf = StelApp::getInstance().getSettings();
-		Q_ASSERT(conf);
-		conf->setValue("gui/flag_show_goto_selected_button", b);
-		conf->sync();
+		saveFlag("gui/flag_show_goto_selected_button", b);
 		emit flagShowGotoSelectedObjectButtonChanged(b);
 	}
 }
@@ -1185,10 +1155,7 @@ void StelGui::setFlagShowNightmodeButton(bool b)
 			getButtonBar()->hideButton("actionShow_Night_Mode");
 		}
 		flagShowNightmodeButton = b;
-		QSettings* conf = StelApp::getInstance().getSettings();
-		Q_ASSERT(conf);
-		conf->setValue("gui/flag_show_nightmode_button", b);
-		conf->sync();
+		saveFlag("gui/flag_show_nightmode_button", b);
 		emit flagShowNightmodeButtonChanged(b);
 	}
 }
@@ -1212,10 +1179,7 @@ void StelGui::setFlagShowFullscreenButton(bool b)
 			getButtonBar()->hideButton("actionSet_Full_Screen_Global");
 		}
 		flagShowFullscreenButton = b;
-		QSettings* conf = StelApp::getInstance().getSettings();
-		Q_ASSERT(conf);
-		conf->setValue("gui/flag_show_fullscreen_button", b);
-		conf->sync();
+		saveFlag("gui/flag_show_fullscreen_button", b);
 		emit flagShowFullscreenButtonChanged(b);
 	}
 }
@@ -1237,10 +1201,7 @@ void StelGui::setFlagShowQuitButton(bool b)
 			getButtonBar()->hideButton("actionQuit_Global");
 		}
 		flagShowQuitButton = b;
-		QSettings* conf = StelApp::getInstance().getSettings();
-		Q_ASSERT(conf);
-		conf->setValue("gui/flag_show_quit_button", b);
-		conf->sync();
+		saveFlag("gui/flag_show_quit_button", b);
 		emit flagShowQuitButtonChanged(b);
 	}
 }
@@ -1262,10 +1223,7 @@ void StelGui::setFlagShowCardinalButton(bool b)
 			getButtonBar()->hideButton("actionShow_Cardinal_Points");
 		}
 		flagShowCardinalButton = b;
-		QSettings* conf = StelApp::getInstance().getSettings();
-		Q_ASSERT(conf);
-		conf->setValue("gui/flag_show_cardinal_button", b);
-		conf->sync();
+		saveFlag("gui/flag_show_cardinal_button", b);
 		emit flagShowCardinalButtonChanged(b);
 	}
 }
@@ -1288,10 +1246,7 @@ void StelGui::setFlagShowCompassButton(bool b)
 			getButtonBar()->hideButton("actionShow_Compass_Marks");
 		}
 		flagShowCompassButton = b;
-		QSettings* conf = StelApp::getInstance().getSettings();
-		Q_ASSERT(conf);
-		conf->setValue("gui/flag_show_compass_button", b);
-		conf->sync();
+		saveFlag("gui/flag_show_compass_button", b);
 		emit flagShowCompassButtonChanged(b);
 	}
 }
@@ -1301,10 +1256,7 @@ void StelGui::setFlagUseButtonsBackground(bool b)
 	if (b!=flagUseButtonsBackground)
 	{
 		flagUseButtonsBackground=b;
-		QSettings* conf = StelApp::getInstance().getSettings();
-		Q_ASSERT(conf);
-		conf->setValue("gui/flag_show_buttons_background", b);
-		conf->sync();
+		saveFlag("gui/flag_show_buttons_background", b);
 		emit flagUseButtonsBackgroundChanged(b);
 	}
 }
@@ -1314,10 +1266,7 @@ void StelGui::setFlagUseKineticScrolling(bool b)
 	if (b!=flagUseKineticScrolling)
 	{
 		flagUseKineticScrolling=b;
-		QSettings* conf = StelApp::getInstance().getSettings();
-		Q_ASSERT(conf);
-		conf->setValue("gui/flag_enable_kinetic_scrolling", b);
-		conf->sync();
+		saveFlag("gui/flag_enable_kinetic_scrolling", b);
 		emit flagUseKineticScrollingChanged(b);
 	}
 }
@@ -1327,10 +1276,7 @@ void StelGui::setFlagEnableFocusOnDaySpinner(bool b)
 	if (b!=flagEnableFocusOnDaySpinner)
 	{
 		flagEnableFocusOnDaySpinner=b;
-		QSettings* conf = StelApp::getInstance().getSettings();
-		Q_ASSERT(conf);
-		conf->setValue("gui/flag_focus_day_spinner", b);
-		conf->sync();
+		saveFlag("gui/flag_focus_day_spinner", b);
 		emit flagEnableFocusOnDaySpinnerChanged(b);
 	}
 }

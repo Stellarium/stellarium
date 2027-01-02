@@ -87,6 +87,7 @@ private slots:
 	void testJDToQDateTime();
 	void testHoursFromJD();
 	void testTrunc();
+	void testDataReader();
 };
 
 #endif // _TESTCONVERSIONS_HPP

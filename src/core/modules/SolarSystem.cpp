@@ -895,6 +895,7 @@ bool SolarSystem::loadPlanets(const QString& filePath)
 	//int totalPlanets=0;
 
 	// qDebug() << "Adding " << orderedSections.size() << "objects...";
+	const auto textureFiles = Planet::listTextures();
 	for (int i = 0;i<orderedSections.size();++i)
 	{
 		// qDebug() << "Processing entry" << orderedSections.at(i);
@@ -1432,6 +1433,7 @@ bool SolarSystem::loadPlanets(const QString& filePath)
 			parent->satellites.append(newP);
 			newP->parent = parent;
 		}
+		newP->loadTextures(textureFiles);
 		if (secname==L1S("earth")) earth = newP;
 		if (secname==L1S("sun")) sun = newP;
 		if (secname==L1S("moon")) moon = newP;

@@ -50,7 +50,7 @@
 #include <QGlobalStatic>
 #include <QTextStream>
 #include <QFile>
-#include <QBuffer>
+#include <QtEndian>
 #include <QSettings>
 #include <QString>
 #include <QRegularExpression>
@@ -104,7 +104,7 @@ QHash<StarId, varstar> StarMgr::varStarsMap;
 QHash<QString, StarId> StarMgr::varStarsIndex;
 QHash<StarId, wds> StarMgr::wdsStarsMap;
 QHash<QString, StarId> StarMgr::wdsStarsIndex;
-QMap<QString, crossid> StarMgr::crossIdMap;
+QHash<QPair<StarId, int>, crossid> StarMgr::crossIdMap;
 QHash<int, StarId> StarMgr::saoStarsIndex;
 QHash<int, StarId> StarMgr::hdStarsIndex;
 QHash<int, StarId> StarMgr::hrStarsIndex;
@@ -235,17 +235,13 @@ QString StarMgr::getSciExtraDesignation(StarId hip)
 	return sciExtraDesignationsMap.value(hip, QString());
 }
 
-QString StarMgr::getCrossIdentificationDesignations(const QString &hip)
+QString StarMgr::getCrossIdentificationDesignations(StarId hip, int componentId)
 {
-	Q_ASSERT(hip==hip.trimmed());
 	QStringList designations;
-	//auto cr = crossIdMap.find(hip);
-	//if (cr==crossIdMap.end() && hip.right(1).toUInt()==0) // What was the purpose of this? check for 0 (bug) or space (just trim!)?
-	//	cr = crossIdMap.find(hip.left(hip.size()-1));
-
-	if (crossIdMap.contains(hip))
+	const auto cr = crossIdMap.constFind({hip, componentId});
+	if (cr != crossIdMap.constEnd())
 	{
-		crossid crossIdData = crossIdMap.value(hip);
+		const crossid& crossIdData = *cr;
 		if (crossIdData.hr>0)
 			designations << QString("HR %1").arg(crossIdData.hr);
 
@@ -655,6 +651,7 @@ void StarMgr::populateHipparcosLists()
 	classicalCepheidsTypeStars.clear();
 	carbonStars.clear();
 	bariumStars.clear();
+	hipparcosStars.reserve(NR_OF_HIP);
 	const int pmLimit = 1000; // arc-second per year!
 	for (int hip=0; hip<=NR_OF_HIP; hip++)
 	{
@@ -665,30 +662,31 @@ void StarMgr::populateHipparcosLists()
 			const SpecialZoneData<Star1> *const z = hipIndex[hip].z;
 			StelObjectP so = s->createStelObject(a,z);
 			hipparcosStars.push_back(so);
-			QString spectrum = convertToSpectralType(s->getSpInt());
+			const QString spectrum = convertToSpectralType(s->getSpInt());
+			const QChar spectralClass = spectrum.isEmpty() ? QChar() : spectrum.at(0).toUpper();
 			// Carbon stars have spectral type, which start with C letter
-			if (spectrum.startsWith("C", Qt::CaseInsensitive))
+			if (spectralClass == 'C')
 				carbonStars.push_back(so);
 
 			// Barium stars have spectral class G to K and contains "Ba" string
-			if ((spectrum.startsWith("G", Qt::CaseInsensitive) || spectrum.startsWith("K", Qt::CaseInsensitive)) && spectrum.contains("Ba", Qt::CaseSensitive))
+			if ((spectralClass == 'G' || spectralClass == 'K') && spectrum.contains("Ba", Qt::CaseSensitive))
 				bariumStars.push_back(so);
 
-			if (!getGcvsVariabilityType(s->getHip()).isEmpty())
+			const auto var = varStarsMap.constFind(s->getHip());
+			if (var != varStarsMap.constEnd() && !var->vtype.isEmpty())
 			{
-				QPair<StelObjectP, float> sa(so, static_cast<float>(getGcvsPeriod(s->getHip())));
+				QPair<StelObjectP, float> sa(so, static_cast<float>(var->period));
 				variableHipStars.push_back(sa);
 				
-				QString vartype = getGcvsVariabilityType(s->getHip());
+				const QString& vartype = var->vtype;
 				if (vartype.contains("EA"))
 					algolTypeStars.push_back(QPair<StelObjectP, float>(so, sa.second));
 				else if (vartype.contains("DCEP") && !vartype.contains("DCEPS"))
 					classicalCepheidsTypeStars.push_back(QPair<StelObjectP, float>(so, sa.second));
 			}
-			if (!getWdsDesignation(s->getHip()).isEmpty())
-			{
-				doubleHipStars.push_back(QPair<StelObjectP, float>(so, getWdsLastSeparation(s->getHip())));
-			}
+			const auto dbl = wdsStarsMap.constFind(s->getHip());
+			if (dbl != wdsStarsMap.constEnd())
+				doubleHipStars.push_back(QPair<StelObjectP, float>(so, dbl->separation));
 			float pm = s->getPMTotal();
 			if (qAbs(pm)>=pmLimit)
 			{
@@ -980,6 +978,18 @@ void StarMgr::loadCultureSpecificNames(const QJsonObject& data, const QMap<QStri
 	}
 }
 
+//! Like QByteArray::split(), but the parts are not copied. They are only valid as long as data is.
+static QList<QByteArray> splitView(const QByteArray& data, char separator)
+{
+	QList<QByteArray> parts;
+	parts.reserve(data.count(separator) + 1);
+	int start = 0;
+	for (int end; (end = data.indexOf(separator, start)) >= 0; start = end + 1)
+		parts << QByteArray::fromRawData(data.constData() + start, end - start);
+	parts << QByteArray::fromRawData(data.constData() + start, data.size() - start);
+	return parts;
+}
+
 // Load scientific designations from file
 void StarMgr::loadSciDesignations(const QString& sciNameFile, QHash<StarId, QString>&map, QHash<QString, StarId>&index)
 {
@@ -993,7 +1003,7 @@ void StarMgr::loadSciDesignations(const QString& sciNameFile, QHash<StarId, QStr
 		qWarning().noquote() << "Could not open" << QDir::toNativeSeparators(sciNameFile);
 		return;
 	}
-	const QStringList& allRecords = QString::fromUtf8(snFile.readAll()).split('\n');
+	const QByteArray data = snFile.readAll();
 	snFile.close();
 
 	int readOk=0;
@@ -1002,7 +1012,10 @@ void StarMgr::loadSciDesignations(const QString& sciNameFile, QHash<StarId, QStr
 	// record structure is delimited with a | character. Example record strings:
 	// " 10819|c_And"
 	// "113726|1_And"
-	for (const QString& record : allRecords)
+	const QList<QByteArray> records = splitView(data, '\n');
+	map.reserve(records.size());
+	index.reserve(records.size());
+	for (const QByteArray& record : records)
 	{
 		++lineNumber;
 		// skip comments and empty lines
@@ -1010,7 +1023,7 @@ void StarMgr::loadSciDesignations(const QString& sciNameFile, QHash<StarId, QStr
 			continue;
 
 		++totalRecords;
-		const QStringList& fields = record.split('|');
+		const QList<QByteArray> fields = splitView(record, '|');
 		if (fields.size()!=2)
 		{
 			qWarning().noquote() << "Parse error at line" << lineNumber << "in" << QDir::toNativeSeparators(sciNameFile)
@@ -1029,7 +1042,7 @@ void StarMgr::loadSciDesignations(const QString& sciNameFile, QHash<StarId, QStr
 				continue;
 			}
 
-			QString sci_name = fields.at(1).trimmed();
+			QString sci_name = QString::fromUtf8(fields.at(1)).trimmed();
 			if (sci_name.isEmpty())
 			{
 				qWarning().noquote() << "Parse error at line" << lineNumber << "in" << QDir::toNativeSeparators(sciNameFile)
@@ -1067,7 +1080,7 @@ void StarMgr::loadGcvs(const QString& GcvsFileName)
 		qDebug().noquote() << "Cannot open file" << QDir::toNativeSeparators(GcvsFileName);
 		return;
 	}
-	QByteArray data = StelUtils::uncompress(vsFile);
+	const QByteArray data = StelUtils::uncompress(vsFile);
 	vsFile.close();
 	//check if decompressing was successful
 	if(data.isEmpty())
@@ -1075,9 +1088,6 @@ void StarMgr::loadGcvs(const QString& GcvsFileName)
 		qDebug().noquote() << "Could not decompress file" << QDir::toNativeSeparators(GcvsFileName);
 		return;
 	}
-	//create and open a QBuffer for reading
-	QBuffer buf(&data);
-	buf.open(QIODevice::ReadOnly);
 
 	int readOk=0;
 	int totalRecords=0;
@@ -1085,21 +1095,22 @@ void StarMgr::loadGcvs(const QString& GcvsFileName)
 	static const QRegularExpression versionRx("\\s*Version:\\s*([\\d\\-\\.]+)\\s*");
 
 	// record structure is delimited with a tab character.
-	while (!buf.atEnd())
+	const QList<QByteArray> records = splitView(data, '\n');
+	varStarsMap.reserve(records.size());
+	varStarsIndex.reserve(records.size());
+	for (const QByteArray& record : records)
 	{
-		QString record = QString::fromUtf8(buf.readLine());
-
 		// skip comments and empty lines
 		if (record.startsWith("//") || record.startsWith("#") || record.isEmpty())
 		{
-			QRegularExpressionMatch versionMatch=versionRx.match(record);
+			QRegularExpressionMatch versionMatch=versionRx.match(QString::fromUtf8(record));
 			if (versionMatch.hasMatch())
 				qInfo().noquote() << "[...]" << QString("GCVS %1").arg(versionMatch.captured(1).trimmed());
 			continue;
 		}
 
 		totalRecords++;
-		const QStringList& fields = record.split('\t');
+		const QList<QByteArray> fields = splitView(record, '\t');
 
 		bool ok;
 		StarId hip = fields.at(0).toLongLong(&ok);
@@ -1112,24 +1123,23 @@ void StarMgr::loadGcvs(const QString& GcvsFileName)
 
 		varstar variableStar;
 
-		variableStar.designation = fields.at(1).trimmed();
-		variableStar.vtype = fields.at(2).trimmed();
+		variableStar.designation = QString::fromUtf8(fields.at(1)).trimmed();
+		variableStar.vtype = QString::fromUtf8(fields.at(2)).trimmed();
 		variableStar.maxmag = fields.at(3).isEmpty() ? 99.f : fields.at(3).toFloat();
 		variableStar.mflag = fields.at(4).toInt();
 		variableStar.min1mag = fields.at(5).isEmpty() ? 99.f : fields.at(5).toFloat();
 		variableStar.min2mag = fields.at(6).isEmpty() ? 99.f : fields.at(6).toFloat();
-		variableStar.photosys = fields.at(7).trimmed();
+		variableStar.photosys = QString::fromUtf8(fields.at(7)).trimmed();
 		variableStar.epoch = fields.at(8).toDouble();
 		variableStar.period = fields.at(9).toDouble();
 		variableStar.Mm = fields.at(10).toInt();
-		variableStar.stype = fields.at(11).trimmed();
+		variableStar.stype = QString::fromUtf8(fields.at(11)).trimmed();
 
 		varStarsMap[hip] = variableStar;
 		varStarsIndex[variableStar.designation.toUpper()] = hip;
 		++readOk;
 	}
 
-	buf.close();
 	qInfo().noquote() << "Loaded" << readOk << "/" << totalRecords << "variable stars";
 }
 
@@ -1146,7 +1156,7 @@ void StarMgr::loadWds(const QString& WdsFileName)
 		qWarning().noquote() << "Could not open" << QDir::toNativeSeparators(WdsFileName);
 		return;
 	}
-	const QStringList& allRecords = QString::fromUtf8(dsFile.readAll()).split('\n');
+	const QByteArray data = dsFile.readAll();
 	dsFile.close();
 
 	int readOk=0;
@@ -1154,7 +1164,10 @@ void StarMgr::loadWds(const QString& WdsFileName)
 	int lineNumber=0;
 
 	// record structure is delimited with a tab character.
-	for (const auto& record : allRecords)
+	const QList<QByteArray> records = splitView(data, '\n');
+	wdsStarsMap.reserve(records.size());
+	wdsStarsIndex.reserve(records.size());
+	for (const QByteArray& record : records)
 	{
 		++lineNumber;
 		// skip comments and empty lines
@@ -1162,7 +1175,7 @@ void StarMgr::loadWds(const QString& WdsFileName)
 			continue;
 
 		++totalRecords;
-		const QStringList& fields = record.split('\t');
+		const QList<QByteArray> fields = splitView(record, '\t');
 
 		bool ok;
 		StarId hip = fields.at(0).toLongLong(&ok);
@@ -1180,7 +1193,7 @@ void StarMgr::loadWds(const QString& WdsFileName)
 			continue;
 		}
 
-		wds doubleStar = {fields.at(1).trimmed(), fields.at(2).toInt(), fields.at(3).toFloat(),fields.at(4).toFloat()};
+		wds doubleStar = {QString::fromUtf8(fields.at(1)).trimmed(), fields.at(2).toInt(), fields.at(3).toFloat(),fields.at(4).toFloat()};
 		wdsStarsMap[hip] = doubleStar;
 		wdsStarsIndex[QString("WDS J%1").arg(doubleStar.designation.toUpper())] = hip;
 		++readOk;
@@ -1205,51 +1218,37 @@ void StarMgr::loadCrossIdentificationData(const QString& crossIdFile)
 		return;
 	}
 
-	QDataStream in(&ciFile);
-	in.setByteOrder(QDataStream::LittleEndian);
+	const QByteArray data = ciFile.readAll();
+	constexpr int recordSize = 21; // number (8 bytes), component (1), SAO, HD, HR (4 each), little endian
+	if (data.size() % recordSize)
+		qWarning().noquote() << "Incomplete last record in" << QDir::toNativeSeparators(crossIdFile);
+	const int totalRecords = data.size() / recordSize;
+	crossIdMap.reserve(totalRecords);
+	saoStarsIndex.reserve(totalRecords);
+	hdStarsIndex.reserve(totalRecords);
 
 	crossid crossIdData;
 
-	int readOk = 0;
-	int totalRecords = 0;
-	StarId hip;
-	unsigned char component;
-	int sao, hd, hr;
-	QString hipstar;
-	quint64 hipTemp;
-
-	while (!in.atEnd())
+	for (int i = 0; i < totalRecords; ++i)
 	{
-		++totalRecords;
+		const char* record = data.constData() + i * recordSize;
+		const StarId hip = qFromLittleEndian<quint64>(record);
+		const unsigned char component = record[8];
+		crossIdData.sao = qFromLittleEndian<qint32>(record + 9);
+		crossIdData.hd = qFromLittleEndian<qint32>(record + 13);
+		crossIdData.hr = qFromLittleEndian<qint32>(record + 17);
 
-		in >> hipTemp >> component >> sao >> hd >> hr;
-		hip = static_cast<StarId>(hipTemp);
-
-		if (in.status() != QDataStream::Ok)
-		{
-			qWarning().noquote() << "Parse error in" << QDir::toNativeSeparators(crossIdFile)
-						 << " - failed to read data";
-			break;
-		}
-
-		hipstar = QString("%1%2").arg(hip).arg(component == 0 ? QString() : QString(QChar('A' + component - 1)));
-		crossIdData.sao = sao;
-		crossIdData.hd = hd;
-		crossIdData.hr = hr;
-
-		crossIdMap[hipstar] = crossIdData;
+		crossIdMap[{hip, component}] = crossIdData;
 		if (crossIdData.sao > 0)
 			saoStarsIndex[crossIdData.sao] = hip;
 		if (crossIdData.hd > 0)
 			hdStarsIndex[crossIdData.hd] = hip;
 		if (crossIdData.hr > 0)
 			hrStarsIndex[crossIdData.hr] = hip;
-
-		++readOk;
 	}
 
 	ciFile.close();
-	qInfo().noquote() << "Loaded" << readOk << "/" << totalRecords << "cross-identification data records for stars";
+	qInfo().noquote() << "Loaded" << totalRecords << "cross-identification data records for stars";
 }
 
 // load binary system orbital parameters data

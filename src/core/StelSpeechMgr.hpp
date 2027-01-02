@@ -135,6 +135,8 @@ private:
 	void initNarrationFlagsFromConfig(QSettings *conf);
 
 #if defined(ENABLE_SPEECH)
+	//! Pick the configured engine and create it. Called by the first enabled().
+	void createEngine();
 	//! Set necessary things after engine change. This is triggered by setEngine()
 	void onEngineReady();
 	//! Set necessary things after application language change:
@@ -154,6 +156,7 @@ private:
 	QVoice findVoice(QString &name) const;
 
 	QTextToSpeech *m_speech = nullptr;
+	bool engineCreationTried = false;
 	QList<QVoice> m_voices;
 #endif
 

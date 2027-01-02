@@ -160,7 +160,6 @@ QString StelSkyCultureMgr::getSkyCultureEnglishName(const QString& idFromJSON) c
 StelSkyCultureMgr::StelSkyCultureMgr(): flagOverrideUseCommonNames(false), flagUseAbbreviatedNames(false)
 {
 	setObjectName("StelSkyCultureMgr");        
-	makeCulturesList(); // First load needed for testing only.
 }
 
 StelSkyCultureMgr::~StelSkyCultureMgr()
@@ -169,23 +168,23 @@ StelSkyCultureMgr::~StelSkyCultureMgr()
 
 namespace
 {
-//! Sets the overall [begin, end] year span of a sky culture from the time properties of its
+//! Returns the overall [begin, end] year span of a sky culture from the time properties of its
 //! territory.geojson polygon features. When no territory file or usable feature exists, the span
 //! defaults to the "unknown/present" sentinels.
-void deriveTimeSpanFromTerritory(const QString& cultureDir, int& beginTime, int& endTime)
+QPair<int, int> deriveTimeSpanFromTerritory(const QString& cultureDir)
 {
-	beginTime = StelSkyCulture::unknownBeginTime;
-	endTime   = StelSkyCulture::presentEndTime;
+	int beginTime = StelSkyCulture::unknownBeginTime;
+	int endTime   = StelSkyCulture::presentEndTime;
 
 	const QString filePath = StelFileMgr::findFile("skycultures/" + cultureDir + "/territory.geojson");
-	if (filePath.isEmpty()) return;
+	if (filePath.isEmpty()) return {beginTime, endTime};
 
 	QFile file(filePath);
-	if (!file.open(QFile::ReadOnly)) return;
+	if (!file.open(QFile::ReadOnly)) return {beginTime, endTime};
 
 	QJsonParseError error;
 	const auto jsonDoc = QJsonDocument::fromJson(file.readAll(), &error);
-	if (error.error != QJsonParseError::NoError || !jsonDoc.isObject()) return;
+	if (error.error != QJsonParseError::NoError || !jsonDoc.isObject()) return {beginTime, endTime};
 
 	const auto features = jsonDoc.object().value("features").toArray();
 	bool found          = false;
@@ -206,6 +205,7 @@ void deriveTimeSpanFromTerritory(const QString& cultureDir, int& beginTime, int&
 			endTime   = featureEnd > endTime ? featureEnd : endTime;
 		}
 	}
+	return {beginTime, endTime};
 }
 } // anonymous namespace
 
@@ -255,7 +255,7 @@ void StelSkyCultureMgr::makeCulturesList()
 		const auto data = jsonDoc.object();
 
 		auto& culture = dirToNameEnglish[dir];
-		culture.path = StelFileMgr::dirName(filePath);
+		culture.path = QFileInfo(filePath).absolutePath();
 		const auto id = data["id"].toString();
 		if(id != dir)
 			qWarning() << "Sky culture id" << id << "doesn't match directory name" << dir;
@@ -271,9 +271,6 @@ void StelSkyCultureMgr::makeCulturesList()
 			culture.region = QJsonArray();
 			culture.region.append(data["region"]);
 		}
-		// The culture's time span is derived from its territory polygons (territory.geojson);
-		// any dates in index.json are intentionally ignored.
-		deriveTimeSpanFromTerritory(dir, culture.beginTime, culture.endTime);
 		if (data["constellations"].isArray())
 		{
 			culture.constellations = data["constellations"].toArray();
@@ -349,7 +346,7 @@ void StelSkyCultureMgr::init()
 	setFlagOverrideUseCommonNames(settings->value("viewing/flag_skyculture_always_fallback_to_international_names", false).toBool());
 	setFlagUseAbbreviatedNames(settings->value("viewing/flag_constellation_abbreviations", false).toBool());
 
-	makeCulturesList(); // Reload after setting this flag!
+	makeCulturesList(); // Needs the flags set above
 	defaultSkyCultureID = StelApp::getInstance().getSettings()->value("localization/sky_culture", "modern").toString();
 	if (defaultSkyCultureID=="western") // switch to new Sky Culture ID
 		defaultSkyCultureID = "modern";
@@ -716,7 +713,9 @@ QMap<QString, QPair<int, int>> StelSkyCultureMgr::getSkyCultureTimeLimitMapI18(v
 	while (i.hasNext())
 	{
 		i.next();
-		translatedCultureTimeMap.insert(trans.qtranslate(i.value().englishName, "sky culture"), QPair<int, int>(i.value().beginTime, i.value().endTime));
+		// The time span is derived from the culture's territory polygons (territory.geojson);
+		// any dates in index.json are intentionally ignored.
+		translatedCultureTimeMap.insert(trans.qtranslate(i.value().englishName, "sky culture"), deriveTimeSpanFromTerritory(i.key()));
 	}
 
 	return translatedCultureTimeMap;

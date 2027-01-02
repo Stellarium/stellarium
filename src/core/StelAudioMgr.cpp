@@ -28,7 +28,9 @@
 StelAudioMgr::StelAudioMgr(bool enable): enabled(enable)
 {
 #if (QT_VERSION>=QT_VERSION_CHECK(6,0,0))
-	audioOutput=(enabled ? new QAudioOutput() : nullptr);
+	// Created when a sound is first played: creating it starts the multimedia backend,
+	// which takes several hundred ms on Windows, and most sessions play no sound.
+	audioOutput=nullptr;
 #endif
 }
 
@@ -85,6 +87,8 @@ void StelAudioMgr::playSound(const QString& id)
 		{
 			// if already playing, stop and play from the start
 			#if (QT_VERSION>=QT_VERSION_CHECK(6,0,0))
+			if (!audioOutput)
+				audioOutput = new QAudioOutput();
 			audioObjects[id]->setAudioOutput(audioOutput);
 			if (audioObjects[id]->playbackState()==QMediaPlayer::PlayingState)
 			#else

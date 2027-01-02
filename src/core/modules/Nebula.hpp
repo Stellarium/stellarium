@@ -29,7 +29,7 @@
 #include <QString>
 
 class StelPainter;
-class QDataStream;
+namespace StelUtils { class DataReader; }
 
 // This only draws nebula icons. For the DSO images, see StelSkylayerMgr and StelSkyImageTile.
 class Nebula : public StelObject
@@ -295,7 +295,9 @@ private:
 		}
 	}	
 
-	void readDSO(QDataStream& in);
+	void readDSO(StelUtils::DataReader& in);
+	//! Get the designations of this object in all catalogs, in order of priority
+	QStringList getDesignations() const;
 
 	void drawLabel(StelPainter& sPainter, float maxMagLabel) const;
 	void drawHints(StelPainter& sPainter, float maxMagHints, StelCore *core) const;
@@ -376,7 +378,6 @@ private:
 	NebulaType nType;
 
 	SphericalRegionP pointRegion;
-	QStringList designations;       // List of Catalog number entries
 
 	static StelTextureSP texRegion;				// The symbolic dashed shape texture
 	static StelTextureSP texPointElement;

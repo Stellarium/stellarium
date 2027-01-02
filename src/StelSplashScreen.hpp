@@ -22,7 +22,9 @@
 #include <memory>
 #include <QThread>
 #include <QApplication>
-#include <QSplashScreen>
+#include <QColor>
+#include <QPixmap>
+#include <QWidget>
 
 class SplashTextHolder;
 struct SplashScreenTextHorizMetrics
@@ -32,11 +34,16 @@ struct SplashScreenTextHorizMetrics
 };
 class SplashScreen
 {
-	class SplashScreenWidget : public QSplashScreen
+	class SplashScreenWidget : public QWidget
 	{
 		QPixmap makePixmap(double sizeRatio);
 	public:
 		SplashScreenWidget(double sizeRatio);
+		//! Show the pixmap at its own size, centred on the primary screen.
+		void setPixmap(const QPixmap& pixmap);
+		//! Draw a message over the pixmap and repaint at once.
+		void showMessage(const QString& message, int alignment, const QColor& color);
+		void clearMessage();
 		void ensureFirstPaint() const
 		{
 			while(!painted)
@@ -51,6 +58,10 @@ class SplashScreen
 
 	private:
 		std::unique_ptr<SplashTextHolder> textHolder;
+		QPixmap pixmap;
+		QString message;
+		int messageAlignment = Qt::AlignLeft;
+		QColor messageColor = Qt::black;
 		QFont splashFont;
 		QFont titleFont;
 		QFont subtitleFont;
@@ -66,7 +77,7 @@ class SplashScreen
 
 public:
 	static void present(double sizeRatio);
-	static void finish(QWidget* mainWindow);
+	static void finish();
 	static void showMessage(QString const& message);
 	static void clearMessage();
 };
