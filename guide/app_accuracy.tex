@@ -214,8 +214,10 @@ osculating period:
   JPL satellite ephemerides and drift significantly over multi-decade
   spans (for instance, Ophelia by $26.6\degree/\mathrm{yr}$, Naiad by
   $5.2\degree/\mathrm{yr}$, and Pan by $4.5\degree/\mathrm{yr}$). Their
-  \texttt{orbit\_Period} values were therefore fitted directly to JPL
-  Horizons over 2000--2035. For all six inner moons of Neptune, the
+  \texttt{orbit\_Period} values were therefore fitted directly from JPL
+  Horizons body-equator elements with \file{util/fit\_moon\_mean\_period.py}
+  using its default parameters (\texttt{--start 2000-01-01 --stop 2035-01-01
+  --step "30 d"}). For all six inner moons of Neptune, the
   fitted mean motions agree with the independent integrated orbital fits
   of \citet[Table~7]{Brozovic:2020} to all published decimal places.
 \end{itemize}
@@ -240,11 +242,11 @@ moons remain within $1.1\degree$--$3.9\degree$ over the same interval.
 \emph{Moon} & \emph{Parent} & \emph{Max err.\ ($\degree$)} & \emph{Period source} & \emph{Dominant residual} \\
 \midrule
 Atlas      & Saturn  &   9.2 & Horizons fit & Mutual resonant libration \\
-Epimetheus & Saturn  & 173.3 & Horizons fit & 4-yr horseshoe orbit swap \\
-Janus      & Saturn  &  72.0 & Horizons fit & 4-yr horseshoe orbit swap \\
+Epimetheus & Saturn  & 173.7 & Horizons fit & 4-yr horseshoe orbit swap \\
+Janus      & Saturn  &  72.7 & Horizons fit & 4-yr horseshoe orbit swap \\
 Pan        & Saturn  &   0.6 & Horizons fit & Small perturbations \\
-Pandora    & Saturn  &  12.0 & Horizons fit & Mutual resonant libration \\
-Prometheus & Saturn  &   6.2 & Horizons fit & Mutual resonant libration \\
+Pandora    & Saturn  &  12.1 & Horizons fit & Mutual resonant libration \\
+Prometheus & Saturn  &   6.3 & Horizons fit & Mutual resonant libration \\
 \midrule
 Cordelia   & Uranus  &   0.4 & Horizons fit & Small perturbations \\
 Cressida   & Uranus  &   3.5 & Horizons fit & Nodal precession ($\le 2i$) \\
@@ -255,7 +257,7 @@ Puck       & Uranus  &   2.8 & Horizons fit & Nodal precession ($\le 2i$) \\
 \midrule
 Despina    & Neptune &   0.2 & Horizons / \citet{Brozovic:2020} & Small perturbations \\
 Galatea    & Neptune &   0.2 & Horizons / \citet{Brozovic:2020} & Small perturbations \\
-Larissa    & Neptune &   0.4 & Horizons / \citet{Brozovic:2020} & Small perturbations \\
+Larissa    & Neptune &   0.6 & Horizons / \citet{Brozovic:2020} & Small perturbations \\
 Naiad      & Neptune &   9.5 & Horizons / \citet{Brozovic:2020} & Nodal precession ($\le 2i$) \\
 Proteus    & Neptune &   0.2 & Horizons / \citet{Brozovic:2020} & Small perturbations \\
 Thalassa   & Neptune &   0.3 & Horizons / \citet{Brozovic:2020} & Small perturbations \\
@@ -286,7 +288,7 @@ the mean sidereal period of close-in moons:
   Python~3 and \texttt{requests}):
 \begin{commands}
 python3 util/fit_moon_mean_period.py naiad \
-    --start 2000-01-01 --stop 2035-01-01
+    --start 2000-01-01 --stop 2035-01-01 --step "30 d"
 \end{commands}
   The script first queries a short hourly series to establish an unaliased
   initial mean motion, then fetches monthly (default \texttt{30 d})
