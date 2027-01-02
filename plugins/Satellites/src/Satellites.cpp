@@ -2793,7 +2793,11 @@ void Satellites::saveDownloadedUpdate(QNetworkReply* reply)
 	}
 	else
 	{
-		qWarning().nospace() << "[Satellites] FAILED to download " << reply->url().toString(QUrl::RemoveUserInfo) << ". Error " << reply->error() << ": " << reply->errorString();
+		const auto httpStatus = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute);
+		const auto httpStatusStr = httpStatus.isValid() ? QString("; HTTP status: %1").arg(httpStatus.toInt()) : "";
+		qWarning().nospace() << "[Satellites] FAILED to download " << reply->url().toString(QUrl::RemoveUserInfo)
+		                     << ". Error " << reply->error() << ": " << reply->errorString()
+		                     << qUtf8Printable(httpStatusStr);
 		weHadAnErrorDuringLastUpdate=true;
 		handleErrorReply(reply);
 		emit updateStateChanged(DownloadError);
