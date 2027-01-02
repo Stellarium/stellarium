@@ -293,12 +293,10 @@ void TestStelSphericalGeometry::benchmarkGetIntersection()
 	SphericalRegionP bug1 = SphericalRegionP::loadFromJson("{\"worldCoords\": [[[123.023842, -49.177087], [122.167613, -49.177087], [122.167613, -48.631248], [123.023842, -48.631248]]]}");
 	SphericalRegionP bug2 = SphericalRegionP::loadFromJson("{\"worldCoords\": [[[123.028902, -49.677124], [122.163995, -49.677124], [122.163995, -49.131382], [123.028902, -49.131382]]]}");
 	QVERIFY(bug1->intersects(bug2));
-#if (QT_VERSION<QT_VERSION_CHECK(6,0,0))
 	SphericalRegionP res;
 	QBENCHMARK {
 		res = bug1->getIntersection(bug2);
 	}
-#endif
 }
 
 void TestStelSphericalGeometry::testEnlarge()
@@ -309,6 +307,52 @@ void TestStelSphericalGeometry::testEnlarge()
 	{
 		QVERIFY(reg->getEnlarged(margin)->contains(reg));
 	}
+}
+
+void TestStelSphericalGeometry::testPointUnion()
+{
+	const SphericalPoint point(Vec3d(1.,0.,0.));
+	const SphericalPoint samePoint(point.n);
+	const EmptySphericalRegion empty;
+	const SphericalPolygon emptyPolygon;
+	const auto verifyPoint = [&point](const SphericalRegionP& result)
+	{
+		QCOMPARE(result->getType(), SphericalRegion::Point);
+		QVERIFY(result->contains(point.n));
+	};
+	verifyPoint(point.getUnion(samePoint));
+	verifyPoint(point.getUnion(empty));
+	verifyPoint(empty.getUnion(point));
+	verifyPoint(point.getUnion(emptyPolygon));
+	verifyPoint(emptyPolygon.getUnion(point));
+	verifyPoint(empty.getUnion(&point));
+}
+
+void TestStelSphericalGeometry::testCapPolygonIntersection()
+{
+	const auto direction = [](double lon, double lat)
+	{
+		Vec3d v;
+		StelUtils::spheToRect(lon*M_PI_180, lat*M_PI_180, v);
+		return v;
+	};
+	const QVector<Vec3d> corners{direction(10.,10.), direction(10.,20.), direction(20.,20.), direction(20.,10.)};
+	const SphericalPolygon polygon(corners);
+	const SphericalConvexPolygon convex(corners);
+	const auto check = [&](double lon, double lat, double radius, bool expected)
+	{
+		const SphericalCap cap(direction(lon,lat), std::cos(radius*M_PI_180));
+		QCOMPARE(polygon.intersects(cap), expected);
+		QCOMPARE(cap.intersects(polygon), expected);
+		QCOMPARE(convex.intersects(cap), expected);
+		QCOMPARE(cap.intersects(convex), expected);
+	};
+	// Both extended sides meet the cap, but the nearest corner is about 1.4 degrees away.
+	check(9., 9., 1.2, false);
+	check(9., 9., 1.5, true);
+	check(9., 15., 1.2, true);  // Crosses an edge without containing a vertex.
+	check(15., 14., 0.1, true); // Entirely inside.
+	check(189., -9., 1.2, false);
 }
 
 void TestStelSphericalGeometry::testSphericalPolygon()
@@ -322,17 +366,46 @@ void TestStelSphericalGeometry::testSphericalPolygon()
 	// qDebug() << "bigSquare alone has area: " << bigSquare.getArea();
 	// qDebug() << "holySquare (" << holySquare.getOutlineVertexArray().vertex.length() << "):" << holySquare.getOutlineVertexArray().vertex;
 	// qDebug() << "bigSquare  (" << bigSquare.getOutlineVertexArray().vertex.length()  << "):" << bigSquare.getOutlineVertexArray().vertex;
-#if (QT_VERSION<QT_VERSION_CHECK(6,0,0))
 	QVector<Vec3d> unionVertex = bigSquare.getUnion(holySquare)->getOutlineVertexArray().vertex;
 	// qDebug() << "unionVertex (" << unionVertex.length() << "):" << unionVertex;
 	// qDebug() << "bigSquareUholy (" << bigSquare.getUnion(holySquare)->getOutlineVertexArray().vertex.length() << "):" << bigSquare.getUnion(holySquare)->getOutlineVertexArray().vertex;
 	// qDebug() << "bigSquare Unioned with holySquare has area:" << bigSquare.getUnion(holySquare)->getArea();
-	// Whoever wants to re-activate the getIntersection() and getUnion() methods in Qt6: Test these here.
-	// Note that even though the results of the previous two lines differ, this next test (and the rest of the test function) passes *sometimes*!
 	QCOMPARE(bigSquare.getUnion(holySquare)->getArea(), bigSquare.getArea());
 	QCOMPARE(bigSquare.getIntersection(smallSquare)->getArea(), smallSquare.getArea());
-#endif
 	QCOMPARE(bigSquare.getSubtraction(smallSquare)->getArea(), bigSquare.getArea()-smallSquare.getArea());
+
+	// Two convex polygons which don't intersect, although their bounding caps do
+	auto direction = [](double lngDeg, double latDeg) {Vec3d v; StelUtils::spheToRect(lngDeg*M_PI/180., latDeg*M_PI/180., v); return v;};
+	const SphericalConvexPolygon triangle(QVector<Vec3d>({direction(60., -30.), direction(20., -30.), direction(20., 2.)}));
+	const SphericalConvexPolygon tinyTriangle(QVector<Vec3d>({direction(49.35, -42.30), direction(49.15, -42.30), direction(49.25, -42.15)}));
+	QVERIFY(triangle.getArea()>0.);
+	QVERIFY(tinyTriangle.getArea()>0.);
+	QVERIFY(triangle.getBoundingCap().intersects(tinyTriangle.getBoundingCap()));
+	QVERIFY(!triangle.intersects(tinyTriangle));
+	QCOMPARE(triangle.getIntersection(tinyTriangle)->getArea(), 0.);
+	QCOMPARE(tinyTriangle.getIntersection(triangle)->getArea(), 0.);
+
+	// A point inside the polygon survives intersection in either operand order.
+	const SphericalPoint inside(Vec3d(1., 0., 0.));
+	const SphericalPoint outside(Vec3d(-1., 0., 0.));
+	const auto polygonFirst = bigSquare.getIntersection(inside);
+	const auto pointFirst = inside.getIntersection(bigSquare);
+	QCOMPARE(polygonFirst->getType(), SphericalRegion::Point);
+	QCOMPARE(pointFirst->getType(), SphericalRegion::Point);
+	QVERIFY(polygonFirst->contains(inside.n));
+	QVERIFY(pointFirst->contains(inside.n));
+	QVERIFY(bigSquare.getIntersection(outside)->isEmpty());
+	QVERIFY(outside.getIntersection(bigSquare)->isEmpty());
+
+	// Point intersections also work for regions using the default overload.
+	QCOMPARE(smallSquareConvex.getIntersection(inside)->getType(), SphericalRegion::Point);
+	QCOMPARE(inside.getIntersection(smallSquareConvex)->getType(), SphericalRegion::Point);
+
+	// Subtracting a region from a point leaves the point if it is outside the region.
+	QCOMPARE(outside.getSubtraction(bigSquare)->getType(), SphericalRegion::Point);
+	QVERIFY(outside.getSubtraction(bigSquare)->contains(outside.n));
+	QVERIFY(inside.getSubtraction(bigSquare)->isEmpty());
+	QVERIFY(inside.getSubtraction(smallSquareConvex)->isEmpty());
 
 	// Point contain methods
 	Vec3d v0, v1;
@@ -364,9 +437,7 @@ void TestStelSphericalGeometry::testSphericalPolygon()
 	// Another one
 	bug1 = SphericalRegionP::loadFromJson("{\"worldCoords\": [[[52.99403, -27.683551], [53.047302, -27.683551], [53.047302, -27.729923], [52.99403, -27.729923]]]}");
 	bug2 = SphericalRegionP::loadFromJson("{\"worldCoords\": [[[52.993701, -27.683092], [53.047302, -27.683092], [53.047302, -27.729839], [52.993701, -27.729839]]]}");
-#if (QT_VERSION<QT_VERSION_CHECK(6,0,0))
 	SphericalRegionP bugIntersect = bug1->getIntersection(bug2);
-#endif
 }
 
 void TestStelSphericalGeometry::testLoading()
@@ -389,6 +460,37 @@ void TestStelSphericalGeometry::testLoading()
 
 	QVERIFY(reg->getType()==SphericalRegion::Polygon);
 	qDebug() << reg->getArea()*M_180_PI*M_180_PI;
+
+	const QByteArray outer = "[[10,10],[10,20],[20,20],[20,10]]";
+	const QByteArray inner = "[[12,12],[12,18],[18,18],[18,12]]";
+	const auto load = [](const QByteArray& coords)
+	{
+		return SphericalRegionP::loadFromJson("{\"worldCoords\":" + coords + "}");
+	};
+	const auto intersection = load("[\"INTERSECTION\"," + outer + "," + inner + "]");
+	const auto subtraction = load("[\"SUBTRACTION\"," + outer + "," + inner + "]");
+	const double innerArea = load(inner)->getArea();
+	QVERIFY(std::abs(intersection->getArea() - innerArea) < 1e-9);
+	QVERIFY(std::abs(subtraction->getArea() - (load(outer)->getArea() - innerArea)) < 1e-9);
+
+	// A wrong number of operands is rejected like any other malformed definition.
+	const auto isRejected = [&load](const QByteArray& coords)
+	{
+		try
+		{
+			load(coords);
+		}
+		catch (const std::runtime_error&)
+		{
+			return true;
+		}
+		return false;
+	};
+	QVERIFY(isRejected("[\"INTERSECTION\"]"));
+	QVERIFY(isRejected("[\"INTERSECTION\"," + outer + "]"));
+	QVERIFY(isRejected("[\"SUBTRACTION\"]"));
+	QVERIFY(isRejected("[\"SUBTRACTION\"," + outer + "]"));
+	QVERIFY(isRejected("[\"SUBTRACTION\"," + outer + "," + inner + "," + inner + "]"));
 
 	// FIXME: WTF?!?
 	//StelVertexArray vertexAr = reg->getOutlineVertexArray();
@@ -458,11 +560,8 @@ void TestStelSphericalGeometry::testOctahedronPolygon()
 	QCOMPARE(splittedSubCopy.getArea(), 0.);
 
 	QCOMPARE(southPoleSquare.getArea(), northPoleSquare.getArea());
-	// Whoever wants to re-activate the getIntersection() and getUnion() methods in Qt6: Test these here.
-#if (QT_VERSION<QT_VERSION_CHECK(6,0,0))
 	QCOMPARE(southPoleSquare.getIntersection(northPoleSquare)->getArea(), 0.);
 	QCOMPARE(southPoleSquare.getUnion(northPoleSquare)->getArea(), 2.*southPoleSquare.getArea());
-#endif
 	QCOMPARE(southPoleSquare.getSubtraction(northPoleSquare)->getArea(), southPoleSquare.getArea());
 
 	QCOMPARE(southPoleSquare.getOctahedronPolygon().getOutlineVertexArray().vertex.length(), 16);
@@ -471,11 +570,10 @@ void TestStelSphericalGeometry::testOctahedronPolygon()
 	qDebug() << "NorthpoleSquare by itself      (" << outlineVA.length() << "):" << outlineVA;
 	QCOMPARE(northPoleSquare.getSubtraction(northPoleSquare)->getArea(), 0.);
 
-#if (QT_VERSION<QT_VERSION_CHECK(6,0,0))
 
-	// The qDebug() lines below dump vertex lists. There are differences between Qt5 (OK) and Qt6 (bugged).
+	// The qDebug() lines below dump vertex lists.
 	SphericalRegionP northIntersectNorth=northPoleSquare.getIntersection(northPoleSquare);
-	QCOMPARE(northIntersectNorth->getOctahedronPolygon().getOutlineVertexArray().vertex.length(), 16); // reports as 18 in Qt6!
+	QCOMPARE(northIntersectNorth->getOctahedronPolygon().getOutlineVertexArray().vertex.length(), 16);
 	// qDebug() << "northIntersectNorth is a " << northIntersectNorth->getType() << "(3 indicates \"Polygon\" (class SphericalPolygon))";
 	outlineVA=northIntersectNorth->getOctahedronPolygon().getOutlineVertexArray().vertex;
 	// qDebug() << "NorthpoleSquare self-intersect (" << outlineVA.length() << "):" << outlineVA;
@@ -490,7 +588,6 @@ void TestStelSphericalGeometry::testOctahedronPolygon()
 	// qDebug() << "NorthpoleSquare self-union     has area" << northPoleSquare.getUnion(northPoleSquare)->getArea();
 	QCOMPARE(northIntersectNorth->getArea(), northPoleSquare.getArea());
 	QCOMPARE(northUnionNorth->getArea(), northPoleSquare.getArea());
-#endif
 
 	// Test binary IO
 	QByteArray ar;

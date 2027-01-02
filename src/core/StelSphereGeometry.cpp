@@ -171,8 +171,6 @@ bool SphericalRegion::intersects(const SphericalRegion* r) const
 	//return false;
 }
 
-// These are too buggy in Qt6 to be useful.
-#if (QT_VERSION<QT_VERSION_CHECK(6,0,0))
 SphericalRegionP SphericalRegion::getIntersection(const SphericalRegion* r) const
 {
 	switch (r->getType())
@@ -198,7 +196,10 @@ SphericalRegionP SphericalRegion::getIntersection(const SphericalRegion* r) cons
 SphericalRegionP SphericalRegion::getIntersection(const SphericalPolygon& r) const {return getIntersectionDefault(&r);}
 SphericalRegionP SphericalRegion::getIntersection(const SphericalConvexPolygon& r) const {return getIntersectionDefault(&r);}
 SphericalRegionP SphericalRegion::getIntersection(const SphericalCap& r) const {return getIntersectionDefault(&r);}
-SphericalRegionP SphericalRegion::getIntersection(const SphericalPoint& r) const {return getIntersectionDefault(&r);}
+SphericalRegionP SphericalRegion::getIntersection(const SphericalPoint& r) const
+{
+	return contains(r.n) ? SphericalRegionP(new SphericalPoint(r)) : EmptySphericalRegion::staticInstance;
+}
 SphericalRegionP SphericalRegion::getIntersection(const AllSkySphericalRegion& r) const {return getIntersectionDefault(&r);}
 SphericalRegionP SphericalRegion::getIntersection(const EmptySphericalRegion&) const {return SphericalRegionP(new EmptySphericalRegion());}
 
@@ -230,7 +231,6 @@ SphericalRegionP SphericalRegion::getUnion(const SphericalCap& r) const {return 
 SphericalRegionP SphericalRegion::getUnion(const SphericalPoint& r) const {return getUnionDefault(&r);}
 SphericalRegionP SphericalRegion::getUnion(const AllSkySphericalRegion&) const {return SphericalRegionP(new AllSkySphericalRegion());}
 SphericalRegionP SphericalRegion::getUnion(const EmptySphericalRegion& r) const {return getUnionDefault(&r);}
-#endif
 
 SphericalRegionP SphericalRegion::getSubtraction(const SphericalRegion* r) const
 {
@@ -277,11 +277,13 @@ bool SphericalRegion::intersectsDefault(const SphericalRegion* r) const
 	return getOctahedronPolygon().intersects(r->getOctahedronPolygon());
 }
 
-// These are too buggy in Qt6 to be useful.
-#if (QT_VERSION<QT_VERSION_CHECK(6,0,0))
 // Return a new SphericalPolygon consisting of the intersection of this and the given SphericalPolygon.
 SphericalRegionP SphericalRegion::getIntersectionDefault(const SphericalRegion* r) const
 {
+	// A point has no area for the polygon tessellator to intersect.
+	if (getType()==Point)
+		return r->getIntersection(static_cast<const SphericalPoint&>(*this));
+
 	if (!getBoundingCap().intersects(r->getBoundingCap()))
 		return SphericalRegionP(new EmptySphericalRegion());
 	OctahedronPolygon resOct(getOctahedronPolygon());
@@ -292,15 +294,31 @@ SphericalRegionP SphericalRegion::getIntersectionDefault(const SphericalRegion* 
 // Return a new SphericalPolygon consisting of the union of this and the given SphericalPolygon.
 SphericalRegionP SphericalRegion::getUnionDefault(const SphericalRegion* r) const
 {
+	// A single point cannot be represented by the tessellated polygon.
+	if (getType()==Point)
+	{
+		const auto& point = static_cast<const SphericalPoint&>(*this);
+		if (r->isEmpty() || (r->getType()==Point && r->contains(point.n)))
+			return SphericalRegionP(new SphericalPoint(point));
+	}
+	if (r->getType()==Point && isEmpty())
+		return SphericalRegionP(new SphericalPoint(static_cast<const SphericalPoint&>(*r)));
+
 	OctahedronPolygon resOct(getOctahedronPolygon());
 	resOct.inPlaceUnion(r->getOctahedronPolygon());
 	return SphericalRegionP(new SphericalPolygon(resOct));
 }
-#endif
 
 // Return a new SphericalPolygon consisting of the subtraction of the given SphericalPolygon from this.
 SphericalRegionP SphericalRegion::getSubtractionDefault(const SphericalRegion* r) const
 {
+	// A point has no area for the polygon tessellator to subtract from.
+	if (getType()==Point)
+	{
+		const SphericalPoint& point = static_cast<const SphericalPoint&>(*this);
+		return r->contains(point.n) ? EmptySphericalRegion::staticInstance : SphericalRegionP(new SphericalPoint(point));
+	}
+
 	OctahedronPolygon resOct(getOctahedronPolygon());
 	resOct.inPlaceSubtraction(r->getOctahedronPolygon());
 	return SphericalRegionP(new SphericalPolygon(resOct));
@@ -346,35 +364,47 @@ bool SphericalCap::intersectsTriangle(const Vec3d* v) const
 	return true;
 }
 
-bool SphericalCap::intersectsConvexContour(const Vec3d* vertice, int nbVertice) const
+bool SphericalCap::intersectsConvexContour(const Vec3d* vertices, int count) const
 {
-	for (int i=0;i<nbVertice;++i)
+	if (count<3)
+		return false;
+	for (int i=0; i<count; ++i)
 	{
-		if (contains(vertice[i]))
+		if (contains(vertices[i]))
 			return true;
 	}
-	// No points of the convex polygon are inside the cap
-	if (d<=0)
+	// All vertices lie in the convex complement of a cap at least as large as a hemisphere.
+	if (d<=0.)
 		return false;
 
-	for (int i=0;i<nbVertice-1;++i)
+	bool centerInside = true;
+	for (int i=0; i<count; ++i)
 	{
-		if (!sideHalfSpaceIntersects(vertice[i], vertice[i+1], *this))
-			return false;
-	}
-	if (!sideHalfSpaceIntersects(vertice[nbVertice-1], vertice[0], *this))
-		return false;
+		const Vec3d& a = vertices[i];
+		const Vec3d& b = vertices[(i+1)%count];
+		const Vec3d normal = a^b;
+		const double offset = normal*n;
+		if (offset<=0.)
+			continue;
+		centerInside = false;
 
-	// Warning!!!! There is a last case which is not managed!
-	// When all the points of the polygon are outside the circle but the halfspace of the corner the closest to the
-	// circle intersects the circle halfspace..
-	return true;
+		// The center lies outside this edge. If the cap cannot reach its great
+		// circle, the entire polygon is out of reach.
+		if (offset*offset > (1.-d*d)*normal.normSquared())
+			return false;
+
+		// The closest point on the great circle must lie on the finite arc.
+		// Otherwise the closest endpoint was already tested above.
+		const Vec3d tangent = normal^n;
+		if (tangent*a<=0. && tangent*b>=0.)
+			return true;
+	}
+	return centerInside;
 }
 
 // Returns whether a SphericalPolygon intersects the region.
 bool SphericalCap::intersects(const SphericalConvexPolygon& cvx) const
 {
-	// TODO This algo returns sometimes false positives!!
 	return intersectsConvexContour(cvx.getConvexContour().constData(), cvx.getConvexContour().size());
 }
 
@@ -764,8 +794,6 @@ SphericalRegionP SphericalPolygon::deserialize(QDataStream& in)
 }
 
 bool SphericalPolygon::contains(const SphericalConvexPolygon& r) const {return octahedronPolygon.contains(r.getOctahedronPolygon());}
-// These are too buggy in Qt6 to be useful.
-#if (QT_VERSION<QT_VERSION_CHECK(6,0,0))
 bool SphericalPolygon::intersects(const SphericalConvexPolygon& r) const {return r.intersects(*this);}
 
 SphericalRegionP SphericalPolygon::multiUnion(const QList<SphericalRegionP>& regions, bool optimizeByPreGrouping)
@@ -829,7 +857,6 @@ SphericalRegionP SphericalPolygon::multiIntersection(const QList<SphericalRegion
 		reg = reg->getIntersection(regions.at(i));
 	return reg;
 }
-#endif
 
 ///////////////////////////////////////////////////////////////////////////////
 // Methods for SphericalTexturedPolygon
@@ -1391,30 +1418,24 @@ SphericalRegionP SphericalRegionP::loadFromQVariant(const QVariantList& l)
 		return capFromQVariantList(l);
 	else if (code=="INTERSECTION")
 	{
-		Q_ASSERT(l.size()>2);
+		if (l.size()<3)
+			throw std::runtime_error("INTERSECTION expects at least two regions");
 		SphericalRegionP reg1 = loadFromQVariant(l.at(1).toList());
 		for (int n=2;n<l.size();++n)
 		{
-#if (QT_VERSION>=QT_VERSION_CHECK(6,0,0))
-			qWarning() << "INTERSECTION not available in Qt6 based builds!";
-#else
 			SphericalRegionP reg2 = loadFromQVariant(l.at(n).toList());
 			reg1 = reg1->getIntersection(reg2.data());
-#endif
 		}
 		return reg1;
 	}
 	else if (code=="SUBTRACTION")
 	{
-		Q_ASSERT(l.size()==3);
+		if (l.size()!=3)
+			throw std::runtime_error("SUBTRACTION expects exactly two regions");
 		SphericalRegionP reg1 = loadFromQVariant(l.at(1).toList());
-#if (QT_VERSION>=QT_VERSION_CHECK(6,0,0))
-		qWarning() << "SUBTRACTION not available in Qt6 based builds!";
-#else
 		SphericalRegionP reg2 = loadFromQVariant(l.at(2).toList());
 		SphericalRegionP regIntersection = reg1->getIntersection(reg2.data());
 		reg1 = reg1->getSubtraction(regIntersection.data());
-#endif
 		return reg1;
 	}
 	else if (code=="PATH")

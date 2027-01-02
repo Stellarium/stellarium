@@ -43,12 +43,6 @@ class EmptySphericalRegion;
 
 //! @file StelSphereGeometry.hpp
 //! Define all SphericalGeometry primitives as well as the SphericalRegionP type.
-//!
-//! Developer note, 07/2022: The classes were developed around 2009 and worked in Qt5. Changes in Qt6 causes some methods to deliver wrong results.
-//! These now-buggy methods had been developed for a now-defunct plugin and are not used in versions 0.20 and later,
-//! although they seem interesting and may be useful in later versions, if somebody cares to debug them.
-//! The problem seems to lie in Qt's changes in the QVector/QList classes.
-//! For now, these methods have been disabled when compiled with Qt6.
 
 //! @class SphericalRegionP
 //! A shared pointer on a SphericalRegion.
@@ -241,8 +235,6 @@ public:
 	virtual bool intersects(const AllSkySphericalRegion& r) const;
 	bool intersects(const EmptySphericalRegion&) const {return false;}
 
-// These are too buggy in Qt6 to be useful.
-#if (QT_VERSION<QT_VERSION_CHECK(6,0,0))
 	//! Return a new SphericalRegion consisting of the intersection of this and the given region.
 	//! A default potentially very slow implementation is provided for each case.
 	SphericalRegionP getIntersection(const SphericalRegion* r) const;
@@ -264,7 +256,6 @@ public:
 	virtual SphericalRegionP getUnion(const SphericalPoint& r) const;
 	SphericalRegionP getUnion(const AllSkySphericalRegion& r) const;
 	virtual SphericalRegionP getUnion(const EmptySphericalRegion& r) const;
-#endif
 	//! Return a new SphericalRegion consisting of the subtraction of the given region from this.
 	//! A default potentially very slow implementation is provided for each case.
 	SphericalRegionP getSubtraction(const SphericalRegion* r) const;
@@ -528,11 +519,8 @@ public:
 	// Avoid name hiding when overloading the virtual methods.
 	using SphericalRegion::intersects;
 	using SphericalRegion::contains;
-	// These are too buggy in Qt6 to be useful.
-#if (QT_VERSION<QT_VERSION_CHECK(6,0,0))
 	using SphericalRegion::getIntersection;
 	using SphericalRegion::getUnion;
-#endif
 	using SphericalRegion::getSubtraction;
 
 	EmptySphericalRegion() {;}
@@ -575,11 +563,8 @@ public:
 	// Avoid name hiding when overloading the virtual methods. GZ WHY IS THIS NECESSARY????
 	using SphericalRegion::intersects;
 	using SphericalRegion::contains;
-// These are too buggy in Qt6 to be useful.
-#if (QT_VERSION<QT_VERSION_CHECK(6,0,0))
 	using SphericalRegion::getIntersection;
 	using SphericalRegion::getUnion;
-#endif
 	using SphericalRegion::getSubtraction;
 
 	SphericalPolygon() {;}
@@ -610,8 +595,6 @@ public:
 	bool contains(const SphericalPoint& r) const override {return octahedronPolygon.contains(r.n);}
 	bool contains(const AllSkySphericalRegion& r) const override {return octahedronPolygon.contains(r.getOctahedronPolygon());}
 
-// These are too buggy in Qt6 to be useful.
-#if (QT_VERSION<QT_VERSION_CHECK(6,0,0))
 	bool intersects(const SphericalPolygon& r) const override {return octahedronPolygon.intersects(r.octahedronPolygon);}
 	bool intersects(const SphericalConvexPolygon& r) const override;
 	bool intersects(const SphericalCap& r) const override {return r.intersects(*this);}
@@ -621,9 +604,11 @@ public:
 	SphericalRegionP getIntersection(const SphericalPoint& r) const override {return contains(r.n) ? SphericalRegionP(new SphericalPoint(r)) : EmptySphericalRegion::staticInstance;}
 	SphericalRegionP getIntersection(const AllSkySphericalRegion& ) const override {return SphericalRegionP(new SphericalPolygon(octahedronPolygon));}
 
-	SphericalRegionP getUnion(const SphericalPoint&) const override {return SphericalRegionP(new SphericalPolygon(octahedronPolygon));}
+	SphericalRegionP getUnion(const SphericalPoint& point) const override
+	{
+		return isEmpty() ? SphericalRegionP(new SphericalPoint(point)) : SphericalRegionP(new SphericalPolygon(octahedronPolygon));
+	}
 	SphericalRegionP getUnion(const EmptySphericalRegion&) const override {return SphericalRegionP(new SphericalPolygon(octahedronPolygon));}
-#endif
 
 	SphericalRegionP getSubtraction(const SphericalPoint&) const override {return SphericalRegionP(new SphericalPolygon(octahedronPolygon));}
 	SphericalRegionP getSubtraction(const EmptySphericalRegion&) const override {return SphericalRegionP(new SphericalPolygon(octahedronPolygon));}
@@ -645,14 +630,11 @@ public:
 	//! Deserialize the region. This method must allow as fast as possible deserialization.
 	static SphericalRegionP deserialize(QDataStream& in);
 
-// These are too buggy in Qt6 to be useful.
-#if (QT_VERSION<QT_VERSION_CHECK(6,0,0))
 	//! Create a new SphericalRegionP which is the union of all the passed ones.
 	static SphericalRegionP multiUnion(const QList<SphericalRegionP>& regions, bool optimizeByPreGrouping=false);
 	
 	//! Create a new SphericalRegionP which is the intersection of all the passed ones.
 	static SphericalRegionP multiIntersection(const QList<SphericalRegionP>& regions);
-#endif
 
 private:
 	OctahedronPolygon octahedronPolygon;
