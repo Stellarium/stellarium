@@ -7106,7 +7106,7 @@ QMap<double, double> AstroCalcDialog::findClosestApproach(PlanetP& object1, Stel
 	if (secondPlanet)
 	{
 		// We shouldn't compute eclipses and shadow transits not for planets and their moons
-		if (mode==PhenomenaTypeIndex::Shadows && secondPlanet->getEnglishName()!="Sun" && secondPlanet->getParent()!=object1)
+		if (mode==PhenomenaTypeIndex::Shadows && secondPlanet->getEnglishName()!=L1S("Sun") && secondPlanet->getParent()!=object1)
 			return separations;
 
 		// If we don't have at least partial overlap between planet valid dates and our interval, skip by returning an empty map.
