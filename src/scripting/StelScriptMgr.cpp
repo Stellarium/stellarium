@@ -459,7 +459,8 @@ void StelScriptMgr::defVecClasses(QScriptEngine *engine)
 
 StelScriptMgr::StelScriptMgr(QObject *parent): QObject(parent)
 {
-	waitEventLoop = new QEventLoop();
+	waitEventLoop = new StelScriptWait(this);
+	connect(waitEventLoop, &StelScriptWait::paused, this, &StelScriptMgr::scriptPaused);
 #ifdef ENABLE_SCRIPT_QML
 	engine = new QJSEngine(this);
 	engine->installExtensions(QJSEngine::ConsoleExtension); // TBD: Maybe remove as unnecessary for us?
@@ -943,7 +944,7 @@ void StelScriptMgr::setScriptRate(double r)
 void StelScriptMgr::pauseScript()
 {
 #ifdef ENABLE_SCRIPT_QML
-	qCWarning(Scripting) << "pauseScript() is no longer available and does nothing.";
+	waitEventLoop->pause();
 #else
 	qCWarning(Scripting) << "pauseScript() is deprecated and will no longer be available in future versions of Stellarium.";
 	emit scriptPaused();
@@ -954,7 +955,7 @@ void StelScriptMgr::pauseScript()
 void StelScriptMgr::resumeScript()
 {
 #ifdef ENABLE_SCRIPT_QML
-	qCWarning(Scripting) << "resumeScript() is no longer available and does nothing.";
+	waitEventLoop->resume();
 #else
 	qCWarning(Scripting) << "resumeScript() is deprecated and will no longer be available in future versions of Stellarium.";
 	agent->setPauseScript(false);

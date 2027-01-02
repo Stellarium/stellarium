@@ -929,8 +929,8 @@ public slots:
 	//! if the script rate was 1.
 	static void setScriptRate(double r);
 
-	//! Pause the currently running script. Note that you may need to use 
-	//! a key sequence like 'Ctrl-D,R' or the GUI to resume script execution.
+	//! Pause the script here until Resume script execution (Ctrl+D, R) or Stop.
+	//! The simulation clock and GUI remain active.
 	static void pauseScript();
 
 	//! Set the amount of selected object information to display
@@ -1028,7 +1028,8 @@ public slots:
 	// Methods wait() and waitFor() were added for documentation.
 	// Details: https://bugs.launchpad.net/stellarium/+bug/1402200
 	// re-implemented for 0.15.1 to avoid a busy-loop.
-	//! Pauses the script for \e t seconds
+	//! Pauses the script for \e t seconds.
+	//! With QJSEngine, Ctrl+D, P pauses the countdown and Ctrl+D, R resumes it.
 	//! @param t the number of seconds to wait
 	void wait(double t);
 
@@ -1038,6 +1039,8 @@ public slots:
 	//! time is moving backwards, the function will return immediately.
 	//! If the time rate is 0, the function will not wait.  This is to
 	//! prevent infinite wait time.
+	//! With QJSEngine, pausing preserves the remaining delay calculated at entry.
+	//! It does not pause the simulation clock or recalculate the target time.
 	//! @param dt the date string to use, format like "2012-06-06T4:44:00" or "-1428-03-04T22:23:45"
 	//! @param spec "local" or "utc"
 	void waitFor(const QString& dt, const QString& spec="utc");

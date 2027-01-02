@@ -23,8 +23,7 @@
 #include <QObject>
 #include <QStringList>
 #include <QFile>
-#include <QTimer>
-#include <QEventLoop>
+#include "StelScriptWait.hpp"
 #include <QKeyEvent>
 #include <QMap>
 #include <QPair>
@@ -134,8 +133,8 @@ public:
 	//! Permit access to StelScriptMainAPI's methods
 	const QMetaObject * getMetaOfStelMainScriptAPI() const { return mainAPI->metaObject(); }
 
-	//! Accessor to QEventLoop
-	QEventLoop* getWaitEventLoop() const { return waitEventLoop; }
+	//! Shared event loop for script waits.
+	StelScriptWait* getWaitEventLoop() const { return waitEventLoop; }
 
 public slots:
 	//! Returns a HTML description of the specified script.
@@ -272,12 +271,11 @@ public slots:
 	//! @note For storing to absolute path names, set [scripts]/flag_script_allow_write_absolute_path=true.
 	void saveOutputAs(const QString &filename);
 
-	//! Pause a running script.
-	//! @note This method only works with the Qt5-based scripting engine.
+	//! Pause a running script. With QJSEngine this freezes the remaining
+	//! delay in wait() or waitFor(). It cannot preempt running JavaScript.
 	void pauseScript();
 
-	//! Resume a paused script.
-	//! @note This method only works with the Qt5-based scripting engine.
+	//! Resume a paused delay or release a script paused by core.pauseScript().
 	void resumeScript();
 
 	//! Ensure that users must actively enable storing screenshots to directories configured in scripts.
@@ -349,8 +347,7 @@ private:
 	//! The thread in which scripts are run
 	StelMainScriptAPI *mainAPI;
 
-	//! The QEventLoop for wait and waitFor
-	QEventLoop* waitEventLoop;
+	StelScriptWait* waitEventLoop;
 
 	//! Event filter to detect keypress for waitForKeypress()
 	QObject* keypressEventFilter;
