@@ -2281,7 +2281,7 @@ double getDeltaTByStephensonMorrison1984(const double jDay)
 
 	double u = (yearFraction(year, month, day)-1800)/100;
 
-	if (-391 < year && year <= 948)
+	if (-391 <= year && year <= 948)
 		deltaT = (44.3*u +320.0)*u +1360.0;
 	if (948 < year && year <= 1600)
 		deltaT = 25.5*u*u;
@@ -2498,9 +2498,9 @@ double getDeltaTByMontenbruckPfleger(const double jDay)
 		t=T+0.25;
 		deltaT=(( 1516.7*t-570.5)*t +130.5)*t +45.3;
 	}
-	else if (jDay < 2453736.5) // 2006-01-01 0:00 [extrapolation from 2000]
+	else if (jDay < 2453736.5) // 2006-01-01 0:00 [extrapolation of the 1975-2000 polynomial]
 	{
-		t=T+0.5;
+		t=T+0.25;
 		deltaT=(( 1516.7*t-570.5)*t +130.5)*t +45.3;
 	}
 

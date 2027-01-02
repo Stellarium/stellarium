@@ -297,12 +297,13 @@ float MinorPlanet::getVMagnitude(const StelCore* core, const double eclipseFacto
 		observerHelioPos = Vec3d(0.f,0.f,0.f);
 	else
 		observerHelioPos = core->getObserverHeliocentricEclipticPos();
-	const float observerRq = static_cast<float>(observerHelioPos.normSquared());
+	// Use double: near opposition cos_chi~1, and float would give a phase angle uncertain by 0.02 degrees, or even NaN.
+	const double observerRq = observerHelioPos.normSquared();
 	const Vec3d& planetHelioPos = getHeliocentricEclipticPos();
-	const float planetRq = static_cast<float>(planetHelioPos.normSquared());
-	const float observerPlanetRq = static_cast<float>((observerHelioPos - planetHelioPos).normSquared());
-	const float cos_chi = (observerPlanetRq + planetRq - observerRq)/(2.0f*std::sqrt(observerPlanetRq*planetRq));
-	const float phaseAngle = std::acos(cos_chi);
+	const double planetRq = planetHelioPos.normSquared();
+	const double observerPlanetRq = (observerHelioPos - planetHelioPos).normSquared();
+	const double cos_chi = (observerPlanetRq + planetRq - observerRq)/(2.0*std::sqrt(observerPlanetRq*planetRq));
+	const float phaseAngle = static_cast<float>(std::acos(qBound(-1., cos_chi, 1.))); // rounding errors may lead to |cos_chi|>1
 
 	//Calculate reduced magnitude (magnitude without the influence of distance)
 	//Source of the formulae: http://www.britastro.org/asteroids/dymock4.pdf
@@ -313,7 +314,7 @@ float MinorPlanet::getVMagnitude(const StelCore* core, const double eclipseFacto
 	float reducedMagnitude = absoluteMagnitude - 2.5f * std::log10( (1.0f - slopeParameter) * phi1 + slopeParameter * phi2 );
 
 	//Calculate apparent magnitude
-	float apparentMagnitude = reducedMagnitude + 5.0f * std::log10(std::sqrt(planetRq * observerPlanetRq));
+	float apparentMagnitude = reducedMagnitude + 5.0f * static_cast<float>(std::log10(std::sqrt(planetRq * observerPlanetRq)));
 
 	return apparentMagnitude;
 }

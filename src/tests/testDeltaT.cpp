@@ -529,6 +529,15 @@ void TestDeltaT::testDeltaTByStephensonMorrison1984WideDates()
 							.arg(expectedResult)
 							.toUtf8());
 	}
+
+	// Lower bound year -391 must evaluate the formula rather than returning 0.
+	double jdStart;
+	StelUtils::getJDFromDate(&jdStart, -391, 1, 1, 0, 0, 0);
+	QVERIFY(StelUtils::getDeltaTByStephensonMorrison1984(jdStart) > 15000.0);
+	// Earlier years are held at the value for -391.
+	double jdEarly;
+	StelUtils::getJDFromDate(&jdEarly, -1000, 1, 1, 0, 0, 0);
+	QVERIFY(qAbs(StelUtils::getDeltaTByStephensonMorrison1984(jdEarly) - StelUtils::getDeltaTByStephensonMorrison1984(jdStart)) < 1e-6);
 }
 
 void TestDeltaT::testDeltaTByStephensonMorrison1995WideDates()
@@ -996,7 +1005,6 @@ void TestDeltaT::testDeltaTByMontenbruckPfleger()
 	data << 1985 << 54.34;
 	data << 1990 << 56.86;
 	data << 1995 << 60.82;
-	//data << 2000 << 63.83; // NOTE: ???
 	data << 2010 <<  0.00; // zero outside the valid range
 
 	while(data.count() >= 2)
@@ -1015,6 +1023,12 @@ void TestDeltaT::testDeltaTByMontenbruckPfleger()
 			 .arg(QString::number(expectedResult, 'f', 5))
 			 .toUtf8());
 	}
+
+	// 2000..2005 is an extrapolation of the polynomial for 1975..2000. It must continue without a jump.
+	double before = StelUtils::getDeltaTByMontenbruckPfleger(2451545.4);
+	double after = StelUtils::getDeltaTByMontenbruckPfleger(2451545.6);
+	QVERIFY(qAbs(after-before)<0.1);
+	QVERIFY(qAbs(StelUtils::getDeltaTByMontenbruckPfleger(2452275.5)-64.3)<6.0); // 2002-01-01
 }
 
 void TestDeltaT::testDeltaTByReingoldDershowitzWideDates()
