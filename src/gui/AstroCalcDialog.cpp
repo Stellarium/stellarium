@@ -1915,8 +1915,8 @@ double AstroCalcDialog::getEphemerisTimeStep(const PlanetP &planet)
 		if (planet==solarSystem->getEarth())
 			solarDay = 1.0; // Special case: OK, it's Earth, let's use standard duration of the solar day
 		else
-			solarDay = planet->getMeanSolarDay();
-		siderealDay = planet->getSiderealDay();
+			solarDay = qAbs(planet->getMeanSolarDay()); // negative for bodies with retrograde rotation
+		siderealDay = qAbs(planet->getSiderealDay());
 		siderealYear = planet->getSiderealPeriod();
 	}
 	const QMap<int, double>timeStepMap = {
@@ -1947,7 +1947,7 @@ double AstroCalcDialog::getEphemerisTimeStep(const PlanetP &planet)
 		{24, 100. * solarDay },
 		{25, 100. * siderealDay },
 		{26, 100. * StelCore::JD_DAY },
-		{27, siderealYear*solarDay },
+		{27, siderealYear },		// given in days already
 		{28, 365.25*solarDay },		// 1 Julian year
 		{29, 365.2568983*solarDay },	// 1 Gaussian year
 		{30, 29.530588853*solarDay },	// 1 synodic month
@@ -2427,8 +2427,8 @@ double AstroCalcDialog::getCustomTimeStep()
 		if (cplanet==solarSystem->getEarth())
 			solarDay = 1.0; // Special case: OK, it's Earth, let's use standard duration of the solar day
 		else
-			solarDay = cplanet->getMeanSolarDay();
-		siderealDay = cplanet->getSiderealDay();
+			solarDay = qAbs(cplanet->getMeanSolarDay()); // negative for bodies with retrograde rotation
+		siderealDay = qAbs(cplanet->getSiderealDay());
 		siderealYear = cplanet->getSiderealPeriod();
 	}
 	const double timeStep = conf->value("astrocalc/custom_time_step", 1.0).toDouble();
@@ -2538,7 +2538,7 @@ void AstroCalcDialog::generateRTS()
 				if (planet==earth)
 					currentStep = 1.0; // Special case: OK, it's Earth, let's use standard duration of the solar day
 				else
-					currentStep = planet->getMeanSolarDay();
+					currentStep = qAbs(planet->getMeanSolarDay()); // negative for bodies with retrograde rotation
 			}
 
 			const double currentJD = core->getJD();   // save current JD

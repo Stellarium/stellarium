@@ -1609,7 +1609,11 @@ double StelCore::getUTCOffset(const double JD) const
 			shiftInSeconds = qRound((loc.getLongitude()/15.f)*3600.f); // Local Mean Solar Time
 		}
 		if (tzName=="LTST")
-			shiftInSeconds += qRound(getSolutionEquationOfTime()*60);
+		{
+			// The accurate solution is available only for the current date. Use the approximation for all others.
+			const double eqTime = qAbs(JD-getJD())<0.5 ? getSolutionEquationOfTime() : getSolutionEquationOfTime(JD+getDeltaT()/86400.);
+			shiftInSeconds += qRound(eqTime*60);
+		}
 	}
 	//qDebug() << "ShiftInSeconds:" << shiftInSeconds;
 
@@ -1857,7 +1861,9 @@ void StelCore::addSiderealYears(double n)
 	if (ptype!=Planet::isObserver && ptype!=Planet::isArtificial && sidereal>0.)
 		days = sidereal;
 
-	addSolarDays(days*n);
+	// The sidereal period is given in (Earth) days of 86400 s, not in solar days of the current planet.
+	setJD(getJD() + days*n);
+	emit dateChanged();
 }
 
 void StelCore::addSynodicMonth()
@@ -2190,7 +2196,7 @@ void StelCore::addSolarDays(double d)
 	const PlanetP& home = getCurrentPlanet();
 	Planet::PlanetType ptype = home->getPlanetType();
 	if (ptype!=Planet::isArtificial && ptype!=Planet::isObserver)
-		d *= home->getMeanSolarDay();
+		d *= qAbs(home->getMeanSolarDay()); // negative for bodies with retrograde rotation
 
 	setJD(getJD() + d);
 
@@ -2203,7 +2209,7 @@ void StelCore::addSiderealDays(double d)
 	const PlanetP& home = getCurrentPlanet();
 	Planet::PlanetType ptype = home->getPlanetType();
 	if (ptype!=Planet::isArtificial && ptype!=Planet::isObserver)
-		d *= home->getSiderealDay();
+		d *= qAbs(home->getSiderealDay()); // negative for bodies with retrograde rotation
 
 	setJD(getJD() + d);
 }

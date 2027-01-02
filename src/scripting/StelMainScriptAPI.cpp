@@ -939,7 +939,7 @@ double StelMainScriptAPI::jdFromDateString(const QString& dt, const QString& spe
 
 		if (nowMatch.captured(5) == "sidereal")
 		{
-			dayLength = core->getLocalSiderealDayLength();
+			dayLength = qAbs(core->getLocalSiderealDayLength()); // negative for bodies with retrograde rotation
 			yearLength = core->getLocalSiderealYearLength();
 			monthLength = 27.321661; // duration of Earth's sidereal month
 		}
@@ -954,7 +954,7 @@ double StelMainScriptAPI::jdFromDateString(const QString& dt, const QString& spe
 		else if (unitString == "day")
 			unit = dayLength;
 		else if (unitString == "sol")
-			unit = core->getCurrentPlanet()->getMeanSolarDay();
+			unit = qAbs(core->getCurrentPlanet()->getMeanSolarDay());
 		else if (unitString == "week")
 			unit = dayLength * 7.;
 		else if (unitString == "month")
