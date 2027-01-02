@@ -2858,6 +2858,11 @@ void Satellites::handleErrorReply(QNetworkReply* reply)
 	// 404/Not Found
 	// 500/Internal server error
 	const int httpCode = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
+	if (httpCode < 300)
+	{
+		// Must be a network error, rather than a server status code. Don't throw a message box into user's face.
+		return;
+	}
 	const QString urlStr = reply->url().toDisplayString();
 	const bool isCelestrak = urlStr.startsWith("https://celestrak.org/NORAD/elements/gp.php", Qt::CaseInsensitive);
 	QString message = QString(q_("Failed to download satellite orbital elements from this source:") +
