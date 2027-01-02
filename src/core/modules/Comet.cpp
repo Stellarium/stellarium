@@ -430,9 +430,7 @@ void Comet::update(int deltaTime)
 				Vec3d velocity=static_cast<KeplerOrbit*>(orbitPtr)->getVelocity(); // [AU/d]
 				// This was a try to rotate a straight parabola somewhat away from the antisolar direction.
 				//Mat4d dustTailRot=Mat4d::rotation(eclposNrm^(-velocity), 0.15f*std::acos(eclposNrm.dot(-velocity))); // GZ: This scale factor of 0.15 is empirical from photos of Halley and Hale-Bopp.
-				// The curved tail is curved towards positive X. We first rotate around the Z axis into a direction opposite of the motion vector, then again the antisolar rotation applies.
-				// In addition, we let the dust tail already start with a light tilt.
-				dustTailRot=gasTailRot * Mat4d::zrotation(atan2(velocity[1], velocity[0]) + M_PI) * Mat4d::yrotation(5.0*velocity.norm());
+				dustTailRot=computeDustTailRotation(gasTailRot, velocity);
 
 				// Rotate vertex arrays:
 				Vec3d* gasVertices= static_cast<Vec3d*>(gastailVertexArr.data());
@@ -662,6 +660,17 @@ void Comet::drawComa(StelCore* core, StelProjector::ModelViewTranformP transfo)
 	StelVertexArray vaComa(static_cast<const QVector<Vec3d> >(comaVertexArr), StelVertexArray::Triangles, static_cast<const QVector<Vec2f> >(comaTexCoordArr));
 	sPainter.drawStelVertexArray(vaComa, true);
 	sPainter.setBlending(false);
+}
+
+Mat4d Comet::computeDustTailRotation(const Mat4d& gasTailRot, const Vec3d& velocity)
+{
+	// The velocity is given in ecliptic coordinates, but the Z rotation below is applied before the antisolar rotation.
+	// We therefore need the direction of motion in the frame of the unrotated tail.
+	Vec3d tailVelocity=velocity;
+	tailVelocity.transfo4d(gasTailRot.transpose()); // transpose = inverse for a pure rotation
+	// The curved tail is curved towards positive X. We first rotate around the Z axis into a direction opposite of the motion vector, then again the antisolar rotation applies.
+	// In addition, we let the dust tail already start with a light tilt.
+	return gasTailRot * Mat4d::zrotation(atan2(tailVelocity[1], tailVelocity[0]) + M_PI) * Mat4d::yrotation(5.0*velocity.norm());
 }
 
 // Formula found at http://www.projectpluto.com/update7b.htm#comet_tail_formula
