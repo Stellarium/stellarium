@@ -39,6 +39,7 @@ private slots:
 	void testOctahedronPolygon();
 	void testSphericalCap();
 	void testContains();
+	void testPolygonBoundingCap();
 	void testPlaneIntersect2();
 	void testGreatCircleIntersection();
 	void testSphericalPolygon();
