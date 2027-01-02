@@ -26,6 +26,7 @@
 #include <QWidget>
 #include <QLocale>
 #include <limits>
+#include <cmath>
 #include <QRegularExpression>
 
 AngleSpinBox::AngleSpinBox(QWidget* parent, DisplayFormat format, PrefixType prefix)
@@ -121,9 +122,38 @@ AngleSpinBox::AngleSpinboxSection AngleSpinBox::getCurrentSection() const
 	return SectionNone;
 }
 	
+// Text bounds of the degrees/hours, minutes and seconds sections, as used by getCurrentSection().
+// The cursor sits in a section when start < pos <= end (start <= pos for degrees/hours).
+bool AngleSpinBox::sectionBounds(const QString& str, AngleSpinboxSection sec, int& start, int& end)
+{
+	static const QRegularExpression digitExp("\\d");
+	static const QRegularExpression dExp("[dh°]");
+	static const QRegularExpression mExp("[m']");
+	static const QRegularExpression sExp("[s\"]");
+	const int dEnd = str.indexOf(dExp, 0)+1;
+	const int mEnd = str.indexOf(mExp, 0)+1;
+	switch (sec)
+	{
+		case SectionDegreesHours:
+			start = str.indexOf(digitExp, 0);
+			end = dEnd;
+			break;
+		case SectionMinutes:
+			start = dEnd;
+			end = mEnd;
+			break;
+		case SectionSeconds:
+			start = mEnd;
+			end = str.indexOf(sExp, 0)+1;
+			break;
+		default:
+			return false;
+	}
+	return start >= 0 && end > start;
+}
+
 void AngleSpinBox::stepBy (int steps)
 {
-	const int cursorPos = lineEdit()->cursorPosition();
 	const AngleSpinBox::AngleSpinboxSection sec = getCurrentSection();
 	switch (sec)
 	{
@@ -174,8 +204,8 @@ void AngleSpinBox::stepBy (int steps)
 	}
 	radAngle=qMin(radAngle, maxRad);
 	radAngle=qMax(radAngle, minRad);
+
 	formatText();
-	lineEdit()->setCursorPosition(cursorPos);
 	emit valueChanged();
 	emit valueChangedDeg(valueDegrees());
 	emit valueChangedRad(valueRadians());
@@ -374,6 +404,8 @@ void AngleSpinBox::setDegrees(double degrees)
 void AngleSpinBox::formatText(void)
 {
 	const int cursorPos=lineEdit()->cursorPosition();
+	const QString oldText=lineEdit()->text();
+	const AngleSpinboxSection cursorSection=getCurrentSection();
 	switch (angleSpinBoxFormat)
 	{
 		case DMSLetters:
@@ -390,7 +422,10 @@ void AngleSpinBox::formatText(void)
 				angle *= -1;
 				sign = false;
 			}
-			angle = fmod(angle,2.0*M_PI);
+			// A non-wrapping box that allows a full turn (the FOV box) must show 360°, not 0°.
+			const double limit = sign ? maxRad : -minRad;
+			if (wrapping() || angle > qMin(limit, 2.0*M_PI))
+				angle = fmod(angle,2.0*M_PI);
 			angle *= 180./M_PI;
 
 			if ( (!sign) && ( (angleSpinBoxFormat==DMSLettersUnsigned) || (angleSpinBoxFormat==DMSSymbolsUnsigned))) {
@@ -402,23 +437,27 @@ void AngleSpinBox::formatText(void)
 			m = static_cast<int>((angle - d)*60);
 			s = (angle-d)*3600-60*m;
 
-			// we may have seconds as 60 and one less minute...
-			if (s > 60.0 - ::pow(10.0, -1 * (decimalPlaces+1)))
+			// Seconds that print as 60 (they round up at decimalPlaces) move to the minutes.
+			// Ask Qt exactly how s will format rather than computing a threshold manually:
+			// a manually computed threshold can be slightly off from Qt's rounding boundary.
+			// With fused multiply-add the subtraction above can leave a tiny negative value
+			// for a whole minute, which would print as -0.00 and fail validation.
+			QString secStr = QString::number(qMax(0.0, s), 'f', decimalPlaces);
+			if (secStr.startsWith("60"))
 			{
 				m+=1;
-				s-=60.0;
+				// What is left rounds to 0 at decimalPlaces.
+				secStr = QString::number(0.0, 'f', decimalPlaces);
 			}
 
 			// may have to carry to the degrees...
 			if (m >= 60)
 			{
-				d= (d+1) % 360;
+				d++;
+				if (wrapping())
+					d = d % 360;
 				m-=60;
 			}
-
-			// fix when we have tiny tiny tiny values.
-			if (abs(s) < ::pow(10.0, -1 * (decimalPlaces+1)))
-				s= 0.0;
 
 			QString signInd = positivePrefix(currentPrefixType);
 			if (!sign)
@@ -426,11 +465,11 @@ void AngleSpinBox::formatText(void)
 
 			if ((angleSpinBoxFormat == DMSLetters) || (angleSpinBoxFormat == DMSLettersUnsigned))
 				lineEdit()->setText(QString("%1%2d %3m %4s")
-                                    .arg(signInd).arg(d).arg(m).arg(s, 0, 'f', decimalPlaces, ' '));
+                                    .arg(signInd).arg(d).arg(m).arg(secStr));
 			else
 				lineEdit()->setText(QString("%1%2° %3' %4\"")
 				    .arg(signInd).arg(d).arg(m)
-                                    .arg(s, 0, 'f', decimalPlaces, ' '));
+                                    .arg(secStr));
 			break;
 		}
 		case HMSLetters:
@@ -446,30 +485,32 @@ void AngleSpinBox::formatText(void)
 			m = static_cast<unsigned int>((angle-h)*60);
 			s = (angle-h)*3600.-60.*m;
 
-			// we may have seconds as 60 and one less minute...
-			if (s > 60.0 - ::pow(10.0, -1 * (decimalPlaces+1)))
+			// Seconds that print as 60 (they round up at decimalPlaces) move to the minutes.
+			// Ask Qt exactly how s will format rather than computing a threshold manually:
+			// a manually computed threshold can be slightly off from Qt's rounding boundary.
+			// With fused multiply-add the subtraction above can leave a tiny negative value
+			// for a whole minute, which would print as -0.00 and fail validation.
+			QString secStr = QString::number(qMax(0.0, s), 'f', decimalPlaces);
+			if (secStr.startsWith("60"))
 			{
 				m+=1;
-				s-=60.0;
+				// What is left rounds to 0 at decimalPlaces.
+				secStr = QString::number(0.0, 'f', decimalPlaces);
 			}
 
-			// may have to carry to the degrees...
+			// may have to carry to the hours...
 			if (m >= 60)
 			{
 				h = (h+1) % 24;
 				m-=60;
 			}
 
-			// fix when we have tiny tiny tiny values.
-			if (abs(s) < ::pow(10.0, -1 * (decimalPlaces+1)))
-				s= 0.0;
-
 			if (angleSpinBoxFormat == HMSLetters)
 				lineEdit()->setText(QString("%1h %2m %3s")
-                                    .arg(h).arg(m).arg(s, 0, 'f', decimalPlaces, ' '));
+                                    .arg(h).arg(m).arg(secStr));
 			else
 				lineEdit()->setText(QString("%1h %2' %3\"")
-                                    .arg(h).arg(m).arg(s, 0, 'f', decimalPlaces, ' '));
+                                    .arg(h).arg(m).arg(secStr));
 			break;
 		}
 		case DecimalDeg:
@@ -494,7 +535,16 @@ void AngleSpinBox::formatText(void)
 			break;
 		}
 	}
-	lineEdit()->setCursorPosition(cursorPos);
+
+	// A carry can add a digit to an earlier section (9' 59" -> 10' 0"). Keep the cursor at the same
+	// place inside its section, so the next step changes the same unit. This is done here rather
+	// than in stepBy(), because callers such as the Location dialog reformat the box again from
+	// their valueChanged() handlers.
+	int newPos=cursorPos;
+	int oldStart, oldEnd, newStart, newEnd;
+	if (sectionBounds(oldText, cursorSection, oldStart, oldEnd) && sectionBounds(lineEdit()->text(), cursorSection, newStart, newEnd))
+		newPos=qBound(newStart, newStart+(cursorPos-oldStart), newEnd);
+	lineEdit()->setCursorPosition(newPos);
 }
 
 QSize AngleSpinBox::minimumSizeHint() const

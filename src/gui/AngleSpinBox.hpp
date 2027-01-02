@@ -167,6 +167,10 @@ private:
 	
 	//! Get the current section in which the line edit cursor is.
 	AngleSpinboxSection getCurrentSection() const;
+
+	//! Find the text bounds of section sec (degrees/hours, minutes or seconds) in str.
+	//! @return false for other sections or when str has no such section.
+	static bool sectionBounds(const QString& str, AngleSpinboxSection sec, int& start, int& end);
 	
 	//! Reformats the input according to the current value of angleSpinBoxFormat/
 	//! This is called whenever an editingFinished() signal is emitted, 
