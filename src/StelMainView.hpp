@@ -34,6 +34,7 @@ class QOpenGLDebugMessage;
 #include "StelApp.hpp"
 #include "StelProjectorType.hpp"
 
+class StelFrameTimer;
 class StelGLWidget;
 class StelGraphicsScene;
 class QIODevice;
@@ -330,7 +331,6 @@ private slots:
 	// Do the actual screenshot generation in the main thread with this method.
 	void doScreenshot(void);
 
-	void fpsTimerUpdate();
 	void hideCursor();
 
 	//! Set inhibiting triggering screensaver/power save on entering fullscreen mode.
@@ -356,7 +356,9 @@ private:
 	void handleAndroidBack();
 #endif
 
-	//! The graphics scene notifies us when a draw finished, so that we can queue the next one
+	//! Run the frame timer only while the sky can be displayed.
+	void syncFrameTimer();
+	//! Adjust the frame rate after a completed draw.
 	void drawEnded();
 	//! provide extended OpenGL diagnostics in logfile.
 	void dumpOpenGLdiagnostics() const;
@@ -386,7 +388,6 @@ private:
 	StelGuiBase* gui;
 	class StelApp* stelApp;
 
-	bool updateQueued;
 	bool flagInvertScreenShotColors;
 	bool flagScreenshotDateFileName; //! if set to true, screenshot is named by date and time format
 	bool flagOverwriteScreenshots; //! if set to true, screenshot is named exactly screenShotPrefix.png and overwrites existing file
@@ -429,7 +430,7 @@ private:
 	float maxfps;
 	//! The minimum desired time between frames, in milliseconds.
 	int minTimeBetweenFrames;
-	QTimer* fpsTimer;
+	StelFrameTimer* fpsTimer;
 
 	//! A timer that resets the screensaver when CLI option --no-screensaver (or -F) is given.
 	QTimer* screensaverInhibitorTimer;
