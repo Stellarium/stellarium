@@ -122,12 +122,6 @@ void AsterismMgr::updateSkyCulture(const StelSkyCulture& skyCulture)
 	static QSettings *conf=StelApp::getInstance().getSettings();
 	currentSkyCultureID = skyCulture.id;
 
-	StelObjectMgr* objMgr = GETSTELMODULE(StelObjectMgr);
-	const QList<StelObjectP> selectedObject = objMgr->getSelectedObject("Asterism");
-	if (!selectedObject.isEmpty()) // Unselect asterism
-		objMgr->unSelect();
-
-	// An asterism which is still held elsewhere (the last selected object, a script label) lives on until it is let go.
 	selected.clear();
 	if (skyCulture.asterisms.isEmpty())
 	{

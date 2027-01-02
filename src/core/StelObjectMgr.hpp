@@ -128,6 +128,9 @@ public:
 	//! Get the list of objects which was recently selected by the user.
 	const QList<StelObjectP>& getSelectedObject() const {return lastSelectedObjects;}
 
+	//! Whether the object is replaced when switching or reloading a sky culture.
+	static bool isSkyCultureFigure(const StelObjectP& object);
+
 	//! Get the last selected object.
 	StelObjectP getLastSelectedObject() const { return lastSelectedObject; }
 
@@ -225,6 +228,8 @@ signals:
 	void flagSelectedObjectPointerChanged(bool b);
 
 private:
+	void clearSkyCultureSelection();
+
 	// The list of StelObjectModule that are referenced in Stellarium
 	QList<StelObjectModule*> objectsModules;
 	QMap<QString, StelObjectModule*> typeToModuleMap;

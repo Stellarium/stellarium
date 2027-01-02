@@ -65,9 +65,8 @@ StelTextureSP StelTextureMgr::createTexture(const QString& afilename, const Stel
 	//lock it for thread safety
 	QMutexLocker locker(&mutex);
 
-	//try to find out if the tex is already loaded
-	StelTextureSP cache = lookupCache(canPath);
-	if(!cache.isNull()) return cache;
+	if (const auto cached = lookupCache(canPath, params))
+		return cached;
 
 	StelTextureSP tex = StelTextureSP(new StelTexture);
 	tex->fullPath = canPath;
@@ -163,9 +162,8 @@ StelTextureSP StelTextureMgr::createTextureThread(const QString& url, const Stel
 	//lock it for thread safety
 	QMutexLocker locker(&mutex);
 
-	//try to find out if the tex is already loaded
-	StelTextureSP cache = lookupCache(canPath);
-	if(!cache.isNull()) return cache;
+	if (const auto cached = lookupCache(canPath, params))
+		return cached;
 
 	StelTextureSP tex = StelTextureSP(new StelTexture);
 	tex->loadParams = params;
@@ -329,22 +327,9 @@ StelTextureSP StelTextureMgr::getDitheringTexture(const int samplerToBindTo)
 	}
 }
 
-StelTextureSP StelTextureMgr::lookupCache(const QString &file)
+StelTextureSP StelTextureMgr::lookupCache(const QString& file, const StelTexture::Params& params) const
 {
-	auto it = textureCache.find(file);
-	if(it!=textureCache.end())
-	{
-		//find out if it is valid
-		StelTextureSP ref = it->toStrongRef();
-		if(ref)
-		{
-			return ref; //valid texture!
-		}
-		else
-		{
-			//remove the cache entry
-			it=textureCache.erase(it);
-		}
-	}
-	return StelTextureSP();
+	if (params.forceUpdateCache)
+		return {};
+	return textureCache.value(file).toStrongRef();
 }

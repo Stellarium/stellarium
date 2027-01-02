@@ -123,7 +123,7 @@ private:
 	//! Number of the current frame, starting at 1 (see StelTexture::getLastBindRequestFrame())
 	quint64 frameNumber = 1;
 
-	StelTextureSP lookupCache(const QString& file);
+	StelTextureSP lookupCache(const QString& file, const StelTexture::Params& params) const;
 	typedef QMap<QString,QWeakPointer<StelTexture> > TexCache;
 	typedef QMap<GLuint,QWeakPointer<StelTexture> > IdMap;
 	QMutex mutex;

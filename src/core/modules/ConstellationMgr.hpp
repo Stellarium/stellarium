@@ -37,6 +37,8 @@ class StelProjector;
 class StelPainter;
 class StelSkyCulture;
 
+typedef QSharedPointer<Constellation> ConstellationP;
+
 //! @class ConstellationMgr
 //! Display and manage the constellations.
 //! It can display constellations lines, names, art textures and boundaries.
@@ -150,7 +152,7 @@ public:
 	//! Return list of constellations the object is member of.
 	//! In case of IAU constellations, the list is guaranteed to be of length 1.
 	//! @param useHull Prefer to use constellation hull, not IAU borders
-	QList<Constellation*> isObjectIn(const StelObject *s, bool useHull) const;
+	QList<ConstellationP> isObjectIn(const StelObject *s, bool useHull) const;
 
 	// Properties setters and getters
 public slots:	
@@ -508,24 +510,14 @@ private:
 	void drawLunarSystem(StelPainter& sPainter, const Vec3d &obsVelocity) const;
 
 	//! Handle single and multi-constellation selections.
-	void setSelectedConst(QList <Constellation*> cList);
+	void setSelectedConst(const QList<ConstellationP>& cList);
 	//! Handle unselecting a single constellation.
-	void unsetSelectedConst(Constellation* c);
-	//! Define which constellation is selected from its abbreviation.
-	void setSelected(const QString& abbreviation);
-	//! Define which constellation is selected and return brightest star.
-	StelObjectP setSelectedStar(const QString& abbreviation);
-	//! Define which constellation is selected from a star number.
+	void unsetSelectedConst(const ConstellationP& c);
 	void setSelected(const StelObject* s);
-	//! Remove all selected constellations.
-	void deselect() { setSelected(Q_NULLPTR); }
-	//! Get the first selected constellation.
-	QList<Constellation*> getSelected(void) const;
+	ConstellationP findFromAbbreviation(const QString& abbreviation) const;
 
-	Constellation* findFromAbbreviation(const QString& abbreviation) const;
-
-	QList<Constellation*> constellations; //!< Constellations in the current SkyCulture
-	QList<Constellation*> selected;       //!< More than one can be selected at a time
+	QList<ConstellationP> constellations; //!< Constellations in the current SkyCulture
+	QList<ConstellationP> selected;       //!< More than one can be selected at a time
 	StarMgr* hipStarMgr;
 
 	bool isolateSelected;       //!< true to pick individual constellations.
