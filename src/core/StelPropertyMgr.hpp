@@ -22,6 +22,8 @@
 #include <QObject>
 #include <QSet>
 #include <QMetaProperty>
+#include <QJsonObject>
+#include <QRegularExpression>
 #include "StelApp.hpp"
 #include <QLoggingCategory>
 
@@ -342,6 +344,34 @@ public:
 	bool setStelPropertyValue(const QString& id, const QVariant &value, const bool noWarning=false) const;
 	//! Returns the QMetaProperty information for the given \p id.
 	QMetaProperty getMetaProperty(const QString& id) const;
+
+	//! Serialize the current values of all restorable properties into a JSON object.
+	//! The result is grouped by registered object (usually a StelModule), i.e.
+	//! \code {"GridLinesMgr": {"azimuthalGridDisplayed": true, "azimuthalGridColor": [0.8, 0.4, 0.1], ...}, "StelCore": {...}} \endcode
+	//! Included are all properties with an ID in the format `<objectName>.<propertyName>` which are
+	//! synchronizable (see StelProperty::isSynchronizable()), not excluded (see isExcludedFromJson()),
+	//! and of a data type which can be represented in JSON:
+	//! bool, integers, float/double, QString, QStringList, enums (stored as number) and Vec[234][fdi] (stored as array of numbers).
+	//! Properties created by a StelAction are skipped: they just mirror a module property or toggle a GUI dialog.
+	//! @sa setPropertiesFromJson()
+	QJsonObject getPropertiesAsJson() const;
+
+	//! Apply a set of property values as created by getPropertiesAsJson().
+	//! Entries which cannot be applied (object/module not available, property unknown, read-only, excluded,
+	//! or value of wrong data type) are reported in the logfile, and processing continues with the next entry.
+	//! @return the number of entries that could not be applied (0 if everything was fine).
+	int setPropertiesFromJson(const QJsonObject& settings) const;
+
+	//! Returns true if the property with the given \p id is never written by getPropertiesAsJson() nor accepted by setPropertiesFromJson().
+	//! These are properties which describe the program and GUI configuration or local file paths rather than a scene,
+	//! plus those matching a user-defined pattern, see setJsonExcludePatterns().
+	bool isExcludedFromJson(const QString& id) const;
+
+	//! Define additional properties to be left out by getPropertiesAsJson() and to be ignored by setPropertiesFromJson().
+	//! Each pattern is matched against the full property ID (`<objectName>.<propertyName>`), ignoring case. '*' is a wildcard.
+	//! Examples: "*color" (all properties ending in "Color"), "Oculars.*" (one module), "StelCore.flipHorz" (one property).
+	void setJsonExcludePatterns(const QStringList& patterns);
+	QStringList getJsonExcludePatterns() const { return jsonExcludePatterns; }
 signals:
 	//! Emitted when any registered StelProperty has been changed
 	//! @param prop The property that was changed
@@ -352,6 +382,10 @@ private slots:
 private:
 	StelProperty* registerProperty(const QString &id, QObject *target, const QMetaProperty& prop);
 
+	void rebuildJsonExcludeFilter();
+
+	QStringList jsonExcludePatterns;
+	QRegularExpression jsonExcludeFilter;
 	QMap<QString,QObject*> registeredObjects;
 	StelPropertyMap propMap;
 };
