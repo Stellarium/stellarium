@@ -181,7 +181,13 @@ act continuously on planetary satellites:
 \item \emph{Co-orbital horseshoe swaps:} Saturn's co-orbital moons Janus
   and Epimetheus exchange orbits roughly every four years, abruptly
   altering their semi-major axes and orbital periods. No single set of
-  Keplerian elements can track this swap.
+  Keplerian elements can track this swap; \file{data/ssystem\_major.ini}
+  retains the osculating longitude at epoch so positions stay accurate near
+  the epoch, whereas fitting the mean longitude as well would reduce the
+  2000--2035 mean error (roughly $93.5\degree$ to $70.8\degree$ for
+  Epimetheus and $31.9\degree$ to $19.7\degree$ for Janus) at the expense
+  of accuracy near the epoch. Tracking the swaps accurately requires a
+  dedicated analytical or tabulated ephemeris.
 \item \emph{Solar and planetary perturbations:} Outer irregular moons are
   strongly perturbed by the Sun and other planets and therefore require
   periodic refreshes near the epoch of observation (see
