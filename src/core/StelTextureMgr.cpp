@@ -29,7 +29,6 @@
 #include <QOpenGLContext>
 #include <QThreadPool>
 #include <QCoreApplication>
-#include <QGlobalStatic>
 #include <QtConcurrent>
 
 namespace
@@ -41,7 +40,7 @@ struct DeletionQueue
 	QVector<GLuint> ids;
 	unsigned int bytes = 0;
 };
-Q_GLOBAL_STATIC(DeletionQueue, deletionQueue)
+DeletionQueue deletionQueue;
 }
 
 StelTextureMgr::StelTextureMgr(QObject *parent)
@@ -210,23 +209,18 @@ void StelTextureMgr::registerTexture(const StelTextureSP& texture)
 
 void StelTextureMgr::deleteTexture(GLuint id, unsigned int bytes)
 {
-	// Static texture owners can outlive Qt's thread-local context storage.
-	auto* queue = deletionQueue();
-	if (!queue) return;
-
 	// Synchronous loads can release many large textures before the next frame, so try to delete the texture immediately.
 	// This is only possible if we have the correct current OpenGL context (which also implies that we're on the GUI thread).
 	auto* context = QOpenGLContext::currentContext();
 	if (context && context == StelOpenGL::mainContext)
 	{
-		if (auto* mgr = StelTexture::textureMgr.data())
-			mgr->deleteTexturesNow(context->functions(), 1, &id, bytes);
+		StelTexture::textureMgr->deleteTexturesNow(context->functions(), 1, &id, bytes);
 		return;
 	}
 
-	QMutexLocker locker(&queue->mutex);
-	queue->ids.append(id);
-	queue->bytes += bytes;
+	QMutexLocker locker(&deletionQueue.mutex);
+	deletionQueue.ids.append(id);
+	deletionQueue.bytes += bytes;
 }
 
 void StelTextureMgr::deleteTexturesNow(QOpenGLFunctions* gl, GLsizei count, const GLuint* ids, unsigned int bytes)
@@ -239,10 +233,10 @@ void StelTextureMgr::deleteTexturesNow(QOpenGLFunctions* gl, GLsizei count, cons
 
 QVector<GLuint> StelTextureMgr::takePendingTextures(unsigned int& bytes)
 {
-	QMutexLocker locker(&deletionQueue->mutex);
+	QMutexLocker locker(&deletionQueue.mutex);
 	QVector<GLuint> ids;
-	ids.swap(deletionQueue->ids);
-	bytes = std::exchange(deletionQueue->bytes, 0u);
+	ids.swap(deletionQueue.ids);
+	bytes = std::exchange(deletionQueue.bytes, 0u);
 	return ids;
 }
 

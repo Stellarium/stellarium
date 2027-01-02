@@ -23,6 +23,7 @@
 #include "StelTextureMgr.hpp"
 #include "StelTextureTypes.hpp"
 
+#include <QOpenGLContext>
 #include <thread>
 
 QTEST_GUILESS_MAIN(TestStelTextureLoadQueue)
@@ -219,26 +220,30 @@ void TestStelTextureLoadQueue::queuedDecodeCountsAsLoading()
 	QVERIFY(!tex->isLoading());
 }
 
-void TestStelTextureLoadQueue::lastReferenceQueuesDeletion()
+void TestStelTextureLoadQueue::releaseWithoutManagerSkipsDeletion()
 {
+	QVERIFY(!StelTexture::textureMgr);
 	StelTextureSP tex(new StelTexture);
 	tex->id = 42;
 	tex->glSize = 1024;
-	unsigned int bytes = 0;
-	StelTextureSP other = tex;
 	tex.clear();
+	unsigned int bytes = 0;
 	QVERIFY(StelTextureMgr::takePendingTextures(bytes).isEmpty());
-	other.clear();
+	QCOMPARE(bytes, 0u);
+}
+
+void TestStelTextureLoadQueue::deletionWithoutContextIsQueued()
+{
+	QVERIFY(QOpenGLContext::currentContext() == nullptr);
+	StelTextureMgr::deleteTexture(42, 1024);
+	unsigned int bytes = 0;
 	QCOMPARE(StelTextureMgr::takePendingTextures(bytes), QVector<GLuint>{42});
 	QCOMPARE(bytes, 1024u);
 }
 
-void TestStelTextureLoadQueue::workerReleaseBeforeShutdown()
+void TestStelTextureLoadQueue::workerDeletionIsQueued()
 {
-	StelTextureSP tex(new StelTexture);
-	tex->id = 43;
-	tex->glSize = 512;
-	std::thread worker([&tex]() { tex.clear(); });
+	std::thread worker([]() { StelTextureMgr::deleteTexture(43, 512); });
 	worker.join();
 	unsigned int bytes = 0;
 	QCOMPARE(StelTextureMgr::takePendingTextures(bytes), QVector<GLuint>{43});

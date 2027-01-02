@@ -61,10 +61,12 @@ StelTexture::StelTexture()
 
 StelTexture::~StelTexture()
 {
+	// Static texture owners can outlive the texture manager and the OpenGL context.
+	if (!textureMgr) return;
+
 	if (id)
 		StelTextureMgr::deleteTexture(id, glSize);
 
-	if (!textureMgr) return;
 	if (networkReply)
 	{
 		networkReply->abort();
