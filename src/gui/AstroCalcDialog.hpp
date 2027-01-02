@@ -642,6 +642,11 @@ private:
 	//! @return true if an opposition was found in the range, false otherwise
 	bool findNextOpposition(const PlanetP &planet, double startJD, double endJD, double &resultJD);
 
+	//! Select the celestial object in the current row without moving the view.
+	//! @param modelIndex The focused row in the celestial positions table.
+	//! @return true if the object was found and selected.
+	bool markCurrentCelestialPosition(const QModelIndex& modelIndex);
+
 	//! Finding and selecting an object by its name in specific JD
 	void goToObject(const QString &name, const double JD);
 
