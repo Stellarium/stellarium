@@ -438,8 +438,10 @@ void getNutationAngles(const double JDE, double *deltaPsi, double *deltaEpsilon)
 		}
 		deltaPsi *= 1e-7; // convert from units of 0.1uas to arcsec. (The paper says mas, but this is an error!)
 		deltaEps *= 1e-7;
-		deltaPsi -= (0.29965*t + 0.0417750 + 0.0015835);
-		deltaEps -= (0.02524*t + 0.0068192 - 0.0016339);
+		// Constant offsets (frame bias, planetary nutation). The secular terms -0.29965"*t and -0.02524"*t given by McCarthy&Luzum (2003)
+		// correct the IAU1976 precession and must not be applied here: The Vondrak (2011) precession already includes them.
+		deltaPsi -= (0.0417750 + 0.0015835);
+		deltaEps -= (0.0068192 - 0.0016339);
 		c_deltaPsi = deltaPsi * arcSec2Rad;
 		c_deltaEps = deltaEps * arcSec2Rad;
 	}

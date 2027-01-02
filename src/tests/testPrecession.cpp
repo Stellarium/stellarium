@@ -118,3 +118,28 @@ void TestPrecession::testPrecessionAnglesVondrak()
 
 	//TODO: Add more dates and verify this angle difference is limited to what we can see in Fig.12
 }
+
+// Reference data from ERFA (SOFA) function eraNut00b(). [JDE, deltaPsi (arcsec), deltaEps (arcsec)]
+// Our values include constant offsets for the frame bias (-41.8mas, -6.8mas), but there must be no term growing with time:
+// The correction of the precession rate which belongs to the IAU2000 models is already part of the Vondrak 2011 precession.
+void TestPrecession::testNutationIAU2000B()
+{
+	QVariantList data;
+	data << 1721057.5 << 16.5016 << 2.3176;
+	data << 2086302.5 << -6.4578 << 7.6167;
+	data << 2415020.0 << 17.3460 << -2.2930;
+	data << 2451545.0 << -13.9317 << -5.7694;
+	data << 2461405.0 << 10.6097 << 6.8828;
+	data << 2488070.0 << 3.2728 << 8.5849;
+
+	while (data.count() >= 3)
+	{
+		const double JDE = data.takeFirst().toDouble();
+		const double refPsi = data.takeFirst().toDouble();
+		const double refEps = data.takeFirst().toDouble();
+		double deltaPsi, deltaEps;
+		getNutationAngles(JDE, &deltaPsi, &deltaEps);
+		QVERIFY2(qAbs(deltaPsi/arcSec2Rad - refPsi)<0.05, qPrintable(QString("JDE %1 deltaPsi %2 expected %3").arg(JDE, 0, 'f', 1).arg(deltaPsi/arcSec2Rad).arg(refPsi)));
+		QVERIFY2(qAbs(deltaEps/arcSec2Rad - refEps)<0.01, qPrintable(QString("JDE %1 deltaEps %2 expected %3").arg(JDE, 0, 'f', 1).arg(deltaEps/arcSec2Rad).arg(refEps)));
+	}
+}
