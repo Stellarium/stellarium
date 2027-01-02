@@ -690,8 +690,10 @@ void LandscapeMgr::draw(StelCore* core)
 	{
 		static SolarSystem* ssys = GETSTELMODULE(SolarSystem);
 		PlanetP sun=ssys->getSun();
+		const StelProjectorP proj2000 = core->getProjection(StelCore::FrameJ2000);
+		const bool currentLocationIsEarth = core->getCurrentLocation().planetName == L1S("Earth");
 		font.setPixelSize(StelApp::getInstance().getScreenFontSize());
-		sun->draw(core, 0, font, 1.0);
+		sun->draw(core, 0, font, 1.0, proj2000, currentLocationIsEarth);
 	}
 
 	// Draw the landscape

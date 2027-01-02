@@ -112,7 +112,7 @@ public:
 	double getSiderealPeriod() const override;
 
 	//! re-implementation of Planet's draw()
-	void draw(StelCore* core, float maxMagLabels, const QFont& planetNameFont, const double eclipseFactor) override;
+	void draw(StelCore* core, float maxMagLabels, const QFont& planetNameFont, const double eclipseFactor, const StelProjectorP &proj2000, const bool currentLocationIsEarth) override;
 
 	// re-implementation of Planet's update() to prepare tails (extinction etc). @param deltaTime: ms (since last call)
 	void update(int deltaTime) override;

@@ -1964,9 +1964,9 @@ void SolarSystem::computeTransMatrices(double dateJDE, const Vec3d& observerPos)
 
 // And sort them from the furthest to the closest to the observer
 // NOTE: std::binary_function is deprecated in C++11 and removed in C++17
-struct biggerDistance : public StelUtils::binary_function<PlanetP, PlanetP, bool>
+struct biggerDistance : public StelUtils::binary_function<const PlanetP&, const PlanetP&, bool>
 {
-	bool operator()(PlanetP p1, PlanetP p2)
+	bool operator()(const PlanetP &p1, const PlanetP &p2)
 	{
 		return p1->getDistance() > p2->getDistance();
 	}
@@ -2018,10 +2018,12 @@ void SolarSystem::draw(StelCore* core)
 	const double eclipseFactor=getSolarEclipseFactor(core).first;
 
 	// Draw the elements
+	const StelProjectorP proj2000 = core->getProjection(StelCore::FrameJ2000);
+	const bool currentLocationIsEarth = core->getCurrentLocation().planetName == L1S("Earth");
 	for (const auto& p : std::as_const(systemPlanets))
 	{
 		if ( (p != sun) || (/* (p == sun) && */ !(core->getSkyDrawer()->getFlagDrawSunAfterAtmosphere())))
-			p->draw(core, maxMagLabel, font, eclipseFactor);
+			p->draw(core, maxMagLabel, font, eclipseFactor, proj2000, currentLocationIsEarth);
 	}
 	if (nbMarkers>0)
 	{

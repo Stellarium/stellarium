@@ -529,9 +529,10 @@ void Comet::update(int deltaTime)
 
 
 // Draw the Comet and all the related infos: name, circle etc... GZ: Taken from Planet.cpp 2013-11-05 and extended
-void Comet::draw(StelCore* core, float maxMagLabels, const QFont& planetNameFont, const double eclipseFactor)
+void Comet::draw(StelCore* core, float maxMagLabels, const QFont& planetNameFont, const double eclipseFactor, const StelProjectorP &proj2000, const bool currentLocationIsEarth)
 {
 	Q_UNUSED(eclipseFactor)
+	Q_UNUSED(currentLocationIsEarth)
 	if (hidden)
 		return;
 
@@ -586,8 +587,7 @@ void Comet::draw(StelCore* core, float maxMagLabels, const QFont& planetNameFont
 
 		if (core->getFlagClearSky())
 		{ // encapsulate painter!
-			const StelProjectorP prjin = core->getProjection(StelCore::FrameJ2000);
-			StelPainter sPainter(prjin);
+			StelPainter sPainter(proj2000);
 			drawHints(core, sPainter, planetNameFont);
 			Vec3f color=Vec3f(0.25, 0.75, 1);
 			if (vMagnitude < ss->getMarkerMagThreshold())

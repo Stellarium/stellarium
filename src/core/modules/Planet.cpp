@@ -3813,7 +3813,7 @@ double Planet::getSpheroidAngularRadius(const StelCore* core) const
 }
 
 //the Planet and all the related infos : name, circle etc..
-void Planet::draw(StelCore* core, float maxMagLabels, const QFont& planetNameFont, const double eclipseFactor)
+void Planet::draw(StelCore* core, float maxMagLabels, const QFont& planetNameFont, const double eclipseFactor, const StelProjectorP &proj2000, const bool currentLocationIsEarth)
 {
 	if (hidden)
 		return;
@@ -3832,7 +3832,6 @@ void Planet::draw(StelCore* core, float maxMagLabels, const QFont& planetNameFon
 
 	static SolarSystem* ssm = GETSTELMODULE(SolarSystem);
 	const bool isSun  = this==ssm->getSun();
-	const bool currentLocationIsEarth = core->getCurrentLocation().planetName == L1S("Earth");
 	if (isSun && currentLocationIsEarth)
 	{
 		static LandscapeMgr* lmgr = GETSTELMODULE(LandscapeMgr);
@@ -3900,7 +3899,7 @@ void Planet::draw(StelCore* core, float maxMagLabels, const QFont& planetNameFon
 	mat = Mat4d::translation(aberrationPush) * mat;
 
 	// This removed totally the Planet shaking bug!!!
-	StelProjector::ModelViewTranformP transfo = core->getHeliocentricEclipticModelViewTransform();
+	const StelProjector::ModelViewTranformP transfo = core->getHeliocentricEclipticModelViewTransform();
 	transfo->combine(mat);
 
 	if (this == core->getCurrentPlanet())
@@ -3939,8 +3938,7 @@ void Planet::draw(StelCore* core, float maxMagLabels, const QFont& planetNameFon
 			labelsFader=false;
 
 		{ // scope the StelPainter here!
-			const StelProjectorP prj = core->getProjection(StelCore::FrameJ2000);
-			StelPainter sPainter(prj);
+			StelPainter sPainter(proj2000);
 			if (core->getFlagClearSky())
 				drawHints(core, sPainter, planetNameFont);
 			// TODO: Decide whether isComet should be moved up in the enum list to allow exclusion!
