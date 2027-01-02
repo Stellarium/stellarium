@@ -183,6 +183,9 @@ public:
 	//! has travelled since the last update.
 	void draw(StelCore *core) override;
 
+	//! Complete orbits deferred until after their parent has been drawn.
+	void drawPendingOrbits(const StelCore* core, const PlanetP& parent);
+
 	//! Update time-varying components.
 	//! This includes planet motion trails.
 	void update(double deltaTime) override;
