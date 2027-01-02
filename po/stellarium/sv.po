@@ -11,7 +11,7 @@
 # cardinot <mcardinot@gmail.com>, 2026
 # Karl Birgersson <birgerssonkarl@outlook.com>, 2026
 # Jonatan Nyberg, 2026
-# Daniel Nylander <po@danielnylander.se>, 2026
+# Daniel Nylander <po@danielnylander.se>, 2027
 # 
 #, fuzzy
 msgid ""
@@ -20,7 +20,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: stellarium@googlegroups.com\n"
 "POT-Creation-Date: 2026-12-23 18:54+0700\n"
 "PO-Revision-Date: 2022-10-05 14:25+0000\n"
-"Last-Translator: Daniel Nylander <po@danielnylander.se>, 2026\n"
+"Last-Translator: Daniel Nylander <po@danielnylander.se>, 2027\n"
 "Language-Team: Swedish (https://app.transifex.com/stellarium/teams/80998/sv/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -7636,7 +7636,7 @@ msgstr "Henriksson (2017)"
 #: src/gui/ConfigurationDialog.cpp:2291
 #, qt-format
 msgid "Custom equation of %1T"
-msgstr "Anpassad ekvation till %1T"
+msgstr "Anpassad ekvation för %1T"
 
 #: src/gui/ConfigurationDialog.cpp:2347 src/gui/ConfigurationDialog.cpp:2386
 #: src/gui/StelGuiItems.cpp:902 src/gui/LocationDialog.cpp:548
@@ -11132,9 +11132,8 @@ msgid ""
 "Your OpenGL/Mesa subsystem has problems. See log for details.\n"
 "Ignore and suppress this notice in the future and try to continue in degraded mode anyway?"
 msgstr ""
-"Problem har uppstått med ditt OpenGL-/Mesa-undersystem. Se loggen för "
-"detaljer.\\nVill du ignorera detta och dölja meddelandet i framtiden samt "
-"försöka fortsätta i begränsat läge?"
+"Problem har uppstått med ditt OpenGL-/Mesa-undersystem. Se loggen för detaljer.\n"
+"Vill du ignorera detta och dölja meddelandet i framtiden samt försöka fortsätta i begränsat läge?"
 
 #: src/StelMainView.cpp:1406
 msgid ""
@@ -30797,22 +30796,22 @@ msgid ""
 "planets (which will not depend on the mere input of a twilight Sun elevation"
 " by the user) will be implemented in future versions of this plugin."
 msgstr ""
-"Detta program beräknas datumen när olika himlakroppar befinner sig över "
-"horisonten, åtminstone en del av natten. Med 'natt' avser programmet "
-"tidsspannet som solen befinner sig under skymning/gryning (som kan "
-"egenanpassas av användaren). Om objekten är fixa på himlen (eller är yttre "
-"planeter) kan observationstiderna för givet år ha två möjliga former: "
-"antingen en tid mellan två datum (t.ex. 20 jan till 15 sep) eller i två steg"
-" (från 1 jan till ett datum, och från ett annat datum till 31 dec). I det "
-"första exemplet ska det första datumet (20 jan i detta fall) ligga nära den "
-"'heliakiska uppgången', och det andra datumet ska ligga nära den 'heliakiska"
-" nedgången'. I det andra exemplet (t.ex. ett tidsspann på formen 1 jan till "
-"20 maj och 21 sep till 31 dec) kommer det första datumet (20 maj i detta "
-"fall) ligga nära den heliakiska nedgången, och det andra (21 sep) ligga nära"
-" den heliakiska uppgången. I framtida versioner av denna insticksmodul "
-"kommer mer exakta ekvationer för att uppskatta heliakisk uppgång/nedgång för"
-" stjärnor och planeter (som då inte påverkas av ett av användaren "
-"förinställt värde på solens höjd) att finnas tillgängliga."
+"Programmet beräknar de datum då himlakroppen befinner sig över horisonten "
+"vid minst något tillfälle under natten. Med 'natt' avses den tid då solen "
+"står lägre än den gräns för skymning som användaren kan ställa in (se ovan)."
+" För objekt som är fixerade på himlen (eller yttre planeter) kan "
+"observationsperioden under innevarande år anges antingen som ett "
+"sammanhängande intervall mellan två datum (till exempel 20 jan–15 sep) eller"
+" som två intervall (från 1 jan till ett visst datum och från ett annat datum"
+" till 31 dec). I det första fallet ligger det första datumet (20 jan i "
+"exemplet) nära en stjärnas så kallade heliakiska uppgång och det andra (15 "
+"sep) nära dess heliakiska nedgång. I det andra fallet (till exempel 1 jan–20"
+" maj och 21 sep–31 dec) ligger det första datumet (20 maj) nära den "
+"heliakiska nedgången och det andra (21 sep) nära den heliakiska uppgången. "
+"Mer exakta ekvationer för att uppskatta stjärnors och planeters heliakiska "
+"uppgång och nedgång, utan att enbart förlita sig på den solhöjd för skymning"
+" som användaren anger, kommer att införas i framtida versioner av "
+"insticksmodulen."
 
 #: plugins/Observability/src/gui/ObservabilityDialog.cpp:146
 msgid "Full Moon:"
@@ -30934,7 +30933,7 @@ msgstr "Använd minuter och sekunder"
 
 #: plugins/EquationOfTime/src/ui_equationOfTimeWindow.h:213
 msgid "Change sign of equation"
-msgstr "Byt tecken till ekvationen"
+msgstr "Byt tecken på ekvationen"
 
 #: plugins/EquationOfTime/src/ui_equationOfTimeWindow.h:215
 msgid "Color of text"
@@ -32935,7 +32934,8 @@ msgstr ""
 
 #: plugins/SkyCultureMaker/src/SkyCultureMaker.cpp:68
 msgid "Plugin to draw and export sky cultures in Stellarium."
-msgstr "Insticksmodul för att rita och exportera himmelskulturer i Stellarium"
+msgstr ""
+"Insticksmodul för att rita och exportera himmelskulturer i Stellarium."
 
 #: plugins/SkyCultureMaker/src/SkyCultureMaker.cpp:548
 msgid "INFO"
@@ -40607,7 +40607,7 @@ msgid ""
 "Failed to open output file for writing:\n"
 "%1"
 msgstr ""
-"Misslyckades med att öppna utdatafilen för skrivning:\n"
+"Det gick inte att öppna utdatafilen för skrivning:\n"
 "%1"
 
 #: plugins/LensDistortionEstimator/src/gui/LensDistortionEstimatorDialog.cpp:415
@@ -40616,7 +40616,7 @@ msgid ""
 "Failed to write the output file:\n"
 "%1"
 msgstr ""
-"Misslyckades med att skriva utdatafilen:\n"
+"Det gick inte att skriva utdatafilen:\n"
 "%1"
 
 #: plugins/LensDistortionEstimator/src/gui/LensDistortionEstimatorDialog.cpp:423
@@ -40641,7 +40641,7 @@ msgid ""
 "Failed to open input file for reading:\n"
 "%1"
 msgstr ""
-"Misslyckades med att öppna inmatningsfilen för läsning:\n"
+"Det gick inte att öppna indatafilen för läsning:\n"
 "%1"
 
 #: plugins/LensDistortionEstimator/src/gui/LensDistortionEstimatorDialog.cpp:453
@@ -40669,14 +40669,15 @@ msgstr "Kan inte importera fil: objektet \"%1\" hittades inte på rad %2."
 #, qt-format
 msgid "Can't import file: failed to parse image position X at line %1."
 msgstr ""
-"Kan inte importera fil: misslyckades med att analysera bildposition X på rad"
-" %1."
+"Det går inte att importera filen: bildposition X kunde inte tolkas på rad "
+"%1."
 
 #: plugins/LensDistortionEstimator/src/gui/LensDistortionEstimatorDialog.cpp:480
 #, qt-format
 msgid "Can't import file: failed to parse image position Y at line %1."
 msgstr ""
-"Kan inte importera fil: misslyckades med att tolka bildposition Y på rad %1."
+"Det går inte att importera filen: bildposition Y kunde inte tolkas på rad "
+"%1."
 
 #: plugins/LensDistortionEstimator/src/gui/LensDistortionEstimatorDialog.cpp:676
 msgid "Distance from center, °"
@@ -40717,8 +40718,8 @@ msgid ""
 "Failed to parse EXIF date/time, please make sure current date and time "
 "setting is correct."
 msgstr ""
-"Misslyckades med att tolka EXIF-datum/tid, kontrollera att aktuell datum- "
-"och tidsinställning är korrekt."
+"Det gick inte att tolka EXIF-datum och -tid. Kontrollera att aktuellt datum "
+"och klockslag är korrekta."
 
 #: plugins/LensDistortionEstimator/src/gui/LensDistortionEstimatorDialog.cpp:1384
 msgid "Open image file"
