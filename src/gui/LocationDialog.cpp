@@ -43,6 +43,34 @@
 #include <QStringListModel>
 #include <QTimeZone>
 
+//! Proxy model for the location list. In addition to the wildcard search inherited from QSortFilterProxyModel,
+//! it can restrict the list to user-defined locations. This filter is applied on top of whatever subset
+//! (all, nearby, region, planet) the source model currently provides.
+class LocationFilterProxyModel : public QSortFilterProxyModel
+{
+public:
+	using QSortFilterProxyModel::QSortFilterProxyModel;
+
+	void setUserLocationsOnly(bool userOnly)
+	{
+		if (userOnly == userLocationsOnly) return;
+		userLocationsOnly = userOnly;
+		invalidateFilter();
+	}
+
+protected:
+	bool filterAcceptsRow(int sourceRow, const QModelIndex& sourceParent) const override
+	{
+		if (!QSortFilterProxyModel::filterAcceptsRow(sourceRow, sourceParent)) return false;
+		if (!userLocationsOnly) return true;
+		const QString id = sourceModel()->index(sourceRow, 0, sourceParent).data().toString();
+		return StelApp::getInstance().getLocationMgr().canDeleteUserLocation(id);
+	}
+
+private:
+	bool userLocationsOnly = false;
+};
+
 LocationDialog::LocationDialog(QObject* parent)
 	: StelDialog("Location", parent)
 	, isEditingNew(false)
@@ -108,11 +136,14 @@ void LocationDialog::createDialogContent()
 	StelLocationMgr *locMgr=&(StelApp::getInstance().getLocationMgr());
 	connect(locMgr, &StelLocationMgr::locationListChanged, this, &LocationDialog::reloadLocations);
 	reloadLocations();
-	proxyModel = new QSortFilterProxyModel(ui->citiesListView);
+	proxyModel = new LocationFilterProxyModel(ui->citiesListView);
 	proxyModel->setSourceModel(allModel);
 	proxyModel->sort(0, Qt::AscendingOrder);
 	proxyModel->setFilterCaseSensitivity(Qt::CaseInsensitive);
 	ui->citiesListView->setModel(proxyModel);
+	proxyModel->setUserLocationsOnly(ui->showOnlyUserLocationsCheckBox->isChecked());
+	connect(ui->showOnlyUserLocationsCheckBox, &QCheckBox::toggled, proxyModel,
+	        &LocationFilterProxyModel::setUserLocationsOnly);
 
 	// Kinetic scrolling
 	kineticScrollingList << ui->citiesListView;
