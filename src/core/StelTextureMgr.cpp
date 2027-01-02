@@ -19,6 +19,7 @@
 
 #include "Dithering.hpp"
 #include "StelMainView.hpp"
+#include "StelOpenGL.hpp"
 #include "StelTextureMgr.hpp"
 
 #include <QFileInfo>
@@ -207,14 +208,33 @@ void StelTextureMgr::registerTexture(const StelTextureSP& texture)
 	idMap.insert(texture->id, texture);
 }
 
-void StelTextureMgr::queueTextureForDeletion(GLuint id, unsigned int bytes)
+void StelTextureMgr::deleteTexture(GLuint id, unsigned int bytes)
 {
-	if (auto* queue = deletionQueue())
+	// Static texture owners can outlive Qt's thread-local context storage.
+	auto* queue = deletionQueue();
+	if (!queue) return;
+
+	// Synchronous loads can release many large textures before the next frame, so try to delete the texture immediately.
+	// This is only possible if we have the correct current OpenGL context (which also implies that we're on the GUI thread).
+	auto* context = QOpenGLContext::currentContext();
+	if (context && context == StelOpenGL::mainContext)
 	{
-		QMutexLocker locker(&queue->mutex);
-		queue->ids.append(id);
-		queue->bytes += bytes;
+		if (auto* mgr = StelTexture::textureMgr.data())
+			mgr->deleteTexturesNow(context->functions(), 1, &id, bytes);
+		return;
 	}
+
+	QMutexLocker locker(&queue->mutex);
+	queue->ids.append(id);
+	queue->bytes += bytes;
+}
+
+void StelTextureMgr::deleteTexturesNow(QOpenGLFunctions* gl, GLsizei count, const GLuint* ids, unsigned int bytes)
+{
+	glMemoryUsage -= bytes;
+	for (GLsizei i = 0; i < count; ++i)
+		idMap.remove(ids[i]);
+	gl->glDeleteTextures(count, ids);
 }
 
 QVector<GLuint> StelTextureMgr::takePendingTextures(unsigned int& bytes)
@@ -229,20 +249,15 @@ QVector<GLuint> StelTextureMgr::takePendingTextures(unsigned int& bytes)
 void StelTextureMgr::deletePendingTextures()
 {
 	auto* context = QOpenGLContext::currentContext();
-	const bool mainContextCurrent = context && context == StelMainView::getInstance().glContext();
+	const bool mainContextCurrent = context && context == StelOpenGL::mainContext;
 	Q_ASSERT(mainContextCurrent);
 	if (!mainContextCurrent)
 		return;
 
 	unsigned int bytes;
 	const auto ids = takePendingTextures(bytes);
-	glMemoryUsage -= bytes;
-	if (ids.isEmpty())
-		return;
-
-	for (const auto id : std::as_const(ids))
-		idMap.remove(id);
-	context->functions()->glDeleteTextures(static_cast<GLsizei>(ids.size()), ids.constData());
+	if (!ids.isEmpty())
+		deleteTexturesNow(context->functions(), static_cast<GLsizei>(ids.size()), ids.constData(), bytes);
 }
 
 void StelTextureMgr::onFrameFinished()

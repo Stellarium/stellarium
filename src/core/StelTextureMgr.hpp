@@ -81,7 +81,9 @@ public:
 private:
 	void onFrameFinished();
 	void registerTexture(const StelTextureSP& texture);
-	static void queueTextureForDeletion(GLuint id, unsigned int bytes);
+	//! Delete immediately if the main context is current, otherwise queue for the end of the frame.
+	static void deleteTexture(GLuint id, unsigned int bytes);
+	void deleteTexturesNow(QOpenGLFunctions* gl, GLsizei count, const GLuint* ids, unsigned int bytes);
 	static QVector<GLuint> takePendingTextures(unsigned int& bytes);
 	void deletePendingTextures();
 	//! Called by StelTexture to indicate the beginning of loading of a texture, so we can measure time spent on it

@@ -62,7 +62,7 @@ StelTexture::StelTexture()
 StelTexture::~StelTexture()
 {
 	if (id)
-		StelTextureMgr::queueTextureForDeletion(id, glSize);
+		StelTextureMgr::deleteTexture(id, glSize);
 
 	if (!textureMgr) return;
 	if (networkReply)

@@ -61,7 +61,7 @@ namespace StelOpenGL
 	using HighGraphicsFunctions = QOpenGLFunctions_3_3_Core;
 #endif
 
-	//! The main context as created by the StelMainView (only used for debugging)
+	//! The main OpenGL context created by StelMainView.
 	extern QOpenGLContext* mainContext;
 
 	//! Converts a GLenum from glGetError to a string
