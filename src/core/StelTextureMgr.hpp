@@ -28,6 +28,7 @@
 #include <QWeakPointer>
 #include <QElapsedTimer>
 #include <QMutex>
+#include <QVector>
 
 #include <atomic>
 #include <functional>
@@ -42,6 +43,8 @@ class StelTextureMgr : public QObject
 {
 	Q_OBJECT
 public:
+	~StelTextureMgr() override;
+
 	//! Load an image from a file and create a new texture from it
 	//! @param filename the texture file name, can be absolute path if starts with '/' otherwise
 	//!    the file will be looked for in Stellarium's standard textures directories.
@@ -65,7 +68,7 @@ public:
 	//! Creates or finds a StelTexture wrapper for the specified OpenGL texture object.
 	//! The wrapper takes ownership of the texture and will delete it if it is destroyed.
 	//! @param texId The OpenGL texture ID which should be wrapped. If this is already a StelTexture, the existing wrapper will be returned.
-	//! @returns the existing or new wrapper for the texture with the given GL name. Returns a null pointer if the texture name is invalid.
+	//! @returns the existing or new wrapper for the texture with the given GL name. Returns a null pointer for an invalid name or one awaiting deletion.
 	StelTextureSP wrapperForGLTexture(GLuint texId);
 
 	//! Creates or gets existing dither pattern texture
@@ -77,6 +80,10 @@ public:
 //	int getGLMemoryUsage();
 private:
 	void onFrameFinished();
+	void registerTexture(const StelTextureSP& texture);
+	static void queueTextureForDeletion(GLuint id, unsigned int bytes);
+	static QVector<GLuint> takePendingTextures(unsigned int& bytes);
+	void deletePendingTextures();
 	//! Called by StelTexture to indicate the beginning of loading of a texture, so we can measure time spent on it
 	void reportTextureLoadStart();
 	//! Called by StelTexture to indicate the end of loading of a texture, so we can measure time spent on it
@@ -96,6 +103,7 @@ private:
 
 private:
 	friend class StelTexture;
+	friend class TestStelTextureLoadQueue;
 	friend class ImageLoader;
 	friend class StelApp;
 
